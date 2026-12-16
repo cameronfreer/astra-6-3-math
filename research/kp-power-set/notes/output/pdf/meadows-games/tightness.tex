@@ -1,0 +1,414 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{microtype,xcolor,enumitem}
+\definecolor{indigo}{HTML}{193B60}
+\definecolor{slate}{HTML}{465F6E}
+\usepackage[colorlinks=true,linkcolor=indigo,urlcolor=indigo,citecolor=indigo,
+  pdftitle={Finite Borel games and tightness}]{hyperref}
+\pagestyle{myheadings}
+\markright{\small\color{slate}Finite Borel games and tightness}
+\setlist{topsep=4pt,itemsep=3pt,parsep=1pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthm}{Main theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\KPC}{\mathsf{KPC}}
+\newcommand{\BZ}{\mathsf{BZ}}
+\newcommand{\Z}{\mathsf{Z}}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\OT}{\operatorname{otp}}
+\newcommand{\CTM}{\mathrm{CTM}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\seq}{\mathord{<}\omega}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\code}[1]{\ulcorner #1\urcorner}
+\newcommand{\model}[1]{\langle #1\rangle}
+\newcommand{\ind}{\mathrm{Ind}}
+\newcommand{\xstar}{\widehat x}
+\newcommand{\B}{\mathsf B}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\truth}{\operatorname{Tr}}
+\newcommand{\hull}{\operatorname{Hull}}
+\newcommand{\axiom}[1]{\text{\normalfont\upshape\textquotedblleft #1\textquotedblright}}
+\begin{document}
+\begin{center}
+{\color{slate}\small\scshape Research note \quad$\cdot$\quad Draft for verification}\\[9pt]
+{\LARGE\bfseries\color{indigo} Finite Borel games and tightness\\[3pt] in weak set theory}
+\end{center}
+\begin{abstract}
+A game in which a model encodes a strategy for its opponent gives a negative answer to the tightness question for bounded Zermelo set theory plus Kripke--Platek set theory, constructibility, and the nonexistence of a countable transitive model of full Zermelo set theory plus Kripke--Platek set theory. The same argument applies to a quantifier-bounded extension of \(\KP\) compatible with full Zermelo set theory, Kripke--Platek set theory and well-orderability. At a fixed input complexity only a fixed finite level of Separation beyond the base is needed. The interpretations are parameter-free. They work uniformly for finite fragments even though the complexities of the games can increase without bound.
+\end{abstract}
+\section{Statements}
+Use \(\KP\) with Infinity and full Set Induction. Write \(\KPC\) for the extension saying that every set injects into an ordinal. Let \(\BZ\) denote Zermelo set theory with bounded Separation, and \(\Z\) the version with unrestricted Separation. In the presence of \(\KP\) the extra axiom from \(\BZ\) that matters here is Power Set. A theory is \emph{tight} if any two of its bi-interpretable deductively closed extensions in the same language are equal \cite{enayat}. All our languages of set theory have only membership and equality.
+
+\begin{theorem}\label{thm:bz}
+The following theory is not tight.
+\[
+ T_*=\BZ+\KP+V=L+\neg\CTM(\Z+\KP).
+\]
+Here \(\CTM(S)\) asserts the existence of a countable transitive set model of \(S\). In particular the last occurrence of \(\Z\) denotes the full theory.
+\end{theorem}
+
+We use the convention on quantifier bounds in Glazer--Meadows \cite{gm}. One can take a fixed number of alternating quantifier blocks followed by a bounded matrix. A bounded quantifier before an unbounded one can be expanded with its membership guard and counted in the prefix. We allow Boolean combinations at a fixed bound. A set \(U\) of sentences with a common such finite bound need not be effective.
+
+\begin{theorem}\label{thm:main}
+If \(U\) is quantifier bounded, each of the following hypotheses implies that \(\KP+U\) is not tight.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\Z+\KP+V=L+U\) has a model.
+\item \(\ZFC+U\) has a model.
+\item \(\Z+\KPC+U\) has a model.
+\end{enumerate}
+In fact, for every fixed bound on \(U\), a sufficiently large fixed finite fragment of \(\ZFC\) suffices in \textup{(ii)}, and a sufficiently large fixed finite fragment of \(\Z+\KPC\) suffices in \textup{(iii)}.
+\end{theorem}
+
+The third hypothesis subsumes the first two. We give the simpler proofs first to isolate the role of each assumption. In \textup{(i)} a countable constructible level can encode every real of the ambient model. This includes the case of Theorem~\ref{thm:bz}, where strengthening the ambient theory to \(\ZFC\) is impossible. In \textup{(ii)} ranks can be used instead. Coding just the constructible reals suffices because the games have arithmetical payoffs without real parameters.
+
+The main ingredients are Martin's finite-level determinacy theorem \cite{martin} and the definable enumeration method of Glazer--Meadows \cite{gm}. Section~\ref{sec:game} explains why the two directions of interpretation can be fixed before choosing any fragment. Sections~\ref{sec:level} and~\ref{sec:ranks} supply the models that defeat individual first-player strategies. We give details of the enumeration argument in Section~\ref{sec:enum} to specify its uniformity over set structures. Section~\ref{sec:good} replaces rank segments by ranks in a family of transitive models.
+
+\section{Playing a strategy back from a diagram}\label{sec:game}
+
+Fix \(T=\KP+U\), and use an auxiliary universe \(W\). We require the following data, all \emph{fixed} before considering finite fragments.
+\begin{itemize}
+\item Two incompatible sentences \(\ell_0,\ell_1\) of set theory.
+\item A parameter-free formula \(e(a,z)\) of set theory to serve as a bijection of the internal natural numbers with the universe.
+\end{itemize}
+A diagram \(E\in 2^\omega\) codes the membership relation of \(\M_E=(\omega,E)\) using a fixed recursive pairing. Write \(E(p,q)\) for its bit at the pair \((p,q)\). The integer \(n\) as an external \emph{label} for an element of this structure must be distinguished from the numeral for \(n\) in it.
+
+For a finite \(\Delta\subseteq T\) and \(j<2\), let \(D_{\Delta,j}(E)\) assert
+\begin{enumerate}
+\item \(\M_E\models\Delta+\ell_j\).
+\item Its internal natural numbers are exactly the elements with labels \(2n+2\), with 2 representing zero and \(2n+4\) the successor of \(2n+2\). They carry the usual arithmetic.
+\item It satisfies that \(e\) is a bijection as above, and \(\M_E\models e(2n+2,n)\) for every \(n\), with both arguments in this display denoting external labels.
+\end{enumerate}
+Include a fixed finite amount of elementary set theory and arithmetic in the test so that the indicated notions and finite computation checks have their usual meaning. For example we can require the recursive defining equations for arithmetic and finite sequence coding and the usual definitions of zero, successor and \(\omega\). These requirements hold in all the transitive witnesses constructed below. Each \(D_{\Delta,j}\) is arithmetical. Truth of a \emph{fixed} formula in a structure on \(\omega\) only needs number quantifiers. Define
+\[
+                    \chi(E)(t)=E(4t+2,0).
+\]
+
+\begin{lemma}[Game lemma]\label{lem:play}
+Suppose that, for each such \(\Delta,j\), there is a common setting for the following two assertions (the same setting for both signs of a given \(\Delta\)).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Arithmetical games on bits are determined there.
+\item For every real \(r\) there is a diagram \(E\) with \(D_{\Delta,j}(E)\) and \(\chi(E)=r\).
+\end{enumerate}
+The setting can be a model of enough set theory to run the finite calculations and evaluate the formulas on its own integers. It need not be externally well-founded. Then \(T\) has incompatible bi-interpretable extensions.
+\end{lemma}
+
+\begin{proof}
+We first work internally. A strategy for I is identified with a binary real via a recursive bijection \(p\) of the finite binary strings with \(\omega\). It gives the next bit as a function of the other player's previous bits. Likewise a strategy for II uses an enumeration \(q\) of the nonempty strings, including I's most recent bit. This convention loses nothing since a player can reconstruct that player's own earlier moves.
+
+In \(G_{\Delta,j}\), I plays \(x\) and II plays \(E\), one bit at a time, I first. II wins exactly when
+\begin{equation}\label{eq:payoff}
+       D_{\Delta,j}(E)
+       \quad\land\quad
+       \forall n\quad x(n)=\chi(E)\big(p(E\res n)\big).
+\end{equation}
+No strategy \(r\) for I wins. By (b) II can simply play the bits of a fixed diagram with \(\chi(E)=r\). This defeats that particular strategy. By (a) II therefore has a winning strategy \(\tau_j\).
+
+Take both winning strategies and play
+\[
+          x(2n+j)=\tau_j(n)
+\]
+as the input to both games. The resulting diagrams \(E_j\) satisfy \eqref{eq:payoff} and
+\(E_j(n)=\tau_j(q(x\res(n+1)))\).
+Thus the following two computable operations, independent of \(\Delta\), have \(B_j(E_j)=E_{1-j}\).
+\begin{align*}
+      x_E(n)&=\chi(E)\big(p(E\res n)\big),\\
+      B_j(E)(n)&=x_E\big(2q(x_E\res(n+1))+1-j\big).
+\end{align*}
+Each output bit uses only finitely many input bits. The two strategies appear as the even and odd bits of \(x_E\) on the two diagrams. There is no choice of an index for a Turing reduction to make as \(\Delta\) varies.
+
+Inside \(\M_{E_j}\) use the formula
+\[
+ Q(a,b)\ \longleftrightarrow\
+   \exists u,v\ \big(e(a,u)\land e(b,v)\land u\in v\big)
+ \qquad (a,b\in\omega).
+\]
+On numerals this is just the diagram \(E_j\). Use the fixed interpretation \(I_j\) with domain the internal natural numbers, actual equality, and membership computed by \(B_j(Q)\). It is a first-order formula obtained by substituting \(Q\) at the finitely many oracle queries in a coded computation. The oracle itself need only be a class. Identifying an internal numeral with its numerical value now gives
+\[
+                    I_j(\M_{E_j})\cong\M_{E_{1-j}} .
+\]
+Under this identification, the numeral for \(n\) in the middle model has label \(2n+2\). Applying the two operations returns \(E_j\), so the formula
+\begin{equation}\label{eq:iso}
+       F(a,z)\quad\longleftrightarrow\quad
+       \exists n\in\omega\ \big(e(n,a)\land z=2n+2\big)
+\end{equation}
+defines an isomorphism onto \(I_{1-j}(I_j(\M_{E_j}))\).
+
+Externally, this gives models for each finite \(\Delta\). For a nonstandard auxiliary universe, take the structures on its own integer domain with the indicated relations. Ordinary induction on each standard formula identifies satisfaction of that formula with its internal computation. The internal isomorphisms give external ones, and the assertion about \eqref{eq:iso} is a single first-order sentence on each side. All constructions in this paragraph concern fixed formulas.
+
+Take ultraproducts on the same ultrafilter containing every final cone of the directed set of finite fragments. Both products satisfy \(T\), and their labels remain incompatible. The interpretations commute with these ultraproducts, and the two assertions about \(F\) transfer by \L o\'s's theorem. Taking the complete theories proves the result. Equivalently one may apply first-order compactness to the two structures and the isomorphisms.
+\end{proof}
+
+\begin{remark}\label{rem:recursive}
+If \(T\) is computably enumerable, so may be the two extensions. On each side start with \(T+\ell_j\), the nonemptiness of the interpreting domain and the corresponding isomorphism assertion. Close simultaneously under translations of the other side's axioms. The ultraproducts witness consistency at every step. The unions interpret each other and prove the isomorphism assertions.
+\end{remark}
+
+\paragraph{How to label a model.}
+Suppose we have a transitive model with a fixed parameter-free class enumeration, a sentence giving its sign, and a fixed formula specifying a unique real \(r\). Give label \(0\) to
+\[
+         \{2n+1:n\in\omega\}\cup\{2n:n\in r\},
+\]
+label \(2n+2\) to \(n\), and odd labels in order of first occurrence to the remaining elements. There are infinitely many of the latter, for instance the ordinals \(\omega+n\) for \(n>0\). The first-occurrence calculation for an individual value uses just a finite initial part of the enumeration. This recipe is a fixed formula \(e\) for a class bijection, and the resulting diagram has \(\chi(E)=r\). The diagram is formed in the auxiliary universe by Separation using set satisfaction.
+
+\section{Coding over constructible levels}\label{sec:level}
+We prove Theorem~\ref{thm:main}(i). Work in \(W\models\Z+\KP+V=L+U\). Within \(W\), Choice follows from the constructible order, and \(\Sigma_1\)-Replacement follows from bounded Collection and Separation. Thus arithmetical games are determined by Martin \cite[Theorem 2.3.7(a) and Corollary 2.3.9]{martin}. Each individual game in Lemma~\ref{lem:play} has finite Borel rank.
+
+\subsection{A bounded theory with many realizations}
+For the chosen bound \(k\) on \(U\), let \(G_k(g)\) say that \(g\) is the real coding all true sentences up to that bound, using a fixed partial truth formula. In \(W\) a unique such real \(g\) exists by Separation. Its definition involves no reference to \(U\). For example, evaluate a bounded matrix by satisfaction on the transitive closure of a set containing its assignment, and use the prescribed finite number of quantifier blocks over the universe. Truth of finite Boolean combinations is read by a finite table.
+
+Fix a finite list \(A\) true in \(W\) containing \(V=L\), Power Set, existence of ordinal order types of well-orders, existence of the unique \(G_k\)-real, and enough of \(\KP\) to carry out set satisfaction and the constructible hierarchy. One may use the finite axiomatization of \(\KP\) with \(\Pi_1\)-Foundation and Infinity here \cite[\S5, proof of 5.25]{mathias}. We require the correctness in transitive models of the bounded truth computation, using transitive closures and tables for set satisfaction. For each fixed \(k\), correctness of \(G_k\) in such a model then follows by induction on quantifier blocks, with the quantifiers ranging over that model. Full Set Induction in transitive set models follows by well-foundedness. All these considerations take place internally in \(W\).
+
+Let \(\kappa=\omega_1^W\). This ordinal exists. For clarity, full Separation and bounded Collection give Mostowski collapse for well-founded extensional set relations. Local collapse functions on predecessor-closed subdomains agree on overlaps. At a minimal point not covered by any such function, bounded Collection gathers attempts for the predecessors, since the equations for a supplied attempt are bounded. Uniting the valid attempts and adjoining the point gives a contradiction. A last collection gives a global collapse. Apply this to well-orders of subsets of \(\omega\), a set by Power Set and Separation, and collect witnesses to their ordinal types to bound those types. Also, \(\kappa\) is regular, since the enumerations needed for any countable sequence of countable ordinals may be chosen in \(\mathcal P(\omega\times\kappa)\).
+
+In \(W\) form the set
+\[
+  D=\{\alpha<\kappa:g\in L_\alpha,\quad L_\alpha\models A\land G_k(g)\}.
+\]
+Here and below satisfaction of a list means satisfaction of its conjunction. The set \(D\) is unbounded. Moreover every real of \(W\) belongs to a countable \(L_\alpha\) for \(\alpha\in D\).
+
+To see both assertions fix a real \(r\) and \(\zeta<\kappa\). Take in \(W\) the hull under the least constructible Skolem functions for a fixed finite subformula-closed list including \(A,G_k\), with generators \(g,r\), all integers and all ordinals through \(\zeta\). Use the empty set as default when there is no witness. The range of term evaluation might initially be a class. Its presentation on a subset of \(\omega\) is a set by full Separation applied to equality and membership of term values, using finite evaluation tables and least representatives. The subformula argument gives agreement on the list, in particular extensionality. For a nonempty set of term indices, the class of their values has a membership-minimal element by full Set Induction in \(W\), so the presentation is well-founded there.
+
+Its collapse is \(L_\alpha\) for a countable \(\alpha\), since it satisfies \(A\) and its constructible levels are absolute. The collapse fixes \(g,r\) and all the ordinals through \(\zeta\). Thus \(\alpha\in D\) and \(\alpha>\zeta\), as required.
+
+\subsection{Reading one ordinal index}
+The following use of an index of earlier levels is related to the counting argument of Hamkins--Linetsky--Reitz \cite[proof of Theorem 8]{hlr}. Enumerate \(D\) increasingly as \((d_\nu:\nu<\kappa)\), possible by its unboundedness and regularity of \(\kappa\). Let
+\[
+   \xi=\OT\big(\{z:z<_L r\},<_L\big)
+\]
+where the coherent constructible order gives priority to the stage of first appearance. The preceding hull calculation shows that \(\xi<\kappa\), since the predecessors are in a countable level containing \(r\). Also \(r\in L_{\xi+1}\), since if \(r\) first appears at stage \(\eta+1\), every ordinal below \(\eta\) precedes it.
+
+Given \(j<2\), take the countable ordinals \(\rho=2\cdot\xi+j\) and \(\gamma=d_{\rho+1}\). Within \(L_\gamma\) recover its own \(G_k\)-real, which is \(g\). Among earlier levels satisfying \(A\) and recognizing this same real via \(G_k\) there is a largest, at \(d_\rho\). No test of countability within \(L_\gamma\) occurs in this search. The order type of the successful indices strictly below that largest one is \(\rho\). It exists there since the test on earlier levels with \(g\) supplied is a set satisfaction calculation, so bounded parts of the list are sets by \(\Delta_1\)-Separation. The use of a successor index is important.
+
+Division by \(2\) on the left recovers \(\xi,j\). Since \(\gamma>\rho\ge\xi\), the object of constructible index \(\xi\) exists and is the real \(r\). This describes fixed formulas for a sign and a real. Use mutually exclusive sign sentences \(\ell_j\), requiring the indicated decoding to be unique. In every such \(L_\gamma\), the true \(G_k\)-real is still \(g\), so each required member of \(U\) holds.
+
+\subsection{Internal enumeration}
+One more hull makes the diagram recoverable. This is the constructible case of the enumeration method in \cite[Lemma 25]{gm}. Take in \(L_\gamma\), from outside it, the hull generated by the numerals for the least-witness Skolem functions of a fixed finite subformula-closed list. Include \(A,G_k\), the formulas for the two signs and the real, their existence and uniqueness requirements, and the formula defining the constructible order. The two unique reals \(g\) and \(r\) belong to the hull and are fixed by collapse. Its transitive collapse satisfies the same requirements and the same \(U\) sentences.
+
+The Skolem functions are computed correctly in this collapse. A witness chosen by the original function belongs to the hull, and agreement on the matrix and order rules out a smaller one in the hull. Nonexistence of witnesses is also preserved. Consequently evaluation of the fixed list of finite terms in the collapse enumerates its universe by one parameter-free formula. The calculation for any one term has a finite table. Neither the term list nor the enumeration formula depends on \(r,j\) or the finite fragment. Apply the labelling recipe of Section~\ref{sec:game} and form its diagram in \(W\). This gives Lemma~\ref{lem:play}(b) and proves Theorem~\ref{thm:main}(i).
+
+\begin{proof}[Proof of Theorem~\ref{thm:bz}]
+In the metatheory \(\ZFC\), take the least height \(\delta\) of a transitive set model \(M\) of \(\Z+\KP\). Such models exist. For instance \(H_{\beth_\omega}\) satisfies Power Set by the strong limit property, and full Separation. For bounded Collection, choose an infinite \(\lambda<\beth_\omega\) bounding the hereditary sizes of the parameters and the domain. Collapse elementary substructures of size \(\lambda\) containing the needed witnesses and fixing the transitive closures of the parameters and the domain pointwise. Bounded absoluteness gives witnesses of hereditary size at most \(\lambda\), so a collection of at most \(\lambda\) of them belongs to \(H_{\beth_\omega}\).
+
+Mathias's inner-model theorem \cite[Theorem 5.27]{mathias}, applied separately at every standard Separation level \(n\ge2\), gives \(L^M=L_\delta\models\Z+\KP+V=L\). By minimality, \(L_\delta\) contains no transitive model of \(\Z+\KP\), even without the countability requirement. Indeed a transitive model in it would have smaller height and satisfaction would be absolute. Apply (i) with the finitely many additional assertions in \(T_*\). Remark~\ref{rem:recursive} applies.
+\end{proof}
+
+\section{Using ranks and constructible strategies}\label{sec:ranks}
+Work in \(W\models\ZFC+U\). We do not require that its reals be ordinal definable. Use the fixed formula \(G_k(g)\) as before and let \(g\) be its unique real in \(W\). The set of true low sentences of \(W\) may itself be nonconstructible.
+
+\subsection{A definable real over a suitable rank}
+Take a finite list \(A\) true in \(W\) sufficient for the usual set operations, rank, existence of rank segments and their satisfaction relations, constructible levels, \(\exists!g\,G_k(g)\), and the computations below. Require that set well-orders have ordinal types, that each set embeds in an ordinal, and the fixed background used in Section~\ref{sec:enum}. Form the definable class
+\[
+       D=\{\alpha>\omega:g\in V_\alpha,\quad
+                    V_\alpha\models A\land G_k(g)\}.
+\]
+It is unbounded by reflection of finitely many formulas with the one parameter \(g\). We can enumerate \(D\) increasingly by the ordinals, with \(d_\nu\) its member of index \(\nu\).
+
+Fix a constructible real \(r\) of \(W\) and \(j<2\). Take its ordinal index \(\xi\) in the constructible order, put \(\rho=2\cdot\xi+j\), and consider \(V_\gamma\) with \(\gamma=d_{\rho+1}\). This rank has the same \(G_k\)-real. Its earlier rank segments and their satisfaction calculations are correct. Thus the calculation of Section~\ref{sec:level} with ranks in place of constructible levels recovers \(\rho\), by counting the successes strictly before the last earlier success. It then recovers \(j\) and the constructible real of index \(\xi\). Since \(\gamma>\xi\), the relevant constructible levels are available. Only this final search for the real uses \(L\).
+
+This gives fixed mutually exclusive sign sentences and a definition of a real. Apply Lemma~\ref{lem:enumeration} below with the finite list \(A\), the sign tests, and these two sentence schemes, where \(n\) ranges over numerals.
+\[
+       \text{the unique \(G_k\)-real contains \(n\)},\qquad
+       \text{the unique decoded real contains \(n\)}.
+\]
+Include existence and uniqueness of the decoded real. The resulting countable transitive model in \(W\) has the prescribed sign and exactly the two reals \(g,r\) in those roles. Its interpretation of \(G_k\) gives the required \(U\) sentences. For the bounded schemes of \(\KP\) one can explicitly put in \(A\) the uniform sentences for bounded Separation and Collection, using bounded truth with finite parameter assignments. Their computation is correct in a transitive set satisfying the fixed set satisfaction and transitive closure requirements. Full Set Induction follows from well-foundedness.
+
+Using the enumeration furnished by that lemma and our labelling recipe, we have proved, for each finite \(\Delta\subseteq\KP+U\), in \(W\),
+\begin{equation}\label{eq:w}
+   \forall r\in 2^\omega\cap L\quad
+     \exists E\in 2^\omega\ 
+     \big(D_{\Delta,j}(E)\land\chi(E)=r\big)
+             \qquad (j=0,1).
+\end{equation}
+Here and in the level argument, the occurrence of \(U\) in the metatheory only selects standard sentences. There is no need to form the set \(U\) inside \(W\).
+
+\subsection{Why all the games can be played in \(L\)}
+For fixed \(\Delta,j,r\), the existential assertion in \eqref{eq:w} is \(\Sigma^1_1(r)\). It is downward absolute to \(L\) for \(r\in L\). Indeed, if the tree on natural numbers for the assertion had no branch in \(L\), its ordinal rank in \(L\) would preclude a branch in \(W\). We transfer only the existence of a diagram satisfying the finite test. Well-foundedness of that diagram is absent from the test.
+
+Consequently both hypotheses of Lemma~\ref{lem:play} hold in \(L^W\) by finite Borel determinacy there. This proves (ii), independently of any theorem about HOD or forcing grounds. Although \(W\) may be ill-founded externally, the entire argument for absoluteness is in \(W\). All standard formulas used for the finite tests have the indicated interpretation on its integer domain.
+
+\subsection{A bound on the ambient fragment}
+For clarity, consider the following single assertion at fixed \(k\). There are specified sign, interpretation and isomorphism formulas (the fixed standard ones used here). For every internally finite list of axioms from \(\KP\) and sentences from the true \(k\)-theory, there are two countable structures satisfying the respective lists and signs, isomorphic to the respective interpretations of each other, with \eqref{eq:iso} defining the required round-trip maps. Express this using set satisfaction and the one fixed partial truth predicate. In this assertion one may hard-code the formulas instead of quantifying over them.
+
+The proof just given is a proof of this assertion in \(\ZFC\). For a variable finite list, the syntax recursion producing the arithmetical test and its tree is internal, and the Borel ranks of the games may vary. Finite-rank determinacy is available uniformly, or one may use full Borel determinacy here. The enumeration lemma is also a set construction in \(\ZFC\) for a fixed finite list with numeral instances. Only finitely many axioms of \(\ZFC\) are used in a proof of this one sentence.
+Include also the finite background for the compositional clauses for bounded truth, coding of tuples and set satisfaction. These clauses ensure correctness for each standard formula by external induction. Any model of this fragment and \(U\) therefore supplies the finite pairs used in the last paragraph of the proof of Lemma~\ref{lem:play}. This proves the finite-fragment version. In particular for some \(m=m(k)\), the same conclusion holds with
+\[
+       \KPC+\text{Power Set}+\Pi_m\text{-Separation}+\Pi_m\text{-Collection}
+\]
+in place of \(\ZFC\), by taking \(m\) large enough for those finitely many axioms.
+
+\section{Uniform enumeration with prescribed sentences}\label{sec:enum}
+
+This section gives a set-structure version of the minimal-rank construction of Glazer--Meadows \cite[Lemmas 30 and 39--45]{gm}. We use prenex queries to make the bound on the minimality tests explicit. The argument takes place in \(\Z+\KPC\).
+
+\begin{lemma}\label{lem:enumeration}
+Fix a finite list of formulas, allowing all numeral instances. For every transitive set \(P\) satisfying the fixed elementary background below there is a countable transitive set \(M\) agreeing with \(P\) on the listed sentences with numeral instances. A single parameter-free formula, depending on the list, gives in \(M\) a class surjection from its integers onto its universe.
+\end{lemma}
+
+The background includes Extensionality, Infinity, finite tuple formation, transitive closures, the elementary set and ordinal operations, existence of rank and of set satisfaction, and coding each pointed transitive set by a relation on an ordinal with a marked point. The last requirement follows by well-orderability with ordinal types. We may include Power Set and the fixed uniform bounded schemes from Section~\ref{sec:ranks}. All we use of the background has a fixed finite expression true in the universe. Include these expressions in the list. We use the auxiliary symbol \(R(u,v)\) for \(\rank(u)<\rank(v)\), with its defining equivalence also included in the list. The language contains fixed numeral symbols \(\underline n\) for \(n\in\omega\). Include the assertions identifying zero and the successive numerals. These are instances of a fixed list with numerals.
+
+\begin{proof}
+Choose \(d\) so large that the listed sentences and their negations are expressible in at most \(d\) alternating blocks in ordinary prenex logic with quantifier-free matrices, counting all quantifiers. Increase \(d\) for the fixed coding formulas used below. In this proof only, use \(\Sigma_i,\Pi_i\) for those ordinary prenex classes, starting existentially and universally, respectively. The quantifier-free class is level zero. Empty blocks and padding with dummy variables are allowed.
+
+\paragraph{Decisions at fixed ranks.}
+Use a separate sequence of fresh constants \(c_0,c_1,\ldots\). At a stage we have introduced a finite initial tuple \(\bar c\) and specified a finite conjunction \(D(\bar c)\) of \(\Pi_{d-1}\) formulas and a vector of ordinal ranks \(\bar a\). The invariant is that there is in \(P\) a tuple \(\bar z\) of ranks \(\bar a\) satisfying \(D(\bar z)\). Start with empty data.
+
+Schedule all queries
+\[
+             \exists\bar y\,\varphi(\bar c,\bar y),
+                     \qquad\varphi\in\Pi_{d-1},
+\]
+with parameters from the introduced constants and any of the numerals. Use a fixed recursive fair schedule. For example use a recursive list with each query repeated infinitely often, skipping a query with a still unavailable parameter. Include infinitely many repetitions of \(\exists y\,(y=y)\) so that all constants are eventually introduced. The test for a positive answer is
+\begin{equation}\label{eq:yes}
+ P\models\exists\bar z,\bar y\
+  \big(D(\bar z)\land\rank(\bar z)=\bar a\land\varphi(\bar z,\bar y)\big),
+\end{equation}
+where the rank vector is taken coordinatewise. In the positive case choose the least possible vector of ranks of \(\bar y\) in lexicographic order. Append fresh constants \(\bar b\) for that block, extend the rank assignment by that vector, and conjoin \(\varphi(\bar c,\bar b)\) to \(D\). In the negative case record the decision and leave the constraints unchanged.
+
+All later realizations respect each decision on the earlier constants. In particular, a negative answer rules out witnesses for \emph{all} earlier tuples of the specified ranks meeting the constraints. Any choice of realizations for finite stages therefore gives eventual truth values for each \(\Sigma_d\) formula, and by negation for each \(\Pi_d\) formula, with named arguments. Truth of each quantifier-free statement is decided by the same procedure.
+
+\paragraph{The structure.}
+Use eventual equality to form the quotient of the constants, and eventual membership and \(R\) for its relations. Each numeral has a representative since \(\exists y\,(y=\underline n)\) is asked. Every finite list of atomic decisions is simultaneously realized, so equality is a congruence. An induction on the number of quantifier blocks shows that satisfaction in the quotient agrees with the eventual decisions. At an existential block a positive answer comes with representatives for all witnesses. Conversely, if the matrix holds of a tuple of representatives, its eventual truth rules out a negative answer. Universal blocks follow by negation. Parameter-free queries with only numerals have their actual truth values in \(P\), since they are independent of the tuple realizing the constraints.
+
+To formalize this argument in the weak ambient theory, each finite history exists by induction, and the diagram on integer indices is a set by Separation. The possible ranks are bounded by the height of \(P\), since \(P\) computes its own elements' ranks correctly. Use Separation on the product of that bound with the integer indices for the assigned ranks. This also shows that no unbounded Collection is required.
+
+The quotient is extensional, and the assigned ordinal of each representative strictly increases along membership and agrees on equal representatives. Thus the quotient is well-founded and collapses to a transitive set \(M\), which satisfies our list. In particular the numeral symbols are correct, and \(R\) measures rank in \(M\). The assigned ranks in the original construction may have decreased upon passage to \(M\). Write \(u_i\) for the value of \(c_i\) in \(M\).
+
+
+\paragraph{Reconstructing the decisions.}
+Run the same syntactic procedure over \(M\), using its own ranks. We show by induction on the stages that it introduces the same constants with the same decisions and assigns to \(c_i\) the rank of \(u_i\) in \(M\). The point here is that the minimality tests are preserved by the truth argument just given.
+
+For a negative step the original realizations eventually satisfy
+\[
+ \forall\bar z,\bar y\
+ \neg\big(D(\bar z)\land \bar z\equiv_R\bar c
+                       \land\varphi(\bar z,\bar y)\big).
+\]
+Here \(\equiv_R\) denotes coordinatewise equality of ranks. For a positive step with new tuple \(\bar b\) the corresponding formula is
+\[
+ \forall\bar z,\bar y\
+ \neg\big(D(\bar z)\land \bar z\equiv_R\bar c
+  \land\varphi(\bar z,\bar y)\land\bar y<_{R,\mathrm{lex}}\bar b\big).
+\]
+Both are \(\Pi_d\), since the rank comparisons are quantifier-free in the expanded language and \(D,\varphi\) are \(\Pi_{d-1}\). Hence they hold in \(M\). A negative answer remains forced by the first formula. For a positive answer the actual tuple of values in \(M\) realizes the constraint, and the second formula gives exactly the minimality needed there.
+
+This reconstruction is definable over \(M\) by a single formula. For a finite stage supply the finite history, checking the successive tests by partial satisfaction at the fixed bound, with \(R\) interpreted by its definition. Each required finite history exists there. This yields the diagram decisions and rank assignments as classes. We still have to identify the values of the constants themselves.
+
+
+\paragraph{Recovering elements.}
+If the diagram says that \(c_i\) is an ordinal, its reconstructed rank is \(u_i\). Thus ordinal labels have actual values in a parameter-free definition over \(M\). A label for a relation on an ordinal \(\theta\) can now be matched with the unique \(E\subseteq\theta^2\) in \(M\) whose membership test agrees on every pair of ordinal labels with the reconstructed diagram. Existence is witnessed by the actual value of that label. Agreement on the labels is enough since every element of \(M\) has a label.
+
+For each \(c_i\) look in the diagram for a pointed extensional relation on an ordinal, with a collapse whose marked value is \(c_i\). Such labels exist by taking a labelled copy of the transitive closure of \(\{u_i\}\). Match the ordinal, the relation and the mark to actual values as above, and require the proposed value to be the root of a collapse of that relation. All the diagram queries here are fixed formulas, included within our original choice of \(d\). The real collapse map in \(M\) provides existence, and uniqueness of collapse gives exactly \(u_i\), independent of the presentation. This defines \(i\mapsto u_i\) over \(M\) without parameters. The argument never uses Separation in \(M\) to collect the reconstructed diagram.
+\end{proof}
+
+\section{A common weakening of the ambient hypotheses}\label{sec:good}
+
+The indexing device admits a version needing neither \(V=L\) nor the existence of all rank segments in the auxiliary universe. This proves Theorem~\ref{thm:main}(iii). Work in
+\[
+                     W\models\Z+\KPC+U.
+\]
+Use the same \(k,G_k,g\) as in Section~\ref{sec:level}. Fix a finite true list \(A\), containing the elementary background of Lemma~\ref{lem:enumeration}, Power Set, existence of a unique \(G_k\)-real, the constructible hierarchy with its coherent order, ordinal types for well-orders, and the collapse and rank theorems for well-founded set relations. For collapse require extensionality. For ranks the recursion assigning the supremum of the successors of all predecessor ranks uses the same local-attempt proof as for collapse in Section~\ref{sec:level}. These statements hold in \(W\). None of them asserts that the entire cumulative hierarchy exists.
+
+Call \(P\) \emph{good} relative to \(g\) if it is a transitive set containing \(g\) as an element and
+\[
+                         P\models A\land G_k(g).
+\]
+This is a bounded test in \(P,g\), by literal relativization of a fixed finite conjunction. We use this boundedness with \(g\) supplied as an argument even though the definition of \(g\) within a good model may be complex.
+
+\begin{lemma}\label{lem:contain}
+Every real \(s\) belongs to a countable good set.
+\end{lemma}
+\begin{proof}
+We spell out the finite-diagram argument because Choice for sets does not by itself select Skolem functions for the universe. Use constants for \(g,s\) and the integers, and a list of fresh constants. Fix a finite subformula-closed list in the connectives \(\neg,\wedge,\exists\) containing \(A,G_k\), equality, membership, the numeral conditions and the assertion that the distinguished reals are subsets of \(\omega\).
+
+Maintain finitely many signed instances on constants and the prescribed ordinal ranks of all fresh constants so far introduced. Require simultaneous realizability in the universe, fixing the distinguished constants. This is a first-order test. One quantifies over a finite assignment and uses a disjunction over the fixed list of formulas to check each entry. In a fixed fair order decide every instance whose constants are available, choosing the positive sign when it is consistent with this test. Otherwise choose the negative sign. At a positive existential decision introduce a new witness constant, add the positive matrix and assign the least rank allowing simultaneous realization. The preceding positive answer guarantees such a rank. The witnessing assignment may change completely at the next step.
+
+The rules determine each finite history by Set Induction. Use Separation on the indices to get the equality and membership diagrams, and pass to least representatives. Every finite part has a simultaneous realization. Thus the diagram respects equality, and induction on the fixed list, using the supplied witnesses for existential decisions, proves agreement with all signed instances. In particular the quotient is extensional.
+
+The assigned ranks increase strictly along membership. To see that the diagram is well-founded in \(W\), take a nonempty set of labels and bound the search for its least assigned rank by the rank at one of its labels. Separation suffices. We have not collected the ranks into a set. Collapse the diagram. The numeral constants collapse to the integers, and \(s,g\) are fixed since the decisions give their actual bits and both constants denote subsets of \(\omega\). The collapse has the required properties.
+\end{proof}
+
+\subsection{The rank of a good set}
+For good \(P\) put
+\[
+           h_g(P)=\sup\{h_g(Q)+1:Q\in P,\ Q\text{ good relative to }g\}.
+\]
+This is the rank of \(P\) in membership restricted to the good elements of \(P\cup\{P\}\). By transitivity it is independent of any larger good set in which it is computed. More precisely, in a good set containing \(P\) the domain of the calculation is correct by boundedness, and the computed ranks agree by uniqueness. We have
+\(h_g(P)\leq\Ord\cap P\), since for any transitive \(Q\in P\) the ordinal \(\Ord\cap Q\) belongs to \(P\) by bounded Separation.
+
+\begin{lemma}
+Every countable ordinal \(\nu\) occurs as \(h_g(P)\) for a countable good \(P\).
+\end{lemma}
+\begin{proof}
+Induct on \(\nu\). For each \(\mu<\nu\) there is a real coding a countable good set of rank \(\mu\) by a well-founded extensional relation with a marked point. Use Separation on \(\nu\times\mathcal P(\omega)\) and Choice to select such codes simultaneously. A single real \(s\) lists them, using countability of \(\nu\), with a dummy real when \(\nu=0\).
+
+Take a countable good \(P\) containing \(s\) by Lemma~\ref{lem:contain}. All the individual codes are in \(P\). Each relation is well-founded in \(P\) since it is well-founded in \(W\), and its collapse in \(P\) is an actual collapse in \(W\). Thus \(P\) has good members of ranks cofinal in the required sense, giving \(h_g(P)\ge\nu\). If the least rank of a countable good set at least \(\nu\) exceeded \(\nu\), a witnessing set would have a good member of rank at least \(\nu\). This member is again countable by transitivity, a contradiction. The least rank search can be bounded by the rank of the set just constructed.
+\end{proof}
+
+By Mathias \cite[Theorem 5.27]{mathias}, \(L^W\) satisfies \(\Z+\KP+V=L\), as in Section~\ref{sec:level}. For every constructible real \(r\) its constructible index \(\xi\) is countable there by the hull argument of that section, hence countable in \(W\). Choose a countable good set \(P\) with
+\[
+                         h_g(P)=2\cdot\xi+j+1 .
+\]
+In \(P\) recover \(g\) as its unique \(G_k\)-real. The greatest \(h_g(Q)\) of a good member \(Q\) is \(2\cdot\xi+j\), by the successor rank and the absoluteness just proved. This first-order description in \(P\) makes no use of its own rank as an element. It recovers \(\xi,j\), and hence \(r\) since \(\Ord\cap P>\xi\). The levels through \(L_{\xi+1}\) and the coherent constructible order are correct there.
+
+Take these as the sign and real decoding formulas in Section~\ref{sec:ranks}. Apply Lemma~\ref{lem:enumeration} to \(P\), including the numeral instances for both reals. This proves \eqref{eq:w} once more. The argument transferring the existence of a diagram to \(L^W\) still applies. In this setting if a tree on integers has no branch in \(L^W\), the strict extension relation on it is well-founded there, since from any nonempty set of nodes with no terminal element one could recursively pick least extensions. Its ordinal rank in \(L^W\) is a rank in \(W\) as well. Finite Borel determinacy in \(L^W\) and Lemma~\ref{lem:play} finish the proof.
+
+\subsection{A finite bound on Separation}
+For this last proof we can again isolate a single assertion provable without \(U\), now in \(\Z+\KPC\). At fixed \(k\) it says that for every \(n\) there is a pair of diagrams with the prescribed signs, interpretations and return maps, satisfying the fixed background, the first \(n\) Set Induction axioms and the correct first \(n\) bits of the \(G_k\)-real. Include the fixed partial satisfaction clauses and uniform bounded schemes in the background. Assert that each diagram has its own unique \(G_k\)-real and test its first \(n\) bits against those of the ambient \(g\).
+
+Here are the uniformity details.
+\begin{itemize}
+\item The transitive structures used to prove \eqref{eq:w} satisfy every internal instance of Set Induction by well-foundedness and set satisfaction. The enumeration lemma preserves all bits in question. Finite histories, prenex syntax and the satisfaction tables for set structures are available by the fixed elementary background.
+\item The prefix of \(g\) is a finite string and so belongs to \(L^W\). Existence of a diagram for each real \(r\) with the finite requirements is analytic uniformly in \(r,n\) and that string. One existential real codes the diagram together with a satisfaction table for the indicated formulas over its integer domain. The recursion clauses are arithmetical. Use this table only to transfer existence to \(L^W\).
+\item The game in \(L^W\) still tests the actual finite formulas on the diagram. Induction on formula codes gives finite-rank Borel codes by countable unions over the integer domain and complements. For example, the nodes are finite syntax paths with integer assignments, with clopen tests for atomic statements. The rank can grow with \(n\). Martin's finite-rank theorem \cite[Theorem 2.3.7(a) and Corollary 2.3.9]{martin} applies uniformly. The finite iterations of power set are available by induction on their length. Only fixed instances of the inner-model theorem are needed for this one proof.
+\end{itemize}
+Consequently some fixed finite fragment of \(\Z+\KPC\) proves the assertion. Include the fixed partial truth clauses also in that fragment. For a model of this fragment with \(U\), take by compactness an elementary extension with an integer above every standard numeral. Apply the assertion at this integer. Every standard axiom of \(\KP\) and every standard member of \(U\) holds in the corresponding external structures, by the same satisfaction argument as in Section~\ref{sec:game}. Thus for some \(m=m(k)\)
+\[
+ \Con\big(\KPC+\text{Power Set}+\Sigma_m\text{-Separation}+U\big)
+          \ \Longrightarrow\quad \KP+U\text{ is not tight}.
+\]
+Only bounded Collection is assumed on the left. The statement leaves open the case in which \(U\) is consistent with the weak theory under test but conflicts with the extra Separation used in the proof.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{enayat}
+A. Enayat, \href{https://arxiv.org/abs/1702.07093}{\emph{Variations on a Visserian theme}}, Definition 2.1.
+\bibitem{gm}
+E. Glazer and T. Meadows, \href{https://arxiv.org/abs/2610.41862}{\emph{Loose inductive set theories}}, 2026, especially Lemmas 25 and 30 and \S4.
+\bibitem{hlr}
+J. D. Hamkins, D. Linetsky, and J. Reitz,
+\href{https://arxiv.org/abs/1105.4597}{\emph{Pointwise definable models of set theory}}, Theorems 8 and 9.
+\bibitem{martin}
+D. A. Martin, \href{https://www.math.ucla.edu/~dam/D.A._Martin_Determinacy_of_Infinitely_Long_Games.pdf\#page=97}{\emph{Determinacy of infinitely long games}}, \S2.3, p.~96.
+\bibitem{mathias}
+A. R. D. Mathias, \href{https://doi.org/10.1016/S0168-0072(00)00031-2}{\emph{The strength of Mac Lane set theory}}, Annals of Pure and Applied Logic 110 (2001), 107--234. See especially \S\S3 and 5.
+\end{thebibliography}
+\endgroup
+
+\end{document}

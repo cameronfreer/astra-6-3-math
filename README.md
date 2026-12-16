@@ -1,0 +1,24 @@
+# Astra 6.3 mathematics
+
+Each project contains a manuscript and its verification record. The research guides below trace the arguments through their working notes and revisions. **Start with the tagged paper for the current theorem and its hypotheses.** The notes also preserve abandoned approaches, provisional claims and earlier errors.
+
+## Cumulative research handoffs
+
+These supplements accompany the existing releases under the [research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md#publish-the-cumulative-research-handoff). The original tags and release inventories are unchanged. Each guide identifies the available source material, edits and missing history. A reconstruction describes what the surviving evidence supports. The research archive does not confer a new mathematical review.
+
+This update covers **8 of 18 projects**, including 11 release tags. More handoffs are being prepared.
+
+| Paper | Research | Materials | Releases covered |
+| --- | --- | --- | --- |
+| [Baire category and dependent choice](baire-dc/) | [Research guide](research/baire-dc/RESEARCH.md) | Originals and linked copies | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/baire-dc-v1.0.0/baire-dc) |
+| [Countable covers of the reals](countable-covers/) | [Research guide](research/countable-covers/RESEARCH.md) | Original notes and guide | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/countable-covers-v1.0.0/countable-covers) |
+| [Non-tightness of Kelley–Morse theory](km-nontightness/) | [Research guide](research/km-nontightness/RESEARCH.md) | Originals and one edited note | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/km-nontightness-v1.0.0/km-nontightness) |
+| [Tightness and Power Set over Kripke–Platek theory](kp-power-set/) | [Research guide](research/kp-power-set/RESEARCH.md) | Originals and one edited note | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/kp-power-set-v1.0.0/kp-power-set), [v1.0.1](https://github.com/elliotglazer/astra-6-3-math/tree/kp-power-set-v1.0.1/kp-power-set) |
+| [Dependent choice and Reinhardt embeddings](reinhardt-dc/) | [Research guide](research/reinhardt-dc/RESEARCH.md) | Original notes and guide | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/reinhardt-dc-v1.0.0/reinhardt-dc) |
+| [Solovay analysis](solovay-analysis/) | [Research guide](research/solovay-analysis/RESEARCH.md) | Original notes and guide | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/solovay-analysis-v1.0.0/solovay-analysis) |
+| [Free ultrafilters and finite-type conservativity](ultrafilter-thresholds/) | [Research guide](research/ultrafilter-thresholds/RESEARCH.md) | Original notes and guide | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/ultrafilter-thresholds-v1.0.0/ultrafilter-thresholds), [v1.1.0](https://github.com/elliotglazer/astra-6-3-math/tree/ultrafilter-thresholds-v1.1.0/ultrafilter-thresholds) |
+| [Zermelo set theory with ranks](zermelo-ranks/) | [Research guide](research/zermelo-ranks/RESEARCH.md) | Originals and two edited notes | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/zermelo-ranks-v1.0.0/zermelo-ranks), [v1.0.1](https://github.com/elliotglazer/astra-6-3-math/tree/zermelo-ranks-v1.0.1/zermelo-ranks) |
+
+## Checking the archive
+
+[Release revisions](research/RELEASES.tsv) pins each covered tag to its original commit. The [SHA-256 manifest](research/SHA256SUMS) covers the index, release table, guides and accompanying files. From the repository root, run `sha256sum -c research/SHA256SUMS` on a checkout with Git line endings preserved. For the original proof checks, use the instructions in the corresponding tagged project.

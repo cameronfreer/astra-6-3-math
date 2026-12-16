@@ -1,0 +1,1012 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in,headheight=14pt]{geometry}
+\usepackage{amssymb,mathtools,microtype,enumitem}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\setlist[enumerate]{leftmargin=2.1em,label=\textup{(\roman*)},topsep=5pt,itemsep=3pt}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ZR}{\mathsf{ZR}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\forces}{\Vdash}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbf F_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\symd}{\mathbin{\triangle}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\htree}{\operatorname{ht}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\St}{\operatorname{Stab}}
+\newcommand{\bh}[1]{\overline{#1}}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\bval}[1]{\lVert #1\rVert}
+\newcommand{\Ttwo}{\mathsf T_2}
+\newcommand{\Etwo}{\mathsf E_2}
+\newcommand{\Code}{\operatorname{Code}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KW}{\mathsf{KW}}
+\title[Bi-interpretability at the first limit of finite types]{Bi-interpretability at the first limit of finite types}
+\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+Let $\Ttwo$ be Zermelo set theory without Choice, with ranks and the assertion that every set belongs to $V_{\omega+n}$ for some natural number $n$. We show that $\Ttwo$ has distinct recursively axiomatizable bi-interpretable extensions. Any two mutually interpretable $\omega$-standard models of $\Ttwo$ are isomorphic. To obtain the counterexample we construct, for arbitrarily large $N$, two transitive approximations satisfying Separation through quantifier depth $N-2$. The same parameter-free formulas give the interpretations and the return maps in every sufficiently large approximation. We also construct transitive bi-interpretable models of Zermelo set theory with ranks which disagree on a sentence and have the least possible height, $\omega\cdot3$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $\ZR$ for Zermelo set theory with Infinity, Foundation, full Separation and the axiom of ranks, omitting Choice. We use the formulation
+\[
+                  \forall x\ \exists\alpha\in\Ord\ (x\in V_\alpha).
+\]
+An occurrence of $V_\alpha$ requires a set giving the cumulative hierarchy through $\alpha$, starting at the empty set and taking power sets at successors and unions at limits. Put
+\[
+ \Etwo\ \equiv\ \forall x\ \exists n\in\omega\ (x\in V_{\omega+n}),
+ \qquad \Ttwo=\ZR+\Etwo .
+\]
+This is the meaning of $V=V_{\omega+\omega}$ throughout. In particular $\Etwo$ does not assert the existence of the ordinal $\omega+\omega$ as a set.
+
+A theory is \emph{tight} if no two distinct extensions in its language are bi-interpretable. Freire and Hamkins \cite[\S9]{FH} showed that Zermelo set theory is not tight. Glazer \cite{Glazer} proved solidity of $\ZR$ with Choice and raised the problem without Choice, singling out the case of $\Etwo$ and nonstandard natural numbers.
+
+\begin{maintheorem}\label{main}
+The theory $\Ttwo$ has distinct recursively axiomatizable bi-interpretable extensions. There are countable models witnessing this with opposite answers to one parameter-free sentence asserting the existence of a choice function for a sequence of pairs.
+\end{maintheorem}
+
+\begin{maintheorem}\label{trans}
+Any two mutually interpretable $\omega$-standard models of $\Ttwo$ are isomorphic. If $M$ and $N$ are distinct mutually interpretable transitive models of $\ZR$, both have height at least $\omega\cdot3$. There are countable transitive bi-interpretable models of $\ZR$ of exactly this height which disagree on a sentence.
+\end{maintheorem}
+
+The interpretations in the constructions use no parameters. Definable equivalence relations on the interpreting domains are allowed. The lower bound also permits parameters and arbitrary fixed finite dimensions. We work in $\ZFC$ in the metatheory. The last section gives the additional failure of every internally finite Kinna--Wagner bound in both models.
+
+\subsection{The lower bound}
+An $\omega$-standard model of $\Ttwo$ is well-founded. Indeed its finite ranks are the true finite ranks up to the unique collapse, its $V_\omega$ is their union, and every member of the universe lies a standard finite number of power-set steps above this union. Extensionality therefore gives a transitive collapse.
+
+Suppose that a transitive $M\models\ZR$ interprets a transitive $N\models\ZR$. For each \emph{standard} $n$ there is a formula over $M$ matching interpreted representatives of $V_{\omega+n}^N$ to their actual values in $V_{\omega+n}^M$. For the base, match a hereditarily finite set by a finite table of representatives of it and its descendants. At each entry require that the interpreted predecessors be precisely the listed representatives of the members, up to interpreted equality. These finite tables exist, and finite induction proves correctness. If $\psi_n(v,z)$ is the matching formula, the value of an interpreted $u$ at the next level is
+\[
+       \{z\in V_{\omega+n}^M:
+                 \exists v\ (v\mathrel{\mathsf E}u\ \wedge\ \psi_n(v,z))\},
+\]
+where $\mathsf E$ denotes interpreted membership. This set exists by Separation. The indicated ranks exist in either transitive model by Infinity, ranks and closure under successors. Applying the argument in both directions gives equality at every standard $n$. This proves the first assertion of Theorem~\ref{trans}.
+
+To exclude unequal heights, suppose $N$ has height $\omega\cdot2$ and $M$ is taller. Then $N=V_{\omega\cdot2}^M\in M$. The domain $D$ of representatives for the interpretation of $M$ in $N$, and its membership relation $\mathsf E$, are sets in $M$ by relativization to $N$. Externally there is a surjection $f:D\to M$ with
+\[
+                  f(u)=\{f(v):v\mathrel{\mathsf E}u\}.
+\]
+This works with duplicate representatives. In $M$ take a transitive rank $B$ containing $\Pow^M(D)$ as an element. Take the union $g$ of all partial maps from $D$ to $B$ satisfying this recursion on predecessor-closed domains. The maps form a set by Power Set and Separation. Each agrees with $f$ on its domain by external well-foundedness, so their union satisfies the same recursion.
+
+External induction on the rank of $f(u)$ gives $u\in\dom g$ whenever $f(u)\in B$. Indeed all predecessors are already in the domain, and adjoining $(u,f(u))$ to $g$ gives a permitted partial map in $M$. Thus every subset of $D$ in $M$ occurs in the range of $g$, contradicting Separation applied to $\{u\in\dom g:u\notin g(u)\}$. Since the height must be a limit above $\omega$, this proves the lower bound.
+
+\subsection{The approximations}
+The preceding comparison uses one new formula at each power-set step. We shall exploit the absence of a uniform bound on these formulas. For each ordinary $N\geq3$ we construct a pair of transitive structures of height $\omega\cdot2$ satisfying $\Etwo$ and the axioms of $\ZR$ with Separation restricted to formulas of quantifier depth at most $N-2$. For all sufficiently large $N$ the same formulas give a bi-interpretation and the same sentence distinguishes the two structures. Compactness then gives Theorem~\ref{main}. A second choice of tree heights, denoted by $N=0$, gives full Separation directly at height $\omega\cdot3$.
+
+Countably many trees carry a pair of halves at each node. One structure has a simultaneous choice at the roots and the other lacks one. A point of an internal product $B_s$ is represented on the other side by a pair in $B_s\times C_s$ modulo simultaneous translation, where $C_s$ is a comparison space. The two translations cancel on returning. Comparisons of the children of a single node may have unbounded rank. This allows the interpretation of each point separately even though a set of representatives for the whole domain need not exist.
+
+We code relations on individual binary functions by branches through trees. A second family of trees codes a relation concerning an entire sequence of choices. The actual products on both families are introduced together at low rank. Comparisons appear at later stages. The key to the finite approximations is that an action on one stage can be extended to any larger finite stage at the cost of a single unit of remaining tree height. This yields Separation for every prescribed finite depth. The definition of the return maps uses only a fixed finite number of Separation instances even when the tree heights increase.
+
+\section{The products and the two choice problems}\label{sec:algebra}
+
+\subsection{Conventions}
+A torsor for an abelian group $H$ is a nonempty set with a free transitive $H$-action. For points $b,b'$ write $b'-b$ for the unique translation carrying $b$ to $b'$. An origin identifies a torsor with its group. We use origins to describe names in the ground universe. There is no predicate naming them in a model.
+
+In $L$ let $K=2^\omega$ with pointwise addition in $\F$, and fix the constructibly least nonprincipal ultrafilter $\cU$ on $\omega$. Write
+\[
+       \eps(v)=\lim_{\cU}v(j),\qquad v\in K.
+\]
+We call this homomorphism onto $\F$ parity and use $\one$ for the constant one vector. Any finite assignment of bits extends to a vector of either parity by taking a constant value elsewhere. Our symmetric models will have precisely the constructible reals, so $K$ and $\cU$ have the indicated properties there. In full forcing extensions we apply $\eps$ only to ground vectors.
+
+Whenever a torsor $B$ has a specified homomorphism of its translation group onto $\F$, write $Y$ for its quotient by the kernel and $\bh b$ for the image of $b$. Elements of $Y$ are called halves of $B$. A bit or vector assigned to a point means its coordinate relative to the specified external origin. In particular the parity of a point means the bit labeling its half. Intrinsically one can compute the parity of a difference.
+
+\subsection{The ordinary trees}
+Fix $N=0$ or $N\geq3$. For $m,n\geq1$ put
+\[
+        (u_m,\ell_n)=
+        \begin{cases}
+            (m,n)&\text{if }N=0,\\
+            (N,N)&\text{if }N\geq3.
+        \end{cases}
+\]
+For $m\geq1$ use a separate copy of $\omega^{\leq u_m}$, with root $t_m$. Write $s(j)$ for the $j$th child of $s$. Height will mean remaining distance to a leaf. At a leaf $\ell$, $B_\ell$ will be an orbit of a binary function under a group of changes with a fixed homomorphism onto $\F$, as in Section~\ref{sec:forcing}. For a nonleaf $s$ put
+\begin{equation}\label{product}
+              B_s=\prod_{j<\omega}Y_{s(j)},\qquad
+              Y_s=B_s/\ker\eps .
+\end{equation}
+The action of $K$ adds its $j$th bit to the $j$th entry. The origin at a nonleaf is the tuple of the origin halves of its children. When this tuple exists and there are no new reals, the whole product is a single $K$-orbit. We shall verify existence for every individual tuple. For every $s$, write $b_{s,0}$ for the origin. In particular
+\[
+             b_{s,0}(j)=\bh{b_{s(j),0}}.
+\]
+Our separating sentence $\Phi$ says that the sequence $(Y_{t_m})_{m\geq 1}$ has a choice function. The trees and all operations in this definition will be specified without parameters. We use $T_m$ for a tag pair below and $\cT_x$ for a coding tree in Section~\ref{sec:coding}.
+
+\subsection{The auxiliary trees}
+At each ordinary nonleaf $s$ we shall have a comparison $K$-torsor $C_s$. Fix a root $t=t_m$. At $m$ we also have a separate unordered pair $T_m$ of tags. There will be a specified bijection $\iota_m$ between the halves of $C_t$ and $T_m$ preserving the external bits. For each $A\in T_m$ and each $n\geq1$ there is an unordered pair $D_{m,A,n}$. Use $a$ for the external bit of $A$ and $d$ for the external bit of an element of $D_{m,A,n}$. These pairs themselves will be quotients of orbits of binary functions. In particular their elements can be specified by raw representatives, as defined in Section~\ref{sec:forcing}.
+
+For each element of $D_{m,A,n}$ take a tree of height $\ell_n+u_m$. There are $\ell_n$ levels of countable branching followed at every node of depth $\ell_n$ by a copy of the ordinary tree at $t$. Call a node of depth less than $\ell_n$ a padding node. Use $\gamma$ for a position, suppressing $m,A,n$ when there is no ambiguity. Both trees have the same positions. We call these trees the auxiliary pair. Write $B_{\gamma,d},Y_{\gamma,d}$ for their spaces. At a leaf, $B_{\gamma,d}$ is an orbit of binary functions with a specified parity on the translations. At a nonleaf use \eqref{product} and its origin convention.
+
+For leaves over the same ordinary leaf $\ell$, prescribe a map
+\begin{equation}\label{tensorleaf}
+          Y_{\gamma,0}\times Y_{\gamma,1}\longrightarrow Y_\ell
+\end{equation}
+which is addition of the two bits in the external coordinates. We shall code its graph symmetrically in the two arguments. Call this map the sum of the halves. It induces the following further sums.
+\begin{enumerate}
+\item In a copy over $s$, the sum of two points of the products is a point of $B_s$, by taking the sum of the halves in each entry. Its half gives a sum with values in $Y_s$.
+\item At a padding node the entrywise sum of two points is a sequence in $Y_t$. Its $\cU$-limit gives a sum with values in $Y_t$.
+\end{enumerate}
+In both cases the sum on halves is well-defined, since changing the representatives by two vectors of parity zero does not affect the result. The induced maps on halves are addition of bits, by induction. These definitions use no ordering of the pair.
+
+\begin{definition}\label{def:P}
+For $b\in B_t$ and $A\in T_m$, let $P(m,b,A)$ assert that there is a function $F$ assigning to each $n\geq1$ a function on $D_{m,A,n}$ which chooses one top half of the corresponding auxiliary tree at each element of the pair. Require that the two halves have sum $\bh b$ at every $n$.
+\end{definition}
+
+In model $M_\theta$, for $\theta\in\{0,1\}$, we will obtain
+\begin{equation}\label{eq:P}
+             P(m,b,A)\quad\Longleftrightarrow\quad
+             \text{the bit of }\bh b\text{ is }\theta a,
+             \qquad a=\text{the bit of }A .
+\end{equation}
+The same formula is used in both models. In particular $P$ in $M_0$ distinguishes the origin half at every ordinary root. In $M_1$ it connects the root half to a tag. Its definition requires just one set $F$ for the entire sequence of pairs.
+
+\subsection{Comparison relations}
+At an auxiliary nonleaf there is a comparison torsor $C_{\gamma,d}$ for each member of the pair. Comparisons at leaves are taken to be zero. Use $u_s$ and $v_{\gamma,d}$ for the external vectors of variable comparison points. The specified relations on the comparisons are given by the following equations.
+\begin{align}
+ u_s(j)&=\eps u_{s(j)},&
+ v_{\gamma,d}(j)&=\eps v_{\gamma(j),d},                     \label{eq:edge}\\
+ v_{\gamma,0}+v_{\gamma,1}&=u_s &&\text{in a copy over }s, \label{eq:copy}\\
+ v_{\gamma,0}+v_{\gamma,1}&=a\one &&\text{in padding},    \label{eq:pad}\\
+ \eps v_{\varnothing,d}&=da &&\text{at the top}.          \label{eq:R}
+\end{align}
+At an edge ending at a leaf the right side in \eqref{eq:edge} is zero. The equations describe \emph{relations on points}, so, for example, \eqref{eq:edge} may hold or fail at a given pair. Denote the unary relation in \eqref{eq:R}, with its indices understood, by $R$. For a given entry of a choice function, a comparison point satisfying $R$ supplies the correction $da$ needed to pass from \eqref{eq:P} in one model to \eqref{eq:P} in the other. There is no need for a set of all those comparison points.
+
+\section{Coding relations by trees}\label{sec:coding}
+
+We give the coding argument in some detail because the indices of the trees will be new sets of ordinals. The tree at a given index must be recoverable using that index alone, together with constructible data. A simultaneous construction in the whole extension, with an arbitrary well-order of its indices, would not suffice.
+
+\begin{lemma}\label{lem:trees}
+Work in $L$. Let $\PP$ be a set forcing and let $\eta$ be an ordinal. Take a regular uncountable successor cardinal $\nu$ greater than $|\eta|,|\PP|$ and the number of nice $\PP$-names for subsets of $\eta$. Put $\chi=\nu^+$. There is a prescription in $L$ which in any $\PP$-extension assigns to every $x\subseteq\eta$ a normal binary splitting tree $\cT_x\in L[x]$ of height $\chi$, with the following properties.
+\begin{enumerate}
+\item Its levels have size at most $\nu$. Two nodes on the same level differ on fewer than $\nu$ positions as computed in $L[x]$. The level is closed under all changes on such sets of positions in $L[x]$.
+\item Every synchronized product on a nonempty finite list of distinct indices is $\chi$-Suslin in the extension.
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+Use Jensen's $\diamondsuit(S)$ in $L$, where
+$S=\{\delta<\chi:\cf(\delta)=\nu\}$ \cite{Jensen}.
+For this instance one can recursively choose at every $\delta\in S$ the constructibly least pair of a subset of $\delta$ and a club in $\delta$ witnessing failure of guessing by the earlier sequence, if such a pair exists. Use its first component as the guess, and use the empty set if there is no such pair. If the construction failed at $\chi$, take the least counterexample at $\chi$ and collapse an elementary substructure of a sufficiently large $L_\zeta$ containing the data, with intersection with $\chi$ an ordinal $\delta\in S$. Before imposing the cofinality requirement, the possible intersections contain a club by closure under the Skolem functions. Intersect that club with the stationary set $S$. The collapse is an initial segment of $L$. The collapsed pair is least there, and also in $L$ since earlier candidates in the constructible order are present and the test on each pair is absolute. The club of the counterexample contains $\delta$, contradicting its choice.
+
+In every intermediate $L[x]$ the cardinals $\nu,\chi$ and regularity at both are preserved, and $\nu^{<\nu}=\nu$. Indeed in the full extension a function of length less than $\nu$ into $\nu$ has bounded range, and names for such functions can be coded by subsets of ground sets of size less than $\nu$. Use GCH in $L$ and the smallness of $\PP$. The same calculation inside $L[x]$ follows by the intermediate model theorem, or from the outer bound and Choice in $L[x]$ together with preservation of $\chi$. Cofinalities of ordinals below $\chi$ which were $\nu$ remain $\nu$.
+
+Build rules for levels by recursion on height. At a successor give every node both immediate successors. At a limit of cofinality less than $\nu$ admit all branches in $L[x]$ through the levels so far. At a level $\delta\in S$ use one branch and all of its modifications on fewer than $\nu$ positions in $L[x]$. At a limit of smaller cofinality, two branches differ on a union of fewer than $\nu$ sets of size less than $\nu$ along a cofinal sequence. Each branch is determined by its restrictions along that sequence. This gives coherence by regularity and the size bound by $\nu^{<\nu}=\nu$. At a special level these conclusions follow directly from the modification rule. They give normality, since a branch at a special level can be changed on a small initial-segment difference to extend any earlier node. At limits the requisite branches can be built by following a cofinal sequence, using closure at the intermediate limits. It remains to specify the branches at the special levels.
+
+At $\delta\in S$ read the guess as a condition $p$, a finite tuple of index names $\dot x_i$ forced by $p$ to be distinct, and a name $\dot A$ forced by $p$ to be a maximal antichain of the synchronized product below $\delta$. A node is named by its level and an index in the $L[\dot x_i]$-least surjection from $\nu$ onto that level, with repetitions allowed. If the guess is unsuitable, use any canonical rule producing a branch. Include in the coding of guesses the tag of the tuple of names.
+
+Given a suitable guess, carry out a construction of length $\nu$ in $L$. At each step there is a rule assigning to each input $x$ a candidate node of a common height below $\delta$, extending the earlier candidates for that input. Arrange that the heights are cofinal in $\delta$. At intermediate limits take unions. Schedule all pairs consisting of a condition $q\leq p$ and names $\dot u_i$ forced by $q$ to be members of $([\delta]^{<\nu})^{L[\dot x_i]}$. There are at most $\nu$ possibilities up to equivalence below the specified condition. Indeed, after strengthening if necessary to bound the lengths of enumerations, each small set is covered by a ground set of size less than $\nu$ by smallness of the forcing. The union of the covers over a maximal antichain still has size less than $\nu$. Use nice names inside these covers.
+
+For the scheduled pair extend the candidates canonically to a height above all positions in the modifications, using the covers. On the named tuple, flip the positions $\dot u_i$, extend the resulting tuple to meet $\dot A$, and undo the flips. More precisely, maximality gives a compatible member and one takes a common extension in the product. The resulting nodes after undoing the flips lie individually in the appropriate $L[\dot x_i]$. Strengthen $q$ to $q'$ specifying their common height and their finitely many ordinal indices. Strengthen further to distinguish the $\dot x_i$ by disjoint cylinders, each determined by finitely many ground bit tests. The new rule, on the $i$th cylinder, uses the indicated index in $L[x]$ if it gives a valid extension of the current candidate there, and otherwise uses a canonical extension to the same height. Use a canonical extension elsewhere. Under $q'$ the intended choices have been made on all the named inputs. This step uses only a finite table of ordinal indices and cylinders in the rule to be evaluated. In particular no other generic input is needed when evaluating it at $x$.
+
+At the end take the union of the candidates. The list of instructions is in $L$, and evaluation of the list belongs to $L[x]$. The scheduling proves by density below $p$ that every tuple on the new product level extends a member of $\dot A$. Here we use the scheduling for \emph{all} allowed modifications of the final branches.
+
+Finally suppose $p$ forces maximality of an antichain in a completed product. Code membership by the conditions forcing membership at the specified levels and enumeration indices. On a ground club of $\delta<\chi$ the restriction of the code gives the restriction of the antichain to levels below $\delta$. On a further ground club $p$ forces this restriction to be maximal in the restricted product. Indeed for each tuple of indices take a bound on the height of a compatible witness in the antichain by smallness of the forcing. Close under these bounds, taking the supremum over at most $\nu$ tuples at a level. Include the pairing maps for coding and decoding finite tuples in the same closure. Diamond gives a stage as above which bounds the antichain. This proves the chain condition. A cofinal branch would give an antichain of size $\chi$ by splitting off the branch at each level.
+\end{proof}
+
+\begin{lemma}\label{lem:mark}
+In the extension of Lemma~\ref{lem:trees}, let $I$ be a family of at most $\nu$ indices, and force with the finite-support product of $\cT_x$ for $x\in I$, ordered by extension.
+\begin{enumerate}
+\item Each finite subproduct is $<\chi$-distributive. The entire product is $\chi$-cc, and adds no branch through $\cT_y$ for an index $y\notin I$ from the preceding extension.
+\item At a used index $x$, the branches in the product extension are precisely the generic branch and its translates by sets in $([\chi]^{<\nu})^{L[x]}$.
+\item A name for a subset of a set of size $<\chi$ in the preceding extension, fixed by all coordinate flips outside some finite set of indices, has its value in that preceding extension. This holds locally below a condition if its finite support is added to the specified indices.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In a finite subproduct use the dense synchronized tree. For fewer than $\chi$ maximal antichains take one height above all of them. Every node there meets them all. The whole product has only $\nu$ possible finite supports, so an antichain of size $\chi$ would give one in a finite product. This applies also on adjoining one unused index. Consequently the unused tree remains $\chi$-cc, which by splitting precludes a branch.
+
+On a used tree compare any two branches. Below every height the set of disagreements has order type less than $\nu$ by coherence. If the disagreements were unbounded, their first $\nu$ members would be bounded by regularity of $\chi$, a contradiction. At a level above the disagreements the two nodes belong to $L[x]$, giving the desired difference there. The argument uses the ordinal bound on the order type, so it is unaffected by any change to smaller cardinals in the full product.
+
+For (iii), two conditions compatible on the finite set can be made compatible on the remaining coordinates by flipping the differences of their nodes on the common domains. Thus two opposite decisions about membership of an old element have incompatible restrictions. The subset is read from the finite subproduct and is old by distributivity.
+\end{proof}
+
+\section{The forcing and the comparison spaces}\label{sec:forcing}
+
+\subsection{Stages and raw coordinates}
+List in order type $\omega$ all ordinary nonleaves $s$ and all auxiliary nonleaf positions $(m,n,\gamma)$. An auxiliary position includes both values of $a$ and both values of $d$. Require parents to precede children, $t_m$ to precede the auxiliary positions at $m$, and $s$ to precede any auxiliary position in a copy over $s$. The transitive set of prerequisites for any one position is finite. Thus one may take the first available item in a fixed recursive enumeration at each step.
+
+Work in $L$. At stage zero and at each later step use a regular successor cardinal $\mu=\mu_i$ in $L$ and the full product on the new coordinates of
+\[
+                         \Fn^L_{<\mu}(\mu,2).
+\]
+The product has at most countably many factors. Conditions in one factor are binary partial functions of size less than $\mu$ in $L$, ordered by extension. We call the corresponding binary generic functions \emph{raw functions}. Each stage will also have a product of trees used to mark relations on these functions.
+
+Write $W_\mu=([\mu]^{<\mu})^L$, with symmetric difference as addition. The space at a new raw coordinate with function $z$ is initially the orbit
+\[
+                        Z_z=\{z+w:w\in W_\mu\}.
+\]
+Here and below adding a set means changing the bits at its members. The orbits of different coordinates at the same stage are disjoint, by density for each proposed ground difference. Fix in $L$ homomorphisms of $W_\mu$ onto $K$ and onto $\F$, each realizing each value on singletons arbitrarily high in $\mu$. Prescribe values on the independent singleton vectors, using $\mu>|K|$, and extend a basis. A quotient of $Z_z$ by the first kernel gives a $K$-torsor, and a quotient by the second gives a pair. Their origins are the images of $z$.
+
+At stage zero use the fixed countable product on $\omega$, with $\mu_0=\aleph_2^L$. Enumerate the following coordinates by $\omega$ in a fixed arithmetic manner for the chosen $N$.
+\begin{enumerate}
+\item Give every ordinary leaf its own raw coordinate, with the second homomorphism as parity.
+\item Give each $T_m$ and each $D_{m,A,n}$ one coordinate, using the second quotient. Use both formal bits $a$ of $A$.
+\item Give every auxiliary leaf its own coordinate, with the second homomorphism as parity. Use all choices of $a,d$.
+\end{enumerate}
+This puts both forests, all tags and all the pairs in the first stage. The assignment of roles uses $N$, whereas the first raw forcing itself is independent of $N$.
+
+At stage $i+1$ carry out the next item of our list. An ordinary item creates one raw coordinate for $C_s$. An auxiliary item creates four coordinates for its comparison spaces. These coordinates use the first quotient.
+
+\subsection{Marking true tuples}
+At each stage after adding the raw functions, apply Lemma~\ref{lem:trees}. The forcing $\PP$ of that lemma is the small dense presentation of the preceding finite iteration including the present raw stage, before passing to any symmetric submodel. Use $\eta$ large enough to code the following data by subsets of $\eta$. A code consists of a role, the relevant integer or finite position indices, and a finite ordered tuple of raw functions or their translates, including ordinary leaf functions when required. Use a fixed constructible injection with decoding, for instance disjoint intervals for the arguments and a separate interval for their types and indices.
+
+The roles to be marked are as follows.
+\begin{enumerate}
+\item Mark membership of a representative in its prescribed raw orbit. Where the orbit is indexed by $A$ or by an element of $D_{m,A,n}$, include representatives of these indices as arguments.
+\item Mark the graph of $\iota_m$ on representatives at each ordinary root item.
+\item Mark the graph of \eqref{tensorleaf} on representatives and all instances of \eqref{eq:edge}--\eqref{eq:R} that hold, as soon as the last required space appears.
+\end{enumerate}
+Use every representative of a quotient element. In roles involving both elements of an unordered pair include both orders with the associated arguments permuted. A bit naming an external origin or an external side is never put in the tag. For example, the role of $R$ includes $m,n$, a representative of an element of $T_m$, one of an element of the associated $D$, and one of the corresponding top comparison point. It is marked just when the representatives lie in those fibers and \eqref{eq:R} holds. Orbit membership is a separate role from any further equations on points.
+
+Reserve also the constant inputs $x_k^*=\{k\}$ for $k<\omega$ at stage zero. Use two fixed header bits in every nonconstant code to keep them disjoint. Mark just $x_N^*$ among the constants. This slot has no raw arguments. The rule $x\mapsto \cT_x$ at stage zero is chosen before the assignment of roles, so it uses the same forcing and cardinals for every $N$. There is no reference to the true list of tuples in choosing the tree rules.
+
+A formal tuple uses ground coordinate indices and ground translations. Its truth as a tuple to be marked is a ground calculation with the displayed equations. Distinct such tuples with the same role and tags give distinct codes, by disjointness of orbits and freeness of translation. Remove syntactic duplicates. Write $\tau$ for a formal tuple with its role and $x_\tau$ for its actual code. There is thus a ground list of marked slots. Force with the finite-support product on this list of $\cT_{x_\tau}$. Call these factors the marker factors. Denote by $\PP_i$ the finite iteration through the marker product at stage $i$, using just the marked slots at every step.
+
+\subsection{Rank bounds and transported domains}
+Separate the intended height $\lambda$ from the bound $\Lambda$ on ground cardinalities. All beth numbers in this construction are computed in $L$. Put
+\[
+ \begin{array}{c|ccc}
+    & b & \lambda=\omega+b+\omega & \Lambda=\beth_{b+\omega}\\ \hline
+  N\geq3 &0&\omega\cdot2&\beth_\omega\\
+  N=0 &\omega&\omega\cdot3&\beth_{\omega\cdot2}.
+ \end{array}
+\]
+For $\xi<b+\omega$ put $D_\xi^*=V_{\omega+\xi}^L$. This has cardinality $\beth_\xi$ in $L$. Give it the constructibly least bijection with $\beth_\xi$ and the corresponding well-order. All ground choices of codes, bijections, actions and rules below use the least constructible choices with the stated properties. In the set structures a binary function on a cardinal $\beth_\xi$ is always presented on $D_\xi^*$. This applies to raw functions, marker branches and all their translates. Subsets of ordinals are transported in the same way. The forcing itself is described on ordinals in $L$.
+
+Take $\mu_i=\beth_{\xi_i}$ with $\xi_0=2$, and set
+\[
+ \eta_i=\mu_i^+,\quad \nu_i=(\eta_i^+)^+,\quad
+ \chi_i=\nu_i^+,\quad \rho_i=\chi_i^+ .
+\]
+For $i>0$ take the least successor index $\xi_i<b+\omega$ making $\mu_i$ greater than the hereditary sizes of the preceding forcing data, including the previous Boolean completions, action and coding tables, and the two sets of symmetric names constructed in Section~\ref{sec:pres}. Increase it also past the preceding $\rho_{i-1}$. The forcing up to and including the new raw product has a dense presentation of size at most $\mu_i$, by GCH in $L$. Thus on this presentation the number of nice names for subsets of $\eta_i$ is at most $\eta_i^+$, and the potential slots at this stage number at most $\mu_i$. These bounds suffice for Lemmas~\ref{lem:trees} and~\ref{lem:mark}.
+
+Use strictly increasing positive integers $d_i$ and let $\alpha_i=\omega+b+d_i$. For $N=0$ take $d_0=1000$, and for $N\geq3$ take $d_0=1000(N+1)$. Subsequently take the least $d_i>d_{i-1}$ with $\alpha_i>\omega+\xi_i+100$. Thus each transported domain at stage $i$, its order, and the individual functions, relations and tree codes used there have ranks below $\alpha_i$, with room for fixed finite products. For the first stage, each product level in Section~\ref{sec:algebra} costs at most twenty successor ranks with Kuratowski pairs. For example, a point is a subset of the product of $\omega$ and the union of the child pairs, and a half is a set of such points. Graphs of the induced sums cost at most a fixed further twenty ranks at the level. There are at most $2N$ levels for $N>0$. For $N=0$ each individual point has rank below $\omega\cdot2$. The families of all these points, the graphs and the sequences used in $P$ therefore fit below $\alpha_0$ in either case.
+
+The recursion on stages is simultaneous with that of the sets of names in Section~\ref{sec:pres}. The bounds there and the construction of small Boolean tables in Section~\ref{sec:pure} show that every step has hereditary size below $\Lambda$. No operation calls for all Boolean names through $\alpha_i$ over the full forcing at every stage.
+
+\subsection{A common forcing}
+At each stage also allow a larger list, with every tuple of the indicated arity and types drawn from the raw coordinates of the required stages, with arbitrary ground translates. Include inconsistent fiber assignments and false instances. Close each list under permutations of the raw coordinates within each new stage and translations of all coordinates. Include all the constant slots at stage zero. Keep the role and ground tag fixed. Thus a raw permutation or translation always gives a permutation of this larger list. Truth need be preserved only on the stages on which we explicitly require it.
+
+Let $\QQ$ be the following set forcing in $L$. Take the full product of the raw stages, starting at stage zero, then over these generics take the finite-support product of the marker factors on the larger lists at all stages. A convenient dense presentation uses ground raw conditions and a finite list of slots with ordinal procedures for nodes in $L[x_\tau]$. A procedure may simply be a level and an index in the enumeration of that level, using the root as fallback. Indeed, one can strengthen the raw condition to decide finitely many such codes. In particular, membership of a condition in the generic is read off from the raw functions and the marker branches. For a full raw product a ground condition contained in the given functions is compatible with every member of the generic, and so belongs to it.
+
+\begin{lemma}\label{lem:projection}
+Each $\PP_i$ is a complete subforcing of $\QQ$, and the corresponding projections commute. In the dense presentation the projection deletes higher raw coordinates and all marker coordinates outside the indicated marked list.
+\end{lemma}
+
+\begin{proof}
+The raw products project by restriction. Over their generics, the order and the underlying trees of each earlier marker product are unchanged on passing to further raw stages. A tree is computed in $L[x_\tau]$, and a condition uses only finitely many such trees. Therefore one can commute any later ground raw factor past an earlier marker product. Explicitly, in either order the conditions given by raw conditions and finite lists of earlier node codes are dense, with the same comparisons after strengthening the earlier raw part to decide the node tests. Given all raw functions, the marker products project by restriction of finite supports. This proves the assertions, including that any strengthening of a projected condition can be lifted to a strengthening of the original one.
+\end{proof}
+
+\subsection{Automorphisms}
+At each raw stage use a ground permutation of coordinates followed by a ground family of flips from $W_\mu$. For a transformation $g$ write $g\tau$ for the resulting formal tuple, including translations, so that on names $g\dot x_\tau=\dot x_{g\tau}$. A raw coordinate name goes to the permuted coordinate name with the specified bits changed. Formulas for images of names may be read modulo forced equality.
+
+At marker slots allow independent flips by rules evaluated in the individual $L[x]$. If $\dot l_\tau$ names the generic branch, put
+\begin{equation}\label{markeraction}
+      g\dot l_\tau=\dot l_{g\tau}+
+                        u_{g,\tau}(\dot x_{g\tau}).
+\end{equation}
+A rule for $u$ may take an ordinal index of a set in $L[x]$, using the empty set if it does not yield a member of $([\chi]^{<\nu})^{L[x]}$. Also allow the difference of two node procedures on their common domain, and finite sums of rules. Use the canonical enumeration in an initial segment of $L[x]$ containing all the small sets in question. For example, $(\chi^+)^L$ suffices as height, by condensation relative to $x$ and the size of the forcing preceding this marker product. One explicit indexing uses a pair $(\beta,\xi)$ with $\beta<(\chi^+)^L$ and $\xi<\chi$. Take entry $\xi$ of the $L[x]$-least surjection of $\chi$ onto $L_\beta[x]$ when available. For nonempty levels such a surjection exists and has hereditary size at most $\chi$ in $L[x]$, so is available below the same successor bound. The pair can be coded below $(\chi^+)^L$ by a fixed ground pairing. These are set-sized collections of rules. One may quotient by forced equality at each slot. All masks in a given $L[x]$ are available in this way, with no dependency on another marker branch.
+
+These operations act on the Boolean completions, since on raw names they carry each tree to the tree with the new input, and given those inputs the shifts are tree automorphisms. They are closed under composition and inverses by \eqref{markeraction}. To retain a dense presentation under the operations, allow node codes followed by the indicated flip procedures. Throughout, a ground family of operations is used, including when the family is infinite. On $\PP_i$ require that marked slots be permuted among themselves. Further restrictions are imposed in Section~\ref{sec:support}.
+
+\begin{lemma}[Compatibility]\label{lem:compat}
+Fix permutations of the new raw coordinates, and prescribe the projections of the flips under the homomorphism in use at each coordinate. With these prescriptions the image of one ground raw condition can be made compatible with any second one. At a marker slot where two node procedures are compared on the same input, one can make them compatible by a flip rule.
+\end{lemma}
+
+\begin{proof}
+On the overlap of two raw conditions use their difference after reindexing. Correct its projection by a singleton outside both domains, or by no change when unnecessary. The choices can be made simultaneously in $L$. For markers use the difference on the common domain, as a rule on the common input. This works for every possible value of the input. For procedures already followed by flips, take the corresponding sum of differences restricted to the shorter height. We include these restrictions among the elementary rules. The correction does not require that the actual input be decided.
+\end{proof}
+
+In particular, if some raw coordinates and some marker branches must be fixed, the argument still applies on the other coordinates as long as the inputs of the protected markers are fixed and the conditions already agree on the protected overlaps. A useful instance compares two images of a single condition. When the actions on an earlier stage agree, a specified change in the permutations or projected shifts at higher stages can be realized so that the two images are compatible. Correct the higher raw overlaps, then the marker overlaps in the common image slots. This also works for $\QQ$.
+
+\section{The two systems of supports}\label{sec:support}
+
+\subsection{Projected actions}
+Fix $\theta\in\{0,1\}$. At a finite stage $i$ call a comparison visible if its item has been performed. All ordinary and auxiliary leaves, all tags and all $D$ pairs are present from stage zero. The ordinary leaf and tag coordinates stay in place. The group may translate their raw functions.
+
+For a transformation let $x_\ell$ be the bit induced on the halves of an ordinary leaf and $x_s\in K$ its vector at an ordinary nonleaf. Compute these vectors from the bottom up by
+\[
+           x_s(j)=\eps x_{s(j)}
+\]
+with $\eps$ the identity on bits. Write $p_m=\eps x_{t_m}$. Let $h_s$ be the projected flip at the visible comparison $C_s$, and let $e_m$ be the bit induced on $T_m$ at every root, visible or otherwise. Here a projected flip means the image of the raw flip under the homomorphism defining the quotient. We prescribe the raw permutations in a root block by
+\begin{equation}\label{eq:indices}
+             a\longmapsto a+e_m,\qquad
+             d\longmapsto d+\delta_{m,a,n},
+\end{equation}
+where $\delta_{m,a,n}$ is the projected bit of the flip on the raw coordinate of the indicated $D$. The first permutation moves the $D$ coordinates and their fibers. Both permutations act on the auxiliary leaves and on visible auxiliary comparisons. Ordinary comparison coordinates stay in place. All displacements are indexed by their \emph{source} coordinates.
+
+Use $q_{\gamma,d}$ for the bit shifts on auxiliary leaves and the recursively induced vector shifts on auxiliary nonleaves. On each pair of leaves over $\ell$ require
+\begin{equation}\label{eq:leafshift}
+                 q_{\gamma,0}+q_{\gamma,1}=x_\ell .
+\end{equation}
+It follows that $q_{\gamma,0}+q_{\gamma,1}$ is $x_s$ in a copy over $s$ and $p_m\one$ in padding. Use $k_{\gamma,d}$ for the projected flips on visible auxiliary comparisons.
+
+Let $G_{\theta,i}$ consist of the transformations with these permutations, \eqref{eq:leafshift}, and the following further restrictions. On each comparison edge already marked require
+\begin{equation}\label{eq:eshift}
+     h_s(j)=\eps h_{s(j)},\qquad
+     k_{\gamma,d}(j)=\eps k_{\gamma(j),d}
+\end{equation}
+as applicable, with zero on the right at leaves. At visible auxiliary comparisons require
+\begin{align}
+ k_{\gamma,0}+k_{\gamma,1}&=H_\gamma,\qquad
+ H_\gamma=
+ \begin{cases}
+    h_s &\text{in a copy over }s,\\
+    e_m\one &\text{in padding},
+ \end{cases}                                                  \label{eq:ksum}\\
+ \eps k_{\varnothing,d}&=d e_m+\delta_{m,a,n}(a+e_m)
+                 &&\text{at a visible top}.                    \label{eq:topshift}
+\end{align}
+Finally require
+\begin{equation}\label{eq:link}
+            p_m=\theta e_m\quad\text{for every }m,\qquad
+            \eps h_{t_m}=e_m\quad\text{at visible roots}.
+\end{equation}
+There is no restriction on marker flips. These are groups. Indeed \eqref{eq:eshift}--\eqref{eq:topshift} express exactly preservation of the comparison relations already marked. For the last equation the change in the required bit is
+$(d+\delta)(a+e_m)+da$. The permutations and \eqref{eq:leafshift} preserve the remaining marked roles. Equation \eqref{eq:link} is closed under composition and inversion as well. Thus all operations are defined on $\PP_i$, and their restrictions to earlier stages belong to the corresponding groups there.
+
+\subsection{Supports}
+It is convenient to specify the family of subgroups by names for geometric objects. All of these names can be made equivariant. For a binary generic or one of its translates use the Boolean membership values of its bits. For a half use the set of all translates of the indicated parity. For the origin of a product use the function name whose entries are the specified child halves, with the usual names for ordered pairs. Use the same construction for all ground translates, so a shift by $x_s$ sends the origin name to the translate name indexed by $x_s$. This is a syntactic description of the names. For clarity, the Boolean name for a binary function $z$ on $\beta$ uses, for every $\xi<\beta$ and $a<2$, the check name for $(\xi^*,a)$, where $\xi^*$ is the image of $\xi$ on the transported domain, with coefficient $\bval{z(\xi)=a}$. At a nonleaf use the names already constructed at its children. More explicitly the graph name for the point at $s$ with vector $v$ consists of the ordered-pair names for $j$ and the half at $s(j)$ of bit $v(j)$, each with coefficient one. The half at $s$ of bit $a$ consists of the point names with $\eps(v)=a$, again with coefficient one. Use the standard equivariant name for an ordered pair. Thus a permutation of the indexing set in a half merely permutes the entries of one set of names. A transformation fixing the indicated formal data fixes these names literally. Forced equality of two arbitrary names is not being substituted for membership in the stabilizer. We shall check below that the product names exhaust the actual products.
+
+For each $m$ and each $a$ also introduce the name $F^\theta_{m,a}$ for the function of Definition~\ref{def:P} given, in external labels, by
+\begin{equation}\label{eq:F}
+                  F^\theta_{m,a}(n,d)=\theta a d .
+\end{equation}
+The value at $n$ is a function on the actual pair, using the actual top halves. A translation of a whole such function by a real $w\in K$ adds $w(n-1)$ to both entries at $n\geq 1$.
+
+At each stage always fix the following finite family of origins.
+\begin{enumerate}
+\item All visible comparison raw functions, and the ordinary product and raw tag origins at all visible roots.
+\item All raw functions for $D$ at indices $m,a,n$ where an auxiliary comparison is visible, taking both values of $a$.
+\end{enumerate}
+In addition, allow any finite number of the following requirements.
+\begin{enumerate}
+\item Fix an ordinary product origin, an ordinary leaf function or a raw tag function.
+\item Fix a $D$ raw function, an auxiliary product origin or an auxiliary leaf raw function. For an auxiliary point also fix the associated $D$ raw function.
+\item Fix a whole $F^\theta_{m,a}$.
+\item Fix a marker branch and the finitely many raw functions used to specify its input.
+\end{enumerate}
+Whenever a support mentions any ordinary or auxiliary position in block $m$, a $D$ coordinate there, or a whole choice function in that block, include the raw tag origin at $m$. Close also under the requirements on the raw inputs of markers. Only finitely many tags are required by any one support.
+
+Fixing an origin of a product means zero projected vector, whereas fixing a raw function requires the slot to stay in place with zero raw flip. For a marker require the slot fixed and its rule forced to give the empty change. For $F^\theta_{m,a}$, given its fixed tag, the condition is
+\begin{equation}\label{eq:Fstab}
+      \eps q_{\varnothing,0}=\eps q_{\varnothing,1}
+                 =\theta a\delta_{m,a,n}\quad\text{for every } n.
+\end{equation}
+We may close a finite support under the other sides and indices, under ancestors and under the ordinary sources of auxiliary positions. This only enlarges the finite list. We can also add both $F^\theta_{m,a}$ for a block when either or any auxiliary point there is used.
+
+\begin{lemma}\label{lem:normal}
+The stabilizers of the indicated supports generate normal filters of subgroups on $G_{\theta,i}$. The indicated point and function names are hereditarily symmetric.
+\end{lemma}
+
+\begin{proof}
+Unions handle finite intersections. Translates in one raw or product space have the same stabilizer once the space is fixed. Under \eqref{eq:indices} the new space is among the allowed ones. At a marker, fixing its raw input and branch fixes every allowed translate of the branch, since the rule uses only that input. To check the functions, put $e=e_m$ and $\delta=\delta_{m,a,n}$. At the new position $d+\delta$ the difference between the image of $F^\theta_{m,a}$ and $F^\theta_{m,a+e}$ is
+\begin{equation}\label{eq:mask}
+       \theta a d+\eps q_{\varnothing,d}
+                      +\theta(a+e)(d+\delta).
+\end{equation}
+The sum of the expressions for the two values of $d$ is $p_m+\theta e=0$. Thus the difference is a common bit per $n$, giving a ground real, and the stabilizer is the same as for the function at the new index. This proves normality. For hereditary symmetry use induction on the point names just described. Each entry of a function has a support fixing its indices and the relevant point. The whole function has its own support by \eqref{eq:Fstab}. The two claims about supports need no common finite list for all the entries.
+\end{proof}
+
+Fix a $\QQ$-generic filter $G$ and put $G_i=G\res\PP_i$, using the projections. Write
+\[
+           W_{\theta,i}=\{\sigma^{G_i}:\sigma\text{ is hereditarily
+                     symmetric for }G_{\theta,i}\}.
+\]
+By the symmetric extension theorem \cite[Theorem~2.8]{Karagila}, each $W_{\theta,i}$ is a transitive model of $\ZF$ containing $L$ with all ordinals. A name is symmetric if fixed by some indicated stabilizer and hereditarily symmetric if this holds throughout the name. When a Boolean name is used, take the action on the Boolean algebra and recursively on its subnames.
+
+\begin{lemma}\label{lem:zero}
+The two initial symmetric models have no new reals. Both contain the ordinary products \eqref{product} with their asserted torsor structures. In $W_{0,0}$ the origin halves at the roots form a sequence. In $W_{1,0}$ there is no selector for the root halves.
+\end{lemma}
+
+\begin{proof}
+The initial raw product is $<\mu_0$-closed in $L$. After its generic is fixed, a supported name for a real is invariant under all individual flips of marker branches except on finitely many slots. Every allowed flip at one such slot is the evaluation of a ground rule by its ordinal index. Thus Lemma~\ref{lem:mark}(iii) puts the real in the raw extension and hence in $L$.
+
+Each raw function at an ordinary leaf and each of its allowed translates has a supported name. Induct up the ordinary trees. The origin at any one nonleaf belongs to the model by Lemma~\ref{lem:normal}. Every point of the product differs from this origin by a real, and all the reals are old. This proves the product description. The family of spaces exists by taking all the raw translates and then using recursion in $\ZF$.
+
+For $\theta=0$ the sequence of root origin halves has a name fixed by the whole group with supported entries. For $\theta=1$ suppose a supported name gives a selector below a condition. Take $m$ outside its finite support. Strengthen to decide the chosen bit at $m$ relative to the two named halves. Give all ordinary leaves there projected flip one, whence $p_m=1$. Give the tag projected flip $e_m=1$, exchange the two tag indices in the block, and use zero $D$ shifts. At each auxiliary leaf pair use projected flips $0,1$ in that order in the source coordinates. Thus \eqref{eq:leafshift} holds. There are no comparisons at this stage.
+
+Use the identity elsewhere on the raw coordinates. Within the block use Lemma~\ref{lem:compat} to make the deciding condition compatible with its image, correcting the raw overlaps before correcting their projections. This works even if the condition mentions every raw coordinate. Adjust the finitely many marker overlaps by the same lemma, leaving the protected markers unchanged since their inputs are fixed. This transformation fixes the support but interchanges the two halves at $m$, a contradiction.
+\end{proof}
+
+\section{Preservation of earlier ranks}\label{sec:pres}
+
+We give explicit details of preservation since a raw condition need not itself have a finite support. We always regard an earlier name as a name over a later forcing via the complete embeddings of Lemma~\ref{lem:projection}.
+
+\subsection{A simultaneous recursion}
+For each $\theta$ we construct a set $\cN_{\theta,i}$ of hereditarily symmetric $\PP_i$-names such that for every generic their values are exactly
+\[
+                  A_{\theta,i}=V_{\alpha_i}^{W_{\theta,i}} .
+\]
+Require invariance of the set of names under $G_{\theta,i}$ and hereditary size less than $\Lambda$ in $L$. The two sets of names through stage $i$ are used in the choice of $\mu_{i+1}$. Write $\BB_i$ for the Boolean completion of $\PP_i$.
+
+\begin{lemma}\label{lem:pools}
+At a given stage let $\cN$ be an invariant set of hereditarily symmetric names covering exactly a rank $V_\gamma$ of the symmetric model at every generic. Then
+\[
+        \cN\ \cup\ \{\sigma\in\Pow(\cN\times\BB_i):
+                                    \sigma\text{ is symmetric}\}
+\]
+has the corresponding property for $V_{\gamma+1}$. At a limit take unions along a cofinal sequence of levels.
+\end{lemma}
+
+\begin{proof}
+Invariance follows from normality. For a hereditarily symmetric name $\sigma$ use every $\tau\in\cN$ with coefficient $\bval{\tau\in\sigma}$. The new name is fixed by the stabilizer of $\sigma$, and its value agrees with that of $\sigma$ whenever the latter is a subset of the indicated rank. Conversely all the names displayed have values in the next rank. At a limit the assertion follows from the definition of the hierarchy.
+\end{proof}
+
+At stage zero start with the check names for the hereditarily finite sets, and apply Lemma~\ref{lem:pools} through $\alpha_0$. The initial forcing, its completion and all the initial action tables have size bounded by a finite-index beth number. The tree tables are treated in Section~\ref{sec:pure}. For $N>0$ only finitely many power sets are needed. For $N=0$ the union at $\omega\cdot2$ has hereditary size at most $\beth_\omega$ and only $d_0$ further power sets are needed. Thus the required bound holds. Suppose the construction has been carried out through $i$ and choose the forcing for $i+1$ as above.
+
+\begin{lemma}\label{lem:oldfull}
+Any subset of $A_{\theta,i}$ in $W_{\theta,i+1}$ belongs to the full preceding extension $L[G_i]$. Locally its name can be identified by ordinary forcing with a $\PP_i$-name.
+\end{lemma}
+
+\begin{proof}
+Write $A=A_{\theta,i}$ and $\cN=\cN_{\theta,i}$. In the preceding full extension there is a surjection $\cN\to A$ by evaluation. After adding the new raw product there are no new subsets of $\cN$. Indeed commute this ground product below $\PP_i$. In that order it is $<\mu_{i+1}$-closed in $L$ and adds no subsets of $\cN\times\PP_i$ on the dense presentation. This leaves unchanged every nice $\PP_i$-name needed for subsets of $\cN$. In the original order this proves the assertion, and hence the corresponding assertion for subsets of $A$.
+
+In the extension by the preceding forcing and the new raw product, the size of $A$ is below $\chi_{i+1}$ by the ground bound and the evaluation map. Evaluate a new supported name up to this point. Its remaining marker name is invariant under all individual marker flips outside finitely many protected slots, as in Lemma~\ref{lem:zero}. Intersect the name with $A$, using the old elements with their membership Boolean values. The same invariance holds. Lemma~\ref{lem:mark}(iii) puts the resulting subset in the extension before the marker product. It is therefore in the old full extension. Whenever the original value was a subset of $A$, equality with an old name for that value is forced by some condition in the given generic.
+\end{proof}
+
+\begin{lemma}\label{lem:lift}
+Given an allowed support at stage $i+1$, there is an allowed support at stage $i$ such that each $h\in G_{\theta,i}$ fixing the latter extends to a $g\in G_{\theta,i+1}$ fixing the former. Moreover, for any specified dense-presentation condition $p$ at stage $i+1$, $g$ can be chosen so that over every common refinement of $p\res i$ and $h(p\res i)$, the new parts of $p$ and $gp$ are compatible.
+\end{lemma}
+
+\begin{proof}
+Retain the old support requirements, including every old raw coordinate used by a protected new marker. Freeze the tag and ordinary root origin of the block of the new item, and both $D$ functions for any newly visible auxiliary item. All old comparisons are already fixed by the support convention. Thus we can prescribe zero for all new comparison shifts. The new edge and sum equations hold, as do the top equation and $\eps h_{t_m}=e_m$ at a newly visible root. A new protected raw coordinate may receive the identity action. No new actual tree positions are introduced.
+
+Apply Lemma~\ref{lem:compat} to the remaining new raw coordinates with these projections. The protected marker inputs are fixed, so one can leave the corresponding markers unchanged. Elsewhere on the new marker slots correct the overlaps of the images of $p$ by rules on the common inputs. These rules work over every common old refinement, proving the last assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:pres}
+Earlier symmetric names remain hereditarily symmetric, and
+\[
+               V_{\alpha_i}^{W_{\theta,i}}
+                  =V_{\alpha_i}^{W_{\theta,i+1}} .
+\]
+\end{proposition}
+
+\begin{proof}
+The restriction of a new transformation is an old one, and any old support can be included in a new support. This proves the assertion about earlier names recursively.
+
+For the reverse inclusion use induction on rank within $\alpha_i$. By induction all members of the given set belong to $A_{\theta,i}$, so Lemma~\ref{lem:oldfull} applies. Let $\sigma$ be a supported new name for the given element, and take a condition $p$ in the generic with
+$p\forces\sigma=\tau$ for an old full name $\tau$, by Lemma~\ref{lem:oldfull}. Take $p$ in the dense presentation. Put $p_0=p\res i$ and let $H$ be the old stabilizer supplied by Lemma~\ref{lem:lift}. We claim in the old forcing that
+\begin{equation}\label{eq:overlap}
+             p_0\wedge hp_0\forces \tau=h\tau\qquad(h\in H).
+\end{equation}
+Indeed over any common old refinement the two new pieces can be made compatible by choosing an extension of $h$ fixing $\sigma$. Their common extension forces both equalities with $\sigma$. As this is possible over every such refinement, completeness of the projection gives \eqref{eq:overlap}.
+
+Use the invariant old set $\cN_{\theta,i}$ of candidate names $\rho$. Assign to each $\rho$ the old Boolean coefficient
+\[
+                   \bigvee_{h\in H}
+                     \left(hp_0\wedge\bval{\rho\in h\tau}\right).
+\]
+This name is invariant under $H$ and hereditarily symmetric. At the original generic it gives exactly the desired element. The identity term includes every member by rank induction, and \eqref{eq:overlap} excludes every extra member. This constructs an old symmetric name even when $p$ itself has no allowed support.
+\end{proof}
+
+For the next set of names start with the lifts of $\cN_{\theta,i}$ and apply Lemma~\ref{lem:pools} over $\BB_{i+1}$ exactly $d_{i+1}-d_i$ times. Proposition~\ref{prop:pres} gives the starting rank at every generic. Invariance follows by restriction of the actions. The lift keeps the hereditary sizes below $\Lambda$, and finitely many power sets preserve this bound since $\Lambda$ is a strong limit in $L$. The finite forcing, its completion and its action tables also have hereditary size below $\Lambda$. They use finite products, sets of functions on sets of size below $\Lambda$, and the rule tables bounded in Section~\ref{sec:pure}. This completes the simultaneous recursion. It was essential to use the old symmetric rank in Lemma~\ref{lem:oldfull}. No bound on the size of the entire old full rank was needed.
+
+Define the two transitive sets in the common extension by
+\begin{equation}\label{eq:unions}
+             M_\theta=\bigcup_{i<\omega}V_{\alpha_i}^{W_{\theta,i}} .
+\end{equation}
+These sets have ordinary $\QQ$-names, by Lemma~\ref{lem:pools}. Their ranks below each $\alpha_i$ are the corresponding ranks in $W_{\theta,i}$. In particular they have ordinal height $\lambda$, all the same reals as $L$, and satisfy Extensionality, Empty Set, Pairing, Union, Infinity, Power Set and Foundation. For each ordinal below $\lambda$ the construction of the hierarchy through that ordinal is a set, by computing it in a sufficiently late finite stage and using preservation. Thus ranks hold. For $N>0$ the union satisfies $\Etwo$. The extent of Separation is determined in the next section.
+
+\begin{remark}\label{rem:product}
+In any $W_{\theta,i}$ with the relevant raw functions available, the ordinary and auxiliary products have the asserted descriptions. Use Lemma~\ref{lem:zero}, Proposition~\ref{prop:pres}, and the individual origin names from Lemma~\ref{lem:normal}, then induct on height using the absence of new reals. All auxiliary spaces over the actual tags and pair elements, and all their leaf sum relations, already form sets at the initial stage. Indeed the family of raw orbits with its actual indices has an invariant name by taking all translates at all indices. The leaf sum relations have invariant names by \eqref{eq:leafshift}. Recursion in the initial symmetric model gives the products and sums. The rank estimates of Section~\ref{sec:forcing} apply to this entire family and its possible choice functions.
+\end{remark}
+
+\section{Separation and quantifier depth}\label{sec:sep}
+
+Fix $\theta$ and use the ordinary forcing relation of $\QQ$ with the fixed name $\dot M_\theta$ from \eqref{eq:unions}. We compare two tuples of parameters inside this \emph{same} named set. A transformation of $\QQ$ need only respect our system through a specified finite stage.
+
+Write $g\res i\in G_{\theta,i}$ to mean that $g$ preserves the marked subforcing at stage $i$ and induces the indicated transformation there. For visible auxiliary comparisons write
+\[
+               k_{\gamma,d}=d H_\gamma+z_\gamma .
+\]
+By \eqref{eq:ksum} the vector $z_\gamma$ is independent of $d$ in this notation, with $m,a,n$ fixed. The $H_\gamma$ obey the edge equations. In particular the transition from padding to a copy uses $\eps h_{t_m}=e_m$. Hence $z_\gamma$ obeys the edge equations as well and its prescribed parity at the top is $\delta_{m,a,n}(a+e_m)$.
+
+\begin{definition}\label{def:depth}
+Use integers $r\geq0$, subject to $r+1<N$ when $N>0$. Call $g$ admissible at $(i,r)$ if $g\res i\in G_{\theta,i}$ and the following hold.
+\begin{enumerate}
+\item $e_m=0$ for $u_m\leq r+1$.
+\item If $s$ is visible, $s(j)$ is a nonleaf still invisible and $h_s(j)=1$, then $s(j)$ has height at least $r+1$.
+\item If $\gamma$ is visible, $\gamma(j)$ is a nonleaf still invisible and $z_\gamma(j)=1$, then $\gamma(j)$ has height at least $r+1$.
+\item If the auxiliary top of height $u_m+\ell_n$ is still invisible and $u_m+\ell_n\leq r+1$, then $\delta_{m,a,n}=0$.
+\end{enumerate}
+\end{definition}
+
+For each $i,r$ these conditions hold on a permitted stabilizer at stage $i$. Indeed all visible comparison functions are fixed, and we need only add the tags and $D$ functions in (i) and (iv). For $N=0$ only finitely many $m$ and pairs $(m,n)$ are involved. For $N>0$ these requirements are empty at the allowed depths, even though there are infinitely many replicas of each shape. Any transformation in this stabilizer extends to a transformation of $\QQ$ since all potential slots were included. No restrictions are imposed above $i$ in Definition~\ref{def:depth}.
+
+\begin{lemma}\label{lem:extend}
+Let $r>0$, let $g$ be admissible at $(i,r)$, and let $j\geq i$. For any dense-presentation condition $p$ of $\QQ$ there is a $g'$ admissible at $(j,r-1)$ which agrees with $g$ through stage $i$, including its unmarked slots, such that $g'p$ and $gp$ are compatible.
+\end{lemma}
+
+\begin{proof}
+Keep the whole action at stage zero, including the tag shifts and all $D$ swaps. Prescribe projections in the order of the new items through $j$.
+
+At a newly visible ordinary node take the parity required by its parent. At a newly visible root use the old $e_m$ for either value of $\theta$. For parity zero take the zero vector. For parity one take the vector which is zero at the finitely many children visible by $j$ and one elsewhere. A new node with parent also new thus receives parity zero. A node receiving parity one has height at least $r+1$, by (i) for a root and (ii) for an old parent. In particular it has no leaf children, and its still invisible children have height at least $r$. This proves the required new edge equations and (ii) at the smaller integer.
+
+At a new auxiliary comparison the $H_\gamma$ is now prescribed. Give $z_\gamma$ the incoming parity from its parent, or $\delta_{m,a,n}(a+e_m)$ at a top. Use the same zero or cofinite vector rule. If the incoming parity is one, the height is at least $r+1$, by (iii) for an old parent and (iv) for a top. As before a new parent gives parity zero at every newly visible child. Thus $k_{\gamma,d}=dH_\gamma+z_\gamma$ satisfies the equations and gives (iii) at $r-1$. Conditions (i) and (iv) at $r-1$ follow directly.
+
+Realize the permutations and projections with the overlap corrections of Lemma~\ref{lem:compat}, comparing with $gp$ on the new coordinates. Above $j$ there are no further constraints. On each common image marker slot beyond $i$, correct the two procedures as functions of the common input. This gives $g'$ as asserted.
+\end{proof}
+
+\begin{lemma}\label{lem:transport}
+Let $\varphi$ be a formula of quantifier depth at most $r$, and $\vec\sigma$ a tuple of hereditarily symmetric names from $\cN_{\theta,i}$ at stage $i$. If $g$ is admissible at $(i,r)$, then
+\[
+ p\forces_{\QQ}\dot M_\theta\models\varphi(\vec\sigma)
+ \quad\Longleftrightarrow\quad
+ gp\forces_{\QQ}\dot M_\theta\models\varphi(g\vec\sigma).
+\]
+\end{lemma}
+
+\begin{proof}
+Induct on the formula for all permitted $r$. The names on both sides are forced to be in the union, so atomic truth is ordinary equality and membership in the ambient forcing. The automorphism law proves the assertion in this case. Conjunction follows at once, and negation by considering all refinements.
+
+Suppose $p$ forces an existential assertion. Given a strengthening of $gp$, pull it back and strengthen further to a condition $q$ in the dense presentation forcing a witness by a particular symmetric name at a stage $j\geq i$. This is possible by the name of the union and Lemma~\ref{lem:pools}. Enlarge the stage if necessary to contain the previous names. A lift of a name at an earlier rank is still in the corresponding later name set. Apply Lemma~\ref{lem:extend} to $q$. By induction $g'q$ forces the matrix with the transformed witness and the old parameters $g\vec\sigma$. Compatibility with $gq$ proves density below $gp$.
+
+Conversely suppose $gp$ forces the existential assertion. Given $p'\leq p$, strengthen $gp'$ to a condition $q$ forcing a particular stage-$j$ witness. Take $q$ with $g^{-1}q$ in the dense presentation. Apply Lemma~\ref{lem:extend} to $g^{-1}q$. Let $v$ be a common strengthening of $q$ and $g'g^{-1}q$. The inverse image under $g'$ of the witness name is a stage-$j$ symmetric name. Apply the induction equivalence for $g'$ backwards to $v$. We get the matrix with this inverse image witness below $(g')^{-1}v\leq g^{-1}q\leq p'$. This proves the converse without any closure of the admissibility conditions under inverses.
+\end{proof}
+
+\begin{proposition}\label{prop:sep}
+For $N=0$ both $M_\theta$ satisfy full Separation. For $N\ge3$ they satisfy Separation for formulas of quantifier depth at most $N-2$, with arbitrary parameters.
+\end{proposition}
+
+\begin{proof}
+First observe that decisions in Lemma~\ref{lem:transport} descend to $\PP_i$. If two dense-presentation conditions have compatible marked restrictions through $i$, we can make them compatible by a transformation acting identically on $\PP_i$ and admissible at $(i,r)$ for every $r$. Indeed fix the earlier raw coordinates, correct the unmarked overlaps through $i$ by independent marker flips, and correct the later raw and marker overlaps by Lemma~\ref{lem:compat}. On the retained slots use a common refinement of the marked restrictions. Opposite decisions are therefore impossible by Lemma~\ref{lem:transport}. Equivalently, a condition forcing the assertion has a projection which already forces it in the full forcing. This last statement uses density of deciding conditions and the complete projection.
+
+Given a domain and parameters, choose names in a common stage $i$ as in the lemma. For each candidate $\rho$ in the stage-$i$ symmetric set of names through $\alpha_i$, use as coefficient the join in $\BB_i$ of restrictions of dense-presentation conditions forcing both membership in the domain and the defining formula in $\dot M_\theta$. By descent and the truth lemma this gives exactly the desired subset. Take $r$ to be the depth of the defining formula. Conjunction with the atomic membership condition does not increase that depth. Intersect the stabilizer from Definition~\ref{def:depth} with the stabilizers of the domain and parameters. By Lemma~\ref{lem:transport} the coefficients are equivariant under the resulting subgroup. Hence the name is symmetric and its subnames are hereditarily symmetric. Its value has rank at most the rank of the domain, and so is in the union.
+\end{proof}
+
+All assertions here can be proved uniformly for codes of formulas. In particular the induction in Lemma~\ref{lem:transport} uses the satisfaction relation for a set structure named in a set forcing, and Proposition~\ref{prop:sep} covers all codes at the stated depths. The depth counts each individual quantifier in the pure language after expansion of abbreviations.
+
+\section{Recovery in the pure language}\label{sec:pure}
+
+The ground cardinals used at later stages may exceed the entire height $\lambda$. We first bound the ground computations by hereditary size. We then give an interpretation in which these computations can be read.
+
+\subsection{Small tables in the ground}
+\begin{lemma}\label{lem:tables}
+The tree prescriptions and all the ground tests at each finite stage, including the Boolean forcing tests for the specified names, can be calculated in $L_\Lambda$. They can be verified there by a fixed formula with the stage and $N$ as arguments. The initial tree prescription is independent of $N$.
+\end{lemma}
+
+\begin{proof}
+In $L$ every set of hereditary size less than $\Lambda$ belongs to $L_\Lambda$ by condensation. Indeed take a hull containing its transitive closure pointwise, of infinite cardinality $\tau<\Lambda$. Its collapse has height below $\tau^+$. Consequently $L_\Lambda$ is correct about the ground power sets occurring in any one calculation on such a set, since $\Lambda$ is a strong limit. This includes the tests for cardinals and cofinalities below $\Lambda$. The sequence of guesses in Lemma~\ref{lem:trees} uses subsets of domains of size at most $\chi_i$ and can be computed there.
+
+Fix a stage and omit the subscript $i$. In the full extension before the new marker product, for any $x\subseteq\eta$, the ordinal $\rho=(\chi^+)^L$ is still the successor of $\chi$ in $L[x]$. The preceding forcing has size less than $\nu$. A member of $L[x]$ of hereditary size at most $\chi$ there belongs to $L_\rho[x]$. Use condensation relative to the predicate $x$ with a hull containing each ordinal below $\eta$ and the relevant transitive closure. The collapse fixes the predicate. Equivalently the collapse of the constructible hierarchy with that predicate is the corresponding initial hierarchy, by induction on the levels in the hull. This bound suffices for the individual trees, their level enumerations, the small masks and the enumeration procedures of Section~\ref{sec:forcing}.
+
+One must also bound the \emph{names} for the computations in these relative hierarchies. For each nice name $\dot x$ for a subset of $\eta$ use sets of formal terms
+\begin{align*}
+ I_0&=\varnothing,\qquad I_\delta=\bigcup_{\beta<\delta} I_\beta\quad(\delta\text{ limit}),\\
+ I_{\beta+1}&=I_\beta\cup
+      \{(\beta,\varphi,\vec t):\vec t\in I_\beta^{<\omega},\
+                     \varphi\text{ has the appropriate arity}\}.
+\end{align*}
+Assign a name to each new term by giving the name of $s\in I_\beta$ coefficient
+\[
+        \left\lVert (L_\beta[\dot x],\in,\dot x\cap L_\beta[\dot x])
+                          \models\varphi(s,\vec t)\right\rVert .
+\]
+Use Boolean equality and membership on the earlier names, and joins over $I_\beta$ for existential quantification. For the predicate test use membership in $\dot x$. If two terms have the same value at a generic then these tests agree there. Induction shows that the names enumerate each level, with repetitions allowed.
+
+The terms, names, their subnames and the satisfaction tables through $\rho$ have hereditary size at most $\rho$. Indeed there are at most $\rho$ terms and their names use only earlier names and the fixed algebra. This gives Boolean tables for the least enumerations and for each step in the recipes of Lemma~\ref{lem:trees}. In testing a guessed antichain one uses its prescribed indices for nodes and the previously constructed levels. All the forcing tests are therefore on specified sets. One can take all the relevant nice names and perform the construction through $\chi$ within the same hereditary bound. The remaining forcing and action tables at this stage use at most a fixed finite number of further power sets of sets of hereditary size below $\Lambda$. The symmetric names in Section~\ref{sec:pres} obey the separate bounds proved there. This verifies the simultaneous size claims without forming the full Boolean rank hierarchy through $\rho$.
+
+For each given finite stage the recursions and the Boolean relations they use can now be checked by asking for tables with their local recursion clauses. Each actual table exists in $L_\Lambda$. The checks are absolute there, including the tests of least constructible choices since all earlier candidates are present. The initial prescription uses only the raw forcing on $\omega$ at $\mu_0$ and its fixed cardinals, as required.
+\end{proof}
+
+\subsection{Well-founded diagrams}
+Work now with $M=M_\theta$. In the pure language of $M$ consider pointed well-founded extensional relations on wellorderable sets, supplied with a well-order of the domain. We can require every point to be below the distinguished point along a finite descending path, allowing a path of length zero. Use pointed isomorphism as equality and isomorphism to a subdiagram at an immediate predecessor of the point as membership, ignoring the supplied well-orders. Write $\HH$ for this interpretation. The following identifications are made externally.
+
+\begin{lemma}\label{lem:diagrams}
+The interpretation $\HH$ is isomorphic to a transitive structure of ordinal height $\Lambda$. It computes $L_\Lambda$ correctly by the constructible hierarchy recursion. If $x\subseteq\eta<\Lambda$ is in this structure, it likewise computes $L_\Lambda[x]$ correctly.
+\end{lemma}
+
+\begin{proof}
+Each finite list of sets from $M$ is in some common $W_{\theta,j}$, and we can increase $j$ to cover any fixed finite number of ranks above those sets. All subsets in that parent of any of the given domains belong to $M$. Thus well-foundedness in $M$ implies well-foundedness in the parent. Its collapse in the parent witnesses genuine well-foundedness in the common extension. Generated subdiagrams can be formed there and have bounded rank, so belong to $M$. For two given diagrams use the same parent to compute both collapses. If the pointed values agree, the unique isomorphism of the generated diagrams exists in the parent and belongs to $M$ by its rank bound. This proves the transitive identification, including the assertion about membership.
+
+Every well-order in $M$ belongs to such a parent. Its domain has size less than $\Lambda$ in the corresponding full extension $L[G_j]$, by the evaluation of $\cN_{\theta,j}$. The forcing for the finite stage has size below $\Lambda$ and preserves $\Lambda$ as a cardinal. Hence the order type is below $\Lambda$. This bounds also every ordinal obtained by a pointed collapse, by restricting a diagram to the predecessors representing its elements. Conversely every ordinal below $\Lambda$ can be represented by a constructible well-ordered diagram on a subset of some $D_\xi^*$ with $\xi<b+\omega$. Its actual rank is below $\lambda$. This argument uses cardinal preservation only in the individual finite-stage extensions.
+
+For $\beta<\Lambda$ the hierarchy through $L_\beta$, with its satisfaction tables, has constructible hereditary size less than $\Lambda$. These objects have constructible diagrams on some such $D_\xi^*$, so occur in $\HH$. The same argument works for the hierarchy relative to $x$. Indeed $x$ belongs to a parent by the collapse calculation. In that parent the hierarchy through $\beta$ with its tables in $L[x]$ has a wellorderable transitive closure of cardinality at most $|\omega+\eta+\beta|$ as computed in $L[x]$, by its definable term enumeration. A ground injection of $\omega+\eta+\beta$ into a sufficiently large $D_\xi^*$ suffices to transport the diagram in the parent. The transported relation is of rank less than $\lambda$ and belongs to a sufficiently late stage by lifting.
+
+The correctness of any proposed hierarchy follows by induction in the ambient universe. At a successor the satisfaction tables on the preceding set structure are correct by induction on formulas. All finite tuples needed here occur in $\HH$, by combining finitely many diagrams in a common parent on a wellorderable disjoint union and collapsing duplicates there. Equivalently one can code the transitive closure of the tuple using the finitely many well-ordered domains. At limits one checks the union clause. Thus these fixed first-order table tests recognize exactly the stated hierarchies. Their existence has been proved separately at each ordinal. We do not require a set comprising the entire hierarchy.
+\end{proof}
+
+\begin{lemma}\label{lem:ground}
+There is a uniform parameter-free test relating the value of a diagram to an actual set of $M$. Every $u\in L_\Lambda$ has a canonical constructible code $\Code(u)$ in $M$, uniformly recognizable using $\HH$. The codes of all members of any one set in $L_\Lambda$ have ranks bounded below $\lambda$.
+\end{lemma}
+
+\begin{proof}
+Ask for the graph of a map on the diagram satisfying the collapse recursion and taking the distinguished point to the proposed value. Whenever the answer is positive externally and the proposed value is in $M$, this graph exists in a common parent and has rank at most a fixed finite amount above the ranks of the domain and that value. It therefore belongs to $M$. Conversely any such graph is correct by well-foundedness.
+
+In the copy of $L_\Lambda$ in $\HH$, choose the constructibly least pointed diagram for $u$ on a subset of the first feasible $D_\xi^*$, with its ground ordering. One can search all $\xi$ there for which the indicated hierarchy and order exist. A feasible $\xi<b+\omega$ exists by the hereditary size bound. The chosen diagram itself is a low-rank ground set. Use the preceding test to realize this \emph{diagram} as an actual set in $M$. This is $\Code(u)$. For the members of a single ground set in $L_\Lambda$ one domain suffices to bound all the least indices, proving the uniform rank bound.
+
+In particular the procedure does not need $N$ to decide where to stop the constructible hierarchy. The initial cardinals, tree rules and transported orders are recovered first. Once $N$ is known, Lemma~\ref{lem:tables} supplies the finite-stage ground data in these codes, including the tests of equality and membership forced between specified names.
+\end{proof}
+
+\subsection{Reading the markers}
+\begin{lemma}\label{lem:read}
+The integer $N$, the raw orbits with their actual indices, the maps $\iota_m$, and the relations of Section~\ref{sec:algebra} other than $P$ are recovered by fixed parameter-free formulas in both structures.
+\end{lemma}
+
+\begin{proof}
+For a stage $i$ use the well-ordered domains of Section~\ref{sec:forcing}. A transported subset of a prescribed ground ordinal can be read in $\HH$ as a set of ordinals. Indeed in a parent containing that subset the ground bijection produces the ordinal version and the diagram of the version has a low-rank presentation. To test the correspondence one may use the bijection in $\HH$ and the collapse test of Lemma~\ref{lem:ground} on its low-rank argument or result. Conversely, if a subset of the ordinal is given by a diagram, collapse in a parent and transport it to obtain a low-rank subset in $M$. The same applies to binary functions.
+
+Test a tuple by the existence of a cofinal branch through the prescribed $\cT_x$, where $x\subseteq\eta_i$ is its code. This can be done in $\HH$ with the recipe in $L_{\rho_i}[x]$. Any proposed input or branch in $\HH$ transports to an actual object of rank below $\alpha_i$, so by Proposition~\ref{prop:pres} already belongs in transported form to $W_{\theta,i}$. The input belongs to the full extension before the marker product by Lemma~\ref{lem:mark}(iii) on $\eta_i$, using the finite marker support of its name. Thus the bounds and the rules of Lemma~\ref{lem:tables} apply, even to a proposed input whose orbit membership has yet to be verified.
+
+For an unused input Lemma~\ref{lem:mark}(i) excludes a branch in the full extension at stage $i$. For a used input the generic branch has a supported name by protecting the slot and its finitely many raw inputs. All its permitted translates occur as well, since the input is in the parent and the masks are in $L[x]$. These are all the branches by Lemma~\ref{lem:mark}(ii).
+
+Apply this first to the reserved inputs $\{k\}$. The unique $k$ with a branch is $N$. This test uses only the fixed first prescription. Now the roles of all coordinates, and the ground tests at any finite stage, are recovered. The orbit, incidence and sum tests on representatives are exact by the preceding argument. Their quotients, products and induced sum operations are available by the bounded constructions in Remark~\ref{rem:product}. The indicated finite recursions use tables checked by fixed formulas, with the lengths supplied as arguments. This proves uniformity.
+\end{proof}
+
+\begin{proposition}\label{prop:choice}
+Equation \eqref{eq:P} holds in $M_\theta$. For each fixed tag in $T_m$, every sequence of the permitted sum is a translate of \eqref{eq:F} by a ground real. Moreover
+\[
+                         M_0\models\Phi,\qquad M_1\models\neg\Phi.
+\]
+\end{proposition}
+
+\begin{proof}
+The last assertion follows from Lemma~\ref{lem:zero}, preservation below $\alpha_0$, and Lemma~\ref{lem:read}. The functions \eqref{eq:F} have the permitted sum and belong to the models by their supports. Any other function of the same sum differs from the given one by the same bit at both entries for each $n$. Both functions are in $W_{\theta,0}$ by their rank bounds and preservation. Their difference sequence is a real in that parent, hence constructible. Conversely every such translation exists.
+
+Suppose there were a function of the other sum, $\theta a+1$. By the rank bound in Remark~\ref{rem:product} and preservation, it already occurs at stage zero. Choose a symmetric name for it and a condition forcing the asserted property with the indicated actual index and sum, using the names for the spaces and the sum maps. Avoiding the finitely many individual $D$, auxiliary and marker input requirements of its support, choose $n$. There is no auxiliary comparison visible yet in this block. Strengthen the condition to decide the two entry bits at this $n$, in the external labeling.
+
+Interchange the two elements of the $D$ pair by an odd projected flip. Interchange their auxiliary trees, inducing a shift of $\theta a$ on both top halves. This is achieved by giving both members of every auxiliary leaf pair in these two trees shift $\theta a$. Use zero ordinary shifts. All leaf sum maps are preserved, and \eqref{eq:Fstab} holds, even if the entire function \eqref{eq:F} is supported. No protected individual coordinate has to move. Use Lemma~\ref{lem:compat} to arrange compatibility of the strengthened condition with its image. In particular on each moved raw coordinate correct the overlap before correcting parity. No protected marker input changes. The two decided bits have been interchanged and each increased by $\theta a$. Since their old sum was $\theta a+1$, both entries changed at their actual positions. This contradicts compatibility and proves the assertion.
+\end{proof}
+
+\section{Finite systems of labels}\label{sec:frames}
+
+We next define the interpretations. Fix a target $M_\theta$. We shall first describe labels in $M_\theta$ itself, and then give a presentation of the same labels in $M_{1-\theta}$. In the external verification all values are taken at the one common generic. No reference to this generic will occur in the defining formulas.
+
+\subsection{Frames}
+A \emph{frame} at $i$ is a finite set of distinct formal slots for origins with their roles, listed in the canonical ground order. A label is a function on these slots, so that multiple occurrences of one slot in the requirements always refer to the same entry. Begin with the obligatory supports of Section~\ref{sec:support}, add any finite supports desired, and make the following enlargements.
+\begin{enumerate}
+\item If any slot involves block $m$, include the raw tag origin for $T_m$ and the ordinary origin at $t_m$. Include all ordinary ancestors of an ordinary position. An ordinary leaf uses its raw function. Every visible comparison uses its raw function.
+\item At a $D$ coordinate or an auxiliary position include both $a$ indices, both sides where applicable, the associated $D$ raw functions, the auxiliary ancestors, and the ordinary sources and their ancestors. Use raw functions at auxiliary leaves. Include these data for the indices of visible auxiliary comparisons as well.
+\item At a block where any auxiliary position, $D$ function or whole choice function is included, include both $F^\theta_{m,a}$. This requirement does not add the infinitely many individual $D$ or top positions to the list.
+\item For a marker include the original raw coordinates in its input, applying the preceding conventions. The formal input is allowed to use arbitrary ground translates of these raw functions.
+\end{enumerate}
+Also include the actual position corresponding to each visible comparison. All these operations have finite closure. In particular each auxiliary position has finitely many ancestors, and the visible comparisons form a finite list. A frame may also contain positions of the actual low or auxiliary products whose comparisons are not yet visible. The frame group $\Fix_i(S)$ fixes every origin specified by the frame $S$, with the conventions of Section~\ref{sec:support}. These subgroups suffice as supports.
+
+The label of $S$ under $g\in G_{\theta,i}$ is the list of the values of the images of these origin names in $G_i$. A frame includes enough indices that the image of an origin can be located without knowing an external bit. For example, the image of formal $a$ is obtained from the displayed raw tag origin by passing to its quotient and adding $a$. The image of formal $d$ is found by adding $d$ to the image of the $D$ origin at that formal $a$. We call the resulting indices the displayed indices. A displayed comparison point is obtained by projecting its displayed raw function.
+
+\begin{lemma}[Frame criterion]\label{lem:frame}
+The possible labels of a frame in $M_\theta$ are specified by the following uniform tests.
+\begin{enumerate}
+\item Require each entry to lie in the stated space at the displayed indices. At a visible root require the half of the displayed comparison origin to map by $\iota_m$ to the displayed tag origin. Test comparison incidence \eqref{eq:edge} on all visible edges. At a visible node of height one include every terminal edge, even if its leaf is absent from the frame. The right side is zero, so the comparison point and the child number suffice. Test \eqref{eq:copy} at all visible copies. In \eqref{eq:pad} translate one argument by $a\one$ before testing at the displayed index. In \eqref{eq:R} translate the argument by $da\one$ before testing. Here $a,d$ in the translations are the formal indices.
+\item At actual ordinary positions require that evaluation of a displayed parent at a displayed child index gives the half of the displayed child. In every block of the frame require $P$ of the displayed root origin and the displayed tag origin, whether or not the root comparison is visible.
+\item Test the same parent-child incidences at displayed actual auxiliary positions. Require the sum of a displayed pair in a copy to be the displayed ordinary point, with \eqref{tensorleaf} on halves at leaves. At a padding position require the entrywise sum to be the constant sequence with value the displayed ordinary root half.
+\item Require the displayed choice function at formal $a$ to have constant sum equal to the displayed ordinary root half translated by $\theta a$. At each displayed top require its entry at the displayed element corresponding to $d$ to equal the half of the displayed top point translated by $\theta ad$.
+\item At a marker require a branch of the tree on the input obtained by applying the formal translations to the displayed raw functions.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For necessity, under $g$ the displayed indices have bits $a+e_m$ and $d+\delta_{m,a,n}$. Thus the padding sum test reads
+\[
+               k_{\gamma,0}+k_{\gamma,1}+a\one=(a+e_m)\one,
+\]
+and the $R$ test reads $\eps k_{\varnothing,d}+da=(d+\delta)(a+e_m)$. These are exactly \eqref{eq:ksum} and \eqref{eq:topshift}. The $\iota_m$ and ordinary $P$ tests give \eqref{eq:link} by Proposition~\ref{prop:choice}. The remaining tests follow from the definitions of origins and \eqref{eq:F}. In particular the prescribed sum for the choice function has bit $p_m+\theta a=\theta(a+e_m)$.
+
+For sufficiency, work externally with the origin coordinates. The displacement of every displayed raw point is a ground flip. All the displayed product displacements are ground vectors. The comparison tests impose precisely the required restrictions on all visible comparison displacements. The displayed tag and $D$ functions fix the indicated permutations. Use trivial tag permutations outside the displayed blocks and trivial $d$ permutations wherever unspecified.
+
+We first complete the ordinary shifts. At a specified point its vector determines the required parity at every child. The tests give those parities at all specified children. At any further child with prescribed parity choose a vector of that parity and continue, using the appropriate finite change at a leaf. At an unspecified root take zero. Equivalently, to interpolate at a position with prescribed parity and finitely many prescribed child bits one can take that parity constantly off those bits. Ancestor closure ensures no constraints are missed. This constructs an action in $L$ on the ordinary forest from finitely many ground data.
+
+In a block with a displayed whole function, read it relative to $F^\theta_{m,a+e_m}$ at its actual index. By Proposition~\ref{prop:choice} the difference is a ground real. At every $n$ prescribe the two top parities so that the image of the old entry $\theta ad$ gives the displayed entry at the new position $d+\delta$. The two prescriptions sum to $p_m$ by (iv), and agree with all specified top points. In a block without such a requirement choose the first parity zero and the second $p_m$.
+
+Complete the first side of every auxiliary pair by the ordinary interpolation argument. For the second side subtract the first shift from $x_s$ in a copy, from $p_m\one$ in padding, and from $x_\ell$ at a leaf. These sums obey the edge equations, so this gives the right parities and agrees with every displayed shift by (iii). Use the actual prescribed raw flips at displayed leaves, and choose representatives elsewhere. All these instructions use finitely many ground data and finitely many ground reals. In particular they give a \emph{ground} family of actions even for the infinitely many $n$ in a block.
+
+Finally take the required marker displacements. Each difference from the generic branch at the image slot belongs to $L[x]$ for that input, by Lemma~\ref{lem:read} and Lemma~\ref{lem:mark}. Choose a rule for it by its ordinal index. There are only finitely many such choices and the image slots are distinct. The resulting ground transformation realizes the entire label.
+\end{proof}
+
+\begin{lemma}[Independence of the action]\label{lem:independence}
+Suppose $\sigma$ is fixed by $\Fix_i(S)$. The value $(g\sigma)^{G_i}$ depends only on the label of $S$ under $g$.
+\end{lemma}
+
+\begin{proof}
+Let $g,h$ give the same label. Equality of raw values means equality of their formal images, because different orbits are disjoint and translation is free. Equality of product values gives the same projected translations. At a whole function the image index and the real in \eqref{eq:mask} agree, hence the symbolic images of the function agree.
+
+For a protected marker the two image slots agree, since the raw arguments are protected. Their flip rules need only agree at the \emph{actual} input. Replace the rules of $h$ at these finitely many slots by those of $g$, obtaining $h'$. This is allowed and $(h')^{-1}G_i=h^{-1}G_i$. Indeed the raw functions and all marker branches of the two pullbacks agree, which determines the generic on the dense presentation. No marker enters a later raw input. Now $(h')^{-1}g\in\Fix_i(S)$, so $g\sigma=h'\sigma$. Evaluation and the equality of pullbacks give the assertion.
+\end{proof}
+
+\section{Reading the labels in the other model}\label{sec:twist}
+
+Let $M_\theta$ still be the target, and work now in $M_{1-\theta}$. We specify a presentation of the label spaces and of the tests of Lemma~\ref{lem:frame}. We shall refer to this as the second presentation and to the labels in the target itself as the first presentation. We verify the correspondence externally, using the origins, but all the tests in the second presentation are formulas in $M_{1-\theta}$.
+
+\subsection{Individual points}
+Use the actual raw functions and marker branches without change. This includes the leaves, the comparison points, the tags indexing $D$ and the actual elements of $D$. They have the same descriptions on the two sides by Lemma~\ref{lem:read}. For a nonleaf $s$, the second presentation of $B_s$ is the sum torsor
+\[
+                  B_s\oplus C_s=(B_s\times C_s)/{\sim},
+       \qquad (b,c)\sim (b+v,c+v)\quad(v\in K).
+\]
+Translation acts on just one factor. Use exactly the same rule at an auxiliary nonleaf with its corresponding $C_{\gamma,d}$ at the actual indices. For a leaf, one may think of the second factor as the singleton zero. In the external labels, $[b,c]$ represents the target point with vector the sum of the vectors of $b$ and $c$. This gives a bijection, since the vectors in each torsor range over all of $K$. It respects translation and passes to the quotient by $\ker\eps$. The second presentation can be formed separately for every displayed point of a given frame. It may require stages later than that of the frame.
+
+Here are the incidence tests in this presentation.
+\begin{enumerate}
+\item For evaluation of a parent at $j$, test whether the actual incidence in the first components and the comparison incidence \eqref{eq:edge} in the second components have the same truth value. At a leaf use zero in the latter test. Equality of truth values says exactly that the two bit differences add to zero.
+\item For a sum at a copy position use representatives whose comparison points satisfy \eqref{eq:copy}, including the comparison component of the ordinary result. Then test the ordinary sum on actual components. At leaves just use \eqref{tensorleaf}.
+
+\item At padding the frame requires an entrywise constant sum with the specified root half. Take representatives with comparison components satisfying \eqref{eq:pad} at the actual tag $A$, and choose the comparison component of the ordinary root with half mapping to $A$ by $\iota_m$. Then test that the actual components have the required constant sum. Indeed the comparison vectors contribute $a\one$ to the left and the comparison half contributes $a$ to each entry on the right, with $a$ the bit of $A$.
+\end{enumerate}
+In each test such representatives exist. A point in the sum torsor can be represented with any given comparison component. For (ii) or (iii) choose one comparison point and solve the displayed sum equation for the other. Representatives can be chosen afresh for each test. There is no choice of representatives on a whole subtree.
+
+For the target $P$ test on $[b,c']$ and $A$, put $A'=\iota_m(\bh{c'})$. Use the following tests, where $A-A'$ is the bit of the difference in the tag pair and the predicate on the right is evaluated in the other model.
+\begin{equation}\label{eq:Ptransfer}
+\begin{array}{c|l}
+ \text{target} & \text{test in the other model}\\ \hline
+ 0 & P(m,b,A')\\
+ 1 & P\bigl(m,b+(A-A')\one,A'\bigr)
+\end{array}
+\end{equation}
+For target zero this says the two summands have equal parity. For target one it says the parity of $b$ is $A-A'$. These are precisely the required assertions even if $C_t$ first appears later than the stage of the frame.
+
+\subsection{Whole functions}
+Use a whole choice function in $M_{1-\theta}$ at the same actual $A$ as the label for a whole choice function in $M_\theta$. The external correspondence, at the actual element with bit $d$ of each pair, is
+\begin{equation}\label{eq:Ftransfer}
+             F_{\rm target}(n,d)=F_{\rm other}(n,d)+da,
+                  \qquad a=\text{the bit of }A.
+\end{equation}
+This is a bijection between the two families. It exchanges the two functions \eqref{eq:F}, and all their common real translations correspond by Proposition~\ref{prop:choice}. In particular comparisons of two such labels at the same actual index by equality or by a common real translation are unchanged.
+
+We spell out how to use \eqref{eq:Ftransfer} without defining the array $(da)_{n,d}$ in either model. First require that the proposed label be a choice function in the other model with one constant sum at that index. To check that its target sum is a specified target half, apply \eqref{eq:Ptransfer} to that half and the given tag $A$. Indeed the constant sum on each side is unique. To compare an individual target entry to the half of a displayed top sum point, take a representative of that point whose comparison component satisfies $R$ at the actual element of the pair. Its comparison parity is exactly $da$. Compare the actual function entry to the half of the first component. Any prescribed additional formal bit, including $\theta ad$ with the \emph{formal} indices in Lemma~\ref{lem:frame}(iv), is added in this last comparison. Thus no simultaneous selection of $R$ witnesses is made.
+
+\begin{proposition}\label{prop:labels}
+In either model there is a uniform first-order presentation of the legal labels for each target frame. In the second presentation the external correspondence with the first is bijective modulo the indicated torsor equivalences. It preserves differences between points of a specified space, the tests of Lemma~\ref{lem:frame}, the indexing by actual raw points, and common real translations of the whole functions.
+\end{proposition}
+
+\begin{proof}
+This follows from the preceding computations. The remaining tests on raw arguments, including the high equations with the formal offsets of Lemma~\ref{lem:frame}(i), are unchanged. A frame has finitely many entries, so the second presentation of any one legal label exists in the other model by finite pairing. Only the whole functions use infinitely many entries as a single label, and these exist by Proposition~\ref{prop:choice}.
+\end{proof}
+
+\section{The interpretation on arbitrary sets}\label{sec:terms}
+
+\subsection{Terms and their external values}
+Fix the target $\theta$ and use either of the two presentations. In the notation below every ground component of a term is stored by its canonical diagram code from Lemma~\ref{lem:ground}. The displayed label itself is an actual finite tuple. A term consists of
+\[
+                          (i,\sigma,S,L_S),
+\]
+where $\sigma$ is a hereditarily symmetric stage-$i$ name in $\cN_{\theta,i}$, $S$ a frame at $i$ with $\Fix_i(S)$ fixing $\sigma$, and $L_S$ a legal label. The ground tests make sense by Lemmas~\ref{lem:tables} and~\ref{lem:ground}. In the external verification, read $L_S$ in the first presentation and choose $g\in G_{\theta,i}$ realizing it. Define the value of the term to be
+\begin{equation}\label{eq:value}
+                          (g\sigma)^{G_i}.
+\end{equation}
+Lemmas~\ref{lem:frame} and~\ref{lem:independence} prove existence and independence. Every member of $M_\theta$ occurs in this way by Lemma~\ref{lem:pools}, taking the label of the identity action and using Proposition~\ref{prop:labels}. This is at present an external description. We need uniform tests for equality and membership of the values.
+
+\subsection{Relative actions}
+A legal label at stage $i$ may cease to be obtainable by an action respecting newly visible equations. Thus when comparing two terms we choose a common reference at a later stage and make the comparison to it \emph{separately at the stage of each term}.
+
+Let $j$ be the larger of the two stages. A reference is a legal label for a frame at $j$, enlarged to contain all the finite data required below. Suppose externally that the reference is realized by $h\in G_{\theta,j}$. For a given term at $i\leq j$ and a proposed ground $g\in G_{\theta,i}$ we want to test that its label is the one given by
+\begin{equation}\label{eq:relative}
+                            (h\res i)g .
+\end{equation}
+We explain how this can be done from the reference label alone. Include the term's frame and the formal positions to which $g$ sends its entries in the reference frame. Use the closure rules of Section~\ref{sec:frames}. For each protected marker with input $\tau$ include the marker at $g\tau$, including the translated arguments. This is still a finite requirement.
+
+For a raw or product origin use the reference point at the image position, and translate by the raw or projected displacement in $g$. Require agreement with the supplied label in the indicated space. For a whole function at $a$ take the reference function at $a+e_m(g)$ and add the common real \eqref{eq:mask} computed from $g$. This works because $h$ takes a common translation of the two entries to the very same translation at the new pair. For a marker take the reference branch at $g\tau$ and add $u_{g,\tau}$ evaluated at the displayed input of that slot. This is exactly the composition law \eqref{markeraction}. In the second presentation these tests are unchanged by Proposition~\ref{prop:labels}. This proves that the relative test is first-order and has the asserted meaning for \emph{every} realization of the reference.
+
+\subsection{Testing an atomic formula}
+For terms with names $\sigma_0,\sigma_1$ and stages $i_0,i_1$ put $j=\max(i_0,i_1)$. For either relation $\mathrel{\mathsf E}$ among equality and membership require witnesses to the following conditions.
+\begin{enumerate}
+\item There are actions $g_b\in G_{\theta,i_b}$ for $b=0,1$ and a legal common reference at $j$ passing both relative tests.
+\item There is a dense-presentation condition $p\in\PP_j$ such that
+\begin{equation}\label{eq:atomicforcing}
+       p\forces_{\PP_j}
+                (g_0\sigma_0)\mathrel{\mathsf E}(g_1\sigma_1)
+\end{equation}
+using the ordinary lifts of the two names. Include in the same reference every marker slot of $p$ with its raw coordinates, and all the associated frame data.
+\item On the raw part of $p$ at every stage require agreement on all raw functions individually included in the reference. At a marker of $p$ require that the node procedure of $p$, evaluated on the displayed raw arguments with their formal translations, give a node of the displayed branch.
+\end{enumerate}
+These are joint existential requirements. In particular one does not have to extend a previously chosen reference to a larger frame. There may be infinitely many raw coordinates in $p$ outside the reference. No test is made on them. In particular (iii) does not assert membership of $p$ in the generic, even after the change of reference. The following proof explains why agreement on just these entries suffices for deciding the atomic formula.
+
+\begin{lemma}\label{lem:atomic}
+The test \textup{(i)}--\textup{(iii)} holds if and only if the relation holds between the values in \eqref{eq:value}.
+\end{lemma}
+
+\begin{proof}
+If the relation holds, choose the realizing actions of \eqref{eq:value} separately, take $p$ in $G_j$ by the truth lemma, and use the identity reference on the entire required finite frame. Proposition~\ref{prop:labels} supplies this reference in either presentation.
+
+Conversely, fix witnesses. Let $h$ realize the reference and write $G'=h^{-1}G_j$. By \eqref{eq:relative} and Lemma~\ref{lem:independence}, the values to be compared are precisely the values of the names in \eqref{eq:atomicforcing} in $G'$. Every displayed reference origin is the value of that origin name in $G'$. Suppose some dense-presentation $q\in G'$ forces the opposite relation.
+
+We construct $v\in G_{\theta,j}$ fixing both names in \eqref{eq:atomicforcing} such that $vq$ is compatible with $p$. Take the identity on every individually protected raw coordinate of the reference and every comparison coordinate. On each remaining raw coordinate make $q$ agree with $p$ on their overlap and correct the projection to zero outside both domains. Do this simultaneously in $L$. In particular a tag, $D$ or ordinary leaf function outside the reference may be changed with zero bit projection. The permutations are all trivial. All projected vectors, including all the shifts of the entries of the whole functions, are zero. On marker slots take no additional flips, letting the raw transformation reindex the slots. Each referenced marker has its raw input fixed and is fixed itself. It follows that $v$ acts trivially on the reference frame, and on the images under the $g_b$ of the two supporting frames. Equivalently, $g_b^{-1}(v\res i_b)g_b$ fixes the respective original support. This last statement includes marker translates because their input and image branch are fixed, and includes whole functions because \eqref{eq:mask} is a common translation. Thus $v$ fixes the two names.
+
+The raw parts of $vq$ and $p$ are compatible, by (iii) on the protected coordinates and by construction elsewhere. Any common marker slot is a slot of $p$ and hence is fixed with its input. At the raw functions of $G'$ the two nodes there lie on one branch, by (iii) and $q\in G'$. Strengthen the raw part on the finitely many input coordinates to force these finitely many comparisons. Indeed the restricted raw generic on those coordinates contains both raw restrictions and satisfies the comparisons, which use just these coordinates. A condition in that finite projection deciding them positively can be combined with the raw union elsewhere, since the raw forcing is a product. This gives compatibility of the two full conditions. The opposite decisions are now impossible.
+\end{proof}
+
+\begin{remark}\label{rem:aux}
+The atomic test also applies with a specified auxiliary name outside the normalized set $\cN_{\theta,i}$, provided its frame stabilizer fixes it, it belongs to $L_\Lambda$, and its value under each allowed action is in the union. The proof only used these conditions on the individual names. This observation applies to check names for low ground codes and to translated origin names used below.
+\end{remark}
+
+\begin{corollary}\label{cor:interpret}
+Terms in $M_{1-\theta}$ modulo the equality test, equipped with the membership test, interpret $M_\theta$. The interpretation is parameter-free and the external map to $M_\theta$ is \eqref{eq:value}.
+\end{corollary}
+
+\begin{proof}
+The relation and the domain are first-order by the tests above. Soundness and completeness of both tests and surjectivity of the value map give the assertion.
+\end{proof}
+
+\section{The two return isomorphisms}\label{sec:returns}
+
+It remains to prove that the composites with the reverse interpretations are definably isomorphic to the original structures. We first give two uniform definability facts. Both are needed because a whole set of arbitrary second-presentation terms for even a low target rank need not have bounded rank.
+
+In this section and the remainder of the proof we use $N=0$ or sufficiently large positive $N$. The bound for positive $N$ is specified in the proof below.
+
+\begin{lemma}\label{lem:eval}
+In $M_\theta$, evaluation of its own terms in the first presentation is a first-order definable class function.
+\end{lemma}
+
+\begin{proof}
+Fix $i$. The ground names, frames and possible slot indices for this stage belong to ground sets in $L_\Lambda$, so their canonical codes have a common rank bound below $\lambda$ by Lemma~\ref{lem:ground}. All actual ordinary and auxiliary products, tags, pair elements and whole functions are bounded at the first stage. The raw functions and marker branches through $i$ have bounded domains. Thus there is a single rank in $M_\theta$ bounding all finite tuples used as first-presentation terms at $i$. Finite tuples here are graphs on finite ordinals, so only a constant number of extra ranks is needed.
+
+Use Separation in $M_\theta$ on this rank and its square to form the set of such terms and their membership and equality relations, by Sections~\ref{sec:frames} and~\ref{sec:terms}. It matters that these are the predicates in the \emph{union}, since a definition may refer to arbitrarily late stages. These are three fixed formulas with $i$ as a variable and with all ground and diagram tests expanded. Let $q_*$ bound their quantifier depths. For $N=0$ Proposition~\ref{prop:sep} applies unconditionally, and for $N>0$ take $N\geq q_*+2$. None of the three formulas contains a separate clause for each level of a tree.
+
+Now take one parent $W_{\theta,j}$ containing these three actual sets and the rank $V_{\alpha_i}^{M_\theta}$. In the ambient extension the quotient is isomorphic to that rank by Lemma~\ref{lem:atomic} and the definition of $\cN_{\theta,i}$. Thus it is well-founded and extensional in the parent. Compute the quotient and its Mostowski collapse there. The collapse is the external one by uniqueness. Its graph on representatives has rank bounded by a fixed finite amount above the ranks of the domain and $V_{\alpha_i}^{M_\theta}$, hence belongs to the union by lifting. The definition asks for such a graph, equivalently a map from the set of all first-presentation terms of the stage onto this rank satisfying the collapse recursion on representatives. Thus evaluation is definable by one formula, agreeing on equal terms at all stages. Only the fixed Separation instances above were used in the union.
+\end{proof}
+
+\begin{lemma}\label{lem:report}
+Work in $M_{1-\theta}$ with its interpretation of $M_\theta$.
+\begin{enumerate}
+\item Given a term and $u\in L_\Lambda$ in the diagram interpretation, one can test whether the term represents the actual code $\Code(u)$. One can also test for any specified natural number.
+\item Given a term representing an individual label in $M_\theta$, with its type and indices, one can definably recover its corresponding label in the second presentation, modulo the stated equivalences.
+\end{enumerate}
+Both assertions are uniform.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:atomic} to compare the term with an auxiliary term. In (i) take the check name for the actual low ground code, or for the given integer, with any legal frame label. Such a name is in $L_\Lambda$ by the hereditary ground bound. Remark~\ref{rem:aux} permits its use even if it has not been retained by normalization. All its labels give the same ground value.
+
+For (ii) we describe the auxiliary terms and the label to be reported. Take a stage where the required origin name is available, and a frame containing its support and the origin itself. These special names are formed by the explicit Boolean name constructions in Section~\ref{sec:support}. They and their individual translates have hereditary ground size below $\Lambda$, use transported coordinates and are covered by Remark~\ref{rem:aux}. Require the displayed indices to be the indices in the question. Indices which are themselves quotient points can be specified by representatives in the actual raw orbits. This uses only the raw-function case below and the fixed quotient operations.
+\begin{enumerate}
+\item For a raw function use its formal origin name plus an arbitrary allowed ground translation. Report the displayed raw point with that translation. For a product point use its origin name plus an arbitrary $K$ translation, and report the displayed sum point with the translation added. This also gives the corresponding tests on halves.
+\item For a whole function use the name \eqref{eq:F} translated by an arbitrary ground real. Report the displayed function with that common translation.
+\item For a marker specify the formal slot, including translations on its inputs, whose displayed code is the required actual input. Use the name of the marker branch with any permitted change given by a rule on that input. Report the displayed marker branch with the same rule evaluated on the displayed input.
+\end{enumerate}
+
+Accept a report when the auxiliary term is equal to the given one by the atomic test. Every such report has the asserted meaning by \eqref{eq:value} and Proposition~\ref{prop:labels}. For completeness use the identity frame at a sufficiently large stage, choosing the actual formal position and the required translation. The translations are available by the descriptions of the orbits, by Proposition~\ref{prop:choice} for functions, and by Lemma~\ref{lem:read} for markers. Thus reports exist and are unique modulo the indicated equivalences. This argument uses no enumeration of the labels of an interpreted set. It recovers just the label of a specified element.
+\end{proof}
+
+\begin{theorem}\label{thm:bi}
+The two interpretations of Corollary~\ref{cor:interpret} form a bi-interpretation.
+\end{theorem}
+
+\begin{proof}
+Work in $M_\theta$. Its interpretation of $M_{1-\theta}$ has inside it a term for $M_\theta$. Parse this term by the interpreted set-theoretic operations. Identify its stage, name and formal frame by Lemma~\ref{lem:report}(i). Its frame is a finite ground list. Read the displayed entries of the frame as follows.
+
+Raw functions and marker branches return unchanged by Lemma~\ref{lem:report}(ii). In particular all actual indices, quotient points of raw functions and comparison points return unchanged. A product entry in the intermediate model is given by a sum $[b',c']$. Choose representatives there. By the same lemma its first component is reported in $M_\theta$ as a sum $[b,c]$, and its second component as the actual comparison point $c'$. Replace the resulting entry by
+\begin{equation}\label{eq:cancel}
+                      [[b,c],c']\longmapsto b+(c-c').
+\end{equation}
+Subtraction is the same as addition in our groups. Changing the pair representing the inner sum by a diagonal translation cancels in \eqref{eq:cancel}. Changing the pair representing the outer sum changes the reported first point and $c'$ by the same translation and also cancels. The rule works at every auxiliary position as well, since both comparisons use the same actual indices.
+
+For a whole function use the reported whole function directly. The two external corrections in \eqref{eq:Ftransfer} are at the same $A$ and the same actual element of each pair. Their sum is zero. This proves correctness without forming the set of the corrections. The result of these operations is an ordinary first-presentation label of the original target frame.
+
+The return map evaluates the resulting term by Lemma~\ref{lem:eval}. Formally its graph asks for the finitely many component reports just described and the value of that first-presentation term. Such finite lists exist by Pairing and Union. The tests in the intermediate structure are applied by the fixed interpretation, so this is a first-order definition without parameters. Externally the calculation shows that the map is the composition of the two isomorphisms \eqref{eq:value}. In particular it is independent of the terms and representatives used, and is an isomorphism of the double interpretation onto $M_\theta$. The proof applies to either $\theta$.
+\end{proof}
+
+\section{Compactness and the two heights}\label{sec:compact}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the fixed formulas of Corollary~\ref{cor:interpret} and Theorem~\ref{thm:bi} for the interpretations and returns. In a two-sorted language take one copy of $\Ttwo$ in each sort. Require $\Phi$ in sort zero and $\neg\Phi$ in sort one. Here $\Phi$ first recovers $N$ by the unique constant input with a branch, then asks for a selector for the root pairs defined by the tables in Section~\ref{sec:algebra}. Also require that the recovered integer exist uniquely in each sort and exceed each standard integer, one axiom for each bound.
+
+Add two auxiliary relations witnessing the isomorphisms of the interpretations onto the opposite sorts. On representatives the assertions say that the relations are functional and total, constant precisely on the specified equality classes, onto, and preserve and reflect membership. Include the assertions that the fixed pure return formulas give isomorphisms of the double interpretations onto the original sorts and agree with the compositions of the two witnesses. All of these are fixed first-order sentences. No auxiliary relation occurs in a separation axiom or in any defining formula for either interpretation or return.
+
+A finite fragment uses only finitely many bounds on the recovered integer and finitely many instances of Separation. Choose $N\ge3$ above the former, with $N-2$ at least $q_*$ of Lemma~\ref{lem:eval} and at least every depth in the latter list. In the common forcing extension of $L$, the two transitive structures for this $N$ satisfy the fragment by Proposition~\ref{prop:pres}, Proposition~\ref{prop:sep}, Proposition~\ref{prop:choice} and Theorem~\ref{thm:bi}. The auxiliary relations are given by \eqref{eq:value}. Hence no such fragment admits a formal proof of contradiction, since any such finite proof would still be a proof in the forcing extension. This use of forcing is a consistency argument in $\ZFC$ and requires no transitive set model of $\ZFC$.
+
+Compactness and downward L\"owenheim--Skolem give a countable pair. Their interpretations are bi-interpretations in the pure language by the return axioms. The models satisfy the full Separation scheme and disagree on $\Phi$. Their complete theories are already distinct bi-interpretable extensions.
+
+For recursively axiomatizable examples, start on each side with $\Ttwo$, the appropriate choice of $\Phi$ or its negation, and the finite pure assertions of well-definedness of the interpretation and of the return isomorphism. At each step add to each list the translations of all sentences on the opposite list. All listed sentences remain true in the respective models by induction. The unions are computably enumerable, prove the translated axioms of one another, and contain the return axioms. They disagree on $\Phi$.
+\end{proof}
+
+\begin{remark}\label{rem:failure}
+One can see directly why each fixed sufficiently large positive $N$ must fail some instance of Separation. At an ordinary comparison of height one, the zero point is specified by its edge tests against the leaves. For a node of height $h+1$, require each edge test against the zero point of its child of height $h$. There is exactly one such point by the external vector description. For fixed $N$ this unrolls to a single formula at every root, since all the roots have height $N$. The maps $\iota_m$ now specify the zero tags. In $M_1$ the predicate $P$ with these tags defines the zero halves at all roots. Separation on the set of candidate pairs of indices and halves would give a selector, contrary to Proposition~\ref{prop:choice}. The unrolled formula depends on $N$. Its construction makes no uniform choice of comparison points in a set of bounded rank.
+\end{remark}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{trans}]
+Take $N=0$. The structures in \eqref{eq:unions} now have height $\omega\cdot3$, with full Separation by Proposition~\ref{prop:sep}. They are bi-interpretable and disagree on $\Phi$ by Theorem~\ref{thm:bi} and Proposition~\ref{prop:choice}. In the common extension take a countable elementary substructure of the two-sorted structure with both external witnessing relations as in the preceding proof. Its sorts are well-founded and extensional. Their transitive collapses have the same height $\omega\cdot3$, since each ordinal below this height is individually parameter-free definable there.
+
+Existence of the resulting countable pair is a $\Sigma^1_2$ assertion. A real can specify the two membership relations, satisfaction predicates, the external witnesses and order isomorphisms of the ordinal orders with a fixed recursive order of type $\omega\cdot3$. All requirements are arithmetic except the two well-foundedness conditions, which are $\Pi^1_1$. Shoenfield absoluteness \cite[Theorem~20.2]{Miller} brings the assertion down to $L$. The well-founded codes there remain well-founded in the universe by ordinal rankings. This proves the upper bound, and the lower bound was proved in Section~1.
+\end{proof}
+
+\section{Failure of all finite Kinna--Wagner bounds}\label{sec:KW}
+
+For a natural number $r$ let $\KW_r^{\rm wo}$ assert that every set injects into $\Pow^r(Z)$ for some wellorderable set $Z$. The iterated power set is specified by a table starting with $Z$, so this definition is uniform in $r$. We allow well-orders even when the structure has no von Neumann ordinal of the indicated type.
+
+\begin{theorem}\label{thm:KW}
+In both constructions the models can additionally be required to satisfy the single sentence
+\[
+                    \forall r\in\omega\ \neg\KW_r^{\rm wo}.
+\]
+For Theorem~\ref{main} this includes all nonstandard $r$ in the compactness models.
+\end{theorem}
+
+\begin{proof}
+At each stage $i\ge1$ add countably many independent trees of height $i$ with countably many children per nonleaf. Use a fresh raw coordinate of that stage for every leaf. Mark the leaf orbits with their ground indices. Use the binary quotient on leaves, and the products and parity of Section~\ref{sec:algebra} at nonleaves. Denote the union of the sets of points at these roots by $X_i$. No relation joins this forest to the rest of the construction.
+
+Allow all simultaneous ground shifts on these new coordinates, with the induced action on marker slots. Supports may fix finitely many raw leaf functions or individual nonleaf origins. Protected markers include their raw inputs as before. Use the least $d_i>d_{i-1}$ satisfying $\alpha_i>\omega+\xi_i+1000(i+1)$, covering the $i$ product levels and the entire family of roots. The countable raw product still has size $\mu_i$. The argument of Section~\ref{sec:pres} works with these supports, since an old action can leave the new forest fixed. In Lemma~\ref{lem:extend} one may correct overlaps on its new raw positions with projection zero. There is no height restriction on these positions in Definition~\ref{def:depth}.
+
+On the new trees use the same actual points in both presentations. The underlying raw orbits agree, and the products agree by the individual origin names and the absence of new reals. Close a frame under the ancestors of the finitely many new positions it mentions. The only extra tests are the raw orbit and parent-child tests, sufficient by ordinary interpolation in Lemma~\ref{lem:frame}. These labels undergo identity on return. The extra labels for one stage have bounded rank. All formulas remain fixed as $N$ varies, and we again take $q_*$ for the resulting formulas.
+
+\smallskip
+\noindent\emph{Reduction of supports.}
+Fix a forest introduced at $i$, and a finite stage $j\ge i$. Work with ordinary forcing over $L$ by $\PP_j$. For an action $g$ on this forest only, use the induced reindexing of marker slots with no additional marker flips. Write $\pi_t(g)$ for its vector at a nonleaf $t$, and for its entire raw flip at a leaf. For a supported name $\sigma$ let $S$ consist of the finite support positions in this forest, including the raw inputs of all protected markers there. For $1\le r\le i$, an ordinal $\zeta$, and a hereditarily symmetric name with $\forces\sigma\in\Pow^r(\zeta)$, we claim
+\begin{equation}\label{eq:reduce}
+ \bigl(\forall t\in S\ \bigl(\htree(t)<r\ \Longrightarrow\ \pi_t(g)=0\bigr)\bigr)
+       \quad\Longrightarrow\quad \forces g\sigma=\sigma .
+\end{equation}
+Membership of a given object in this iterated power set is absolute between transitive models containing the object and $\zeta$, by finite induction. A local name can be made global by intersecting its coefficients with the Boolean value of the type assertion, giving the empty set when it fails. This preserves the indicated support and hereditary symmetry.
+
+For $r=1$, a failure gives a dense-presentation condition $p$ deciding opposite answers for an ordinal in $\sigma$ and in $g\sigma$. On every unprotected raw leaf choose a change agreeing with $g^{-1}$ on the domain of the condition, and correct its bit to zero at a fresh position. On protected raw leaves use the identity, as does $g^{-1}$. This gives zero projected vectors everywhere. Make the image of $p$ compatible with $g^{-1}p$ by correcting common marker overlaps as in Lemma~\ref{lem:compat}. Protected markers are fixed by both actions, so require no correction. The resulting transformation fixes $\sigma$, contradicting the two decisions.
+
+Suppose the claim holds for $r$ and that $g$ has zero projections on $S$ at heights at most $r$. Suppose a condition $p$ forces opposite membership decisions for $\sigma$ and $g\sigma$ on a distinguishing object of type $\Pow^r(\zeta)$. By strengthening within the dense presentation we may name this object by a hereditarily symmetric name $\tau$, using a potential member of one of the two names and the local restriction just described.
+
+We construct a forest shift $h$ fixing all of $S$, with $hp=g^{-1}p$ and agreeing with $g^{-1}$ at all support positions of $\tau$ below height $r$. Start with $g^{-1}$. Retain its full action on the raw inputs of all markers of $p$, on the indicated lower support positions of $\tau$ and on the positions of $S$ at heights at most $r$. Correct the still nonzero supported nodes of $S$ in increasing order of height.
+
+Indeed, if a bit at a node being corrected is one, the corresponding child $u$ has height at least $r\ge1$. This child cannot itself be a supported node of $S$, since it would already have zero projection. To change its parity, choose cofinitely many children of $u$ whose subtrees avoid all retained proper descendants and all already corrected positions of $S$. Toggle the bit at every leaf below the chosen children using a singleton outside its raw condition domain. This toggles the desired child parity and leaves all the constraints intact. The corrections for distinct children are in disjoint subtrees, and the simultaneous family belongs to $L$. There are only finitely many supported nodes to treat. All marker inputs of $p$ retain their full shifts and the raw changes to $p$ itself are unchanged, so $hp=g^{-1}p$ with no additional marker flips. The protected marker inputs for $\sigma$ are fixed.
+
+Now $gh$ satisfies the hypothesis of \eqref{eq:reduce} for $\tau$ at $r$, so $\forces h\tau=g^{-1}\tau$. Apply $h$ to the decision about $\sigma$ and $g^{-1}$ to that about $g\sigma$. This gives contradictory decisions under the same condition, proving the induction.
+
+\smallskip
+\noindent\emph{Excluding the injections.}
+Suppose that an injection of $X_i$ into $\Pow^i(\zeta)$ occurs in $W_{\theta,j}$. Take a supported name and a condition forcing this property, using the absolute type test on values. Choose a root outside the finitely many trees touched by the support of the function. Strengthen to a dense-presentation condition $p$ giving a hereditarily symmetric name for the value at its origin, and make that name global as above. Choose a child of this root whose subtree misses the value name's finitely many support positions of height below $i$ and all raw inputs of marker slots of $p$. Toggle the parity of that child by toggling every leaf below it at a fresh position off the condition, using the child itself if it is a leaf. The transformation fixes $p$ and the function name. It fixes the value name up to forced equality by \eqref{eq:reduce}, yet moves the origin to a different point of the same row. This contradicts injectivity.
+
+If an injection over a wellorderable base existed in the union, take a common parent containing the injection, the base and its well-order. All subsets of the base in that parent appear in the union, so the order is genuine there. That parent satisfies $\ZF$, hence can transport the injection along the collapse of the well-order to an ordinal, just ruled out. The case $i=0$ is excluded by $X_1$ using singletons. The finite power-set tables over any given base exist by taking a sufficiently late parent.
+
+Every approximation satisfies the displayed sentence, since its integers are standard and it contains a witness $X_i$ for each positive $i$. Adding the sentence on both sides in the compactness argument gives the full assertion. For the transitive pair it passes to the elementary substructures and is included in the absoluteness argument.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{FH}
+A.~R.~Freire and J.~D.~Hamkins,
+\emph{Bi-interpretation in weak set theories},
+\href{https://arxiv.org/abs/2001.05262}{arXiv:2001.05262}.
+
+\bibitem{Glazer}
+E.~Glazer, answer to
+\emph{Can this extension of ZC evade having distinct bi-interpretable extensions?},
+\href{https://mathoverflow.net/questions/490603/can-this-extension-of-zc-evade-having-distinct-bi-interpretable-extensions/507515\#507515}{MathOverflow, answer 507515}, 2026.
+
+\bibitem{Jensen}
+R.~B.~Jensen, \emph{The fine structure of the constructible hierarchy},
+Ann.\ Math.\ Logic \textbf{4} (1972), 229--308.
+
+\bibitem{Karagila}
+A.~Karagila, \emph{Iterating symmetric extensions},
+\href{https://arxiv.org/abs/1606.06718}{arXiv:1606.06718}.
+
+\bibitem{Miller}
+A.~W.~Miller, \emph{Descriptive set theory and forcing},
+\href{https://people.math.wisc.edu/~awmille1/res/dstfor.pdf}{lecture notes},
+Theorem~20.2.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,692 @@
+\section{Constructing the rows}\label{sec:rows}
+
+We work over $L$. We shall use an iteration of length $\omega$ with
+finite supports. The forcing at each stage is calculated in a specified
+inner model of the corresponding finite extension. We first give the
+notation, including the distinction between the extensions involved.
+Put
+\[
+ \nu=\omega_1^L,\quad
+ \lambda_j=\aleph_{\omega\cdot j+1}^L,\quad
+ \mu_{j,k}=\aleph_{\omega\cdot(j-1)+6+k}^L
+              \quad(1\le j<\omega,\ k<\omega),\qquad
+ \Lambda=\sup_{1\le j<\omega}\lambda_j.
+\]
+Use $\lambda_0=\nu$. For each $\mu_{j,k}$ take in $L$ the first pair
+$S_{j,k,0},S_{j,k,1}$ in the constructible order of disjoint
+stationary subsets of $\mu_{j,k}$ consisting of points of cofinality
+$\omega$. For existence, at a successor $\rho^+$ fix injections
+$e_\beta:\beta\to\rho$ for $\beta<\rho^+$. For each $\alpha<\rho^+$
+one fiber of $\beta\mapsto e_\beta(\alpha)$ on the points of
+cofinality $\omega$ above $\alpha$ is stationary. Choose two
+different $\alpha$'s giving the same fiber value. The corresponding
+stationary sets are disjoint.
+
+Say that a countable $X\subseteq\lambda_j$ has \emph{pattern} $z\in\R$
+at row $j$ if
+\begin{equation}\label{eq:rowpattern}
+           \sup(X\cap\mu_{j,k})\in S_{j,k,z(k)}
+                                     \qquad(k<\omega).
+\end{equation}
+There is at most one pattern. The forcing of row $j$ will record a
+nonempty set $Z_{j-1}$ of reals by making exactly its members
+stationary patterns.
+
+Let $Z_0=\{0^\omega\}$ and $N_0=L$. Having defined $Z_1,\dots,Z_{j-1}$
+in the outer extension $\widehat M_{j-1}$, put
+\[
+       K_{j-1}=(Z_1,\ldots,Z_{j-1}),\qquad
+       M=N_{j-1}=L(K_{j-1}),\qquad B_{j-1}=\R\cap M .
+\]
+At row $j$ force over $\widehat M_{j-1}$ with the very order
+$\bbP_j$ defined below \emph{in $M$}. Given its generic $G_j$ put
+\[
+       W_j=M[G_j],\qquad
+       \widehat M_j=\widehat M_{j-1}[G_j].
+\]
+Define $Z_j$ in $W_j$ by \eqref{eq:rowanonymous} below and set
+$N_j=L(K_j)\subseteq W_j$. Here $\widehat M_0=W_0=L$.
+We will prove the following properties by induction.
+\begin{enumerate}
+\item $N_j\models\ZF+\DC$ and $W_j\models\ZFC$. Both have
+$\omega_1=\nu$. Every countable set of ordinals in either model is
+covered by a constructibly countable set. Every sequence of length
+$\omega$ in $W_j$ of members of $N_j$ belongs to $N_j$.
+\item For $j>0$, in $N_j$ no continuous function on $2^\omega$
+maps $B_{j-1}$ onto $B_j$.
+\item In $L$ the outer iteration through row $j$ has a dense
+presentation of size at most $(\lambda_j^+)^L$.
+\end{enumerate}
+The initial assertions hold at $0$. All preservation arguments below
+take place in the one-step extensions $W_j$ and their intermediate
+models unless we explicitly refer to the outer iteration. We allow
+the outer model to have additional countable sequences.
+
+\subsection{An approximation argument}
+
+Here is the use of the second inductive assertion. We state it with
+a general ordinal domain in order to record an additional conclusion
+of the construction.
+
+\begin{lemma}\label{lem:rowtrace}
+Let $E\subseteq F$ be inner models of $\ZF+\DC$ with the same
+ordinals, where $E$ is definable with parameters in $F$. Suppose
+that in $F$ every countable set of ordinals has an $E$-countable
+cover and no continuous function on Cantor space maps $\R^E$ onto
+$\R^F$. Let $\bbP$ be a forcing in $F$ with the following property.
+Whenever a condition forces that $\dot a\subseteq\tau$ is new,
+for an ordinal $\tau$, there is below it a tree of conditions
+$(p_s:s\in 2^{<\omega})$ in $F$, decreasing along each branch,
+with ordinals $\xi_s<\tau$ satisfying
+\[
+          p_{s^\frown b}\Vdash
+             \bigl(\xi_s\in\dot a\ \longleftrightarrow\ b=1\bigr)
+                                \qquad(b\in 2),
+\]
+and each branch in $F$ has a lower bound in $\bbP$.
+Then no new $a\subseteq\tau$ has $a\cap u\in E$ for every
+$E$-countable $u\subseteq\tau$ in $E$.
+\end{lemma}
+\begin{proof}
+Otherwise start with a condition forcing both newness and the trace
+property, the latter expressed using the ground sets of possible
+traces. In $F$ cover the ordinals $\xi_s$ by a countable set
+$u\subseteq\tau$ enumerated in $E$ by $(\eta_n:n<\omega)$. Put
+$k_s=\min\{n:\eta_n=\xi_s\}$. Define a continuous map in $F$ by
+letting the next bit of the output on input $x$ be $x(k_s)$ when
+the output so far is $s$. For any $z\in\R^F$, extend a lower
+bound for its branch to decide $\dot a\cap u$ as some $v\in E$.
+The real in $E$ coding membership of $\eta_n$ in $v$ maps to $z$.
+This is impossible.
+\end{proof}
+
+Every countably closed forcing in $F$ has the stated tree property.
+Indeed a condition with no pair of extensions disagreeing at some
+ordinal would decide the whole set as an element of $F$. Construct
+successive finite levels of the tree by dependent choice. We shall
+also verify the property for a particular forcing adding a closed
+unbounded sequence.
+
+\subsection{The collapse and the stationary patterns}
+
+The indices in one row form $I=\nu$. The first forcing, computed
+in $M$, is the countable support product $C$ of the orders
+\[
+          C_i=\operatorname{Fn}_{<\nu}(\nu,\Pow(\nu)^M)
+                                                    \quad(i\in I),
+\]
+ordered by extension of partial functions. It is countably closed
+by the inductive hypothesis. Dependent choice suffices to decide
+successively the entries of a name for an $\omega$-sequence of
+elements of a ground set and then take a lower bound. Thus $C$
+adds no such sequences and preserves $\nu$. For each $i$ the
+generic union $h_i$ maps $\nu$ onto $\Pow(\nu)^M$, by density for
+each argument and each value.
+
+In $M[\vec h]$ one such list wellorders all the old reals, hence
+the transitive base of $L(K_{j-1})$. Recursing on the hierarchy
+with this wellordering gives wellorderings there of all ground sets,
+including every ground set of names. For each name, the names
+occurring in it thus supply a wellorderable set mapping onto its
+value. Consequently $M[\vec h]\models\ZFC$.
+
+We check that the regular cardinals and stationary sets needed
+at this step have been preserved. Every $C$-condition has a code
+by a subset of $\nu$, giving its domain in $I\times\nu$ and the
+membership relations for its values, using a pairing in $L$.
+In $L$ the inductive bound on the preceding outer forcing gives
+at most
+\[
+             2^{\nu\cdot(\lambda_{j-1}^+)^L}
+                           =(\lambda_{j-1}^{++})^L
+\]
+nice names for these codes, by counting the antichains giving
+their bits. One can take these names and decode their values on
+conditions forcing them to be valid. Hence the outer iteration
+through $C$ has a dense presentation of size less than $\mu_{j,0}$.
+The projection to $C$ used here follows directly from the product
+presentation below. Strengthening the $C$-part preserves every
+legality requirement on the remaining entries.
+
+In particular the $\mu_{j,k}$ and $\lambda_j$ remain regular in
+the outer extension through $C$, and each $S_{j,k,b}$ remains
+stationary. Indeed possible values of an ordinal name below any
+of these regulars form a bounded set when the name is forced to
+have such a value. For a club name take closure points of the
+ground function bounding the possible next club points. These
+facts descend to $M[\vec h]$. They apply for the order $C$ over
+$M$, since a condition forcing failure there could be used to
+start an outer generic. We also have
+\begin{equation}\label{eq:rowlarge}
+                  N_{j-1}\models\lambda_j\not\hookrightarrow\nu
+\end{equation}
+by the same bound before $C$.
+
+Let $Q_i$ be the end-extension order of continuous strictly
+increasing chains $(X_\xi:\xi\le\beta)$, $\beta<\nu$, of countable
+subsets of $\lambda_j$ with patterns in $Z_{j-1}$, with an empty
+top condition. Put $Q=\prod_{i\in I}Q_i$ with countable support.
+The orders $Q_i,Q$ are the same in $M$ and $M[\vec h]$, since
+their conditions can be described by countable sequences of
+ordinals. In particular the two preliminary forcings can be taken
+as the product $C\times Q$.
+
+Work in $M[\vec h]$. Fix any $z\in Z_{j-1}$ and stationary
+$T\subseteq\nu$. For a sufficiently large regular $\chi$ we may
+take countable $D\prec H_\chi$ containing any prescribed countable
+list of parameters as elements and satisfying
+\begin{equation}\label{eq:rowmaster}
+         D\cap\nu\in T,\qquad D\cap\lambda_j
+                                    \text{ has pattern }z .
+\end{equation}
+Indeed apply the mutual stationarity theorem of Foreman and Magidor
+\cite[Theorem~7, p.~277]{FM} to the regulars $\nu,\mu_{j,0},
+\mu_{j,1},\ldots$ and the stationary sets $T$ restricted to
+limit ordinals, $S_{j,0,z(0)},S_{j,1,z(1)},\ldots$. All consist
+of points of cofinality $\omega$. For the elementary submodel
+formulation one can close the algebra on the supremum of those
+regulars under all Skolem terms of the enlarged structure with
+values below the supremum, taking a default value otherwise.
+The Skolem hull of the resulting countable subalgebra has exactly
+that trace on the supremum. The index sequence is countable, so
+all the requirements hold.
+
+It is dense in $Q_i$ to include any specified point in the last
+set and to reach any given last index $\beta<\nu$. For a point,
+append an allowed proper superset using \eqref{eq:rowmaster}.
+For the index assertion use induction on $\beta$. Successor
+steps are immediate from the point argument. At a nonzero
+limit $\beta$ take $D$ as above containing the initial condition
+and $\beta$. If necessary build end extensions in $D$ of heights
+cofinal in $\beta$, successively including every member of
+$D\cap\lambda_j$. At each step append a set for the next point,
+then use the induction hypothesis and elementarity to reach the
+next desired index below $\beta$, truncating if needed.
+The union completed at $\beta$ by $D\cap\lambda_j$ is a condition.
+Each earlier set is a proper subset of this last set, since it
+is countable and belongs to $D$.
+
+Given a product condition in $D$, meet all dense sets belonging
+to $D$ by a descending sequence of conditions in $D$. In
+particular, at each $i\in I\cap D$ the chains exhaust
+$D\cap\lambda_j$ and their last indices are cofinal in
+$\delta=D\cap\nu$. Each support used is contained in $D$. At
+all these coordinates complete the union by $D\cap\lambda_j$
+at $\delta$. This is a lower bound. It follows that $Q$ adds no
+countable sequences of ordinals, by including the deciding dense
+sets for each entry of a proposed sequence. For a name in $D$
+for a club in $\nu$ the lower bound forces $\delta$ into that
+club. Indeed for each $\eta<\delta$ the sequence meets a dense
+set deciding a point of the club above $\eta$ by a condition
+in $D$, hence the decided point can be taken below $\delta$.
+Consequently $Q$ preserves every stationary subset of $\nu$.
+Moreover, writing the generic chains as
+$\vec X_i=(X^i_\xi:\xi<\nu)$, we have for each $z\in Z_{j-1}$
+and each $i$
+\begin{equation}\label{eq:rowpositive}
+      \{\xi<\nu:X^i_\xi\text{ has pattern }z\}
+                              \text{ is stationary in }\nu .
+\end{equation}
+Here one includes $i$ in $D$ and uses the specified pattern $z$
+in \eqref{eq:rowmaster}.
+
+Each chain gives a canonical surjection $f_i:\nu\to\lambda_j$.
+Use a constructible pairing of $\nu$ and $\omega$ with $\nu$.
+At $(\xi,n)$ use the $n$th term of the first constructible
+enumeration of the order type of $X^i_\xi$, followed by the
+increasing enumeration of $X^i_\xi$. Use zero when this set is
+empty. The countable order types are below $\omega_1^L$, and
+exhaustion follows by the point requirements.
+
+\subsection{Specializing the trees}
+
+Assume $j\ge2$ and put $E=N_{j-2}$. We claim that in
+$M[\vec h,\vec X]$, if $a\subseteq\tau$ has all its restrictions
+to $E$-countable sets of indices in $E$, then $a\in M$. For $C$
+this follows from Lemma~\ref{lem:rowtrace} applied over $M$. The
+hypotheses on covers and continuous functions still hold in
+$M[\vec h]$, since no countable sequences of ordinals were added
+and continuous functions on Cantor space have real codes. For
+$Q$ construct the splitting tree of Lemma~\ref{lem:rowtrace} in
+$M[\vec h]$ using a single $D$ as in \eqref{eq:rowmaster}
+containing the name, starting condition and relevant forcing
+relations. At each node, extend in $D$ to meet the next of the
+enumerated dense sets of $D$, then choose in $D$ the disagreeing
+extensions and an ordinal of disagreement by elementarity.
+Every branch has a lower bound by the preceding end-extension
+argument. The lemma applies once more. This proves the claim.
+
+Identify a subset of $\nu$ with its binary characteristic
+function. In $M[\vec h,\vec X]$ form the trees
+\begin{equation}\label{eq:rowtree}
+        T_i=\{t\in(2^{<\nu})^E:
+                   (\forall\xi<\operatorname{lh}(t))\
+                               t\not\subseteq h_i(\xi)\}
+\end{equation}
+with the inherited order of extension. A chain of length $\nu$
+would have union $a$ of length $\nu$ with each countable
+initial segment in $E$. Every $E$-countable subset of $\nu$ is
+bounded there, so the claim gives $a\in M$. But then $a=h_i(\xi)$
+for some $\xi$, contrary to \eqref{eq:rowtree} above that index.
+In particular no $T_i$ has an uncountable chain.
+
+Let $S_i$ consist of finite partial maps $T_i\to\omega$ taking
+different values at distinct comparable nodes, ordered by
+extension. Take their finite support product $S$. It is the
+specializing order on the disjoint union of the trees. By
+Lemma~\ref{lem:specialize} it and its square are ccc. The generic
+unions $s_i$ are total, since at a new node only finitely many
+colors are forbidden by a condition. When $j=1$ use the trivial
+forcing in place of $S$ and empty $s_i$.
+
+\subsection{A real code for each coordinate}
+
+Use the constructible tags of Section~\ref{sec:transfer}, with
+separate tags for the auxiliary relations below. At each $i$
+use a single $A_i\subseteq\nu$ to encode the following data.
+\begin{enumerate}
+\item $\eta\in h_i(\xi)$, using $\tagh(\xi,\eta)$,
+\item $f_i(\eta)\le f_i(\zeta)$ and $f_i(\eta)\in X^i_\xi$,
+\item $s_i(t)=k$, using $\tags(\xi,k)$ where $\xi$ is the least
+index with $h_i(\xi)$ equal to the designated real code of $t$,
+\item $h_i(\xi)\in Z_l$ for $1\le l<j$ and $\xi<\nu$, with a
+separate tag for these entries.
+\end{enumerate}
+The code of the binary string $t$ includes its length and
+belongs to $E$ for $t\in T_i$, so the index in the third
+item exists. The last item uses only the local list and
+ground parameters. Since $h_i$ lists every ground real, the
+image of the entries tagged at $l$ is exactly $Z_l$. This
+will give a direct reading of the previous base in
+Section~\ref{sec:sigmafour}.
+The prewellordering in the second item has length $\lambda_j$.
+The collapse of its quotient recovers $f_i$ pointwise, and
+the membership relation then recovers the entire chain.
+Each $A_i$ uses only the data at $i$.
+
+Recall that $D_\eta$ consists of the integer codes for the finite
+initial segments of the first constructible real coding a wellorder
+of a subset of $\omega$ of type $\eta$. These infinite sets are
+pairwise almost disjoint. The forcing $J_i$ has conditions
+$(u,F)$ with $u\in 2^{<\omega}$ and $F\in[\nu]^{<\omega}$.
+Strengthening extends the string and enlarges the finite set.
+For each $\eta\in F\cap A_i$ no new ones may be put in $D_\eta$
+in the added portion of the string. The use of arbitrary finite
+sets makes the domain of the order independent of $A_i$. The
+generic real $c_i$ satisfies
+\begin{equation}\label{eq:rowdecode}
+          \eta\in A_i\quad\longleftrightarrow\quad
+                               |c_i\cap D_\eta|<\omega .
+\end{equation}
+Indeed any index may be listed, and for an inactive index
+arbitrarily many additional ones on its set are possible by
+almost disjointness. Finally let $P_i^{\mathrm{bin}}=2^{<\omega}$
+add a Cohen real $x_i$. Use the finite support product of all
+$J_i\times P_i^{\mathrm{bin}}$. It and its square are ccc by
+the finite $\Delta$-system argument, making the strings agree
+on the common root. The $c_i$ are distinct at distinct indices,
+for example because the functions $h_i$ differ by density.
+
+From $(c_i,x_i)$ one recovers all the component filters.
+In $C_i$ test containment in $h_i$. In $Q_i$ test being an
+initial segment of $\vec X_i$. In $S_i$ test containment in
+$s_i$. In $J_i$ test extension of $u$ by $c_i$ and the absence
+of ones in $D_\eta$ beyond $u$ for each $\eta\in F\cap A_i$.
+For the last forcing test being an initial segment of $x_i$.
+These criteria are exact. Each condition passing its test is
+compatible with every member of the relevant generic filter,
+and the set of conditions extending it or incompatible with
+it is dense.
+
+\subsection{The product order and the anonymous row}
+
+We specify the dense order $\bbP_j$ used in the iteration. A
+condition is a ground list of collapse and chain fragments with
+countable support, followed by finite lists of specializing
+functions, coding conditions and Cohen strings. The earlier
+parts at each $i$ must force the legality of the entries there.
+The order is extension at each coordinate, with strengthened
+earlier parts forcing the comparisons of the later entries.
+All these local forcing tests are made in $M$.
+
+Here are details that justify this product presentation. The
+preliminary part is already the product $C\times Q$. Each entry
+of a specializing condition is a finite map on old nodes from
+\eqref{eq:rowtree}. The domains of the remaining orders use
+only finite strings and finite subsets of $\nu$. Thus the actual
+finite lists used by each of the last two product stages belong
+to fixed ground sets. A condition in the successive iteration can
+be strengthened to decide these lists, working backwards from
+the last stage. For the step from the preliminary product to the
+specializations, the legality of a decided entry at $i$ is
+absolute from the projected generic extension at $i$ to the full
+preliminary extension, since it checks particular ground nodes
+against $h_i$. If the projection failed to force legality, one
+could combine a contrary extension there with the unchanged
+conditions elsewhere. The same applies to order comparisons.
+Consequently the presentation through specialization factors
+over any partition of the indices, with countable supports for
+the first two parts and finite supports for the third. Now
+membership of a particular ordinal in $A_i$ is absolute from the
+projected extension through specialization to that product
+extension, by its explicit definition. Thus the same argument
+applies to the coding and Cohen orders. This proves density and
+factorization. The projections onto earlier product stages allow
+arbitrary strengthening there with the same later entries.
+
+In this presentation a ground list which is a condition belongs
+to $G_j$ precisely when each of its entries passes the coordinate
+tests above. To see the converse, it suffices to prove compatibility
+with every condition in $G_j$. On the finitely many indices at
+which either condition has later entries, use common extensions
+in the single-coordinate generics, which by the successive
+iteration description contain the two local conditions. On the
+remaining countably many indices the compatible preliminary
+fragments can be united. These witnesses may be chosen in $M$,
+since they witness compatibility in the ground orders, and
+$\DC$ suffices for countably many choices. This proves the
+assertion by the dense set deciding membership.
+
+This order also finishes the outer size estimate. Its conditions
+admit codes by subsets of $\lambda_j$ using constructible ordinal
+pairing. In addition to the data for the first collapse it
+suffices to record the index, length and membership relations of
+the countably many chains of countable sets, with the finite
+entries of the later components. All nodes are coded by reals.
+Counting nice names in $L$ as for $C$ gives at most
+$2^{\lambda_j\cdot(\lambda_{j-1}^+)^L}=(\lambda_j^+)^L$
+such names. This gives the third inductive assertion.
+
+Using a fixed coding by a real of a sequence of pairs of reals,
+define in $W_j$
+\begin{equation}\label{eq:rowanonymous}
+ Z_j=\left\{
+     \big\langle(c_{d(k)},x_{d(k)}\triangle F(k)):k<\omega\big\rangle
+       :\begin{array}{l}
+            d,F\in M,\quad d:\omega\hookrightarrow I,\\
+            F:\omega\to[\omega]^{<\omega}
+         \end{array}\right\}.
+\end{equation}
+Every $c_i$ and $x_i$ belongs individually to $N_j=L(K_j)$.
+The order admits all permutations of $I$ in $M$, and also every
+family in $M$ of finite changes of the Cohen reals, by applying
+these to the finitely many Cohen strings in a condition. The
+$c_i$ are unaffected by these changes. The actions preserve
+$Z_j$ as a set because both the index maps and the lists of
+changes in \eqref{eq:rowanonymous} range over the ground model.
+In particular two condition supports can be made disjoint by
+such a permutation, since each is countable in $M$.
+
+\begin{lemma}\label{lem:rowclosure}
+The first inductive assertion holds at $j$.
+\end{lemma}
+\begin{proof}
+The choice model $M[\vec h,\vec X]$ has $\omega_1=\nu$.
+The last two product stages are ccc, and hence preserve $\nu$
+and give countable cover over this model for countable subsets
+of each fixed old set. Indeed take countable deciding antichains
+for the entries of a sequence, and compose the two covers. For a
+set of elements of $M$ the resulting countable enumeration from
+$M[\vec h,\vec X]$ belongs to $M$, since neither preliminary
+part adds countable sequences of ground objects. For $Q$ one
+can use a wellordering of the ground set in $M[\vec h]$.
+Thus $W_j$ has countable cover over $M$ and consequently cover
+over $L$ for ordinals.
+
+We show $\R^{W_j}\subseteq N_j$. Over $M[\vec h,\vec X]$ use
+countable deciding antichains for the digits of a name for a
+real, in the dense finite presentation of the remaining two
+product stages. Such antichains exist by the ccc of their
+iteration. Every entry used in the presentation is in $M$.
+The entire countable list of these conditions and their decisions
+therefore belongs to $M$ by the preliminary distributivity.
+In $M$ cover the indices used by the range of one injective
+sequence $d:\omega\to I$, padding by unused indices if needed.
+The tuple in \eqref{eq:rowanonymous} corresponding to this $d$
+and zero changes is an element of $N_j$. The coordinate tests,
+with the entries of this tuple, evaluate the deciding antichains
+in $N_j$. This gives the real.
+
+An $\omega$-sequence in $W_j$ of elements of a set in $M$ now
+belongs to $N_j$ by countable cover and a real of indices into
+an old enumeration. This includes $\omega$-sequences of ordinals,
+by first bounding the ordinals. For an arbitrary $\omega$-sequence
+of members of $N_j$, choose in $W_j$ descriptions in the hierarchy
+over $K_j$. These require countably many ordinals and countably
+many parameters from the transitive base. Apart from the finitely
+many distinguished sets and their tuple data, the latter require
+only reals and integers, all coded by one real. These lists belong
+to $N_j$ by what we have proved. Evaluation of the descriptions
+in $N_j$ recovers the sequence. Applying this to a dependent
+sequence chosen in $W_j$ proves $\DC$ in $N_j$. Preservation of
+$\nu$ and cover for ordinals pass down from $W_j$.
+\end{proof}
+
+\begin{lemma}\label{lem:rowdagger}
+In $N_j$ no continuous function on $2^\omega$ maps $B_{j-1}$
+onto $B_j$.
+\end{lemma}
+\begin{proof}
+Work in $W_j$, in which the reals are the same. Force with the
+last Cohen product after the almost disjoint coding product. A
+real code for the function belongs to the extension using only
+countably many Cohen indices by the deciding antichain argument.
+Each value on $B_{j-1}$ belongs to that restricted extension.
+A Cohen real at a fresh index is outside it and belongs to $B_j$.
+\end{proof}
+This completes the induction.
+
+\begin{corollary}\label{lem:rowdelay}
+For $b\le j-2$ and an ordinal $\tau$, suppose $a\subseteq\tau$
+belongs to $N_j$ and $a\cap u\in N_b$ for every constructibly
+countable $u\subseteq\tau$ in $L$. Then $a\in N_{b+1}$.
+\end{corollary}
+\begin{proof}
+In the one-step model $W_j$ each intermediate model has countable
+cover over $L$ for ordinals. Thus in each intermediate model
+the trace of $a$ on any of its countable sets of indices belongs
+to that model, by taking a constructible countable cover and
+restricting the given trace. Apply Lemma~\ref{lem:square} first
+to the last product and then to the specializing product. This
+places $a$ in $M[\vec h,\vec X]$. Similarly, its trace on each
+set of indices countable in $N_{j-2}$ belongs to $N_{j-2}$, by
+the same covering argument and $N_b\subseteq N_{j-2}$. The
+claim preceding \eqref{eq:rowtree} puts $a$ in $N_{j-1}$.
+Repeat down to $N_{b+1}$.
+\end{proof}
+
+\subsection{The model at the limit}
+
+In the indexed outer extension by the finite support iteration put
+\[
+                    V^*=L((Z_j:1\le j<\omega)).
+\]
+The hypotheses of Lemma~\ref{lem:tail} hold. The order, including
+its local forcing tests, is always computed in $L(K_{j-1})$.
+The interpretation of \eqref{eq:rowanonymous} uses exactly the
+lists in that same model. It is absolute from the row generic
+and its previous base. For any two conditions of the row a ground
+permutation makes their supports disjoint while preserving the
+anonymous value. Thus
+\begin{equation}\label{eq:rowcapture}
+       \text{every set of ordinals in }V^*
+                             \text{ belongs to some }N_m .
+\end{equation}
+In particular $\omega_1^{V^*}=\nu$. Its regularity follows either
+from \eqref{eq:rowcapture} or from $\nu=\omega_1^L$ by use of
+the constructible enumerations. The $B_j$ exhaust the reals.
+
+Each $\lambda_j$ injects into $\nu$ in $N_j$, by taking first
+preimages under any one of the $f_i$ decoded from $c_i$. An
+injection of $\Lambda$ into $\nu$ in $V^*$ would be coded by a
+set of ordinals there and so belong to some $N_m$. Restricting
+it to $\lambda_{m+1}$ contradicts \eqref{eq:rowlarge}. Hence
+\[
+                      \kappa=(\nu^+)^{V^*}=\Lambda .
+\]
+
+\begin{lemma}\label{lem:rowrecognition}
+In $V^*$, for every $j\ge1$ and any surjection
+$f:\nu\to\lambda_j$,
+\[
+     Z_{j-1}=\{z\in\R:\{\alpha<\nu:f[\alpha]
+                \text{ has pattern }z\}
+                     \text{ is stationary in }\nu\}.
+\]
+\end{lemma}
+\begin{proof}
+At row $j$, fix one $i$. The exhaustive continuous chain
+$\vec X_i$ and $f_i$ are in $N_j$ by decoding $c_i$.
+For $z\in Z_{j-1}$ the set in \eqref{eq:rowpositive} is in
+$N_j$ and is stationary in $W_j$ by the stationary pattern
+argument followed by the ccc forcings.
+
+To justify persistence, suppose $T\subseteq\nu$ in $N_m$ is
+stationary in $W_m$, where $m\ge j$. The next collapse computed
+in $N_m$ is countably closed even in $W_m$, by
+Lemma~\ref{lem:rowclosure}. In $W_m$ it preserves $T$ by the
+countable elementary submodel proof. Namely choose a countable
+model with trace in $T$, and take a lower bound for a sequence
+meeting its dense sets, forcing that trace into the given club.
+If a condition over $N_m$ forced a club disjoint from $T$, take
+a $W_m$-generic for the same order below the condition. It is
+also generic over $N_m$ and the club remains a disjoint club in
+the larger extension, a contradiction. Thus $T$ is stationary
+after the collapse in the next one-step extension. The next $Q$
+preserves $T$ by \eqref{eq:rowmaster}, and the remaining forcings
+are ccc. This proves stationarity in $W_{m+1}$ without requiring
+$W_m\subseteq W_{m+1}$. By \eqref{eq:rowcapture} a club of $\nu$
+in $V^*$ belongs to some $N_m$ with $m\ge j$. Hence
+\eqref{eq:rowpositive} holds in $V^*$.
+
+Finally in $V^*$ the sets $X^i_\alpha$ and $f[\alpha]$ agree
+on a club of $\alpha<\nu$. For each $\xi<\nu$ take the least
+$\beta>\xi$ such that $X^i_\xi\subseteq f[\beta]$ and
+$f[\xi]\subseteq X^i_\beta$. Such a $\beta$ exists since the
+two sets to be covered are countable and $\nu$ is regular.
+Closure points which are limit ordinals give the desired club.
+This transfers the positive instances. If $z\notin Z_{j-1}$,
+even when $z$ first occurs later, no $X^i_\alpha$ has pattern
+$z$. The same club proves the negative instance.
+\end{proof}
+
+\subsection{Checking the projective clauses}
+
+\begin{theorem}\label{thm:rowmodel}
+The model $V^*$ satisfies $\ZF+\Phi$.
+\end{theorem}
+\begin{proof}
+The relative constructible model satisfies $\ZF$. We verify the
+clauses of Section~\ref{sec:transfer}, using the actual capture
+statement \eqref{eq:rowcapture} in this verification.
+
+\smallskip
+\noindent\emph{The interpretation.}
+If $a\subseteq\nu$ in $V^*$, take $m$ with $a\in N_m$. At row
+$m+1$ each $h_i$ lists $a$, say as $h_i(\xi)$.
+By \eqref{eq:rowdecode} a real coding $c_i$ together with a
+wellorder of type $\xi$ has $D$-value $a$. The decoding uses
+the true constructible almost disjoint family, since
+$\omega_1^L=\omega_1^{V^*}$. Thus the real codes already
+interpret all of $H_\kappa$ in this model. This permits us to
+evaluate the specified projective definitions of the stages
+before verifying the list and tree requirements of
+Clause~\ref{hyp:early}.
+
+On $H_\kappa$ the constructible part is $L_\kappa$ by condensation.
+For ordinals below $\kappa$ constructible witnesses comparing
+their cardinalities have hereditary size at most $\nu$ in $V^*$.
+The same holds for ordinal cofinality witnesses and clubs in each
+$\mu_{j,k}$. Thus the indicated constructible cardinal indices
+and the first stationary pairs in \eqref{eq:rowpattern} are
+computed correctly. Lemma~\ref{lem:rowrecognition} gives the
+announced tests for the individual members of $Z_{j-1}$, since
+the surjections and the clubs of $\nu$ all belong to $H_\kappa$.
+
+\smallskip
+\noindent\emph{The bases.}
+For fixed $j$, take a coordinate code $c$ from row $j+1$, with
+corresponding list $h$. This list includes all the reals of
+$N_j$ and thus wellorders by first occurrence all members of the
+finitely many $Z_l$, $1\le l\le j$. In particular $K_j\in H_\kappa$.
+The membership tables
+\[
+               \{(l,\xi):1\le l\le j,\ \xi<\nu,\
+                                         h(\xi)\in Z_l\}
+\]
+are recorded directly in the extra tags of $A_c$. In $L[c]$
+the first uncountable ordinal is still $\nu$, and the decoding
+\eqref{eq:rowdecode} is absolute. Taking the indicated images of
+the list gives $K_j\in L[c]$. This argument only uses a
+real for one $j$ at a time.
+
+The recognized sets $Z_l$ therefore give the required bases
+on $H_\kappa$, and the level calculation of
+Section~\ref{sec:transfer} gives $N_j\cap H_\kappa=L_\kappa(K_j)$.
+In particular the formula for $B_j$ gives precisely $\R\cap N_j$.
+These sets increase, are closed under reading the rows of real
+codes, and exhaust $\R$ by \eqref{eq:rowcapture}.
+
+\smallskip
+\noindent\emph{The lists and ordinals.}
+For the tree at $B_n$ take one $c_i$ from row $n+2$. The list
+is $h_i$. Every entry has a $D$-code by using $c_i$ with the
+appropriate countable index. A countable binary string has its
+designated code in $B_n$ exactly when it belongs to $N_n$.
+Hence the tree in Clause~\ref{hyp:early} is exactly
+\eqref{eq:rowtree} at this row, and the tags in $A_i$ read at
+the first list indices give the required coloring $s_i$.
+This proves Clause~\ref{hyp:early}. The base verification,
+\eqref{eq:rowcapture}, the calculation of $\kappa$ and the
+injections obtained from the $f_i$ give Clause~\ref{hyp:late}.
+Every $c_i$ in a tuple of $Z_j$ carries the required surjection
+and the preceding model has no injection in the other direction
+by \eqref{eq:rowlarge}.
+
+\smallskip
+\noindent\emph{Local descent.}
+Use the test $P_j(q,z)$ of Section~\ref{sec:transfer} with
+the coordinate membership tests given after \eqref{eq:rowdecode}.
+In detail, for the $k$th component $(c,x)$ of $z$ recover the
+list, the length-$\lambda_j$ quotient and its surjection, the
+chain and the coloring from $c$. Compare the first two fragments
+of the $k$th condition in $q$ with the list and the chain.
+Check the finite coloring, the coding stem and the indicated
+restraints on $c$, and compare the Cohen stem with $x$. Only
+the represented entries of $q$ are tested. This uses no predicate
+for genericity. On malformed data take the default specified by
+the test, using only structural checks of domains and entries.
+For all ground lists of actual conditions the equivalence with
+filter membership follows from the product presentation.
+
+The comparisons are over objects of $H_\kappa$ in $V^*$. In
+particular a list of ground conditions for one tuple uses
+countably many collapse and chain fragments and finite later
+entries per coordinate. All ordinals in them are bounded by
+$\lambda_j$, and the values in the collapse fragments are
+subsets of $\nu$. The whole list has hereditary size at most
+$\nu$ in $V^*$, so when it is in $M$ it belongs to $X_{j-1}$.
+On the actual tuples these tests are absolute between $W_j$ and
+$V^*$. The constructible coding family is common, and the
+prewellorder has its quotient collapse in both models. Checks
+on arbitrary earlier parameters are absolute as well. In fact
+once a proposed fragment is contained in the list or is an
+initial segment of the chain, its domain is a subset of $\nu$.
+It is countable exactly when that domain is bounded in $\nu$,
+which is regular in both models. Each actual set on the chain
+already has a countable enumeration in $N_j$. Satisfaction
+for the term descriptions is at the same indicated set levels
+over $K_j$ in both models, with the ordinal bounds fixed as
+ordinals. In particular $\kappa$ in these bounds always denotes
+$\Lambda$, regardless of the successor cardinal computed in
+$W_j$.
+
+The disjoint amalgamations, the support requirements, the
+permutations and the finite changes needed in
+Proposition~\ref{prop:descent} were verified in the product
+presentation and \eqref{eq:rowanonymous}. The tuple names form
+one orbit because a bijection of two countably infinite subsets
+of $I$ in $M$ extends in $M$ to a permutation of $I$, and the
+prescribed changes belong to $M$. The proposition now yields
+Clause~\ref{hyp:local}. This finishes the verification.
+\end{proof}

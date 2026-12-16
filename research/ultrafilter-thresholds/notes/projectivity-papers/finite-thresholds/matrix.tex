@@ -1,0 +1,403 @@
+\section{The real quantifiers in the third-order separator}
+\label{sec:sharp-matrix}
+
+We refine the case $d=1$ of Theorem~\ref{thm:main}. Use the
+language of the introduction, so that a query to a predicate
+$A\subseteq R$ has the form $x\in A$ with a real variable $x$.
+In particular we do not require real-valued function symbols.
+An arithmetic formula may quantify over integers and may have
+free variables of all three sorts.
+
+\begin{theorem}\label{thm:sharp-matrix}
+There is a parameter-free sentence
+\begin{equation}\label{eq:sharp-matrix}
+     \Phi\ \equiv\
+     \forall A\subseteq R\ \exists B\subseteq R\
+     \forall x_1,\ldots,x_k\in R\quad \theta(A,B,\vec x)
+\end{equation}
+with $k=3$ and $\theta$ arithmetic such that
+$\mathrm{ZF}\vdash\Phi\leftrightarrow\neg\Psi_1$, where
+$\Psi_1$ is the real-sort criterion of
+Proposition~\ref{prop:trace-syntax}. In particular
+$\mathrm{ZF}+\mathsf U_3\vdash\Phi$, but
+$\mathrm{ZF}+\mathrm{DC}\nvdash\Phi$ if $\mathrm{ZF}$ is consistent.
+
+Conversely, let $\psi(A,B)$ be a matrix whose real quantifiers
+in negation normal form are all existential, with number
+quantifiers of either kind allowed in any order. Then
+\[
+  \mathrm{ZFC}\vdash\forall A\subseteq R\ \exists B\subseteq R\
+                 \psi(A,B)
+ \quad\Longrightarrow\quad
+  \mathrm{ZF}\vdash
+           \forall A\subseteq R\ \exists B\subseteq R\ \psi(A,B).
+\]
+\end{theorem}
+
+Thus a $\Pi^1_1$ matrix suffices in the separator. For a
+$\Sigma^1_1$ matrix even full choice gives no new consequences
+of this form over $\mathrm{ZF}$. We first explain how to
+retain the stated universal real block with unary predicates.
+
+\subsection{Coding the number witnesses}
+
+Temporarily allow finite lists of predicate variables with
+arguments in finite products of $R$ and $\omega$. Code these
+arguments as single reals by fixed recursive operations, using
+a tag for each predicate and disjoint columns for the real
+arguments. Each coding operation has a predicate-free arithmetic
+graph and a unique output for every tuple of inputs. Calling
+such a code inside the scope of number quantifiers requires
+some care. For instance
+\[
+          \forall n\ \bigl(v(n)=1\ \longleftrightarrow\
+                                  D(x,n)\bigr)
+\]
+may occur in the antecedent of an implication, where $D(x,n)$
+is to be read at the code for $(x,n)$. Simply quantifying a
+real for the code at every $n$ need not preserve the desired
+real-quantifier prefix.
+
+\begin{lemma}\label{lem:matrix-coding}
+For a fixed unary $A$ consider a test
+\begin{equation}\label{eq:matrix-test}
+                \exists\vec D\ \forall\vec x\in R\
+                                  \vartheta(A,\vec D,\vec x),
+\end{equation}
+where $\vec D$ is a finite list of predicates as above, and
+$\vartheta$ is arithmetic with these predicates and the tagged
+queries to $A$. There is an effective translation to a test
+$\exists B\subseteq R\ \forall\vec z\in R\ \theta(A,B,\vec z)$
+with arithmetic matrix and direct unary queries. In
+$\mathrm{ZF}$ the original test implies the translation.
+If there is no free ultrafilter on $\omega$, the translation
+also implies the original test.
+\end{lemma}
+\begin{proof}
+Use components of $B$ for the proposed predicates and for
+truth tables $T_\varphi$ of all the subformulas of
+$\vartheta$, with their real and number assignments as
+arguments. Require the top entry to be true at every real
+assignment. Use the usual atomic and Boolean clauses and
+take existential quantification and negation as the primitive
+operations for number quantifiers.
+
+For each node $\varphi(\vec x,\vec m)=\exists n\,
+\chi(\vec x,\vec m,n)$ use another component
+$E_\varphi(\vec x,\vec m,u)$, where $u\subseteq\omega$.
+At every assignment $(\vec x,\vec m)$ require that the last
+argument describe an ultrafilter on $\omega$. This is a
+universal real test. Require the truth values on $\omega$
+and $\varnothing$, the conjunction law for intersections,
+and the negation law for complements. The arguments for
+the outputs of these operations can be given by universal
+real variables guarded by their arithmetic graphs. Impose
+\[
+\begin{aligned}
+ &\forall n\ \bigl[T_\chi(\vec x,\vec m,n)
+                         \ \longrightarrow\ T_\varphi(\vec x,\vec m)\bigr],\\
+ &\forall n\ \bigl[T_\varphi(\vec x,\vec m)
+           \wedge E_\varphi(\vec x,\vec m,\{n\})
+                         \ \longrightarrow\ T_\chi(\vec x,\vec m,n)\bigr].
+\end{aligned}
+\]
+Here too a singleton can be supplied by a universally
+quantified real with the appropriate arithmetic guard.
+
+For an actual solution to \eqref{eq:matrix-test} take the
+true tables and the principal ultrafilter at the least
+witnessing $n$ when the existential is true, and at zero
+otherwise. These are definable relations and require no
+choices. Conversely, if all ultrafilters on $\omega$ are
+principal, the two displayed clauses give exactly the
+existential number rule. Induction on formulas gives the
+correctness of all the truth tables.
+
+In these new clauses the number assignments to the predicate
+arguments are universally quantified. For each predicate
+occurrence introduce a universal real variable for its tag
+and guard the whole clause by the arithmetic assertion that
+these variables are the prescribed codes. Then use the direct
+unary queries at these variables with their original signs.
+Existence and uniqueness of the codes justify the replacement.
+Commute the universal tag variables past the universal number
+assignments. The remaining arithmetic guards involve no new
+predicate queries. This gives the stated prefix, using one
+finite block of universal real variables for the finitely many
+clauses.
+\end{proof}
+
+In \eqref{eq:matrix-test} a real-valued function $u$ of a finite
+tuple of reals can be prescribed by a predicate $D_u(\vec x,n)$.
+For each $\vec x$ its bits give a total real by Separation.
+A clause involving $u(\vec x)$ is tested on a universal real
+argument $v$ under the antecedent
+\begin{equation}\label{eq:matrix-function}
+          \forall n\ \bigl(v(n)=1\ \longleftrightarrow\
+                                      D_u(\vec x,n)\bigr).
+\end{equation}
+The zero-input version specifies one real. We use this
+convention only for functions whose existence we verify.
+
+\subsection{Certificates for failure of the trace criterion}
+
+Let $\Lambda$ consist of the first constructible codes of
+countable ordinals, one for each ordinal below $\omega_1^L$.
+Order $\Lambda$ by the ordinals represented. We require
+$\omega_1^L=\omega_1$. The test for $\Lambda$ is projective:
+one uses the countable constructible levels of
+Proposition~\ref{prop:trace-syntax} to test constructibility
+and the relative order of constructible real codes, and excludes
+an earlier isomorphic code. Indeed any two constructible reals
+occur together in some countable constructible level, and the
+canonical orders agree on earlier levels. The analogous test
+for $x\in L[c]$ is also projective.
+
+Present the fixed data of $\Psi_1$ as follows.
+\begin{itemize}
+\item Use the pieces $U_i$ for $i\in\Lambda$, require them to
+cover $R$, and include a predicate $H$ required to satisfy
+\[
+      H(i,c)\ \longleftrightarrow\ U_i\subseteq L[c],
+               \qquad \forall i\in\Lambda\ \exists c\ H(i,c).
+\]
+\item Use the simultaneous decoder
+$r\mapsto(S_r,E_r)$ for subsets of $\Lambda$ and binary
+relations on $\Lambda$. Its first projection gives the
+decoder in {\rm (T3)}. Require surjectivity separately.
+\item Include a predicate $K(z)$ testing that $E_z$ wellorders
+$S_z$, with no extraneous pairs. The absence of a descending
+sequence of real codes suffices for a linear order here.
+From a bad subset one could always take the first smaller
+member within it using the fixed order of $\Lambda$.
+Under surjectivity the valid $z$ represent all ordinals
+below $\omega_2$.
+\item Write $F(y,i,j,z,x)$ for membership in the indicated
+table entry. Require that the entry be contained in $U_i$,
+and that isomorphic presentations in the argument $z$
+give the same entry whenever an isomorphism is given by a
+decoded relation. Under surjectivity this checks all
+isomorphisms.
+\end{itemize}
+The containment convention loses nothing since one can
+intersect each table entry with $U_i$. With the stated
+canonical representatives these fixed requirements, apart
+from surjectivity, form one projective formula $P$ of the
+data. Include in $P$ the exact tests for $\Lambda,H,K$ and
+the equality of the first uncountable ordinals.
+
+The three remaining conditions are surjectivity of the
+decoder, absence of a nice choice set, and
+\begin{equation}\label{eq:matrix-traces}
+ \forall X\subseteq R\ \exists y\in R\
+ \forall i\in\Lambda\ \exists j\in\Lambda\
+ \exists z\in K\ \forall x\in U_i\
+       \bigl[x\in X\ \longleftrightarrow\ F(y,i,j,z,x)\bigr].
+\end{equation}
+The existence of data satisfying all these conditions is
+equivalent to $\Psi_1$ by Proposition~\ref{prop:trace-syntax}.
+In one direction restrict to the canonical presentations and
+in the other use all isomorphic copies.
+
+In \eqref{eq:sharp-matrix} let the universal predicate $A$
+supply candidate fixed data and candidate truth tables for
+the finitely many subformulas of $P$ on all their assignments.
+For each choice of the data the correct tables exist by
+finite recursion on this fixed formula. We require a
+certificate of one of the following four kinds, initially
+using the syntax of \eqref{eq:matrix-test}. The kind is
+specified by finitely many tag bits in the existential data.
+
+\paragraph{A false root or an incorrect truth table.}
+A false root is tested directly. For a violation of an
+atomic or Boolean clause specify the offending finite
+assignment as part of the certificate. For a number quantifier
+the discrepancy at such an assignment is arithmetic. For
+a real existential clause
+\[
+           T_\varphi(\vec v)\ \longleftrightarrow\
+                        \exists w\in R\ T_\chi(\vec v,w)
+\]
+a false parent and true child are witnessed by one
+assignment including $w$. A true parent and all children
+false are witnessed by the parent assignment and a
+universal real test over $w$. Use
+\eqref{eq:matrix-function} for the specified reals.
+Integers in the offending assignment may be encoded by
+singletons with their arithmetic validity tests. Thus if
+$P$ fails, this alternative is available regardless of the
+candidate tables. If $P$ holds and the tables are correct,
+it is unavailable.
+
+\paragraph{A missing decoder value.}
+Give $S\subseteq\Lambda$ and $E\subseteq\Lambda^2$ and a
+function assigning to every $r$ a point of disagreement
+with $(S_r,E_r)$. Test that the point, coded as a real,
+is in the tagged domain $\Lambda\sqcup\Lambda^2$ and gives
+opposite membership bits. The coding of function values
+uses \eqref{eq:matrix-function}. If a pair is omitted,
+the first disagreement at each $r$ in the fixed wellorder
+of the tagged domain gives such a function.
+
+\paragraph{A nice choice set.}
+Give the set and test invariance under finite modifications
+and opposite membership on complementary pairs. These
+requirements use universal real tests with arithmetic
+matrices.
+
+\paragraph{Failure of \eqref{eq:matrix-traces}.}
+Give $X\subseteq R$, a function $y\mapsto i(y)\in\Lambda$,
+and a function $u(y,j,z,c)$ with real values. For every
+$y,j,z,c$ with $j\in\Lambda$, $K(z)$ and $H(i(y),c)$,
+put $v=u(y,j,z,c)$ and require
+\[
+       v\in U_{i(y)},\qquad
+       [v\in X]\ \longleftrightarrow\
+                         \neg F(y,i(y),j,z,v).
+\]
+Again use \eqref{eq:matrix-function} for each function value.
+If \eqref{eq:matrix-traces} fails, take the first failing
+$i(y)$ in $\Lambda$. For the arguments subject to the
+displayed requirement the nonempty set of disagreements
+is contained in $U_{i(y)}\subseteq L[c]$. Take its first
+member in the canonical order of $L[c]$. This definition
+takes place in the ambient universe, even if $X$ and the
+table do not belong to $L[c]$. Use a fixed default at all
+other arguments. The parameter $c$ is an argument of the
+function, so no simultaneous choice of such parameters
+for the pieces is needed. Conversely, when the fixed
+requirements hold, for each $i(y)$ there is some suitable
+$c$. The displayed condition therefore witnesses failure
+of \eqref{eq:matrix-traces}.
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{thm:sharp-matrix}]
+All four tests have the form \eqref{eq:matrix-test}. In
+particular the predicates $H,K$ in the last one are read
+directly from $A$. Their projective definitions occur only
+in the formula whose truth tables are checked by the first
+test. Apply Lemma~\ref{lem:matrix-coding} to obtain
+\eqref{eq:sharp-matrix}.
+The arity reduction below gives $k=3$.
+
+If $\Psi_1$ is false, for every $A$ one of the failures
+above gives a certificate. The forward direction of the
+lemma gives $\Phi$. If $\Psi_1$ holds, take its data with
+their correct truth tables for $A$. There is no free
+ultrafilter on $\omega$, since such an ultrafilter is a
+nice choice set. Hence the reverse direction of the lemma
+applies. None of the four tests can succeed, and $\Phi$
+is false. The remaining conclusions follow from
+Theorems~\ref{thm:trace-transfer} and~\ref{thm:real-case}.
+\end{proof}
+
+\subsection{Three universal real variables}
+
+\begin{lemma}\label{lem:matrix-arity}
+In $\mathrm{ZF}$ every test
+\[
+       \exists B\subseteq R\ \forall x_1,\ldots,x_k\in R\
+                           \theta(A,B,\vec x)
+\]
+with arithmetic matrix and predicate queries only of the form
+$x_i\in A$ and $x_i\in B$ is equivalent to such a test with
+three universal real variables.
+\end{lemma}
+\begin{proof}
+We can assume $k>0$. For each binary pattern $b$ of length
+$2k$, replace the $2k$ membership bits by their prescribed
+values throughout $\theta$, obtaining a predicate-free
+arithmetic formula $\theta_b(\vec x)$. The test on $\vec x$
+is equivalent to requiring $\theta_b(\vec x)$ whenever
+the actual bits have pattern $b$.
+
+Use a new existential predicate $B'$ with one tag for the
+original $B$ and auxiliary tags for the following finite
+calculation at each $(b,\vec x)$. A leaf records whether
+one of the $2k$ bits matches $b$. The root is the conjunction
+of the leaves, evaluated using binary conjunctions. The tag
+for each node records $b$, its position in the calculation
+and the entire tuple $\vec x$. All tags have disjoint ranges
+and arithmetic decoding, for example by a finite header
+and interleaving the input reals.
+
+A leaf test uses two universal real variables. One gives its
+node tag and the other supplies the corresponding $x_i$ for a
+query to $A$, or the original-$B$ tag of $x_i$ for a query to
+$B'$. Guard the comparison by the arithmetic assertion that
+these codes agree as specified. A conjunction test uses three
+universal real variables for the parent and two children,
+again guarded by the arithmetic agreement of their codes.
+Finally require each true root to satisfy $\theta_b(\vec x)$.
+This uses only the root variable since each bit of every $x_i$
+is read arithmetically at the root tag. Take the conjunction
+of the tests with a common block of three universal variables,
+ignoring unused variables. For actual $B$ the true calculation
+defines $B'$ by Separation. Conversely the leaf and conjunction
+tests force agreement with that calculation, so the first tag
+of any witness $B'$ gives a witness $B$.
+\end{proof}
+
+\begin{remark}
+With a single universal real variable even $\mathrm{ZFC}$
+is conservative over $\mathrm{ZF}$ for the sentences in
+question. This holds also if primitive equality $A=B$ is
+allowed. Suppose $A$ witnesses failure. The equal case
+$B=A$ fails at some real $x_0$. With equality replaced by
+false throughout, write $Q(x,a,b)$ for the arithmetic test
+on the bits $A(x)=a$ and $B(x)=b$.
+
+If neither value of $b$ works at some $x_1$, pass to
+$L[x_0,x_1]$ and take any predicate agreeing with $A$ on
+these two reals. Both cases still fail. Otherwise every $x$
+allows some bit. No $x$ can allow the bit opposite to $A(x)$,
+since using it there and the least allowed bit elsewhere
+would give a witness by Separation. In $L[x_0]$ define
+$A'$ by retaining the bit at $x_0$ and, for every other
+$x$, using the least $a$ such that $\neg Q(x,a,1-a)$.
+Such a bit exists by arithmetic absoluteness, since $A(x)$
+works in the original universe. Thus $A'$ witnesses failure
+in this choice model.
+\end{remark}
+
+\subsection{The converse for existential real quantifiers}
+
+\begin{proof}[Proof of the second assertion of Theorem~\ref{thm:sharp-matrix}]
+In $\mathrm{ZF}$ fix $A\subseteq R$. Form the hierarchy
+$L[A]$ using $A$ as a unary predicate in the definition
+of each successive level, starting from the empty set.
+It is an inner model of choice. To recall the point about
+the parameter, put $C=A\cap L[A]$. By Replacement in the
+ambient universe one level contains every member of $C$,
+so its successor contains $C$ itself by the predicate test.
+At each level the predicate is the restriction of $C$.
+The usual constructibility proof applies. In particular,
+the levels are transitive and closed in the limit under
+the elementary set operations. For a finite list of formulas,
+successively bounding the levels of witnesses and taking
+the union after $\omega$ steps gives reflection to arbitrarily
+high levels. This gives Separation and Replacement, and
+bounding the levels of the constructible subsets of any
+fixed set gives Power Set. Ordering definitions by their
+first stage, syntax and previously ordered parameters gives
+the canonical wellorder using $C$ in this model.
+
+Apply the asserted $\mathrm{ZFC}$ theorem in $L[A]$ with
+the predicate $C$, obtaining a witness $B$. Interpret $B$
+as a set of reals in the original universe. If primitive
+equality of predicates is allowed and $B=C$, use $A$ as
+the witness instead. In case $B\ne C$ a real witnessing
+the difference remains such a witness. On arguments in
+$L[A]$ all signed atomic tests therefore agree. The number
+sort is unchanged, and the only real quantifiers in negation
+normal form are existential. Induction on the formula gives
+the assertion in the original universe, including when
+number and real quantifiers are interleaved.
+\end{proof}
+
+\begin{remark}
+For a sentence with only a universal block of third-sort
+quantifiers and arbitrary projective matrix, the same
+conservativity over $\mathrm{ZF}+\mathrm{DC}$ follows directly.
+Include the finitely many fixed predicates in the coding by
+$z$ and use absoluteness of the matrix on the unchanged reals.
+\end{remark}

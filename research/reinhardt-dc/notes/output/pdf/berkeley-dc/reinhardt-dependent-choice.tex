@@ -1,0 +1,1360 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in,headheight=15pt]{geometry}
+\usepackage{amssymb,mathtools,enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Dependent choice and a Reinhardt embedding},pdfsubject={Working draft on the Berkeley consistency question}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\setlist[enumerate]{leftmargin=2.25em,label=\textup{(\roman*)},topsep=4pt,itemsep=3pt}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFR}{\mathsf{ZFR}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\BC}{\mathsf{BC}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RO}{\operatorname{RO}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ch}{\operatorname{Ch}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\cname}[1]{\check{#1}}
+\newcommand{\two}{\mathbf{2}}
+\newcommand{\dif}{\mathbin{\smallsetminus}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sts}{\mathrel{\trianglelefteq}}
+\newcommand{\stp}{\mathrel{\triangleleft}}
+\newcommand{\jb}{\mathsf J}
+\newcommand{\hull}{\mathsf H}
+\newcommand{\diag}{\mathcal D}
+\newcommand{\nodes}{\mathcal T}
+\title[Dependent choice and a Reinhardt embedding]{Dependent choice and a Reinhardt embedding}
+\date{Working draft, 16 December 2026}
+\begin{document}
+\begin{abstract}
+We give a forcing interpretation of $\ZFR+\DC$ over $\ZFR$ which fixes
+the natural numbers. In particular, $\ZF$ plus the existence of a Berkeley
+cardinal proves $\Con(\ZFR+\DC)$. A stage of the interpretation is a
+complete Boolean algebra with auxiliary sets recording how its conditions
+restrict to the range of an elementary embedding. A tree of possible
+successive witnesses admits a simultaneous Boolean refinement. The least
+size of the data needed for such a refinement cannot increase under the
+Reinhardt embedding. This gives a uniform rank bound and allows the
+interpretation to use a set of stages.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $\ZFR$ for $\ZF$ in the language with a unary function $j$, with
+Separation and Replacement for that language, together with the assertion
+that $j:V\to V$ is a nontrivial elementary embedding for the language of
+membership. Elementarity can be stated as a scheme. Dependent choice
+here concerns serial relations on sets and allows a prescribed starting
+point. Write $\BC$ for the assertion that a Berkeley cardinal exists.
+
+\begin{mainthm}\label{thm:main}
+There is a forcing translation of $\ZFR+\DC$ into $\ZFR$ preserving
+arithmetic sentences. In particular the two theories are equiconsistent.
+Over a transitive set model of $\ZFR$ the interpretation is realized
+by a symmetric extension in which the embedding extends the original
+one.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:berkeley}
+$\ZF+\BC\ \vdash\ \Con(\ZFR+\DC)$.
+\end{mainthm}
+
+The comparison in Theorem~\ref{thm:main} is the one in
+Schlutzenberg's Conjecture~4.10 of \cite{Sch} and Question~20 of
+\cite{CHEESE}. Theorem~\ref{thm:berkeley} uses the existence of an
+inaccessible rank with an elementary self-embedding under $\BC$, as in
+Bagaria, Koellner and Woodin \cite[Theorem~3.7]{BKW}. We include the
+rank argument. The distinction between the two conclusions matters.
+The translation in Theorem~\ref{thm:main} is carried out formula by
+formula. The set model available in Theorem~\ref{thm:berkeley} allows
+the whole soundness argument to be carried out in the ambient theory.
+
+Here is the starting observation. Given a nonempty pruned tree $T$ of
+finite sequences, order its nonempty pruned subtrees by inclusion, with
+the smaller tree stronger. A generic gives a branch, since restriction to
+a node of any prescribed finite length is dense. If $e$ is elementary on
+a sufficiently high rank, the \emph{direct image} $e[T]$ is a condition
+in the forcing for $e(T)$. Below it, the map $U\mapsto e[U]$ is an
+isomorphism onto the entire cone. Moreover $e[U]\subseteq e(U)$.
+Thus the branch can be added in a way compatible with the embedding.
+
+Applying this observation to an old tree leaves a difficulty. A new
+serial relation can require new witnesses at every step. An infinite
+sequence of decreasing forcing conditions deciding finite chains need
+not be contained in any one generic filter. We instead put a Boolean
+algebra at each finite history. A successor can pass to a new algebra
+mapping to the old one. We retain enough successors to cover the
+Boolean value of the history exactly. The algebra of all such refinements
+then maps coherently to the stages at the histories it visits.
+
+Sections~\ref{sec:stages}--\ref{sec:bound} produce a small category
+of stages closed under the preceding construction up to restriction
+and isomorphism. Sections~\ref{sec:names} and \ref{sec:dc} give the
+forcing interpretation and verify $\DC$ for arbitrary names.
+Section~\ref{sec:lift} interprets the embedding by a natural family of
+arrows $A\to j(A)$. Section~\ref{sec:real} checks the semantics by
+realizing it as a symmetric extension. The final section gives the
+Berkeley application, a countable transitive model in $L$, and an
+arithmetic consequence for $I_0$. For background on set-theoretic
+forcing over sites see \cite{Yam}.
+
+\section{Stages and projections}\label{sec:stages}
+
+Work for the moment in $\ZF$. All algebras are nontrivial complete
+Boolean algebras. Write $A^+=A\dif\{0\}$ and $A\res a$ for the
+relative algebra with unit $a>0$. We distinguish the direct image
+$e[X]=\{e(x):x\in X\}$ from $e(X)$.
+
+Say that a requirement holds for \emph{all sufficiently high maps} if
+there is an ordinal $\theta$ such that for all $\Theta>\theta$ it
+holds for every elementary $e:V_\Theta\to V_\Theta$ with critical
+point above $\omega$. Thresholds are taken high enough to contain
+the data under consideration with at least $\omega$ ranks to spare.
+Elementarity of maps on sets is expressible using satisfaction for
+sets. This makes the following definitions formulas of the pure
+language. A set of requirements of either of the two kinds below has
+a common threshold, by bounding the least thresholds.
+
+\begin{definition}\label{def:stage}
+A \emph{stage} is an algebra $A$ with a set $C_A$ and an
+order-preserving map $F_A:A\to\Pow(C_A)$ such that $F_A(1)=C_A$
+and $F_A(a)=\varnothing$ exactly when $a=0$. Call $F_A(a)$ the
+support of $a$ in this presentation. Require that for all sufficiently
+high maps $e$ there is a positive $m_A^e\in e(A)$ satisfying
+\begin{equation}\label{eq:support}
+        e(F_A)(y)\subseteq e[C_A]\quad\Longleftrightarrow\quad
+                                      y\le m_A^e\qquad(y\in e(A)).
+\end{equation}
+Moreover the map
+\begin{equation}\label{eq:pi}
+       \pi_A^e:A\longrightarrow e(A)\res m_A^e,\qquad
+                 a\longmapsto e(a)\wedge m_A^e
+\end{equation}
+must be an isomorphism onto the indicated algebra and satisfy
+\begin{equation}\label{eq:transport}
+                 e(F_A)(\pi_A^e(a))=e[F_A(a)].
+\end{equation}
+The element $m_A^e$ is unique. We often omit the superscript.
+\end{definition}
+
+The two-element algebra with a singleton as $C_A$ is a stage. The
+support maps need neither distinguish the elements of the algebra nor
+preserve joins. Their role is to single out one cone intrinsically in
+the image algebra.
+
+\begin{definition}\label{def:arrow}
+An \emph{arrow} $f:B\to A$ is a map preserving arbitrary joins,
+including the empty join, sending positives to positives, and satisfying
+the exact lifting condition
+\begin{equation}\label{eq:exact}
+       a\le f(b)\quad\Longrightarrow\quad
+              (\exists b'\le b)\ f(b')=a.
+\end{equation}
+In addition, for all sufficiently high maps $e$ require
+\begin{equation}\label{eq:natural}
+                        e(f)\pi_B^e=\pi_A^e f .
+\end{equation}
+The image of the unit is allowed to be less than the unit.
+\end{definition}
+
+Identities and composites are arrows. Write $f^\dagger$ for the right
+adjoint, given by $f^\dagger(a)=\bigvee\{b:f(b)\le a\}$. Adjunction
+and \eqref{eq:exact} give
+\begin{equation}\label{eq:frob}
+       f(b\wedge f^\dagger(a))=f(b)\wedge a.
+\end{equation}
+Indeed the left side is at most the right side, and an exact lift of
+the right side below $b$ is below $f^\dagger(a)$. Right adjoints
+preserve meets and compose in the reverse order.
+
+If $a>0$, give $A\res a$ the restricted support map with carrier
+$F_A(a)$. For a sufficiently high $e$ the distinguished element of the
+new stage is $\pi_A^e(a)$. In fact $y\le e(a)$ satisfying the restricted
+support test must be below $m_A^e$. Conversely every $y\le\pi_A^e(a)$
+is $\pi_A^e(x)$ for some $x\le a$, and \eqref{eq:transport} applies.
+Hence \eqref{eq:pi} restricts literally to the smaller domain. In
+particular, cone inclusions are arrows. If $f:B\to A$ is an arrow
+and $0<f(b)\le a$, its restriction $B\res b\to A\res a$ is an
+arrow as well. These assertions include the two cases of restricting
+just one side when the range permits it.
+
+\begin{lemma}[Isomorphisms onto cones]\label{lem:cone}
+Suppose $A,B$ are stages and $u:A\to B\res b$ is an isomorphism.
+If there is an injection $v:C_A\to C_B$ with
+$F_B(u(x))=v[F_A(x)]$ for all $x$, then $u$ viewed as a map to $B$
+is an arrow. In particular, whenever \eqref{eq:pi} and
+\eqref{eq:transport} hold and $e(A)$ is a stage with its image data,
+$\pi_A^e:A\to e(A)$ is itself an arrow.
+\end{lemma}
+\begin{proof}
+It remains to verify \eqref{eq:natural}. Use a further sufficiently
+high map $k$. On the domain of $k(v)$ we have
+\[
+                  k(v)^{-1}[k[C_B]]=k[C_A].
+\]
+If $k(v)(y)=k(z)$, elementarity implies $z\in\ran(v)$ and injectivity
+gives $y=k(v^{-1}(z))$. The other inclusion is immediate. Thus for
+$y\in k(A)$ the support test in \eqref{eq:support} holds for $y$ if
+and only if it holds for $k(u)(y)$ in $k(B)$. Since $k(u)$ is an
+isomorphism onto the cone below $k(b)$, it follows that
+\[
+                    k(u)(m_A^k)=m_B^k\wedge k(b).
+\]
+Intersect with $k(u(x))$ to obtain \eqref{eq:natural}. For the last
+assertion take $v=e\res C_A$. In particular the proof requires no
+commutation relation between $k$ and $e$.
+\end{proof}
+
+Bijections relabeling an algebra and its carrier and transporting all
+the data give a stage again. To see this before applying
+Lemma~\ref{lem:cone}, the carrier bijection and its image identify the
+two support tests by the same inverse image calculation. Transport
+\eqref{eq:pi} and \eqref{eq:transport} along these bijections. Both
+directions of the resulting isomorphism are then arrows.
+
+\subsection{Completing a separative basis}
+
+We use the regular open algebra of a separative poset $\PP$ with a
+greatest element. Recall that separativity means that $p\nleq q$
+implies the existence of $r\le p$ incompatible with $q$. In the
+topology of downward closed sets the regular opens form a complete
+Boolean algebra, with join the interior of the closure of the union.
+For a downward closed $U$, a condition belongs to the interior of its
+closure exactly when $U$ is dense below that condition. Separativity
+therefore identifies $p$ with its principal downset in $\RO(\PP)$.
+These downsets are dense in the positive part, without an appeal to
+maximal antichains.
+
+\begin{lemma}\label{lem:completion}
+Suppose $\PP$ has nonempty monotone supports $F(p)$ with carrier
+$C=F(1)$. For every sufficiently high $e$ suppose the support test
+$e(F)(s)\subseteq e[C]$ singles out a cone below $m\in e(\PP)$.
+Suppose also that an order isomorphism $\pi$ onto that cone sends $p$
+to the greatest common strengthening of $e(p)$ and $m$, with
+$e(F)(\pi(p))=e[F(p)]$. Then $\RO(\PP)$ is a stage with carrier $C$
+and supports
+\[
+                   \widehat F(a)=\bigcup_{p\in\PP,\ p\le a}F(p).
+\]
+Its distinguished element is $m$ viewed in the completion and its map
+\eqref{eq:pi} extends $\pi$.
+
+If $u:\PP\to A^+$ is monotone and lifts each positive $x\le u(p)$
+exactly below $p$, the formula
+\[
+                  \widehat u(a)=\bigvee_{p\in\PP,\ p\le a}u(p)
+\]
+gives a join-preserving map lifting exactly and preserving positivity.
+If $A$ is a stage and $e(u)\pi=\pi_A^eu$ for every sufficiently high
+$e$, then $\widehat u$ is an arrow.
+\end{lemma}
+\begin{proof}
+The support test in the completion singles out exactly the cone below
+$m$, since any positive part outside $m$ contains a basis element.
+The cone isomorphism induces an isomorphism of the regular open
+algebras, the latter on the image side being the relative algebra below
+$m$. For every $p\in\PP$ and $a\in\RO(\PP)$,
+\[
+                       \pi(p)\le e(a)\quad\Longleftrightarrow\quad p\le a .
+\]
+If $p\nleq a$, choose $r\le p$ in the basis disjoint from $a$.
+Then $\pi(r)\le \pi(p)$ is disjoint from $e(a)$. The converse follows
+from $\pi(p)\le e(p)$ when $p\le a$. Thus the
+map on the completion is exactly $a\mapsto e(a)\wedge m$, and the
+basis elements below the image of $a$ are precisely the $\pi(p)$ with
+$p\le a$. Taking the union of their supports proves
+\eqref{eq:transport}.
+
+For the second part let $a=\bigvee_i a_i$. If $\widehat u(a)$ has
+a positive part disjoint from all $\widehat u(a_i)$, some $u(p)$,
+$p\le a$, meets that part. Strengthen $p$ to project exactly onto
+the intersection. A further basis refinement lies below some $a_i$,
+contradicting positivity of its image. Hence $\widehat u$ preserves
+joins. For $x\le\widehat u(a)$ take the join of all $p\le a$ in the
+basis with $u(p)\le x$. Its image equals $x$, since every nonzero part
+of $x$ meets some $u(p)$ for $p\le a$, and can then be met by the
+image of a stronger condition mapping below $x$. Commutation follows
+from the description of the basis below $e(a)\wedge m$ and preservation
+of arbitrary joins by $\pi_A^e$ into its cone. The same proof works
+on any principal cone of the basis, with the distinguished element
+there given by the image of its top.
+\end{proof}
+
+\section{Boolean values along a tree}\label{sec:tree}
+
+\begin{definition}
+A \emph{serial diagram} $D$ consists of a set-sized rooted tree $H$
+of finite histories, a stage $B_h$ at every $h\in H$, and arrows
+$f_{kh}:B_k\to B_h$ for $h\sts k$, where $\sts$ denotes the initial
+segment relation. These arrows are identities for $h=k$ and compose
+along branches. Writing $\ch(h)$ for the set of immediate successors
+of $h$, require
+\begin{equation}\label{eq:cover}
+                 1_h=\bigvee_{k\in\ch(h)}f_{kh}(1_k).
+\end{equation}
+A \emph{condition} on $D$ is a tuple $d=(d_h)_{h\in H}$ with
+$d_h\in B_h$, $d_\varnothing>0$ and
+\begin{equation}\label{eq:rows}
+                  d_h=\bigvee_{k\in\ch(h)}f_{kh}(d_k)
+                         \qquad(h\in H).
+\end{equation}
+Write $\PP_D$ for these conditions, ordered coordinatewise. The tuple
+of units is the greatest condition.
+\end{definition}
+
+A history at which $d_h=0$ has only zero descendants. For $h\sts k$
+we have $f_{kh}(d_k)\le d_h$. The entire tuple records the possible
+histories, so a condition requires no choice of a branch.
+
+\begin{lemma}[Cuts]\label{lem:cuts}
+For $d\in\PP_D$ and $0<z\le d_h$, there is a condition $d[h:z]\le d$
+whose row at $h$ is $z$ and which vanishes on histories incomparable
+with $h$. Every stronger condition has positive row at $h$. The poset
+$\PP_D$ is separative.
+\end{lemma}
+\begin{proof}
+At $\ell\in H$ put
+\begin{equation}\label{eq:cut}
+ d[h:z]_\ell=
+ \begin{cases}
+ f_{h\ell}(z) & \ell\sts h,\\
+ d_\ell\wedge f_{\ell h}^\dagger(z) & h\stp\ell,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+The first expression is bounded by $d_\ell$, and at $h$ the second
+expression would also give $z$. At a proper ancestor there is only one
+possibly nonzero child and the equation follows by composition. At or
+above $h$ in the extension order, for a child $k$ of $\ell$ use
+\[
+ f_{k\ell}(d_k\wedge f_{kh}^\dagger(z))
+ =f_{k\ell}(d_k)\wedge f_{\ell h}^\dagger(z).
+\]
+This is \eqref{eq:frob} and the composition rule for right adjoints.
+Taking joins gives \eqref{eq:rows}. The root is positive. For any
+stronger condition the path to $h$ is the only possible path up to its
+length, so $h$ must still have positive value. If $d\nleq c$, take
+$h$ with $z=d_h\wedge\neg c_h>0$. The cut $d[h:z]$ is incompatible
+with $c$.
+\end{proof}
+
+Give $d$ the support
+\begin{equation}\label{eq:Psupp}
+              F_D(d)=\bigcup_{h\in H}\{h\}\times F_{B_h}(d_h),
+          \qquad C_D=F_D(1).
+\end{equation}
+These supports are nonempty and monotone.
+
+\begin{lemma}[The image cone]\label{lem:diagramcone}
+The basis $\PP_D$ with \eqref{eq:Psupp} satisfies the hypotheses of
+Lemma~\ref{lem:completion}. For every sufficiently high $e$ the cone
+isomorphism is
+\[
+ (\pi_D(d))_{e(h)}=\pi_{B_h}^e(d_h),\qquad
+ (\pi_D(d))_t=0\quad(t\in e(H)\dif e[H]).
+\]
+\end{lemma}
+\begin{proof}
+Take a common threshold for the stages and arrows of $D$, with room
+for the diagram and its Boolean computations. The displayed formula
+satisfies the row equations at each $e(h)$ by \eqref{eq:natural}
+and preservation of arbitrary joins by the isomorphism onto the
+cone in $e(B_h)$. Terms for children outside $e[H]$ contribute zero.
+A nonimage history cannot have an image descendant, since every
+initial segment of a finite image history is an image. The other
+row equations therefore also hold. The root stays positive.
+
+Put $m=\pi_D(1)$. A condition of $e(\PP_D)$ with support contained
+in $e[C_D]$ has zero nonimage rows, since a positive row would contribute
+its own history as a first coordinate. Its value at $e(h)$ must lie
+below $m_{B_h}^e$ by \eqref{eq:support}. Conversely these requirements
+suffice for the support test, by the row support tests. They say exactly
+that the condition is below $m$.
+
+For a condition below $m$ every image row has a unique inverse under
+$\pi_{B_h}^e$. These inverses form a condition on $D$, since applying
+$\pi_{B_h}^e$ to each proposed row equation gives the corresponding
+equation in the image diagram. This proves surjectivity and the order
+isomorphism. Row by row $\pi_D(d)$ is the greatest common strengthening
+of $e(d)$ and $m$. Finally \eqref{eq:transport} on the rows implies
+$e(F_D)(\pi_D(d))=e[F_D(d)]$.
+\end{proof}
+
+\begin{proposition}[Coherent projections]\label{prop:branch}
+The algebra $Q=\RO(\PP_D)$ is a stage. There are elements $q_h>0$
+of $Q$ and arrows $r_h:Q\res q_h\to B_h$ such that
+\begin{enumerate}
+\item $q_\varnothing=1$ and the elements at each level partition
+the unit, with $q_k\le q_h$ for $h\sts k$,
+\item $r_h(q_h)=1_h$ and for $h\sts k$,
+\[
+             r_h s_{kh}=f_{kh}r_k ,
+\]
+where $s_{kh}:Q\res q_k\to Q\res q_h$ is inclusion.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Apply Lemmas~\ref{lem:completion} and \ref{lem:diagramcone}.
+Take $q_h=1[h:1_h]$, using the greatest condition of $\PP_D$.
+It is supported on the path to $h$ and the histories extending $h$.
+The cuts at incomparable histories are incompatible and the cuts are
+nested on a path. At any given finite length $n$ their union is
+predense. Indeed from a positive root one reaches a positive row at
+length $n$ by \eqref{eq:rows} and finite induction, and cutting there
+refines the given condition into the corresponding $q_h$. This proves
+the partition assertion.
+
+On the basis below $q_h$ send $d$ to $d_h$. This value is positive,
+and exact lifting follows by cutting through $h$. On the corresponding
+image cone the row map at $e(h)$ agrees with $\pi_{B_h}^e$ applied to
+the original row by Lemma~\ref{lem:diagramcone}. Thus the last part
+of Lemma~\ref{lem:completion} gives the arrow $r_h$. On the basis
+below $q_k$, the row at $h$ is $f_{kh}$ of the row at $k$ because
+the intervening ancestors have only one possible continuing child.
+The equality passes to the completion by preservation of joins.
+\end{proof}
+
+\section{The uniform bound}\label{sec:bound}
+
+The diagram in Proposition~\ref{prop:branch} may have arbitrary
+rank even if all its algebras and arrows belong to one small category.
+A bound for the Boolean values alone would also leave open the size
+of their supports. The next argument handles both at once.
+
+\begin{lemma}\label{lem:fixed}
+In $\ZFR$ there are arbitrarily high limit ordinals $\Theta$ with
+$j(\Theta)=\Theta$. For each such $\Theta$ above $\crit(j)$ the
+restriction $j\res V_\Theta$ is an elementary map of $V_\Theta$ to
+itself and is a set.
+\end{lemma}
+\begin{proof}
+Above a proposed bound start with a limit ordinal and iterate $j$
+through the natural numbers using the expanded schemes. The supremum
+is fixed, since the image of the sequence is its shift. The restriction
+is a set by expanded Replacement. Apply pure elementarity to the
+satisfaction relation for the set structure $V_\Theta$, using the
+fact that each formula code is fixed.
+\end{proof}
+
+For $d\in\PP_D$ form a tagged disjoint union using just the histories
+$h$ satisfying $d_h>0$. Put
+\begin{equation}\label{eq:W}
+ W_D(d)=\{h:d_h>0\}
+   \ \sqcup\ \{(h,a):a\in B_h\res d_h\}
+   \ \sqcup\ \{(h,z):z\in F_{B_h}(d_h)\}.
+\end{equation}
+Let $t(D)$ be the least ordinal $\beta$ such that for some $d\in\PP_D$
+the set $W_D(d)$ is in bijection with a member of $V_\beta$. These
+definitions, including the requirement that $D$ be a serial diagram
+of stages and arrows, are in the pure language.
+
+\begin{lemma}[Boundedness]\label{lem:bound}
+$\ZFR$ proves that the class of ordinals $t(D)$ is bounded.
+\end{lemma}
+\begin{proof}
+For a given $D$, take a fixed rank as in Lemma~\ref{lem:fixed}
+sufficiently high to use Lemma~\ref{lem:diagramcone} for $D$.
+For every $d$, the set $W_D(d)$ is in bijection with
+$W_{j(D)}(\pi_D(d))$. On the three sorts use
+\[
+ h\longmapsto j(h),\qquad
+ (h,a)\longmapsto (j(h),\pi_{B_h}^j(a)),\qquad
+ (h,z)\longmapsto (j(h),j(z)).
+\]
+The first map covers all positive rows. The second is onto by
+the cone isomorphism below $\pi_{B_h}^j(d_h)$, and the third by
+\eqref{eq:transport}. All these maps exist as sets. It follows that
+\[
+                       j(t(D))=t(j(D))\le t(D).
+\]
+The equality uses pure elementarity in the universe. Thus every
+possible value is fixed by $j$.
+
+If the class of these values were unbounded, it would have a strictly
+increasing enumeration $\alpha\mapsto\theta_\alpha$ defined in the
+pure language without parameters. Indeed one can select the least
+available ordinal above all preceding values by set-length recursions.
+For $\kappa=\crit(j)$ we would have
+\[
+                    \theta_\kappa=j(\theta_\kappa)
+                               =\theta_{j(\kappa)}>\theta_\kappa .
+\]
+This contradiction establishes the bound. The proof chooses no
+sequence of diagrams realizing the enumerated ordinals.
+\end{proof}
+
+\begin{theorem}[A small category]\label{thm:small}
+In $\ZFR$ there is a nonempty small category $\C$, definable without
+parameters in the pure language, with the following properties.
+\begin{enumerate}
+\item Its objects are stages. It contains all arrows between its
+objects, is closed under cones, and has the restriction and inclusion
+arrows of Section~\ref{sec:stages}.
+\item For every serial diagram $D$ over $\C$ there is $Q\in\C$ with
+$q_h\in Q$ and, for $q_h>0$, arrows $r_h:Q\res q_h\to B_h$ in $\C$.
+The partitions and coherence in Proposition~\ref{prop:branch} hold,
+allowing zero pieces and omitting the unit-image requirement on $r_h$.
+\item $j(\C)=\C$. For every object $A$, $\pi_A^j:A\to j(A)$ is
+an arrow of $\C$, and for every arrow $f:B\to A$,
+\[
+                       j(f)\pi_B^j=\pi_A^j f .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose $\xi$ to be the least uncountable initial ordinal strictly above
+$\sup_D t(D)+\omega$. Take all stages whose presentations are in
+$V_\xi$ and all arrows between them. An arrow records its source,
+target and function. These data belong to $V_\xi$ since any fixed
+finite number of rank increases stays below $\xi$. The predicates
+are evaluated in the universe. We require no correctness of $V_\xi$.
+The two-element stage belongs to $\C$, and the cone construction
+gives (i). We identify $A\res 1$ with $A$, using its original data.
+
+For (ii), take a single $d$ and bijection witnessing the minimum in
+\eqref{eq:W}. Keep the histories with $d_h>0$. Restrict each remaining
+stage to $B_h\res d_h$, with carrier $F_{B_h}(d_h)$, and each arrow
+to the corresponding cones. The range condition follows from
+\eqref{eq:rows}. The resulting diagram is serial with the new units
+$d_h$. All the data can be recoded at once into $V_\xi$. Indeed use
+the chosen bijection to label the histories, the elements of each
+relative algebra and the carrier points of each row. Histories may be
+represented by the finite lists of their successive labels along the
+path from the root, taking the root to the empty history. Boolean
+operations, the tree relation, support membership and the arrow
+graphs are relations on bounded finite products of the labels. This
+uses a single bounded set of labels. There is no union of a family of
+unbounded ranks below $\xi$.
+
+The relabeled stages and arrows are legitimate by the transport
+observation after Lemma~\ref{lem:cone}. Construct $\PP$ and its
+regular open algebra for this relabeled diagram. The conditions are
+coded by subsets of the product of history and Boolean labels, and
+the regular opens by sets of such conditions. All supports and operations
+are coded using boundedly many further power sets. Consequently this
+new $Q$ belongs to $V_\xi$. Apply Proposition~\ref{prop:branch} and
+compose each row projection with the decoding isomorphism and the
+inclusion into the original $B_h$. Each resulting arrow has its source
+and target in $V_\xi$ and belongs to $\C$. The one bijection gives
+all these maps simultaneously, even if the original histories have
+very high rank. Set $q_h=0$ at the discarded histories. Coherence is
+preserved by transport and the partitions remain partitions.
+
+Finally $\C$ is uniquely specified by a pure definition without
+parameters. It is therefore fixed by $j$. Use a common sufficiently
+high fixed rank for all the requirements on its objects and arrows.
+The maps $\pi_A^j$ are independent of this rank by uniqueness in
+\eqref{eq:support}. The target $j(A)$ belongs to $\C$. Apply
+Lemma~\ref{lem:cone} to see that $\pi_A^j$ is itself an arrow,
+and then use \eqref{eq:natural} for (iii). Expanded Replacement gives
+the whole family as a set.
+\end{proof}
+
+\section{Names over a small category}\label{sec:names}
+
+The semantics in this section works over any nonempty small category
+$\C$. An arrow $f:B\to A$ is an extension of stage $A$. We write $fg$
+for $f\circ g$ when $g:D\to B$. A property of arrows into $A$ holds
+\emph{densely} if for every $f:B\to A$ there is $g:D\to B$ such that
+the property holds of $fg$. A sieve is a family of arrows closed under
+precomposition. Thus a dense sieve stays dense after restriction, and a
+dense refinement of a dense sieve is dense. Only these elementary facts
+about the dense topology are used.
+
+\subsection{Names and restriction}
+
+Construct sets $\N_\alpha(A)$ simultaneously over all stages. Start
+with $\N_0(A)=\varnothing$ and take unions at limits. At the successor
+stage take all subsets $\sigma$ of
+\[
+ \{(f,\rho): f:B\to A,\ \rho\in\N_\alpha(B)\}
+\]
+satisfying the stability requirement
+\begin{equation}\label{eq:stable}
+ (f,\rho)\in\sigma,\quad g:D\to B
+ \quad\Longrightarrow\quad (fg,g^*\rho)\in\sigma .
+\end{equation}
+For $f:B\to A$ the restriction of an $A$-name is defined by
+\[
+ f^*\sigma=\{(g,\rho):(fg,\rho)\in\sigma,\quad g:D\to B\}.
+\]
+The stability test uses restrictions already defined at earlier ranks.
+Restriction preserves the rank bound. It satisfies
+$\id^*\sigma=\sigma$ and $g^*f^*\sigma=(fg)^*\sigma$ literally.
+The sets of names are increasing. The rank of a name is the least
+$\alpha$ at which it belongs to $\N_{\alpha+1}$. In particular a
+component name has strictly smaller rank. We take all ordinals as
+possible ranks.
+
+For $x$ a ground set put
+\[
+ \cname{x}_A=\{(f,\cname{y}_B): f:B\to A,\ y\in x\}.
+\]
+This notation suppresses the stage when unambiguous. A collection of
+pairs $(f,\rho)$ of bounded rank generates a name by adjoining all
+$(fg,g^*\rho)$. We call this its closure under restriction.
+
+\subsection{Truth}
+
+The following clauses define atomic forcing by simultaneous recursion.
+For a tuple of names the restriction symbol acts componentwise.
+\begin{align*}
+ A\forces \sigma\in\tau
+ &\quad\Longleftrightarrow\quad
+ \text{densely in } f:B\to A\text{ there is }(f,\rho)\in\tau
+       \text{ with } B\forces f^*\sigma=\rho,\\
+ A\forces \sigma=\tau
+ &\quad\Longleftrightarrow\quad
+ \begin{cases}
+ B\forces \rho\in f^*\tau &\text{for every }(f:B\to A,\rho)\in\sigma,\\
+ B\forces \rho\in f^*\sigma &\text{for every }(f:B\to A,\rho)\in\tau .
+ \end{cases}
+\end{align*}
+One argument drops in rank and the other does not increase, so the
+decreasingly sorted rank pair decreases lexicographically. Falsity is
+never forced. Conjunction is forced componentwise. The remaining
+clauses, with the parameters restricted at each arrow, are
+\begin{align*}
+ A\forces\varphi\to\psi
+ &\iff \text{for all } f:B\to A,\quad B\forces\varphi
+                                   \ \Longrightarrow\ B\forces\psi,\\
+ A\forces\forall x\,\varphi(x)
+ &\iff \text{for all } f:B\to A\text{ and all }B\text{-names }\rho,
+                                      \quad B\forces\varphi(\rho),\\
+ A\forces\exists x\,\varphi(x)
+ &\iff \text{densely in }f:B\to A\text{ some } B\text{-name }\rho
+                                    \text{ satisfies }B\forces\varphi(\rho).
+\end{align*}
+For disjunction require that densely some disjunct be forced.
+Negation abbreviates implication to falsity. The clauses for any
+\emph{fixed} formula are definable in set theory. The set bound on
+the category is important for the name recursion and the schemes below.
+
+\begin{lemma}\label{lem:logic}
+Forcing is persistent under restriction and local, in the sense that
+truth on a dense family of arrows implies truth at the stage. Forced
+equality is an equivalence relation respected by membership and all
+formulas. These clauses are sound for classical first-order logic with
+equality.
+\end{lemma}
+
+\begin{proof}
+For membership, persistence and locality follow from the two density
+facts and \eqref{eq:stable}. For equality, persistence follows by
+composition. If equality holds densely, fix a component $(f,\rho)$ of
+one side. Densely below $f$ its restrictions are components of that
+side at stages forcing equality. Membership in the other side then
+holds densely below $f$, hence at $\dom f$. This gives locality.
+
+Reflexivity follows by induction on name rank, using the component
+itself at the identity and its restrictions as witnesses. Symmetry is
+part of the definition. Prove transitivity and substitution in the two
+places of membership simultaneously by induction on the decreasingly
+sorted triple of ranks. For transitivity, given $\sigma=\tau=\upsilon$
+and $(f,\rho)\in\sigma$, we have $\rho\in f^*\tau$. On a dense
+refinement $g$, $g^*\rho$ equals a component $\theta$ of $\tau$ at
+$fg$. That component belongs to $(fg)^*\upsilon$ by the second
+equality. Substitute for $\theta$ by the induction hypothesis, and use
+locality. The reverse inclusion follows by symmetry. For substitution
+in $\sigma\in\tau$ on the left, pass to a component of $\tau$ witnessing
+membership locally and use transitivity on the smaller triple. For
+substitution on the right, the component witnessing membership on a
+refinement belongs to the new right side by the equality clause. Now
+use substitution on the left with that component in place of the old
+right side. In each invocation at least one rank has strictly decreased.
+
+Induction on formulas gives persistence, locality and substitution.
+For implication, for example, any extension forcing the antecedent
+can be refined densely to ones also forcing the implication. Apply
+locality to the consequent. The universal clause works the same way
+with a specified name. For existential quantifiers and disjunctions
+one composes dense refinements. These properties verify the usual
+introduction and elimination rules. In particular an elimination from
+an existential assertion may use a local witness on each extension of
+a dense family and then locality for the conclusion. Finally, if no
+extension forces $\neg\varphi$, every extension has a further extension
+forcing $\varphi$. Locality gives double-negation elimination.
+\end{proof}
+
+Ground check names have the correct atomic diagram. In fact induction
+on the ranks of two ground sets shows that equality of check names
+is forced exactly for equal sets, and that membership of check names
+is forced exactly for true memberships. A forced member of a check
+name is locally equal to a check name for an actual member.
+
+\begin{proposition}\label{prop:zf}
+All stages force $\ZF$. The same proof gives the expanded schemes if
+one has extra operations on names that commute with restriction,
+respect forced equality and are definable using predicates for which
+the ground satisfies Separation and Replacement.
+\end{proposition}
+
+\begin{proof}
+For Extensionality, each component of a name is forced to belong to
+its restriction at the indicated arrow. Thus mutual inclusion gives
+exactly the equality test. The empty name is empty. Pairing is given
+by taking the closure under restriction of two pairs at the identity,
+and the union of $\sigma$ has the name
+\[
+             \{(fg,\theta):(f,\rho)\in\sigma,\ (g,\theta)\in\rho\}.
+\]
+For each assertion the reverse inclusion follows by passing locally
+to witnessing components. The pairing operation commutes literally
+with restriction, as do the resulting names for ordered pairs and finite
+tuples. The check name for $\omega$ is inductive. It is the least
+inductive set by induction on ground integers and locality for members
+of $\cname{\omega}$.
+
+Given parameters $\vec a$ at $A$, separate from $\sigma$ the pairs
+$(f:B\to A,\rho)$ satisfying $B\forces\varphi(\rho,f^*\vec a)$.
+Persistence gives stability. The membership clause and substitution
+give exactly the required subset. For Power Set take all pairs
+$(f:B\to A,\tau)$ with $\tau$ a stable subname of $f^*\sigma$, that
+is, a subset of its set of pairs satisfying \eqref{eq:stable}.
+These form a set. Every such subname is a forced subset. Conversely,
+if $B\forces x\subseteq f^*\sigma$, separate from $f^*\sigma$ by
+membership in $x$ to obtain a stable subname forced equal to $x$.
+
+For Collection suppose
+$A\forces\forall x\in\sigma\,\exists y\,\varphi(x,y,\vec a)$.
+For every $(f:B\to A,\rho)\in\sigma$ and every $g:D\to B$ on
+which an actual witnessing name exists, record the least rank of a
+$D$-name $\theta$ with
+\[
+              D\forces\varphi(g^*\rho,\theta,(fg)^*\vec a).
+\]
+There are set many such tests. Replacement bounds all the recorded
+ranks by one ordinal. Use the closure under restriction of the pairs
+$(fg,\theta)$ for all witnesses within the bound. This name collects
+witnesses since the tests with a witness are dense below each $f$.
+Every input is locally represented by such a component. Separation
+and Collection give Replacement. No witness function on the tests
+has been chosen.
+
+For Foundation suppose some stage forces a nonempty set with no
+membership-minimal element. Among all names forced to be members of
+this set after some extension, take one of least rank, at a witnessing
+stage. It is forced there to meet the original set. Refine to witness
+the intersection and then to realize the witness by a component of
+the chosen name. This contradicts minimality. For the expanded schemes
+the same arguments apply to the expanded forcing clauses, using the
+specified predicates in the ground.
+\end{proof}
+
+\section{Dependent choice for arbitrary names}\label{sec:dc}
+
+Use the small category from Section~\ref{sec:bound}. An arrow to an
+algebra may have its image in a proper cone. This feature lets us use
+Boolean partitions in the semantics.
+
+\begin{lemma}\label{lem:partition}
+Let $(q_i)_{i\in I}$ be a partition of unity in $Q$, omitting zero
+terms. The inclusions $s_i:Q\res q_i\to Q$ generate a dense sieve.
+An arrow factoring through $s_i$ determines $i$ and the factorization
+uniquely.
+\end{lemma}
+\begin{proof}
+For $f:B\to Q$ choose $i$ with $f(1)\wedge q_i>0$, and lift this
+intersection to $b>0$ below $1_B$. Restricting to $B\res b$ makes
+the composite factor through $s_i$ by the restriction property of
+arrows. Uniqueness follows from positivity of the top image, disjointness,
+and injectivity of the inclusion.
+\end{proof}
+
+\begin{theorem}\label{thm:dc}
+All stages force $\DC$.
+\end{theorem}
+\begin{proof}
+At a stage $A$ suppose that $X,R,x$ are names such that
+\[
+        A\forces x\in X\ \wedge\
+                   (\forall y\in X)(\exists z\in X)\ y\,R\,z .
+\]
+We show that after some extension there is a witnessing sequence
+starting at $x$. Applying the same argument after every extension gives
+the density required by the existential clause.
+
+Construct a tree of finite histories in the ground. Put $B_\varnothing=A$,
+$u_\varnothing=\id_A$ and $x_\varnothing=x$. At a node $h$ we have an
+arrow $u_h:B_h\to A$ and a $B_h$-name $x_h$ forced to belong to
+$u_h^*X$. Include as children \emph{all} pairs $(f,\rho)$ with
+$f:B\to B_h$ such that
+\[
+        (u_hf,\rho)\in X,\qquad
+        B\forces (f^*x_h)\mathrel{(u_hf)^*R}\rho .
+\]
+For this child $k$ put $B_k=B$, $f_{kh}=f$, $u_k=u_hf$ and
+$x_k=\rho$. The first test is literal membership in the name.
+It implies forced membership at $B$. All the data form a set, since
+the category is small and the new names come from the components of
+one fixed name. Use composites for longer paths.
+
+We claim that the images of the child units cover $1_{B_h}$. For any
+$b\in B_h^+$, first restrict to $B_h\res b$. There an extension
+witnesses a successor by seriality. Refine further until its name
+equals a component of the restriction of $X$. Substitution gives a
+child whose top image is nonzero and below $b$. This proves the claim,
+so we have a serial diagram. This argument does not fix one witness
+for each of the possible values of $b$.
+
+Apply Theorem~\ref{thm:small} to obtain $Q$, the elements $q_h$ and
+the arrows $r_h:Q\res q_h\to B_h$ for $q_h>0$. Write $s_h$ for the
+cone inclusions. At the root we have an arrow $r:Q\to A$. For every
+retained $h$,
+\[
+                    u_h r_h=r s_h .
+\]
+At level $n$ take, on the piece $q_h$ for $|h|=n$, the value
+$r_h^*x_h$. More formally take the $Q$-name $w$ generated under
+restriction by the pairs
+\[
+             \bigl(s_h,\langle\cname{|h|},r_h^*x_h\rangle\bigr)
+                       \qquad(q_h>0).
+\]
+Ordered pairs inside the second coordinate are names for ordered pairs.
+
+We check $Q\forces w:\cname{\omega}\to r^*X$. At any stage, a member
+of $w$ is locally one of the displayed pairs after a further
+restriction. Every input locally equals a ground integer, and at each
+$n$ the pieces at level $n$ are dense in the sense of
+Lemma~\ref{lem:partition}. Two displayed values for the same integer at
+a common stage must arise from the same history with the same restriction
+arrow, again by that lemma. These facts give totality, the range
+condition and functionality. At zero the value is $r^*x$.
+For a child $k$ of $h$ with $q_k>0$, write $s_{kh}:Q\res q_k\to
+Q\res q_h$ for inclusion. By coherence
+\[
+               r_h s_{kh}=f_{kh} r_k .
+\]
+Consequently on the piece $q_k$ the two successive values are
+$r_k^*f_{kh}^*x_h$ and $r_k^*x_k$. The defining edge assertion for
+$k$ restricts to exactly the required assertion there. The pieces at
+level $n+1$ are dense for each $n$, so locality gives every edge.
+This proves the theorem.
+\end{proof}
+
+\section{Lifting the embedding}\label{sec:lift}
+
+Return to the ground theory $\ZFR$. The category is defined by a
+formula of the pure language without parameters, so $j(\C)=\C$.
+Let $\pi_A:A\to j(A)$ be the arrows of
+Theorem~\ref{thm:small}. For each $A$-name $\sigma$ define
+\begin{equation}\label{eq:L}
+                L_A(\sigma)=\pi_A^*j(\sigma).
+\end{equation}
+Elementarity for the pure definition of the name recursion makes
+$j(\sigma)$ a $j(A)$-name. For $f:B\to A$ the commutative squares
+give the literal identity
+\[
+ L_B(f^*\sigma)
+    =\pi_B^*j(f)^*j(\sigma)
+    =f^*\pi_A^*j(\sigma)
+    =f^*L_A(\sigma).
+\]
+Here all restrictions are in the same category, including restriction
+along $\pi_A$.
+
+\begin{lemma}\label{lem:transfer}
+For each formula $\varphi$ of the pure membership language and tuple
+of $A$-names $\vec\sigma$,
+\[
+ A\forces\varphi(\vec\sigma)
+       \quad\Longrightarrow\quad
+ A\forces\varphi(L_A\vec\sigma).
+\]
+\end{lemma}
+\begin{proof}
+The forcing definition for this fixed formula uses only the pure
+language with the category as a parameter. Applying $j$ yields
+$j(A)\forces\varphi(j(\vec\sigma))$. Restrict along $\pi_A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The equality instance of Lemma~\ref{lem:transfer} permits interpretation
+of the new function symbol $\jb$ by $L_A$ at each stage. Naturality
+makes this interpretation commute with restriction, also for terms
+with nested applications. The operation \eqref{eq:L} is definable in
+the ground language with $j$, and the ground has both expanded schemes.
+Proposition~\ref{prop:zf} therefore applies in the expanded language.
+In particular this argument verifies Collection for unbounded formulas
+involving $\jb$.
+
+For every pure formula $\varphi$, apply Lemma~\ref{lem:transfer} to
+$\varphi$ and its negation at \emph{all} stages. Naturality gives the
+forward implication of the internal elementarity biconditional and the
+contrapositive of its reverse. Classical logic gives the biconditional
+with arbitrary parameters. The recursion for check names yields
+\[
+               L_A(\cname{x}_A)=\cname{j(x)}_A.
+\]
+In particular the ground critical point is moved. Every ordinal below
+its check name is locally a check name for a smaller ordinal, and is
+fixed. Thus $\jb$ is nontrivial. Theorem~\ref{thm:dc} supplies $\DC$.
+
+For each sentence $\varphi$ translate it to the assertion that all
+stages force $\varphi$. Soundness gives a translation of proofs. No
+stage forces falsity, and there is at least one stage. This argument
+also preserves arithmetic truth in the following precise sense. For
+each arithmetic formula with ground integer parameters the ground proves
+its equivalence to its translation on check integers. Induct on the
+formula, using the correctness of finite arithmetic on check integers
+and local representation of elements of $\cname{\omega}$. For example,
+a forced existential over this set has a further stage with a ground
+integer witness, to which the induction hypothesis applies.
+
+The proof translation is effective. Atomic forcing uses the one
+definable rank recursion, and each logical operation adds its displayed
+clause. The proofs of persistence, substitution and the semantic rules
+are obtained by induction on the input formula. Each use of a scheme
+in the interpreted proof is replaced by the corresponding argument
+above for its defining formula. In the transfer lemma the required
+ground elementarity instance is for the pure forcing formula just
+constructed. Thus a proof of contradiction would translate to a proof
+of contradiction in $\ZFR$. The other direction is inclusion of theories.
+\end{proof}
+
+\subsection{The formulation of elementarity}
+
+In \cite[Section~1.1]{Sch} the embedding axiom is expressed using
+$\Sigma_1$-elementarity. We spell out why that convention gives the
+same comparison here. An embedding of the universe preserving
+$\Sigma_1$ truth in both directions is cofinal. Indeed
+$y=V_\alpha$ has a $\Pi_1$ definition, since the rank comparison
+$\rank(x)<\alpha$ is $\Delta_1$ on ordinal arguments by the existence
+and uniqueness of a rank function on a transitive set containing $x$.
+Consequently $j(V_\alpha)=V_{j(\alpha)}$, and $j$ is nondecreasing on
+ordinals.
+
+For completeness, cofinality and bounded elementarity give each
+instance of pure elementarity. Induct on the L\'evy hierarchy,
+using closure of the levels under bounded quantification over $\ZF$.
+In the reverse existential step, a witness for
+$\exists x\,\psi(x,j(\vec a))$ belongs to some $j(b)$ by cofinality.
+Transfer $\exists x\in j(b)\,\psi(x,j(\vec a))$ at the preceding
+level. The forward step uses the image of a witness. Taking negations
+completes the induction. Conversely, even for the uniform version of
+the $\Sigma_1$ axiom, apply full elementarity to the single formula
+for $\Sigma_1$ satisfaction. Formula codes are fixed, and the image
+of a finite tuple is the tuple of images. Thus the argument covers
+the uniform convention as well.
+
+\section{Realization along a generic sequence}\label{sec:real}
+
+There is a second way to check the semantics. It also describes where
+the sequence witnessing dependent choice lives. We give the argument
+for a transitive set model $M$ of $\ZFR$, writing $j$ for its
+embedding. All names, arrows and forcing assertions in this section
+are computed in $M$. The argument over the universe works in the same
+way, formula by formula, using the ground and its embedding as external
+predicates.
+
+In $M$ let $P$ consist of finite strings of composable arrows
+\[
+       A_0 \xleftarrow{f_0} A_1
+           \xleftarrow{f_1} \cdots
+           \xleftarrow{f_{n-1}} A_n ,
+\]
+starting with the fixed two-element stage $A_0$. Order these strings
+by end extension. There is a greatest condition of length zero.
+Identities allow extension to every finite length. Let a $P$-generic
+over $M$ give an infinite string, and for $n\le m$ write $f_{nm}$
+for its composite $A_m\to A_n$, taking $f_{nn}$ to be the identity.
+Whenever a sieve in $M$ is dense at $A_n$, some $f_{nm}$ belongs to it.
+Indeed below the prefix through $A_n$, any longer prefix can be
+extended by a single arrow to achieve this.
+
+For an $A_n$-name $\sigma$ define by rank recursion
+\begin{equation}\label{eq:val}
+       v_n(\sigma)=\{v_m(\rho):m\ge n,\ (f_{nm},\rho)\in\sigma\}.
+\end{equation}
+Write $N$ for all these values. By \eqref{eq:stable}, a component
+at time $m$ persists to every later time with its name restricted.
+Induction on rank therefore gives
+\begin{equation}\label{eq:valres}
+               v_n(\sigma)=v_m(f_{nm}^*\sigma)\qquad(n\le m).
+\end{equation}
+For the inclusion from left to right, a component first seen before
+$m$ gives the same value at $m$ by the induction hypothesis. The
+other inclusion follows from composition. Check names give the
+ground sets, and $N$ is transitive by \eqref{eq:val}. The rank of an
+evaluation is at most the name rank, so the ordinals of $N$ are
+exactly those of $M$. All the individual evaluations belong to the
+ordinary generic extension. For a fixed name one need only evaluate
+the set of its iterated components at the possible times.
+
+\begin{lemma}[Truth along the sequence]\label{lem:truth}
+For pure formulas and $A_n$-names,
+\[
+ N\models\varphi(v_n(\vec\sigma))
+ \quad\Longleftrightarrow\quad
+ (\exists m\ge n)\quad A_m\forces\varphi(f_{nm}^*\vec\sigma).
+\]
+The same holds for the expanded language when $N$ is equipped with
+$J(v_n(\sigma))=v_n(L_{A_n}\sigma)$.
+\end{lemma}
+\begin{proof}
+For the atomic clauses induct on the sorted pair of ranks. A forced
+membership gives a dense sieve witnessing that membership by a
+component and a forced equality of lower rank. The string meets
+the sieve. Conversely a true membership has a witnessing component in
+\eqref{eq:val}. Equality with this component is forced at some later
+stage by induction. The component persists there, giving forced
+membership.
+
+A forced equality gives equality of values by applying the lower-rank
+membership assertion to each component seen along the string. For
+the converse use the following dense sieve. On a refinement either
+equality is forced or one of the two names has a component at the
+identity forced not to belong to the other. Indeed, when equality is
+not forced the equality clause gives an arrow and a component for which
+membership is not forced. By locality there is a further extension
+forcing its negation, and the component persists. If the two values are
+equal, the latter alternative is impossible by the lower-rank membership
+assertion and persistence. This proves the atomic equivalences.
+
+By \eqref{eq:valres} and naturality, two representatives of the same
+value may be compared at a common stage. The equality just proved
+and Lemma~\ref{lem:transfer} show that $J$ is well defined. It extends
+$j$ on the ground check names. Evaluation of terms now commutes with
+their interpretation by the operations $L_A$.
+
+For the logical induction it suffices to treat conjunction, negation
+and existence. Two eventual assertions hold together at a common later
+stage. The sieve of arrows deciding a formula is dense, and opposite
+decisions cannot occur on one string. For an existential assertion the
+string meets the dense sieve giving an actual name for a witness.
+Conversely every witness in $N$ has a name, which can be brought to a
+common stage with the parameters by \eqref{eq:valres}. Apply the
+induction hypothesis there. For each fixed formula the needed sieves
+belong to $M$ by the appropriate Separation scheme.
+\end{proof}
+
+In particular $(N,\in,J)$ satisfies $\ZFR+\DC$. The whole ordinary
+generic extension is used only to supply the string. For example, the
+name in Section~\ref{sec:dc} evaluates to a sequence in $N$ itself.
+The distinction between $N$ and the full generic extension avoids any
+requirement that a lift to that full extension fix the generic string.
+
+\subsection{An explicit symmetric system}\label{sec:hs}
+
+For clarity we give a direct description of $N$ as a symmetric
+extension for this very forcing. This description is optional for the
+consistency argument. All automorphisms below act on the complete
+Boolean algebra of regular opens of the string forcing $P$.
+For a finite string $s$ write $A_s$ for its last stage and $[s]$
+for its basic Boolean condition. If $t$ extends $s$, let $f_{st}$ be
+the composite $A_t\to A_s$. Every stage receives at least two distinct
+arrows. Besides the identity one can use an isomorphism from a
+differently labeled copy, by Lemma~\ref{lem:cone} and transport.
+In particular incomparable strings give disjoint conditions and $P$
+is separative.
+
+For incomparable strings $u,v$ with $A_u=A_v$ there is a Boolean
+automorphism interchanging $[u]$ and $[v]$ by replacement of the
+indicated prefixes, leaving the rest of each string unchanged and
+acting identically off their union. Let $\mathcal G$ be the group
+generated by all these interchanges. For a string $s$ let $H_s$ be
+the subgroup generated by interchanges of the following types.
+\begin{enumerate}
+\item Both strings are incompatible with $s$.
+\item Both extend $s$ and $f_{su}=f_{sv}$.
+\end{enumerate}
+Use the normal filter of subgroups generated by the $H_s$. Thus a
+subgroup belongs to the filter if it contains a finite intersection
+of conjugates of these subgroups. A Boolean name is symmetric if its
+stabilizer belongs to the filter, and hereditarily symmetric if this
+also holds recursively for all its component names.
+
+\begin{proposition}\label{prop:sym}
+The realization $N$ in \eqref{eq:val} is exactly the class of values
+of hereditarily symmetric names for this system.
+\end{proposition}
+\begin{proof}
+First let $\sigma$ be a site name at $A_s$. Recursively form the
+ordinary Boolean name with a pair
+$(\widehat\rho_t,[t])$ for every extension $t$ of $s$ and every
+$(f_{st},\rho)\in\sigma$, where the lower names have already been
+made hereditarily symmetric. It evaluates on $[s]$ to the value from
+\eqref{eq:val}, and elsewhere to the empty set. It is fixed up to
+forced equality by $H_s$. Indeed, for a generator of type (ii) the
+two paths have a common tail starting at the common terminal stage of
+$u,v$, with the same composite back to $A_s$. The two restricted site
+names are therefore identical, and their evaluations agree by
+\eqref{eq:valres}. Type (i) is immediate. To make the stabilization
+literal, take for $\widehat\sigma_s$ the union of the sets of
+name-coefficient pairs of all $H_s$-translates of this Boolean name.
+All these translates have the same value. Normality preserves hereditary
+symmetry of the component names. This gives the first inclusion.
+
+For the converse call $s$ suitable for a Boolean name $\tau$ if all
+interchanges of type (ii) for $s$ fix $\tau$ as a name. Suitability
+persists to longer strings. For any symmetric $\tau$ the suitable
+strings are dense. To prove this, take a finite intersection of
+$g_i H_{s_i} g_i^{-1}$ fixing $\tau$. Densely we may arrange that
+each $g_i^{-1}$ acts on $[s]$ by replacement of $s$ by a prefix
+$t_i$ with the same last stage, and that $t_i$ either extends $s_i$
+or is incompatible with it. Indeed a single interchange acts by prefix
+replacement or identity on a dense family of cones. For a finite word
+refine successively, pulling back any further prefix by the current
+replacement. Then lengthen to decide compatibility with each $s_i$.
+Conjugating an interchange of type (ii) below $s$ by $g_i^{-1}$ now
+gives a generator for $H_{s_i}$. In the extending case the equal
+composites to $A_s=A_{t_i}$ remain equal on composition to $A_{s_i}$.
+This proves the density assertion. It also shows that the filter is
+proper, since below any prefix there are distinct incomparable paths
+with the same composite, using the identity and a trip to an isomorphic
+copy and back.
+
+For a hereditarily symmetric name $\tau$ and a suitable $s$, define
+a site name $\tau_s^\circ$ at $A_s$ by rank recursion. Use the closure
+under restriction of the pairs
+\[
+ (f_{st},\rho_t^\circ)
+ \quad\text{where}\quad
+ (\rho,b)\in\tau,\quad t\text{ extends }s,\quad [t]\le b,\quad
+ t\text{ is suitable for }\rho .
+\]
+We prove that on a generic path through $s$, this name has the
+ordinary value of $\tau$. An actual member of $\tau$ on that path
+comes from some $(\rho,b)$ with $b$ in the Boolean generic. There is
+a prefix $t$ on the path as in the display, by density of suitability.
+Induction gives the required value.
+
+In the other direction a component used at a prefix $v$ of the actual
+path arises from some $t$ as in the display and an arrow $a:A_v\to A_t$
+with
+\[
+                          f_{sv}=f_{st}a .
+\]
+Its site name there is $a^*\rho_t^\circ$. Replace $v$ by the string
+$w$ obtained by appending $a$ to $t$, retaining the same tail after
+$A_v$. The resulting path is generic and the value of $\tau$ is
+unchanged, as we now check. If $v=w$ there is nothing to do, and if
+they are incomparable this is the interchange allowed by suitability
+of $s$. If they are distinct and comparable, densely a common tail
+segment makes the resulting prefixes incomparable. Indeed as long as
+they remain comparable, the next arrow on the shorter side that would
+preserve comparability is prescribed. There is a different available
+arrow. The actual generic meets this dense set of continuations. The
+lengthened prefixes have the same composite to $A_s$, so their
+interchange also fixes $\tau$ and gives exactly the replacement in
+question.
+
+The new path passes through $t$ and realizes $b$. By induction the
+ordinary value of $\rho$ on that path is the value of $\rho_t^\circ$
+there. By restriction along $a$ and the unchanged tail it is precisely
+the component value on the original path. It therefore belongs to
+the original value of $\tau$. This proves the reverse inclusion on
+every suitable prefix, which suffices by density.
+\end{proof}
+
+\section{The Berkeley hypothesis and consistency}\label{sec:bc}
+
+An uncountable cardinal $\delta$ is Berkeley if for every transitive set $M$ with
+$\delta\in M$ and every $\alpha<\delta$ there is an elementary
+$e:M\to M$ with $\alpha<\crit(e)<\delta$. We call an uncountable
+limit ordinal $\gamma$ inaccessible if no $V_\rho$, $\rho<\gamma$,
+admits a cofinal map to $\gamma$.
+
+\begin{lemma}\label{lem:bc}
+In $\ZF+\BC$ there is an inaccessible $\gamma$ and a nontrivial
+elementary $k:V_\gamma\to V_\gamma$.
+\end{lemma}
+\begin{proof}
+Fix a Berkeley cardinal $\delta$ and a limit $\Theta>\delta+\omega$.
+For any $a\in V_\Theta$ we can arrange that a self-map of $V_\Theta$
+with critical point arbitrarily high below $\delta$ fixes $a$.
+Apply the definition to
+\[
+                  V_\Theta\cup\{V_\Theta,\{V_\Theta,a\}\}.
+\]
+The last pair is the unique element belonging to no element of this
+structure. Of its two members $V_\Theta$ is the one containing the
+other. Both are therefore fixed, and relativization gives the asserted
+map. A single tuple can code several parameters.
+
+Every such critical point $\kappa$ is inaccessible. The map fixes
+$V_\kappa$ pointwise by rank induction. If $V_\rho$ mapped cofinally
+into $\kappa$ for $\rho<\kappa$, the image function would have the
+same domain and values but be cofinal in the image of $\kappa$.
+Critical points exceed $\omega$ and are limit ordinals. This supplies
+inaccessibles unbounded in $\delta$.
+
+Take $e$ fixing $\delta$, and if $\operatorname{cf}(\delta)=\omega$
+also fix a chosen cofinal $\omega$-sequence in $\delta$. Put
+$\lambda=\sup_{n<\omega}e^n(\crit(e))$. If
+$\operatorname{cf}(\delta)>\omega$ then $\lambda<\delta$ immediately.
+Otherwise every term of the cofinal sequence is fixed, and one above
+$\crit(e)$ bounds the entire critical sequence. Again $\lambda<\delta$.
+The critical sequence is a set in $V_\Theta$ whose image is its shift,
+so $e(\lambda)=\lambda$. The least inaccessible $\gamma$ above
+$\lambda$ is below $\delta$ and is computed correctly in $V_\Theta$.
+It is fixed by $e$. Restrict $e$ to $V_\gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:berkeley}]
+The set structure $(V_\gamma,\in,k)$ from Lemma~\ref{lem:bc} satisfies
+$\ZFR$ including the expanded schemes. For any formula, the required
+separation set has rank below $\gamma$. For a functional relation on a
+set in $V_\gamma$, satisfaction in this set structure gives the function
+externally. The ranks of the outputs are bounded below $\gamma$ by
+inaccessibility, extending the rank function by zero to a suitable
+$V_\rho$ if needed. This verifies Replacement. Equivalently, for
+Collection bound the least witness ranks and take a rank containing
+witnesses.
+
+One may now use the proof translation of Theorem~\ref{thm:main}. We
+give a direct account of its uniformity here, where the desired
+conclusion is an internal consistency assertion. Carry out the
+construction in $(V_\gamma,\in,k)$. Externally the category, all the
+names of this structure, and their restriction and lift operations
+are sets. The forcing predicates for all formulas can therefore be
+formed by recursion on formula codes in the ambient universe.
+Atomic forcing agrees with the internal rank recursion. The clauses
+for every pure formula agree with their relativization to $V_\gamma$.
+In particular the transfer argument uses elementarity of $k$ on a
+\emph{set} structure. Uniformly, apply $k$ to the assertion expressed
+by the forcing formula for the given code, with the category and the
+tuple of names as parameters. The formula-building recursion on codes
+is primitive recursive and the codes are fixed. Equivalently one can
+verify agreement with these syntactic translations by induction on
+codes using satisfaction for $(V_\gamma,\in,k)$.
+
+For the expanded schemes one can also argue externally. The tests in
+the proof of Proposition~\ref{prop:zf} for any fixed name have indices
+in a bounded rank below $\gamma$. Separation on such a set and the
+bound on least witness ranks hold for the external forcing predicates
+by inaccessibility. Hence the interpreted schemes hold uniformly in
+the code. For $\DC$ the diagram of Section~\ref{sec:dc} is a set of
+the structure, and the small category theorem applies there.
+
+Thus the ambient theory verifies soundness for every finite proof
+from $\ZFR+\DC$. A proof of contradiction would make a nonempty
+category of stages force falsity. This proves the stated arithmetic
+consistency assertion. No principle selecting generic filters or
+producing a two-valued quotient is involved.
+\end{proof}
+
+\begin{remark}
+The argument does not assert that the interpreted universe satisfies
+$\BC$. In particular there is no conflict with the failure of countable
+choice when the least Berkeley cardinal has countable cofinality
+\cite[Section~5]{BKW}. Fixing a stage $A$ and a name $\sigma$ by the
+ground embedding need not fix the interpreted value, since the arrow
+$\pi_A^j:A\to A$ may have its image in a proper cone.
+\end{remark}
+
+There is also a transitive-model conclusion.
+
+\begin{corollary}\label{cor:ctm}
+$\ZF+\BC$ proves that $L$ contains a countable transitive model of
+$\ZFR+\DC$ in the expanded language.
+\end{corollary}
+\begin{proof}
+In the ambient universe use the set forcing of
+Section~\ref{sec:real} for $M=V_\gamma$ as in Lemma~\ref{lem:bc}.
+A generic over the universe is generic over $M$. The realization
+gives a transitive set model of height $\gamma$ with the indicated
+function. In a further set-forcing extension collapse its domain to
+be countably infinite. One can use finite partial maps from $\omega$
+onto the domain. There are now a relation $E$ and a function on
+$\omega$ coding that model, along with a map $\ell:\omega\to\gamma$
+such that $i\,E\,k$ implies $\ell(i)<\ell(k)$.
+
+Here are details of the descent, to avoid any choice assumption in the
+ground. Use a real coding the structure and a full satisfaction relation
+for it. The compositional clauses, extensionality and satisfaction of
+all the axioms are arithmetic tests on this real, using a recursive
+enumeration of axioms. In $L$ form a tree of finite approximations to
+the real, the ordinal labels below $\gamma$, and integer witnesses for
+the arithmetic tests. Explicitly, put the arithmetic condition in prenex
+form, add functions giving integer witnesses to existential quantifiers
+from the preceding universal integers, and check the resulting
+universal tests as soon as their computations have finished on the
+finite data. Reject any witnessed violation of the label inequalities
+as well. The witnesses in the extension can be chosen by least integers
+satisfying the remaining arithmetic formula. This description gives
+the same tree in both universes.
+
+The extension has a branch. If $L$ had none, the tree would have an
+ordinal ranking in $L$, still a ranking in the extension. Thus $L$
+has a branch. Its labels certify well-foundedness, and extensionality
+gives the desired collapse. The resulting countable model need not
+have height $\gamma$.
+\end{proof}
+
+\subsection{An arithmetic consequence}
+
+\begin{corollary}\label{cor:i0}
+With the formulation of $I_0$ in \cite{Gol},
+$\ZFR\vdash\Con(\mathsf{ZFC}+I_0)$.
+\end{corollary}
+\begin{proof}
+In $\ZFR+\DC$ take $\lambda=\sup_{n<\omega}j^n(\crit(j))$.
+Since $\lambda$ is fixed, the restriction of $j$ to $V_{\lambda+3}$
+is a nontrivial elementary self-map of that rank. It is a set by
+expanded Replacement. By Goldberg \cite[Theorem~6.16]{Gol}, over
+$\ZF+\DC$ even a nontrivial $\Sigma_1$-elementary self-map of this rank
+gives $\Con(\mathsf{ZFC}+I_0)$. This last assertion is a single arithmetic
+sentence, expressed by the absence of a finite derivation of a
+contradiction in the indicated theory. Apply arithmetic preservation
+from Theorem~\ref{thm:main}.
+\end{proof}
+
+This is the question asked in \cite[Question~6.4]{Gol}. The only use
+of Goldberg's theorem is in this corollary.
+
+\begin{thebibliography}{CHEESE}
+
+\bibitem[BKW]{BKW}
+J.~Bagaria, P.~Koellner and W.~H.~Woodin,
+\emph{Large cardinals beyond choice},
+Bull. Symbolic Logic \textbf{25} (2019), no.~3,
+\href{https://doi.org/10.1017/bsl.2019.28}{doi:10.1017/bsl.2019.28}.
+
+\bibitem[CHEESE]{CHEESE}
+\emph{Choiceless Elementary Embeddings of Sets. Problems},
+version~5, 11 September 2022,
+\href{https://karagila.org/cheese/problems.pdf}{workshop problem list}.
+
+\bibitem[Gol]{Gol}
+G.~Goldberg, \emph{Even ordinals and the Kunen inconsistency},
+\href{https://arxiv.org/abs/2006.01084}{arXiv:2006.01084}.
+
+\bibitem[Sch]{Sch}
+F.~Schlutzenberg, \emph{Reinhardt cardinals and iterates of $V$},
+\href{https://arxiv.org/abs/2002.01215}{arXiv:2002.01215}.
+
+\bibitem[Yam]{Yam}
+K.~Yamamoto, \emph{Toposes from forcing for intuitionistic ZF with atoms},
+\href{https://arxiv.org/abs/1702.03399}{arXiv:1702.03399}.
+
+\end{thebibliography}
+\end{document}
