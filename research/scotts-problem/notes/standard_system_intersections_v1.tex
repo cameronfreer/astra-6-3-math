@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\SSy}{\operatorname{SSy}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\title{Intersections and omission in standard systems of arithmetic}
+\author{Research note, version 1}
+\date{November 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over any countable nonstandard model of Peano arithmetic, Wang constructed a family of elementary extensions indexed by the subsets of Cantor space. We refine his construction so that the standard systems preserve intersections. Every coded real then has a least finite support. In ZFC this gives, over a countable base, extensions with standard system of size continuum that include countably many prescribed reals and omit fewer than continuum many, subject only to the necessary Turing ideal condition.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let $M$ be a countable nonstandard model of $\PA$ and $I=2^\omega$. There is a single elementary extension with elements $a_i$ for $i\in I$ such that, writing $M_X$ for the Skolem hull of $M\cup\{a_i:i\in X\}$ and $S_X=\SSy(M_X)$, one has
+\[
+ S_X\cap S_Y=S_{X\cap Y}\qquad (X,Y\subseteq I).
+\]
+The standard binary trace of $a_i$ belongs to $S_X$ exactly when $i\in X$. Consequently $|M_X|=|S_X|=\max(\aleph_0,|X|)$ and $X\subseteq Y$ exactly when $S_X\subseteq S_Y$.
+\end{theorem}
+
+Wang's Theorem 3.1 gives order reflection and the omission of countably many reals \cite{Wang}. The extra assertion here concerns equality of standard traces of two terms, even when their parameters overlap. Theorem~\ref{omit} below gives the omission conclusion discussed after Wang's Corollary 3.7 in ZFC.
+
+\section{Positive density on a finite power}
+Fix a nonstandard $a\in M$. Write $D=[0,2^a)^M$ and use uniform counting probability on each internally finite power of $D$. All probabilities below are computed in $M$. A definable event is positive if its probability exceeds a positive \emph{standard} rational. Definability allows parameters from $M$. Write $u\res l$ for the low $l$ bits of an integer $u$, represented by its residue modulo $2^l$.
+
+At external level $n$ take independent uniform variables indexed by $2^n$. A condition is a positive definable event $P$ on those variables. To move up one level require $P$ to hold for every choice of one child per old vertex. This conjunction stays positive. Indeed, copying one coordinate changes the density from $\mathbb E h$ to $\mathbb E h^2\ge(\mathbb E h)^2$, where $h$ is the density of the old event on the copied coordinate with all others fixed. Repeat once per old coordinate. At any fixed level this takes standard finitely many steps. This proves the splitting property used in Wang's construction.
+
+\section{When two terms code the same real}
+\begin{lemma}\label{density}
+On a fixed level let $F(z,u)$ and $G(z,v)$ be definable integer-valued functions. Here $z$ lists their common coordinates, and $u,v$ the two disjoint lists of remaining coordinates. Each list may be empty. Any condition $P$, which may involve further coordinates, has a positive definable refinement on which one of the following holds.
+\begin{enumerate}
+\item At some fixed standard bit the values of $F$ and $G$ differ.
+\item For some nonstandard $l\in M$ and an $M$-definable function $H$ of $z$ alone, $F\res l=G\res l=H(z)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose a standard rational $r>0$ with $2r$ below the density of $P$. If the first alternative fails, then for every standard $m$ the part of $P$ on which $F\res m\ne G\res m$ has infinitesimal density, by a finite union over bits. The internal assertion
+\[
+ \Pr(P\ \wedge\ F\res l=G\res l)>r
+\]
+therefore holds for every standard $l$, and by overspill for some nonstandard $l$. Fix that $l$.
+
+For fixed $z$ let $p_z(t)$ and $q_z(t)$ be the respective distributions of $F\res l$ over $u$ and $G\res l$ over $v$. Under the original uniform product, the two values are independent given $z$. Thus the probability of agreement on a value with $p_z(t)<r/2$, conditional on $z$, is
+\[
+ \sum_{p_z(t)<r/2}p_z(t)q_z(t)\ \le\ r/2.
+\]
+This also bounds its unconditional probability and hence the probability of its intersection with $P$. There remains density greater than $r/2$ in $P$ on which both values equal an entry of the list $\{t:p_z(t)\ge r/2\}$. That list has at most $K=\lfloor 2/r\rfloor$ entries. Put it in increasing order, and let $H_j(z)$ be its $j$th entry, with a default value when the list is too short. These functions are definable in $M$ by finite counting with $l$ as a parameter. At least one standard $j\le K$ accounts for density greater than $r/(2K)$. Restrict to that event. Independence was used before restricting to $P$, so no independence assumption on the condition is needed.
+\end{proof}
+
+We will also use the following special case of Wang's separation argument. If a coordinate $w$ does not occur in a term $G$, then $\Pr(w\res m=G\res m)=2^{-m}$ for every standard $m$. Choose $m$ with $2^{-m}<r/2$. Inside $P$ a positive refinement forces a disagreement at one standard bit. This also works for constant $G$.
+
+\section{The family of elementary extensions}
+Enumerate the pairs of definable functions of all finite arities, including functions with parameters from $M$, in a sequence in which each pair appears infinitely often. This is the only countability requirement on the model in the construction. At level $n$ handle the scheduled pair on every placement of its arguments on that level, treating repeated arguments as a single coordinate. Apply Lemma~\ref{density} successively to the finitely many placements. Also schedule every single function infinitely often and impose the preceding separation requirement against each unused coordinate. Pass to the next level by splitting.
+
+Require of the branch constants $a_i$ every instance of each level condition on a selection of one branch above each vertex at that level. Together with the elementary diagram of $M$, these requirements are finitely satisfiable. For a finite list choose a later level at which all branches used are distinct and assign them the corresponding coordinates of any tuple in the later condition. Every earlier instance follows by the splitting rule. Compactness gives a common elementary extension. Least witnesses in $\PA$ give the elementary Skolem hulls in Theorem~\ref{main}.
+
+If a real belongs to $S_X\cap S_Y$, choose two terms coding it, on finite tuples from $X$ and $Y$. At a level separating all distinct branches in the two tuples, or at a later such level, the pair received its requirement. The first alternative would contradict equality of the real coded. In the second alternative the common standard trace is coded by $H$ on the common branches, since $l$ exceeds every standard integer. This proves the difficult inclusion. The separation requirements give the assertion about $a_i$, and counting terms gives the upper cardinal bound. The different generator traces and the recursive reals give the lower bound.
+
+Each real in $S_I$ has a \emph{least} finite support. Take a finite support of minimum size and intersect it with any other support, using Theorem~\ref{main}. In particular $y\in S_X$ exactly when $X$ contains this least support, and $S_\varnothing=\SSy(M)$. The family thus preserves arbitrary nonempty intersections as well. For instance, partitioning the indices into two sets of size $\cc$ gives two standard systems of size $\cc$ whose intersection is exactly $\SSy(M)$.
+
+\begin{corollary}\label{base}
+For every $A\subseteq 2^\omega\setminus\SSy(M)$ of size $<\cc$, the family in Theorem~\ref{main} can be chosen with $S_I\cap A=\varnothing$.
+\end{corollary}
+\begin{proof}
+In the family already constructed delete one index from the nonempty least support of each $y\in A\cap S_I$. The remaining index set has size $\cc$. Restrict the family to it and reindex by $2^\omega$. This uses no regularity assumption on $\cc$.
+\end{proof}
+
+\section{Prescribing countably many reals}
+A Scott set is a Turing ideal containing a path through each infinite binary tree it codes. The following basis argument supplies a countable starting standard system.
+\begin{lemma}\label{basis}
+Every countable Turing ideal $J$ is the common part of a family of countable Scott sets $(C_i:i\in2^\omega)$ with $C_i\cap C_j=J$ for $i\ne j$.
+\end{lemma}
+\begin{proof}
+Choose a Turing-increasing cofinal sequence $d_n$ in $J$, taking finite joins so that earlier oracles can be recovered from later ones. A tower consists of binary reals $p_n$ such that $p_n$ is diagonally nonrecursive relative to $b_n=d_n\oplus\bigoplus_{k<n}p_k$. In other words $p_n(e)\ne\Phi_e^{b_n}(e)$ whenever the latter converges. The ideal generated by $J$ and a tower is a Scott set. For a $b_n$-computable infinite binary tree, $b_n\oplus p_n$ computes a path: at a live node use an index for a program that outputs the first child seen to have finite subtree. The diagonal choice selects a live child. Every tree in the ideal is computable in some $b_n$.
+
+The allowed tower segments through height $h$ form a nonempty effectively closed class relative to $d_h$ in a finite product of Cantor spaces. A violation has a finite computation as witness. Every segment extends to every greater height by choosing successive binary diagonally nonrecursive functions. We may therefore impose at a node any nonempty $\Pi^0_1(d_h)$ restriction on its segments and later lift this restriction to a greater height without making the class empty.
+
+Use a binary tree of such restrictions. At level $s$ lift each node to height at least $s$ and at least the height already used. Copy the two children from the parent's current class at each split. Impose the first $s$ pairs of tests on every ordered pair of distinct nodes at level $s$, increasing their common height $h$ as needed. A test on one side consists of a Turing functional with oracle $b_n$ for a specified $n$. We use binary-valued partial functionals, which suffice for characteristic functions.
+
+For each pair of tests, if either computation diverges at some input on some allowed segment, restrict that side to divergence at that input. This is a nonempty relatively effectively closed restriction. Otherwise both are total throughout their respective classes. If any two outputs on opposite sides differ, restrict both classes by finite cylinders witnessing the disagreement. In the remaining case all outputs on both sides are the same real. It is computable in $d_h$. Indeed, for each input search for a bit whose open convergence set covers the entire first class. Coverage is semidecidable relative to $d_h$ by effective compactness, and the search succeeds by totality and constancy. Thus each requirement persists under further refinements.
+
+Along each infinite branch the restrictions have a common tower by compactness of the full product of Cantor spaces. Choose one and let $C_i$ be its ideal. Two distinct branches eventually occupy different nodes, and every specified pair of tests is handled after they separate. Any real they both compute by these tests therefore belongs to $J$. This proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{omit}
+Let $M\models\PA$ be countable and nonstandard, let $B$ be countable, and let $A$ have size $<\cc$, where $A,B\subseteq 2^\omega$. Suppose $A$ misses the Turing ideal generated by $\SSy(M)\cup B$. In ZFC there is a family as in Theorem~\ref{main} over a countable elementary extension $N$ of $M$, with
+\[
+ B\subseteq\SSy(N),\qquad S_I\cap A=\varnothing .
+\]
+In particular all members extend $M$, and the largest standard system has size $\cc$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{basis} to that countable ideal. Each member of $A$ occurs in at most one of the indexed Scott sets, so some countable Scott set $C$ in the family misses $A$. By Ehrenfeucht's countable extension theorem, iterated along an enumeration of $C$, $M$ has a countable elementary extension $N$ with $\SSy(N)=C$ \cite[Theorem 2.1]{Wang}. Apply Corollary~\ref{base} to $N$.
+\end{proof}
+
+Thus for an arbitrary Scott set $S$ one may require countably many members of $S$ and exclude fewer than $\cc$ members of its complement in a standard system of size $\cc$. To choose the starting model, take a countable Scott subset of $S$ by successively adjoining paths and closing under Turing reducibility and finite joins. Scott's countable theorem realizes this subset. Exact realization of a specified uncountable $S$ would require simultaneous control of all its members and all its outsiders.
+
+\begin{thebibliography}{1}
+\bibitem{Wang} W. Wang, \emph{On Non-standard Models of Arithmetic with Uncountable Standard Systems}, 2020. \href{https://arxiv.org/pdf/2007.05885}{arXiv:2007.05885}.
+\end{thebibliography}
+\end{document}

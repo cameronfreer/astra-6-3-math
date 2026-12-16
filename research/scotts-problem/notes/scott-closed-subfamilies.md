@@ -1,0 +1,16 @@
+# Simultaneous realization on closed subfamilies
+
+Work in ZFC. For any infinite Scott set S the following are equivalent.
+
+1. Some model of PA has standard system S.
+2. There is a countable list of finitary operations (including constants) on S and, for every nonempty countable subfamily X closed under those operations, a PA structure M_X **on X** with standard system exactly X. The structures agree by elementary inclusion whenever X ⊆ Y.
+
+In (1) choose one representative for every coded real and take their definable Skolem hull in the witnessing model. Its size is exactly |S|. Transport its arithmetic across any bijection onto S. Include the PA operations and definable Skolem functions in the list. Also include the external unary function sending an element to its standard trace and a choice of representative unary function in the reverse direction. Then every closed X is an elementary substructure by the witness criterion. Closure under the two external functions gives both inclusions in SSy(M_X)=X. A constant naming a nonstandard element may be included. This construction also works for uncountable closed X.
+
+In (2) the countable closed subfamilies cover S and form a directed system: close the union of two under the given operations. The elementary union on S is a PA model. Every element belongs to a piece and has the same standard bits there; every real in S is in a piece and is coded in that piece. Thus the union realizes S. In fact it suffices to specify M_X on finitely generated closed subfamilies and their inclusion maps as literal elementary inclusions, since those pieces are already directed and cover S.
+
+Local existence without these inclusions follows for **every** Scott set. Add to S constants for recursive reals, binary join, unary operations for each Turing functional (return the empty set when the output is not a total binary real), and a unary operation choosing a path in each infinite binary tree in S, with a fixed default elsewhere. Each nonempty closed subfamily is now a Scott set. Each countable such X has a realization on X by Scott's countable theorem and transport of structure. Moreover a single prescribed inclusion X ⊆ Y between countable closed subfamilies can be honored, starting with any nonstandard realization on X: enumerate Y and apply Ehrenfeucht's countable extension lemma successively, keeping the standard systems inside Y. Take countable elementary submodels as needed and then take the union. This produces an abstract elementary extension realizing Y. To transport its domain to Y by a bijection fixing X requires matching the sizes of the complements. For a strict Scott inclusion Y minus X is countably infinite (finite variants of a missing real all remain outside X), and the elementary extension has infinitely many new elements (already by arithmetic translations of one new element). Thus transport fixing X works.
+
+This gives local models and permits any one inclusion with prescribed lower model. The extra demand in (2) is agreeing on all shared pieces when two upper models have already been specified. The equivalence gives necessity as well as sufficiency, including for Scott sets with no amenable ultrafilter.
+
+Source for the extension theorem: [Gitman, Scott's problem for proper Scott sets, §1](https://victoriagitman.github.io/files/scottset71.pdf).

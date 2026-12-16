@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,
+ pdftitle={A Scott set consisting of all the reals of L(X)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\SSy}{\operatorname{SSy}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\res}{\mathord{\upharpoonright}}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\title{A Scott set consisting of all the reals of $L(X)$}
+\author{Research note \quad v1}
+\date{December 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a forcing construction of a Scott set $X$ of size $\aleph_2$
+such that $\R^{L(X)}=X$, yet no nonstandard model of Peano arithmetic
+in the ambient ZFC universe has standard system $X$. Each vertex
+carries an array of Cohen reals. Two vertices have infinitely many
+common rows and three have only finitely many. Overspill at a single
+nonstandard argument synchronizes all the common rows of a pair.
+A finite-support argument rules out this synchronization.
+\end{abstract}
+
+We identify reals with subsets of $\omega$ and use $L(X)$ for the
+constructible universe built over the transitive closure of $\{X\}$.
+Thus $X$ and each of its members belong to $L(X)$. A Scott set is a
+nonempty Turing ideal containing a path through every infinite binary
+tree it codes. Write $\SSy(M)$ for the standard traces of binary codes
+in a nonstandard model $M$ of $\PA$.
+
+\begin{theorem}\label{main}
+Starting from CH, there is a ccc extension $V$ satisfying
+$2^{\aleph_0}=\aleph_2$ with a Scott set $X$ such that
+\[
+ |X|=\aleph_2,\qquad L(X)\models X=\mathcal P(\omega),\qquad
+ V\models\neg\exists M\ \bigl(M\models\PA\ \land\ \SSy(M)=X\bigr),
+\]
+where $M$ ranges over nonstandard models. In particular $X$ is
+arithmetically closed.
+\end{theorem}
+
+The last assertion about models is external to $L(X)$. The proof
+uses no restriction on the definability of the model or of its codes.
+The size is the least possible by the theorems of Scott and
+Knight--Nadel \cite[Theorems 1.2--1.3]{Gitman}.
+
+\section{The arrays}
+
+Work first in a ZFC ground $W$ with $2^{\aleph_0}=\aleph_2$.
+Starting with CH we may obtain $W$ by adding $\aleph_2$ Cohen reals.
+Fix $I\subseteq 2^\omega$ of size $\aleph_2$ in $W$. Identify the
+countable set of unordered pairs of distinct binary strings of the
+same length with $\omega$. For $i\in I$ let $A_i$ consist of those
+pairs having $i\res n$ as one of their two strings at their level $n$.
+For $i\ne j$ there is exactly one common pair at every level after
+their first disagreement. Once three distinct branches have separated
+there is no pair containing all three prefixes. Thus
+\begin{equation}\label{incidence}
+ |A_i\cap A_j|=\aleph_0,\qquad
+ |A_i\cap A_j\cap A_k|<\aleph_0
+ \quad(i,j,k\text{ distinct}).
+\end{equation}
+
+Use $\oplus$ for coordinatewise addition modulo two. Let $G$ be
+the countable discrete group of eventually constant binary sequences
+and let $\sigma(a)$ be the eventual bit of $a\in G$. Over $W$ force
+with the finite basic open conditions of the product
+\[
+ (2^\omega)^\omega \ \times\ 
+           \prod_{i\in I}G^{A_i}.
+\]
+Denote the generic coordinates by $t_s$ and $a_{i,s}$ respectively.
+Each condition mentions finitely many rows, specifying finite strings
+in the Cantor coordinates and single group elements in the discrete
+coordinates. The finite $\Delta$-system lemma gives ccc. The forcing
+has size $\aleph_2$, so counting nice names in $W$ preserves
+$2^{\aleph_0}=\aleph_2$. Write $V$ for the resulting extension.
+
+For $i\in I$ define an array $g_i$ with rows
+\[
+ g_i(s)=
+ \begin{cases}
+ t_s\oplus a_{i,s}&s\in A_i,\\
+ 0^\omega&s\notin A_i.
+ \end{cases}
+ \qquad
+ X=\bigcup_{F\in[I]^{<\omega}}\R^{W[g_F]},
+ \qquad g_F=(g_i)_{i\in F}.
+\]
+An array is identified with a real by a fixed recursive pairing.
+For $s\in A_i\cap A_j$ set
+\[
+ \epsilon_{ij}(s)=\sigma(a_{i,s}\oplus a_{j,s}).
+\]
+Both the eventual bit and the least stage from which it is constant
+are arithmetically definable from the row difference
+$g_i(s)\oplus g_j(s)$. Their functions on the common rows, extended
+by zero elsewhere, belong to $W[g_i,g_j]$.
+
+\section{The reals of the inner model}
+
+\begin{lemma}\label{factors}
+For finite $F$, $W[g_F]$ is a forcing extension of $W$ by a countable
+forcing. Every real in it is a ground-model Borel function of $g_F$.
+In the remaining forcing over $W[g_F]$ the set $X$ has a name
+invariant, up to forced equality, under a weakly homogeneous group
+of automorphisms.
+\end{lemma}
+
+\begin{proof}
+For each row met by $F$, choose one incident $i_s\in F$ in $W$.
+Change the coordinates of that row to
+\[
+ y_s=t_s\oplus a_{i_s,s},\qquad
+ d_{i,s}=a_{i,s}\oplus a_{i_s,s}\quad
+ (i\in F,\ s\in A_i,\ i\ne i_s),\qquad b_s=a_{i_s,s}.
+\]
+Keep the masks outside $F$ unchanged and retain $t_s$ at rows
+missed by $F$. This is a homeomorphism of products with continuous
+inverse, since the masks are discrete. It splits the forcing into
+the $(y,d)$ factor and the remaining coordinates. The first factor
+has a countable basis. Its generic data and $g_F$ determine each
+other by Borel functions. In recovering $d$ from two rows, the
+inverse from the countable Borel subset $G\subseteq 2^\omega$ to
+the discrete group is Borel. Reading a real name bit by bit on
+deciding antichains of the first factor proves the Borel assertion.
+
+In the remaining product translate finitely many discrete coordinates
+by elements of $G$ and flip finitely many bits of the remaining
+Cantor coordinates. Such transformations can move either of two
+basic conditions to be compatible with the other, proving weak
+homogeneity. The arrays in $F$ are fixed. In the original coordinates
+each other array changes in at most finitely many rows, by masks
+belonging to the ground model. In particular, changing $b_s$ may
+affect many vertices, but only at row $s$. For each fixed finite
+$E$ the old and transformed tuples $g_E$ are mutually recoverable
+over $W$ by these ground translations. Hence the two extensions
+$W[g_E]$ coincide. Taking the union over $E$ shows that the name
+for $X$ is preserved.
+\end{proof}
+
+\begin{lemma}\label{inner}
+$X$ is an arithmetically closed Scott set of size $\aleph_2$, and
+$\R^{L(X)}=X$.
+\end{lemma}
+\begin{proof}
+The real sets in the union are directed by inclusion and are closed
+under arithmetical definitions. Each infinite binary tree in one
+factor has a path in that factor by K\"onig's lemma. This gives
+the Scott property. Already $\R^W\subseteq X$ gives the size.
+
+Each real $z$ of $L(X)$ is definable in $V$ from ordinals, $X$ and
+finitely many members of $X$. Indeed, at a definability stage use
+its ordinal index, a formula number and the finitely many parameters
+from earlier stages. Induction reduces those parameters to the
+transitive base, whose elements here are $X$, reals and natural
+numbers. Take $F$ finite so that the real parameters belong to
+$W[g_F]$. In the remaining forcing the statement defining each
+bit of $z$ is invariant under the group in Lemma~\ref{factors}.
+Two conditions forcing opposite answers could be moved to be
+compatible, an impossibility. Thus the top condition decides each
+bit. The forcing relation in $W[g_F]$ recovers $z$, so $z\in X$.
+The other inclusion follows from transitivity.
+\end{proof}
+
+\section{An obstruction on infinitely many common rows}
+
+Say that a real is \emph{supported by} a finite $F$ if it belongs to
+$W[g_F]$. The next assertion applies to arbitrary reals in the
+indicated factors, with no uniformity demanded of their choices.
+
+\begin{lemma}\label{separate}
+Suppose $i\in F\setminus E$ and $j\in E\setminus F$ for finite
+$F,E\subseteq I$. There are no $q_i,q_j$ supported by $F,E$,
+respectively, satisfying
+\begin{equation}\label{mask}
+ q_i(s)\oplus q_j(s)=\epsilon_{ij}(s)
+                   \qquad(s\in A_i\cap A_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Otherwise fix ground Borel readers for both reals as in
+Lemma~\ref{factors}, and a basic condition forcing \eqref{mask} for
+these readers. By \eqref{incidence} choose a common row $s$ untouched
+by that condition and missed by every vertex of
+$(F\cup E)\setminus\{i,j\}$. In this row the first reader sees only
+$t_s\oplus a_{i,s}$ and the second sees only $t_s\oplus a_{j,s}$.
+
+The assertion at this row is Borel in countably many coordinates.
+Forcing it on a basic open set means that it holds on a comeager
+subset there, by the category interpretation of Cohen forcing on
+the corresponding countable product. By Kuratowski--Ulam fix the
+other coordinates so it holds for comeagerly many
+$(t,a,b)\in 2^\omega\times G\times G$. The condition left these
+three coordinates unrestricted. Since $G$ is countable discrete,
+the resulting Borel bit functions $f,h$ satisfy
+\[
+ f(t\oplus a)\oplus h(t\oplus b)=\sigma(a\oplus b)
+                       \qquad(a,b\in G)
+\]
+simultaneously for comeagerly many $t$. Taking $a=b=0$ gives
+$f=h$ modulo meager sets. Taking $b=0$ and $a$ finitely supported
+makes $f$ invariant modulo meager sets under every finite flip.
+It is therefore constant modulo meager sets. Indeed a nonmeager
+Baire fiber is comeager in some cylinder, and finite flips move
+that cylinder to all cylinders of the same length. Taking $a$ to
+be the constant one sequence and $b=0$ now gives a contradiction.
+\end{proof}
+
+\section{One argument for all common rows of a pair}
+
+\begin{lemma}\label{sync}
+Suppose $M\models\PA$ is nonstandard and $\SSy(M)=X$. For each
+$i\in I$ and each nonstandard $h\in M$ there are reals $q_{i,h}\in X$
+such that, for every distinct $i,j$, some nonstandard $c_{ij}\in M$
+satisfies
+\[
+ q_{i,h}(s)\oplus q_{j,h}(s)=\epsilon_{ij}(s)
+ \quad\text{for all nonstandard }h\le c_{ij}
+       \text{ and all }s\in A_i\cap A_j .
+\]
+\end{lemma}
+\begin{proof}
+Choose one $M$-code per array $g_i$, and write $B_i(s,k)$ for
+its internal bit at the paired position $\langle s,k\rangle$.
+Take $q_{i,h}$ to be the trace of $s\mapsto B_i(s,h)$. This
+trace belongs to $\SSy(M)$ since PA codes any definable bit
+predicate up to a nonstandard bound.
+
+Fix $i,j$. Let $D=A_i\cap A_j$ and let $r(s)$ on $D$ be the
+least stage such that
+\[
+       g_i(s)(k)\oplus g_j(s)(k)=\epsilon_{ij}(s)
+                                      \qquad(k\ge r(s)).
+\]
+Extend $r$ and $\epsilon_{ij}$ by zero off $D$. The set $D$,
+the graph of $r$, and $\epsilon_{ij}$ belong to $X$. Choose codes
+for all three in $M$. Write $\widehat D,\widehat r,\widehat\epsilon$
+for the resulting internal predicates and function, taking the
+least accepted value in the graph code and zero if there is none.
+All three are correct on standard inputs.
+
+For every standard $k$ the model $M$ satisfies
+\begin{equation}\label{bounded}
+ \forall s\le k\
+ \bigl((\widehat D(s)\ \land\ \widehat r(s)\le k)
+       \ \longrightarrow\
+       B_i(s,k)\oplus B_j(s,k)=\widehat\epsilon(s)\bigr).
+\end{equation}
+Indeed only standard rows are tested there. By overspill applied
+to the assertion that \eqref{bounded} holds for every $k\le c$,
+there is a nonstandard $c_{ij}$ up to which it holds throughout.
+For nonstandard $h\le c_{ij}$, every standard $s\in D$ now
+satisfies both $s\le h$ and $\widehat r(s)\le h$. This gives the
+claim. The bound $s\le k$ is crucial. It lets one application of
+overspill handle the entire countable intersection without a
+saturation assumption on $M$.
+\end{proof}
+
+\begin{lemma}\label{support}
+Let $J$ be a linear order with no least element and let
+$|I|\ge\aleph_2$. There are no finite sets $F_i(h)\subseteq I$
+for $i\in I$, $h\in J$ such that for every $i\ne j$ there is
+$c_{ij}\in J$ with
+\[
+       \forall h\le c_{ij}\qquad
+       j\in F_i(h)\ \ \text{or}\ \ i\in F_j(h).
+\]
+\end{lemma}
+\begin{proof}
+Write $\kappa$ for the coinitiality of $J$ and fix a coinitial
+set $C$ of that size.
+
+If $\kappa=\aleph_0$, take $A\subseteq I$ of size $\aleph_1$ and
+choose $j$ outside $A$ and all $F_i(h)$ for $i\in A$, $h\in C$.
+Every $i\in A$ must then belong to $\bigcup_{h\in C}F_j(h)$, a
+countable set.
+
+If $\kappa=\aleph_1$, take $A$ countably infinite and again choose
+$j$ outside $A$ and the indicated union, of size at most $\aleph_1$.
+Now a single $h\in C$ is below all $c_{ij}$ for $i\in A$.
+Thus $A\subseteq F_j(h)$, contradicting finiteness.
+
+If $\kappa>\aleph_1$, take $B\subseteq I$ of size $\aleph_1$.
+Some $h$ is below all pair bounds on $B$. Fix a countably infinite
+$A\subseteq B$ and take $j\in B$ outside $A$ and
+$\bigcup_{i\in A}F_i(h)$. Again $A\subseteq F_j(h)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{inner} gives the closure and inner-model assertions.
+If $M$ realizes $X$, apply Lemma~\ref{sync} and take
+$J=M\setminus\omega$ in its natural order. For every $i,h$ choose
+a finite support $F_i(h)$ of $q_{i,h}$, enlarging it to include $i$.
+For $h\le c_{ij}$, Lemma~\ref{separate} implies that $F_i(h)$
+contains $j$ or $F_j(h)$ contains $i$. Lemma~\ref{support}
+rules this out.
+\end{proof}
+
+\paragraph{Choice in the inner model.}
+In this example $L(X)$ has no free ultrafilter on $\omega$. If it
+had one, form the ultrapower of standard arithmetic using all
+functions $\omega\to\omega$ in $L(X)$. Least witnesses give
+\L o\'s's theorem without choice. The trace of each class belongs
+to $L(X)$, and every real of $L(X)$ is coded by the sequence of
+its finite prefixes. The resulting nonstandard model would still
+have standard system $X$ in $V$, a contradiction.
+
+\begin{thebibliography}{9}
+\bibitem{Gitman} V. Gitman,
+\href{https://arxiv.org/abs/0801.4364}{Scott's problem for proper Scott sets},
+\emph{J. Symbolic Logic} \textbf{73} (2008), 845--860.
+\end{thebibliography}
+\end{document}
+
