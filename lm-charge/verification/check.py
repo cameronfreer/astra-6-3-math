@@ -68,7 +68,12 @@ def check_tex(source):
     require(not missing, f"undefined reference: {missing}")
     require(set(bib) == set(cites), "citations and bibliography disagree")
     counts = len(labels), len(refs), len(bib), len(cites)
-    require(counts == (58, 139, 8, 11), f"unexpected reference counts: {counts}")
+    require(counts == (71, 167, 8, 12), f"unexpected reference counts: {counts}")
+    line_labels = {"line", "lineprob", "cells", "uniformcell", "windows",
+                   "windowint", "localca", "conditioning", "fibers",
+                   "linefubini", "lineexchange", "bothorders", "reversecell"}
+    require(set(labels[-13:]) == line_labels, "unexpected section 11 labels")
+    require(r"\date{Version 1.1.0," in body, "wrong manuscript version")
     require(r"\end{document}" in body, "missing end of document")
     return counts
 
@@ -83,19 +88,35 @@ def check_links(items):
             path = posixpath.normpath(posixpath.join(
                 posixpath.dirname(name), link.split("#", 1)[0]))
             require(path in FILES | {MANIFEST}, f"unresolved link in {name}: {link}")
+            if path == TEX and "#" in link:
+                match = re.fullmatch(r"L([1-9]\d*)", link.split("#", 1)[1])
+                require(match, f"bad TeX line link in {name}")
+                source = items[TEX].decode("utf-8").splitlines()
+                line = int(match.group(1))
+                require(line <= len(source) and r"\label{line}" in source[line - 1],
+                        f"wrong section 11 link in {name}")
 
 
 def check_ledger(items):
     release = items["verification/RELEASE.md"].decode("utf-8")
     for name in (TEX, PDF, "verification/check.py"):
         require(sha(items[name]) in release, "missing release digest: " + name)
+    require("lm-charge-v1.1.0" in release, "wrong release tag")
+    findings = items["verification/FINDINGS.md"].decode("utf-8")
+    history = {line.split("|")[1].strip(): line for line in findings.splitlines()
+               if line.startswith("| J")}
+    require("J2" in history and
+            "a4dba98603bd478a881a8f46f2dfd17f100f99340ed12896ecae7bbf01625ea8" in history["J2"],
+            "wrong historical J2 digest")
+    require("J5" in history and sha(items[TEX]) in history["J5"],
+            "wrong J5 digest")
     for name, pattern, expected in (
-        ("CLAIMS", r"^\*\*([A-E]\d\d) ·", {
-            f"{c}{i:02d}" for c, n in zip("ABCDE", (10, 5, 12, 5, 5))
+        ("CLAIMS", r"^\*\*([A-EG]\d\d) ·", {
+            f"{c}{i:02d}" for c, n in zip("ABCDEG", (10, 5, 12, 5, 5, 6))
             for i in range(1, n + 1)}),
         ("SOURCES", r"^## (CF-\d\d)\.", {f"CF-{i:02d}" for i in range(1, 13)}),
-        ("FOUNDATIONS", r"^## (F\d\d)\.", {f"F{i:02d}" for i in range(1, 10)}),
-        ("FINDINGS", r"^\*\*(I\d\d) ·", {f"I{i:02d}" for i in range(1, 28)}),
+        ("FOUNDATIONS", r"^## (F\d\d)\.", {f"F{i:02d}" for i in range(1, 12)}),
+        ("FINDINGS", r"^\*\*(I\d\d) ·", {f"I{i:02d}" for i in range(1, 34)}),
     ):
         text = items[f"verification/{name}.md"].decode("utf-8")
         keys = re.findall(pattern, text, flags=re.MULTILINE)
@@ -121,6 +142,14 @@ def negative_tests(content, items, source):
     rejects("missing label", "undefined reference", check_tex, bad)
     bad = source.replace(r"\cite{Larson}", r"\cite{missing}", 1)
     rejects("bad citation", "bibliography disagree", check_tex, bad)
+    changed = dict(items)
+    name = "verification/CLAIMS.md"
+    changed[name] = items[name].replace(b"**G06 ", b"**G05 ", 1)
+    rejects("repeated claim", "duplicate CLAIMS ID", check_ledger, changed)
+    changed = dict(items)
+    name = "verification/FINDINGS.md"
+    changed[name] = items[name].replace(sha(items[TEX]).encode(), b"0" * 64)
+    rejects("stale review digest", "wrong J5 digest", check_ledger, changed)
 
 
 def rebuild(items):
@@ -139,7 +168,7 @@ def rebuild(items):
         problems = [line for line in log.splitlines()
                     if re.search(r"Warning|Underfull|Overfull|LaTeX Error|Missing character", line)]
         require(not problems, "final TeX diagnostics: " + "\n".join(problems))
-        require(re.search(r"\(25 pages,", log), "expected a 25-page build")
+        require(re.search(r"\(28 pages,", log), "expected a 28-page build")
         pdf = (here / (STEM + ".pdf")).read_bytes()
         require(pdf == items[PDF], "PDF byte mismatch, rebuild SHA-256 " + sha(pdf))
 
@@ -164,10 +193,10 @@ def main():
     check_ledger(items)
     print("Local links, ledger IDs and release digests OK")
     negative_tests(content, items, source)
-    print("Four in-memory negative tests OK")
+    print("Six in-memory negative tests OK")
     if args.rebuild:
         rebuild(items)
-        print("Clean 25-page pdfLaTeX build OK, PDF bytes identical")
+        print("Clean 28-page pdfLaTeX build OK, PDF bytes identical")
 
 
 if __name__ == "__main__":

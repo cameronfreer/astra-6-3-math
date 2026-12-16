@@ -48,7 +48,7 @@
 \newcommand{\law}{\operatorname{law}}
 \newcommand{\cell}{\operatorname{cell}}
 \title[Lebesgue measurability and a charge]{Lebesgue measurability and a charge\\ on the integers}
-\date{Version 1.0.0, December 16, 2026}
+\date{Version 1.1.0, December 16, 2026}
 \begin{document}
 \begin{abstract}
 We construct a model of ZF in which every set of reals is Lebesgue
@@ -179,14 +179,14 @@ limiting readings are independent of the input partition, including
 its marks. Agreement then holds even at the single mark zero.
 
 Sections~\ref{charts} and~\ref{symmetry} give the forcing reduction.
-Sections~\ref{auxiliary}--\ref{finishheight} prove a criterion turning
-approximate families into exact ones. Section~\ref{prunings} first
-verifies the criterion by induction at bounded finite heights, then
-uses the finite result to verify it for the full diagrams.
+Sections~\ref{auxiliary}--\ref{finishheight} turn approximate
+agreement into exact agreement under a criterion verified in
+\S\ref{prunings}, first at finite heights and then in general.
 Section~\ref{endproof} assembles the charges and proves the integral
-identities. Throughout the construction the ground and the
-individual chart extensions satisfy $\ZFC$. We use ordinary set
-forcing as in Jech~\cite[Chapters~14--16]{Jech}.
+identities. Section~\ref{line} relates charges over $\ZF+\LM$ to
+translation-invariant finitely additive probabilities on the real
+line. The ground and the individual chart extensions satisfy
+$\ZFC$. We use set forcing as in Jech~\cite[Chapters~14--16]{Jech}.
 
 \section{Two systems of forcing diagrams}\label{charts}
 
@@ -1838,7 +1838,7 @@ so scalar agreement is precisely what is needed for the histogram
 charges to satisfy~\eqref{agreement}.
 \end{proof}
 
-\section{Conclusion and integral identities}\label{endproof}
+\section{The main theorems and integral identities}\label{endproof}
 
 \begin{proof}[Proof of Theorems~\ref{main} and~\ref{mainDC}]
 Use Theorem~\ref{allcharts} in the two systems. By Lemma~\ref{local}
@@ -2011,6 +2011,284 @@ finitely additive and invariant under every isometry, since for
 each of these checks the codes and isometry parameters localize
 together to a chart. A ball of positive finite volume therefore
 cannot be duplicated by a finite dissection and rigid motions.
+\end{proof}
+
+\section{A translation-invariant probability on the line}\label{line}
+
+Work in $\ZF+\LM$ and write $\lambda$ for Lebesgue measure.
+Every bounded set has arbitrarily many disjoint translates, so
+every translation-invariant finitely additive probability on the
+line gives it mass zero. In particular no such probability can
+be countably additive, since the integer translates of $[0,1)$
+cover the line. We shall recover Lebesgue measure both as the
+law of the fractional part and by conditioning on bounded intervals.
+
+\begin{theorem}\label{lineprob}
+The assertion $\Mlaw$ is equivalent to the existence of a
+translation-invariant finitely additive probability $P$ on
+$\mathcal P(\RR)$. If $\Mlaw$ holds, one can take $P$ with the
+following properties simultaneously for all $a>0$ and $b\in\RR$. Put
+\[
+ K(x)=\left\lfloor\frac{x-b}{a}\right\rfloor,\qquad
+ U(x)=x-b-aK(x),\qquad C_k=b+ak+[0,a)
+ \quad(k\in\mathbb Z).
+\]
+Let $\rho$ be the law of $K$ under $P$. For every $A\subseteq\RR$
+and $B\subseteq\mathbb Z$,
+\begin{equation}\label{cells}
+ P(A\cap\{K\in B\})=\int_B q_k(A)\,d\rho(k),
+ \qquad q_k(A)=\frac{\lambda(A\cap C_k)}a.
+\end{equation}
+In particular $K$ and $U$ are independent, with
+\begin{equation}\label{uniformcell}
+ P(K\in B,\,U\in S)=\rho(B)\frac{\lambda(S)}a
+ \qquad(S\subseteq[0,a)).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Given $P$, push it forward by $h(x)=\lfloor |x|\rfloor$. The
+fibers are bounded, so the result is a charge. This direction
+uses only $\ZF$.
+
+Conversely, given a charge $m$, use the functional $L_m$ of
+\S\ref{endproof}. Integrals of bounded functions against finitely
+additive probabilities are defined, as there, by uniform
+approximation by finite-range functions. For $n\in\omega$ let
+\begin{equation}\label{windows}
+ W_n=[-(n+1),n+1),\qquad
+ P_n(A)=\frac{\lambda(A\cap W_n)}{2(n+1)},\qquad
+ P(A)=L_m\bigl((P_n(A))_n\bigr).
+\end{equation}
+Finite additivity of $\lambda$ follows from the measurability
+assumption. Interval covers give translation invariance and the
+usual lengths. Hence $P$ is a finitely additive probability. Since
+$W_n$ and $W_n-t$ differ on a set of length at most $2|t|$,
+\[
+ |P_n(A+t)-P_n(A)|\le |t|/(n+1).
+\]
+As $L_m$ extends the ordinary limit, $P$ is translation invariant.
+It vanishes on every set of finite Lebesgue measure. For any
+bounded $f\colon\RR\to\RR$,
+\begin{equation}\label{windowint}
+ \int f\,dP=L_m\left(\left(\int f\,dP_n\right)_n\right)
+\end{equation}
+by linearity on simple functions and uniform approximation.
+
+Compare $\1_A(x)\1_B(K(x))$ with $\1_B(K(x))q_{K(x)}(A)$.
+Their Lebesgue integrals on each whole cell agree. In $W_n$ at
+most two cells are cut, so the $P_n$-integrals differ by at most
+$2a/(2(n+1))$. Apply~\eqref{windowint} and use the definition
+of the image measure $\rho$ to obtain~\eqref{cells}. Taking
+$A=\{U\in S\}$ gives~\eqref{uniformcell}, since its intersection
+with $C_k$ is $b+ak+S$.
+\end{proof}
+
+Thus the image on $\RR/a\mathbb Z$ is normalized Lebesgue measure
+for every $a>0$. In particular
+\[
+       P\{x:x-\lfloor x\rfloor\in S\}=\lambda(S)
+                   \qquad(S\subseteq[0,1]).
+\]
+The endpoint $1$ is immaterial. The integer part itself belongs to
+$[0,1]$ with probability zero.
+
+For the conditioning and integration statements we recall the
+local form of Glazer's countable additivity result
+\cite[Theorem~22 and Corollary~23]{Glazer}. We give the argument
+to make explicit where choices of covers are avoided.
+
+\begin{lemma}\label{localca}
+On every set of finite Lebesgue measure the restriction of
+$\lambda$ is countably additive.
+\end{lemma}
+\begin{proof}
+First work on $I=[0,1)$ with addition modulo one. Every subset
+is approximable in measure by finite unions of dyadic intervals.
+Indeed take one interval cover of small excess, discard a tail of
+small total length and approximate the finitely many endpoints.
+The excess is bounded by finite additivity applied to the covered
+set and its complement in the union of the cover.
+
+Let $(Z_i)_{i\in\omega}$ be null sets in $I$. Following Glazer,
+put $Y_{-1}=\varnothing$ and
+\[
+ Y_n=\bigcup_{i\le n}\ \bigcup_{j<2^n}(Z_i+j2^{-n}),\qquad
+ H_A=\bigcup_{n\in A}(Y_n\setminus Y_{n-1})\quad(A\subseteq\omega).
+\]
+The $Y_n$ are increasing null sets.
+A translation by a multiple of $2^{-r}$ preserves every difference
+with $n>r$, so preserves $H_A$ modulo a null set. It follows by
+subdivision that $\lambda(H_A\cap F)=\lambda(H_A)\lambda(F)$
+for every finite union $F$ of dyadic intervals. Approximating
+$H_A$ by such $F$ gives $\lambda(H_A)=\lambda(H_A)^2$.
+If $\bigcup_i Z_i$ had positive measure, then $\lambda(H_\omega)=1$
+and $A\mapsto\lambda(H_A)$ would be a two-valued charge, contrary
+to the observation in \S1. Thus the union is null.
+
+Given $E_i\subseteq I$ for $i\in\omega$ and $\eps>0$, take the
+first finite dyadic union $F_{ij}$ in a fixed enumeration with
+$\lambda(E_i\triangle F_{ij})<\eps 2^{-i-j-2}$, for each $i,j\in\omega$.
+The sets $E_i\setminus\bigcup_j F_{ij}$ are null, hence so is
+their union. For fixed $i$ decompose each
+$F_{ij}\setminus\bigcup_{r<j}F_{ir}$ into disjoint half-open
+intervals at the first possible dyadic level. Through
+any finite stage their total length is at most
+$\lambda(E_i)+\sum_j\eps 2^{-i-j-2}$ by finite additivity.
+Together these explicit lists give a single countable cover of
+$\bigcup_{i,j}F_{ij}$ of cost at most $\sum_i\lambda(E_i)+\eps$.
+This proves countable subadditivity, hence countable additivity
+on disjoint sequences by the finite lower bounds.
+
+Affine changes of variables in covers give the result on bounded
+intervals. For $\lambda(E)<\infty$ one cover of finite cost
+shows that $\lambda(E\setminus W_n)\to0$, by putting a finite
+initial part inside $W_n$. Applying the bounded result inside
+$W_n$ and letting $n$ increase proves the assertion on $E$.
+\end{proof}
+
+We next give both coordinates conditional laws, even on individual
+fibers of probability zero. For $0\le t<a$ write
+$D_t=\{U=t\}=b+t+a\mathbb Z$.
+
+\begin{proposition}\label{conditioning}
+The probability in~\eqref{windows} admits a single system of
+translation-covariant conditional probabilities on a family
+$\mathcal D$ containing every set of positive $P$-probability,
+every set of positive finite Lebesgue measure and every translated lattice
+$D_t$ as above. On sets of positive finite Lebesgue measure the
+conditional law is normalized Lebesgue measure. For every grid
+of Theorem~\ref{lineprob} and every $A\subseteq\RR$,
+\begin{equation}\label{fibers}
+ P(A\mid C_k)=q_k(A),\qquad
+ P(A\mid D_t)=\rho\{j\in\mathbb Z:b+aj+t\in A\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\mathcal J$ consist of the sets $E$ for which some integer
+$M$ bounds the number of points of $E$ in every unit interval.
+On this family put
+\[
+       \gamma(E)=L_m\left(\left(
+       \frac{\#(E\cap W_n)}{2(n+1)}\right)_n\right).
+\]
+The sequence is bounded by $M$. This function is finitely additive
+and translation invariant, since translating the window by a fixed
+distance changes the count by a bounded amount. Each $E\in\mathcal J$
+is Lebesgue null. Ordering the points within each integer cell
+embeds it into $\mathbb Z\times\omega$.
+
+Let $\mathcal D$ be the union of the three disjoint classes in
+the left column, and assign to $D$ the set function on the right.
+\[
+ \begin{array}{ll}
+ P(D)>0 & \mu_D=P,\\
+ 0<\lambda(D)<\infty & \mu_D=\lambda,\\
+ D\in\mathcal J,\ \gamma(D)>0 & \mu_D=\gamma.
+ \end{array}
+\]
+Put $P(A\mid D)=\mu_D(A\cap D)/\mu_D(D)$. Each law is a finitely
+additive probability concentrated on $D$. We have $P(A\mid\RR)=P(A)$
+and $P(A+s\mid D+s)=P(A\mid D)$. For $D,C\cap D\in\mathcal D$,
+\[
+       P(A\cap C\mid D)=P(C\mid D)P(A\mid C\cap D).
+\]
+Indeed both sides vanish if $P(C\mid D)=0$. If $P(C\mid D)>0$,
+then $C\cap D$ automatically belongs to the same class as $D$
+and the denominators cancel.
+
+In the second class the law is countably additive by
+Lemma~\ref{localca}. Its tail estimate gives
+\[
+ P(A\mid D)=\lim_{n\to\infty}
+              \frac{P_n(A\cap D)}{P_n(D)}.
+\]
+The denominators are eventually positive. For a bounded interval
+of positive length the ratios are eventually constant. This
+specifies additional conditional data even though $P(D)=0$.
+
+Finally $D_t\in\mathcal J$. Put $B_t=\{j:b+aj+t\in A\}$. Then
+\[
+ \left|a\,\#(A\cap D_t\cap W_n)
+        -\lambda(\{K\in B_t\}\cap W_n)\right|\le 2a,
+\]
+since each whole cell contributes equally to both terms. Dividing
+by $2(n+1)$ and applying $L_m$ gives
+$a\gamma(A\cap D_t)=\rho(B_t)$. In particular $\gamma(D_t)=1/a$.
+This proves~\eqref{fibers} and makes the prescription independent
+of the presentation of the lattice.
+\end{proof}
+
+\begin{proposition}\label{linefubini}
+Suppose that for every uniformly bounded sequence of measurable
+real functions on a complete probability space, its pointwise
+$L_m$-limit is measurable and its integral is the $L_m$-limit of
+the integrals. Let $P$ be as in~\eqref{windows}. For every complete
+countably additive probability space $(\Omega,\mathcal F,\eta)$
+and every bounded real $\mathcal F\otimes\mathcal P(\RR)$-measurable
+function $f$, the inner integral on the left is measurable and
+\begin{equation}\label{lineexchange}
+ \int_\Omega\!\left(\int_\RR f(s,x)\,dP(x)\right)d\eta(s)
+  =\int_\RR\!\left(\int_\Omega f(s,x)\,d\eta(s)\right)dP(x).
+\end{equation}
+Conversely, if a translation-invariant finitely additive probability
+on $\mathcal P(\RR)$ has this property, its image charge under
+$h(x)=\lfloor |x|\rfloor$ commutes with integration in the same
+sense as $m$.
+\end{proposition}
+\begin{proof}
+Each $P_n$ is countably additive by Lemma~\ref{localca}.
+With $P_n$ in place of $P$, measurability of the sections and
+their integrals and equality of the iterated integrals hold for
+rectangle indicators. For indicators these assertions are closed
+under complements and countable disjoint unions by monotone
+convergence. The $\pi$--$\lambda$ argument and uniform simple
+approximation give them for $f$. Thus the functions
+$g_n(s)=\int f(s,x)\,dP_n(x)$ form a uniformly bounded sequence of measurable functions.
+By~\eqref{windowint} the left side of~\eqref{lineexchange} is
+the integral of $L_m((g_n(s))_n)$. This function is measurable
+by hypothesis and its integral equals
+\[
+ L_m\left(\left(\int_\Omega g_n\,d\eta\right)_n\right)
+ =L_m\left(\left(\int_\RR\!\left(\int_\Omega f(s,x)\,d\eta(s)\right)
+                                      dP_n(x)\right)_n\right).
+\]
+Use~\eqref{windowint} again. Conversely, for any uniformly bounded
+sequence of measurable functions $u_i$ on $\Omega$ take
+$f(s,x)=u_{h(x)}(s)$. Its superlevel sets are countable unions of
+rectangles. The assertion follows by the definition of image measure.
+\end{proof}
+
+One cannot in general replace $\eta$ by a second finitely additive
+probability. With $P$ in both variables the two iterated integrals
+of $\1_{\{|x|<|y|\}}$ are zero and one, since bounded sets are null.
+
+\begin{corollary}\label{bothorders}
+In both models of this paper one can take $P$ as above so that,
+in addition to~\eqref{cells}, one has for every grid,
+$A\subseteq\RR$ and $S\subseteq[0,a)$
+\begin{equation}\label{reversecell}
+ P(A\cap\{U\in S\})=\frac1a\int_S P(A\mid D_t)\,d\lambda(t).
+\end{equation}
+The consistency strengths in Theorems~\ref{main} and~\ref{mainDC}
+are unchanged if $\Mlaw$ is replaced by the existence of a
+translation-invariant finitely additive probability on all subsets
+of the line, even with~\eqref{cells}, the conditional laws of
+Proposition~\ref{conditioning}, \eqref{lineexchange} and~\eqref{reversecell}.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{universal} supplies the hypothesis of
+Proposition~\ref{linefubini}. Use normalized Lebesgue measure on
+$[0,a)$ in~\eqref{lineexchange} and take
+\[
+           f(t,x)=\1_S(t)\1_A(b+aK(x)+t).
+\]
+This is the indicator of a countable union of rectangles, one
+per cell. Integrating in $x$ first gives $\1_S(t)P(A\mid D_t)$
+by~\eqref{fibers}. Integrating in $t$ first gives
+$q_{K(x)}(A\cap\{U\in S\})$, so~\eqref{cells} proves~\eqref{reversecell}.
+This gives the two upper bounds. The converse in each case follows
+by pushing forward under $h$ as in Theorem~\ref{lineprob}.
 \end{proof}
 
 \begin{thebibliography}{9}

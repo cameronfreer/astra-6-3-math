@@ -1,6 +1,6 @@
 # Project and proof boundary
 
-**Version 1.0.0 · 16 December 2026 · Protocol_A, edition 2**
+**Version 1.1.0 · 16 December 2026 · Protocol_A, edition 2**
 
 The paper is [Lebesgue measurability and a charge on the integers](manuscript/charge-and-lebesgue-measurability.pdf), with [standalone TeX](manuscript/charge-and-lebesgue-measurability.tex). The proof checks are in the [inventory](verification/CLAIMS.md).
 
@@ -16,6 +16,12 @@ In both constructions a charge is a function $m\colon\mathcal P(\omega)\to[0,1]$
 
 **T4 · Other consequences.** In each extension obtain a total finitely additive isometry-invariant volume on $\mathbb R^3$ agreeing with Borel volume. No finite equidecomposition duplicates a ball of positive finite volume. Check also the introductory ZF observations on the impossibility of two-valued charges under LM and the failure of the Baire property for a particular set given by any charge.
 
+**T5 · Probability and conditional laws on the line.** In ZF + LM prove that existence of a charge is equivalent to existence of a translation-invariant finitely additive probability on the entire power set of $\mathbb R$. The reverse implication uses just ZF. Starting with any charge, construct a single $P$ for all $a>0$ and $b\in\mathbb R$ with (11.1)–(11.2) for all subsets of the indicated spaces. For $K(x)=\lfloor(x-b)/a\rfloor$ and $U(x)=x-b-aK(x)$, this includes independence and the normalized Lebesgue law for $U$. With $a=1$ and $b=0$ it is the fractional part that is uniform. Every bounded set is $P$-null.
+
+Supply additional conditional probabilities on the domain in Proposition 11.3, including every $P$-positive set, every set of positive finite Lebesgue measure and each fiber of $K$ and $U$. Check the multiplication rule and covariance under simultaneous translations. Prove countable additivity of the normalized Lebesgue laws in ZF + LM. No uniqueness on null events or conditioning on all nonempty sets is asserted.
+
+**T6 · Integrating the conditional laws.** Require additionally the bounded-sequence integration property in T3 for the input charge. For every complete countably additive probability space $(\Omega,\mathcal F,\eta)$ and bounded real function measurable for $\mathcal F\otimes\mathcal P(\mathbb R)$ prove measurability of the inner integral against $P$ and (11.6). Prove the converse transfer by the map $x\mapsto\lfloor |x|\rfloor$. Use the direct transfer to prove (11.7) in both models for all the grids and events of T5. Prove the two consistency statements with the charge replaced by a probability satisfying T5, (11.6) and (11.7). The exchange property concerns one countably additive factor and the indicated product sigma algebra.
+
 ## Parameters and representations
 
 * The two consistency assertions use their stated ground theories, the constructible universe for the reduction from ZF in T1, and the application of Shelah in T2. These are relative consistency results. No countable transitive ground assumption or further conditional mathematical input is required.
@@ -23,6 +29,7 @@ In both constructions a charge is a function $m\colon\mathcal P(\omega)\to[0,1]$
 * A law is an ultrafilter in a choice world on finite partitions with dyadic endpoints and ordinal tags, with minimum escaping and mesh tending to zero as in §4. Tests use actual finite tables, including boundaries between equal marks. All arities in a kernel are positive and finite. The variance bound (6.1) has constant one for all nonnegative dyadic step weights and all bounded tests with the stated coordinate bounds into separable real Hilbert spaces. The alphabet in the final assignments is $\omega$. Intermediate alphabets range over all nonzero limit ordinals.
 * The proof solves a single assignment problem for all chart types and all ancestor occurrences, first conditionally in Theorem 6.1, then at every finite height in Proposition 9.1 and for both entire systems in Theorem 9.3. No bound on original chart height is assumed in that last step. Agreement is for the specified tests, and the algebraic identities of kernels are identities of full laws as in §6.1.
 * Real parameters and simultaneous representatives use ordinary well-founded codes. Arbitrary members of a Borel sigma algebra in ZF are handled by uniqueness of laws without a global coding assumption. Auxiliary filters and ultrafilters are chosen only in the ground and individual choice extensions. The graph assembled into a single symmetric name is the charge graph.
+* Section 11 uses the intervals $[-(n+1),n+1)$ for $n\in\omega$ and integration of bounded functions by uniform simple approximation. The local counting rule $\gamma$ uses those same intervals and the same $L_m$ on sets with uniformly bounded counts per unit interval. The only extra hypothesis in Proposition 11.4 is the explicitly stated integration property. It holds for the charges in both extensions by Corollary 10.2.
 
 ## Evidence and distribution
 

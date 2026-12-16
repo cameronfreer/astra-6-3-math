@@ -1,8 +1,8 @@
-# Release v1.0.0
+# Release v1.1.0
 
 **R01 · 16 December 2026 · Protocol_A tracked author verification**
 
-This first release comprises the `lm-charge/` directory of the commit tagged [lm-charge-v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/lm-charge-v1.0.0/lm-charge). Both relative consistency results are in the same complete paper. The governing standard is [Protocol_A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md), Git blob `42379bdda79deed243db5dde53907128d4e5a497`. The project scope is in [PROJECT](../PROJECT.md).
+This release comprises the `lm-charge/` directory of the commit tagged [lm-charge-v1.1.0](https://github.com/elliotglazer/astra-6-3-math/tree/lm-charge-v1.1.0/lm-charge). It contains the complete paper with both consistency results and the new §11 on translation-invariant probabilities. The [first release](https://github.com/elliotglazer/astra-6-3-math/blob/d117bdd50966e639c206536f7e6af59381275f5b/lm-charge/verification/RELEASE.md) remains available at its original commit. The governing standard is [Protocol_A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md), Git blob `42379bdda79deed243db5dde53907128d4e5a497`. The project scope is in [PROJECT](../PROJECT.md).
 
 ## R02 · Objects checked
 
@@ -10,17 +10,19 @@ The identifiers in [CLAIMS](CLAIMS.md), [SOURCES](SOURCES.md), [FOUNDATIONS](FOU
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript TeX](../manuscript/charge-and-lebesgue-measurability.tex) | `a4dba98603bd478a881a8f46f2dfd17f100f99340ed12896ecae7bbf01625ea8` |
-| [Manuscript PDF](../manuscript/charge-and-lebesgue-measurability.pdf) | `eaab4b5bb78cfcc0f9fa51795edf00a8a37e14620852775ae0b6e208facf7c8f` |
-| [Release checker](check.py) | `4a2719c98214a8da48a46f8823a22866acbee2e904aee8c4cbba87476bc93b8e` |
+| [Manuscript TeX](../manuscript/charge-and-lebesgue-measurability.tex) | `29d02b0303fb503d97ba43ef543434a2dba0388b6316f4001b5d6a9719a6cb1b` |
+| [Manuscript PDF](../manuscript/charge-and-lebesgue-measurability.pdf) | `b82ab39853d2f329e21a33513b57dce82c577d482f8981f19c1b057a49148c6b` |
+| [Release checker](check.py) | `92f2ccf4f155bae9f7ccf329c3916b5cdab1a45d1524efa887156c41571bb6cd` |
 
 [SHA256SUMS](../SHA256SUMS) binds all ten release files except the manifest itself. The tag's Git tree binds the manifest. The repository's attributes preserve the file bytes. Any change to the main result requires an incremented version, a complete paper and renewed checks of the affected arguments and their consumers.
 
 ## R03 · Author check
 
-The final check covered the title, abstract and introduction, both main theorems and all three corollaries. For the forcing argument it covered the projection and join rules, local names, representatives with common null error, the cardinal computations and full dependent choice in Proposition 3.4. For the analytic construction it covered compatibility of fields, the ordered kernels and tower estimates, the scalar induction and prescribed charge, the finite bootstrap, and the truncation and mixing argument at unbounded chart ranks. The conclusions were checked against the two different ground theories and the published lower bound in CF-10. The article and linked proof supplements together contain the arguments for the other inputs. No known required mathematical step, publication check or essential computation remains unresolved.
+The author checked the assembled J5 manuscript against T1–T6. The mathematical text through §10 agrees with J2 apart from the updated plan in §1 and the heading of §10. The title and abstract still describe the two constructions, with the same upper and lower bounds. The earlier evidence for the unchanged arguments is retained in A01–E05 and CF-01–11. The proof of Corollary 10.2 was checked again for the precise integration hypothesis used in Proposition 11.4 and Corollary 11.5.
 
-This is an AI-generated proof with tracked author verification. Six focused AI readers of the earlier finite manuscript, six checks of the developing extension argument, and seven readings of the first combined manuscript are distinguished in [FINDINGS](FINDINGS.md). They were from the same model family, with some returning for a later stage. These counts describe assignments. The exact version in R02 received the final author check. This review does not confer external peer review or formal verification. An error could have escaped the checks.
+For §11 the checks covered the pushforward to a charge, the window estimates, independence and the formula on all grids, the proof of local countable additivity in ZF + LM, and the single conditional system on both kinds of fibers. G01–06 and F10–11 give the details. The two orders of conditioning were checked separately, including product measurability for the exchange theorem, and both consistency conclusions were checked against Theorems 1.1 and 1.2. CF-12 credits the dyadic saturation argument used in Lemma 11.2. The needed assertion is proved in the paper. There is no new external theorem premise and no known required mathematical or source check remains open.
+
+This is an AI-generated proof. [FINDINGS](FINDINGS.md) preserves the earlier reviews and their scope. J3–J5, including the new section, received author checks only. There has been no external peer review or formal verification. An error could have escaped the checks.
 
 ## R04 · Reproduction
 
@@ -33,7 +35,7 @@ python verification/check.py
 python verification/check.py --rebuild
 ```
 
-The first command uses the Python standard library. It checks the file list and manifest, manuscript label and citation syntax, release digest entries, local documentation links and inventory identifiers. Four negative tests in memory alter the TeX, duplicate a manifest entry, introduce an undefined reference and cite an absent bibliography key. Each must fail for the indicated reason. The reference patterns cover this manuscript only.
+The first command uses the Python standard library. It checks the file list and manifest, manuscript label and citation syntax, release digest entries, local documentation links and inventory identifiers. It also checks the line link to §11 and the historical J2 and current J5 manuscript digests. Six negative tests in memory alter the TeX, duplicate a manifest entry, introduce an undefined reference, cite an absent bibliography key, repeat a claim ID and change the J5 review digest. Each must fail for the indicated reason. The reference patterns cover this manuscript only.
 
 The second command additionally needs pdfLaTeX with the packages named in the TeX preamble. It copies only the TeX into a temporary directory, runs the following command three times there, checks the final log and compares the new PDF byte for byte with the release PDF.
 
@@ -49,13 +51,13 @@ Recorded on Windows with Python 3.12.14, MiKTeX 25.3, pdfTeX 3.141592653-2.6-1.4
 
 ```text
 SHA256SUMS OK for 10 files
-TeX OK for 58 labels, 139 references, 8 bibliography keys, 11 citations
+TeX OK for 71 labels, 167 references, 8 bibliography keys, 12 citations
 Local links, ledger IDs and release digests OK
-Four in-memory negative tests OK
-Clean 25-page pdfLaTeX build OK, PDF bytes identical
+Six in-memory negative tests OK
+Clean 28-page pdfLaTeX build OK, PDF bytes identical
 ```
 
-The final TeX log had no missing references, warnings, missing characters or overfull or underfull boxes. All 25 pages were also inspected after rendering with Poppler 26.11.0. To generate the page images in an empty working directory, use the following command with the release PDF there.
+The final TeX log had no missing references, warnings, missing characters or overfull or underfull boxes. All 28 pages were rendered with Poppler 26.11.0. Pages 3–22 and 24 gave identical PNG files to the reviewed first release. The updated or added pages 1–2, 23 and 25–28 were inspected visually. To generate the page images in an empty working directory, use the following command with the release PDF there.
 
 ```sh
 pdftoppm -r 66 -png charge-and-lebesgue-measurability.pdf page
@@ -63,17 +65,15 @@ pdftoppm -r 66 -png charge-and-lebesgue-measurability.pdf page
 
 ## R06 · Effort record
 
-The charge project is measured from **11 December 2026 at 02:47:35.067 UTC** through the release accounting cutoff **16 December 2026 at 17:34:44.715 UTC**. Elapsed time was **134:47:09.648**. The first, finite manuscript handoff at 15:01:17.657 UTC on 16 December accounted for 18,634,862,478 tokens and 631:52:10.891 of agent time. The combined work after that handoff through the cutoff added 138,987,686 tokens and 5:48:19.187 of agent time. Final publication and remote checks after the cutoff are excluded.
+The [v1.0.0 measurement](https://github.com/elliotglazer/astra-6-3-math/blob/d117bdd50966e639c206536f7e6af59381275f5b/lm-charge/verification/RELEASE.md#r06--effort-record) covers the earlier charge research and release. This separate measurement covers the invariant probability discussion, drafting and checks for v1.1.0. It runs from **16 December 2026 at 20:27:41.917 UTC** to the accounting cutoff **20:45:12.803 UTC** on that date. One agent worked on this addition, for **0.244205 agent-hours** through the cutoff.
 
-| Activity | Responses | Agent time | Active wall time | Tokens incl. cached input | Uncached input + output |
+| Activity | Responses | Agent time | Elapsed time | Tokens incl. cached input | Uncached input + output |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Mathematics | 113,073 | 632:25:49.144 | 85:00:53.704 | 18,610,192,022 | 353,924,958 |
-| Review | 996 | 4:39:09.279 | 1:17:47.285 | 141,299,792 | 3,570,534 |
-| Release | 166 | 0:35:31.655 | 0:35:31.655 | 22,358,350 | 318,428 |
-| Charge total | 114,235 | 637:40:30.078 | 86:07:44.920 | 18,773,850,164 | 357,813,920 |
+| Mathematics | 30 | 0:07:36.334 | 0:10:28.083 | 5,083,255 | 306,874 |
+| Review | 35 | 0:05:45.000 | 0:05:45.000 | 2,761,201 | 60,566 |
+| Release | 10 | 0:01:17.803 | 0:01:17.803 | 1,040,835 | 13,381 |
+| v1.1.0 increment | 75 | 0:14:39.137 | 0:17:30.886 | 8,885,291 | 380,821 |
 
-Time is in hours, minutes and seconds. The summed agent time is **637.675 hours**. Active wall time takes the union of active turn intervals and overlaps between categories, so those entries do not add. Elapsed time includes breaks. The calculation includes tool and other waits within recorded turns. It does not measure compute time. Out of 319 in-scope turns in 22 threads, 50 lacked a recorded end at the cutoff, including the open release turn. For those the last recorded usage supplies the endpoint. Summing first merges intervals within each thread. Earlier work on other topics, three subsequent diversions on the lead thread and separate conversations are excluded.
+Times are in hours, minutes and seconds. Agent time measures active turn intervals, including tool waits. Elapsed time includes the two gaps between turns. The first two turns had recorded end times. The last recorded response at the cutoff supplies the endpoint of the third turn. The allocation by predominant activity uses 20:38:10 UTC for the transition from mathematics to review and 20:43:55 UTC for the transition to release. Responses are assigned by their timestamps. Drafting, checking and packaging overlap in purpose, so the category boundaries are estimates.
 
-The response meter gives 18,695,379,705 input tokens, including 18,416,036,244 cached and 279,343,461 uncached. It gives 78,470,459 output tokens, including 56,249,932 reasoning tokens. The latter are included once. Distinct response identifiers and the running per-thread and per-turn totals were checked. These are counts of processed tokens, including repeated context. They do not measure unique text or billing.
-
-The split is an allocation by predominant activity and response timestamp. It includes research and failed approaches, drafting and ancillary analysis in mathematics, focused checks and proof revisions in review, and accounting, packaging and build work in release. Before 14:28 UTC on 16 December work is grouped as mathematics, then as review to the first handoff. The later work is apportioned per thread, including parallel checks of the new arguments. Mixed-purpose intervals make the category labels approximate. The aggregate uses each recorded response only once. Only aggregate measurements are published.
+The meter recorded 8,842,076 input tokens, including 8,504,470 cached and 337,606 uncached, and 43,215 output tokens, including 12,321 reasoning tokens. Distinct response counts were checked against running per-turn totals and changes in the thread totals. These are processed tokens including repeated context. Only aggregate figures are published. Finalizing this record, the final manifest and rebuild checks, the Git operations and the remote verification after the cutoff are excluded.

@@ -1,6 +1,6 @@
 # Lebesgue measurability and a charge on the integers
 
-[Read the paper (PDF)](manuscript/charge-and-lebesgue-measurability.pdf) · [TeX source](manuscript/charge-and-lebesgue-measurability.tex) · [Release v1.0.0](verification/RELEASE.md)
+[Read the paper (PDF)](manuscript/charge-and-lebesgue-measurability.pdf) · [TeX source](manuscript/charge-and-lebesgue-measurability.tex) · [Release v1.1.0](verification/RELEASE.md)
 
 Can every set of reals be Lebesgue measurable while all subsets of the natural numbers carry a finitely additive probability vanishing on singletons? This paper gives two relative consistency proofs.
 
@@ -13,11 +13,22 @@ Both constructions allow the charge to extend any prescribed ground-model charge
 
 The proof of dependent choice is Proposition 3.4. The main problem common to the two constructions is making charge names agree at every occurrence of a smaller forcing diagram. Theorem 6.1 turns eventual agreement of approximations into exact agreement. Section 9 verifies its hypotheses for the two systems, including at limit stages.
 
+## An invariant probability on the line
+
+[Section 11](manuscript/charge-and-lebesgue-measurability.tex#L2016) proves that over ZF + LM the existence of a charge is equivalent to that of a translation-invariant finitely additive probability $P$ on all subsets of $\mathbb R$. Every bounded interval has probability zero. Nevertheless the construction gives
+
+$
+ P\{x:x-\lfloor x\rfloor\in S\}=\lambda(S)
+ \qquad(S\subseteq[0,1]).
+$
+
+For every origin and spacing the cell index and the position in the cell are independent. A single system of conditional probabilities gives normalized Lebesgue measure on each cell and also specifies the law on each translated lattice of fixed position. In both models either family of conditional laws recovers $P$ by integration. The two consistency strengths in the table stay the same with these requirements. Proposition 11.4 states the precise hypotheses for exchanging integrals.
+
 ## Verification
 
 **Protocol_A tracked author verification** · [Edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md) · 16 December 2026
 
-This is an AI-generated research manuscript. Additional readers from the same model family examined precursor arguments and an earlier combined TeX revision. The revised proof received author checks. There has been no external peer review or formal verification.
+This is an AI-generated research manuscript. Additional readers from the same model family examined precursor arguments and an earlier combined TeX revision. The revised proof and the new §11 received author checks. The earlier readers did not review §11. There has been no external peer review or formal verification.
 
 - [Project scope and assumptions](PROJECT.md)
 - [Proof and application inventory](verification/CLAIMS.md)
