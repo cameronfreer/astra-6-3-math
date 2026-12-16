@@ -9,3 +9,5 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Grid.rationals_dense
 #print axioms PeanoPunctures.Grid.PreservesLines.split
 #print axioms PeanoPunctures.Grid.square_iff
+#print axioms PeanoPunctures.Grid.descend
+#print axioms PeanoPunctures.Grid.PreservesPairs.rigid
