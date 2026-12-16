@@ -1,6 +1,6 @@
 # What the research archive preserves
 
-The [release table](RELEASES.tsv) covers the original 28 retrospective entries of 16 December 2026 and the Hadwiger–Nelson handoff included at its release. It preserves available mathematical working material, including unverified arguments and records of unsuccessful attempts. The links in the first column lead to the research guides. Use those guides and the tagged findings ledgers to distinguish an abandoned argument from the proof eventually published.
+The [release table](RELEASES.tsv) covers the original 28 retrospective entries of 16 December 2026 and the handoffs included at release for Hadwiger–Nelson and Primitive Recursive Schanuel. It preserves available mathematical working material, including unverified arguments and records of unsuccessful attempts. The links in the first column lead to the research guides. Use those guides and the tagged findings ledgers to distinguish an abandoned argument from the proof eventually published.
 
 An **exact recovery** is a reassembled file whose bytes match a previously recorded digest. An **edited copy** identifies a change such as removal of administrative text or repair of an old link. A **reconstruction** based on surviving evidence is labeled as such. Matching a digest establishes identity of a file. It says nothing about the correctness of its contents. Archived filenames and working headings reflect the stage at which they were written.
 
@@ -11,6 +11,7 @@ An **exact recovery** is a reassembled file whose bytes match a previously recor
 | [Complex structures](complex-structures/RESEARCH.md) | D0 and exact recoveries of D1 and D2 | No separate working notebook was located. |
 | [Countable covers](countable-covers/RESEARCH.md) | Both original working texts | The earlier rendering described in R08 was not recovered. |
 | [Evenness](evenness/RESEARCH.md) | Sixteen standalone TeX studies | The earlier 64-case checker was not recovered. The release preserves its 128-case successor. |
+| [Primitive Recursive Schanuel](exponential-graph/RESEARCH.md) | 214 working files, 24 later reviews, v3 sections and the manuscript history from v4 through v30 | 20 working files have documented edits. Complete v1 and v2 manuscripts were unavailable. |
 | [Forceable HOD](forceable-hod/RESEARCH.md) | D1, D2, working arguments, withdrawn claims and corrections | Administrative matter and E29 were omitted. The [version history](forceable-hod/notes/appendix-b-version-history.md) distinguishes the two iterations. |
 | [Hadwiger–Nelson](hadwiger-nelson/RESEARCH.md) | 41 papers, 12 earlier editions, 48 working documents and 328 historical entries | 132 entries have publication edits. External files and unsaved drafts are outside the collection. |
 | [Kelley–Morse](km-nontightness/RESEARCH.md) | W0, W1, W2 and draft D | W0 has a contextual redaction. R0–R2 are documented by the ledger. No separate copies were located. |

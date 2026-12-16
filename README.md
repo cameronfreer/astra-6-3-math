@@ -6,7 +6,7 @@ Each project contains a manuscript and its verification record. The research gui
 
 These supplements accompany the existing releases under the [research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md#publish-the-cumulative-research-handoff). The original tags and release inventories are unchanged. Each guide identifies the available source material, edits and missing history. A reconstruction describes what the surviving evidence supports. The research archive does not confer a new mathematical review.
 
-The index covers **19 projects and 29 release tags**. The [coverage and omissions table](research/COVERAGE.md) identifies the recoveries, edits and missing history for each project.
+The index covers **20 projects and 30 release tags**. The [coverage and omissions table](research/COVERAGE.md) identifies the recoveries, edits and missing history for each project.
 
 | Paper | Research | Materials | Releases covered |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ The index covers **19 projects and 29 release tags**. The [coverage and omission
 | [Counting complex structures on a fixed manifold](complex-structures/) | [Research guide](research/complex-structures/RESEARCH.md) | Original and verified recoveries | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/complex-structures-v1.0.0/complex-structures) |
 | [Countable covers of the reals in L(S, ℝ)](countable-covers/) | [Research guide](research/countable-covers/RESEARCH.md) | Original notes and guide | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/countable-covers-v1.0.0/countable-covers) |
 | [Pairing, halving and doubling infinite sets in ZF](evenness/) | [Research guide](research/evenness/RESEARCH.md) | Originals and provenance | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/evenness-v1.0.0/evenness) |
+| [Primitive Recursive Schanuel](exponential-graph/) | [Research guide](research/exponential-graph/RESEARCH.md) | [Manuscript](exponential-graph/manuscript/exponential-graph.pdf), working notes and revisions | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/exponential-graph-v1.0.0/exponential-graph) |
 | [Forceable HOD and the order of grounds](forceable-hod/) | [Research guide](research/forceable-hod/RESEARCH.md) | Originals and edited copies | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/forceable-hod-v1.0.0/forceable-hod) |
 | [Finite unit-distance graphs and the Hadwiger–Nelson problem](hadwiger-nelson/) | [Research guide](research/hadwiger-nelson/RESEARCH.md) | Articles, original notes and edited extracts | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/hadwiger-nelson-v1.0.0/hadwiger-nelson) |
 | [Non-tightness of Kelley–Morse theory with Global Choice](km-nontightness/) | [Research guide](research/km-nontightness/RESEARCH.md) | Originals and one edited note | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/km-nontightness-v1.0.0/km-nontightness) |
