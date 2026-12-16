@@ -1,0 +1,318 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PT}{\operatorname{PT}}
+\newcommand{\WO}{\operatorname{WO}}
+\setlength{\emergencystretch}{1em}
+\title[Comprehension fragments from argument types]{Projective comprehension fragments from the argument types of Bashicu procedures}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We give a finite test on the argument interfaces of a comprehension
+payload in Goucher's reduction of second-order arithmetic. A set
+argument receives its sign from the parity of the number of argument
+positions traversed. A number argument is counted when a set argument
+can occur below it. Restricting comprehension to tests of value at most
+$n$ gives exactly the theorems of prenex $\Pi^1_n\CA$, with arithmetic
+comprehension at zero. The proof translates formulas with mixed number
+and set quantifiers without using countable choice. The resulting proof
+classes have strictly increasing ordinary ordinals and classes of
+provably total recursive functions. Their intrinsic description uses
+the typed payload of an unpack operation; recovering their ordinals
+from bare matrix expansions remains open.
+\end{abstract}
+\maketitle\raggedbottom
+
+\section{Argument positions}
+The same seventeen instructions implement a comprehension instance in the
+numerical version of the Bashicu compiler, regardless of its defining
+formula \cite{program}. A token for $n\in Y$ stores a value of interface
+$D(n)$, the compiler's reading of $\varphi(n,\vec u)$. Unpacking transfers
+a copy of this value to a frame with two slots, the caller and the value.
+Its next instruction calls slot zero with slot one as argument. We study
+which argument interfaces can be reached from this second slot. This is
+a property of the slot's type. A given execution can use fewer slots.
+
+An interface has a finite tree with ordered children. Write $L$ for a leaf,
+$K(u)$ for an unmarked unary node, $A(u,v)$ for a binary node with
+children $u,K(v)$, and $U_s(u)$ for a unary node marked by sort $s$
+with child $K(u)$. These are respectively the trees for an atom, a
+continuation, a procedure and a universal procedure. Membership tokens
+have no legal call parameter. Other atomic cases can admit a call but
+supply no argument position. Each edge corresponds to selecting one
+position in the argument list of a legal call. A binary node itself
+has no sort mark.
+
+\begin{theorem}\label{ports}
+Let $t$ be the compiler's read of $\varphi$ in any numerical
+assignment. The finite tree $P(\varphi)$ gives exactly the possible
+finite sequences of argument positions of $t$ and their sort marks.
+Every legal parameter at a nonterminal gives the indicated children.
+The height of $P(\varphi)$ is the row of $t$. Transport by a physical
+copy preserves the tree. These assertions apply to the value interface
+in the second slot of the actual unpack transfer.
+\end{theorem}
+\begin{proof}
+At a procedure the two argument types are its domain and the
+continuation of its codomain. At a universal the single argument is the
+continuation of the instance, for every input of the indicated sort.
+At a continuation the single argument is the underlying type.
+Induction on $\varphi$ gives a common tree for every assignment.
+In particular a choice of the numeral zero or of the set name zero
+suffices to realize a required next position at a universal. Induction
+on the position sequence gives both implications. For the height the
+three nonterminal clauses give $h+1$, $\max(h_1,h_2+1)+1$, and $h+2$,
+respectively. These are the compiler's row equations.
+Under transport a universal uses the old branch at the inverse image
+of the new input; that branch has the same tree. For unpack, the copied
+family at the marker is identified with the original one. The frame
+and forwarding instruction then have the slots stated above \cite{g}.
+\end{proof}
+
+\section{A bound read from the tree}
+Start with positive sign at the payload and reverse sign on every edge.
+Count every set mark. Count a number mark exactly when its child subtree
+contains a set mark. On each path record the signs of the counted nodes.
+If the resulting word is nonempty, count its runs of constant sign
+and add one when its first sign is negative. Give the empty word value
+zero. Write $b(\varphi)$ for the maximum path value. Equivalently it is
+the least $n$ for which every path fits into $n$ alternating constant-sign
+blocks starting with positive. Empty blocks are allowed.
+
+Here is the reason that edge parity works. Write $J(u)=A(u,L)$.
+A universal translates as $U_s(u)$; its mark is at the original sign
+and $u$ is two edges down. An existential translates as
+$J(U_s(J(u)))$. Its mark has the opposite sign and $u$ is four edges
+down. Paths leaving this route early add no later marks. An implication
+gives the negative sign to its antecedent and the positive sign to its
+consequent relative to the incoming sign. Conjunction and disjunction
+preserve the sign of both children. In a biconditional each child
+occurs with both signs, as in the conjunction of the two implications.
+For example, $\forall X\,\forall i\,\exists Y\,\theta$ with arithmetic
+$\theta$ gives the counted word $++-$ on the full prefix and has bound
+two. For $\exists X\,\forall i\,\exists Y\,\theta$ the word is $-+-$
+and the bound is four. The second example charges the intervening
+number quantifier because its scope still uses a set quantifier.
+
+The sort marks carry essential information. For any $n$, take a
+positive-first alternating prefix of $n$ set quantifiers over falsum.
+Replace every set binder by a number binder of the same polarity.
+The two payloads have the same ordered argument positions, even
+retaining the distinction between supplying a parameter and taking
+an ordinary continuation. Their respective bounds are $n$ and zero.
+Indeed, the universal and existential trees differ by sort only at
+their marked node, and every path that follows the prefix to its end
+in the first tree encounters all $n$ alternating signs. This example
+measures the interface of a displayed formula; both formulas have
+simple logical equivalents.
+
+\begin{theorem}\label{schedule}
+Expand a formula into negation normal form, duplicating the two
+implications at a biconditional. Retain each set binder and each number
+binder with a set binder below it. Then $b(\varphi)$ is exactly the
+least number of positive-first alternating blocks that can contain all
+retained binders, with their signs, respecting ancestry. In particular
+a single assignment of block positions works on all branches.
+\end{theorem}
+\begin{proof}
+The preceding constructor calculations identify the signed paths,
+up to early ends with no further marks, with the signed paths of
+the expanded formula. A positive occurrence of $\forall$ is universal
+and a positive occurrence of $\exists$ existential. Negation
+interchanges their signs. This observation also applies to the
+retained number binders.
+
+Give universal binders odd positive positions and existential binders
+even positive positions. Starting from position zero, assign a binder
+the least positive position of its parity at least as large as its
+parent's position; unmarked nodes pass the old position down. The first
+position is one or two. Later it increases by one exactly on a change
+of sign. Induction shows that any legal assignment is at least the greedy
+assignment at every occurrence. The greedy assignment itself works on
+both children of a branching node. Its maximum is the claimed bound.
+\end{proof}
+
+\section{Identification of the proof classes}
+Fix the common two-sorted classical base with set induction used for
+the subscript-zero systems. Allow parameters of both sorts. Put
+$T_0=\ACA$ and $T_n=\Pi^1_n\CA$ for $n\ge1$, taking the scheme in
+prenex form with an arithmetic matrix. Put $P_n$ equal to the same
+base with comprehension for every $\varphi$ whose payload tree has
+$b(\varphi)\le n$. Set equality, if primitive, can equivalently be
+expanded by extensionality at atoms. The induction axiom and other
+common axioms are identical at every stage.
+
+\begin{theorem}\label{fragments}
+For every $n$, $P_n$ and $T_n$ prove the same sentences. From an
+arbitrary finite $\Z$ proof one can compute a bound by taking the
+maximum of $b(\varphi)$ over its comprehension instances, with zero
+for the empty list. The proof can be translated to $T_n$ at that bound.
+Conversely every $T_n$ proof can use comprehension instances of bound
+at most $n$.
+\end{theorem}
+\begin{proof}
+An arithmetic matrix has no counted nodes. In a prenex projective
+formula the marks above the matrix spell the projective prefix on its
+full route, with possible earlier stops. A prenex $\Pi^1_n$ instance
+therefore passes the test. At zero the test accepts exactly formulas
+without set binders.
+
+For the reverse inclusion expand the defining formula as in
+Theorem~\ref{schedule}, standardizing bound variables apart. Replace
+each retained number quantifier by a set quantifier of the same kind.
+To justify this replacement introduce temporarily the function
+$d(X)=\min X$ for nonempty $X$ and $d(\varnothing)=0$.
+Its graph is arithmetic and $\ACA$ proves totality, uniqueness
+and surjectivity, using singletons for the last assertion. Under the
+new binder $X$ substitute $d(X)$ for the formerly bound number.
+Surjectivity proves the equivalence at both universal and existential
+binders. Distinct occurrences use distinct fresh variables. This
+construction never collects witnesses for a sequence of existential
+set quantifiers.
+
+All remaining number binders now head set-free subformulas. Regard
+maximal such arithmetic subformulas, or arithmetic atoms, as leaves.
+List the retained binders in order of increasing greedy position,
+putting ancestors before descendants within each position. This is a
+linear extension of ancestry. Pull them out in that order: the selected
+binder passes only conjunctions and disjunctions on its way to the
+front of the current matrix. Its variable is absent from the opposite
+branch. The ordinary quantifier laws justify each move since the sorts
+are nonempty. After all moves, delete $d$ by replacing occurrences
+inside the arithmetic leaves with their arithmetic graph definitions.
+This introduces only number quantifiers in the matrix. Insert vacuous
+leading or intervening set quantifiers if required by the prenex
+convention. The result is provably equivalent to $\varphi$ over $\ACA$
+and has at most $b(\varphi)$ blocks in the positive-first convention.
+For bound zero use arithmetic comprehension directly.
+
+Apply comprehension to the translated predicate and use the proved
+equivalence to recover the original comprehension axiom in its free
+context. Replacing the finitely many scheme leaves preserves all the
+other inferences. All the transformations are effective uniformly in
+the formula and the proof: in particular the binder ordering is a
+finite stable sort of the expanded syntax. The optimality in
+Theorem~\ref{schedule} concerns this scheduling problem. Logically
+equivalent predicates can have smaller bounds.
+\end{proof}
+
+\begin{theorem}\label{symmetric}
+There is also a test independent of which side takes the first
+counted argument. On each path count just the runs of signs, giving
+zero to the empty path. Let $a(\varphi)$ be the maximum. Admitting
+all comprehension instances with $a(\varphi)\le n$ again gives
+exactly $T_n$.
+\end{theorem}
+\begin{proof}
+Every positive-first instance previously admitted still passes.
+Conversely, in negation normal form split the formula at its
+\emph{outermost} retained binders. What lies outside their scopes
+is a Boolean combination of these pieces and arithmetic leaves:
+a number binder above any of the pieces would itself have been
+retained. In each piece the first counted sign is fixed. The
+normalization in Theorem~\ref{fragments} therefore places that piece
+or its negation in prenex $\Pi^1_n$, according to its first sign.
+For each fixed assignment of the free parameters use $T_n$ to form
+the set of numerals satisfying the piece, taking an arithmetic
+complement when necessary. Arithmetic comprehension combines these
+finitely many sets with the remaining leaves. At $n=0$ there are
+only arithmetic leaves. This proves the reverse inclusion even if
+different branches require different first signs.
+\end{proof}
+For example, if a conjunction has one $\Pi^1_n$ branch and one
+$\Sigma^1_n$ branch, measuring its two paths separately avoids an
+extra prenex block for the conjunction. The proof uses the two
+corresponding sets. It does not assert that their conjunction itself
+has a $\Pi^1_n$ definition in pure logic.
+
+\section{Ordinal and numerical consequences}
+Let $|T|$ be the supremum of the types of recursive well-orders
+whose well-ordering $T$ proves. Let $\PT(T)$ be its provably total
+recursive functions, with a fixed arithmetization of programs.
+\begin{corollary}
+One has $|P_n|=|T_n|$, $\PT(P_n)=\PT(T_n)$,
+$|\Z|=\sup_n|P_n|$, and $\PT(\Z)=\bigcup_n\PT(P_n)$.
+Both sequences increase strictly at every step.
+\end{corollary}
+\begin{proof}
+The equalities follow by applying Theorem~\ref{fragments} to
+well-ordering and program-totality proofs. For strictness we use a
+separate model-existence input. $T_{n+1}$ proves the existence of a
+countably coded $\beta$-model of $T_n$. For $n\ge1$ Simpson obtains
+this already in $\Delta^1_{n+1}\CA$; for $n=0$ use coded $\beta$-model
+existence in $\Pi^1_1\CA$ and arithmetic comprehension in a
+$\beta$-model \cite{simpson}. One model suffices. The satisfaction
+relation for its coded, countable structure exists in $T_{n+1}$ by
+arithmetic transfinite recursion along $\omega$. Soundness for coded
+$T_n$ proofs follows by induction. The number part is standard in the
+sense of a coded $\omega$-model, and $\beta$-correctness transfers
+well-foundedness of the recursive presentations that the model accepts.
+
+Externally enumerate proof codes, putting the empty order at a code
+that does not certify a recursive presentation as a well-order. Use
+a fixed proof format that includes totality of the programs presenting
+the domain and comparison. The preceding uniform soundness argument
+proves in $T_{n+1}$ that the recognized comparisons halt and that all
+blocks are well-orders. Their natural-number-ordered sum, followed by
+one point, is a recursive well-order provably so in $T_{n+1}$. Its type
+strictly exceeds $|T_n|$ since the sum contains a copy of every
+certified block.
+
+For functions, on input $k$ take one plus the maximum of zero and
+the outputs at $k$ of the programs certified total by $T_n$ proof
+codes at most $k$. This is a single program, and arithmetic correctness
+of the same model proves its totality in $T_{n+1}$. It eventually
+strictly dominates each member of $\PT(T_n)$, including every
+candidate for a $T_n$-provably total index computing this diagonal.
+\end{proof}
+
+The totality convention on order presentations does not lower the
+ordinal in the corollary. Given instead a proof that a computably
+enumerated relation has no descending sequence, form the primitive
+recursive tree of finite descending sequences with a computation-time
+witness attached to every edge. Projection of an infinite branch would
+give an infinite descending sequence. $\ACA$ proves the Kleene--Brouwer
+order of this well-founded tree is a well-order. Indeed, from an infinite
+descending sequence in that order arithmetic comprehension constructs
+successively the least child with infinitely many extensions in the
+sequence. Beyond a finite initial segment the sequence stays in that
+child whenever it stays in the parent, since child indices cannot
+increase in Kleene--Brouwer descent. Externally, for a genuine well-order,
+the rank of a node ending at $x$ is at least the type below $x$: every
+predecessor has an extension with a computation witness. The position
+of the root in Kleene--Brouwer order bounds its tree rank. This gives
+a provably total presentation cofinal in the broader convention.
+
+The tree, its cutoff, and the readback of the payload slot use only
+the ordered argument positions, the presence and sort of an input,
+and finite recursion. A proof-level test counts all its comprehension
+sites, including ones an individual run never visits. The corollary
+transfers ordinal values by equality of theories. Finding a recursive
+suborder of the \emph{bare matrices} whose type is exactly $|T_n|$
+from this cutoff, and verifying the full proof reduction in primitive
+recursive arithmetic, are further problems.
+
+\smallskip
+\noindent\textit{Verification.} The Lean files check the two directions of
+the argument-path comparison, the inherited slot of the unpack transfer,
+the calculation of the signed bound for every formula constructor,
+the minimal block schedule, the surjective change of sort, and prenex interleaving for arbitrary independent matrices over a nonempty domain. The assembly of the translation and the
+corollary are mathematical arguments above.
+\begin{thebibliography}{3}
+\bibitem{g} A.~P.~Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Lean sources, revision fd800ec}.
+\bibitem{program} \emph{A finite program for an impredicative comprehension
+instance}, companion paper and Lean files in the archive.
+\bibitem{simpson} S.~G.~Simpson, \emph{Subsystems of Second Order
+Arithmetic}, second edition, Cambridge University Press, 2009,
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{Sections I.5, I.13}
+and Chapter VII, Sections 2 and 7.
+\end{thebibliography}
+\end{document}

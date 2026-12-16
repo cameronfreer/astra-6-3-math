@@ -1,0 +1,608 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pra}{\mathsf{PRA}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\len}{\operatorname{len}}
+\title[Certified matrix descent]{Shortest Bashicu paths and a finitary criterion for proof labels}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Two finite expansion histories from a common matrix determine a path
+between their endpoints. When the second endpoint is smaller, the
+connecting path consists of deletions followed by a suffix of the
+second history. Choosing the least child above a prescribed target
+then yields a shortest path. The constructions use finite scans and
+admit proofs in primitive recursive arithmetic. Consequently a proof
+compiler may label successive source histories by independent lists
+of digits from the same seed. A proof of lexicographic decrease of
+their endpoints suffices to compile these lists into one changed
+expansion per source step. We distinguish this finitary conversion
+from the semantic correctness argument still used for arbitrary
+second-order proofs.
+\end{abstract}
+\maketitle
+\section{Interpolation of two histories}
+Use the normalized Bashicu matrix system, version 4, with the digit
+convention of \cite{bm}. For a calculation, pad every column to the
+height of the initial word. Removing zero rows preserves width, even
+if there are no rows left. Write $P\sqsubseteq B$ for word prefix,
+$w(B)$ for width, and $A<B$ for strict lexicographic comparison of
+their padded column words (proper prefixes first). A history is a
+finite list of digits giving successive changed expansions. The
+visited words include both endpoints. The zero-length history is
+allowed. Write $B\leadsto A$ for an exhibited history.
+
+Four facts about a single expansion suffice. At a nonempty word,
+digit zero deletes the last column. Every child retains all but the
+last column as a prefix. At a pivot, child $i$ is a prefix of
+child $j$ for $i\le j$ and has width $w(B)-1+i d$, where $d\ge1$
+is the length of the copied interval. Without a pivot all digits
+give the same deletion. Finally every changed move strictly decreases
+lexicographically. To see the last assertion at a positive pivot
+digit, the first new column replaces the old last column. In the
+first copy after the retained part its entries below the pivot row
+agree with the old entries by the shift formula. Its pivot entry
+is that of the pivot parent, strictly smaller. Each assertion
+is a finite comparison or a direct calculation on the copy rule.
+None uses well-foundedness.
+
+\begin{lemma}\label{barrier}
+If $P\sqsubseteq Y$, every finite history out of $Y$ either retains
+$P$ as a prefix to its end or visits $P$.
+\end{lemma}
+\begin{proof}
+While the current width exceeds $w(P)$, retaining all but the last
+column preserves $P$. The first state of width at most $w(P)$ has
+width exactly $w(P)$, since a move drops at most one column.
+\end{proof}
+
+\begin{theorem}\label{interpolate}
+Let $p:C\leadsto A$ and $r:C\leadsto B$. If $A\le B$, some word
+on $p$ is a prefix of $B$. Find the last such word $P$, delete
+$w(B)-w(P)$ columns of $B$, and follow $p$ from $P$ to $A$.
+The result is a history $B\leadsto A$ of length at most
+$w(B)+\len(p)$. Finding it reads only $B$ and $p$. The history
+$r$ certifies that the search will succeed.
+\end{theorem}
+\begin{proof}
+First we prove the unoriented assertion: either $p$ visits a
+prefix of $B$ or $r$ visits a prefix of $A$. If a history is empty,
+the other visits its endpoint at the start. Otherwise name the
+first children $X,Y$. They are nested prefixes; suppose
+$X\sqsubseteq Y$. If $X$ is a prefix of the endpoint of the
+$Y$-history, we are done. Otherwise Lemma~\ref{barrier} shows
+that this history visits $X$. Apply the assertion to the two
+remaining histories out of $X$. Their total length has decreased.
+Exchanging the lists gives the case $Y\sqsubseteq X$.
+
+A prefix of $A$ visited on $r$ would give a path $A\leadsto B$
+by deletion and the remaining digits of $r$. If $A<B$ this
+contradicts decrease on changed moves. For $A=B$ the endpoint
+of $p$ itself works. This proves the stated orientation. Among
+the prefix choices, the last one gives the fewest steps of this
+particular form: between two visits width can drop by at most
+the number of steps between them.
+\end{proof}
+
+Here and below a $\pra$ verification means a derivation on codes
+using primitive recursive functions and quantifier-free induction.
+For clarity about the induction just used, fix the two input histories
+and tabulate their visited words once. For every pair of suffixes
+with equal initial word, check the disjunction of the two bounded
+prefix searches in the proof. Process pairs by increasing sum of
+remaining lengths. The recursive appeal concerns another pair of
+suffixes of these same inputs. There are at most
+$(1+\len(p))(1+\len(r))$ pairs. The invariant that the previously
+processed pairs pass is a primitive recursive Boolean. This gives
+quantifier-free induction without an induction formula quantifying
+over histories. The scan in Lemma~\ref{barrier} uses the same
+finite-prefix invariant.
+
+\section{A shortest path without ordinal comparisons}
+For a target $A$ put $q_A=\max(0,w(A)-1)$. At a current word $B>A$,
+choose the least $i\le q_A$ for which $A\le B[i]$ with a changed
+move. Stop on reaching $A$. Report failure if no candidate exists.
+
+\begin{theorem}\label{short}
+From any supplied $B\leadsto A$ the rule reaches $A$ within the
+length of the supplied history. Its path has minimum length among
+all paths $B\leadsto A$. Every shortest path gives the same sequence
+of matrices and the same digits at pivots.
+\end{theorem}
+\begin{proof}
+Take a nonempty remaining witness starting with digit $j$. Then
+$A\le B[j]$. At a pivot $B[q_A]$ has width at least $w(A)$.
+If $j>q_A$, the prefix $B[q_A]$ of $B[j]$ is long enough that
+$A\le B[j]$ implies $A\le B[q_A]$ by the lexicographic comparison.
+The case $j\le q_A$ is immediate. Without a pivot, zero works.
+Hence the least chosen $i$ exists and $i\le j$. For $i=j$, or
+if the children coincide, drop the first witness digit. Otherwise
+$B[i]$ is a proper prefix of $B[j]$. The witness from $B[j]$ to
+$A\le B[i]$ must visit $B[i]$ by Lemma~\ref{barrier}, including
+when equality holds. Retain only the suffix after this visit.
+It has lost at least two digits of the original witness.
+
+The remaining witness shortens at every iteration. A strictly
+larger pivot digit on a shortest path would therefore give a
+strict saving. Induct on the remaining length. At a pivotless
+state all its digit aliases denote the same deletion.
+\end{proof}
+
+The computation and this proof can be bounded by the input witness
+length, with a suffix pointer into the original history as invariant.
+There is also a bound independent of a witness when $B$ is generated.
+In a positive least-digit move, $B[i-1]<A\le B[i]$, so $B[i-1]$ is
+a proper prefix of $A$. In particular $w(B)\le w(A)$ before that
+move, and the final extra copy has length less than $w(B)$.
+Every intermediate width is at most $W=\max(w(B_{\rm initial}),2w(A))$.
+Heights are at most the initial $h$; generated entries are parent
+depths and hence at most $W$ \cite{forest}. Thus
+$1+\sum_{j\le W}(W+1)^{hj}$ iterations suffice for a search even
+without a path witness. Each iteration decreases within this finite
+set. A different target height can be padded if smaller and rejected
+if genuinely larger. The finite bound for generated words uses the
+parent-depth result. The witness-bounded result above applies to
+arbitrary raw initial words.
+
+\section{Independent labels at successive proof histories}
+Let source histories be finite words with a primitive recursive,
+prefix-closed legality test. Other numerical parameters, including
+a putative source proof code, may be held fixed. $H$ is a seed
+choice constant along a history. Suppose a primitive recursive
+operation assigns each legal history $u$ a digit list $g(u)$,
+replayed from $s_H$ to $A_u$. A list can be stopped at the empty
+matrix, so every numerical output denotes an endpoint. Lists for
+successive $u$ need have no prefix relationship.
+
+\begin{theorem}\label{convert}
+Over $\pra$, suppose $A_{u'}<A_u$ whenever $u'$ is a legal
+one-step extension of $u$. On that extension output just the
+digit $q_{A_{u'}}$. The resulting stream from $s_H$ changes the
+matrix at every legal step. Conversely any primitive recursive
+one-changed-step labelling gives such independent lists by taking
+its output prefixes. Both implications preserve uniform numerical
+parameters and are verified in $\pra$.
+\end{theorem}
+\begin{proof}
+Keep an auxiliary history from the live respondent $B$ to $A_u$.
+Initially it is the replay of $g(\varnothing)$. On extension,
+Theorem~\ref{interpolate} gives $A_u\leadsto A_{u'}$ from the two
+fresh lists, with at least one changed step. Append it to the
+auxiliary history, now directed from $B$ to $X=A_{u'}$. There
+is a residual history $B[q_X]\leadsto X$. Indeed if its original
+first digit $j$ is at most $q_X$, delete from $B[q_X]$ back to
+its prefix $B[j]$ and use the original tail. If $j>q_X$ and the
+children differ, $B[q_X]$ is a prefix of $B[j]$ of width at least
+$w(X)$. The path to $X$ must hit that prefix: if it still contains
+the prefix at its endpoint, the width bound forces equality.
+Otherwise apply Lemma~\ref{barrier}. Equal children just use the
+tail. The new respondent has made a changed move in all cases.
+This maintains the invariant using finite scans, concatenation
+and bounded deletion. Primitive recursion on the number of source
+steps constructs the successive auxiliary lists. Induct on the
+primitive recursive test that each replay ends at the specified
+endpoint. Conversely raw lexicographic decrease holds on every
+changed step by the single-copy calculation of Section~1.
+\end{proof}
+
+The same interpolation gives an effective equivalence of two
+well-foundedness assertions even over $\mathsf{RCA}_0$. Present
+the strict descendants of a fixed $B$ by the least numerical
+nonempty changed history code reaching each endpoint. Minimality
+is a bounded code check. On a path, recode each nonempty prefix
+by the least code no larger than its original code. Its endpoints
+decrease in the presented lexicographic order. In the other direction,
+from an infinite descending sequence of representatives first play
+the supplied history to the first endpoint; interpolate between
+each successive pair and concatenate. Each interpolated piece is
+nonempty. The first $n+1$ input representatives therefore suffice
+to compute the first $n$ output digits. These are primitive
+recursive transformations relative to their input sequences.
+
+\section{Numerical functions and the outstanding proof obligation}
+Independently specify a positive height $H$, a primitive recursive
+digit-list program $g(n,t)$ and a primitive recursive $k(n,t)$.
+Replay each list anew from $s_H$, writing its endpoint $A(n,t)$,
+and set
+\[
+   t_g(n)=\mu t\,\neg(A(n,t+1)<A(n,t)),\qquad
+   F_{H,g,k}(n)=k(n,t_g(n)).
+\]
+This formulation uses only finite arrays, native expansion, and
+ordinary lexicographic comparison. There is no validity requirement
+on $g$ and no proof predicate in the definition.
+
+\begin{corollary}
+Assuming the fixed-seed termination and the uniform seed selection
+theorem for bounded arithmetic comparisons in \cite{forest,uniform},
+the $F_{H,g,k}$ are exactly the $Z_2$-provably total recursive
+functions, extensionally.
+\end{corollary}
+\begin{proof}
+For fixed $H$, $Z_2$ proves that every run from $s_H$ terminates.
+If the stopping comparison never failed, Theorem~\ref{convert} would
+give an infinite changed run. Thus $Z_2$ proves totality of this
+search and of the corresponding output program.
+
+Conversely fix an index $e$ whose totality is proved in $Z_2$.
+Use states $(n,t)$ following its deterministic computation, with an
+edge to $(n,t+1)$ precisely when still live at $t$. A descending
+chain for this edge convention follows one nonhalting computation.
+Use the reverse-edge minimum principle, so the later state is the
+predecessor. To present a bounded arithmetic comparison put a
+finite accepting trace for the edge checker in the later endpoint,
+ignoring the earlier endpoint's trace. A fixed elementary register
+machine checks bounded-time simulations; checking its finite trace
+uses bounded quantifiers over the supplied code. Endpoints of the
+actual live chain, including these certificates, are primitive
+recursive in $n,t$ by bounded machine simulation. From failure of
+the minimum principle choose the least numbered predecessor in a
+given offending set repeatedly. This produces a nonhalting input,
+so the totality proof gives the required $Z_2$ minimum proof.
+Apply the seed selection theorem to its finite live chains. Its
+primitive recursive digits give changed moves through the first
+halting time. Let $g$ output their prefixes up to that time,
+freezing the list thereafter; at stage $t$ only bounded simulation
+up to $t$ is required. The first failed comparison occurs precisely
+at the original halting time, including time zero. Bounded simulation
+also recovers the output there. This argument uses the correctness
+of the imported theorem in the standard model.
+\end{proof}
+
+For a prescribed machine with live predicate $L_e(n,t)$,
+Theorem~\ref{convert} gives a stronger \emph{equivalence of
+certificates}. Existence of a $\pra$ proof of
+$L_e(n,t)\to A(n,t+1)<A(n,t)$ for independent lists is equivalent
+to existence of a $\pra$ proof of changed single-step replay on
+the original live inputs. Earlier prefixes are live whenever the
+current step is live, as $\pra$ proves by bounded simulation. For
+arbitrary proof histories the same conclusion holds with their
+prefix-closed legality test. Thus a compiler can discard earlier
+output lists at a substitution or a contraction, provided it proves
+the strict endpoint inequality for the designated reduction.
+
+The full compiler proves \texttt{uniformRanks} in the module
+\texttt{AddressEqualityCompiler} using the theorem \texttt{ranks}
+in \texttt{AddressBudgetRanks}. Its comparison hypothesis interprets
+the relation in the address structure \texttt{world}, and its
+budget carries a typed producer
+\cite{uniform}. A different witness calculation already works with
+natural numbers for both sorts and empty membership \cite{address}.
+It still uses functional closures and existential source certificates.
+The seed and digit computations are primitive recursive. Uniform
+correctness of the code in $\pra$ remains to be derived.
+A native Gentzen proof for arbitrary
+empty-sequent reductions would still require a $\pra$-verified
+source reduction with progress and strict endpoint inequalities.
+The extensional function theorem alone does not provide these
+certificates for an arbitrary prescribed index.
+
+\section{A converse for proofs using native termination axioms}
+For $h\ge1$ and a primitive recursive digit program $d(x,t)$ let
+$\operatorname{Stop}_{h,d}(x,t)$ mean that the first stationary
+move from $s_h$ using $d(x,0),d(x,1),\ldots$ occurs at step $t$,
+counting from zero. Bounded replay makes this predicate primitive
+recursive. Form the first-order theory
+\[
+ \mathcal N=\pra+
+ \{\forall x\,\exists t\,\operatorname{Stop}_{h,d}(x,t):
+                         h\ge1,\ d\text{ primitive recursive}\}.
+\]
+The schedules include primitive recursive feedback on past states
+since their finite replay is primitive recursive.
+
+\begin{theorem}\label{exactproof}
+For any prescribed machine $e$, $\mathcal N\vdash\operatorname{Tot}(e)$
+if and only if there is a fixed native seed and a primitive recursive
+endpoint labelling of its live computations with a $\pra$ proof of
+strict lexicographic decrease. A certificate can be effectively
+constructed from each individual proof.
+\end{theorem}
+\begin{proof}
+From a certified labelling use Theorem~\ref{convert}. On a computation
+still live through $t$ the width-based digits through that step
+all change the respondent. They are a primitive recursive schedule.
+Its axiom in $\mathcal N$ therefore proves a halting time exists.
+
+Conversely fix an $\mathcal N$ proof of
+$\forall n\exists u\,\mathrm{HaltBy}_e(n,u)$. Skolemize its finitely
+many stopping axioms with functions $f_i$ returning the first
+stationary time. Use a universal presentation of $\pra$ in the
+original primitive recursive language. To justify this choice one
+may take the universal closures of its provable quantifier-free
+formulas. Given a quantifier-free induction instance with conclusion
+$P(z)$ and $P(0)$, if $P(z)$ fails a primitive recursive bounded
+search finds the first failure, whose predecessor contradicts the
+step hypothesis. The conditional correctness facts for this search
+are provable universal sentences. This also gives an effective
+translation of each use of induction in the original proof.
+There is no induction with the new Skolem symbols.
+
+Treat $n$ as a fresh constant. First-order Herbrand expansion \cite{av} gives
+finitely many candidate time terms and finitely many instances of the
+universal axioms that suffice propositionally for the disjunction
+of their halting assertions. Include equality and congruence instances.
+An expansion can be obtained by proof transformation or by enumeration
+and propositional checking. Include occurrences of the $f_i$ in
+the axiom instances as well as the candidates. Evaluate them from
+innermost to outermost. Their number $m$ is fixed by the expansion,
+independent of $n$. For $f_i(b)$ simulate the literal schedule for
+$b$ until its first stationary move. Ordinary terms between queries
+are primitive recursive in $n$ and answers already returned.
+On a completed finite transcript $\pra$ verifies the disjunction:
+each stopping axiom has a replay witness, the original universal
+instances have numerical substitutions, and equal query arguments
+at the same symbol have equal answers by uniqueness of the first
+stationary time. Explicitly, interpret each Skolem symbol by a finite
+lookup in the completed transcript with default zero. Induction on
+the listed subterms recovers their recorded values. Congruence
+therefore holds even on repeated calls. A successful time $u$ is selected by bounded
+tests on the finite list. This conditional proof in $\pra$ does
+not assume the queries finish.
+
+Run one scheduled expansion per global step. A stationary attempt
+finishes one query and initializes the next, or computes $u$ at
+the end. Evaluating the fixed ordinary subterms at a switch is
+primitive recursive. Choose $H\ge1$ at least all the query heights,
+pad to this height and write $S=s_H$. With $r$ queries left,
+including the live one, take the word
+\[
+                           S^{2r} A,                              \tag{2}
+\]
+where juxtaposition is concatenation and $A$ is the current matrix
+of the live query. After the last query use the word consisting
+of $\max(0,u-t)$ zero columns at global step $t$. If $m=0$, use
+the countdown from the start. Evaluation through any specified $t$
+is primitive recursive irrespective of subsequent queries.
+
+All these words have explicit histories from one seed.
+$s_{H+1}[2]=(0^H,1^H,2^H)$. Keeping its first two columns, lower
+the third to $c=(1,0,\ldots,0)$ by expanding at one and deleting
+back to width three each time. Indeed, for its weakly decreasing
+tuple $z$ with last positive entry $k$ in row $j$, the pivot parent
+is the diagonal column of value $k-1$. The first new column keeps
+the entries before $j$ and fills the tail with $k-1$. This visits
+the weakly decreasing tuples bounded by two in reverse lexicographic
+order down to $c$. The pivot of $S c$ now has row zero and parent
+at the first column. Digit $2m$ produces $S^{2m+1}$. Delete full
+copies to leave $S^{2r+1}$ and specialize the last copy to $A$:
+digit one lowers a seed by one height and the query digits finish
+the path. In an isolated suffix starting at zero, row-zero parent
+searches are internal. A positive entry finds a smaller predecessor
+by the first zero and a zero entry has no smaller predecessor.
+Higher-row searches are restricted to these chains. Thus each
+suffix move lifts through the fixed prefix, including its last
+deletion. For a countdown of $k$ columns delete down to one seed,
+lower to $s_1$, and take digit $k-1$ if $k>0$, or delete both
+columns if $k=0$. The preparation to $S^{2m+1}$ has fixed numerical
+data for the proof, checkable by numeral evaluation in $\pra$.
+The variable parts use bounded scans and quantifier-free induction.
+
+Every changed query step decreases the suffix of (2). Each $A$
+is at most $S$ lexicographically by its witnessed path. On a switch,
+$S^{2(r-1)}A'$ is at most $S^{2r-1}$ and hence strictly below
+$S^{2r}A$, even for empty $A$. Every countdown word is at most
+$S$. The last switch therefore decreases too. During countdown,
+if the original machine is still live at $t$, the checked assertion
+$\mathrm{HaltBy}_e(n,u)$ gives $t<u$. Deleting a zero then strictly
+decreases the word. All these assertions concern the bounded
+simulation up to $t$ and its stored transcript. This supplies the
+$\pra$ certificate for the original machine.
+\end{proof}
+
+Consequently every $Z_2$-proved total index has a $\pra$ native
+certificate if and only if $Z_2$ is $\Pi^0_2$-conservative over
+$\mathcal N$. For a $\Pi^0_2$ sentence take the machine searching
+for its numerical witness, whose specification is verified in
+$\pra$. Every axiom of $\mathcal N$ is provable in $Z_2$ by
+fixed-height termination. An extensional function characterization
+permits a different index for the same function and does not decide
+this conservation question.
+
+\begin{corollary}\label{single}
+One can specify a single true numerical $\Pi^0_1$ sentence $U$
+such that $\mathcal N+U$ and $Z_2+U$ have identical $\Pi^0_2$
+consequences. The choice is independent of the machine and its proof.
+\end{corollary}
+\begin{proof}
+Use the annotated seed selection theorem on the machine comparison in
+Section~4. Form the bounded edge formula for index $e$ by substituting
+its numeral in a fixed template. Let $U$ say, for every $e$, annotated
+minimum proof code $D$ for this formula, input $n$, and time $t$:
+if $e$ remains live through step $t$ on $n$, the digits computed from
+$D$ for the certified chain of $t+1$ steps from time zero give changed
+expansions at the computed seed. Checking the proof with recorded rule
+arguments, forming these particular endpoint certificates, selecting
+the seed and digits, and replaying them are primitive recursive.
+Thus $U$ is universal in the language of $\pra$. Its truth uses
+the imported uniform seed theorem.
+
+For a $Z_2$ proof of totality of $e$, fix its corresponding annotated
+minimum proof. $\pra$ checks its code at numerals. Even over pure
+$\mathcal N$, the stopping axiom applied to this digit schedule
+returns a halting time or a finite failure of the indicated
+simulation on the same input: at its first stationary time bounded
+simulation decides whether the machine is still live. With $U$
+the second outcome is excluded, giving the original totality.
+If $Z_2+U$ proves totality, write $U=\forall j\,P(j)$ and run the
+machine in parallel with a search for a failure of $P$. $Z_2$
+proves that this modified machine halts, by cases on $U$. Its
+totality transfers by the preceding argument, and $\mathcal N+U$
+recovers the original assertion. Conversely $Z_2$ proves each
+fixed stopping axiom. This corollary specifies the remaining
+arithmetic assumption without asserting its eliminability.
+\end{proof}
+
+\subsection*{The ordinal cost of repeated calls}
+The same proof gives a height estimate. If all stopping axioms in
+the source proof have height at most $H$, height $H+1$ suffices
+for its certificate, independently of how many queries its
+Herbrand expansion contains. There is an exact rank calculation
+when the query digits can be chosen by an arbitrary challenger.
+Fix $S=s_H$ and $\lambda=\rho(S)$. Play $m$ copies in sequence.
+Within a copy take any changed expansion. On empty, spend one
+move returning to the next full copy, or to the terminal state
+after the last one. This convention counts the stationary attempt
+of the numerical simulation as the return move.
+
+\begin{corollary}
+The full tree of this protocol has root rank $\lambda m$ and
+has a rank-preserving labelling by generated words below or equal
+to $S^m$. For $H=3$ this is the ordinal
+$|\Pi^1_1\text{-}\mathsf{CA}_0|_{\Pi^1_1}\,m$ under the
+two-row comparison. A single $\Pi^1_2\text{-}\mathsf{CA}_0$ proof
+verifies termination of the protocol uniformly in finite $m$,
+using the fixed-diagonal result for $S=s_3$.
+\end{corollary}
+\begin{proof}
+For a based suffix $A$ reached from $S$ and any well-founded prefix
+$P$, suffix independence proved above gives
+$\rk(PA)=\rk(P)+\rk(A)$. Induct on the suffix tree, using continuity
+of addition in the right argument and the actual prefix rank at
+the empty suffix. Here $\rk$ denotes tree rank even for raw words.
+For a clock starting at $S$ or a generated descendant $A$, denote
+its native position by $\rho(A)$. The all-zero word of width $k$
+has rank $k$. Every generated word with a positive column lies
+above every all-zero word by padded lexicographic comparison, so
+its rank is infinite. Let $A^*$ add one zero column if $A$ is
+all zero, including empty, and otherwise leave $A$ alone. Then
+$\rho(A^*)=1+\rho(A)$. It is a descendant of or equal to $S$:
+in the zero case use the route via $s_1$ from the preceding proof.
+
+With $r\ge1$ copies remaining, one of them at $A$, assign
+$S^{r-1} A^*$; assign the empty word to the terminal state.
+All these labels are reached from $S^m$ by deleting copies and
+specializing the final copy. The word $S^m$ itself is generated
+by the construction above for any $m\ge1$ (and is empty for $m=0$).
+Its rank is $\lambda m$ by suffix addition. The state label has
+rank $\lambda(r-1)+1+\rho(A)$. On empty this is one above the
+full state of the next phase. On a nonempty clock it is the
+supremum of the child ranks plus one. The full rank in phase $r$
+is $\lambda r$ since $1+\lambda=\lambda$ for infinite $\lambda$.
+This gives both the asserted tree ranks and the least possible
+root position for any strictly decreasing labelling.
+
+For the internal termination statement it suffices that the theory
+proves $\mathrm{WF}(S)$. Given an infinite transcript with initially
+$m$ phases, the remaining phase count is nonincreasing and drops on
+each return. It eventually stabilizes, by ordinary arithmetic
+induction relative to that transcript. Its infinite tail would
+therefore give an infinite clock path in one copy; prepend the
+finite history of that copy. For $s_3$ the stated comparison and
+fixed-diagonal inputs are those of \cite{first}. The rank
+calculation applies to the tree of all challenges. A particular
+deterministic schedule can stop earlier.
+\end{proof}
+
+\subsection*{A nested call at the first comprehension boundary}
+Serial calls permit a concrete comparison with nesting. Let $T$ be a
+rooted well-founded tree. At an outer node $u$, one move chooses a
+child $v$ and an opening digit $q$ for a fresh inner clock $S$.
+Play from $S[q]$ until empty, then take one return edge to the
+outer node $v$. A leaf has no moves. Put $\lambda=\rho(S)$ and
+assume its child ranks increase cofinally to this limit.
+\begin{theorem}
+The rank at an outer node $u$ is $\lambda\cdot\rk_T(u)$.
+In particular take both clocks to be $S=s_3=(000,111)$.
+The entire tree has rank $\lambda^2$, exactly the position of the
+generated four-column matrix $(000,111,100,211)$. Both the game
+and this matrix have provable termination in $\Pi^1_2$ comprehension
+using the fixed-seed proof for $s_3$.
+\end{theorem}
+\begin{proof}
+Given outer rank $b(v)$ at the return destination, a suspended
+inner state $A$ has rank $b(v)+1+\rho(A)$ by induction on $A$,
+including its return at empty. Induct up $T$. At a nonleaf,
+the supremum of the suspended-child ranks plus one is
+\[
+ \sup_{v\text{ child of }u}\ \sup_q
+   \bigl(b(v)+1+\rho(S[q])+1\bigr)
+ =\sup_{v\text{ child of }u}(b(v)+\lambda)
+ =\lambda\cdot\rk_T(u).
+\]
+Here $1+\lambda=\lambda$. The empty supremum handles a leaf.
+Thus a tree of inner calls at every changed digit of an outer
+$s_3$ has rank $\lambda^2$.
+
+Write $\uparrow B$ for raising every first entry by one. The
+one-shift formula for rooted prefixes gives
+$\rho(S\,\uparrow S)=\lambda\,\omega^\lambda=\lambda^2$,
+since $\lambda=|\Pi^1_1\text{-}\mathsf{CA}_0|$ is epsilon.
+The digits $2,1,1,0,1,1,0,1,0,1,1,0,1$ from $s_4$ reach this
+word. The penultimate word is $(000,111,110)$, whose pivot
+parent in row one is the first column; one copy appends
+$(100,211)$. This use of a finite path from $s_4$ establishes
+generation. Internally, the one-shift closure for well-founded
+arguments in $\Pi^1_1$ comprehension gives $\mathrm{WF}(S\,\uparrow S)$
+from $\mathrm{WF}(S)$ \cite{shift}. For the game itself an
+infinite play either completes infinitely many inner calls,
+yielding an outer path, or eventually stays in one inner call.
+Arithmetic comprehension relative to the play suffices to
+extract the corresponding path.
+\end{proof}
+
+Thus $\lambda<\lambda^2<|\Pi^1_2\text{-}\mathsf{CA}_0|$;
+for the strict upper inequality take the Kleene--Brouwer order
+of the proved well-founded game tree and adjoin a top. The
+contribution here is the exact cost of nested uses of the first
+fragment's digit test. The fixed diagonal and the one-shift
+formula are inputs from the preceding papers. No reduction of
+an arbitrary second-fragment comprehension inference to this
+particular protocol has been established.
+
+\begin{corollary}
+Allow a free choice of finite nesting depth at the start. The rank
+of this tree is $\lambda^\omega$, exactly the position of
+$L=(000,111,100,211,200)$. In particular
+$\lambda<\lambda^2<\lambda^\omega<|\Pi^1_2\text{-}\mathsf{CA}_0|$.
+\end{corollary}
+\begin{proof}
+Take the one-edge tree at depth zero. Replacing each edge by an
+inner call multiplies the rank on the left by $\lambda$, by the
+theorem. Depth $d$ therefore has rank $\lambda^d$. The root at
+which depth is chosen has rank $\sup_d(\lambda^d+1)=\lambda^\omega$.
+For the matrix calculation replace the final digit one in the
+displayed path to $S\,\uparrow S$ by the two digits $2,0$. This
+gives $L$. Its last column takes row-zero parent $100$, so that
+$L[q]=S(\uparrow S)^{q+1}=S\,\uparrow(S^{q+1})$. The one-shift
+formula and suffix addition give
+\[
+  \rho(L[q])=\lambda\,\omega^{\lambda(q+1)}=\lambda^{q+2}.
+\]
+These children match depths two and higher. Depths zero and one
+lie below the first child. For the internal bound let $c=100$.
+The children of $S c$ are $S^{q+1}$, each a finite sequence of
+copies of the well-founded clock. The phase-count proof above
+is uniform in that finite count, so the stronger theory proves
+$\mathrm{WF}(S c)$. Now $L=S\,\uparrow(S c)$, and one-shift
+closure gives $\mathrm{WF}(L)$. Apply the Kleene--Brouwer
+argument once more for the strict bound.
+\end{proof}
+
+\begin{thebibliography}{8}
+\bibitem{av} J. Avigad, \emph{Saturated models of universal theories},
+\href{https://www.andrew.cmu.edu/user/avigad/Papers/herbrand.pdf}{Theorem 2.1}.
+\bibitem{shift} \emph{Native epsilon numbers} and \emph{Veblen
+derivatives by column copying}, companion manuscripts
+\texttt{z2-native-epsilon.tex}, one-shift lemma, and
+\texttt{z2-native-veblen.tex}, internal closure argument.
+\bibitem{bm} A. P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision fd800ec}.
+\bibitem{forest} \emph{Parent forests for Bashicu expansion},
+companion manuscript \texttt{z2-native-parent-forests.tex}.
+\bibitem{uniform} \emph{Uniform seed selection for proofs in
+second-order arithmetic}, companion manuscript
+\texttt{z2-uniform-seed-selection.tex}.
+\bibitem{address} \emph{Numerical predicate names in a Bashicu reduction
+of second-order proofs}, companion manuscript \texttt{z2-address-compiler.tex}.
+\bibitem{first} \emph{A single Bashicu digit test for the first
+comprehension fragment}, companion manuscript
+\texttt{z2-universal-digit-test.tex}, Theorem 1.2 and its inputs.
+\end{thebibliography}
+\end{document}

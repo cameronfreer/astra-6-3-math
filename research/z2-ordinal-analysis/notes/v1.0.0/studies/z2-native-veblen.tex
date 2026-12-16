@@ -1,0 +1,395 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.98in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\vf}{\varphi}
+\newcommand{\sh}{\mathord{\uparrow}}
+\newcommand{\emp}{\varnothing}
+\setlength{\emergencystretch}{1.5em}
+\title{Veblen derivatives by column copying in the Bashicu matrix system}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+A two-row suffix can take the Veblen derivative of an ordinal operation
+on rooted Bashicu matrices. If the suffix represents the next value of
+$\varphi_\xi$ above the prefix rank, appending the column $(2,1)$
+gives the next value of $\varphi_{\xi+1}$. A one-row index word
+supplies the limit operation. At the ordinal $\lambda$ of
+$\Pi^1_1$ comprehension this gives a six-column matrix of position
+$\varphi_{\varepsilon_0}(\lambda+1)$. The rank calculation uses
+only parent tests and the expansion rule. Identifying the starting
+position with $\lambda$ uses the pair-sequence comparison.
+\end{abstract}
+\maketitle
+
+\section{Ranks of words}
+
+In normalized BM4, arrays are words of columns. Pad columns by
+trailing zeros to a common height for each calculation. At row zero
+the parent is the nearest earlier column with a smaller entry. At a
+higher row the search is restricted to strict ancestors in the preceding
+row. Let $r$ be the highest row in which the last column $b$ has a
+parent, and $a$ its parent there. At index $q$ keep the prefix before
+$a$ and copy $[a,b)$ a total of $q+1$ times. In copy $i$, add
+$i(b_j-a_j)$ to row $j<r$ of a column if it is $a$ or has $a$ as a
+row-$j$ ancestor. If $b$ has no parent, delete it. Write $B[q]$ for
+the result, trimming common trailing zero rows. Index zero always
+deletes the last column.
+
+Write $\rho(B)$ for the rank of the tree of changed expansions when
+it is well-founded. The empty word has rank zero. At a deletion the
+rank is the prefix rank plus one. At a pivot the ranks of the indexed
+children increase strictly and their supremum is $\rho(B)$: deleting
+the last copy takes child $q+1$ to child $q$. In the generated
+well-order this rank is the position of $B$, since the strict order
+is nonempty finite reachability \cite{hunter,bm}. We work with raw
+words as well, and prove well-foundedness when constructing them.
+
+A nonempty word is rooted if it starts with a zero column and every
+other column has positive first entry. Let $\mathcal B$ contain the
+empty word and all words starting with zero in which a column with
+first entry zero is entirely zero. This class is closed under expansion
+\cite[Sec.~1]{epsilon}. Indeed a pivot in row zero copies unchanged
+columns. At a higher pivot, the parent $a$ is a row-zero ancestor of
+$b$, every intervening column has $a$ on its row-zero chain, and all
+first entries in a positive copy increase. These assertions follow
+from the nearest-smaller parent test. All generated matrices belong
+to $\mathcal B$.
+
+Use the continuous Veblen enumeration $\vf_0(x)=\omega^x$;
+$\vf_{\xi+1}$ enumerates the fixed points of $\vf_\xi$ and at a
+nonzero limit the range is the intersection of the earlier ranges.
+Indices in each enumeration start at zero. Write
+$N_\xi(\alpha)=\min\{\vf_\xi(\eta):\vf_\xi(\eta)>\alpha\}$.
+Let $t=(1,1)$, $u=(2,1)$, padded by zeros. Our starting matrix
+identity is
+\[
+                         \rho(Pt)=N_1(\rho(P))
+\]
+for every rooted well-founded $P$ \cite[Thm.~3.1]{epsilon}.
+For orientation, if $\sh$ adds one to every first entry,
+$\rho(P\,\sh B)=\rho(P)\omega^{\rho(B)}$. A terminal zero of $B$
+makes the whole preceding word copy at its initial column. A
+terminal positive first entry has the same internal pivot after
+translation. The children of $Pt$ are $P\,\sh P\cdots\sh^q P$.
+Their ranks iterate $x\mapsto\rho(P)\omega^x$ from zero, yielding
+the displayed identity.
+
+\section{The derivative of a suffix}
+
+Call a word $R$ admissible here if it starts with $t$ and every
+subsequent column has first entry at least two. For $\xi\ge1$, say
+$R$ represents $N_\xi$ if $PR$ is well-founded of rank
+$N_\xi(\alpha)$ whenever $P$ is rooted and well-founded of rank
+$\alpha$. Write $I_\xi(\alpha,\eta)$ for the transfinite iteration
+of $N_\xi$ from $\alpha$ at step $\eta$, taking the supremum at
+each nonzero limit and starting at $\alpha$.
+
+\begin{lemma}\label{iteration}
+If an admissible $R$ represents $N_\xi$ and $B\in\mathcal B$ is
+well-founded, then for every rooted well-founded $P$ the word
+$PR\,\sh^2 B$ is well-founded and
+\[
+               \rho(PR\,\sh^2 B)
+                    =I_\xi(\rho(P),\omega^{\rho(B)}).
+\]
+\end{lemma}
+\begin{proof}
+Induct on $\rho(B)$ simultaneously for all prefixes $P$. The empty
+case is the definition of representation. For a positive last first
+entry there is a row-zero parent inside $B$. Within the shifted
+suffix the row-zero chain is the old chain until its old root is
+reached. This root has second entry zero. Every positive second
+entry therefore already has a row-one parent in its own row-zero
+chain, and a zero second entry has none anywhere. All row-one
+parents inside the suffix agree with their old values, including
+at old roots. The same follows for all higher rows. Thus the pivot
+and its copied interval agree with those of $B$, the row-zero
+difference is invariant under translation, and the ancestry guards
+on the copied interval agree. The children are exactly
+$PR\,\sh^2(B[q])$. Their ranks give the formula by continuity in
+the iteration length.
+
+In the remaining case write $B=B'0$. Its last translated column
+$(2,0,\ldots)$ has its row-zero parent at the first column of $R$.
+All later first entries are at least two. There is no higher parent,
+so the children are $P(R\,\sh^2 B')^{q+1}$. Each completed copy
+leaves a rooted prefix to which the induction hypothesis can be
+applied again. Write $\gamma=\omega^{\rho(B')}$.
+Their ranks are $I_\xi(\rho(P),\gamma(q+1))$. Here we used
+$I_\xi(I_\xi(\alpha,\mu),\nu)=I_\xi(\alpha,\mu+\nu)$, by induction
+on $\nu$. Taking the supremum gives iteration length
+$\gamma\omega=\omega^{\rho(B)}$. In both pivot cases the induction
+proves all children well-founded.
+\end{proof}
+
+\begin{theorem}\label{derivative}
+If $R$ is admissible and represents $N_\xi$ for $\xi\ge1$, then
+$Ru$ represents $N_{\xi+1}$.
+\end{theorem}
+\begin{proof}
+In $PRu$ the last column has $t$ as its row-zero parent. In the
+next row $t$ has the same entry one as $u$, so the parent search
+continues to the initial zero of $P$, the row-zero parent of $t$.
+That zero is the pivot parent, since $u$ has zero entries above
+row one. It is a row-zero ancestor of every later column. Thus the
+whole word $PR$ is copied with two added to all first entries per
+copy. If $X_0=\emp$ and $X_{j+1}=PR\,\sh^2 X_j$, the $q$th child
+is exactly $X_{q+1}$.
+
+By Lemma~\ref{iteration} the child ranks are the positive finite
+iterates, starting from zero, of the normal function
+\[
+                      F(x)=I_\xi(\alpha,\omega^x).
+\]
+Their supremum is its least fixed point, greater than $\alpha$ since
+$F(0)=N_\xi(\alpha)>\alpha$. Let $\kappa$ be the least index with
+$\vf_\xi(\kappa)>\alpha$. At any nonzero limit $\delta$ we have
+$I_\xi(\alpha,\delta)=\vf_\xi(\kappa+\delta)$: the first step is
+$\vf_\xi(\kappa)$, subsequent successor steps take the next value,
+and the initial one-step shift disappears at the first limit.
+For $x>0$, $\omega^x$ is a nonzero limit, so $F(x)\ge
+\vf_\xi(x)\ge x$. Any positive fixed point of $F$ is fixed by
+$\vf_\xi$. Conversely a fixed point $x>\alpha$ of $\vf_\xi$ is
+an epsilon number, and continuity of $\vf_\xi$ at $x$ gives
+$\kappa<x$. Hence $\kappa+\omega^x=x$ and $F(x)=x$. This identifies
+the supremum as $N_{\xi+1}(\alpha)$.
+\end{proof}
+
+\section{Transfinite indices and a six-column endpoint}
+
+For a one-row word $B\in\mathcal B$, replace each entry $a$ by
+\[
+ c(0)=u,\qquad c(a)=(2+a,0)\quad(a>0),\qquad R(B)=t\,c(B).
+\]
+The replacement and its inverse on its image are finite column scans.
+
+\begin{theorem}\label{index}
+For every well-founded one-row $B\in\mathcal B$, the word $R(B)$
+represents $N_{1+\rho(B)}$.
+\end{theorem}
+\begin{proof}
+Induct on $\rho(B)$. The empty word gives $t$, which represents
+$N_1$. Appending a zero appends $u$ and increases the old index
+by one by Theorem~\ref{derivative}. If the last entry is positive,
+its encoded column has all higher coordinates zero, and its row-zero
+parent lies in $c(B)$ at precisely the old nearest smaller entry.
+The copied columns and their markings are unchanged. Thus the
+children of $PR(B)$ are exactly $PR(B[q])$.
+
+In this last case $\eta=1+\rho(B)$ is a limit and
+$\eta_q=1+\rho(B[q])$ increase cofinally to $\eta$. For a fixed
+$\alpha$, the ordinals $N_{\eta_q}(\alpha)$ increase strictly:
+a higher value at a common fixed point above $\alpha$ is a limit
+of lower-level values above $\alpha$. Their supremum belongs to
+each earlier range by closedness and nesting, exceeds $\alpha$,
+and is bounded by every $\vf_\eta$-value above $\alpha$. Thus the
+supremum is exactly $N_\eta(\alpha)$. This also proves well-foundedness
+at the limit.
+\end{proof}
+
+Put $s_h=(0^h,1^h)$, where the exponents within columns denote
+repeated coordinates, and $\alpha_h=\rho(s_h)$. Write
+\[
+             M_h=s_h\,t\,u\,(3,0)(4,1)
+\]
+with zero padding. The width is six.
+
+\begin{theorem}\label{endpoint}
+For $h\ge3$, $M_h$ is generated strictly below $s_{h+1}$ and
+$\rho(M_h)=N_{\varepsilon_0}(\alpha_h)$. For each $\beta<\varepsilon_0$,
+some one-row $B$ of rank $\beta$ has $s_hR(B)$ generated below $M_h$.
+\end{theorem}
+\begin{proof}
+Use the path in the all-height host lemma of \cite[Sec.~4]{epsilon}
+through its intermediate word $s_ht\,(2,2,0,\ldots)$. For clarity,
+that path starts at $s_{h+1}[2]=s_h\,2^h$, lowers the last column
+to $1^30^{h-3}$, expands at one, then lowers the last column of
+$s_ht\,(2,2,1^{h-2})$ by singleton expansions until its trailing
+ones vanish. From the resulting $(2,2,0,\ldots)$ expand at two.
+The copied block consists of $t$ alone and gives $s_ht\,u\,(3,1)$.
+At $(3,1)$ the row-zero chain goes through $u,t$ to the initial
+zero, which is its row-one parent. Expand at one and keep the first
+two columns of the new copy by zero deletions. They are
+$(3,0,\ldots)$ and $(4,1^{h-1})$. Their adjacency gives a singleton
+pivot as long as any coordinate after row one is positive. Expand
+at one until the last column is $(4,1,0,\ldots)$. This gives $M_h$.
+
+At $M_h$ the pivot parent is $(3,0)$ in row one. With
+$d_j=(0,1,\ldots,j)$, its children are $s_h R(d_{q+1})$.
+The one-row ranks of $d_j$ are $1,\omega,\omega^\omega,\ldots$:
+$d_{j+1}=(0)\,\sh d_j$, so use the one-shift formula of Section~1.
+Their supremum is $\varepsilon_0$. The limit argument in
+Theorem~\ref{index} gives the asserted position. Every
+$\beta<\varepsilon_0$ is the position of a descendant of some
+$d_j$ with $j\ge1$, since these words are cofinal children of $s_2$
+in the generated well-order. Positive terminal steps of an index word
+lift exactly, and deleting a terminal zero lifts by index zero.
+This supplies the claimed native representative.
+\end{proof}
+
+\begin{corollary}
+With $\lambda_i=|\Pi^1_i\text{-}\mathsf{CA}_0|_{\Pi^1_1}$, the position
+of $(000,111,110,210,300,410)$ in column notation satisfies
+\[
+          \lambda_1 < \rho(M_3)
+             =\vf_{\varepsilon_0}(\lambda_1+1)<\lambda_2 .
+\]
+\end{corollary}
+\begin{proof}
+Use the companion pair-sequence calibration $\alpha_3=\lambda_1$
+\cite{pair}, and the strict fragment comparison $\lambda_1<\lambda_2$
+\cite{priority}. Both theories extend $\mathsf{ATR}_0$, which proves
+that $X\mapsto\vf_X(0)$ preserves well-orders \cite[Thm.~6.17]{mm}.
+Applying this to provable recursive orders cofinal in each $\lambda_i$
+gives $\vf_{\lambda_i}(0)=\lambda_i$ by continuity of the diagonal
+function and its lower bound by the identity. Thus each $\lambda_i$
+is fixed by $\vf_{\varepsilon_0}$, since $\varepsilon_0<\lambda_i$.
+The next value above $\lambda_1$ is
+$\vf_{\varepsilon_0}(\lambda_1+1)$, strictly below
+$\vf_{\varepsilon_0}(\lambda_2)=\lambda_2$.
+\end{proof}
+
+\section{Jump comprehension and the internal well-foundedness comparison}
+
+For $\gamma<\varepsilon_0$ take the usual Cantor notation for $\gamma$.
+Write $J_\gamma=\Pi^0_{\omega^\gamma}\text{-}\mathsf{CA}_0$ in the
+transfinite Turing jump convention of Marcone and Montalb\'an
+\cite[Secs.~1--2]{mm}. This includes $J_0=\mathsf{ACA}_0$ and
+$J_1=\mathsf{ACA}_0^+$. We use their ordinary ordinal calibration
+$|J_\gamma|=\vf_{\gamma+1}(0)$.
+
+\begin{corollary}\label{jump}
+For every $\gamma<\varepsilon_0$ there is a generated two-row
+matrix at $|J_\gamma|$. Given a generated one-row name $B$ for
+$\gamma$, one can take the following matrix by a primitive recursive
+column scan. With $P$ a single zero column, output $PR(B)$ if all
+entries of $B$ are zero, and $PR(B0)$ otherwise. Appending $u$ to
+this output gives a generated matrix at $|J_{\gamma+1}|$.
+\end{corollary}
+\begin{proof}
+An all-zero word has finite rank equal to its width. If a positive
+entry occurs, the prefix ending at the first such entry has a pivot
+and hence infinite rank. Thus the two cases test finiteness of
+$\gamma$. For finite $\gamma$, $1+\gamma=\gamma+1$.
+For infinite $\gamma$, $1+(\gamma+1)=\gamma+1$. Since $\rho(P)=1$
+and $\vf_{\gamma+1}(0)>1$, Theorem~\ref{index} gives the value.
+Theorem~\ref{derivative} computes the effect of appending $u$.
+
+Here is the reachability check. From $s_3$ the indices $2,2,1,0$
+reach $Pt\,u\,(3,0)(4,1)$: the first move gives $(00,11,22)$,
+the second $(00,11,21,31)$ and the third $(00,11,21,30,41,51)$.
+The children of this endpoint are $PR(d_{q+1})$, so all one-row
+index paths from these words lift as before. Appending a zero to an
+index word strictly below $s_2$ still gives a generated word below
+$s_2$. To see this, use the finite path insertion lemma of
+\cite[Sec.~2]{hist}: a nonempty path to $B$ from a generated matrix
+can be replaced by a path to $B0$. For the one-row application,
+start at a larger $d_j$ so that the path to $B$ is nonempty.
+One can repeat this for $B00$. All the claimed matrices are
+therefore descendants of the displayed two-row endpoint.
+\end{proof}
+
+The recovery of these jump ordinals concerns the values of concrete
+matrices. A separate internal statement specifies exactly what
+well-foundedness of the endpoint requires from the prefix. Write
+$W(A)$ for absence of an infinite sequence of changed expansions
+from $A$, relative to the ambient second-order universe.
+
+\begin{theorem}\label{internal}
+Over $\mathsf{ACA}_0$ assume the single parameter-free comprehension
+instance collecting the codes of all normalized rectangular arrays
+satisfying $W$. For every rooted $P$ and one-row $B\in\mathcal B$,
+\begin{align*}
+ W(PR(B))&\ \longleftrightarrow\ W(P)\land W(B),\\
+ W(Pt\,u\,(3,0)(4,1))&\ \longleftrightarrow\ W(P).
+\end{align*}
+In particular $\Pi^1_1\text{-}\mathsf{CA}_0$ proves both equivalences.
+\end{theorem}
+\begin{proof}
+With the set $W$ available, a statement quantifying over arrays and
+testing membership in $W$ is arithmetical. The child induction used
+below is available for every such property on $W$: from a failing
+node choose the least failing child recursively, contradicting $W$
+at the starting node. Membership in $W$ follows from membership of
+all changed children, by removing the first step of any proposed
+infinite branch. Padding is handled by testing normalized words.
+
+First, well-foundedness is closed under concatenating a well-founded
+suffix $B\in\mathcal B$ to a well-founded prefix. Induct on $B$;
+all parent chains of a positive last entry stay within the suffix,
+and a terminal zero deletes. Next, $W(P)$ and $W(B)$ imply
+$W(P\,\sh B)$ for rooted $P$. Use child induction on $B$ for all
+$P$ at once. Positive terminal steps lift directly; at a terminal
+zero every child is a finite repetition of the preceding rooted
+word, so apply concatenation. The finite iterates describing the
+children of $Pt$ now give $W(Pt)$.
+
+For admissible $R$ let $Q(R)$ assert $W(PR)$ for every rooted $P\in W$.
+This property is arithmetical in the one set. The proof of
+Lemma~\ref{iteration} with its ordinal values omitted is child
+induction on $B$ for all $P$ simultaneously. In the terminal zero
+case finite induction on the number of copies suffices. Thus $Q(R)$
+gives $W(PR\,\sh^2 B)$ whenever the two arguments are well-founded.
+Ordinary number induction on the iterates $X_j$ in
+Theorem~\ref{derivative} proves $Q(Ru)$. Finally child induction on
+the one-row index word, using $Q(t)$ and this successor closure,
+proves $Q(R(B))$ for every such $B\in W$. The chain
+$d_0=(0)$, $d_{j+1}=(0)\,\sh d_j$ gives $W(d_j)$ uniformly
+by ordinary induction. The endpoint's list of children proves the
+second forward construction. In the other direction one recovers
+$P$ by zero deletions. Any infinite branch at $B$ lifts by the
+primitive recursive digit translation of Theorem~\ref{index}
+(use zero at a terminal zero). This proves both equivalences.
+\end{proof}
+
+In particular the first projective fragment proves $W(M_3)
+\leftrightarrow W(s_3)$. Under the pair-sequence calibration it
+proves neither assertion. Indeed, in $\mathsf{ACA}_0$, $W(s_3)$
+implies well-ordering of the Kleene--Brouwer order of its recursive
+expansion tree. This order has type at least the root rank
+$\lambda_1$. No provably well-ordered recursive order in the fragment
+can reach its ordinary ordinal, since adjoining a greatest element
+is provably well-order preserving. This explains how the same
+fragment can prove the conditional comparison at a strictly higher
+matrix rank.
+
+Shamlin gives collapsing-function assignments to three-row examples
+including $s_3t$ and $s_3tu$ \cite{shamlin}. Our calculation uses
+the suffix on arbitrary rooted prefixes and identifies the ordinal by
+its successor and limit equations. In the accompanying Lean file,
+\texttt{reach\_endpoint} checks all seventeen changed expansions
+from $s_4$ to $M_3$. The declarations \texttt{derivative\_children},
+\texttt{omega\_children} and \texttt{endpoint\_children} check the
+three indicated copy formulas at every numerical expansion index for
+this prefix. The arbitrary-prefix derivative and its transfinite
+induction are paper proofs. The calculation identifies positions
+strictly between two comprehension fragments; the position of the
+second fragment and the uniform proof-reduction argument in PRA remain
+separate questions.
+
+\begin{thebibliography}{9}
+\bibitem{hunter} R.~Hunter, \emph{Well-Orderedness of the Bashicu Matrix System},
+\href{https://arxiv.org/abs/2307.04606}{arXiv:2307.04606}.
+\bibitem{bm} A.~P.~Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision \texttt{fd800ec}}.
+\bibitem{epsilon} \emph{Successive epsilon numbers above the two-row
+segment of the Bashicu matrix system}, companion manuscript.
+\bibitem{pair} \emph{The two-row segment of BM4 and the first
+impredicative comprehension fragment}, companion manuscript.
+\bibitem{priority} \emph{Priority rows for provable dilators and fixed
+points between comprehension fragments}, companion manuscript.
+\bibitem{hist} \emph{Compiling ordered descent histories into single
+Bashicu matrices}, companion manuscript.
+\bibitem{mm} A.~Marcone and A.~Montalb\'an, \emph{The Veblen functions
+for computability theorists},
+\href{https://arxiv.org/abs/0910.5442}{arXiv:0910.5442}.
+\bibitem{shamlin} D.~Shamlin, \emph{Bashicu Matrix Analysis},
+\href{https://sites.google.com/view/dshamlin-bms-analysis/home/tss-i}{TSS I}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{hmargin=0.90in,vmargin=0.82in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\readout}{\operatorname{read}}
+\title{Numerical replay of saved witnesses in a matrix reduction for second-order arithmetic}
+\author{}
+\date{December 6, 2026}
+\begin{document}
+\begin{center}
+{\LARGE Numerical replay of saved witnesses in a matrix reduction for second-order arithmetic\par}
+\medskip
+December 6, 2026
+\end{center}
+\begin{abstract}
+We recover the first instruction of a saved program from its numeral and the finite numerical history of an execution. A single read operation distinguishes occurrences retained across a matrix expansion from occurrences copied by it. We give an exact counting identity for a call, and a strictly decreasing natural-number measure for the two transitions which open a packed witness and forward it to its consumer. We state separately the universal finite-history descent theorem already available in the ambient metatheory and the remaining verification in primitive recursive arithmetic.
+\end{abstract}
+
+\section{Tables and two transitions}
+A stored value has a field consisting of a tag bit, a binder column, and an allocation address. It also has an ordered list of captured values. Its table records the field at each finite path of child indices, in preorder. If $b$ is the root field and $T_0,\ldots,T_{s-1}$ are the child tables, the constructor writes $([],b)$ followed by the rows of $T_i$ with $i$ prefixed to their paths, in increasing order of $i$. A state environment $E$ erases to a list of such tables. We count an occurrence each time it appears, even if several occurrences have the same allocation address.
+
+One can recover all child tables from the rows. Count the paths of length one, obtaining $s$. For each $i<s$, retain the rows with first entry $i$ and delete that entry. Each child has exactly one empty path, and prefixing preserves its row order, so this operation inverts the constructor on every table of a stored value.
+
+A call reads the table $C$ of its callee and a list $I$ of argument slots. Its new environment is $E[I]$ followed by the child tables of $C$. Here $E[I]$ lists the arguments in order with repetitions. An opening instruction reads a marker, a token, and a consumer $K$. The token's child at index one is the payload $P$. If the active and marker columns are $a,m$, copy $P$ by the column map used by the matrix expansion,
+\[
+ c\longmapsto
+ \begin{cases}c & c<m,\\ c+(a-m)&c\ge m.\end{cases}
+\]
+The copy preserves every capture path and every allocation address. The intermediate environment is $[K,P']$, where $P'$ is the copy. The next command calls slot zero with argument list $[1]$.
+
+\begin{theorem}
+These numerical operations return the exact lists of tables of the corresponding typed destination states. Call, opening, and their indicated composition are primitive recursive on codes of finite lists, with failed lookups returning failure.
+\end{theorem}
+\begin{proof}
+For a call, projection at an argument variable reads precisely the indexed argument table. Projection at a saved variable reads the corresponding child of $C$. Listing projections over a concatenation of contexts concatenates the two lists. For opening, induction on the stored value shows that erasing a relocated value applies the column map to every row of its table. This also covers relocation of the dependent types of the children, since reindexing preserves each child's numerical slot. The token layout identifies $P$, and the retained consumer has its original table. For primitive recursion use a filter for child extraction, bounded iteration over the immediate child indices, and primitive recursion over the supplied argument list.
+\end{proof}
+
+\begin{theorem}
+Let $\Vol(E)$ be the total number of table rows in $E$ and let $|C|$ count rows in one table. If $E'$ results from a call, then
+\[
+                  \Vol(E')+1=\Vol(E[I])+|C|.
+\]
+For an opening followed by its forwarding call, writing $M$ for the intermediate environment and $D$ for the destination, one has
+\[
+                  \Vol(D)+1=\Vol(M)<\Vol(E).
+\]
+\end{theorem}
+\begin{proof}
+The child tables of $C$ together contain exactly $|C|-1$ rows. At opening the token and consumer occupy distinct slots, since their types have different constructors. The payload is a proper child of the token, and relocation preserves its length. Thus $|K|+|P'|$ is strictly less than the sum available at those two slots in $E$. In the forwarding call the only argument is $P'$ and the callee is $K$. Apply the identity for a call.
+\end{proof}
+The identity retains argument multiplicities. For an arbitrary call, bounding each argument separately and then discarding its multiplicity would give an invalid descent argument.
+
+There is also a numerical version for tables with arbitrary interiors. Assume the token and consumer occur at distinct slots, both tables begin with an empty-path row, and the numerical opening succeeds. Then forwarding succeeds and both transitions strictly decrease volume. Indeed for any table $T$, let $N_s(T)$ be the sum, over $i<s$, of the lengths of the tables obtained by stripping the prefix $i$. Each nonempty-path row starting with $j$ contributes exactly $[j<s]$ to this sum. An empty-path row contributes zero. Thus $N_s(T)<|T|$ whenever $T$ begins with an empty-path row, even when paths repeat or child indices have gaps. Take $s$ equal to the count of length-one paths. The selected payload has length at most $N_s(T)$, and the total size of the consumer's extracted children is strictly below its size. The distinct-slot hypothesis pays for both inequalities in the old environment. This proof uses bounded sums and induction over finite lists. The exact one-row loss on forwarding in Theorem~2 uses the constructor equation for a genuine consumer.
+
+\section{Reading a saved program}
+Fix an ordinary allocation issued by an original proof's compiled program, on a valid execution from empty context. Record its stable birth address $b$. The compiler gives a program numeral $u$ for the original proof. The later read operation takes $u$, the initial free-variable values, initial allocation counter, $b$, the numerical event log, the final slot and capture path, and an encoded input. A chronological event records reference indices; an opening also records the marker column and active column. A batch event records the successive reference lists of its allocations.
+
+\begin{theorem}
+For every such allocation and valid finite history, the same numeral $u$ serves every reachable final slot and path and every parameter of its stored value. If the selected occurrence has address $b$, the read operation returns the numerical fields of the first request of its actual body, including the possibility that the body issues no request. For a different birth it reports no match.
+\end{theorem}
+\begin{proof}
+Use the initial counter and accumulated allocation counts to find the selected birth. Mark its root, leaving its captured older values unmarked. At a call, each argument slot inherits its old occurrence data and each saved slot inherits the corresponding data beneath the callee. At an opening the retained consumer inherits its data; the copy inherits the payload data with the new column move prepended. Induction on the history shows that the mark recognizes exactly the occurrences of $b$ on all reachable paths. A second replay, initialized with empty move lists, records the actual moves of each matching occurrence. Renaming the input on the way into the stored body and its request on the way out transports its answer along this list. The direct numerical interpreter agrees with the stored body at the birth. Combining the two equalities gives the claim.
+\end{proof}
+The combined reader is primitive recursive on all numerical inputs. A backward scan computes the moves of one occurrence, including its birth test. A left fold renames the input, the direct interpreter reads the installed numeral, and a right fold renames the output. The primitive-recursion certificate includes the unary function on natural-number encodings.
+
+Agreement requires successful installation of the program and a log of an actual execution. Generating this log from the proof and a challenge requires a proof that each successive event is legal.
+
+\paragraph{Matrix moves at the opening.}
+There is a numerical operation on the raw matrix, its active column, the register columns and grades, and the opening request. For a valid state with a marker, token and consumer in the indicated slots it computes two nonempty digit lists. Every digit changes the matrix. The first list ends at a valid opening and has digits at most three. The second ends at the forwarding call, has digits at most $e+2$ for consumer grade $e$, and delivers the relocated payload to the actual consumer body. Each length is bounded by the route bound at its own starting matrix and active column. To see this, use the traced opening and the traced call from its intermediate state. The schedule function selects the digit lists from the numerical fields, and checking the expansions recovers their endpoints. The choice of opening matters. The abstract opening rule requires a lower bound on the room at the new matrix. Requesting arbitrarily large room gives openings at arbitrarily large column counts. Weakening their room certificates to grade zero leaves the matrices unchanged. Thus a fixed valid opening instruction has legal placements with different endpoints. The numerical schedule selects one compatible placement; its determinacy cannot follow from uniqueness of the abstract rule. If the consumer arose from an ordinary allocation, its grade still equals the grade at its birth after any valid history, including intervening copies. For a run from empty context, the stamped event log also recovers the grades of all registers if every batch initializer has grade one, as in the induction program. In each batch the decoder appends one entry per initializer in allocation order. The proof covers initializers that capture an earlier member of the same batch.
+
+\section{The uniform descent obligation}
+Let $g,p$ be an accepted bounded-guard code and a proof code for its minimum principle, and let $m$ code an accepted transfer proof. The computed height $H(m,g,p)$ is primitive recursive on numbers. In the ambient Lean metatheory the universal assertion
+\[
+          \forall w\quad \mathsf{check}(g,H(m,g,p),w)=\mathsf{true}
+\]
+holds for every such triple. The test accepts an inadmissible word immediately. On an admissible word it checks the prescribed native matrix play. For the fixed canonical transfer proof, every admissible one-letter extension is a strict generated matrix step, at the same height for all prefixes. The proof obtains a controlled play from the higher-type interpretation of the proof and then replaces its digits by the prescribed schedule.
+
+The desired weak-base statement uses an arithmetical acceptance predicate for the proof codes and proves this uniform implication in primitive recursive arithmetic. The heap operations and counting identities above verify steps in a proposed numerical implementation of the interpretation. Establishing a controlled play from every accepted proof and admissible word in that base remains open.
+
+\paragraph{Formal sources.}\raggedright
+For the environment equalities see \texttt{call\_exact}, \texttt{unpack\_exact}, and \texttt{forward\_exact}. For the counting identities see \texttt{call\_balance} and \texttt{forward\_decreases}. The combined interpreter theorem is \texttt{whole\_history}. The external results are \texttt{verdict} in the certified-template module and \texttt{descent} in the explicit matrix descent module.
+\end{document}

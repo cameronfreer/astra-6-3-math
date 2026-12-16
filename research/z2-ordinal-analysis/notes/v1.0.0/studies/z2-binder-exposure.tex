@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\nil}{\bot}
+\title{The exact cost of exposing an ancestor in a Bashicu matrix}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a specified ancestor of a column, we compute the exact number of
+native BM4 moves needed by the trim-and-double procedure to invoke it.
+The computation uses two triangular tables of natural numbers. The
+largest possible number of preliminary doublings is a binomial
+coefficient minus two, attained on matrices generated from a seed.
+We also give numerical instructions for the variable-width batch in the
+induction clause of the proof compiler. These results concern two
+operations used in a reduction of second-order arithmetic.
+\end{abstract}
+
+\section{The frozen prefix}
+Number columns from zero and rows from the bottom. Write $P_k(j)$ for
+the parent of column $j$ in row $k$, with missing parent $\nil$.
+Parents point strictly left. A row-$(k+1)$ parent belongs to the
+row-$k$ ancestry chain. Fix a matrix of width $m$, a column $c<m$,
+a row $r<h$, and a strict row-$r$ ancestor $b$ of $c$.
+The procedure deletes columns to the right of $c$ by moves of digit
+zero. Its pivot is $(H,a)$ where $H$ is the highest occupied row
+of the current parent vector $u$ at $c$ and $a=u_H$.
+At $(r,b)$ it executes one specified invocation digit and returns.
+At every other pivot it executes digit two, deletes all columns
+strictly to the right of $c$, and repeats.
+
+Here is the part of the parent-forest expansion law used below.
+Write $L=c-a$. The old interval $[a,c)$ occurs in three successive
+copies, the first in its old positions. Column $c$ begins the second
+copy. At its first column the rows below the pivot attach to the
+old terminal's parents, and the remaining rows inherit the pointers of
+column $a$. The latter pointers all lie to the left of $a$. Hence
+\[
+ u'_s=\begin{cases}u_s&s<H,\\P_s(a)&s\ge H.\end{cases}
+ \qquad \text{and the new width is }a+3L.
+\]
+The columns strictly before $c$ are unchanged. This is the
+copy-one, first-column case of the parent update in the companion
+paper \emph{Parent forests for Bashicu expansion}. It applies to
+every nested forest with that expansion rule. The comparison with raw
+matrix digits uses the companion's parent update theorem.
+
+\section{Two finite sums}
+Fix a positive integral weight $q(a)$ on $0\le a<c$. In increasing
+order of $j\le c$ compute
+\[
+ W^q_k(j)=
+ \sum_{\substack{k\le s<h\\ P_s(j)\ne\nil}}
+       \bigl(q(P_s(j))+W^q_s(P_s(j))\bigr).
+\]
+For each column a running suffix sum computes the row entries in
+decreasing order. The table takes $O((c+1)h)$ additions and lookups,
+counting operations on integers. Let $D=W^1$ and let $E=W^q$ for
+$q(a)=2(c-a)$, keeping $c$ fixed throughout the table.
+
+\begin{theorem}
+The number of preliminary digit-two moves and the total number of
+elementary moves through the invocation are respectively
+\[
+ D_r(c)-D_r(b)-1,\qquad
+ (m-c-1)+E_r(c)-E_r(b)-2(c-b)+1.
+\]
+\end{theorem}
+\begin{proof}
+For the active vector give each occupied position $s\ge r$ the
+weight $q(u_s)+W^q_s(u_s)$ and sum. At a pivot $H\ge r$ the only
+old summand in rows $s\ge H$ is $q(a)+W^q_H(a)$. The new summands
+in those rows total $W^q_H(a)$ by the displayed update. This proves
+exact decrease by $q(a)$.
+
+While $u_r$ is occupied the pivot has $H\ge r$. Pivots above $r$
+leave $u_r$ unchanged and can occur only finitely often, by the
+unit-weight decrease. A pivot at $r$ replaces its pointer by its
+immediate row-$r$ predecessor. Thus the procedure visits every
+strict row-$r$ ancestor as a pivot in chain order. At the target
+the remaining weight is $q(b)+W^q_r(b)$, since no higher row
+is occupied. Subtraction gives the first formula for unit weights.
+For elementary moves, each missed pivot costs one doubling and
+$a+3(c-a)-c-1$ deletions. Their sum is $2(c-a)$. Add the initial
+deletions and the single final invocation.
+\end{proof}
+
+\begin{proposition}
+For $d=h-r$ the sharp upper bound on preliminary doublings is
+$\binom{c+d}{d}-2$ whenever $c,d\ge1$.
+\end{proposition}
+\begin{proof}
+Encode a missing pointer by $0$ and a pointer $a$ by $1+a$.
+Nesting makes the suffix a weakly decreasing $d$-tuple over
+$\{0,\dots,c\}$. Each preliminary doubling strictly decreases its
+lexicographic value in bottom-to-top row order. There are
+$\binom{c+d}{d}$ tuples, and both the hit tuple and the zero
+tuple are excluded as starting points of misses.
+
+For equality take columns $(j,\dots,j)$ for $0\le j\le c$ and
+target $b=0$. All parents in column $j>0$ point to $j-1$.
+Each update decrements the last nonzero coordinate and fills the
+remaining positions with that decremented value. This enumerates
+the tuples in reverse lexicographic order through $(1,0,\ldots,0)$.
+The ramp with an extra zero top row is obtained by applying digit
+$c$ to the seed of height $h+1$. The extra row never supplies a
+pivot after this expansion.
+\end{proof}
+
+The two charts and the bounded scan are primitive recursive. For
+example the unit count through exhaustion is bounded by
+$(c+1)^d$ and each preliminary cycle has cost at most $2c$. Table
+identities, backward-pointer inequalities, and inductions over
+bounded arrays can be expressed using primitive recursive predicates.
+This gives a PRA argument for the local cost formula once the
+one-step parent law is available. The accompanying Python check
+instead runs the raw matrix step and compares its actual pivots
+and moves to both chart predictions.
+
+For instance, consider the five columns $(j,j,j)$ for $0\le j\le4$,
+and request the leftmost ancestor in the bottom row of column four.
+The two charts give $D_0(4)=34$ and $E_0(4)=210$. The procedure
+makes $33$ preliminary doublings and takes $203$ elementary moves
+through the invocation. Here the target has no parents in any row.
+
+\section{The induction batch}
+The arithmetic exposure cost is independent of the program that
+requests an invocation. We record one case where the requesting
+program itself has a direct finite description. Use zero-based
+slots, newest first. Let $B,S,K$ be the slots of the base token,
+successor procedure, and final continuation at entry to
+\texttt{AddressIntrinsicSevenInduction.plan} with numeral $n$.
+For $0\le j<n$, allocate a handler tagged \emph{forward} carrying
+$i=n-1-j$. Its two captures, taken immediately before allocation, are
+\[
+    S+j,\qquad
+       \begin{cases}K& j=0,\\0& j>0.\end{cases}
+\]
+After the batch, call slot $K$ if $n=0$, and slot $0$ otherwise,
+passing the token in slot $B+n$.
+
+On entry to \emph{forward} the frame consists of the incoming token,
+the successor, and the continuation for the next token, in that order.
+Allocate an \emph{apply} handler capturing slots $0,2$. In the updated
+frame call slot $2$ with numeral $i$ and actual slot $0$. On entry
+to \emph{apply}, call slot $0$ with actual slots $1,2$.
+These instructions describe all the bodies of this one batch for all $n$.
+
+\begin{proof}[Verification against the induction clause]
+At zero the source uses \texttt{returnAt k base}. At a successor
+$i+1$ its first initializer captures \texttt{step,k}, and its body
+is \texttt{forward} at $i$. Its tail is the plan at $i$ with the
+old base and step weakened once and its continuation set to the
+newest slot. This gives the displayed indices by induction. The
+two clauses of \texttt{forward} are its saved \texttt{applyAt}
+body and its immediate call to \texttt{Steps}; their slots are those
+displayed above. External calls to the supplied successor and final
+continuation transfer control to the caller's code.
+\end{proof}
+
+The numerical instructions describe the constructors emitted here.
+A general erasure argument must specify which source-generated bodies
+it covers. For example the descriptor's allocator accepts a function
+from parameters to commands. For a universally quantified numerical
+parameter and two captured bottom slots, a body can call either slot
+according to an arbitrary Boolean function of its parameter. All
+these bodies use the same slot types and grade. If a single total
+interpreter $I(e,i)$ with natural program indices represented all such
+observations, $i\mapsto 1-I(i,i)$ would have no index (take observations
+as bits). Even for primitive recursive selectors, the same argument
+excludes an everywhere primitive recursive universal evaluator.
+An interpreter restricted to the syntax emitted by the proof compiler
+is compatible with this argument. Extending the slot calculation to
+that syntax and verifying its behavior at every call remain separate
+obligations. The cost theorem settles the search for an already
+specified ancestor.
+\end{document}

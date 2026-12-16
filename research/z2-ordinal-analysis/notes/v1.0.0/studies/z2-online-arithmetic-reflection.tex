@@ -1,0 +1,444 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\eps}{\varepsilon_0}
+\title{An online Bashicu descent for arithmetic comprehension}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+A challenger chooses an arithmetic comprehension proof that a recursive
+tree is pathless, then plays successive nodes of that tree. We construct
+one primitive recursive respondent starting from the matrix with columns
+$(0,0),(1,1)$. Primitive recursive arithmetic verifies that every legal
+move of the challenger receives one changed expansion. The respondent
+follows a first-order arithmetic derivation with one free predicate.
+Membership in that predicate is settled from a finite path prefix.
+A finite ordinal summand pays for the time needed to learn the prefix.
+The height two of the initial matrix is least possible.
+\end{abstract}
+\maketitle
+
+\section{The proof tree}
+Fix the primitive recursive family $P_e$ of \cite{old}. Its root is the
+empty sequence. A node lists pairs $(x_i,t_i)$, and at each nonempty
+prefix the machine $e$ on the corresponding sequence of $x_i$ first
+halts accepting at time $t_i$. Thus there is one bounded replay test on
+all indices. Use an injective coding of sequences with primitive
+recursive validity, length, prefix and append. Put $R_e(m,a)$ if
+$m$ and $a$ code nodes of $P_e$ and $m$ is an immediate child of $a$.
+Allow one fixed predicate for this primitive recursive test.
+At its root $B_0$ has a child $(e,p)$ for each $\ACA$ proof $p$ of
+$\WF(P_{\bar e})$. The subtree rooted at that child is $P_e$.
+The simulation uses the given nodes with arbitrarily large entries and
+uses their original immediate extension relation.
+
+Write $s_h=(0^h,1^h)$ for the normalized Bashicu seed with two columns
+of height $h$. Let $C_h$ be its tree of finite strings of digits on
+which every matrix expansion changes the matrix. A certificate on $D$
+is one primitive recursive function on nonempty nodes and a proof in
+$\PRA$ that the list of its replies along each legal node belongs to
+$C_h$. In particular the function receives only the current prefix.
+
+\begin{theorem}\label{main}
+For $B_0$ there is a certificate at height two. If $\ACA$ is consistent,
+height one does not suffice.
+\end{theorem}
+
+Let $r$ code the empty sequence and let $E$ be a fresh unary predicate.
+The sequent we shall read has at most the two formulas $B,E(\bar r)$,
+where (suppressing the index $e$)
+\[
+ \begin{aligned}
+  B&=\exists a\,C(a),&
+  C(a)&=\neg E(a)\land V(a),\\
+  V(a)&=\forall m\,J(m,a),&
+  J(m,a)&=\neg R_e(m,a)\lor E(m).
+ \end{aligned}
+\]
+In $\ACA$, $\WF(P_e)$ implies this sequent for every $E$. Indeed, if
+$B$ is false and the root is outside $E$, successive least choices of
+a child outside $E$ give a path. Arithmetical comprehension and
+arithmetical induction with $E$ suffice for this argument. A single
+proof of this implication with variable $e$ specializes to each
+header by numeral substitution. The resulting derivation treats $E$
+as a distinguished set parameter. Converting its arithmetical end
+formula to first-order arithmetic with predicate $E$ is the first
+uniformity requirement.
+
+\section{Eliminating arithmetical comprehension with a free predicate}
+
+Let $E$ be a distinguished unary predicate on numbers. In the two-sorted
+calculus one may equivalently use a distinguished set constant and
+write $t\in E$. Write $\mathsf{PA}(E)$ for Peano arithmetic with
+induction for all arithmetic formulas in this language.
+
+\begin{lemma}\label{lem:relative-proof-transfer}
+For the usual annotated proof calculi there is a primitive recursive
+transformation which sends an $\mathsf{ACA}_0(E)$ proof of an
+arithmetic sentence $A(E)$ to a $\mathsf{PA}(E)$ proof of the same
+sentence. $\mathsf{PRA}$ verifies this implication for the proof
+predicates. Number parameters may be retained throughout.
+\end{lemma}
+\begin{proof}
+Replace equality of sets by pointwise equality. Congruence for a
+formula follows by induction on its construction, in both directions
+at an implication. The translated set-extensionality axiom is a
+logical theorem. For number equality one may use a binary relation
+with its equality axioms and atomic congruences for the finite
+signature, including membership in its number argument. Substitutivity
+in an arbitrary formula is then a derived rule, by the same structural
+induction. The corresponding arithmetic congruences after interpreting
+a set parameter are the ordinary equality theorems of $\mathsf{PA}(E)$.
+
+Put the finitely many nonlogical axioms used by the given proof in the
+antecedent of an ordinary two-sorted first-order sequent proof. Keep
+the universal closures, so later uses with different parameters still
+come from one antecedent formula. Eliminate cuts in pure first-order
+logic and expand identities down to atoms. The usual cut-rank reduction
+with iterated-exponential bounds is formalizable in elementary
+arithmetic with superexponentiation, hence in $\mathsf{PRA}$; see
+Friedman's proof of Theorem~1.2 in \cite{friedman}. Sort annotations
+only restrict term substitutions. Regularize eigenvariables so that
+each is fresh throughout the proof outside its own premise subtree.
+
+Read the resulting proof upwards from its end sequent. Every remaining
+set quantifier is in an antecedent occurrence descended from the
+outer parameter closure of an axiom or from the comprehension
+witness binder. In particular no arithmetic defining matrix contains
+a set quantifier. Mark the occurrences still undergoing axiom
+instantiation, copying their marks at contractions and into each
+premise with shared context. Record the instantiating number terms
+and set names in their original binder order. A branch environment
+interprets a set name $U$ by an arithmetic formula $\delta_U(z)$.
+Keep $\delta_E(z)=E(z)$ and use $z\ne z$ for arbitrary free names
+which have received no assignment. Interpret membership by
+capture-avoiding substitution.
+
+Until the body of a marked axiom is exposed, omit that occurrence
+from the translated sequent. A left universal instantiation in its
+parameter closure records the argument. When the result is still a
+marked prefix, parent and premise have the same translated sequent.
+At the left existential rule for comprehension, give its fresh
+eigenname $Y$ the arithmetic definition
+\[
+    \delta_Y(z)=\varphi(z,\vec t,\vec U)^\delta,
+\]
+where the superscript uses only the preceding assignments. The
+exposed antecedent in its premise is now
+$\forall z\,(\delta_Y(z)\leftrightarrow\delta_Y(z))$. Cut away this
+tautology to obtain the translated conclusion. The assignment for
+$Y$ is confined to that premise. When the last instantiation of set
+induction exposes its body, cut away the induction axiom for
+$\delta_U$ with its number parameters. Atomic congruence closures
+are handled in the same way by the equality theorem for the
+instantiated predicate. Purely numerical theory axioms can remain
+in the antecedent and be discharged at the end.
+
+Translate the other logical rules in the ordinary way. An identity
+on membership becomes the arithmetic identity on its interpreted
+formula. Weakening or contraction on an omitted occurrence disappears.
+Numerical eigenvariables introduced later do not occur in previously
+assigned definitions, by regularization. Thus ordinary quantifier
+introduction preserves its side condition. This gives a finite
+arithmetic proof of the original end formula.
+
+On codes the upward traversal records the environments and the
+occurrence marks. A return traversal pastes the displayed arithmetic
+proofs at the corresponding nodes. Each update is a fixed primitive
+recursive finite-string operation: capture-avoiding substitution,
+renaming, copying, or application of a recursive proof template.
+For either traversal, bounded maximization over inputs up to the
+current code gives one primitive recursive majorant for its finitely
+many updates. Iterate the majorant for the number of nodes passed.
+The local proof checks and the invariant for each recorded sequent
+are numerical primitive recursive tests, verified by induction on
+the traversal counter in $\mathsf{PRA}$.
+\end{proof}
+
+
+\section{Local cut reduction with a free predicate}
+\label{sec:b0-open-buchholz}
+
+We use closed one-sided sequents in negation normal form.  Fix a finite
+numerical signature and one unary predicate \(E\).  Each numerical function
+and relation has a fixed primitive recursive interpretation.  Closed terms
+are normalized to numerals, including the arguments of \(E\).  Evaluation
+is primitive recursive: traverse the term in postorder and apply the fixed
+function at each node to its previously computed arguments.  Let
+\(\mathsf{Ax}_E(\Gamma)\) mean that \(\Gamma\) contains a true numerical
+literal or contains both \(E(\bar n)\) and \(\neg E(\bar n)\) for some
+\(n\).  This is a primitive recursive test on the finite sequent.  We use
+finite PA proofs with the defining axioms for the fixed numerical symbols,
+literal identity, and induction for formulas of the enlarged language.
+Equality substitution for \(E\) has the basic sequent
+\(s\ne t,\neg E(s),E(t)\).  Each closed instance satisfies
+\(\mathsf{Ax}_E\), whether the two numerical values agree or differ.
+
+\begin{lemma}\label{lem:b0-open-buchholz}
+There are primitive recursive operations taking a finite
+\(\mathrm{PA}(E)\) proof with closed end sequent to a derivation code \(h\)
+of the same sequent whose only possible cuts are on literals.
+The end sequent, last inference, each designated immediate premise,
+and a Cantor normal form label \(o(h)<\varepsilon_0\) are primitive
+recursive on codes.  PRA proves local correctness, preservation of the
+literal cut bound at premises, and strict decrease of the label at every
+designated premise of a nonaxiom.
+\end{lemma}
+
+\begin{proof}
+Buchholz gives the numerical construction in
+\cite[\S\S3.4--3.8, 5.7]{buchholz}.  His axiom test uses a primitive
+recursive interpretation for every predicate.  The following changes
+leave \(E\) uninterpreted.  For finite proofs use his embedding of
+universal introduction by numeral substitution, and of induction by the
+finite unrolling up to the chosen numeral (\S3.4).  The identity
+derivations used in that unrolling terminate in literal identities.
+Numerical axioms have a true closed literal, and the new closed basic
+axioms satisfy \(\mathsf{Ax}_E\).  With numerical function symbols, the
+existential introduction records the numerical value of its closed
+witness.  Substituting a numeral and normalizing closed subterms commutes
+with forming formula components.  These changes preserve the logical
+depth and finite inference skeleton used in the embedding.  In the PA
+case of \S3.6 the induction axiom has label \(\omega\), an axiom has
+label \(0\), and an ordinary inference has the maximum of its premise
+labels plus one.  Each finite unrolling of an induction axiom has
+finite label.
+
+Write \(B(h)\) for the cut bound, with a cut on \(A\) charged
+\(\ell(A)+1\), where literals have logical depth zero.
+Use \(B(d)=\max(1,\deg(d))\) on embedded finite proofs.
+Besides these proofs the codes have the constructors \(I_{k,A}h\),
+\(R_C(u,v)\), and \(Dh\), where \(D\) is Buchholz's constructor
+called \(E\) in his paper.  The formula \(A\) is conjunctive
+(\(\wedge,\forall\)); \(C\) is disjunctive (\(\vee,\exists\)).
+Their \(k\)-th components have the usual meaning (a chosen conjunct
+or disjunct, or a numeral instance).  We write \(\#\) for natural sum.
+The bounds and labels are
+\[
+\begin{array}{c|c|c}
+ & B & o\\ \hline
+I_{k,A}h & B(h)&o(h)\\
+R_C(u,v)&\max\{\ell(C),B(u),B(v)\}&o(u)\mathbin{\#}o(v)\\
+Dh&\max\{1,B(h)-1\}&\omega^{o(h)} .
+\end{array}
+\]
+Here \(I_{k,A}\) replaces \(A\) in the end sequent by \(A[k]\).
+It copies the last inference unless that inference introduces \(A\),
+in which case it repeats premise \(k\).  The end sequent of \(R_C\)
+is the union of the two end sequents after removing \(\neg C\) from
+the first and \(C\) from the second.  It propagates the last inference
+of \(v\) through the second input.  When that inference introduces
+\(C\) with witness \(k\), the new last rule cuts on \(C[k]\), with
+premises \(R_C(u,v[0])\) and \(I_{k,\neg C}u\).
+The restriction to compound \(A,C\) ensures that both operators preserve
+the witnessing literal or complementary pair whenever they copy an axiom.
+
+The end sequent of \(Dh\) is that of \(h\).  For a compound cut, its
+last inference is repetition of a premise \(R_C(Du,Dv)\), with the
+two former cut premises oriented so that \(v\) carries the disjunctive
+formula \(C\).  For every other rule, including a literal cut, \(Dh\)
+copies the rule and its designated premises are \(D(h[i])\).
+In particular the literal case makes no choice of truth value.
+
+The local verifications proceed by the quantifier-free structural
+induction of \cite[Theorems 3.8 and 5.7]{buchholz}.  At a copied literal
+cut the two end sequents satisfy the same cut-premise inclusions; its
+charge \(1\) is at most \(B(Dh)\).  At a compound cut the induction
+hypothesis gives \(\ell(C)+1\le B(h)\), so the displayed bound for the
+\(R_C\)-premise is at most \(B(Dh)\).  Each cut created inside \(R_C\)
+has charge \(\ell(C[k])+1\le\ell(C)\).  For strictness, a propagated
+premise of \(R_C\) decreases the second summand.  In the principal case
+the other premise has label \(o(u)<o(u)\mathbin{\#}o(v)\), since the
+introduction at \(v\) has a strictly smaller premise and hence \(o(v)>0\).
+A propagated \(D\)-premise decreases its exponent.  The compound-cut
+premise has label
+\(\omega^{o(u)}\mathbin{\#}\omega^{o(v)}<\omega^{o(h)}\), since both
+exponents are below \(o(h)\).  Inversion inherits the strict decrease
+of the underlying premise.  These comparisons are primitive recursive
+facts about finite Cantor normal forms provable in PRA.  The recursive
+definitions inspect only the finite code.  Taking \(h=D^{B(d)}d\)
+leaves bound \(1\); each subsequent designated premise retains this bound.
+\end{proof}
+
+
+\section{Reading a derivation on a finite prefix}
+Use the reduced proof notation of the preceding section for the
+sequent $B,E(\bar r)$. Write $H$ for its current code, $o(H)<\eps$
+for its ordinal and $\ell$ for the number of entries of the source
+prefix $\sigma$ below the header. Interpret $E(a)$ informally as
+saying that $a$ is outside the proposed path. The following finite
+conditions on the current sequent replace any use of an infinite
+path in the verification.
+
+\begin{itemize}
+\item $B$ and $C(a)$ are permitted for every $a$.
+\item $E(a)$ is permitted if $a$ is a coded prefix of $\sigma$.
+The literal $\neg E(a)$ is permitted if $a$ is invalid as a sequence,
+or already disagrees with $\sigma$ at a coordinate present in both.
+For a valid sequence of length zero the disagreement test is false.
+\item $V(a)$ is permitted when $a$ is a prefix of $\sigma$. The
+formula $J(m,a)$ is permitted when $R_e(m,a)$ holds and $m$ is a
+prefix of $\sigma$.
+\item An ordinary closed literal is permitted if its arithmetic
+evaluation is false.
+\end{itemize}
+These conditions persist on extension. They suffice for every formula
+that can occur on the selected branch. A legal prefix also fixes
+the contents of the accepting-time fields of all its earlier entries.
+Complementary $E$-literals cannot both be permitted. Consequently a
+permitted sequent cannot be an initial sequent of the reduced system.
+
+Here are the choices of premises. Indices on binary conjunction and
+disjunction refer to their displayed order.
+\begin{enumerate}
+\item On an existential introduction for $B$ take the indicated premise,
+which can add $C(a)$ for its chosen numeral $a$. On a conjunction
+introduction for $C(a)$, wait, if needed, until $|a|$ entries are
+available. If $a$ is invalid or disagrees, take the $\neg E(a)$
+premise. Otherwise $a$ is a prefix and the $V(a)$ premise is permitted.
+\item At the universal rule for $V(a)$ wait until entry $|a|+1$ is
+available (lengths here count entries). Choose as witness for the
+premise index the code $m$ of the prefix of that length. Legal tree
+play proves $R_e(m,a)$; hence $J(m,a)$ is permitted. At a disjunction
+rule for $J(m,a)$ either indicated constituent is permitted.
+\item At an arithmetic atomic cut choose the premise adding the false
+literal. At a cut on $E(a)$ wait for length $|a|$ if $a$ is valid;
+then the agreement test selects the false literal. For invalid codes
+choose $\neg E(a)$ immediately. A repetition takes its designated
+premise, including a repetition with a nonzero index.
+\end{enumerate}
+The root sequent is permitted on the empty prefix. In every rule
+the inherited side formulas remain permitted, even when a retained
+principal formula is used again. The local sequent inclusion of the
+preceding section allows any of the displayed formulas to be absent.
+Every comparison above, including the false arithmetic literal test,
+is a fixed primitive recursive computation.
+
+For definiteness let $q(H)$ be the absolute length needed to decide
+the next choice. Use $|a|$ at the two tests of $a$, $|a|+1$ at the
+universal rule, and zero when there is no wait or the code at a
+literal or conjunction test is invalid. Values on unrelated proof
+states can be fixed at zero. Choose to wait the full stated length
+even when a disagreement is already known. Assign the state the
+Cantor normal form
+\[
+       L(H,\ell)=\omega\cdot(o(H)+1)+(q(H)\mathbin{\dot-}\ell).
+\]
+On receiving a new entry, if $\ell+1<q(H)$ leave $H$ untouched.
+The finite tail decreases by one. Otherwise process exactly one
+rule using the newly available prefix. Its premise $H'$ has
+$o(H')<o(H)$, so $L(H',\ell+1)<L(H,\ell)$ regardless of its
+new query length. An initial sequent would contradict the permitted
+sequent test. This proves strict decrease on each legal edge by
+induction on the supplied finite history. In particular, there is
+no inner search for the next request. The bounded replay, the
+permitted-formula tests, and comparison of the resulting finite
+normal forms are available in $\PRA$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At the header construct the arithmetic proof notation and compute
+$L(H,0)$. Encode a normal form by its ordered forest word of
+preorder depths $W(\alpha)$: a power contributes a zero followed
+by the raised word of its exponent. Normal-form comparison is
+lexicographic comparison with proper prefixes smaller. For
+$j=|W(L(H,0))|+1$ the header digit $j$ sends $s_2$ to the one-row
+diagonal $d_j=(0,1,\ldots,j)$, above the initial word. On each
+subsequent edge compute the child's smaller target. The one-row
+interpolation lemma gives a primitive recursive nonempty changed
+path from the current word to that target \cite{one}. Emit just
+the first digit. If it is the last digit, the new word is the target;
+otherwise the remaining digits descend to it. Induction over the
+input length verifies every reply
+in $\PRA$. The induction predicates express finite computations and
+their local invariants, with no assumption about the soundness of
+an arbitrary input proof.
+
+From $s_1$ the first digit $q$ leaves a finite string of $q+1$
+zeros, and further changed steps delete them. Thus $\ACA$ proves
+$\WF(C_1)$. A certificate at that seed would give $\ACA\vdash
+\WF(B_0)$ by reading the certified replies along a hypothetical
+path. From an $\ACA$ proof of a contradiction one obtains a header
+for a machine accepting every string; below it an explicit path is
+given by the repeated zero with the correct accepting times.
+This would prove $\operatorname{Con}(\ACA)$ in $\ACA$.
+\end{proof}
+
+\begin{corollary}
+There are rooted primitive recursive edge maps in both directions
+between $B_0$ and $C_2$, with their edge assertions provable in
+$\PRA$. Over $\mathsf{RCA}_0$ pathlessness of either tree is
+equivalent to well-ordering of the canonical Cantor terms below
+$\varepsilon_0$.
+\end{corollary}
+\begin{proof}
+For the reverse map compile a digit $j$ at the root of $C_2$ to
+a proof header for the tree of changed moves from $d_j$. We describe
+the uniform construction of that header. A one-row word has the
+ordinal value obtained by summing its root trees from left to right
+and valuing each tree as $\omega$ raised to the value of its
+children. On a changed move this value strictly decreases, by
+the rightmost-branch calculation of \cite[Section 2]{one}. The
+maximum depth is at most $j$ throughout the run from $d_j$:
+in one row a nontrivial copy repeats entries of the earlier word.
+Thus the ordinary normalized value belongs to the terms with at
+most $j+2$ levels of exponentiation, allowing spare levels for the
+bottom and the empty word. These assertions are uniform arithmetic
+facts about the words and their finite normalizations.
+
+For the segment of bounded depth, start with the singleton
+order and iterate formation of Cantor sums over the preceding
+order, taking sufficiently many stages (for example $j+3$).
+The implication from well-ordering of a linear order to well-ordering
+of its Cantor sums has one fixed $\ACA$ proof. Successively specialize
+this proof to the preceding recursive order and apply modus ponens.
+Construct the successive order predicates by substitution in the
+finite-sequence comparison and insert the fixed proofs identifying
+the hereditary terms with these nested sequences. This iteration
+of fixed syntactic operations is primitive recursive in $j$; $\PRA$
+checks the proof predicate by induction on the number of iterations.
+It constructs a proof of pathlessness for the tree at $d_j$.
+The digit-history membership test is one primitive recursive
+definition with parameter $j$. Specializing its membership machine
+and appending its proof for the accepting-time presentation gives
+the claimed header. Every subsequent source digit appends its
+entry with the first accepting time from this same fixed membership
+computation. Its runtime on a supplied prefix is primitive recursive
+jointly in $j$ and the prefix, by induction on the fixed definition.
+
+The forward map is Theorem~\ref{main}. Either map sends a hypothetical
+path to a path by recursive comprehension. The equivalence between
+$\WF(C_2)$ and well-ordering of the Cantor terms over
+$\mathsf{RCA}_0$ is the forest valuation in one direction and
+one-row interpolation in the other \cite[Section 3]{one}.
+\end{proof}
+
+\section{Scope}
+This yields one seed and a single verified rule for all arithmetic
+comprehension proof headers. The induction over a proof of
+$\Pi^1_1$ comprehension encounters a set-defining matrix with bound
+set quantifiers. The substitution in the first proof translation
+then leaves the first-order language. Applying that translation to
+such a proof would require an independent treatment of this case.
+The theorem does not supply the requested reduction for full $Z_2$.
+
+\begin{thebibliography}{9}
+\bibitem{buchholz} W. Buchholz, \emph{Notation systems for infinitary
+derivations}, Arch. Math. Logic \textbf{30} (1991), 277--296,
+\href{https://epub.ub.uni-muenchen.de/3846/1/13.pdf}{Sections 2--5}.
+\bibitem{friedman} H. Friedman, \emph{Conservation} (1999),
+\href{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/Conservation92499-2l5mhyx.pdf}{Theorem 3.1}.
+\bibitem{old} \emph{The height required to certify a Bashicu reduction},
+companion manuscript, Section 2.
+\bibitem{one} \emph{A recursive Bashicu simulation for the tree proofs
+of arithmetic comprehension}, companion manuscript, Section 1 and
+its one-row interpolation lemma reference.
+\end{thebibliography}
+\end{document}

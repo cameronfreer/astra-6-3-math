@@ -1,0 +1,369 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ot}{\operatorname{otp}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\zero}{\mathbf0}
+\title{Finite multisets of calls in one additional Bashicu row}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let $G_h$ be the generated Bashicu order at height at most $h$, of
+type $\lambda_h$, where $h\ge1$. Finite multisets of calls labelled
+by a natural grade and a member of $G_h$ have a primitive recursive
+notation inside the first binary layer of $G_{h+1}$. Its image is a
+decidable cofinal suborder of a specified three-column matrix and
+has exact type $\lambda_h^\omega$. A local reduction using one
+expansion digit, duplication and a grade reset has exactly the
+predicted tree rank at each state. At unbounded height a single
+grade reset has the order type of the entire generated system as
+its tree rank. This rules out a height-independent assignment in
+that system for the unrestricted reduction.
+\end{abstract}
+\maketitle
+\section{A simulation on columns}
+We use the normalized BM4 expansion convention of \cite{g}. Write
+$A[q]$ for expansion at digit $q$. For computations, pad every column
+with zeros up to the ambient height. A zero-height array retains
+its columns. The strict order on generated words is nonempty finite
+reachability by changed expansions; it agrees with lexicographic
+order (proper prefixes first). Write $\rho(A)$ for its position.
+The order $G_h$ is the segment below the seed $s_{h+1}=(\zero,\one)$
+of height $h+1$. Its type is $\lambda_h=\rho(s_{h+1})$. The words
+$D_{h,n}=((i,\ldots,i))_{0\le i\le n}$ are the children of
+$s_{h+1}$, and are cofinal in $G_h$.
+
+We use three earlier results, stating where they enter. Generated
+words have entries equal to parent-chain depths \cite{forests}.
+On these words ordinal addition and $\alpha\mapsto\omega^\alpha$
+have primitive recursive implementations, with inverse Cantor
+decomposition. Generation and paths between ordered generated
+words also have primitive recursive algorithms \cite{hardy}.
+Finally, bounding the entries in the last row of $G_{h+1}$ by one
+means lying strictly below $D_{h+1,2}$ \cite{cuts}. Only the special
+case $h=2$ uses the comparison with Buchholz terms \cite{pair}.
+
+In height $h+1$ write $u=\one$, $P_m=\zero u^m$ for $m\ge0$, and
+\[
+              V_h=\zero\,u\,(2,0,\ldots,0).
+\]
+For an $h$-row word $A$, form $E_m(A)$ by replacing each column $a$
+by $(a,0)$ followed by $m$ copies of $(a+\one,1)$. Write $a+\one$
+for coordinatewise addition in the first $h$ rows. Call $(a,0)$ the
+anchor of the block. Juxtaposition of words denotes concatenation.
+
+\begin{lemma}\label{host}
+The word $V_h$ lies below $D_{h+1,2}$. For all $m,q\ge0$,
+\[
+              V_h[q]=P_{q+1},\qquad
+              P_{m+1}[q]=E_m(D_{h,q}).
+\]
+\end{lemma}
+\begin{proof}
+Begin at $D_{h+1,2}=\zero u v$ with $v=(2,\ldots,2)$. As long as the
+pivot of $v$ is in row $r>0$, with rows numbered from zero, expand
+at one and truncate back to three columns by zero deletions. The new
+last column is the first column of the new copy. It agrees with $v$
+strictly below $r$, and in the remaining coordinates agrees with
+its pivot parent, either $\zero$ or $u$. It decreases lexicographically
+and retains its initial entry two. All coordinates stay in $\{0,1,2\}$.
+There is always a row-zero parent, so this finite procedure reaches
+pivot zero. At that point every higher entry is zero by the depth
+identity, giving $V_h$. The original pivot was positive. From $V_h$
+the row-zero parent is $u$, and the copied singleton never shifts.
+From $P_{m+1}$ the last $u$ has the first column as its parent in
+every row. Each intervening $u$ also has that parent in every row.
+Copy $i$ therefore adds $i$ throughout the first $h$ rows of $P_m$
+and preserves its last row. This gives both formulas.
+\end{proof}
+
+\begin{lemma}\label{simulate}
+If $A\in G_h$ is nonempty, delete the final $m$ markers of $E_m(A)$
+by zero digits and then expand at $q$. The result is $E_m(A[q])$.
+In particular $E_m$ is a strict embedding of $G_h$ with image
+cofinal below $P_{m+1}$.
+\end{lemma}
+\begin{proof}
+Consider the expanded alphabet immediately after the deletions. An
+old row-zero parent of an anchor at depth $d>0$ has depth $d-1$.
+Its markers have depth $d$ and cannot displace it in the
+nearest-smaller search. All intervening old columns have depth at
+least $d$, and so do their markers. At depth zero no parent is
+possible. Higher parent searches for anchors now traverse only
+anchors, and hence coincide with the old searches by induction on
+the row. No anchor has a parent in the new row.
+
+Each marker has its own anchor as direct parent in every old row:
+the intervening markers have equal entries and the anchor is smaller
+by one in every coordinate. Thus, in each row below the pivot, the
+test for lying at or below the pivot parent has the same outcome
+throughout each copied block. The copy increments are exactly those
+of the old anchors. The copied interval begins at an anchor and ends
+immediately before the last anchor. Deletion with no pivot also
+has the stated effect. This proves the simulation, including $q=0$.
+
+Every $A$ is reached from a diagonal, or is such a diagonal. Start
+at the second child formula of Lemma~\ref{host} and simulate that
+history to prove generation. Any strict path between old words
+gives a strict path between their images. The anchors recover the
+old word, and the old order is linear. Cofinality follows because
+the images include all the displayed children of $P_{m+1}$.
+\end{proof}
+
+\section{The order defined by the marker counts}
+For $m\ge1$ let $L_m$ consist of the words
+\[
+     E_{m-1}(A_{m-1})\,E_{m-2}(A_{m-2})\cdots E_0(A_0),
+                   \qquad A_i\in G_h .
+\]
+Allow empty coordinates. Let $L=\bigcup_{m\ge1}L_m$.
+\begin{theorem}\label{product}
+$L_m$ lies below $P_m$ and has type $\lambda_h^m$ in the inherited
+order. The last display is an order isomorphism from the finite
+lexicographic product, with the highest index compared first.
+$L$ is decidable and cofinal below $V_h$, of exact type
+$\lambda_h^\omega$. For $h=2$ this is a suborder of the first
+three-row binary cut, with $\lambda_2=\psi_0(\Omega_\omega)
+=|\Pi^1_1\text{-}\mathsf{CA}_0|$.
+\end{theorem}
+\begin{proof}
+The base case is $G_h$ itself with zero padding. For the induction
+step put $C=E_m(A)$, $A\in G_h$. The successor of $A$ is $A\zero$
+by the native addition formula; it is still in $G_h$ since
+$\lambda_h$ is a limit. Thus $CP_m=E_m(A\zero)$ is generated
+below $P_{m+1}$. For every $B<P_m$, $CB$ is a strict descendant
+of $CP_m$: replay in its suffix a path from $P_m$ to $B$. In a
+nonempty suffix beginning with a zero column all row-zero searches
+stop within the suffix, and all higher searches remain internal by
+their definition. The empty suffix is reached by deletions.
+
+For fixed $A$ these words have the order of their suffixes. If
+$A<A'$, all of them lie strictly below
+$E_m(A\zero)\le E_m(A')$. This proves the product assertion.
+The inclusions $L_m\subset L_{m+1}$ append an empty most significant
+coordinate and are initial-segment inclusions in $L_{m+1}$.
+Every $P_m$ belongs to $L_{m+1}$, being the image under $E_m$ of the
+single zero column. Lemma~\ref{host} proves cofinality at $V_h$.
+
+To recognize $L$, scan the last row. Each zero starts a block.
+All its following ones must be the prescribed translated copies
+of its anchor, and the block lengths minus one must weakly
+decrease. For each length, strip the markers and last row and
+apply the native generation test to the resulting word. This also
+recovers the tuple up to leading empty coordinates.
+\end{proof}
+
+The ambient position of $V_h$ is strictly larger than the displayed
+suborder type. Both $s_{h+1}$ and $V_h$ are rooted and lack the
+column $(1,0,\ldots,0)$, so both positions are epsilon numbers
+by \cite{hardy}. For an epsilon number $\lambda$, the ordinal
+$\lambda^\omega=\omega^{\lambda\cdot\omega}$ is strictly larger
+than its exponent $\lambda\cdot\omega$ and is not itself an
+epsilon number. Theorem~\ref{product} gives the lower bound;
+the epsilon calculation makes it strict.
+
+\section{The rank of a duplicating reduction}
+A call is a pair $(g,A)$ with $g$ a natural number and $A\in G_h$.
+Give it index $\gamma=\lambda_h g+\rho(A)$, where the product
+with $g$ is ordinal multiplication on the right. A state is a finite
+multiset of calls. Define $r(S)$ as the sum of $\omega^\gamma$ over
+its members, in nonincreasing order, counting repetitions.
+
+\begin{theorem}\label{dup}
+There is a primitive recursive order isomorphism from these states,
+ordered by $r$, onto $L$. Replacing one call by any finite collection
+of strictly smaller calls strictly decreases its native code, with
+a primitive recursive path of changed expansions between the codes.
+\end{theorem}
+\begin{proof}
+At each grade $i$, form the native Cantor sum of
+$\omega^{\rho(A)}$ for its calls, in nonincreasing order. This
+produces a coordinate $A_i\in G_h$ since $\lambda_h$ is epsilon.
+Apply Theorem~\ref{product}. Conversely every coordinate below
+$\lambda_h$ has a unique finite Cantor decomposition with exponents
+below $\lambda_h$, giving the native inverse. Indeed for each
+$i$ one has $\omega^{\lambda_h i+\alpha}=\lambda_h^i\omega^\alpha$,
+so the tuple's position in $L$ is exactly $r(S)$. The coefficient
+of the removed exponent decreases, all larger exponents stay fixed,
+and finitely many smaller terms do not affect the comparison.
+The native relative path algorithm of \cite{hardy} produces the path.
+\end{proof}
+
+The qualitative accessibility statement admits a proof for any
+binary predecessor relation $R$. Allow a stack head $a$ to be
+replaced by any finite list of $R$-predecessors of $a$, including
+the empty list. A stack is accessible for this rule exactly when
+each of its entries is $R$-accessible. In one direction, accessibility
+induction on $a$ shows that prepending $a$ preserves accessibility
+of the tail: prepend each member of the replacement list by the
+induction hypothesis, from right to left. Conversely induct on
+accessibility of the stack. Deleting its head gives accessibility
+of the members of the tail; replacing it by a singleton gives
+accessibility of each predecessor of the head. This proves the
+equivalence, including for relations with inaccessible elements.
+
+An independent local rule gives the same ordinal as its tree rank.
+An empty state stops. Otherwise select a least call and choose a
+single digit $n$. If $A$ is nonempty, replace the call by $n+1$
+copies of $(g,A[n])$. If $A$ is empty and $g>0$, replace it by
+$n+1$ copies of $(g-1,D_{h,n})$. Delete $(0,\varnothing)$.
+
+\begin{theorem}\label{rank}
+The tree of all digit runs from $S$ has rank $r(S)$ at its root
+(terminal rank zero).
+\end{theorem}
+\begin{proof}
+Theorem~\ref{dup} gives well-foundedness. Induct on $r(S)$. Write
+$r(S)=R+\omega^\gamma$ with the least call last. At $\gamma=0$
+the unique child state has rank $R$. At a nonempty last word with
+no pivot the child index is the predecessor $\delta$ of $\gamma$
+and does not depend on $n$. The supremum of the child ranks plus
+one is then $\sup_n(R+\omega^\delta(n+1)+1)=R+\omega^{\delta+1}$.
+At a pivot the indices $\gamma_n$ of the replacement increase
+cofinally in $\gamma$ by the native child-rank formula. At a
+positive-grade reset the same assertion follows by cofinality of
+the diagonals in $G_h$. In both limit cases
+$\sup_n(R+\omega^{\gamma_n}(n+1)+1)=R+\omega^\gamma$.
+These are all possibilities.
+\end{proof}
+
+At the first reset the native label is sharp even in the ambient
+order. The singleton state $(1,\varnothing)$ has coordinate at
+grade one equal to the single zero column (the Cantor term for
+$\omega^0$) and empty coordinate at grade zero. Its code is therefore
+$E_1(\zero)=P_1=s_{h+1}$. Its tree rank, its position in $L$,
+and its position in BM4 are all $\lambda_h$. In particular at $h=2$
+the single reset has exactly the ordinary ordinal of
+$\Pi^1_1\text{-}\mathsf{CA}_0$.
+
+\section{The obstruction at all heights}
+Let $G$ be the entire generated order and $\lambda=\ot(G)$. It is
+the supremum of the $\lambda_h$, hence an epsilon number, and the
+comparison theorem of \cite{g} identifies it with $|Z_2|_{\Pi^1_1}$.
+Use calls over $G$ and change the reset diagonal to the seed
+$s_{n+1}$. The same rank proof applies with $\lambda$ in place
+of $\lambda_h$, since the seeds are cofinal.
+\begin{corollary}
+The state consisting of the single call $(1,\varnothing)$ has
+tree rank exactly $\lambda$. No strictly decreasing assignment
+of elements of $G$ to its run histories exists, even without an
+effectiveness requirement.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{rank}'s recurrence gives $\omega^\lambda=\lambda$.
+For any strictly decreasing ordinal assignment to a well-founded
+tree, induction from the leaves bounds each node's tree rank by
+its assigned ordinal. No element of $G$ has position $\lambda$.
+\end{proof}
+
+In fact, over $\mathsf{ACA}_0$, pathlessness from this one unrestricted
+reset is equivalent to simultaneous pathlessness of the changed
+expansion trees of the individual seeds. An infinite native path
+from $s_{n+1}$ lifts by choosing $n$ at the reset and thereafter
+using its digits. After each step the newly produced copies are
+strictly smaller than any unprocessed sibling of the call that
+was reduced. One such copy is therefore selected next. Conversely,
+label each call occurrence in a purported infinite run by its parent
+occurrence. After the reset there are finitely many roots. Each
+occurrence is expanded at most once and has finitely many children.
+Infinitely many steps give an infinite finitely branching forest.
+Arithmetical comprehension and K\"onig's lemma extract an infinite
+line of descent, whose labels and digits are a changed native path
+from the chosen seed. Occurrence names break ties between identical
+calls and do not affect any state or digit. This equivalence uses
+only coded trees and finite transitions.
+
+\section{The deterministic clock}
+For $h\ge1$, define $K_h(x)$ by first choosing digit one at the
+fixed-height reset $(1,\varnothing)$, producing two calls with word
+$D_{h,1}=s_h$. Starting now at time $j=0$, use digit $x+j$ at the
+least call. Count the post-reset transitions until no calls remain.
+This is a partial recursive algorithm specified entirely by column
+operations. The preceding forest argument proves its totality from
+pathlessness of the native tree of $s_h$. In particular the fixed
+standard-height pathlessness result of \cite{forests} proves
+totality for each fixed $h$ in $Z_2$.
+
+Write $T_{s_h}(x)$ for the ordinary first-empty time with digits
+$x+j$ starting at $s_h$. Following the newly produced least copy
+shows, step for step, that $T_{s_h}(x)\le K_h(x)$. Before the first
+empty word, the successive words selected in the call run are
+precisely the successive native words. This comparison is primitive
+recursive on finite traces.
+
+\begin{corollary}
+With the fixed-height running-time bound of \cite{hardy}, the class
+of standard functions admitting a $Z_2$-provably total index equals
+\[
+ \bigl\{x\longmapsto e(x,K_h(x+c)):
+       h\ge1,\ c\in\mathbb N,\ e\text{ elementary recursive}\bigr\}.
+\]
+Assuming the native diagonal domination theorem of \cite{clock},
+$x\mapsto K_{x+1}(2)$ eventually strictly dominates every member of
+this class. It is provably total in $Z_2$ augmented by simultaneous
+seed pathlessness.
+\end{corollary}
+\begin{proof}
+For the upper inclusion use fixed-height totality and closure under
+composition. For the reverse inclusion take a provably total counter
+machine computing the given function. The running-time bound gives
+standard $h,c$ and time at most $1+T_{s_h}(x+c)$, with a finite
+table allowed for exceptional inputs if the bound holds eventually.
+Bounded simulation of a fixed counter machine for $1+t$ steps is
+elementary in $(x,t)$: each register grows by at most one per step
+and a bounded trace can be coded by elementary exponentiation.
+Use $t=K_h(x+c)$. For the diagonal, apply the domination of
+$y\mapsto T_{s_y}(2)$ to $y\mapsto f(y\mathbin{\dot-}1)$ and use
+the step comparison at $y=x+1$. Here $\dot-$ denotes truncated
+subtraction. The same forest argument gives uniform totality under
+the stated pathlessness assumption.
+\end{proof}
+
+There is also a fragment separation for these particular call clocks.
+Write $T_n=\Pi^1_n\text{-}\mathsf{CA}_0$ and let $\mathsf{Tr}_1$
+be the true universal numerical sentences in primitive recursive
+notation. For every $n\ge1$ there are standard $h\ge1$ and $m>n$
+such that $T_m$ proves totality of the displayed algorithm for $K_h$
+and $K_h$ has no $T_n$-provably total index. Indeed choose $h$ by
+the fixed-height separation of \cite{forests}: $T_n+\mathsf{Tr}_1$
+does not prove totality of the native first-empty clock $T_{s_h}$.
+If an index for $K_h$ were provably total in $T_n$, the assertion
+that its finite halting transcripts give a bound on native empty
+time would be true universal, by the lineage bound. This would
+prove totality of $T_{s_h}$ in $T_n+\mathsf{Tr}_1$. Conversely the
+fixed-height $Z_2$ proof of totality for $K_h$ uses finitely many
+comprehension instances, all available up to equivalence in some
+$T_m$. This argument does not bound $m$ by $n+1$.
+
+This obstruction uses the full freedom to reset to arbitrarily high
+seeds. At fixed height a single additional binary row suffices.
+The construction supplies descent for a proof reduction once its
+calls have the stated decrease property. Deriving that property
+from arbitrary higher-comprehension inferences, or identifying the
+whole first three-row binary cut with the ordinal of a particular
+stronger theory, requires a further argument.
+
+\begin{thebibliography}{9}
+\bibitem{g} A. P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source, revision fd800ec}.
+\bibitem{forests} \emph{Parent forests for Bashicu expansion},
+companion note, theorem on depth and generated arrays.
+\bibitem{hardy} \emph{Cantor normal forms and Hardy descent on the
+generated Bashicu matrices}, companion note, sections on bounded
+recognition and native ordinal operations.
+\bibitem{cuts} \emph{Entry bounds and inductive stages in the
+Bashicu matrix order}, companion note, Theorem 1.1.
+\bibitem{clock} \emph{A diagonal Bashicu clock and the functions
+of comprehension fragments}, companion note, section on
+diagonal domination.
+\bibitem{pair} \emph{The two-row segment of BM4 and the first
+impredicative comprehension fragment}, companion note, section 1;
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{pair-sequence comparison sources}.
+\end{thebibliography}
+\end{document}

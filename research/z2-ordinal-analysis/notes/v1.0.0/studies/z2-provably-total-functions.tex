@@ -1,0 +1,255 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\KB}{\operatorname{KB}}
+\newcommand{\pr}{\operatorname{pr}}
+\title{Descent recursion and the provably total functions of full second-order arithmetic}
+\author{}\date{}
+\begin{document}
+\begin{abstract}
+For the finite-matrix blocks $B_\ell$ we characterize the numerical
+functions with a $\mathsf Z_2$-provably total index. They are exactly
+the functions obtained by stopping a primitive recursive sequence at
+its first failure to descend in one fixed block and taking a primitive
+recursive output. We give a second characterization for a specified
+machine index, with a primitive recursive arithmetic certificate.
+The source proof enters through a ranking of its machine's live
+computation prefixes. The converse uses well-ordering of a single
+block. A numerical family obtained by diagonalizing the clocked
+programs is cofinal under eventual domination.
+\end{abstract}
+\maketitle
+\section{The computational class}
+Use a deterministic numerical register machine, with primitive recursive
+bounded simulation and an absorbing halt state. Write $L_e(n,t)$ when
+machine $e$ on input $n$ is still running after $t$ steps, including
+$t=0$. Let $\Tot(e)$ be $\forall n\,\exists t\,\neg L_e(n,t)$.
+An extensional function is provably total if some index for it has
+provable totality. A claim about a prescribed index keeps that index
+fixed.
+
+Use the blocks $B_\ell=\KB(Q_\ell)$, $\ell\ge1$, of the finite-matrix
+order, with short description in Section~2. Write $u\prec_\ell v$
+when both are valid nodes and $u$ precedes $v$. The empty word is
+a valid node. Replace any invalid output of a numerical label program
+by the empty word, a primitive recursive operation.
+
+Independently of any derivability test, choose $\ell$ and two primitive
+recursive programs $g,h$ of two arguments. With the validity convention
+on $g$, set
+\[
+ t_g(n)=\mu t\,\neg\bigl(g(n,t+1)\prec_\ell g(n,t)\bigr),
+ \qquad f_{\ell,g,h}(n)=h(n,t_g(n)).
+\]
+In particular $g$ need not come with a proof that its values decrease.
+The machine checks the comparator on each successive pair.
+
+\begin{theorem}\label{main}
+The $\Z$-provably total numerical functions are exactly the
+$f_{\ell,g,h}$. Moreover, for each given index $e$ the following
+conditions are equivalent:
+\begin{enumerate}
+\item $\Z\vdash\Tot(e)$.
+\item For some fixed $\ell$ and some primitive recursive valid label
+program $g$, primitive recursive arithmetic proves
+\[
+ \forall n,t\,[L_e(n,t)\ \longrightarrow\
+                        g(n,t+1)\prec_\ell g(n,t)] .                 \tag{1}
+\]
+\end{enumerate}
+In the forward direction $t_g(n)$ can be taken to be the first halting
+time of the original machine. One block suffices for every input.
+\end{theorem}
+Class membership in the first assertion refers to equality of
+functions in the standard model; it does not require that an arbitrary
+extensionally equivalent index have a totality proof.
+
+\section{The two facts about finite matrices}
+Here are the definitions and the proof dependencies from Sections~2--3
+of the companion manuscript \cite{matrix}. Words have primitive
+recursive codes $c(v)$ with $c(\varnothing)=0$, $|v|\le c(v)$ and
+$c(v^-)<c(v)$ for a nonempty word with parent $v^-$. Sibling digits
+are compared numerically; a proper extension precedes its prefix in
+the Kleene--Brouwer order.
+
+The finite trial $P_\ell(s,v)$ checks the first $|s|=|v|$ places in
+a numerical input and a stream of proposed answers. The fixed finite
+formula list consists of the well-formed codes below $\ell$ and their
+subformulas. Answers give matrix rows, truth bits at numerical and row
+assignments, named witnesses for true existentials and false universals,
+and rows for comprehension and for the graph of the numerical input.
+Boolean equations are local. Quantified equations have numerical
+challengers; quantification over sets ranges over row indices. A
+test of index below the current length is enforced when all of its
+requested digits are present.
+
+A node of $Q_\ell$ is an input word $s$ carrying at each place a pair
+of naturals. Place $c(v)<|s|$ is active if
+$P_\ell(s\upharpoonright |v|,v)$. At active nonroot places the pair
+must be lexicographically smaller than the parent's pair. This is a
+primitive recursive test. Slot $c(v)$ depends for its activity only
+on input already present when that slot is appended.
+
+\begin{lemma}\label{facts}
+(i) For every fixed $\ell$, $\Z\vdash\operatorname{WO}(B_\ell)$.
+
+(ii) Let $H_j$ be the timed tree for machine $j$: a nonempty word
+of pairs $(b_i,d_i)$ is legal if $j$ accepts every successive
+projected prefix $(b_0,\ldots,b_i)$ within its recorded time $d_i$.
+The empty word is legal. From a source proof of the pathlessness of
+$H_j$ in the companion's graph form $N^*(j)$ one obtains a fixed
+$\ell$ and a primitive recursive map $E$ such that $\PRA$ proves
+that $E$ maps legal nodes to $Q_\ell$ and immediate legal extensions
+to proper extensions.
+\end{lemma}
+\begin{proof}[Explanation of the dependencies]
+For (i), a descending sequence in the block yields a path through
+$Q_\ell$ by arithmetic comprehension of the stabilized prefixes.
+For its input stream, $\Z$ constructs a complete trial for this fixed
+formula list: form by comprehension the set of finite answer strings
+realizable by temporary rows, using full evaluation of just the finitely
+many formulas. At an existential or comprehension demand insert the
+required real at a fresh row. No free row previously inspected is
+changed. Every realizable prefix extends; iterating least feasible
+next digit gives the trial. On its successive prefixes the active-slot
+pairs would descend in $\mathbb N^2$ with lexicographic order.
+
+Part (ii) is the certified-tree part of the companion's bounded
+interrogation lemma and counterrank theorem. Recall the calculation:
+replay the finite sequent proof against a trial, following a false
+premise or tracing a failed duality or substitution equation to a
+proper subformula. At the pathlessness conclusion a named missing
+input digit or a named forbidden prefix is tested against the supplied
+word. Induction challenges read their finite interval in one batch;
+comprehension challenges use the prescribed row. The fixed proof
+bounds the number $b$ of sequential requests. A legal pair of prefixes
+cannot supply them all, since the last request makes the violated
+equation an enforced finite test. If $q$ requests have been supplied
+at length $m$ and the next requires length $M>m$, the pair
+$(b-q,M-m)$ strictly decreases on legal one-digit extension.
+Install these pairs at active slots, using each slot's own original
+prefix; later digits preserve earlier slots. This gives $E$ with the
+stated finite-data verification. These are the precise imported lemmas.
+No identification of the overall order type, uniform realizability for
+variable $\ell$, cut-free reader, or impredicative normalization theorem
+is needed in what follows.
+\end{proof}
+
+\section{The live computation tree}
+Fix $e$. On a nonempty word $(n,0,\ldots,0)$ of length $k$, accept
+exactly when $L_e(n,k-1)$; reject words of other shape. This primitive
+recursive test has a fixed register implementation $j_e$ with a
+primitive recursive time bound on each word. One may compile bounded
+simulation by primitive recursion along with its runtime, adding the
+costs of consecutive subcalls and of the loop controls. In particular
+the times used to decorate accepted prefixes require no unbounded
+search. Write $H=H_{j_e}$.
+
+In elementary arithmetic with arithmetic comprehension,
+$\Tot(e)$ implies $N^*(j_e)$. A path projects to a first digit $n$
+and accepting prefixes of each positive length, hence to $L_e(n,t)$
+for every $t$. In the graph form, a counterexample row with no empty
+section yields a path by taking its least entry in each section: every
+finite selected prefix must be in $H$, since otherwise it is a named
+forbidden prefix. Both arguments are available in $\Z$. Consequently
+a proof of $\Tot(e)$ supplies the hypothesis of Lemma~\ref{facts}(ii).
+
+For input $n$ and clock $t$, let $m(n,t)$ be the number of live tests
+among $L_e(n,0),\ldots,L_e(n,t-1)$. They form an initial interval.
+Form the word $s(n,t)$ of length $m(n,t)$, empty at length zero and
+otherwise with projection $(n,0,\ldots,0)$. At each place attach the
+fixed time bound for the test of its projected prefix. Bounded induction
+in $\PRA$ verifies that all these nodes are legal. On a live step the
+node extends by one digit; on a halted step it stays unchanged. This
+also covers an initially halted program. Define $g(n,t)=E(s(n,t))$.
+By the extension orientation of $\KB$ we obtain (1), and on a halted
+step equality. Thus the first failure occurs exactly at the first
+halting time. For $h$ use the output register after bounded simulation
+for $t$ steps, with any default before halting. This proves extraction
+of the function and the forward index assertion of Theorem~\ref{main}.
+
+Conversely, if the search defining $t_g(n)$ never stopped, arithmetic
+comprehension in $\Z$ would give a descending sequence in $B_\ell$.
+Lemma~\ref{facts}(i) proves totality of this search, uniformly in $n$
+for the chosen block. Composition with $h$ gives a provably total
+index. Given (1), the first failure of descent proves
+$\neg L_e(n,t_g(n))$ in $\Z$, so the prescribed index itself is
+provably total. This finishes the proof.
+
+\section{Arithmetic consequences and numerical growth}
+Let $S$ be $\PRA$ with the numerical axioms
+\[
+     \forall n\,\exists t\,
+        \neg\bigl(g(n,t+1)\prec_\ell g(n,t)\bigr)
+\]
+for all primitive recursive valid-label programs (using the validity
+convention) and all fixed positive $\ell$. Then $S$ and $\Z$ have
+the same arithmetic $\Pi^0_2$ theorems. Indeed each new axiom is
+provable in $\Z$. In the other direction, for $\forall n\exists y\,
+R(n,y)$ with primitive recursive $R$, apply (1) to the machine
+searching the least such $y$. In $S$ its label axiom gives a failure
+of descent, which (1) turns into a halting computation. Bounded
+verification gives the required witness. Tuples and bounded arithmetic
+matrices give the usual $\Pi^0_2$ normal forms.
+
+Use a fixed effective enumeration of the two-argument primitive
+recursive programs, with malformed codes interpreted as zero.
+The universal interpreter need not be primitive recursive. Arithmetic
+proves it total by induction on program syntax: at primitive recursion
+use number induction to concatenate the computations of the previously
+constructed subprograms. Define, for $\ell\ge1$,
+\[
+ D_\ell(m)=1+\max\{f_{k,g_i,h_j}(a):
+             1\le k\le\ell,\quad i,j,a\le m\},
+\]
+where $g_i$ is sanitized in the block being used. These functions use
+only the comparator and numerical programs. For each fixed $\ell$,
+$\Z$ proves totality of $D_\ell$. For each $k\le\ell$, the
+interpreter gives an arithmetically definable sequence for every
+program and every input, so fixed-block well-ordering proves termination
+uniformly even in $i,j$. Number induction collects the finite list
+of computations needed for the maximum.
+
+Every function represented through block $\ell$ or earlier is
+eventually strictly dominated by $D_\ell$, by taking $m$ at least
+its two program indices and using $a=m$. In particular $D_\ell$ is
+provably total but has no representation using any of the first
+$\ell$ blocks. The diagonal $m\mapsto D_{m+1}(m)$ is recursive and
+eventually strictly dominates every $\Z$-provably total function.
+It has no $\Z$-provably total index.
+
+Equivalently, the provably total functions are exactly those computable
+by some deterministic program whose running time is eventually at
+most $D_\ell(n)$ for some fixed $\ell$. Forward, use the live-tree
+construction with $h(n,t)=t$ for the first halting time. Conversely,
+clock the program by $D_\ell(n)$ and use any default on timeout. The
+clocked index is provably total. A finite table corrects the finitely
+many early outputs, giving extensional equality. This converse makes
+no assertion of provable totality for the original, unclocked index.
+
+The classification uses the recursive presentation and its finite-matrix
+lemmas. Comparison with a Wainer hierarchy is a separate question
+\cite{bw}. The Lean companion \texttt{Z2TotalClocks.lean} verifies
+legality of the live histories from the local extension property,
+the equality of the first stopping times from an extension-decreasing
+embedding, and termination of the clock for any well-founded label
+relation. The finite-matrix inputs, the transformation of proof codes,
+and the arithmetic conservation and growth arguments are on paper.
+\begin{thebibliography}{9}
+\bibitem{matrix} \emph{A finite-matrix ordinal analysis of full
+second-order arithmetic}, companion research manuscript, Sections 2--3,
+realizable-record lemma, bounded-interrogation lemma and counterrank
+theorem (December 2026).
+\bibitem{bw} W.~Buchholz and S.~S.~Wainer,
+\href{https://epub.ub.uni-muenchen.de/3843/1/3843.pdf}{Provably computable
+functions and the fast growing hierarchy}, in \emph{Logic and
+Combinatorics}, 1987.
+\end{thebibliography}
+\end{document}

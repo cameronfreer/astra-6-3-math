@@ -1,0 +1,99 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\rd}{\operatorname{read}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PRA}{\mathsf{PRA}}
+\title{Numerical predicate names in a Bashicu reduction of second-order proofs}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+The finite witness bound for the Bashicu compiler survives an interpretation in which both sorts are natural numbers and membership is empty. For a predicate declaration we compute the least column at which its family can be installed in a vacant slot. A separate finite test decides conversion of declarations, including under impredicative binders. We also extract bounded truth tests and counterexamples from the coverage estimates for arithmetic leaves. The results isolate several operations needed to verify the reduction in primitive recursive arithmetic.
+\end{abstract}
+\maketitle
+\section{The witness theorem with numerical names}
+Let $A$ interpret both sorts by $\NN$, number operations by their usual values, and $n\in X$ by false. Column $i$ issues name $i+1$; name zero is reserved for an external argument. Already the comprehension instance $\exists X\,\forall n\,(n\in X\leftrightarrow\top)$ fails in $A$.
+
+We use Goucher's two-sorted Hilbert calculus, typed heap and native Bashicu expansions at revision \texttt{fd800ec} \cite{g}, and the proof budgets and digit schedule of the companion papers \cite{reflection}. For a bounded arithmetic matrix $a(w,n)$, write $R_a(y,x)$ for the comparison with an edge from $x=(n+j)^2+n$ to $y=(n+j+1)^2+n$ exactly when $a(w,n)$ fails for all $w\le j$. The pair $(n,j)$ is recoverable from $x$. Let $d$ be an annotated Hilbert proof of the set minimum principle for $R_a$. Write $h(a,d,n)$ for the computed height of the two-column initial matrix. At step $j$ use the fixed digit of \cite{reflection}, independent of $a,d,n$. Write $H(h,t)$ if the first $t$ expansions from this seed all change the matrix.
+\begin{theorem}\label{witness}
+For all $a,d,n,t$, if $H(h(a,d,n),t+1)$ fails, then $\exists w\le t\,a(w,n)$. The typed reduction giving this assertion can be carried out with $A$ as its address structure.
+\end{theorem}
+\begin{proof}
+For an arithmetic theory leaf the specialized compiler needs the truth in $A$ of an arithmetic axiom instance. The arithmetic syntax test excludes induction in its set form, comprehension and extensionality. Each remaining axiom is a law of $0,S,+,\cdot$ on $\NN$. For the other axioms use the induction and comprehension code and the syntactic set-equality translation. Predicate names in calls, returns and allocations now range over $\NN$. The proof-budget bounds, placement lemmas and schedule simulation specialize to these handlers. If all trials through $t$ fail, the $t+1$ consecutive edges of $R_a$ give a history of $t+1$ changed expansions, as required. The specialized declarations and the altered allocation proof are kernel checked.
+\end{proof}
+
+\newpage
+\section{Conversion of declarations}
+A declaration consists of a finite formula $\varphi(n,\vec u)$ with a distinguished numeric argument and a valuation of its finitely many other free variables. Its family is a pair consisting of a grade and the function $n\mapsto\rd(\varphi,n,\vec u)$. The compiler's read type is a tree. Its constructors are bottom, membership, sorted equality, continuation, procedure and sorted universal binder. The binder stores a function defined on the entire carrier. Atom labels retain their arguments, including the address at a membership atom.
+
+Reify such a tree by replacing binder functions by finite syntax with a bound variable. The numeric expressions at atoms use variables, literals, addition and multiplication. This syntax also represents all address arguments in $A$. Reification commutes with valuation: on passing a binder, lift each old variable index and assign index zero to the new argument. Induction on terms gives the substitution equation. Induction on formulas then identifies the interpretation of the reified tree with the compiler's read at each valuation, including both quantifier sorts.
+
+\begin{lemma}\label{poly}
+For natural-coefficient expressions $p(x,\vec y),q(x,\vec y)$ put $b(\vec y)=2+p(1,\vec y)+q(1,\vec y)$. At each $\vec y$,
+\[
+ p(b(\vec y),\vec y)=q(b(\vec y),\vec y)
+ \quad\Longleftrightarrow\quad \forall x\ p(x,\vec y)=q(x,\vec y).
+\]
+\end{lemma}
+\begin{proof}
+Fix $\vec y$. Each coefficient of either polynomial in $x$ is smaller than $b$, since its coefficient sum is its value at one. Equality at $b$ gives equality of the constant coefficients by reduction modulo $b$. Cancel these coefficients and divide by $b$ to repeat on the tails. A zero tail has only zero coefficients. This proves equality at every $x$ even if the coefficient lists carry different numbers of trailing zeros. Substitution gives the reverse implication.
+\end{proof}
+\begin{theorem}\label{conversion}
+Extensional equality of the typed families denoted by two declarations over $A$ is primitive recursively decidable on finite representations.
+\end{theorem}
+\begin{proof}
+Compare corresponding constructors, including their sort markers. At matching atoms eliminate the variables of each operand comparison by Lemma~\ref{poly} and evaluate the ground expressions. At matching binders recurse with a new common variable. A mismatch of constructors or binder sorts distinguishes the resulting observed trees. Conversely equality of the observed trees restores equality of typed tags: recover the tags of the children, and use function extensionality at a binder. A common numeral argument then restores equality of families, including the grade. This is equality of the stored syntax as interpreted at all arguments. For example, $n+n$ and $2n$ in the same operand agree; two distinct membership atoms can have different types even though both are false in $A$.
+
+For the recursion bound, if $L$ measures the two expression trees, one substitution produces at most $c(L+1)^2$ nodes for an absolute constant $c$ (literals can be measured with unary length). Iterate this bound for the number of variables. Ground evaluation is bounded by repeated squaring starting above the largest literal and two. Reifying a connective duplicates each immediate subtree only a bounded number of times. These bounds give primitive recursion on ordinary finite-tree codes.
+\end{proof}
+
+\newpage
+\section{The least allocation column}
+For a declaration $s$ put the distinguished number argument and every quantified variable equal to zero when traversing its formula. At a membership atom retain the set operand. At a set equality retain both operands. Ignore all number operands. Let $m(s)$ be the maximum retained address, with maximum zero for the empty list. Write $F_s$ for its typed family.
+\begin{theorem}\label{alloc}
+At a physical column $i$ of a declaration directory $D$, a compiler record for $F_s$ satisfying the source and predecessor checks exists if and only if
+\[
+                       D(i)\text{ is vacant}\quad\text{and}\quad m(s)\le i.
+\]
+When these tests pass, a witnessing record is obtained by replacing every captured set address above $m(s)$ by zero in $s$.
+\end{theorem}
+\begin{proof}
+The read type has a semantic observation taking the maximum over both sons of a procedure, passing through continuations, and evaluating each binder at zero. At atoms it takes the set operands just specified. Induction on the formula proves that this observation, applied at number argument zero, gives $m(s)$. Thus $m(s)$ is invariant under extensional family equality.
+
+All set terms in this signature are variables. If all captured set addresses are at most $k$, the zero traversal encounters only addresses at most $k$. Conversely suppose $m(s)\le k$. Compare the two reads before and after setting captured addresses above $k$ to zero. At a binder, push zero in the traversal and push the \emph{same arbitrary value} in both reads. Keep agreement on all number variables and on the set variables whose traversal values are at most $k$. At an atom each set operand is covered by the maximum bound and hence agrees. Induction gives equal types for all choices of binder arguments. It also applies at every distinguished numeral argument. This proves that trimming preserves the family.
+
+The predecessor test says that a captured address $j+1$ must satisfy $j<i$, equivalently $j+1\le i$. Zero fits every column. Necessity follows by applying the bound to the installed representative and using invariance. For sufficiency trim at $m(s)$; vacancy and the preceding inequality give the fields of the actual \texttt{SourceAt} record. The specialized compiler uses this constructor in its fresh-predicate transition.
+\end{proof}
+
+For example, take a declaration with captured set names $Y=5$ and $Z=90$ and body $\forall X\,(n\in X\to n\in Y)$. A traversal encounters $0$ and $5$. The least admissible column is therefore $5$ if it is vacant. The unused parameter $Z$ accounts for the discrepancy with the maximum of the supplied environment. No equivalent declaration can lower the bound to $4$, since the semantic observation itself returns $5$.
+
+At a native block copy the same finite representation is closed under transport. If $b$ is one plus the parent column and $w$ the copied block length, interchange $[b,b+w)$ and $[b+w,b+2w)$ in the captured set parameters and fix all other addresses. Numbers and the formula are unchanged. In $A$ every name has itself as its unique index, so this arithmetic transposition equals the compiler's original copy permutation on its entire carrier. Applying it twice restores the literal declaration. Consequently it preserves and reflects conversion of families, including after duplication into separate records. The installation test on a moved record uses its recomputed maximum.
+
+\newpage
+\section{Bounded decisions at arithmetic leaves}
+For a reified tree $u$ let $\operatorname{Cov}(L,x,u)$ denote the compiler's coverage condition. At a binder, it gives coverage of each child whose input is at most $x$, and says that every false child has input at most $L$ and is itself covered. At a binary node it requires coverage on both children. The carrier $A$ makes the compiler's bound for either sort the ordinary numeric bound. Say that $u$ is uniformly covered from $x$ by $p$ when $\operatorname{Cov}(p(z),z,u)$ holds at every $z\ge x$.
+
+\begin{theorem}\label{truth}
+For a uniformly covered tree there is a finite Boolean test for its truth in $A$. At a false universal binder the same test finds a counterexample at most $p(x)$. For the official guarded arithmetic syntax the cost polynomial of the formula supplies $p$ whenever the input environment fits $x$.
+\end{theorem}
+\begin{proof}
+At atomic equality compare the operands, and return false for bottom and membership. At a continuation use negation; at a procedure use implication. At a binder test all arguments $j\le p(x)$ with new budget $\max(x,j)$. For $z\ge\max(x,j)$ the old coverage at $z$ applies to its $j$th child. This is precisely the uniform hypothesis for recursion. If any argument falsifies the universal, coverage at $x$ puts it in the tested interval, where induction detects it. In the false case an increasing bounded scan returns the first such argument. For a guarded formula in an environment bounded by $x$, all larger $z$ bound the same environment. The companion coverage lemma applied at $(z,z)$ supplies the claimed polynomial bound at every $z$. Transfer along the reification equation gives the result for its actual compiler read.
+\end{proof}
+With primitive recursive $p$, the recursion has a primitive recursive bound on finite syntax. For instance, bound all budgets at depth $i+1$ by the maximum of $b_i$ and all $p(j)$ for $j\le b_i$, starting with $b_0=x$. Depth is bounded by the size of the reified tree. The finite-tree bound also bounds the number of tests.
+
+\smallskip
+\noindent\textit{Verification and scope.}
+The accompanying audit follows types and available bodies of the specialized witness theorem in Lean 4.33.0. Among 6,781 reachable constants it finds the numerical arithmetic-axiom lemma, the installer of Theorem~\ref{alloc}, and classical choice. It finds neither \texttt{fullModel} nor \texttt{fullModel\_models}. The separate proof producing a minimum-principle template uses completeness; Theorem~\ref{witness} takes the annotated minimum proof as input.
+
+The bounded tests are certified replacements for specific decisions. The typed executor still passes functional closures, proof arguments and existential source certificates. To infer uniform arithmetic reflection over $\PRA$ from diagonal termination one still needs a finite interpreter, an invariant maintained under copying and calls, and a $\PRA$ proof of the uniform finite-witness implication. Theorem~\ref{alloc} computes a column bound within one execution. Identifying the ordinal operation of the next projective comprehension stage is a separate question.
+\begin{thebibliography}{2}
+\bibitem{g} A.~P. Goucher, \emph{The proof-theoretic ordinal of full second-order arithmetic and the Bashicu matrix system}, \href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Lean sources, revision fd800ec}.
+\bibitem{reflection} \emph{Finite matrix heights and numerical reflection for second-order arithmetic}, and preceding companion papers and Lean files, in the accompanying research archive.
+\end{thebibliography}
+\end{document}

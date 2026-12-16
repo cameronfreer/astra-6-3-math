@@ -1,0 +1,335 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ot}{\operatorname{otp}}
+\newcommand{\Tr}{\operatorname{Trans}}
+\newcommand{\Om}{\Omega}
+\setlength{\emergencystretch}{2em}
+\title[The two-row segment]{The two-row segment of BM4 and the first impredicative comprehension fragment}
+\author{}\date{Research note, December 2026}
+\begin{document}
+\begin{abstract}
+We compare Goucher's normalized BM4 expansion with the pair-sequence
+operation in Naruyoko's bijectivity theorem. On the nonempty generated
+two-row segment the changed edges agree after shifting the index by
+one. The pair-sequence translation therefore gives the exact
+positions of the children of the three-row seed and identifies the
+seed itself with the ordinal of $\Pi^1_1$ comprehension. We calculate
+the position of the matrix $(0,0)(1,1)(2,1)$ in Buchholz's original
+collapse convention. It is the least positive fixed point of the
+substitution operation for arithmetical comprehension studied in the
+companion paper.
+Each immediate child realizes the corresponding finite iterate of
+that operation. A generated three-row example exhibits the first
+row at which the uniform-copy argument can fail.
+\end{abstract}
+\maketitle
+\section{Two expansion conventions}
+Use the generated order of \cite{bm}, with normalized arrays, empty
+matrix included, and $M<N$ meaning that changed expansion steps lead
+from $N$ to $M$. Let $s_h=(0^h,1^h)$, where the two entries are
+columns. Use the strict segment below $s_3$. Its first expansion at
+index $q$ gives, after zero padding to two rows,
+\[
+ d_q=((0,0),(1,1),\ldots,(q,q)).
+\]
+All later moves preserve the height bound. The first-edge argument
+and the height comparison of \cite{bm} identify this segment with
+the full generated height-at-most-two part in the global well-order;
+the direct description by descendants of $s_3$ suffices here.
+Padding restores only trailing zero rows. In particular the
+normalized singleton with no rows pads to the one-column word $(0,0)$.
+
+On pair words use the positive-index operation $\operatorname{oper}$
+in \cite{ps}. Its countable standard words $CT_{\rm PS}$ are exactly
+the positive-index descendants, allowing zero steps, of the $d_q$
+(\texttt{ctps\_iff\_leExpPS}). The order on them is lexicographic,
+with proper prefixes first, and its non-strict relation equals
+reflexive positive-index reachability
+(\texttt{lePS\_iff\_leExpPS}). The word of length one is stationary.
+
+\begin{lemma}\label{move}
+Let $M$ be a pair word of length at least two starting with $(0,0)$
+and satisfying $a_j=0\Rightarrow b_j=0$ in every column
+$(a_j,b_j)$. Padded BM4 expansion at index $q$ is
+$\operatorname{oper}(M,q+1)$ for every $q$. These hypotheses are
+preserved as long as the result is nonempty.
+\end{lemma}
+\begin{proof}
+The first-row parent of $t$ is the nearest earlier index with
+smaller $a$; the second-row parent is the nearest such first-row
+ancestor with smaller $b$. These two descriptions follow directly
+from \texttt{parent} in the BM4 reference and \texttt{nextrel0},
+\texttt{nextrel1} in the pair-sequence definition. Every index
+with $a>0$ has a first-row parent, since the word starts at zero.
+Its ancestor chain terminates at an index with $a=0$ and hence $b=0$.
+Thus a positive last $b$ always has a second-row parent; if only
+the last $a$ is positive the pivot is in the first row. For a last
+zero column both rules delete it.
+
+Suppose $p$ is a strict first-row ancestor of $t$. Then $a_j>a_p$
+for every $p<j<t$. For a direct parent all intervening entries are
+at least $a_t>a_p$. Concatenating the intervals along the parent
+chain proves the general case. Every such $j$ also has $p$ as a
+first-row ancestor: its parent chain cannot jump past the eligible
+index $p$ while its value exceeds $a_p$. For a second-row pivot its
+parent $p$ is such an ancestor of the last column $t$. Thus every
+first-row position in $[p,t)$ is marked for increment, including
+$p$ by definition. Copy number $i$ adds $i(a_t-a_p)$ throughout
+that row. The second row is unchanged. At a first-row pivot both
+rows are unchanged in the copies. The good prefix, copied interval
+and all new entries agree, and both sides make $q+1$ copies.
+At least one copy remains, the first being unchanged. Copying and
+nonnegative increments to the first row preserve the zero condition.
+Trimming and repadding leaves all entries and both parent tests
+unchanged.
+\end{proof}
+
+\begin{theorem}\label{seg}
+Padding identifies the nonempty strict segment below $s_3$ with
+$CT_{\rm PS}$ as an ordered set. For a nonempty matrix $M$ in it,
+the order type strictly below $M$ in BM4 is
+\[
+                 1+o(\Tr(\operatorname{pad} M)),
+\]
+where $o$ is the Buchholz evaluation on standard terms.
+Consequently $s_3$ has position $\psi_0(\Omega_\omega)$ and, for
+$q\ge1$, $d_q$ has position $\psi_0(\Omega_q)$.
+\end{theorem}
+\begin{proof}
+Both systems start the segment at the same family of diagonals. Apply
+Lemma~\ref{move} to each step until reaching the singleton. The
+singleton can stay put on the pair side and can step only to the
+empty array on the BM4 side. Removing stationary steps gives the
+same comparisons between distinct nonempty words, in both directions.
+Every nonempty generated word reaches the singleton by repeated
+index-zero deletions. The empty matrix is one new least element.
+
+Apply \texttt{trans\_bijOn} and \texttt{trans\_order\_iso} of
+\cite{ps}. Their target is precisely the standard Buchholz terms
+strictly below $D_0D_\omega0$. Buchholz's order theorem identifies
+their type with $\psi_0(\Omega_\omega)$ \cite[Sec.~2]{buch}.
+This ordinal is infinite and absorbs the extra least point on the
+left. For $q>0$ the source lemma \texttt{Trans\_diagSeq\_zero} gives
+$\Tr(d_q)=D_0D_q0$. Its value is infinite, and hence also absorbs
+the left summand. At $q=0$ the exact rank formula gives $1$.
+\end{proof}
+
+The classical analysis gives
+$|\Pi^1_1\text{-}\mathsf{CA}_0|=\psi_0(\Omega_\omega)$ in this
+convention \cite{buch,rathjen}. Thus, writing $a_1$ for the
+matrix at the position of this fragment, $a_1=s_3$.
+The identification of the pair system with this ordinal predates
+this note. The contribution of Theorem~\ref{seg} is the comparison
+of the precise operations, including the ranks of the nonempty
+terms in the normalized presentation. The fragment here has set
+induction; strengthening the induction axioms changes the
+calibration problem.
+
+\section{A fixed point at three columns}
+We give some details of the collapse calculation to specify which
+epsilon function occurs. Write $\Omega=\omega_1$ and
+$\zeta=\min\{\gamma>0:\varepsilon_\gamma=\gamma\}$. Define
+$e_0=0$, $e_{m+1}=\varepsilon_m$ for finite $m$, and
+$e_q=\varepsilon_q$ for infinite $q$. Thus $e_q>q$ for
+$0<q<\zeta$, the positive $e_q$ are epsilon numbers, and $e_{q+1}$
+is the first epsilon number above $e_q$. Products $\Omega q$
+in this section mean ordinal multiplication.
+
+\begin{lemma}\label{strip}
+In Buchholz's 1986 convention, for $q<\zeta$ and $r<\Omega$,
+\[
+ \psi_0(\Omega q+r)=\min\{e_{q+1},\,\omega^{e_q+r}\}.
+\]
+Moreover $\psi_1(\Omega)=\Omega^2$ and $\psi_0(\Omega^2)=\zeta$.
+\end{lemma}
+\begin{proof}
+Use the characterization (C1)--(C3) of $C_\nu(\alpha)$ in
+\cite[Sec.~1]{buch}: start with all ordinals below $\Omega_\nu$
+($\Omega_0=1$), close under sums and $\psi_\mu(\xi)$ at available
+arguments $\xi<\alpha$. The first omitted ordinal is
+$\psi_\nu(\alpha)$. These functions are nondecreasing, their values
+are additively principal, and
+$\Omega_\nu\le\psi_\nu(\alpha)<\Omega_{\nu+1}$ for finite $\nu$.
+For $\eta\le\Omega$, $C_1(\eta)$ already contains every countable
+ordinal. The only new generators in $[\Omega,\Omega_2)$ are supplied
+by $\psi_1(\xi)$ for $\xi<\eta$ and addition to these and the countable
+ordinals; larger generators cannot be reduced by addition.
+Induction gives $\psi_1(\eta)=\Omega\omega^\eta$.
+Indeed before the first uncountable generator the first omission is
+$\Omega$, and thereafter finite sums of the available
+$\Omega\omega^\xi$ represent exactly the uncountable multiples
+with positive coefficient below $\omega^\eta$, together with all
+countable tails. This includes the limit case $\eta=\Omega$.
+
+For the upper bound use induction on $\Omega q+r$. Put
+$K=\min(e_{q+1},\omega^{e_q+r})$. Every element of
+$C_0(\Omega q+r)$ has remainder less than $K$ on left division by
+$\Omega$, writing $\beta=\Omega\delta+t$, $t<\Omega$. This holds
+at zero and survives addition since $K$ is additively principal.
+All uncountable principal generators have remainder zero.
+For a $\psi_0$ call the argument is $\Omega p+t<\Omega q+r$,
+with $t<K$. If $p=q$, induction gives a value below $K$: the
+exponential bound is strictly smaller when $K=\omega^{e_q+r}$,
+and $t<e_{q+1}$ ensures $\omega^{e_q+t}<e_{q+1}$ in the saturated
+case. If $p<q$, the bound is at most $e_{p+1}\le e_q\le K$.
+Equality could only matter at $p+1=q$ and $K=e_q$; there
+$t<e_q$ gives $\omega^{e_p+t}<e_q$. This proves the invariant
+by induction on hull formation. In particular $K$ is omitted.
+
+For the lower bound prove first the base at each new block
+$\psi_0(\Omega q)\ge e_q$ for $q>0$. At a limit this follows by
+monotonicity from the smaller blocks. At a successor it follows
+from their within-block bounds below. At $q=0$ the actual initial
+value is $1$. For $q>0$, since $q<e_q$, every exponent in the
+Cantor normal form of $q$ belongs to $C_0(\Omega q)$, being at
+most $q$. Apply $\psi_1$ to these exponents and add the resulting
+multiples of $\Omega$ to put $\Omega q$ itself in this hull.
+At $q=0$ zero is available as well.
+
+Within the block prove
+$\psi_0(\Omega q+r)\ge\omega^{e_q+r}$ for $r<e_{q+1}$.
+The base follows from the block base (or $1$ at $q=0$).
+At such $r$ we have $r<\omega^{e_q+r}$. For $r<e_q$ this is
+immediate, for $r=e_q>0$ it follows from $e_q+e_q>e_q$, and
+above $e_q$ there is no intermediate epsilon number. At zero
+the inequality also holds. Hence $r$ belongs to the current hull,
+so $\Omega q+r$ does too. The next hull admits a call at that
+argument and contains the preceding hull. Its first omission is
+strictly larger than the preceding first omission and is additively
+principal. It is therefore at least $\omega^{e_q+r+1}$. Limits
+follow by monotonicity. At $r=e_{q+1}$ these lower bounds have
+supremum $e_{q+1}$. Monotonicity gives the saturated lower bound
+for all larger countable $r$ and the base at the next block.
+This completes the two inductions.
+
+At $\Omega^2$ the lower bound $\zeta$ follows by taking the supremum
+over $q<\zeta$. For the upper bound, each hull element below
+$\Omega^2$ has the form $\Omega q+r$ with $q,r<\zeta$.
+Addition preserves this property since $\zeta$ is an epsilon number.
+The formula just proved bounds each $\psi_0$ call below $\zeta$.
+On a countable argument below $\zeta$ the $\psi_1$ rule gives
+coefficient $\omega^\xi<\zeta$. On an uncountable argument it gives
+at least $\psi_1(\Omega)=\Omega^2$. Higher functions take values
+at least $\Omega_2$. No argument at or above $\Omega^2$ is eligible.
+This proves the invariant and in particular omits $\zeta$.
+\end{proof}
+
+\begin{corollary}
+The BM4 matrix $U=((0,0),(1,1),(2,1))$ has position
+$\zeta=\varphi_2(0)$. In the notation of \cite[Cor.~4.2]{priority}
+it is the matrix at the least positive fixed point of $y_0$.
+\end{corollary}
+\begin{proof}
+Native expansion gives $U=s_3[2][1]$. Evaluating the finite
+definition of $\Tr$ gives $D_0D_1D_1 0$. For detail, the prefix
+$(0,0)(1,1)$ translates to $D_0D_10$. Its marked subterm at
+the last column is $D_10$. In the last step the child has second
+coordinate $1$, equal to its first-row parent's second coordinate;
+the recursive substitution replaces the marked occurrence by
+$D_1D_10$. Equivalently these are the values returned by
+\texttt{TransAux} and \texttt{MarkAux} of \cite{ps}.
+The resulting ordinal is
+$\psi_0(\psi_1(\psi_1(0)))=\psi_0(\Omega^2)$.
+Apply Lemma~\ref{strip}, Theorem~\ref{seg}, and the first fixed-point
+calculation in \cite{priority}. The assignment of $\zeta$ to this
+word also occurs in the examples of \cite{shamlin}.
+\end{proof}
+
+\begin{theorem}
+Each immediate expansion of $U$ realizes the corresponding iterate
+of the substitution operation $y_0$. More precisely, for all $k\ge0$,
+\[
+     \ot(\mathrm{BM4}\mathbin{\upharpoonright}U[k])
+             = y_0^{\,k+1}(1).
+\]
+\end{theorem}
+\begin{proof}
+For $m\ge1$ put $A_m=((j,j\bmod 2))_{j<m}$. The pivot of $U$
+is in row one with parent at column zero. The copied interval is
+$(0,0)(1,1)$ and the increment is $(2,0)$. Thus $U[k]=A_{2k+2}$.
+All the $A_m$ are standard, since index-zero BM4 expansion removes
+one column and we may start at an arbitrarily long $A_{2k+2}$.
+
+Here the recursive translation can be read one column at a time.
+Each nontrivial prefix is a single component: column zero is a
+first-row ancestor of the last. Each prefix is reduced by the
+row tests of \cite[Sec.~6.6]{ps}: the first-row parent is the
+immediately preceding column, each second-row edge runs from zero
+to one, and the only first-row root has equal entries. Every position
+is admissible in the marking rule, since there are no two consecutive
+second-row edges through a position. For $m\ge2$ the terminal mark
+on $A_m$ is $D_b0$ with $b=(m-1)\bmod 2$ by the last-position clause
+of \texttt{MarkAux}. The two-column base translates to $D_0D_10$.
+On appending a column of second coordinate $c$, the marked
+occurrence to change is the previous last mark. For $c=0$ case I
+of \texttt{transC2Core} replaces $D_b0$ by $D_bD_00$.
+For $c=1$ case VI replaces it by $D_bD_10$. In the resulting
+unary string the occurrence ending in zero is unique. Induction
+gives $\Tr(A_{2k+2})=(D_0D_1)^{k+1}0$.
+
+Writing $F(x)=\psi_0(\psi_1(x))$, we have $F(0)=\varepsilon_0$.
+For each epsilon number $0<x<\zeta$,
+$\psi_1(x)=\Omega\omega^x=\Omega x$, and
+Lemma~\ref{strip} gives $F(x)=e_x=\varepsilon_x$.
+All these finite iterates stay below $\zeta$ and are infinite.
+Theorem~\ref{seg} therefore gives $F^{k+1}(0)$ as the BM4 position.
+By \cite[Cor.~4.2]{priority}, $y_0(1)=\varepsilon_0$ and
+$y_0(x)=\varepsilon_x$ at every infinite $x$. This proves the
+equality at each expansion index.
+\end{proof}
+
+\section{What changes at three rows}
+Number rows and columns from zero. Start at $s_4$ and use the indices
+\[
+     2,\ 1,\ 1,\ 0,\ 1,\ 1,\ 0,\ 1,\ 1,\ 1,\ 1,\ 1,\ 0 .
+\]
+The result, in column notation, is
+$P=(000,111,200,111)$. Its pivot row is $2$ and its pivot parent
+is column $0$. Its next expansion at index one is
+\[
+             P[1]=(000,111,200,110,221,300).
+\]
+Unconditionally adding $(1,1,0)$ to each repeated column would
+end in $310$. The second coordinate of column $2$ is zero and
+its row-one parent chain does not reach column $0$. BM4 therefore
+keeps that coordinate zero. This reachable instance rules out
+the uniform increment used to identify the two-row move, extended
+literally to three rows. It gives no inequality between the ordinal
+of the three-row system and that of $\Pi^1_2$ comprehension.
+
+The companion file \texttt{BM4PairBoundary.lean} checks the paths to
+$U$ and $P$, the pivot and guard, and the displayed expansion of $P$
+by reduction of Goucher's reference functions. The general bridge
+and the collapse calculation are mathematical proofs in this note.
+The pair-sequence isomorphism is used as an external theorem at the
+revision indicated below; we inspected its source declarations.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A. P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{revision fd800ec},
+\texttt{Source/Foundation/BMS/Reference.lean}.
+\bibitem{buch} W. Buchholz, \emph{A new system of proof-theoretic
+ordinal functions}, Ann. Pure Appl. Logic 32 (1986), 195--207,
+\href{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}{author's text}.
+\bibitem{ps} \emph{pss-proof}, Koteitan's formalization of the
+pair-sequence translation and Naruyoko's bijectivity theorem,
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{revision d1be91f},
+\texttt{lean/PSS} and \texttt{bijectivity/lean/Bijectivity},
+especially files 13, 20 and 23.
+\bibitem{priority} \emph{Priority rows for provable dilators and fixed
+points between comprehension fragments}, companion research draft,
+December 2026.
+\bibitem{rathjen} M. Rathjen, \emph{Proof theory: from arithmetic
+to set theory}, Theorem 10.1(i),
+\href{https://michrathjen.github.io/preprints.html}{author's preprints}.
+\bibitem{shamlin} D. Shamlin, \emph{Bashicu Matrix Analysis},
+\href{https://sites.google.com/view/dshamlin-bms-analysis/home/pss-i}{PSS I},
+example $(0,0)(1,1)(2,1)$.
+\end{thebibliography}
+\end{document}

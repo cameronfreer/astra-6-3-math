@@ -1,0 +1,539 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{{\mathsf Z_2}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Bad}{\mathsf{Bad}}
+\newcommand{\ot}{\operatorname{otp}}
+\newcommand{\emb}{\hookrightarrow}
+\title{Finite witness tables for the proof-theoretic $2$-ptyx of full second-order arithmetic}
+\author{}\date{Research draft, December 4, 2026}
+\begin{document}
+\begin{abstract}
+We construct a recursive sequence of order-valued $2$-preptykes $U_k$
+whose sum admits natural embeddings in both directions with the sum of
+the $\mathsf Z_2$-provably recursive $2$-ptykes. Each fixed $U_k$ is
+provably a $2$-ptyx in $\mathsf Z_2$. A single $U_k$ strictly bounds
+the proof-theoretic $2$-ptyx of each specified finite comprehension
+depth, and a finite depth strictly bounds each specified $U_k$.
+The bounds hold simultaneously on all coded dendrograms. Comparison
+uses diagrams on the union of the supports. Admission of symbols
+uses rectangles of bits and witnesses with no order on formulas.
+The construction retains universal computation and a fixed test
+expressing a counterexample to preservation of well-ordering.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $S_n$ be two-sorted arithmetic with set induction and comprehension
+for matrices of set-quantifier nesting depth at most $n$, allowing
+arbitrary number quantification and parameters of either sort. Count
+depth before the universal closure of a comprehension axiom. Then
+$\Z=\bigcup_n S_n$. Use Jeon's positive denotation systems on coded
+semidendrograms \cite[Sections 4.1--4.3]{jeon}. A $2$-preptyx
+specifies an order $P(D)$ functorially in $D$. It is a $2$-ptyx if
+$P(D)$ is well-ordered for each dendrogram $D$. Let $\J_T$ be the
+ordered sum over proofs that recursive presentations give $2$-ptykes in
+$T$ \cite[slide 26]{sum}. Recursiveness is part of what is certified.
+Use proof codes as tags, with empty summands at failed checks, and pad
+to give arbitrarily late copies. Comparisons of actual order types are
+in the classical metatheory with the standard full structure of
+second-order arithmetic.
+
+\begin{theorem}\label{main}
+There are recursive positive $2$-preptykes $U_k$, $k\ge k_0$, with
+the following properties.
+\begin{enumerate}
+\item For each standard $k$, $\Z$ proves that $U_k$ is a $2$-ptyx.
+There is a natural inclusion $U_k\emb U_{k+1}$.
+\item With $U=\sum_{k\ge k_0}U_k$, there are natural embeddings
+$U\emb\J_{\Z}$ and $\J_{\Z}\emb U$.
+\item For each $n$ one can effectively find $k$ with
+$\J_{S_n}+1\emb U_k$. For each $k$ one can effectively find $m$
+with $U_k+1\emb\J_{S_m}$. Here $+1$ adjoins a greatest element
+at every input. Both bounds are strict on every dendrogram.
+\end{enumerate}
+\end{theorem}
+The choice of level in (3) works for every input and every proof in
+the fragment. No assertion of strictness at consecutive levels is
+needed. Equality of individual ordinal values would be weaker than
+(2): naturality requires preservation of comparison under every way
+of placing the same two supports in a common input.
+
+\section{Programs for joint comparisons}
+A symbol $s$ has a finite natural predendrogram $a_s$ as arity.
+In an input $D$ its instances are $s(B)$ where $B$ is a finite
+sub-semidendrogram of $D$ of that arity. The data for two symbols
+specify a comparison on each joint diagram of their supports. Use
+the diagrams of \cite[Definitions 4.1.1--4.1.5]{jeon}, including
+hidden common nodes. The embeddings into the union preserve terminals.
+The maps out of the intersection may be quasimorphisms.
+
+A packet adds one symbol, its arity and all new comparison bits,
+including comparisons with itself. Check positivity of its arity,
+irreflexivity for an identical instance, exactly one orientation for
+distinct instances, transitivity on every joint placement of three
+supports, and the monotonicity condition of \cite[Definition
+4.3.2]{jeon} for two placements of one symbol. Old bits are fixed.
+These tests are effective. Enumerate each union on at most the sum of
+the sizes of the given supports, together with covering injections.
+The tree, orders on children, finite permutation data at terminals
+and intersection and union maps are finite tables on bounded carriers
+(permutation lengths are determined by depth). Retain the diagrams
+satisfying the defining conditions, up to isomorphism. Three
+injections give the intersection-union diagrams needed for
+transitivity. The comparison of $s(A)$ and $t(B)$ uses the bit at
+$\operatorname{Diag}_D(A,B)$, including when their arities differ.
+
+Run program $e$ on a fixed universal deterministic machine. It prints
+a stream of packets. A verifier processes the packets in order,
+emitting one symbol after each successful check. After a failed check
+it stops emitting. Use the time of emission in the combined simulation,
+including verification time, as symbol name. At most one symbol is
+emitted per tick. Bounded simulation thus decides symbol membership and
+recovers its table. Write $E_e$ for this system. Each finite list of
+symbols occurs in a checked table. Hence $E_e$ is always a $2$-preptyx,
+provably in $\Z$. In particular a stream of reverse-ordered constant
+symbols passes all the finite checks.
+
+\begin{lemma}\label{finite}
+Uniformly in a finite checked table, $\Z$ proves that it gives a
+$2$-ptyx. This also holds for restriction to any finite set of symbols.
+\end{lemma}
+\begin{proof}
+Restriction preserves the table laws. Use Jeon's Proposition 4.3.8
+\cite{jeon}. Its proof is uniform on codes: in an infinite descent
+on a dendrogram choose a single symbol occurring infinitely often.
+Color pairs of occurrences by their joint diagram. There are finitely
+many colors, so Ramsey's theorem for pairs gives an infinite
+homogeneous subsequence. If a node in the first placement were above
+its counterpart in the second in the Kleene--Brouwer order, the same
+node on the homogeneous subsequence would give a descent at a fixed
+tree depth. Local well-foundedness and finite iteration of ordered
+sums give well-ordering at that depth. Thus the first placement is
+coordinatewise below or equal to the second. They differ since their
+instances descend. Monotonicity forces the opposite comparison. This
+argument on the given codes is available in $\Z$.
+\end{proof}
+
+Fix one two-sorted circuit for the predicate
+\[
+ \Bad(e)\ \longleftrightarrow\ \exists D\,\exists L\,
+ [D\text{ is a coded dendrogram and }L\text{ descends through }E_e(D)] .
+\]
+Use Jeon's dendrogram predicate on countable codes. The descent test
+verifies each emission, the arity of its support, and the comparison
+on each consecutive joint diagram. Finite computation is arithmetical.
+The predicate uses no quantification over proofs. It does contain
+the semantic condition on a genuine input dendrogram.
+
+\section{Finite witness tables}
+Use two sorts of coordinate, number and row. Both have numerical
+indices for storage. There is no operation converting a number
+argument to a row argument. Take the actual arithmetic graphs for
+zero, successor, addition and multiplication, number equality, an
+incidence bit $M(i,x)$, and truth constants. Expressions are finite
+trees built by complement, intersection, sort-preserving coordinate
+selection (allowing repetition and unused coordinates), and projection
+off the final coordinate of either sort. Set equality in formulas
+translates to extensional agreement. At level $k$ take \emph{all}
+trees of depth and intermediate signature width at most $k$.
+There are finitely many. A tree itself labels its column.
+
+Choose fixed circuits for the finitely many basic arithmetic axioms,
+set induction and $\Bad$. Take $k_0\ge1$ large enough to contain
+them. For each admitted tree $B(x,\vec u)$ with a numerical first
+coordinate, give every assignment $\vec u$ a section name
+$q_B(\vec u)$: membership of $x$ in that row is to agree with
+$B(x,\vec u)$. Distinct names may have extensionally equal rows.
+
+Here is a table of level $k$ for $e$. Start at $r_0=k+e+2$.
+At layer $i$ record the bits for every admitted tree on every
+tuple below $r_i$ in its signature, including the membership
+rectangle. For $i<k$, record a witness for every positive
+projection and a row name for every section at these arguments.
+Use the default zero for a witness field at a false projection.
+Bits and designations on overlapping rectangles must agree.
+If $b_i$ is the maximum of $r_i$ and all designations at that layer,
+set
+\[
+                           r_{i+1}=4(1+b_i)^2 .
+\]
+There are $k+1$ bit layers, ending at $r_k$. At each layer check actual
+arithmetic, Boolean and selection equations, the stipulated positive
+bits for the axioms and for $\Bad(e)$, and the implication from a
+positive input to a positive projection on all available tuples. For
+each positive projection at layer $i<k$ check its designated witness
+at the next layer. At that next layer check each section from layer
+$i$ at \emph{every} $x<r_{i+1}$. All these checks are finite.
+Write $A(k,e,t)$ if some such table has final radius $r_k\le t$.
+This is decidable by bounded search since every witness value is less
+than the final radius. The code or serial position of a table is
+irrelevant to admission.
+
+\begin{lemma}\label{boxes}
+The following assertions hold.
+\begin{enumerate}
+\item For every fixed $k$, $\Z\vdash\forall e\,(\Bad(e)\to
+                    \exists t\,A(k,e,t))$.
+\item From a proof $\Z\vdash\neg\Bad(\bar e)$ one can compute $k$
+such that no level-$k$ table for $e$ exists.
+\item $A(k,e,t)$ is increasing in $t$, and
+$A(k+1,e,t)$ implies $A(k,e,t)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1) work in $\Z$ under $\Bad(e)$. Assign ambient sets to the
+initial row names, for example the empty set. Evaluate the finite
+expression list at the resulting assignments by its ordinary full
+interpretation of both sorts of quantifiers. At fixed $k$ this uses
+finitely many formulas. The designated output bits are true.
+Choose a number or a set for each true projection, and form the
+sections by comprehension. Give newly chosen sets fresh row indices
+outside the assigned range. Retain earlier designations. After
+computing $r_{i+1}$, fill any remaining unassigned names below it
+with empty sets. Old bit values agree since their interpretation
+already used the full ambient domains. The chosen sets verify the
+witness and section tests, including the newly seen numerical
+arguments. Iterate $k$ times. Even a rectangle of variable numerical
+size requires only finite choice: induction on the number of
+witnesses supplies a real coding a finite tuple, by appending a
+witness and recoding by numerical sections. Full comprehension gives
+induction for this formula. This proof uses no coded model existence
+theorem.
+
+For (2) take the finitely many comprehension matrices in the proof.
+Translate these matrices, the fixed axioms and $\Bad$ to circuits,
+replacing arithmetic terms by their graphs. Choose $k$ covering all
+intermediates. In a two-sorted first-order language introduce a
+predicate per gate, Skolem functions for projections, and section
+functions for the chosen matrices. Take the universal clauses for
+these gates. For example, for $V(\vec u)=\exists y\,W(\vec u,y)$ use
+\[
+ W(\vec u,y)\to V(\vec u),\qquad
+ V(\vec u)\to W(\vec u,f_V(\vec u)).
+\]
+Include the universal section equations, the positive output bits
+for the axioms, and the positive output $\Bad(\bar e)$. Identify basic
+number gates with graphs of the language's arithmetic functions.
+This finite universal theory has no model. Gate induction recovers
+the formulas. The section equations yield every comprehension
+used by the proof. To interpret set equality quotient rows by
+extensional agreement. The translated formulas respect that quotient
+by induction, and the auxiliary functions drop out of the reduct.
+The resulting structure would model the axioms of the proof and
+its negated conclusion.
+
+Finitely many ground instances are inconsistent, by the ground-instance
+theorem with equality \cite[Chapter II]{herbrand}. Add default constants
+for nonempty sorts if needed. Increase $k$ beyond the greatest term
+depth in those instances, including the arithmetic operations and
+all Skolem calls, with two spare layers. A numerical constant written
+as a numeral has its usual fixed term depth. On a purported table
+evaluate the terms from the leaves up. On arguments below $r_i$ a
+Skolem call gives a value below $r_{i+1}$ by definition, and a
+successor, sum or product gives a value below $r_{i+1}$ by the square
+bound. Interpret default constants by zero in their sorts. Every
+ground instance can thus be checked at a layer with room to look
+one layer farther. A section $q_B(\vec u)$ already read on an early
+layer is reread with the same value if the numerical argument of a
+section equation occurs only later. The same reasoning applies to
+projections. Equality congruences hold for literal names, bits and
+function values. The actual table would satisfy the inconsistent
+list. Searching for a ground refutation finds the bound effectively.
+
+For (3), restrict the expression set of a level-$(k+1)$ table,
+recompute the radii for level $k$ and take the corresponding
+subrectangles. At each layer the new radius is at most the old one,
+and the retained designations fit at the next new radius. Drop the
+last unneeded layer. Monotonicity in $t$ is immediate.
+\end{proof}
+
+\section{Embeddings}
+Let $G_{k,e}$ keep precisely the symbols emitted by $E_e$ at times
+$t$ for which $A(k,e,t)$ is false, with every instance and joint
+comparison of those symbols. A restriction on times need not be an
+initial segment in the order on instances. Put
+\[
+              U_k=\sum_{e<\omega}G_{k,e},\qquad
+              U=\sum_{k\ge k_0}U_k .
+\]
+These are recursive denotation systems. A numerical tag compares
+terms of different summands. Within a summand compare on the joint
+diagram of the actual supports. An input morphism carries the support
+to its image and leaves the symbol and numerical tags fixed.
+
+\begin{proof}[Proof of Theorem~\ref{main}(1) and (2)]
+Fix $k$ and work in $\Z$ uniformly in $e$. If a table has radius $b$,
+every admitted symbol has time less than $b$. Lemma~\ref{finite}
+applies. If no table exists, Lemma~\ref{boxes}(1) gives $\neg\Bad(e)$
+and the entire stream is admitted. Both cases give a $2$-ptyx.
+A descent in $U_k$ would stabilize at one numerical tag. This certifies
+$U_k$, and Lemma~\ref{boxes}(3) gives the inclusions. Choose
+certified copies of the $U_k$ with increasing tags in $\J_\Z$. Their
+sum gives $U\emb\J_\Z$.
+
+Conversely, take a summand $P$ with its certified recursive
+presentation. A printer visits its possible symbols in numerical
+order, skipping absent names. It computes the arities and comparison
+bits for a new packet by the certified lookup algorithms, retaining
+the correspondence of names. Its emitted tables are restrictions of
+$P$, provably in $\Z$. The map back to $P$ therefore gives
+$\Z\vdash\neg\Bad(\bar e)$ for this printer. Each actual symbol
+appears after finitely many ticks. Lemma~\ref{boxes}(2) now puts an
+entire copy of $P$ in one $G_{k,e}$ by the map
+\[
+                       s(B)\longmapsto(t(s),B).
+\]
+The same placement $B$ is used on both sides. In particular any
+reversal of the comparison between two shapes upon changing the
+amalgam is reproduced in the target. This proves naturality on all
+inputs. The argument also applies to empty and finite presentations.
+Choose successive levels above those for preceding proof tags, using
+Lemma~\ref{boxes}(3). Their sum gives $\J_\Z\emb U$.
+\end{proof}
+
+\section{Strict comparison with comprehension fragments}
+\begin{lemma}\label{reflection}
+For each fixed $n$ and each fixed two-sorted formula $\theta(z)$,
+$\Z$ proves uniform soundness of $S_n$ proofs of instances
+$\theta(\bar z)$ with numerical parameter $z$.
+\end{lemma}
+\begin{proof}
+In $\Z$ there is a partial truth definition at each fixed
+set-quantifier nesting depth with unrestricted numerical quantifiers.
+At depth zero take arithmetic satisfaction relative to the real
+coding the finite parameter assignment. At a successor depth, regard
+the outer arithmetic skeleton as arithmetic in predicates for its
+maximal set-quantified constituents. Their joint truth set on number
+assignments exists by comprehension using the preceding definition
+and one more set binder. Evaluate the skeleton by arithmetic
+satisfaction relative to that set. The resulting truth definitions
+satisfy the logical clauses. A leading universal parameter block of
+variable length can also be evaluated: quantify over one real coding
+a finite tuple of sets and numbers. A suffix of the block uses the
+same interpretation with the first entries assigned.
+
+Given a fragment proof, put its finitely many closed nonlogical
+axioms in the antecedent and eliminate cuts in pure first-order
+sequent calculus. Successive cut-rank elimination for finite proofs
+is formalizable in $\Z$. Use the fixed equality axioms of the finite
+signature or expand set equality extensionally. In an analytic
+cut-free proof every formula is an instance of a subformula of the
+end sequent. Apart from the leading blocks just discussed, the depth
+is bounded in terms of $n$, the fixed axioms and $\theta$ alone.
+Comprehension introduces one witness set binder outside its matrix.
+Substitution of free variables or number terms preserves the bound.
+Induction on the cut-free proof verifies its sequents at every
+assignment using partial truth. Each comprehension axiom is true
+uniformly, since matrix truth at this depth defines its numerical
+section by a single instance of full comprehension. Set induction
+holds for every row. This proves the assertion uniformly in the given
+proof and numeral.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(3)]
+Apply Lemma~\ref{reflection} to the fixed formula saying that a
+recursive presentation is total and gives a $2$-ptyx. Thus $\Z$
+proves that $\J_{S_n}+1$ is a $2$-ptyx. Its terms are pairs of
+a verified proof tag and a symbol of the presentation, with a
+further constant after the entire sum. The tag check is arithmetic.
+Uniform soundness supplies totality of the lookups and well-ordering
+on every genuine input, since a descent stabilizes at one tag.
+This is one certified recursive presentation. The printer argument
+places it in a single $U_k$. Conversely the proof of $2$-ptyxhood of
+$U_k+1$ uses only finitely many comprehensions. Some $S_m$ proves
+it, so the whole presentation occurs in $\J_{S_m}$. The proof
+constructions and extraction of finite bounds are effective. On
+every dendrogram these are embeddings of well-orders and $\alpha+1$
+cannot embed in $\alpha$.
+\end{proof}
+
+\begin{corollary}
+At the input for the empty dilator $0$, $\ot U(0)=|\Z|_{\Pi^1_1}$.
+There are increasing cofinal sequences of levels and depths with
+\[
+      \ot U_{k_i}(0)<|S_{n_i}|_{\Pi^1_1}<\ot U_{k_{i+1}}(0).
+\]
+The same choices work as strict functor bounds on every dendrogram.
+\end{corollary}
+\begin{proof}
+For each theory here every provably recursive well-order gives
+a certified constant $2$-ptyx. Conversely each finite initial sum of
+certified summands evaluated at $0$ is a provably recursive
+well-order. Taking suprema gives the scalar identity for $\J_T(0)$.
+Apply Theorem~\ref{main}, increasing levels and depths as necessary.
+\end{proof}
+
+\section{A finite Bashicu height for two fixed comprehension depths}
+Let $\alpha_h$ be the order type of the generated Bashicu matrices
+of height at most $h$, with the lexicographic order and expansion
+convention of \cite{bm}. More precisely, use the generated strict
+descent order of that revision, and write $\gamma_h$ for the type
+of the strict segment below its two-column height-$h$ seed. We use
+two external theorems there. A proof of the set minimum principle
+for a recursive arithmetic order on $\mathbb N$ yields a seed
+of proof-dependent height whose strict segment bounds the order
+(\texttt{embedPresented}). Conversely a $\Z$-provable arithmetic
+minimum principle covers each such segment
+(\texttt{fixedHeightCovers}). The latter presentation is externally
+recursive. Its definition does not require an internal totality
+proof for a comparison program. For the height suborders one has
+$\gamma_h\le\alpha_h\le\gamma_{h+1}$: expansions cannot increase
+height, and every matrix of height at most $h$ is below the height
+$h+1$ seed (\texttt{below\_taller\_seed}). These facts concern the
+actual seed segments. An arbitrary countable union of nested suborders
+need not have type equal to the supremum of their types. We do not
+reverify the external theorems here.
+
+\begin{corollary}\label{native}
+Under these two inputs, for every $n,j$ there exists a finite $h$
+such that, simultaneously for all $S_j$-certified recursive dilators
+$D$,
+\[
+                     \ot\J_{S_n}(D)<\alpha_h .
+\]
+Conversely for any $h$ one can find $m$ such that for every dendrogram
+$D$, $\alpha_h<\ot\J_{S_m}(D)$. In particular, for some finite $h$,
+$|\Pi^1_2\text{-}\mathsf{CA}_0|_{\Pi^1_1}<\alpha_h$.
+\end{corollary}
+\begin{proof}
+Use numerical tags for $S_j$ proofs certifying recursive dilator
+presentations. Take the ordinal sum $V_j$ of those dilators,
+pointwise on orders, with empty summands at invalid tags. In $\Z$,
+Lemma~\ref{reflection} applied to the dilator certificate proves in
+one argument that all required computations terminate and that
+$V_j$ preserves well-ordering. Direct limits, supports and pullbacks
+are inherited summand by summand. Alternatively use the equivalent
+sum of their dendrogram presentations. Each certified $D$ embeds
+naturally in $V_j$. The evaluation $\J_{S_n}(V_j)+1$ is a single
+recursive order provably well-ordered in $\Z$, by a second application
+of Lemma~\ref{reflection} to the ptyx certificate. Thus it has one
+$\Z$ proof of its set minimum principle. Compile this proof once,
+obtaining a height $h$. Functoriality gives
+\[
+ \ot\J_{S_n}(D)+1\ \le\ \ot\J_{S_n}(V_j)+1\ \le\ \gamma_h\le\alpha_h .
+\]
+In the notation of \cite{bm}, one may take
+$h=\texttt{proofCap}(\mathrm{arith},\pi)+3$ for the aggregate
+Hilbert derivation $\pi$ and its arithmetic comparison.
+For a domain which is a proper recursive subset of the
+naturals, put invalid codes before all valid codes, ordered numerically.
+This gives an arithmetic order on all naturals as required by the compiler.
+
+For the converse let $R$ be the arithmetic comparison covering
+$\gamma_{h+1}$, with its $\Z$ proof of the minimum principle.
+Here is a way to obtain an internally certified recursive bound even
+when recursiveness of $R$ was given only externally. Form a recursive
+tree of pairs of equal-length words. The first guesses a descending
+sequence. The second guesses the bits of the arithmetic subformula
+truth tables for $R$ and numerical witnesses for their true projections.
+Use a fixed enumeration of the cells by subformula and numerical
+assignment. Test the arithmetic base, Boolean and projection clauses,
+and require $R(x_{i+1},x_i)$ for successive digits of the first word.
+For each requirement check it once all its cells are present, testing
+the first $\ell$ indexed requirements at length $\ell$ and retaining
+earlier checks. A branch computes a genuine descent by induction on
+the fixed arithmetic formula. Its range contradicts the proved minimum
+principle. Thus $\Z$ proves well-ordering of the Kleene--Brouwer order
+of this recursive tree. In the standard structure, fix the true
+arithmetic tables and least numerical witnesses once and for all.
+Pairing their length-$\ell$ prefix with a descending word of length
+$\ell$ embeds the tree of actual $R$-descents preserving extension.
+Its root has rank $\ot R$. The Kleene--Brouwer order therefore bounds
+$\ot R$, and its recursive comparison has a provably total lookup.
+The constant ptyx with this order followed by one point occurs in some
+$\J_{S_m}$ since its proof uses finitely many comprehensions.
+Finally take the empty input. In the usual prenex definition of
+$\Pi^1_2$ comprehension, a finite block of like set quantifiers can
+be coded by a single set of numerical sections. Arithmetical
+comprehension proves the equivalence for each fixed tuple length.
+Thus $S_2$ proves the individual comprehension instances of
+$\Pi^1_2\text{-}\mathsf{CA}_0$, which gives the last assertion.
+\end{proof}
+This provides a native finite-height bound even when the numbers of
+modus ponens in the individual derivations are unbounded. The bound
+is specified by the aggregate proof. We have not evaluated the cap
+or shown that three rows suffice.
+The restriction on input certificates is essential to the statement:
+evaluation at the one-point order on arbitrary constant dilators
+alone takes unbounded countable ordinal values.
+
+\section{Dependence on the presentation}
+The bounds on a rectangle refer to depth, width, and numerical
+coordinates. Permuting its stored columns preserves the test at the
+\emph{same} level and time. Renumbering formulas of $\Z$ leaves the
+construction unchanged. Changing the universal machine or the chosen
+circuit for $\Bad$ can change an individual level.
+
+There is also a distinction at the level of individual programs
+between admission and proof enumeration. Let a machine search for
+a $\Z$ proof of contradiction. Print constant symbols in increasing
+order until the search succeeds and then print an infinite
+reverse-ordered tail. For this printer $e$, weak arithmetic proves
+that success yields a descent on the empty input, while failure to
+halt gives the order of emission times. By the second incompleteness
+theorem, consistency implies $\Z\nvdash\neg\Bad(\bar e)$.
+Nevertheless under consistency some $k$ admits its entire stream.
+
+To see this last assertion, write absence of an accepting computation
+as $\forall\vec t\,\delta(\vec t)$ for a bounded arithmetic formula
+$\delta$, using universal numerical certificates for all entries in
+the coded computation. For example use a register-machine trace with
+the usual arithmetic beta-function coding of its finite lists:
+checking the remainder uses divisions with bounded witnesses, and
+checking every step ranges over the supplied length. In arithmetic
+with this one extra universal axiom the proof of $\neg\Bad(\bar e)$
+goes through. Add the corresponding universal clause for the gate
+of $\delta$ to the universal theory in Lemma~\ref{boxes}(2).
+All its ground instances on the rectangles are true. Indeed the
+truth bit of any fixed bounded arithmetic formula agrees with
+arithmetic truth on arguments below $r_i$ whenever sufficiently many
+layers remain. Induct on the formula. A numerical bound given by a
+term fits after a fixed number of layers. All candidates below that
+bound then fit simultaneously. A claimed existential witness outside
+the bound fails its bound conjunct at the next check, and an actual
+witness below it forces a positive projection. Negation deals with
+bounded universals. Translation of function terms to graphs also has
+fixed cost: their actual values fit after finitely many layers and
+the base graph enforces uniqueness. Reserve these finitely many
+extra layers past the greatest ground term depth in the refutation.
+This gives the contradiction of Lemma~\ref{boxes}(2) for the original
+table test. The unprovability in this example concerns the specified
+index. Its actual constant output under consistency is simply
+$\omega$.
+
+Theorem~\ref{main}(3) calibrates a cofinal hierarchy of table tests
+against whole comprehension fragments. Its proof uses bounded-depth
+truth. The grammar can print every recursive coherent comparison
+system. Deriving those comparisons and their increase in strength
+from a fixed family of matrix expansions remains open here. A natural
+embedding also supplies no automatic primitive recursive reassignment
+of the labels at individual contractions in an existing Gentzen
+reduction.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A. P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source,
+revision \texttt{fd800ec}} and
+\href{https://mathoverflow.net/a/518402}{author's description
+of the two bounds}.
+\bibitem{jeon} H. Jeon, \emph{Proof theory for higher pointclasses},
+corrected chapter on ptykes, especially Definitions 4.1.1--4.1.7 and
+4.3.1--4.3.4 and Proposition 4.3.8.
+\href{https://hanuljeon95.github.io/files/Thesis-ChE-Corrected.pdf}{Author's corrected text}.
+\bibitem{sum} H. Jeon, \emph{Proof theory for higher pointclasses},
+\href{https://hanuljeon95.github.io/files/Presentation_HigherProofTheory.pdf}{presentation},
+slides 25--27.
+\bibitem{herbrand} S. Cook and P. Nguyen, \emph{Logical Foundations
+of Proof Complexity}, Cambridge University Press, 2010,
+\href{https://www.karlin.mff.cuni.cz/~krajicek/cook-nguyen.pdf}{Chapter II}.
+\end{thebibliography}
+\end{document}

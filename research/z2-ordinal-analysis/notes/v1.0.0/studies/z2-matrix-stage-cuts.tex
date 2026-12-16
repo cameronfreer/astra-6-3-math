@@ -1,0 +1,239 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\mx}{\operatorname{max}}
+\title{Entry bounds and inductive stages in the Bashicu matrix order}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+In the generated Bashicu order at any fixed positive row bound, a bound
+on the entries of the last row cuts out the strict initial segment
+below a single diagonal. For two rows these cuts have types
+$\psi_0(\Omega_{k+1})$. We also compute the least level of the
+iterated inductive sets in Koteitan's termination proof on every
+finite pair word. It depends only on the second coordinates at weak
+record minima of the first coordinate. Applying the computation to
+all suffixes recovers the entry bound. On whole standard words the
+least level is always zero.
+\end{abstract}
+\maketitle
+\section{The cut defined by a single row}
+Use Goucher's generated normalized BM4 order \cite{bm}. Columns are read
+from left to right. We pad by final zero rows when reading a coordinate.
+Write $G_h$ for its generated matrices with at most $h$ rows, including
+the empty matrix. Fix $h\ge1$. Write $D_{h,j}$ for the word of $j+1$
+columns whose column at position $i$ has $h$ copies of $i$
+($0\le i\le j$). These are generated: the index-$j$ expansion of
+the seed with two columns $0^{h+1},1^{h+1}$ gives $D_{h,j}$ after
+normalization. Define
+\[
+ t_h(M)=\max(\{0\}\cup\{M(h,i):i\text{ a column of }M\}),
+\]
+numbering rows from one. The order comparison used below is the
+established theorem that two generated matrices are comparable by
+finite reachability, with a strict comparison witnessed by changed
+expansions. This is an input from \cite{bm}.
+
+\begin{theorem}\label{cut}
+For $M\in G_h$ and $k\ge0$,
+\[
+                 t_h(M)\le k\quad\Longleftrightarrow\quad M<D_{h,k+1}.
+\]
+Every matrix below the diagonal in the full generated order belongs
+to $G_h$.
+\end{theorem}
+\begin{proof}
+In any expansion at height at most $h$, every entry in row $h$ is
+inherited from a column preceding the last column. Indeed the rule
+keeps a prefix and copies parts of the remaining word after deleting
+the last column. Only rows strictly below the pivot index in the
+zero-based numbering can receive a positive increment. That index is
+at most $h-1$. Deletion alone has the same inheritance property.
+Zero padding after normalization does not introduce a positive entry.
+In particular $t_h$ cannot increase, and height cannot increase.
+
+The last column of $D_{h,k+1}$ is its unique column of row-$h$
+value $k+1$. Every changed first step from it gives $t_h\le k$.
+Inheritance gives the same bound on every strict descendant. Conversely,
+if $M$ has $t_h(M)\le k$, a path from $M$ to $D_{h,k+1}$ would
+increase $t_h$; equality is also impossible. Comparability supplies
+the strict path in the other direction. The height assertion follows
+from the same inheritance rule.
+\end{proof}
+
+Put $\theta_{h,k}=\otp\{M\in G_h:t_h(M)\le k\}$. At $k=0$ the
+cut is $G_{h-1}$, since normalization discards a last zero row.
+Each next cut contains the first omitted diagonal of the previous
+cut. Every matrix has finitely many entries, so
+\[
+ \theta_{h,k}<\theta_{h,k+1},\qquad
+ \sup_{k<\omega}\theta_{h,k}=\otp(G_h)=\theta_{h+1,0}.
+\]
+On generated matrices each entry is the number of edges in its
+parent chain in that row \cite{forest}. Thus this cut forbids a
+chain of $k+1$ edges in row $h$ and can be read from the parent
+pointers alone.
+
+\begin{corollary}\label{pair}
+In Buchholz's convention, the order type of the generated matrices
+of height at most two with all second entries at most $k$ is
+$\psi_0(\Omega_{k+1})$. These cuts increase strictly, and their
+union has type $\psi_0(\Omega_\omega)=|\Pi^1_1\text{-}\mathsf{CA}_0|$.
+\end{corollary}
+\begin{proof}
+The pair-segment comparison \cite{pair} identifies the position of
+$D_{2,j}$, for $j\ge1$, with $\psi_0(\Omega_j)$, using Naruyoko's
+translation of standard pairs to Buchholz terms. Apply
+Theorem~\ref{cut}. The matrix $D_{2,k+1}$ belongs to the next cut and
+is the first omitted point of the present cut. Every finite pair word
+has a finite maximum. The type of the union is the type of the
+two-row segment computed in \cite{pair}.
+\end{proof}
+
+\section{The least inductive stage of a pair word}
+For this section the word $M=((d_i,b_i))_{i<\ell}$ can be
+arbitrary. A position $i$ is a root when $d_i\le d_j$ for every
+$j<i$. Repeated minima each count. Put
+\[
+ r(M)=\max(\{0\}\cup\{b_i:i\text{ is a root}\}).
+\]
+We use the sets $W_u$ of \cite{wset}. We recall their fixed-point
+equations because an index in this hierarchy differs from an ordinal
+position in the generated order.
+
+Write $\mathrm{dom}_m(M)$ if the last column has second entry
+$m+1$ and has no second-row parent. Such a parent must be a strict
+first-row ancestor with smaller second entry. Write $\mathrm{nat}(M)$
+if no $\mathrm{dom}_m(M)$ holds. A word is based if its initial depth
+is zero (the empty word is based). Grafting $z$ replaces the last
+column by $z$, adding the deleted depth to its first coordinates.
+With earlier $W_m$ fixed, $W_u$ is the least fixed point in $X$ of the
+following clauses:
+\begin{enumerate}
+\item $M$ has length at most one and initial second entry zero
+(default zero on the empty word);
+\item $\mathrm{nat}(M)$ and $M[n]\in X$ for every positive copy count $n$;
+\item $\mathrm{dom}_m(M)$ for some $m<u$, and every graft of a based
+$z\in W_m$ belongs to $X$.
+\end{enumerate}
+Here $[n]$ uses the positive-index pair-sequence convention.
+
+\begin{lemma}\label{prefix}
+Every prefix of a member of $W_u$ is in $W_u$. If a nonempty member
+ends at a root, its final second coordinate is at most $u$.
+\end{lemma}
+\begin{proof}
+The empty word belongs to each stage. For a word of length at least
+two, take one copy in the second clause: $M[1]$ is its prefix of
+length $\ell-1$. This follows also in the parent case, since copy
+zero reproduces precisely the part between the parent and the last
+column, excluding the last column. In the third clause graft the
+empty word. The first clause has no case of length at least two.
+Repeated deletion proves prefix closure.
+
+If the final root has second entry $b>0$, it has no strict first-row
+ancestor: depth increases strictly along such ancestry. Hence
+$\mathrm{dom}_{b-1}(M)$ holds. The first clause fails (also for a
+singleton), the second fails by definition, and the third forces
+$b-1<u$. The case $b=0$ is immediate.
+\end{proof}
+
+\begin{theorem}\label{stage}
+For every finite pair word and every $u\in\mathbb N$,
+\[
+                       M\in W_u\quad\Longleftrightarrow\quad r(M)\le u.
+\]
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{prefix} to the prefix ending at each root. For
+the converse split the word immediately before each root. A nonempty
+block begins with $(d,b)$ and every other depth in it exceeds $d$.
+Subtract $d$ from its depths. The normalized block is $(0,b)R$
+with all depths in $R$ positive. Koteitan's argument lemma
+(\texttt{mem\_Wstar} and the definition of \texttt{Wstar}) puts
+$(0,b)R$ in $W_b$. Depth-shift closure \texttt{W\_shift} restores
+$d$; stage monotonicity puts the block in $W_u$.
+
+Append successive blocks. The first depth of each appended block is
+at most every depth in the preceding prefix and in that block,
+which is exactly the side condition \texttt{rsum} of \texttt{W\_add}.
+This proves membership for their concatenation, including the empty
+word by the base clause.
+\end{proof}
+
+\section{Reading the stages at a cut}
+For $i<\ell$ put $M_i=M[i:\ell]$. The first position of $M_i$ is
+a root irrespective of its earlier context. It follows that
+\[
+   \max_{i<\ell}\min\{u:M_i\in W_u\}=\max_{i<\ell} b_i,
+\]
+using zero as the empty maximum. Indeed $r(M_i)\ge b_i$, and no
+suffix can have root value above the maximum for the word. Thus
+Theorem~\ref{cut} and Corollary~\ref{pair} still hold if their
+two-row entry test is replaced by membership of \emph{every suffix}
+in $W_k$. Suffixes here are auxiliary words; they need not be standard.
+
+In contrast, every nonempty standard pair word starts at depth zero
+and has $d_i=0\Rightarrow b_i=0$. Diagonals have this property,
+deletion preserves it, and a copied pair receives a nonnegative
+increment in depth and none in its second coordinate. The initial
+zero pair persists with positive copy counts. Hence every root has
+second coordinate zero and the whole word belongs to $W_0$.
+In $D_{2,j}$ the successive suffixes have least stages
+$0,1,\ldots,j$. Thus these auxiliary stages, measured at cuts,
+separate explicitly calibrated initial segments even while
+whole-word membership is constant.
+
+The argument for the entry test uses only the expansion rule and
+comparability; the suffix interpretation uses the impredicative
+argument lemma in \cite{wset}. The ordinal identifications in
+Corollary~\ref{pair} use the separate pair-segment order isomorphism.
+For $h>2$ Theorem~\ref{cut} gives exact native cuts, but provides
+no identification of their order types with the ordinals of higher
+comprehension fragments. Such an identification would require both
+a fragment upper bound for the cut and a converse calibration.
+
+\section{Why the initial seed of an arbitrary proof is insufficient}
+Fix a bounded minimum sentence $A$ for the address compiler and any
+proof tree $d$ of $A$. Put $p_0=d$. Obtain $p_{n+1}$ by applying
+$p_n$ to the logical axiom $A\to(A\to A)$ by modus ponens, and then
+applying modus ponens to $d$ and the resulting $A\to A$.
+Every nonlogical leaf in $p_n$ is a copy of one in $d$. The compiler
+adds the grades of both premises, nonnegative rank terms, and four
+at each use of modus ponens. Thus $g(p_n)\ge g(d)+n$ by induction.
+Its native seed height $H(p_n)$ is the grade plus a nonnegative
+quantity determined by the conclusion. In particular $H(p_h)\ge h$.
+
+Let a native history with digit word $w$ lead from the seed $s_h$
+to a matrix $M$. One digit $1$ takes $s_{j+1}$ to $s_j$. Prefixing
+$H(p_h)-h$ ones to $w$ therefore gives a history from the seed of
+$p_h$ to the very same $M$. This covers every finite native history
+from every seed, even when $d$ lies in a fixed weak fragment. Thus
+allowing arbitrary continuations from the seeds of proofs of that
+fragment recovers the full generated matrix set. The theorem concerns
+the allowance of all continuations; a proof's actual execution can
+restrict which digits occur. This is why the cut on entries in
+Theorem~\ref{cut} needs a separate argument to constrain the histories
+of a fragment.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A. Goucher, \emph{Z2 and BM4}, source and generated-order
+theorems, \href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{revision fd800ec}.
+\bibitem{forest} \emph{Parent forests for Bashicu expansion},
+companion note, section on generated matrices and parent depths.
+\bibitem{pair} \emph{The two-row segment of BM4 and the first
+impredicative comprehension fragment}, companion note, Theorem 1.2
+and its proof (Naruyoko's \texttt{trans\_bijOn} and
+\texttt{trans\_order\_iso}, followed by Buchholz evaluation);
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{pair-sequence sources, revision d1be91f}.
+\bibitem{wset} Koteitan, \emph{Yet another termination proof of the
+pair sequence system}, \texttt{lean/Pss.lean} and
+\texttt{lean/Wset.lean}, version 1.3.7,
+\url{https://github.com/koteitan/yet-another-pss-proof}.
+\end{thebibliography}
+\end{document}

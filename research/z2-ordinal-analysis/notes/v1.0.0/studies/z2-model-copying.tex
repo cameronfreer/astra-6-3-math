@@ -1,0 +1,639 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\wo}{\mathrm{WO}}
+\newcommand{\ot}{\operatorname{otp}}
+\newcommand{\Rfn}{\mathsf{RFN}}
+\newcommand{\KB}{\operatorname{KB}}
+\newcommand{\mg}{\mathbin{\in_{\mathrm c}}}
+\newcommand{\subm}[1]{\mathrel{\prec_{#1}}}
+\newcommand{\str}{\mathrm{Strong}}
+\newcommand{\res}{\mathrm{Res}}
+\newcommand{\wh}{\mathrm{Wt}}
+\newcommand{\htm}{\operatorname{ht}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\row}{\mathcal R}
+\title[Countable models and finite copying]{Countable models as labels for finite copying\\
+with well-ordered weights}
+\author{}
+\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+For fixed $h$ and $m$ we prove in $\Pi^1_{h+1}$ comprehension a
+well-ordering principle for all finite forward graphs of width at
+most $m$ in $h$ colors. An edge into the last vertex permits
+copying an interval. A vertex may also carry a weight from an
+input well-order and split into any finite list of vertices of
+smaller weights. The proof uses a chain of $m$ coded models
+compared inside one further $\beta$-model. It needs neither
+constructible levels nor a choice scheme along the input order.
+Each source of an edge has a model in which a failed copy can
+be reflected. For vertices created by a split we give a separate
+argument using their lack of outgoing edges. We obtain two-sided
+bounds on the comprehension needed for weighted Bashicu matrices,
+and a separation holding with full number induction on both sides.
+\end{abstract}
+\maketitle
+
+\section{The graph principle}
+A position consists of a finite ordered set of vertices and $h$
+relations $R_0,\ldots,R_{h-1}$, each directed strictly to the
+right. There is no forest condition. Fix a linear order $X$ on
+a subset of the natural numbers. Weights lie in $1+X$ with new
+least element $\bot$. The empty position stops. At the last
+vertex $b$ use one of the following rules.
+\begin{enumerate}
+\item If its weight is positive, replace $b$ by any finite
+list of vertices of strictly smaller weights. Give each the
+incoming edges of $b$ and put no edges between them.
+The list may be empty.
+\item At weight $\bot$ delete $b$, or choose $aR_s b$ and
+$q\in\mathbb N$. Keep the prefix before $a$ and put $q+1$
+copies of $[a,b)$ after it, numbered from zero. Retain the
+weights, all edges internal to each piece and every edge from
+the prefix to its corresponding targets. For $i<l$ the
+remaining edges are given by
+\[
+ x_i R'_j y_l\quad\Longleftrightarrow\quad
+ j<s\ \land\ x R_j b\ \land\ (y=a\ \lor\ aR_j y).                \tag{1}
+\]
+\end{enumerate}
+A path is a sequence of such moves with all finite data displayed.
+All rules are primitive recursive relative to comparison in $X$.
+Call the statement that for every well-order $X$ all plays
+starting at width at most $m$ terminate $\wh_h(m)$. Width is
+bounded only at the start. The assertion has a $\Pi^1_2$ form.
+There is no quantification over proofs in the rules.
+
+Let $P_0=\A$, let $P_k=\Pi^1_k\text{-}\mathsf{CA}_0$ for $k>0$
+and let $Q_k$ add the full two-sorted scheme of number induction
+to $P_k$. Use set parameters. A superscript $+$ permits all true
+closed $\Sigma^1_1$ sentences as additional axioms.
+
+\begin{theorem}\label{main}
+For every standard $h\ge1$ and $m\ge0$,
+\[
+                         P_{h+1}\vdash\wh_h(m).
+\]
+More precisely, over $\A$, for fixed $h$ and variable $m$, a
+$\beta^{h+1}_1$ chain of length $m+1$ over $X$ and $\wo(X)$
+give a single well-order and a single decreasing function of the
+current graph for all starts of width at most $m$ and all their
+descendants.
+\end{theorem}
+
+\begin{theorem}\label{application}
+Let $A$ be a fixed generated BM4 matrix of height $h\ge3$.
+Denote ordinary termination by $W(A)$ and termination with the
+weight rule by $W_X(A,w)$ for a labeling $w$. Then
+\[
+ \begin{split}
+   P_{h+1}&\vdash \forall X\bigl(\wo(X)\longrightarrow
+                  \forall w\ W_X(A,w)\bigr),\\
+   P_{h-2}^+&\nvdash W(A).
+ \end{split}
+\]
+Here $w$ ranges over the legal weightings. For $h\ge4$ one
+also has $Q_{h-3}^+\nvdash W(A)$. Thus for every $n\ge1$
+every generated matrix of height $n+3$ separates $Q_n^+$
+from $Q_{n+4}$, even with the stronger conclusion on the
+positive side.
+\end{theorem}
+
+The bare unweighted lower ordinal bound appears in \cite{hzy}.
+That argument passes from coded models to the constructible
+hierarchy and uses a reflection argument for sets. The following
+proof works directly with the models. The new condition on weights
+requires a construction for infinitely many possible future
+splits. The unweighted graph comparison is from \cite{pivot}.
+The upper bounds for comprehension ordinals used for the
+negative conclusions are the indexed bounds of \cite{hzy}.
+We make no assertion that the gaps in Theorem~\ref{application}
+are optimal.
+
+\section{Model codes and the reflection budget}
+A real $M$ codes the model with the ambient numbers and the reals
+given by its columns. Write $Z\mg M$ for equality of $Z$ with a
+column of $M$, and $M\mg N$ when the real coding $M$ is a column
+of $N$. All models used as labels satisfy $\A$. In particular
+$M\mg N$ implies inclusion of the set domains. Membership of
+codes is transitive here. An arbitrary finite list of columns
+of a given model can be packed into one column. For variable
+finite lengths this follows by arithmetic induction on existence
+of an index, with the model code as parameter. The same applies
+to projection and finite recoding. We may use the usual arithmetical
+test of closure under finite join, relative computation and jump
+for $\A$, or the relativization of a finite axiomatization.
+
+For $j\ge1$, write $M\subm{j}N$ when $M\mg N$ and the two
+structures agree through $\Sigma^1_j$ with parameters in $M$.
+When the upper structure is the current universe, use the
+usual $\beta_j(M)$ condition. We recall the precise features of
+this notation used below, as in \cite[Remark 2.6]{asy}.
+\begin{enumerate}
+\item For fixed $j$ the condition $\beta_j(M)$ has a
+$\Pi^1_j$ definition. In a coded upper model $N$ the same
+condition on $M\mg N$ is arithmetic in the two codes. We
+always require that the displayed parameters belong to the
+indicated models.
+\item If $B$ is $\beta_1$ and $C\mg B$, then $\beta_1(C)$
+as evaluated in $B$ agrees with $\beta_1(C)$ in the universe.
+For higher $j$ we will use \emph{relative} agreement. For
+example $C\subm{h}B$ need not give $\beta_h(C)$ in the
+universe.
+\item Agreement is transitive at a common level. Common
+agreement with an upper model gives agreement between nested
+lower models at that level. Also, if
+\[
+       A\subm{j+1} B,\qquad C\subm j B,\qquad A\mg C,
+\]
+then $A\subm{j+1}C$. Indeed an existential statement at
+level $j+1$ with parameters in $A$ which holds in $C$
+passes to $B$ by agreement on its matrix with the witness
+as a parameter. It then passes to $A$. In the other direction
+a witness in $A$ works in $C$ by agreement at level $j$.
+\end{enumerate}
+
+For the coding detail in the first item, one can fix a universal
+predicate for each of the finitely many projective levels in use.
+A numerical index for an arithmetic matrix can be handled by
+including its satisfaction table in the last set block, as a
+witness at an existential block and in the premise of an
+implication at a universal block. For each fixed formula the
+required truth tables exist by arithmetical comprehension.
+The resulting universal predicate at each level has a single
+fixed arithmetic matrix. Its evaluation with all set quantifiers
+restricted to columns is arithmetic. Require downward truth for
+all instances through the given level. Upward truth follows by
+induction on levels using the exposed witness and agreement on
+the residual formula. This works also for instances at arbitrary
+numerical indices since the residual matrix of the universal
+predicate is fixed. Parameters can be combined into a single
+column. In particular, unboundedly many vertices in a proposed
+copy require only a numerical quantifier over their indices.
+
+A $\beta^{i}_1$ chain of length $m+1$ over $X$ will mean
+\[
+ X\mg M_0,\qquad
+ M_0\mg M_1\mg\cdots\mg M_m=U,\qquad
+ \beta_1(U),\qquad M_j\subm i U\quad(j<m).
+                                                                  \tag{2}
+\]
+For $m=0$ use just $X\mg U$ and $\beta_1(U)$.
+We use the following external theorem in precisely this form.
+For fixed $i>1$ and each fixed $m$, $P_i$ proves the existence
+of (2) over every $X$ \cite[Definitions 2.8--2.9 and
+Corollary 2.15]{asy}. Equivalently, strong $\Sigma^1_i$ dependent
+choice yields a finite tower of $\beta_i$-models. The assertion
+with the final model only $\beta_1$ and the internal tests as in
+(2) has complexity at most $\Pi^1_3$, so the conservation theorem
+quoted there suffices. The number of uses of model existence
+in this latter proof depends on the standard integer $m$.
+
+\begin{definition}\label{defstrong}
+A weak label is a $\beta_1$ model $B$ containing the input $X$.
+For a strong label require in addition that $B$ satisfy both
+of the following.
+\begin{enumerate}
+\item Every real belongs to a coded $\beta_h$-model.
+\item If for every number $i$ there exists a real $Y$ satisfying
+$\varphi(i,Y,Z)$, one real supplies a sequence of such witnesses.
+Here $\varphi$ is a fixed universal $\Pi^1_h$ predicate with
+parameters. Equivalently for our purposes take just the choice
+instance for the response relation in Lemma~\ref{reserve}.
+\end{enumerate}
+\end{definition}
+The two additional tests are arithmetic in the real coding $B$,
+since they are fixed sentences evaluated inside $B$.
+
+\begin{lemma}\label{strong}
+Every $M_j$ for $j<m$ in (2) with $i=h+1$ is a strong label.
+\end{lemma}
+\begin{proof}
+Put $B=M_j$. Agreement at level one and $\beta_1(U)$ give
+weakness. For $Z\mg B$, the upper structure $U$ has the
+witness $B$ to the existence of a $\beta_h$-model containing
+$Z$. This is $\Sigma^1_{h+1}$ in $U$, and hence holds in $B$.
+For choice, suppose the premise holds in $B$. Inside $U$ choose
+for each number the least index of a column of $B$ witnessing
+the relativized predicate. Its relativization is arithmetic
+in $B$. Joining these columns in $U$ gives actual witnesses
+there by agreement through level $h$. Existence of the sequence
+has the form $\exists Y\,\forall i\,\varphi(i,Y_i,Z)$, which
+is $\Sigma^1_{h+1}$. Reflect it into $B$.
+\end{proof}
+
+This argument supplies the particular choice needed later even
+when the top model $U$ has only the correctness stated in (2).
+
+\section{A well-order from the top code}\label{well}
+Work over $\A$ with (2) given. The weak labels which are
+columns of $U$ can be recognized arithmetically in $U,X$
+by testing $\beta_1$ in $U$. The remaining conditions on
+a strong label are also arithmetic. Use the column indices
+as names, identifying repetitions by equality when necessary.
+
+\begin{lemma}\label{desc}
+There is no sequence of weak labels
+$B_0,B_1,\ldots$ with $B_{i+1}\mg B_i$ for all $i$.
+There is a well-order $L$ assigning a point $l(B)$ to each
+weak label in $U$ such that $C\mg B$ implies $l(C)<l(B)$.
+\end{lemma}
+\begin{proof}
+Given a purported sequence, form $D_i$ by taking, in column
+order, the ordinal sum of all linear orders coded in $B_{i+1}$
+which $B_{i+1}$ regards as well-orders, followed by one final
+point. The test of the fixed formula of well-ordering in
+$B_{i+1}$ is arithmetic in its code. The sum is a well-order
+by $\beta_1$ correctness. An infinite descent would eventually
+stay in a single block. Also $D_i\mg B_i$ by arithmetical
+comprehension in $B_i$. This construction is uniform in the
+given sequence. The whole order $D_{i+1}$ occurs in $D_i$
+as a block before its final point. Choose the least such column
+index by arithmetic search for its code in $B_{i+1}$. Compose
+these block embeddings into $D_0$ for each finite initial
+segment. The images of the successive final points descend
+strictly in $D_0$, a contradiction.
+
+Take the Kleene--Brouwer order of the tree of finite descending
+membership chains of weak label indices from $U$, with extensions
+first. It is a well-order by the first assertion and $\A$.
+Use the least position of a chain ending in the given code $B$
+as $l(B)$. Appending a name for $C$ to such a chain proves
+the required strict inequality. Include a new least point in
+$L$ for the empty graph.
+\end{proof}
+
+\section{Reserving future weight splits}
+The difficulty with a long input order is that a split may
+create arbitrarily many new positions. A full chain (2) for
+all those positions is unavailable. Instead observe that a
+vertex introduced by a split has no outgoing edges. None of
+its later copies can acquire one. In (1) a new edge out of
+a copy of $x$ requires an old edge out of $x$. Even a split
+of a later vertex only duplicates old incoming edges.
+
+Fix $X$ and $h$. We now specify the data used at such a sink.
+A predecessor parameter $P$ is the real code of the immediately
+preceding model, or $X$ when there is none. Here the variable
+$P$ denotes a real, without the subscript used for a theory.
+A request at $x\in 1+X$ is any finite list $u_1,\ldots,u_d$
+of weights below $x$. At bottom no responses are required.
+A response code is a column $Y$ of the sink model $C$. On a
+request the indicated subcolumns of $Y$ give a list of actual
+model codes $C_1,\ldots,C_d$ and numerical column indices
+$i_1,\ldots,i_d$. Require
+\[
+ \begin{gathered}
+    P\mg C_1\mg\cdots\mg C_d,\qquad
+    X\mg C_j,\qquad C_j\subm h C,\qquad C_j\models\A .
+                                                                    \tag{3}
+ \end{gathered}
+\]
+For an empty request there is no condition. Write
+$\res(P,C,x,i)$ when $P,X\mg C$ and the $i$th column of $C$
+passes all these tests on all finite continuations. After a
+response, a continuation can choose any $j$ and use the
+$i_j$th column of $C_j$ at weight $u_j$ with predecessor $P$
+for $j=1$ and $C_{j-1}$ otherwise. An index at bottom can be
+set to zero.
+
+This is an arithmetic predicate in the displayed reals and the
+input. For each finite sequence of requests and child indices
+check each reached record. A bit in an iterated subcolumn is
+a bit in the original code at a computably obtained index.
+Each occurrence of (3) compares two named models. The
+$\beta_1$ correctness of all children follows from the weak
+root and level-one agreement. In particular we do not ask a
+model to contain its own code. Each response column names only
+subsequent codes.
+
+\begin{lemma}[Reserve]\label{reserve}
+Let $B$ be a strong label in $U$, $P\mg B$ and $x\in 1+X$.
+Assume $\wo(X)$. There exist $C\subm h B$ and $i$ such that
+$\res(P,C,x,i)$. More generally every finite list of weights
+can be given such labels in succession, starting at $P$ and
+then using the preceding chosen label as predecessor.
+\end{lemma}
+\begin{proof}
+Induct on $x$ simultaneously for all $P\mg B$. This is
+arithmetic induction along $1+X$ since $B$ is named and the
+existential search is over its column indices.
+
+For each request of lower weights choose the needed models
+one at a time by the induction hypothesis with this same $B$.
+The next predecessor is again a column of $B$. In detail,
+for each $u_j$ we obtain $C_j\subm h B$ and
+$\res(P_j,C_j,u_j,i_j)$, where $P_j$ has the value in (3).
+Finite joining gives one real of $B$ coding the entire response.
+The requirement on such a real, expressed \emph{inside} $B$,
+is $\Pi^1_h$. It says that each $C_j$ is a $\beta_h$-model
+there, and that the indicated predecessor, input and arithmetic
+reserve tests hold. The test on reserves refers to their
+own fixed numerical request system and contains no reference
+to $B$ as an external parameter. Invalid numerical requests
+may use a default. At bottom use the vacuous response.
+
+Apply the choice clause of Definition~\ref{defstrong} inside
+$B$ to collect the responses into a single $Y\mg B$. The
+first clause of that definition gives a model $C\subm h B$
+containing $Y,P,X$, by using their join. In $C$ all the
+$C_j$ are available by projection from $Y$. They satisfy
+$C_j\subm h C$ by common agreement with $B$. All other tests
+on the old response codes are unchanged, including the reserve
+tests at the indices $i_j$. Taking an index $i$ for $Y$ in $C$
+therefore gives $\res(P,C,x,i)$. This also supplies the base
+case. The final assertion is finite iteration with the new
+predecessor, using the result just proved at every weight.
+\end{proof}
+
+The reserve property uses a tree of answers. Only the initial
+selection of one answer per finite request uses the internal
+choice clause. Subsequent answers are already stored.
+
+\section{Moving a block below its initial model}
+A representation is a list of weak labels of $U$, one per
+vertex in strictly increasing order of code membership.
+Require
+\[
+                  xR_j y\ \Longrightarrow\
+                         B_x\subm{j+2}B_y.                       \tag{4}
+\]
+Use two tags. A vertex bearing the first tag must be strong.
+One bearing the second must be a sink with an index $i$
+satisfying $\res(P,B_y,w_y,i)$ for its current weight $w_y$
+and its immediate predecessor parameter $P$.
+A sink may also bear the first tag. Once labels are named in
+$U$, validity is arithmetic in $U,X$.
+
+\begin{lemma}[Splitting]\label{split}
+If a represented graph splits its last vertex of positive
+weight into a nonempty list, the result has a representation
+ending strictly below the old last label in code membership.
+\end{lemma}
+\begin{proof}
+Let $B$ be the last label. For the second tag read its
+response for the specified list. For the first use
+Lemma~\ref{reserve} with this $B$ and the predecessor
+parameter. In either case place the new models $C_j$ in
+order, with the second tag and the specified indices. They
+are weak by agreement with $B$ through level one. Every
+old earlier model is a column of each $C_j$, by the
+predecessor condition. If an earlier model $A$ satisfied
+$A\subm{k+2}B$ for an incoming color $k$, it satisfies
+$A\subm{k+2}C_j$. For $k+2\le h$ use common agreement
+with $B$. For $k+2=h+1$ use the intermediate-model
+argument in Section 2. Thus all inherited edges satisfy (4).
+No new model needs to be a source.
+\end{proof}
+
+\begin{lemma}[Compression]\label{compress}
+If a represented graph copies at $aR_s b$, the resulting graph
+has a representation ending strictly below $B_b$.
+\end{lemma}
+\begin{proof}
+Write $A=B_a$, $B=B_b$. The source $a$ bears the first tag
+and $A\subm{s+2} B$. The old block of model labels and
+indices on $[a,b)$ can be named as a finite tuple inside $B$.
+The prefix before $a$ is available in $A$ as a finite tuple.
+Use the prefix, $X$ and numerical data of the graph as
+parameters. Ask in $B$ for the existence of a block above
+that prefix, with the following requirements.
+\begin{enumerate}
+\item Its labels contain $X$, are $\beta_1$-models, satisfy the
+given tags and are increasing in membership with the prefix.
+All old relations internal to the block and from the prefix
+into the block satisfy their versions of (4).
+\item For every $j<s$ and every $x$ in the block with $xR_j b$,
+the new label at $x$ is a $\beta_{j+2}$-model relative to
+the current universe.
+\end{enumerate}
+All tag and named-edge requirements in the first item are
+arithmetic, apart from the displayed $\beta_1$ condition.
+The reserve at a second-tag vertex is tested on named reals.
+The first vertex of the block always has the first tag.
+The second item costs at most $\Pi^1_{s+1}$. At $s=0$ it is
+empty and $\Pi^1_1$ suffices. Quantifying the block gives
+a $\Sigma^1_{s+2}$ formula. Crucially, the block being
+moved is quantified, with no old code for it required in $A$.
+
+The original block witnesses this assertion in $B$. Weakness
+in $B$ follows from weakness in the ambient universe and
+$\beta_1(B)$. Reflect to $A$. This gives a fresh block of
+labels which are columns of $A$, above the retained prefix.
+Its labels are genuinely weak by $\beta_1(A)$. It satisfies
+all named conditions, and for every crossing source in the
+second item its new label $C_x$ satisfies
+\[
+                              C_x\subm{j+2}A.                     \tag{5}
+\]
+Put that block before the original block. The latter still
+begins with $A$. Formula (5) gives all required new edges
+into its first vertex. For an edge into $y\ne a$, (1)
+requires $aR_j y$ as well. Use (4) and transitivity. A
+changed predecessor at the start of the original block
+causes no change in a reserve test, since its first vertex
+has the first tag. The same observation applies to the
+inserted block. Every other predecessor within a block has
+been carried with it. A second-tag vertex remains a sink
+by (1).
+
+Repeat this insertion immediately before the still original
+block. At each insertion retain the entire enlarged prefix.
+Include its required edges to the block in the first item.
+They already hold into the original block by the preceding
+insertion. The second item still uses precisely the old
+$xR_j b$ for the block about to be copied. No edges from
+the enlarged prefix into $b$ need to be hypothesized. Thus
+the same two models $A,B$ suffice at every repetition. After
+$q$ insertions there are $q+1$ blocks with exactly the
+required obligations, including between nonconsecutive copies.
+All labels of the original block are strictly below $B$.
+For $q=0$ simply omit the last vertex.
+
+For variable $q$ this is arithmetic induction. One may search
+for the least tuple of column indices in $A$ meeting the
+reflected conditions, all of which are arithmetic when
+relativized to the named $A$. The prefix passed to a
+subsequent search consists only of columns of $A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a nonempty representable graph take the least value
+$l(B_b)$ in the order of Lemma~\ref{desc} over all valid
+representations. Give the empty graph the separate bottom
+point. The minimum function on the representable graphs
+exists by arithmetic comprehension. It is a function of the
+current finite position with fixed parameters, independent
+of a future play. Apply Lemmas~\ref{split} and
+\ref{compress} to a representation attaining the minimum.
+An ordinary deletion, including the empty split, restricts
+the representation to a prefix and strictly lowers the label.
+Taking the minimum at the new graph preserves strict decrease.
+
+Initially use the first $k$ models from (2) for any $k\le m$
+vertices. They have the first tag by Lemma~\ref{strong}
+and agree through $h+1$ by common agreement with $U$.
+This meets (4) for every choice of the forward edges.
+Arithmetic induction on a finite play proves representability
+at every point. An infinite play would contradict well-ordering
+of $L$. Apply the fixed chain theorem of Section 2 to obtain
+the asserted theorem of $P_{h+1}$.
+\end{proof}
+
+\section{Matrix and comprehension consequences}
+Use normalized BM4. Its columns, padded to $h$ rows, carry
+the strict row-ancestry relations. Row zero uses the nearest
+strictly smaller entry to the left. Higher rows restrict
+the search to the strict ancestors in the preceding row.
+At the highest available row $s$ of the last column $b$
+choose the direct parent $a$. Copy $[a,b)$ as above. In copy
+$i$ add $i(b_j-a_j)$ in row $j<s$ at $a$ and its row-$j$
+descendants. If there is no parent, delete. This is a special
+case of the graph transition by the parent calculation in
+\cite[Lemma 2.1]{relative}. In particular a split has identical
+incoming edges to each sibling because the first entries
+tie. These are finite identities over $\A$.
+
+The following elementary use of (2) isolates the effect of number
+induction in our negative result.
+\begin{lemma}\label{models}
+For $n\ge1$, every fixed $\Pi^1_1$ sentence provable in
+$Q_n$ is provable in $P_{n+1}$. In particular
+$|Q_n|_{\Pi^1_1}\le |P_{n+1}|_{\Pi^1_1}$.
+\end{lemma}
+\begin{proof}
+In $P_{n+1}$ take $B\subm{n+1}U$ as in (2) with $m=1$.
+For every fixed instance of a $\Pi^1_n$ comprehension axiom
+in a given proof, $B$ satisfies that axiom. Indeed the
+predicate can be put in the form
+$\varphi(k,Z)\equiv\forall Y\,\psi(k,Y,Z)$ with $\psi$
+of class $\Sigma^1_{n-1}$, using the arithmetic case for $n=1$.
+For parameters in $B$, compute the set of true instances
+in $B$ arithmetically from its code in $U$. At each false
+instance take the least index of a counterexample in $B$.
+All these choices form a sequence in $U$. Agreement transfers
+the positive statements and the failures of $\psi$ to $U$.
+Existence of the set and the sequence with these two kinds
+of tests is $\Sigma^1_{n+1}$. The positive test is
+$\Pi^1_n$ and the negative witness test at most
+$\Pi^1_{n-1}$. Reflect to $B$.
+
+Each fixed induction instance holds in $B$ by numerical
+induction on its arithmetic relativization to that code.
+The other axioms and the finitely many proof inferences
+are verified in the same interpretation. The conclusion
+passes out by $\beta_1$ correctness of $B$. This is a proof
+for each given derivation, which suffices for the inequality
+of ordinals.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{application}]
+The positive direction follows from Theorem~\ref{main} at
+the given width. We give the negative calculation to fix
+both the endpoint and the convention for ordinals. Let
+$S_j=(0^j)(1^j)$ with $a^j$ denoting repetition. In the
+generated well-order \cite{hunter,goucher}, write $\rho$
+for position and $\alpha_k=\rho(S_{k+1})$. Its initial
+segment there consists precisely of the words of height at
+most $k$. Height never increases, every first move at
+$S_{k+1}$ drops the height, and comparison is reachability.
+The rank of the tree of changed expansions of a generated
+word is its position, by the first-step decomposition of paths.
+If $T^+$ proves $W(A)$, its Kleene--Brouwer order is provably
+well-ordered. The root comes last, so its type strictly
+exceeds the root rank. The true $\Sigma^1_1$ axioms do
+not raise the ordinary ordinal of our sound theories by
+Kreisel's theorem \cite[Proposition 2.1]{walsh}. Hence
+\[
+                         \rho(A)<|T|_{\Pi^1_1}.
+\]
+Use the indexed upper bound of \cite{hzy} for each $k\ge1$,
+$|P_k|_{\Pi^1_1}\le\alpha_{k+1}$. The arithmetic-comparison
+convention used there covers the primitive recursive
+Kleene--Brouwer presentations here, putting invalid codes
+last if necessary. For a matrix of exact height $h\ge3$
+we obtain
+\[
+       |P_{h-2}|_{\Pi^1_1}\le\alpha_{h-1}\le\rho(A).
+\]
+This proves the first exclusion. Apply Lemma~\ref{models}
+for the second.
+\end{proof}
+
+\begin{corollary}\label{bounds}
+For $n\ge2$, the following bounds hold for the ordinary
+ordinal, with no constructible-hierarchy argument required
+for the lower bound.
+\[
+              \alpha_{n-1}\le |P_n|_{\Pi^1_1}
+                              \le\alpha_{n+1}.
+\]
+For every fixed $h\ge1$ the weighted graph principle of
+Theorem~\ref{main} establishes in $\Z$ termination of the
+unweighted seed $S_h$. Thus the lower ordinal comparison
+$\operatorname{otp}(\mathrm{BM4})\le |\Z|_{\Pi^1_1}$ follows
+from the generated comparison and the chain theorem.
+\end{corollary}
+\begin{proof}
+At each fixed $m$ use the $m$-vertex complete graph in $n-1$
+colors. The $(n-1)$-row diagonal with columns
+$0^{n-1},1^{n-1},\ldots,(m-1)^{n-1}$ has this ancestry
+graph. Its termination yields a provable Kleene--Brouwer
+order longer than its position. These positions are cofinal
+below $S_n$ by the first expansions of that seed. The upper
+bound is as above. For the full theory use the two vertices
+of $S_h$ and $h$ colors. Their positions are cofinal in
+the full order.
+\end{proof}
+
+The graph game depends only on finite order, edges, copying
+and the given comparison on weights. In contrast, the rank
+function in Theorem~\ref{main} is relative to the model codes.
+The proof is an internal termination argument for fixed sizes.
+A primitive recursive labeling of arbitrary proof reductions
+in a weak arithmetic base is a separate requirement.
+The method makes the source of its numerical gap explicit.
+At color zero the existence of a block of correct models costs
+$\Sigma^1_2$ because the models must be $\beta_1$-correct.
+Each higher color retains a new requirement of agreement with
+the moving upper endpoint. Reducing this cost would require
+a different argument for at least one of these steps.
+
+\begin{thebibliography}{9}
+\bibitem{asy} J.~P.~Aguilera, Y.~Suzuki and K.~Yokoyama,
+\href{https://arxiv.org/html/2411.17415v1#S2}{\emph{On some
+subtheories of Strong Dependent Choice}}, Section 2.
+\bibitem{hunter} R.~Hunter,
+\href{https://arxiv.org/abs/2307.04606}{\emph{Well-Orderedness
+of the Bashicu Matrix System}}, Sections 1--2.
+\bibitem{goucher} A.~P.~Goucher,
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}
+{\emph{The proof-theoretic ordinal of full second-order arithmetic
+and the Bashicu matrix system}}, Lean sources, revision
+\texttt{fd800ec}.
+\bibitem{hzy} hzy,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/tree/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds}
+{\emph{Finite-row bounds for the proof-theoretic ordinals of
+analytical comprehension}}, revision \texttt{aecb272}.
+See \texttt{PROOF.md} and \texttt{FiniteRowUpper.lean}.
+\bibitem{walsh} J.~Walsh,
+\href{https://arxiv.org/abs/2209.09765}{\emph{Characterizations
+of ordinal analysis}}, Theorem 1.2 and Proposition 2.1.
+\bibitem{relative} \emph{Relative termination and diagonal cuts in
+the Bashicu matrix order}, companion manuscript, Section 2.
+\bibitem{pivot} \emph{Choosing a pivot in the Bashicu matrix
+system}, companion manuscript.
+\end{thebibliography}
+\end{document}

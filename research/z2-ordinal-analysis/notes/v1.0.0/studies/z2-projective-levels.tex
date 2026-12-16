@@ -1,0 +1,1328 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PiCA}[1]{\Pi^1_{#1}\text{-}\mathsf{CA}_0}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\ot}{\operatorname{otp}}
+\newcommand{\KB}{\mathrm{KB}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathcal R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\C}{\mathcal C}
+\newcommand{\topm}{U}
+\newcommand{\mo}{\mathrel{\in_{\mathrm c}}}
+\newcommand{\subm}[1]{\mathrel{\prec_{#1}}}
+\newcommand{\ar}{\operatorname{ar}}
+\newcommand{\ext}{\operatorname{Ext}}
+\newcommand{\gap}{\mathbin{*}}
+\newcommand{\ins}[2]{I_{#1}^{#2}}
+\newcommand{\sfx}{\mathbin{{}^\frown}}
+\newcommand{\q}{\mathsf q}
+\newcommand{\act}{\mathcal A}
+\newcommand{\rank}{\rho}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\BM}{\mathrm{BM4}}
+\newcommand{\hzy}{\texttt{hzy}}
+\title[Finite rows and projective comprehension]{Finite rows of the Bashicu matrix system\\
+and projective comprehension}
+\author{}
+\date{Research draft for verification, December 2026}
+\begin{document}
+\begin{abstract}
+We give an argument for the lower bound $\alpha_{n+1}\le
+|\PiCA{n}|_{\Pi^1_1}$, where $\alpha_h$ is the order type
+of the generated Bashicu matrices with at most $h$ rows.
+For each fixed width we prove termination from the complete
+diagonal of height $n+1$. Two rows are treated by operations
+on sets of finite graphs. Only the remaining rows require
+reflection between coded models. A restriction lemma permits
+a set of graphs defined over a longer chain of models to be
+used over a shorter chain. In a copy at row $s\ge2$, all the
+conditions on the new block together have complexity
+$\Sigma^1_s$. With the indexed upper bound of \hzy\ this
+gives equality for every $n\ge1$ and locates the least
+comprehension fragment proving termination of each generated
+matrix of at least two rows.
+\end{abstract}
+\maketitle
+
+\section{Statement and strategy}
+
+Write $P_n=\PiCA{n}$ for $n\ge1$, with set parameters in
+comprehension, number induction for membership in a set,
+and the usual prenex convention. Put $P_0=\A$.
+Write $p_n$ for the supremum of the types of primitive recursive
+well-orders provably well-ordered in $P_n$. We also consider
+the convention allowing an arithmetic comparison formula
+defining a recursive linear order in the standard model.
+The proof gives the same answer in both conventions.
+
+A generated matrix starts at $S_h=(0^h)(1^h)$, $h\ge1$,
+and has undergone finitely many expansions by the fourth
+Bashicu rule. The columns are written from left to right,
+with $t^h$ denoting $h$ copies of $t$. Omit trailing zero
+rows. Let $\rank(M)$ denote the position of $M$, beginning
+with zero, and put
+\[
+     \alpha_h=\rank(S_{h+1}),\qquad
+     K_m^h=(0^h)(1^h)\cdots((m-1)^h).
+\]
+We include the empty matrix. A word of height zero may have
+nonzero width. Let $W(M)$ assert that there is no infinite
+play from $M$, with a move at every nonempty position and
+no move at the empty position. The order on generated
+matrices is given equivalently by nonempty paths of moves
+and by lexicographic comparison with zero padding
+\cite{hunter,goucher,pivot}.
+
+\begin{theorem}[Separate diagonals]\label{lower}
+For each $n\ge1$ and each standard $m$,
+\[
+                       P_n\vdash W(K_m^{n+1}).
+\]
+\end{theorem}
+
+\begin{theorem}[Row calibration]\label{main}
+With the indexed upper bound of \cite{hzy}, for each $n\ge1$
+\[
+                           p_n=\alpha_{n+1}.
+\]
+For each fixed generated $M$ and $n\ge1$,
+\[
+         P_n\vdash W(M)
+                 \quad\Longleftrightarrow\quad
+                     \operatorname{ht}(M)\le n+1 .
+\]
+For a generated matrix of height $h\ge2$ the least $n\ge0$
+proving its termination is $h-1$.
+\end{theorem}
+
+Theorem~\ref{lower} is the substantive assertion of this paper.
+In particular it treats the case $p_2$ in the question
+of \hzy\ \cite{mo}. We give a paper proof. The Lean verification
+in \cite{hzy} used in Theorem~\ref{main} concerns the opposite
+inequality. The unrestricted equality for $\Z$ is due to
+Goucher \cite{goucher}. The point here is to control the
+number of rows at a \emph{fixed} projective level.
+
+A method for proving termination is to give every column a
+coded model and to reflect the whole block being copied into
+the model at its first column. The cost of asking for a
+$\beta_1$-correct model is already $\Sigma^1_2$. If every
+row requires such a reflection, $n$ levels buy only $n-1$
+rows. Instead we keep labels only along one chain of ancestors.
+The intervening columns are finite graphs with places for
+incoming edges. At the bottom row we prove closure under
+attaching a terminating graph. At the next row we make
+a graph act on an arbitrary set of graphs meeting a test
+condition. That action, used repeatedly, accounts for all
+the copies at this row. For each subsequent row we can now
+reflect a finite list of these actions. The distinction
+between a list with an open end and the graph obtained by
+closing it will be important.
+
+\section{Finite graphs with places}\label{graphs}
+
+\subsection{The copying rule}
+
+Use colors $0,\ldots,h-1$ with $h=n+1$. A graph is a finite
+ordered list of vertices with forward relations $R_j$ in
+these colors. The last vertex $b$ is terminal. If it has no
+incoming edge, delete it. Otherwise let $s$ be the greatest
+incoming color and choose the last $a$ with $aR_s b$.
+For a digit $q\ge0$ retain the part before $a$ and put
+$q+1$ copies of $[a,b)$ after it. Keep the internal edges
+and those from the retained part into each copy. The edges
+between distinct copies $i<l$ are precisely
+\begin{equation}\label{cross}
+ x_i R_j y_l
+   \quad\Longleftrightarrow\quad
+ j<s,\quad xR_j b,\quad (y=a\ \text{or}\ aR_j y).
+\end{equation}
+Digit zero deletes $b$. We use the specified choice of
+$a,s$ throughout. Write $\W$ for the set of all finite
+graphs without infinite play under this rule. This set exists
+by $\Pi^1_1$ comprehension, since the moves are arithmetic.
+In particular, for each nonempty $G$,
+\begin{equation}\label{wind}
+       G\in\W\quad\Longleftrightarrow\quad
+                   \text{every child of }G\text{ belongs to }\W.
+\end{equation}
+On any given $G\in\W$ induction along moves is available
+for arithmetic formulas with set parameters. A failure of a
+progressive assertion gives a sequence by choosing the least
+failing digit at each step.
+
+For a complete graph on $m$ vertices the numbers of predecessors
+in the respective colors give precisely $K_m^h$. For the link
+with arrays, start with all earlier vertices as candidates,
+then in color $j$ repeatedly take the closest candidate with
+a smaller $j$th entry, restricting the candidates for the next
+color to the ancestors just obtained. In the graph of these
+ancestor relations the expansion on arrays gives \eqref{cross}
+\cite[Lemma 2.5]{hunter}. Conversely, on descendants of a
+complete graph, counting predecessors in each color and applying
+this scan recovers the relations \cite[Section 2]{pivot}.
+This step also follows from the finite identities in
+\cite{goucher}. It involves only arithmetic induction on
+finite plays. We may thus work with graphs. The intermediate
+tests below may use graphs outside the generated domain.
+
+\subsection{Places and grafting}
+
+A term $X$ of arity $r$ is a nonempty graph with first
+vertex $x$ such that $xR_0y$ for every other vertex $y$.
+In addition there are $r$ places $0,\ldots,r-1$ for incoming
+edges of colors $j\ge1$. For each place, color and vertex,
+specify whether the edge is present. Each place must send
+color $1$ to $x$. No test on the higher edges of an arbitrary
+term is imposed. A term of arity zero is ground.
+
+For $X$ of arity $r$ and $Y$ of arity $d\le r+1$, define
+$X\gap Y$ of arity $r$ by the following rules.
+\begin{enumerate}
+\item Concatenate, retaining all internal edges and all
+incoming incidences of $X$. Give every vertex of $Y$ an
+edge of color $0$ from the first vertex of $X$.
+\item In $Y$, keep the incidences from places $i<r$.
+If $d=r+1$, interpret its place $r$ by the first vertex of
+$X$. Put in just the edges specified by that place.
+There are no other edges.
+\end{enumerate}
+We also allow $X\gap L$ for an arbitrary ground graph $L$,
+including the empty graph, by the same rule with no places
+on $L$.
+
+Unless parentheses indicate otherwise, a list of terms stands
+for their right-associated product. A list is compatible when
+each next arity is at most the current arity plus one.
+Write $Q[Z]$ for appending $Z$ to the \emph{list} $Q$ and
+then forming the product, and $\bar Q$ for the product of
+$Q$ alone. Thus for $Q=(X,Y)$ we have
+\[
+             Q[Z]=X\gap(Y\gap Z),\qquad
+                  \bar Q\gap Z=(X\gap Y)\gap Z .
+\]
+In the first expression $Z$ hangs from $Y$, in the second
+from $X$. The distinction will determine the row-zero edges
+in the copying argument.
+
+\begin{lemma}\label{bottom}
+Disjoint concatenation preserves membership in $\W$. If $X$
+is a ground term in $\W$ and $L\in\W$, then $X\gap L\in\W$.
+\end{lemma}
+\begin{proof}
+A disjoint final graph plays on its own until empty. For the
+second assertion use induction on $L\in\W$. If its last
+vertex has an incoming edge in $L$, the selected edge stays
+in $L$ because the only new incoming edge is in color zero
+and comes from an earlier vertex. Each child is $X\gap L'$
+for a child $L'$ of $L$. Otherwise, when $L$ is nonempty,
+the pivot is the first vertex of $X$ in color zero. Its
+children are disjoint repetitions of $X\gap L^-$, where
+$L^-$ drops the last vertex. Apply induction and the first
+assertion. The empty case is the hypothesis on $X$.
+\end{proof}
+
+
+\subsection{Inserting a place}
+
+A mask $J$ is a subset of $\{1,\ldots,h-1\}$ containing $1$.
+For $0\le p\le r$, the term $\ins pJ X$ has arity $r+1$.
+Insert a new place immediately before place $p$, or at the end
+if $p=r$. Old places retain their incidences. In color $j\in J$
+the new place copies the incidences of old place $p$ if $p<r$.
+For $p=r$ it goes to the first vertex of $X$ and to exactly
+those further vertices to which that first vertex sends color
+$j$. Give it no other edges. This operation does not change
+the vertices of $X$.
+
+\begin{lemma}[Propagation]\label{insert}
+Write $r=\ar(X)$, $d=\ar(Y)\le r+1$. For $p\le r$,
+\begin{equation}\label{propagate}
+  \ins pJ(X\gap Y)=
+  \begin{cases}
+     \ins pJ X\gap\ins pJ Y&\text{if }d>p,\\
+     \ins pJ X\gap Y&\text{if }d\le p .
+  \end{cases}
+\end{equation}
+The second case holds for every ground suffix $L$.
+For $i<p$ and arbitrary masks $H,J$, reading operations
+from right to left,
+\begin{equation}\label{switch}
+                     \ins iH\ins pJ=\ins {p+1}J\ins iH .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $p<r$, the old place has incidences into $Y$ precisely
+as specified by $Y$ if $p<d$, and none if $p\ge d$.
+A last place represented by the first vertex of $X$ is
+still represented by it. When $p=r$ the only possible
+links of positive color from the first vertex of $X$ to $Y$
+are given by the last place of $Y$ when $d=r+1$. In this
+case we insert just before that last place. This proves
+\eqref{propagate}. In \eqref{switch} both operations copy
+their respective original places, or the original first
+vertex, and have the same final positions.
+\end{proof}
+
+In a list the insertion acts on the first term and then on
+the subsequent terms up to, and excluding, the first term
+of arity $\le p$. Once it stops, it does not resume.
+For example, on arities $(2,3,4,3,4)$ an insertion at $2$
+gives $(3,4,5,4,5)$, whereas an insertion at $3$ on the
+sublist $(3,4,3,4)$ gives $(4,5,3,4)$. The equality at
+the stopping place is essential.
+
+\begin{definition}\label{context}
+A prefix at level $a$ is a nonempty compatible list $Q$
+starting at arity $a$, with all subsequent arities strictly
+greater than $a$. An insertion at $p\le a$ acts on all its
+terms. Call these \emph{base insertions}. Call an insertion
+at $p\ge a+1$ on a term of arity greater than $a$ an
+\emph{extra insertion} at level $a$. Positions must always
+be available. For a fixed input arity $q>a$, a test at
+level $a$ has the form
+\[
+                        X\longmapsto Q[\sigma X],
+\]
+where $\sigma$ is a finite list of extra insertions and
+the list ending with $\sigma X$ is compatible.
+\end{definition}
+
+After $l$ base insertions, transport the prefix componentwise
+and raise each position of $\sigma$ by $l$, keeping the masks.
+Write $T^\tau$ for the transported test under the base path
+$\tau$. We have $T^\tau(\tau X)=\tau T(X)$ by
+\eqref{switch} and \eqref{propagate}. A test can also be
+applied to an input which has not come by transport.
+
+\begin{lemma}[Composition of tests]\label{compose}
+Suppose $L(X)$ is a compatible list product with a fixed
+nonempty prefix, all its arities strictly greater than $a$,
+ending in $\delta X$ for extra insertions $\delta$ at
+level $a$. If $T$ at level $a$ accepts inputs of the
+arity of $L(X)$, then $T(L(X))$ is a test at level $a$.
+Under base insertions its componentwise transport agrees
+with the composition of the transported operations on
+\emph{all} inputs of the new arity.
+\end{lemma}
+\begin{proof}
+For each extra insertion in $T$, apply \eqref{propagate}
+to the prefix of $L$ from left to right. Update the terms
+reached and increase their arities by one. If the insertion
+reaches the final slot, append it to the list of operations
+there. Which insertions reach that slot is determined by
+the successive arities, including that of the slot. The
+list remains compatible. Prepend the prefix of $T$.
+Its first term is now the only one of arity $a$. A base
+insertion increases all arities and all extra positions
+by one. The same comparisons are made, and \eqref{switch}
+gives the same terms in the prefix. The calculation on the
+slot therefore uses the same shifted list regardless of
+its contents.
+\end{proof}
+
+\section{Labels and paths}\label{labels}
+
+We treat $n\ge2$ first. All reasoning for the lower bound
+is in $P_n$. The convention for coded models agrees with
+\cite[Section 2]{asy}. Write $X\mo B$ if $X$ equals a column
+of the real $B$, which codes a structure with the ambient
+numbers and with its columns as sets. All the models used
+below satisfy $\A$. In particular, if $A\mo B$, every column
+of $A$ belongs to $B$. The code membership relation on these
+models is transitive. A finite tuple of columns can be joined
+in $B$, including for variable finite lengths. Use arithmetic
+induction on existence of a column index, with $B$ as parameter.
+
+For $j\ge1$ let $A\subm j B$ mean that $A\mo B$ and $A$
+agrees with $B$ through $\Sigma^1_j$ on parameters in $A$.
+When the upper structure is the universe this agreement
+condition is denoted by $\beta_j(A)$. We recall the following
+facts to specify the complexity of the reflection used here.
+\begin{enumerate}
+\item $\beta_j(A)$ is expressible by a $\Pi^1_j$ formula.
+Agreement between two named structures is arithmetic in
+their codes. The relations $\subm j$ are transitive and
+decrease with $j$ in the sense of inclusion.
+\item If $B$ is $\beta_1$ and $A\mo B$, then $\beta_1(A)$
+holds exactly when $B$ thinks it holds. We use no such
+absoluteness for the higher levels.
+\item For fixed $l$, $P_n$ proves the existence, over
+every $X$, of a chain
+\begin{equation}\label{tower}
+ X\mo M_0\mo\cdots\mo M_l\mo U,\qquad
+                 M_i\subm n U\quad(i\le l),\qquad \beta_1(U).
+\end{equation}
+\end{enumerate}
+The last assertion is \cite[Definitions 2.8--2.9 and
+Corollary 2.15]{asy} with $e=1$, $i=n$. It also follows by
+taking a fixed finite iteration of $\beta_n$ model existence
+in strong $\Sigma^1_n$ dependent choice and using the quoted
+conservation theorem on \eqref{tower}. No uniform assertion
+for arbitrary $l$ is used.
+
+For the first two facts one can use a fixed universal formula
+at each level as in \cite[Remark 2.6]{asy}. The condition
+that a true existential assertion at the level in question
+has a witness in the coded structure with the matrix true
+there has the indicated universal bound. For the converse
+direction of agreement use the witness in the structure
+and agreement one level down. The relativization of each
+fixed formula uses numerical indices for the set variables
+and so is arithmetic. Uniformity in the numerical parameter
+of the universal formula causes no further set quantifier.
+The reduction of a fixed arithmetic matrix to a universal
+form can include its truth table in the last set block,
+using a witness for an existential block and an implication
+for a universal block. These fixed truth tables exist in
+$\A$. Several parameters can be joined into one. In particular
+all comparisons between names, even for a list of variable
+length, use one arithmetic test per level.
+
+\begin{definition}\label{label}
+A label is a $\beta_1$ model $B$ containing $\W$ and satisfying
+the following two internal requirements for a fixed universal
+$\Pi^1_1$ predicate $V(t,Y,Z)$ with parameters.
+\begin{enumerate}
+\item Comprehension is available for this predicate.
+\item If for every $t$ there is $Y$ with $V(t,Y,Z)$, a single
+real codes a sequence of such witnesses.
+\end{enumerate}
+\end{definition}
+One may take $V$ to express well-foundedness of a recursive
+tree relative to the parameters, with a numerical index.
+The usual arithmetic normal form for $\Pi^1_1$ predicates
+over $\A$ suffices. Thus the two fixed requirements cover
+the fixed instances below, including those which themselves
+refer to the numerical test of these requirements in a named
+model. The test is arithmetic in the model code. In particular
+the definition of a label does not require satisfaction for
+unrestricted formulas.
+
+\begin{lemma}\label{large}
+Every $M_i$ in \eqref{tower} for $X=\W$ is a label.
+Earlier models in this chain agree with later ones through
+level $n$.
+\end{lemma}
+\begin{proof}
+Agreement follows from common agreement with $U$. Let
+$M=M_i$. We have $\beta_1(M)$, and $M\subm 2 U$.
+Inside $U$, satisfaction of the fixed predicate in $M$
+is an arithmetic test. To obtain choice, take the least
+witnessing column index for each number and join the
+columns in $U$. Agreement makes them witnesses in $U$.
+The assertion of a joint sequence is $\Sigma^1_2$ and
+reflects to $M$. For comprehension, compute the positive
+set in $U$ from the code $M$. At its negative entries pick
+the least indices of counterexamples to the universal set
+quantifier in $M$. Existence of the positive set with
+these counterexamples is again $\Sigma^1_2$, by the universal
+test at positive entries and the arithmetic tests at the
+negative ones. Reflect to $M$.
+\end{proof}
+
+\begin{lemma}\label{descl}
+There is no infinite sequence of labels $B_{i+1}\mo B_i$.
+\end{lemma}
+\begin{proof}
+In $B_i$ form $D_i$, the ordered sum in column order of all
+linear orders coded in $B_{i+1}$ that $B_{i+1}$ thinks are
+well-orders, followed by one last point. The test of the fixed
+sentence of well-ordering is arithmetic in $B_{i+1}$. The
+sum is a well-order by $\beta_1$ correctness, since a descent
+eventually lies in one summand. We have $D_i\mo B_i$.
+The whole order $D_{i+1}$ occurs as a summand of $D_i$
+before its last point. Given the sequence, the sums and
+least column indices for these occurrences are obtained
+arithmetically. Compose the inclusions into $D_0$ along
+finite prefixes of the sequence. The images of the last
+points descend strictly, a contradiction.
+\end{proof}
+
+
+Fix one label $G$ and use as labels the columns of $G$
+that meet Definition~\ref{label}. In the application take
+$G=M_m$ in \eqref{tower}. The extra model allows simultaneous
+coding of all the tables used for a given width.
+
+A \emph{world} is a nonempty list $w=(M_0,\ldots,M_r)$
+of labels in increasing order of code membership.
+Its depth is $|w|=r$ and its endpoint is $M_r$.
+The list carries no graph edges. An extension step inserts a
+label $L$ just before some $M_p$, possibly the endpoint,
+retaining the membership ordering. Choose a mask $J$ subject to
+\begin{equation}\label{mask}
+                  j\in J,\ j\ge2\quad\Longrightarrow\quad
+                                     L\subm j M_p .
+\end{equation}
+Act on any term of arity at least $r$ by $\ins pJ$. A path
+$\tau:w\to v$ is a finite sequence of these steps, possibly
+empty. We denote its term operation also by $\tau$.
+Write $\ext(w)$ for the set of worlds obtainable from $w$.
+All end in the same label as $w$. Several paths between the
+same two worlds may act differently.
+
+\begin{lemma}[Separating a path]\label{separate}
+Suppose $w$ ends in $D$ and $\eta$ is a fixed nonempty
+continuation of the chain. A path starting at $w\eta$ may
+be reordered so that insertions up to and including the
+position of $D$ occur first and all insertions strictly to
+its right occur afterwards. Its action is unchanged. If the
+first part gives $w'$ of depth $d$, the second part acts
+by extra insertions at level $d$. Every subsequent path
+on $w'$ lifts with the right part of the resulting chain fixed.
+\end{lemma}
+\begin{proof}
+Interchange adjacent steps in the wrong order by
+\eqref{switch}. Each inserted label still has the same
+target with the same permitted mask. The new label on
+the left is a column of $D$ and hence of every label to
+its right after $D$. This also proves the lifting assertion.
+\end{proof}
+
+\section{Actions and their codes}\label{actions}
+
+At each world $w$ we shall form a set $C_w$ of terms of
+arity $|w|$. There is one recursion, on the endpoint by
+code membership. We first specify the families that can be
+used when the values at a given endpoint are available.
+
+\begin{definition}\label{families}
+A family over $u$ of excess $e\ge0$ assigns to each
+$v\in\ext(u)$ a set $F_v$ of terms of arity $|v|+e$.
+A family is \emph{admissible} in either of the following cases.
+\begin{enumerate}
+\item It is the family $F_v=C_v$ of excess zero. Call this
+the identity family.
+\item It has $e>0$ and satisfies the following three conditions.
+\begin{enumerate}
+\item For $\tau:v\to v'$ and $Y\in F_v$, one has
+$\tau Y\in F_{v'}$.
+\item For $Y\in F_v$ and $L\in\W$, one has $Y\gap L\in F_v$.
+\item Each $Y$ of the prescribed arity outside $F_v$ has
+a witness consisting of a path $\tau:v\to v'$ and a test
+$T$ at level $|v'|$ satisfying
+\begin{align}
+  & T(\tau Y)\notin C_{v'},                                      \label{reject}\\
+  & T^\lambda(Z)\in C_t\quad
+           (\lambda:v'\to t,\ Z\in F_t).                         \label{persist}
+\end{align}
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+We call \eqref{persist} persistence. It requires success
+on every member at the future world. Failure in
+\eqref{reject} need hold only at $v'$. At a world already
+reached one can discard all family entries outside its
+own extensions and obtain an admissible family there.
+
+\begin{definition}\label{action}
+A term $X$ of arity $|w|$ belongs to $C_w$ if for every
+path $\tau:w\to v$ the following requirements hold.
+\begin{enumerate}
+\item If $|v|=0$, then $\tau X\in\W$.
+\item If $v=uB$, then for every admissible family $F$
+over $u$ and every $Y\in F_u$,
+\begin{equation}\label{apply}
+                              Y\gap\tau X\in F_u .
+\end{equation}
+Here $uB$ denotes appending the single label $B$ to a
+nonempty world $u$.
+\end{enumerate}
+\end{definition}
+In the second clause the endpoint of $u$ is a column of $B$.
+All the values used to define admissibility over $u$ have
+that earlier endpoint, even in \eqref{persist}. The arity
+of $\tau X$ is $|u|+1$, so the product always exists.
+Concatenating paths gives
+\begin{equation}\label{forward}
+                X\in C_w,\quad \lambda:w\to w'
+                   \quad\Longrightarrow\quad \lambda X\in C_{w'}.
+\end{equation}
+
+\begin{lemma}[Tables]\label{tables}
+The sets $C_w$ exist simultaneously for worlds below $G$.
+For any label $B$ and label $A\mo B$, the values at $A$
+and all lower labels have a certificate which is a column
+of $B$. Checking a proposed certificate for $A$, with
+$A,\W$ given and $A$ a label, is $\Pi^1_1$. Correct
+certificates agree on their values wherever both apply.
+\end{lemma}
+\begin{proof}
+A label is lower than $A$ if it is a column of $A$.
+For a fixed endpoint $A$, name the other labels of a
+world by least column indices in $A$. Finite joins or
+indices for reals in a submodel may be converted to these
+indices by arithmetic search. Whether a column of $A$
+is a label is arithmetic in $A,\W$, by testing
+$\beta_1$ relative to $A$ and evaluating the fixed extra
+requirements in the named model. These tests are correct
+since $A$ is $\beta_1$. Paths and masks are arithmetic,
+since a test of \eqref{mask} is between two named models,
+possibly with $A$ itself as upper model. This coding is
+local to the endpoint. In a table for several endpoints,
+read the entries for each in its own coding.
+
+A certificate has a column of values for every endpoint
+at or below $A$, recording membership for each world and
+each term. At an endpoint $D$, once the columns for lower
+endpoints are specified, admissibility of a real coding
+a family in \eqref{apply} is arithmetic in that real and
+the earlier columns. The witness in \eqref{reject} is a
+finite path and a finite test, and \eqref{persist}
+quantifies over numbers. Thus positive entries of the
+defining equations require only a universal real quantifier.
+Include with every negative entry of the right shape an
+actual path, and, if needed, a family and a member witnessing
+failure. Checking these witnesses is arithmetic. Require
+invalid codes to be false by convention. This gives the
+asserted $\Pi^1_1$ check. Two certificates cannot disagree
+on a value. A disagreement with agreement on all lower
+values contradicts the same defining equation. Otherwise
+one could arithmetically follow disagreements downwards,
+contrary to Lemma~\ref{descl}.
+
+We verify availability \emph{inside} $B$. Suppose that
+for each label $D\mo A$ there is a certificate in $B$
+at $D$. Inside $B$ collect these by the choice requirement
+of Definition~\ref{label}. Use indices in $A$ and a trivial
+answer at nonlabels. The checks are absolute by
+$\beta_1(B)$. Read the earlier columns from this sequence,
+using agreement on overlaps. For the remaining values at
+$A$, apply $\Pi^1_1$ comprehension inside $B$ to the
+defining equation with this sequence as parameter.
+Choose failure witnesses for the negatives by the same
+choice requirement, since the matrix for a given witness
+is arithmetic. This supplies a certificate in $B$.
+Internally verified certificates are correct externally
+by $\beta_1(B)$. The assertion that a specified column of
+$B$ has such a certificate in $B$ is arithmetic in $B,\W$,
+by relativization. Thus this induction is justified by
+Lemma~\ref{descl}, choosing a failing predecessor
+arithmetically in the event of failure. Finally take $B=G$
+and the least witnessing column for each endpoint. This
+gives the simultaneous values and the witnesses for
+negative entries.
+\end{proof}
+
+We record two uses of this coding. First, after the tables
+are fixed, a property of the worlds and their values of
+complexity $\Pi^1_1$ or $\Sigma^1_1$ can be used in induction
+down endpoints. Form the set of failures on the numerical
+domain below $G$ by comprehension and apply
+Lemma~\ref{descl}. Secondly, if the data of a world ending
+in $A$ are in a label $B$ with $A\mo B$, existence of a
+family with specified arithmetic properties relative to
+the table at $A$ is absolute between $B$ and the ambient
+universe. Choose a certificate in $B$ and use
+$\beta_1(B)$ on the resulting $\Sigma^1_1$ assertion.
+This observation allows an entire witness to a local test
+to be moved by reflection.
+
+
+\section{Ground tests and the bottom color}\label{ground}
+
+A ground test is an operation on terms of fixed arity formed by
+successive insertions and prepending fixed terms by $\gap$,
+ending at arity zero. The result is tested for membership in
+$\W$. Prepending $X$ means taking $X\gap(\cdot)$. A test
+separates a nonmember of a set if it fails on that nonmember
+and succeeds on the whole set.
+
+\begin{lemma}\label{gt}
+Every nonmember of the prescribed arity of $C_w$ or of
+$F_w$ for an admissible family has a separating ground test.
+\end{lemma}
+\begin{proof}
+For $C_w$ take a failed requirement in Definition~\ref{action}.
+The first case supplies a ground test. The second prepends
+a fixed $Y$ after the path. The result fails in $F_u$,
+where all the results on $C_w$ succeed. For an identity
+family this has reduced the problem to $C_u$. For a positive
+family use \eqref{reject}--\eqref{persist}, which reduces it
+to a $C$ with the same endpoint as $u$. In both cases the
+endpoint has strictly decreased. This proves the assertion
+for $C$ by Lemma~\ref{descl}. The assertion for an arbitrary
+family follows by using its test first. The property for
+$C$ alone is arithmetic in the tables, since a ground test
+is finite.
+\end{proof}
+
+\begin{lemma}[Stability]\label{stable}
+If $X\in C_w$ and $L\in\W$, then $X\gap L\in C_w$.
+\end{lemma}
+\begin{proof}
+Induct along moves of $L$ for the assertion with all $w,X$,
+which is arithmetic in the tables. The empty case is clear.
+Take a path $\tau:w\to v$. Its operation carries the term
+to $(\tau X)\gap L$. At depth zero apply Lemma~\ref{bottom}.
+At $v=uB$ take $F$ and $Y\in F_u$ as in \eqref{apply}.
+It suffices by Lemma~\ref{gt} to show that
+\[
+                         Y\gap((\tau X)\gap L)
+\]
+passes every ground test valid on $F_u$.
+
+Fix such a test $T$. Its operations leave $L$ at the end.
+Prepending adds a new color-zero source to the left of all
+the old ones. An insertion cannot add an edge of positive
+color to $L$, since $L$ has no places and the first vertex
+of the term on which we insert has no such edge to $L$.
+Thus if the last vertex has an incoming edge in $L$,
+the ground move acts inside $L$. Every child passes by
+induction and \eqref{apply}.
+
+Suppose there is no incoming edge within $L$. In the ground
+word the pivot is the first vertex of $\tau X$ in color zero.
+It is the last source into the terminal vertex. Put
+\[
+ Z=(\tau X)\gap L^-,\qquad
+                    Y_0=Y,\qquad Y_{i+1}=Y_i\gap Z .
+\]
+For digit $q$ the child is $T(Y_{q+1})$. To see this,
+before applying $T$ the $q+1$ copies of $Z$ are disjoint
+siblings grafted at the first vertex of $Y$. All have the
+same incidences from the preceding part and the same
+places. This description is preserved by one insertion.
+It copies the same incidences to all siblings, including
+when it copies the links of the first vertex. It is also
+preserved by prepending a term, since converting a place
+to an edge and adding a color-zero source treats every
+sibling alike. Induction over the test gives the claimed
+identity, with no crossing between siblings.
+
+By induction $X\gap L^-\in C_w$. Each application of
+\eqref{apply} at the fixed path with this member takes
+$Y_i$ to $Y_{i+1}$ in $F_u$. Thus every ground child
+belongs to $\W$ in this case too. Use \eqref{wind} and
+then separation by ground tests.
+\end{proof}
+
+\section{Restriction to an earlier label}\label{restriction}
+
+The following lemma is what permits an entire copy in color
+one without reflecting a real. A family over a longer chain
+may have been defined using arbitrarily many tests at its
+last label. When the last labels are fixed we must recover
+tests at an earlier label.
+
+\begin{lemma}[Restriction]\label{restrict}
+Let $w$ end in $D$ and let $w\eta$ be a world with
+$\eta$ nonempty. If $F$ is an admissible family over
+$w\eta$, including possibly the identity family, then
+\begin{equation}\label{pull}
+                F'_t=F_{t\eta}\qquad(t\in\ext(w))
+\end{equation}
+is a positive admissible family over $w$.
+\end{lemma}
+\begin{proof}
+Induct on the last label $B$ of $w\eta$. The assertion at
+each label is $\Pi^1_1$ relative to the tables. The only
+universal real needed is a family code. The pullback code
+is arithmetic in that code and the worlds, and admissibility
+is arithmetic after the tables have been supplied. Hence
+the induction discussed after Lemma~\ref{tables} applies.
+
+The excess increases by the length of $\eta$. Forward
+closure follows by lifting paths, including for the
+identity by \eqref{forward}. Stability follows from
+Definition~\ref{families} or Lemma~\ref{stable}. We prove
+the test condition in detail.
+
+Take $t\in\ext(w)$ and a nonmember $X$ of $F'_t$ of the
+correct arity. For a positive $F$ choose a path
+$\tau:t\eta\to v$ and a test $T$ with
+\[
+                       T(\tau X)\notin C_v
+\]
+as in \eqref{reject}. For the identity family take the
+empty path and the identity operation as $T$. In both
+cases at every further path $\mu:v\to v'$ the local
+operation $T^\mu$ takes \emph{all} of $F_{v'}$ into $C_{v'}$.
+
+Expose the failure of $C_v$ by Definition~\ref{action}.
+Since $D$ is before $B$, there is a path $\mu:v\to uB$,
+an admissible $H$ over $u$, and a $Y\in H_u$ such that
+\begin{equation}\label{failH}
+          Y\gap T^\mu(\mu\tau X)\notin H_u .
+\end{equation}
+Here $\mu\tau$ means first $\tau$ then $\mu$.
+We used commutation of transport with a test. Write $E$
+for the endpoint of $u$. Possibly $E=D$.
+
+Separate $\mu\tau$ by Lemma~\ref{separate}. Its first part
+is $\gamma:t\to t'$ on the lower chain. Put $d=|t'|$.
+Now $u=t'\xi$ for a fixed, possibly empty, list $\xi$.
+The remaining term operation $\delta$ uses positions
+$\ge d+1$. The map
+\begin{equation}\label{mapL}
+                L(Z)=Y\gap T^\mu(\delta Z)
+\end{equation}
+takes the input $\gamma X$ outside $H_u$. If $T$ was a
+nontrivial test, its prefix after transport starts at
+arity $|u|+1$ and all subsequent arities are larger.
+Its extra insertions are above level $|u|+1$. The same
+arity $|u|+1$ is the input arity after $\delta$ when
+$T$ was the identity. Thus the list in \eqref{mapL} is
+compatible. Apart from $Y$, every term in the list has
+arity strictly above $d$.
+
+Over $t'$ use the family $H'$ given by $H'_{t''}=H_{t''\xi}$.
+For empty $\xi$ this is just $H$. Otherwise $E\mo B$
+and the inductive hypothesis applied at $E$ makes $H'$
+an admissible positive family. We claim
+\begin{equation}\label{persistentmap}
+       L^\lambda(Z)\in H'_{t''}
+        \qquad(\lambda:t'\to t'',\ Z\in F'_{t''}).
+\end{equation}
+The notation means that the prefix terms are transported
+and the positions of extra insertions are increased by the
+length of $\lambda$. For this calculation lift $\lambda$
+with $\xi B$ fixed. Starting instead at $t''\eta$, replay
+the insertions in $\delta$ with their shifted positions.
+The result is $t''\xi B$. Hence the shifted $\delta$
+takes $Z$ into $F_{t''\xi B}$ by forward closure.
+By persistence of the first test its transported output
+lies in $C_{t''\xi B}$. The transported $Y$ is in
+$H_{t''\xi}$. Apply \eqref{apply} with the empty path and
+this member, discarding any earlier entries of $H$.
+This proves \eqref{persistentmap}. In particular the
+argument did not substitute an old member for $Z$.
+
+If $H'$ is the identity, then $Y$ has arity $d$ and
+\eqref{mapL} is already a test at level $d$.
+Equations \eqref{failH} and \eqref{persistentmap} finish
+the construction with initial path $\gamma$.
+Otherwise $Y$ has arity strictly above $d$. Apply the
+test condition of $H'$ to the failure in \eqref{failH}.
+It gives a further base path $\lambda:t'\to t''$ and a
+test $S$ at $t''$. Use the initial path $\lambda\gamma$
+and the local operation
+\[
+                             S(L^\lambda(Z)).
+\]
+This is a single test at $t''$ by Lemma~\ref{compose}.
+It fails on the transported input, by choice of $S$ and
+commutation. Its persistence follows by composing
+\eqref{persistentmap} at each further world with the
+persistence of $S$. This proves the last requirement for
+\eqref{pull}.
+\end{proof}
+
+\begin{corollary}[Action at the same depth]\label{own}
+For any admissible family $F$ over $u$, $Y\in F_u$ and
+$Z\in C_u$ one has $Y\gap Z\in F_u$.
+\end{corollary}
+\begin{proof}
+If $|u|=0$, then $Z\in\W$. Use stability of $F$,
+including Lemma~\ref{stable} for the identity family.
+Otherwise write $u=tA$ and restrict $F$ to $t$ by
+Lemma~\ref{restrict}. Apply Definition~\ref{action} to
+$Z$ with the empty path and the restricted family.
+Its value at $t$ is precisely $F_u$.
+\end{proof}
+
+
+\section{Finite witnesses for an open end}\label{frames}
+
+We now bundle several terms into a list to be moved as one
+unit. Only its first term has a label. We need to know what
+can be appended at its \emph{last} term after transporting it.
+
+\begin{definition}\label{frame}
+At world $u$ of depth $a$ a \emph{frame} is a prefix $Q$
+at level $a$ admitting the following witness. Take an
+admissible family $F$ over $u$, a member $Y\in F_u$ and,
+if $F$ is positive, a local test $T(V)=P[\sigma V]$
+such that
+\begin{equation}\label{testgood}
+   T^\lambda(V)\in C_t\qquad(\lambda:u\to t,\ V\in F_t).
+\end{equation}
+The actual list $Q$ is $P$ followed by $\sigma Y$.
+For the identity family take $Q=(Y)$ and use the identity
+as $T$ with no extra insertions.
+\end{definition}
+The assertion that a specified finite list is a frame is
+$\Sigma^1_1$ in the table for the endpoint, the endpoint code
+and $\W$. Only the family code need be a real witness. The
+terms of the list, their arities, and all their incidences
+are part of the numerical input.
+
+\begin{lemma}\label{fit}
+Frames transport componentwise along base paths. At $u$ a
+frame $Q$ satisfies
+\begin{align}
+                  &\bar Q\in C_u,                                \label{plain}\\
+                  &Q[Z]\in C_u\quad(Z\in C_u),                   \label{same}\\
+                  &Q[Z]\in C_u\quad(Z\in C_{uB})
+                        \quad\text{for any world }uB.            \label{above}
+\end{align}
+\end{lemma}
+\begin{proof}
+Transport the member and the test and restrict the family
+to extensions of the new world. Use \eqref{testgood} there
+and along every further path. This proves transport and
+\eqref{plain}. For \eqref{same} use Corollary~\ref{own} to
+obtain $Y\gap Z\in F_u$. For \eqref{above} use \eqref{apply}
+at the empty path. In either case the arity of $Z$ is $a$
+or $a+1$. Every extra insertion on $Y$ is at least $a+1$
+and so is inert on $Z$ by \eqref{propagate}. Hence
+$T(Y\gap Z)=Q[Z]$, which proves both conclusions.
+\end{proof}
+
+A chain of frames has one frame $Q_i$ at each initial world
+$(M_0,\ldots,M_i)$, $0\le i<r$. Its graph is the product
+of the concatenated list, with no parentheses at the
+boundaries of frames. By \eqref{plain} and \eqref{above}
+this graph belongs to $\W$ when nonempty. Indeed, close the
+last frame, use it at the preceding frame, and continue down
+to a term of arity zero in $C_{(M_0)}$. This argument is
+arithmetic induction on the list with the tables given.
+
+A \emph{valid last vertex} at $w=(M_0,\ldots,M_r)$ is a
+singleton $b$ of arity $r$ such that a link of color
+$j\ge2$ from place $i$ to $b$ requires $M_i\subm j M_r$.
+All the color-one links are present as for any term.
+Validity is preserved by a path. An insertion at the end
+uses \eqref{mask} directly. At an earlier position use
+transitivity with the old link copied at that position.
+No such requirement is placed on the other terms of a frame.
+
+\begin{lemma}[Exposing a failure]\label{expose}
+If some valid last vertex fails membership in $C_w$, there
+is a world $(M_0,\ldots,M_r)$, a frame at each of its first
+$r$ initial worlds, and a valid last vertex $b$ at the full
+world, for which the ground graph
+\begin{equation}\label{bad}
+                      Q_0[Q_1[\cdots Q_{r-1}[b]\cdots]]
+                              \notin\W .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Maintain a failure of membership in $C$ at an initial world,
+the term being tested consisting of an already assembled
+suffix of frames followed by the valid last vertex. Initially
+the suffix of frames is empty. Take a failed clause in
+Definition~\ref{action}. Its path inserts labels at or
+before the endpoint of the current initial world. Lift the
+path to the whole list. All subsequent terms in the suffix
+have arities strictly greater than the current depth.
+Thus \eqref{propagate} transports all components of the
+suffix, preserving the frames and the validity of $b$.
+
+If the failed clause is ground, we have \eqref{bad}.
+Otherwise the new initial world has the form $uB$ and
+the current term $X$ has arity $|u|+1$. The failure gives
+$Y\in F_u$ with $Y\gap X\notin F_u$. If $F$ is the identity,
+prepend the single term $Y$ and use the failure at $u$.
+If $F$ is positive take the path and test of
+\eqref{reject}--\eqref{persist} at $u$. Lift this path to
+the whole list, including $B$. Each of its operations
+passes through to $X$. At the resulting world $t$ ending
+just before $B$, the transported $Y$ belongs to $F_t$.
+The failed test applies its extra insertions to that
+member only, since the transported $X$ has arity $|t|+1$.
+It consequently gives a frame at $t$, followed by the
+transported $X$, whose product fails in $C_t$.
+
+At every continuation the endpoint of the initial world
+has decreased in code membership. To see explicitly that
+the process finishes in the proof base, use the supplied
+negative witnesses in Lemma~\ref{tables}. At a positive
+family take the first failed test with the required
+persistence, an arithmetic search in the witness and the
+tables. Each frame can be retained as numerical data, with
+its family witness identified by the earlier entry and
+path restriction. An infinite continuation would give
+an arithmetically defined descent as in Lemma~\ref{descl}.
+\end{proof}
+
+\section{The copy of a chain of frames}\label{copy}
+
+Write $z_i$ for the first vertex of the first term of
+$Q_i$. Call these the distinguished vertices. The other
+terms in a frame, if present, will be called the intervening
+terms. We use the following two observations about the
+literal graph in \eqref{bad}.
+
+\begin{lemma}[Incidences]\label{links}
+The sources into $b$ in color zero are all term roots.
+In color one they are exactly the distinguished vertices.
+In color $j\ge2$ they are exactly the $z_i$ whose places
+send $j$ to $b$. At a cut immediately before $z_i$, the
+places of the term starting there are occupied in order by
+$z_0,\ldots,z_{i-1}$.
+\end{lemma}
+\begin{proof}
+In scanning a list of terms keep the list of vertices that
+currently interpret its places. To pass to the next term
+append the present root and take the initial segment of
+the next arity. This is exactly the graft definition.
+At the first term of $Q_i$ the arity is $i$. Every remaining
+term of the frame has arity at least $i+1$. So the first
+$i+1$ entries after this first term are retained throughout
+the frame, with $z_i$ last among these entries. The next
+frame, or $b$, has arity $i+1$ and drops all the rest.
+This proves the assertion about places. Each term root
+sends color zero to the entire following list, which accounts
+for the other edges.
+\end{proof}
+
+If $r=0$ the graph in \eqref{bad} is a singleton and is in
+$\W$. Assume $r>0$. Removing $b$ yields a closed chain of
+frames. Suppose first that no color $j\ge2$ goes into $b$.
+The pivot is $z_{r-1}$ in color one. Let $Q=Q_{r-1}$.
+The repetitions of its block are exactly
+\[
+                    X_1=\bar Q,\qquad X_{t+1}=Q[X_t].
+\]
+Indeed the first $r-1$ places of the appended term are
+occupied by vertices strictly before $Q$. It gets no edge
+of positive color from the preceding copy. All its vertices
+receive color zero from every term root of that copy and
+only from those roots within it. These are precisely the
+crossings in \eqref{cross}. Each $X_t$ belongs to the
+same $C$ at depth $r-1$ by \eqref{same}. Closing the
+preceding frames proves $W$ for all children in this case.
+
+\subsection{Reflection at a higher color}
+
+Suppose the pivot is $z_a$ in color $s\ge2$. Write
+$A=M_a$, $B=M_r$. Since $b$ is valid, $A\subm s B$.
+We discard $b$ and retain this pair of labels and the
+finite masks
+\begin{equation}\label{masks}
+          J_i=\{1\}\cup
+               \{j:2\le j<s,\ z_i R_j b\},
+                         \qquad a\le i<r .
+\end{equation}
+The block to be repeated is precisely the list of frames
+from $Q_a$ through $Q_{r-1}$. All the models attached to
+these frames are columns of $B$.
+
+\begin{lemma}[Insertion of a copy]\label{insertcopy}
+Assume a chain of frames ends with a block of $r-a$ frames
+whose labels, in order, are $M_a,\ldots,M_{r-1}$. Its
+preceding part may have grown. Suppose $A\subm s B$,
+$M_i\mo B$ and $M_i\subm j B$ for every $j\ge2$ in $J_i$.
+One can insert a copy of this final block immediately before
+it. The new block uses the current finite lists and place
+incidences of the final block, unchanged. The old final
+block is transported by inserting the new labels, from left
+to right, immediately before $A$ with masks $J_i$.
+The result is a chain of frames.
+\end{lemma}
+\begin{proof}
+Let $v$ be the entire label prefix before $A$, possibly
+empty. Its codes can be used as parameters in $A$, as
+can $\W$ and the numerical data of all the lists to be
+copied. In $B$ make the following assertion about its own
+universe of sets. There exists a finite list of label codes
+$L_a,\ldots,L_{r-1}$ such that
+\begin{enumerate}
+\item they extend $v$ in increasing code membership, are
+$\beta_1$ models containing $\W$, and meet the two fixed
+internal conditions of Definition~\ref{label}, with $\A$,
+\item the specified numerical list at index $i$ is a frame
+over $vL_a\cdots L_i$, and
+\item for $j\in J_i$ with $j\ge2$, the model $L_i$ is
+$\beta_j$ relative to the current universe.
+\end{enumerate}
+For the second item include certificates and the family
+witnesses of Definition~\ref{frame} as existential data.
+Verification of the certificates is $\Pi^1_1$ and the
+remaining frame test is arithmetic in them. The first
+item is at most $\Pi^1_1$ in the proposed labels. The
+third is at most $\Pi^1_{s-1}$. Thus the entire assertion
+is $\Sigma^1_s$. For variable block length quantify a
+single real coding the finite sequence of witnesses.
+Universal conditions on its entries can be combined by
+putting the numerical entry index into the first universal
+block. There are only the fixed colors $j<s$ to consider.
+
+The current final block witnesses this assertion in $B$.
+For each of its endpoints the certificate is available
+in $B$ by Lemma~\ref{tables}. Existence of the local frame
+witness transfers into $B$ by $\beta_1(B)$. The other
+checks hold by the hypotheses and $\beta_1(B)$. For the
+finite collection inside $B$ one may take least witnessing
+column indices for the relativized checks and use finite
+joins.
+
+Reflect this assertion to $A$. The labels obtained are
+columns of $A$. They really are labels by $\beta_1(A)$.
+The certificates are correct in the ambient universe by
+the same absoluteness, and their values agree with the
+tables in use. Hence the finite lists really are frames
+at the new worlds. The third item gives
+\[
+                       L_i\subm j A
+                     \quad(j\in J_i,\ j\ge2).
+\]
+These are exactly the permissions in \eqref{mask} for
+insertion immediately before $A$ in increasing index order.
+All the original final frames remain frames by
+Lemma~\ref{fit}. Earlier frames have unchanged initial
+worlds. The inserted frames have precisely the prefixes
+used in the reflected assertion.
+\end{proof}
+
+
+\begin{lemma}[The actual children]\label{actual}
+With the masks \eqref{masks}, $q$ successive insertions
+by Lemma~\ref{insertcopy}, always immediately before
+the still original final block, give the graph of the
+digit-$q$ child in \eqref{cross}.
+\end{lemma}
+\begin{proof}
+We check one insertion, with the full preceding part fixed.
+The new copy uses the same terms and place indices as
+the current last copy. Thus all its internal and preceding
+incidences are exactly those of that copy. In the old
+last copy the insertions increase the arity of every term
+by $r-a$. Indeed each insertion is made at its first
+arity and all subsequent arities strictly exceed it,
+including those of intervening terms. All existing
+incidences from the preceding part retain their meanings.
+The last copy has the same internal edges as before.
+
+In color zero every term root in the inserted copy sees
+all vertices of the last copy, and no other vertex of
+the inserted copy does. These are just the roots in the
+block that saw $b$, and $z_a$ was the first root of the
+block. For a positive color $j$, no intervening root
+is retained among the places passed to the last copy.
+By Lemma~\ref{links} the new places are occupied by the
+distinguished vertices of the inserted copy. Their edges
+are prescribed by insertion at the first arity of the old
+last copy. Thus the new vertex corresponding to $z_i$ sees
+a vertex $y$ there in color $j$ just when
+\[
+                   j\in J_i,\qquad
+                 (y=z_a\ \text{or}\ z_aR_j y).
+\]
+For successive insertions of places this remains the same
+test. The links of the old first vertex into its block
+are unchanged, and each new place is inserted at the
+current last position among the external places of that
+block. This gives \eqref{cross} for adjacent copies.
+
+Upon repetition all edges from the preceding part into
+the current last copy go identically to the newly inserted
+copy, including those from all earlier copies. Hence the
+same formula holds for any two copies in order. The case
+$q=0$ simply drops $b$.
+\end{proof}
+
+\begin{example}
+Take three colors. To illustrate the graph calculation, let
+the lists at depths $0,1,2$ have arities $(0),(1,2),(2)$
+respectively and let $b$ have arity $3$. Use one vertex
+per term. The second vertex of the middle list is passed
+over in color one. In fact the successive lists of sources
+that interpret places, naming the vertices $z_0,z_1,x,z_2,b$,
+are
+\[
+       (),\ (z_0),\ (z_0,z_1),\ (z_0,z_1),\ (z_0,z_1,z_2).
+\]
+If only $z_1$ sends color two to $b$, the repeated block is
+$(z_1,x,z_2)$. Its arities for digit two become
+\[
+       (0)\quad(1,2,2)\quad(3,4,4)\quad(5,6,6).
+\]
+In each earlier block all three vertices send color zero
+to every later block. Only its first and third vertices
+also send color one there. Thus each copy needs two new
+places although it has three vertices. If color two is
+absent at $b$, the pivot is $z_2$ and the three occurrences
+of $z_2$ all have arity two. This is the calculation in
+\eqref{same}. No assertion about the existence of frame
+witnesses for arbitrary lists is needed for this example.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{lower} for $n\ge2$]
+The graph in \eqref{bad} cannot exist. The color-one
+case has been proved directly. In every higher color
+Lemmas~\ref{insertcopy} and~\ref{actual} give a chain
+of frames for each child, so every child is in $\W$.
+Equation \eqref{wind} contradicts \eqref{bad}.
+
+To justify iteration for an arbitrary digit in the proof
+base, $A,B$ and the masks are held fixed. All labels of
+the successive final chains are columns of $B$. For a
+world of such columns whether a finite list is a frame
+can be tested arithmetically in $B,\W$, by looking for
+a certificate and a witness \emph{in} $B$. This test
+is correct by Lemma~\ref{tables} and $\beta_1(B)$.
+Arithmetic induction on existence of a finite list of
+indices therefore suffices. No elementary agreement of an
+inserted label with $B$ is needed. Its agreement in the
+specified colors is with $A$, and the terminal $b$ has
+already been removed.
+
+By Lemma~\ref{expose}, every valid last vertex belongs
+to its $C$. Take \eqref{tower} with $l=m$, $X=\W$ and
+$G=M_m$. At each of the first $m$ labels take the singleton
+with every place linked to it in every positive color.
+These are valid by Lemma~\ref{large}. Each gives a
+one-term frame by the identity family. Closing the chain
+gives exactly the complete graph $K_m^{n+1}$ and proves
+its membership in $\W$. Width zero is immediate.
+\end{proof}
+
+\section{Two rows and ordinal consequences}\label{end}
+
+\begin{proof}[Proof of Theorem~\ref{lower} for $n=1$]
+For two colors take just one formal world at each depth
+$0,\ldots,m-1$, ordered by taking the preceding depth.
+Use no extension steps and only empty lists of extra
+insertions. The definitions reduce to the following finite
+iteration. At depth zero take all ground terms in $\W$.
+At each next depth take the terms acting by \eqref{apply}
+on every admissible family at the preceding depth.
+A positive family is now one set of terms of fixed excess,
+stable under $\gap L$ for $L\in\W$, each exclusion witnessed
+by a single prefix test valid on the set. For fixed $m$
+the sets are obtained by $m$ applications of $\Pi^1_1$
+comprehension with the preceding sets as parameters.
+For $m=0$ no construction is necessary.
+
+The ground test argument and Lemma~\ref{stable} apply
+unchanged. For restriction through a single depth,
+the exclusion is tested first at the current depth,
+then by a member at the preceding depth, and finally
+by a test there if the member is in a positive family.
+The concatenated prefix has the required arities exactly
+as in \eqref{mapL}. There are no paths or shifts to check.
+Hence Corollary~\ref{own} and Lemma~\ref{fit} hold.
+Exposure takes at most $m$ stages and the sole possible
+positive pivot in \eqref{bad} is in color one. Its children
+were handled by \eqref{same}. The singleton at every depth
+with all color-one incidences is therefore in its set.
+Their product is the complete two-color graph.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We specify the external upper bound being used. For
+$n\ge1$, \cite[\texttt{FiniteRowUpper.lean}]{hzy} proves
+\[
+                   \texttt{pto}\ n\ \le\
+                          \texttt{rowLimit}\ (n+1).
+\]
+The left side in \texttt{Fragment.lean} uses the ordinary
+arithmetic axioms, set extensionality, membership induction
+and universally closed instances of prenex $\Pi^1_n$
+comprehension with parameters. The alternating blocks
+can be empty. The minimum principle is proved for an
+arithmetic comparison defining a recursive order on the
+standard naturals. This convention includes the primitive
+recursive presentations needed here. The right side is
+the rank of $S_{n+2}$, or $\alpha_{n+1}$. In particular
+the bound applies in both conventions of Section 1.
+
+For the lower comparison consider the tree of finite plays
+from a fixed generated $M$. Its rank is $\rank(M)$.
+Indeed the strict predecessors of $M$ are exactly those
+reached by a nonempty path. Decomposing at the first move
+gives the same recursion for the two ranks. The
+Kleene--Brouwer order of this tree, extensions first, is
+primitive recursive and its type strictly exceeds the
+rank of the root. Each immediate subtree forms a block
+before the root, giving this last inequality by induction.
+The implication from pathlessness to well-ordering of
+this order is available in $\A$. In a purported descent
+one obtains successively stable coordinates by arithmetic
+comprehension, producing a path. If an order on all of
+$\N$ is required, put the invalid codes last in numerical
+order. Thus
+\begin{equation}\label{endpoint}
+                    P_n\vdash W(M)
+                    \quad\Longrightarrow\quad \rank(M)<p_n .
+\end{equation}
+
+All first children of $S_{h+1}$ have height at most $h$,
+and these children are exactly $K_{q+1}^h$ as $q$ varies.
+Conversely every generated matrix of height at most $h$
+is below $S_{h+1}$ by comparison of the initial columns.
+The first children are therefore cofinal below $S_{h+1}$.
+Apply Theorem~\ref{lower} and \eqref{endpoint} to them
+with $h=n+1$. This proves the lower bound and hence equality.
+For each fixed matrix below that seed there is a particular
+finite path from one of these children, which transfers
+the termination proof. For height at least $n+2$ the
+matrix is at or above the seed, excluded by
+\eqref{endpoint}. The remaining boundary for the least
+index uses $p_0=\varepsilon_0=\alpha_1$. The first equality
+is the ordinal of $\A$ and the second is the one-row
+calculation \cite{simpson,hunter}. In particular $P_0$
+does not prove termination of a matrix of height two
+or more.
+\end{proof}
+
+\begin{corollary}\label{sep}
+For $n\ge1$ the theory $P_n$ proves every separate instance
+$W(K_m^{n+1})$ but does not prove their universal closure
+in $m$. The theory $P_{n+1}$ proves that closure.
+\end{corollary}
+\begin{proof}
+The closure is equivalent over $\A$ to $W(S_{n+2})$
+by the first move at that seed. Apply Theorem~\ref{main}.
+\end{proof}
+
+This distinction expresses one unit of comprehension strength
+by a single operation on finite matrices. A proof may start
+arbitrarily far along the diagonal at the available height.
+Passing to one seed whose children exhaust those choices
+requires the next level. This is independent of how formulas
+of the theory are numbered. It is a statement about these
+particular termination assertions. It does not identify
+arbitrary theories of the same ordinal or by itself transfer
+a numerical bound between two presentations of an order.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{asy} J.~P. Aguilera, Y.~Suzuki and K.~Yokoyama,
+\href{https://arxiv.org/html/2411.17415v1#S2}{\emph{On some
+subtheories of Strong Dependent Choice}}, Section 2, especially
+Remark 2.6, Definitions 2.8--2.9 and Corollary 2.15.
+\bibitem{goucher} A.~P. Goucher,
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}
+{\emph{The proof-theoretic ordinal of full second-order
+arithmetic and the Bashicu matrix system}}, Lean sources,
+revision \texttt{fd800ec}.
+\bibitem{hunter} R.~Hunter,
+\href{https://arxiv.org/html/2307.04606v3}{\emph{Well-Orderedness
+of the Bashicu Matrix System}}, Sections 1--2.
+\bibitem{hzy} \hzy,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/tree/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds}
+{\emph{Finite-row bounds for the proof-theoretic ordinals of
+analytical comprehension}}. See the Lean sources at revision
+\texttt{aecb272}, in particular \texttt{Fragment.lean},
+\texttt{RowLimit.lean} and the theorem \texttt{pto\_le\_next\_row}
+in \texttt{FiniteRowUpper.lean}.
+\bibitem{mo} \hzy\ and A.~P. Goucher,
+\href{https://mathoverflow.net/questions/518288/}{\emph{Is the
+order type of the Bashicu Matrix System the proof-theoretic
+ordinal of $Z_2$?}}, MathOverflow, question 518288 and answers.
+\bibitem{simpson} S.~G. Simpson, \emph{Subsystems of Second
+Order Arithmetic}, second edition, Cambridge University
+Press, 2009.
+\bibitem{pivot} \emph{Finite copying and proof reduction for
+full second-order arithmetic}, companion manuscript, Section 2.
+\end{thebibliography}
+\end{document}

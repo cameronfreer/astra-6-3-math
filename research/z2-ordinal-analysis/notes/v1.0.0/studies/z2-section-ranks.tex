@@ -1,0 +1,438 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\ck}{\omega_1^{\mathrm{CK}}}
+\newcommand{\ckr}[1]{\omega_1^{\mathrm{CK},#1}}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\KB}{KB}
+\setlength{\emergencystretch}{1.6em}
+\title[Ranks of projective sections]{A two-tape tree for comprehension and the exact rank of its well-founded sections}
+\author{}\date{Research note, December 2026}
+\begin{document}
+\begin{abstract}
+We construct a recursive tree on pairs of finite sequences having a
+well-founded section such that every well-founded section has root rank
+exactly $\omega_1^{\mathrm{CK}}$. Over arithmetical comprehension the
+existence of a well-founded section for every relativization of this tree is
+equivalent to $\Pi^1_1$ comprehension. A construction indexed by a recursive
+well-order gives the corresponding hierarchy of hyperjumps and an exact
+supremum of relativized Church--Kleene ordinals. Thus a theorem
+of $\Pi^1_1$ comprehension can require witnesses whose trees admit
+no ranking in any recursive well-order. We also give finite-table
+orders for projective comprehension in which successive levels
+add just one alternation of a path test.
+\end{abstract}
+\maketitle
+
+\section{A tree whose well-founded sections have a prescribed rank}
+A two-tape tree is a prefix-closed set of pairs $(u,v)$ of natural-number
+strings of equal length. For $f\in\Nat^\Nat$ let
+$P[f]=\{v:(f\res |v|,v)\in P\}$. Write $\WF(T)$ if $T$ has
+no infinite branch. The rank of a node is
+$\sup\{\rk(s^\frown i)+1:s^\frown i\in T\}$. We take the rank of a
+rooted tree at its root. Ordinal equalities below are in the full
+set-theoretic universe. In the reverse-mathematical statements,
+functions are coded by graphs and well-foundedness is internal.
+
+\begin{theorem}\label{main}
+There is an oracle-recursive family of two-tape trees $A\mapsto P^A$
+such that the following hold.
+\begin{enumerate}
+\item Over $\A$, the assertion $\forall A\,\exists f\,\WF(P^A[f])$
+is equivalent to $\Pi^1_1$ comprehension with set parameters.
+\item For every real $A$ there is a well-founded section, and
+\emph{every} such section satisfies
+\[
+                      \rk(P^A[f])=\ckr{A}.
+\]
+In particular $P^\varnothing$ is a single recursive tree with minimum
+well-founded section rank $\ck$.
+\end{enumerate}
+\end{theorem}
+
+Use a uniform family $T_e^A$ of $A$-recursive trees containing the
+empty word. At a nonempty string $\sigma$, run oracle machine $e$
+on each nonempty prefix for at most $|\sigma|$ steps. Reject
+$\sigma$ if any run rejects. If $e$ decides a rooted tree $S$,
+then $S\subseteq T_e^A$ and both have the same infinite branches.
+Every rejected prefix is detected eventually along each extension
+to an infinite sequence. The bounded time makes the test total for
+all machine indices.
+
+Put $O^A=\{e:\WF(T_e^A)\}$. This presentation of the hyperjump
+is $\Pi^1_1(A)$-complete by Kleene normal form. For each fixed
+formula the reduction holds in $\A$, uniformly in number and set
+parameters. One combines the existential set and numerical Skolem
+functions for its arithmetic matrix into one Baire sequence.
+A prefix test rejects upon seeing a violated numerical instance.
+On full tapes every such violation is eventually seen. Least
+numerical witnesses for true arithmetic assertions exist relative
+to the given sets by arithmetical comprehension. One also has
+uniform indices for testing whether $T_e^A$ has a branch extending
+a given node, by applying the bounded simulation to its subtree
+there. See Simpson~\cite[V.1]{simpson}.
+
+The ranks of the well-founded $T_e^A$ are cofinal in $\ckr{A}$,
+the supremum of the $A$-recursive ordinals. Each is strictly below
+it by the $A$-recursive Kleene--Brouwer well-order on that tree.
+For the converse take the tree of decreasing lists in an
+$A$-recursive well-order of type $\alpha$. Its rank is $\alpha$,
+and the bounded-time copy contains it and is still well-founded.
+See also \cite{marker}.
+
+From the first tape $f$ read a keep bit $k_e$ at position $2e$
+(nonzero means keep). From odd positions $2((e+j)^2+e)+1$ read
+the entries $b_e(j)$ of a proposed branch. The positions for
+distinct $(e,j)$ are distinct. The first entry on the second tape
+chooses a tag from the following disjoint union by a recursive
+bijection. After the tag and $l$ tail entries, use the first $l$
+entries of $f$ and the $l$ entries of the second-tape tail $b$.
+Include the root.
+\begin{enumerate}
+\item At an inclusion tag $e$, require $k_e$ to be true once it
+is available. Require $b\res m\in T_e^A$ for every $m<l$.
+\item At an error tag $(e,m)$, require $k_e$ to be false once
+available. Once all positions for $b_e\res m$ are available,
+require $b_e\res m\notin T_e^A$. The entries of the tail $b$
+do not enter this test.
+\end{enumerate}
+A failed requirement persists, so this defines a tree recursive
+in $A$. An inclusion tag has an infinite continuation precisely
+when $k_e$ is true and $T_e^A$ has a branch. An error tag has one
+precisely when $k_e$ is false and the proposed prefix fails.
+Consequently $\A$ proves
+\begin{equation}\label{classify}
+ \WF(P^A[f])\ \longleftrightarrow\
+ \bigl(\forall e\,[k_e\leftrightarrow\WF(T_e^A)]\bigr)
+ \ \land\
+ \bigl(\forall e\,[\neg k_e\to b_e\in[T_e^A]]\bigr).
+\end{equation}
+
+\begin{theorem}\label{arbitrary}
+Apply the two tag rules to any sequence $\mathbf T=(T_e)_{e<\omega}$
+of rooted trees and denote the resulting tree by $K(\mathbf T)$.
+For every well-founded section,
+\[
+ \rk(K(\mathbf T)[f])=
+ \max\left\{\omega,\
+     \sup_{e:\,\WF(T_e)}\big((1+\rk(T_e))+1\big)\right\}.
+\]
+Thus its rank is independent of the witness and of any permutation
+of the input sequence. Over $\A$, existence of a well-founded
+section for every coded $\mathbf T$ is equivalent to $\Pi^1_1$
+comprehension.
+\end{theorem}
+\begin{proof}
+At a kept tag the tail tree is exactly the one-level delay
+$T^*=\{\varnothing\}\cup\{s^\frown a:s\in T_e,\ a\in\Nat\}$.
+For $s\in T_e$ its rank there is $1+\rk_{T_e}(s)$, with the
+extra one on the left. A leaf acquires children of rank zero.
+At a nonleaf its old children give the formula by induction,
+using the successor equation and continuity of ordinal addition
+in its right argument. New children outside $T_e$ have rank zero
+and do not increase this supremum. The edge from the common root
+to the tag accounts for the one on the right.
+
+Every omitted inclusion tag and every error tag has finite height
+by \eqref{classify}. Their contributions have supremum at least
+$\omega$: for arbitrary $N$, choose an error tag with $2e>N$ and
+$m>0$ large enough that one position of $b_e\res m$ exceeds $N$.
+Through tail length $N$ neither requirement is active. This also
+proves the formula when all input trees are ill-founded.
+
+For the reversal, $\Pi^1_1$ comprehension decides simultaneously
+which nodes of which input trees extend to branches. Choosing least
+extendible successors constructs a witnessing tape. Conversely apply
+the assertion to $(T_e^A)_e$ and extract the flags by \eqref{classify}.
+The operator $K$ itself only queries the supplied trees.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Reading the bits of any witness gives $O^A$. Kleene normal form
+then gives each instance of comprehension, using the join of its
+parameters for $A$. Conversely $\Pi^1_1$ comprehension gives
+$O^A$. At each omitted index recursively choose the least successor
+whose subtree still has a branch. The subtree indices above make
+these choices uniform in $A\oplus O^A$. Arithmetic recursion gives
+all the required $b_e$ in one real. Fill unused entries with zeros
+and apply \eqref{classify}. This proves the reversal without a
+countable set choice axiom.
+
+Apply Theorem~\ref{arbitrary} to $(T_e^A)_e$. The well-founded
+tree ranks are cofinal in $\ckr{A}$. Adjoining one point on
+either side preserves $A$-recursive presentability. The displayed
+supremum is therefore exactly $\ckr{A}$.
+\end{proof}
+
+\begin{corollary}\label{barrier}
+$\Pi^1_1\CA$ proves a parameter-free sentence
+$\exists f\,\WF(P^\varnothing[f])$ for which no witnessing tree has
+a strictly decreasing edge labeling into a recursive well-order,
+even by a noncomputable labeling function.
+\end{corollary}
+\begin{proof}
+Induction on nodes bounds each rank by the position of its label.
+The root would have rank below the type of the chosen recursive
+order, which is strictly below $\ck$.
+\end{proof}
+There is also an internal proof of a uniform version. In $\A$
+suppose that $R$ is given with a total $A$-recursive comparison
+and domain, that $\WF(R)$ holds, and that $f$ is winning. Choose
+the index $e$ for the tree of decreasing lists in $R$. Arithmetic
+with the verified comparison proves that its bounded-time copy
+has the same paths. Thus $k_e$ is true. Every decreasing list in
+$R$ is now an admissible tail after tag $e$. Suppose a set codes a
+strict labeling into $R$. Read the label at the tag and append
+that number as the first tail entry. Read the label at the new
+node and append it as the next entry. Inductively each new list
+is legal because the label just read is strictly below the
+preceding one. Arithmetic recursion in the proposed labeling
+therefore produces an infinite $R$-descent. This proves, already
+in the base, that no such labeling exists for any internally
+well-ordered verified $A$-recursive input.
+
+This obstruction concerns every node of the semantic witness tree.
+A finite proof interrogates only a part of a witness. A ranking of
+its proof reductions need not label the entire section.
+
+\section{Classification along a recursive well-order}
+Let $(I,\prec)$ be a nonempty recursive well-order on a recursive
+subset of $\Nat$. In the full universe define
+\[
+ B_i=A\oplus\{\langle j,e\rangle:j\prec i,\ e\in O_j\},
+ \qquad O_i=O^{B_i}\quad(i\in I).
+\]
+Use a disjoint-union coding and zeros outside the indicated stages.
+
+\begin{theorem}\label{iter}
+There is a two-tape tree $P^{A,I}$, recursive in $A$ uniformly
+from the given presentation of $I$, such that existence of a
+well-founded section is equivalent over $\A$ to existence of a
+single real coding this hierarchy, with hyperjumps interpreted
+internally. Externally every well-founded section satisfies
+\[
+                  \rk(P^{A,I}[f])=\sup_{i\in I}\ckr{B_i}.
+\]
+\end{theorem}
+\begin{proof}
+Give each $(i,e)$ a keep bit and a proposed branch on disjoint
+computable coordinates. In both tests replace $T_e^A$ by
+$T_e^{B_i(f)}$, reading earlier keep bits for the bitmap in
+$B_i(f)$. For an inclusion tag at stage $l$, simulate the
+membership tests on the tail prefixes of length $m<l$ for $l$
+steps each. Suspend a test that asks for an unavailable bit,
+and reject upon a completed rejection. At an error tag start the
+test when its proposed prefix becomes available, and reject upon
+completed \emph{acceptance}. As before, reject a wrong keep bit
+when it becomes available. All failed tests persist. On full
+tapes each individual computation eventually finishes. Unused
+stage tags can be rejected immediately.
+
+Equation~\eqref{classify} now holds simultaneously at all $(i,e)$
+with oracle $B_i(f)$. A winning tape therefore supplies the
+hierarchy. Given a hierarchy code, its $i$th hyperjump determines
+the least extendible successors at every omitted $(i,e)$. This
+constructs the whole path array by arithmetic comprehension in
+the code and $A$. In the full universe, existence and uniqueness
+of the flag array follow by recursion along $I$.
+
+At a kept tag the delayed tail test is recursive in $B_i$
+regardless of the complexity of the full tape: availability of an
+earlier coordinate is numerical, and its keep bit is a $B_i$ query.
+The current bit is known to be true. Thus its rank is below
+$\ckr{B_i}$. The omitted inclusion tags and error tags again have
+finite height, since a failure at a fixed error tag is independent
+of the tail. Conversely each kept component still contains
+$T_e^{B_i}$. Taking suprema first in $e$ and then in $i$ proves
+the formula.
+\end{proof}
+
+For two stages at $A=\varnothing$ the common rank is
+$\ckr{O^\varnothing}>\ck$. Indeed, with the hyperjump as oracle
+one may sum the Kleene--Brouwer orders of all the recursive trees
+in the first construction marked well-founded. Their types are
+cofinal in $\ck$. The sum and its successor have presentations
+recursive in the hyperjump. Thus the same pair of tag rules yields
+a strictly higher minimum rank on another recursive input.
+
+\section{A path operation for each comprehension level}
+Let $P$ code a numerical family of trees $P_x$; arbitrary predicates
+on strings may also be used, with a path required to pass all prefix
+tests. Zip tapes coordinatewise using a pairing bijection. Fixing
+the first tape gives the arithmetic section
+\[
+ (x,\tau)\in P[f]\ \longleftrightarrow\
+ (x,\operatorname{zip}(f\res|\tau|,\tau))\in P.
+\]
+Define the path operations, reading functions as Baire sequences, by
+\[
+ x\in J_1(P)\ \longleftrightarrow\ \exists f\, (f\in[P_x]),
+ \qquad x\in J_{r+1}(P)\ \longleftrightarrow\
+             \exists f\, (x\notin J_r(P[f])) .
+\]
+The right sides can be expanded even in a theory in which the
+corresponding rows have yet to be constructed. For $r+1=2$ the
+test asks for a well-founded section.
+
+\begin{lemma}\label{normal}
+For fixed $n>0$, closure under $J_1,\ldots,J_n$ over $\A$ is
+equivalent to parameterized prenex $\Pi^1_n$ comprehension.
+\end{lemma}
+\begin{proof}
+Expanding the recursion gives a $\Sigma^1_r$ definition of $J_r$,
+using arithmetic substitution for zipped sections. Complements
+supply the other polarity. Conversely consider a $\Sigma^1_n$
+formula in block form. Pack finitely many sets in each block
+together and represent a set by the parities of a Baire sequence,
+a surjection with an arithmetic right inverse. After $n-1$ moves
+the residual assertion, read with the accumulated polarity, is
+analytic. Apply the relative Kleene normal form of Section~1.
+Simulate its finite tests with prefix oracles also for the earlier
+tapes, suspending a computation when a requested coordinate is
+missing. Each failed check on full tapes is eventually discovered.
+This gives one tree family arithmetic in the free parameters alone.
+After the earlier tapes are fixed it gives exactly the required
+last path test. Reinstating the alternating quantifiers yields
+$J_n(P)$. The collected Skolem functions are numerical witnesses
+for the final arithmetic matrix. Negating the result handles the
+opposite starting polarity.
+\end{proof}
+
+\begin{theorem}\label{scalar}
+Put $T_0=\A$, $T_n=\Pi^1_n\CA$ for $0<n<\omega$ (prenex
+comprehension with parameters and set induction), and
+$T_\infty=\mathsf Z_2$. There are primitive recursive trees
+$D_{n,k}$ on words of finite numerical rows ($k\ge4$) with common
+arithmetic rules. Their only level-specific operations are the
+first $\min(n,k)$ path operations, using all $k$ at $n=\infty$.
+For $L_n=\sum_{k\ge4}\KB(D_{n,k})$ one has
+\[
+ \otp(L_n)=|T_n|_{\Pi^1_1},\qquad
+ \operatorname{PT}(T_n)=
+ \{\,u\mapsto g(u,H_{n,k}(u+c)):g\text{ primitive recursive},\
+ k\ge4,\ c\in\Nat\,\}.
+\]
+Here $H_{n,k}(v)$ is the first empty layer under the row-weight
+bound $(v+j+2)^2$ at position $j$. For every finite $n$, the
+root rank of some single block at level $n+1$ exceeds $\otp(L_n)$.
+\end{theorem}
+\begin{proof}
+In the ground tables of \cite[Sections 2--3]{rows} retain the
+arithmetic expressions only: numerical arithmetic, incidence with
+row parameters, Boolean operations, substitutions and number
+projections. Allow arithmetic sections. Retain the input graph,
+row boundary, and numerical cell reads. Give the rows a fixed
+arithmetic interpretation as sequences: the value at $j$ is the
+least $y$ with $\langle j,y\rangle$ in the row, defaulting to zero.
+Thus function graphs represent all Baire sequences. Include a
+numerical function for the code of the prefix of length $m$ and
+the row function $P[f]$. Impose their fixed arithmetic graph and
+incidence definitions by the usual subformula predicates and
+numerical witnesses. Pairing, length and zip likewise have fixed
+arithmetic definitions. These fixed clauses are in the base
+signature even at small $k$.
+
+For each admitted $r$ introduce one row function $J_r$. A positive
+$J_1(P)$ bit at $x$ selects a witness row and requires every
+tested prefix to belong. A negative bit selects one failing
+length for each proposed witness row. A positive $J_{r+1}(P)$ bit
+selects a row $f$ and requires $x\notin J_r(P[f])$. Its negative
+bit requires $x\in J_r(P[f])$ for each proposed $f$. Naming these
+witnesses by functions of their arguments makes all clauses
+universal. At depth $k$ use the original finite lists of arithmetic
+gates of width and depth at most $k$, and ground terms of depth at
+most $k$ in the resulting signature. Include congruence, all
+fitting clause instances, and the bound $<|s|$ on numerical values
+and row names. A word $s$ belongs when no table passes. Use
+the sibling order by weight, length, then lexicographic order,
+where weight is length plus sum of entries. Membership is a bounded
+finite search uniform in both parameters.
+
+At fixed standard $k$, an alleged branch supplies the input graph
+by arithmetic comprehension. Interpret the terms in depth order.
+Lemma~\ref{normal} supplies the required $J_r(P)$ rows in $T_n$.
+Choose witnesses for the fixed finite list of requests, retaining
+values for repeated calls. A prefix longer than every value and
+name used admits a table. Thus $T_n$ excludes a branch and proves
+well-ordering of each fixed Kleene--Brouwer block by stabilization.
+Finite sums and their successors give the upper ordinal bound.
+
+For the lower bound temporarily allow all depths and arithmetic
+expressions. In any model of these universal clauses, induction on
+each fixed gate identifies its interpretation. Extensional
+identification of rows in the reduct yields arithmetic comprehension
+and set induction, the latter by the row boundary clause. The
+fixed arithmetic helpers therefore have their intended internal
+meanings. External induction on $r$ identifies each $J_r$ in the
+reduct by the witness clauses. By Lemma~\ref{normal} the reduct
+satisfies $T_n$. At the infinite level every formula needs only
+finitely many blocks. When a number quantifier is interspersed
+with set quantifiers, replace it by a set quantifier decoding the
+least member (zero on the empty set). Singletons represent all
+numbers. Treat decoding as an arithmetic definitional function,
+put the real quantifiers in prenex form, and expand the remaining
+arithmetic matrix. This promotion may raise the finite level.
+
+If $T_n$ excludes an input graph satisfying finite universal
+numerical conditions, adjoining them gives an inconsistent
+universal theory. A finite ground refutation fits a single $k$,
+so every word satisfying all its available numerical checks
+belongs to $D_{n,k}$. Apply this to descending lists in a
+provably well-ordered recursive comparison, storing in each new
+row the finite computation comparing it with its predecessor. The
+checks verify the initial configurations, transitions and
+acceptances. Arithmetic with the graph row turns a total such
+input into an actual descent. The map preserves extension, so
+the root rank of this one block bounds the input order type.
+For a comparison externally recursive but given by an arithmetic
+formula without a certified comparison algorithm, first apply
+the comparison-tree construction of \cite[Section 3]{rows}.
+Taking the supremum gives the lower ordinal bound.
+
+Instead take the live configurations of a provably total deterministic
+counter machine. Its transition checks give one $k$ for all inputs.
+At time $j$ its fixed-width row on input $u$ has weight at most
+$a(u+j+1)+d$ for constants $a,d$. A constant shift $c$ puts each
+row below the quadratic control. All live prefixes occur, so
+simulation up to $H_{n,k}(u+c)$ returns the output. Conversely
+the finite layers have primitive recursive search bounds. If all
+were nonempty, arithmetic comprehension and finite branching would
+give a branch. Thus $T_n$ proves totality of the layer search and
+of its primitive recursive postprocessing. Finally use fragment
+strictness from \cite[Section 5, corollary on strictness]{rows}.
+Choose a $T_{n+1}$-provable order of type above $|T_n|$ and apply
+the descending-list construction to it. This gives the asserted
+single block.
+\end{proof}
+
+The last strictness argument uses the fragment reflection theorem
+of the companion paper. The rank equality in Theorem~\ref{main}
+uses the two finite tests and effective well-order ranks. The table
+orders still use arithmetic expression gates. A translation of their
+levels into native Bashicu expansions and an action on arbitrary
+dilator inputs remain open. The Lean companion checks the two
+finite tests, equivalence \eqref{classify} for arbitrary
+component trees, and the descending-list argument with the labels
+fed back as entries. The ordinal and reverse-mathematical theorems
+have paper proofs.
+
+\begin{thebibliography}{9}
+\bibitem{marker} D. Marker, \emph{Lectures on infinitary model
+theory}, \href{https://homepages.math.uic.edu/~marker/math512-F13/512_lecture_notes6-7.pdf}{notes on effective ranks}.
+\bibitem{rows} \emph{Section depth in finite tables and the ordinals
+of projective comprehension}, companion research draft, December 2026.
+\bibitem{simpson} S. G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, 2nd ed., Cambridge University Press, 2009,
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{author's introduction}.
+\end{thebibliography}
+\end{document}

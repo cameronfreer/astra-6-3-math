@@ -1,0 +1,339 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Trans}}
+\newcommand{\ot}{\mathrm{OT}}
+\title[Pair-matrix descent below Bachmann--Howard]{A pair-matrix
+response for descent below the Bachmann--Howard ordinal}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite Buchholz term below \(D_0D_20\) gives a pair word by writing
+the depth and subscript of each principal in preorder. The number of
+principal symbols in any requested smaller term is a sufficient
+digit for a changed Bashicu expansion. A finite prefix comparison
+proves this for arbitrary intermediate two-colour forests. The proof
+gives primitive recursive arithmetic certificates for online replay
+and for native reachability between the encoded standard terms.
+\end{abstract}
+
+\section{Statements and conventions}
+Use Buchholz's formation and comparison for \(\ot\)
+\cite[\S2]{buchholz}. A term is a finite list of principals \(D_i a\),
+with the empty list denoted by \(0\). Compare principals by their
+subscript and then their argument; compare lists lexicographically.
+Standardness requires nonincreasing lists, standard arguments, and
+\(G_i(a)<a\) for each \(D_i a\). In computing \(G_i\), a principal
+\(D_j c\) with \(j\ge i\) contributes its body \(c\) and recursively
+\(G_i(c)\); one with \(j<i\) contributes nothing. The notation
+\(D_0D_20\) has ordinal value \(\psi_0(\Omega_2)\), the
+Bachmann--Howard ordinal \(\lvert\mathrm{ID}_1\rvert\) in this
+convention \cite[Corollary 7.44]{garcia}. Only this identification
+uses the external ordinal interpretation.
+
+Write \(s(t)\) for the number of principal occurrences. Represent a
+term as an ordered forest whose vertices are its principal occurrences,
+with the principal subscript as label and its argument as child forest.
+The raw encoding lists \((\text{depth},\text{label})\) in preorder.
+Define \(I(t)\) as the raw encoding except at a finite numeral \(n\)
+(a list of \(n\) copies of \(D_00\)), where it is \(n+1\) columns
+\((0,0)\). This convention gives the least term a nonempty word,
+as in the pair system. Set \(\Delta=((0,0),(1,1),(2,2))\);
+it is the child at digit two of the three-row seed, after deleting
+the zero bottom row. Comparisons of words are lexicographic with
+first coordinate compared first, and proper prefixes smaller.
+
+\begin{theorem}\label{main}
+PRA proves the following statements about the standard terms
+strictly below \(D_0D_20\).
+\begin{enumerate}
+\item The map \(I\) preserves and reflects the strict syntactic
+order. One can produce by primitive recursion a native path from
+\(\Delta\) to \(I(t)\), and a nonempty such path from \(I(a)\)
+to \(I(b)\) whenever \(b<a\).
+\item Starting at \(\Delta\), play digit \(s(b)\) when a descending
+list first supplies \(b\), and use the same rule at each subsequent
+entry. Every reply changes the current word and leaves it at least
+\(I(b)\). The assertion applies to every finite descending list,
+without access to its continuation.
+\item The actual pair translation satisfies \(\Tr(I(t))=t\).
+\end{enumerate}
+\end{theorem}
+The proof of the response will work even away from the image of \(I\).
+In particular it will not require proving that the Buchholz term read
+from every intermediate word passes the formation test.
+
+\section{The two-colour comparison}
+In a standard term below \(D_0D_20\) every top-level principal has
+shape \(D_0a\), and \(a<D_20\). Every argument occurring anywhere
+inside \(a\) belongs to \(G_0(a)\), hence is also below \(D_20\).
+The first principal in each such nonempty list has subscript at most
+one, as do its remaining principals by nonincrease. Thus only labels
+zero and one occur. Conversely a standard term on this alphabet
+with zero-labelled roots is below the bound, by comparison of its
+first principal and its argument. This gives a finite domain test.
+
+By induction on forest size, comparison of raw encodings agrees with
+term comparison, even for unordered forests. When two child lists
+agree up to the end of the shorter, its next vertex, if present,
+is at a smaller depth than an additional child in the longer.
+Otherwise the first differing label or recursively compared argument
+decides. In an ordered forest whose first principal is \(D_00\),
+all roots are copies of this least principal. The finite offset in
+\(I\) therefore preserves comparison both among finite words and
+against any infinite word (the latter begins at a root with a child).
+The raw term of \(I(n)\) is the standard numeral \(n+1\), and
+\(|I(t)|\le s(t)+1\) for all inputs.
+
+Call a raw forest admissible here if its roots have label zero and its
+labels belong to \(\{0,1\}\). Its list of depths has first entry zero
+and each increase is at most one. No ordering of siblings or formation
+condition is imposed on this class. In the native move, the row-zero
+parent of a nonroot is its ordinary tree parent. The row-one parent
+of a vertex labelled one is its nearest zero-labelled strict ancestor;
+it exists because roots are labelled zero. Label zero has no row-one
+parent. These statements follow by scanning the row-zero parent chain.
+The empty forest is allowed.
+
+\begin{lemma}\label{cover}
+Let \(B=I(b)\), and let \(A\) be an admissible raw forest or
+\(\Delta\). If \(B<A\) and \(q+1\ge |B|\), then
+\[
+                       B\le A[q]<A .
+\]
+The child is a nonempty admissible forest.
+\end{lemma}
+\begin{proof}
+If the final vertex is a root, it has label zero and every digit
+deletes it. No word lies between a prefix and that prefix followed
+by the least column \((0,0)\). If the last vertex is a nonroot of
+label zero, write \(A=XU(d+1,0)\), where \(U\) begins at its parent
+of depth \(d\). The substring \(U\) is that parent's subtree with
+the final leaf removed. The pivot is in row zero and \(A[q]=XU^{q+1}\).
+For a target extending \(XU\) its next depth is at most \(d\),
+since \(B<A\). At depth \(d\) it starts a sibling of the subtree
+\(U\) and is at most \(U\) by standard sibling order. The same holds
+for each further sibling there. A return to smaller depth is already
+smaller than the start of another copy. Since the target has at most
+\(q+1\) columns, the copies suffice. A prior difference or the end
+of the target at or before \(XU\) settles all other cases.
+
+Suppose now that the final vertex has label one. Let its row-one
+parent \(p\) have depth \(d\) and the final vertex depth \(d+k\),
+where \(k\ge1\). Write \(A=XU(d+k,1)\), starting \(U\) at \(p\).
+Every intervening column belongs to the subtree of \(p\), so it
+has greater depth than \(d\). Every column of \(U\) has \(p\) on
+its reflexive row-zero ancestor chain. Thus the copy rule increments
+all its depths by \(k\) per copy, leaving labels unchanged. Write
+\(\uparrow^h\) for adding \(h\) to depths. After \(X\) the new word
+consists of the first \(q+1\) blocks of
+\[
+                 R=U\,(\uparrow^kU)\,(\uparrow^{2k}U)\cdots .
+\]
+We show that \(B\) cannot have a first upward disagreement with
+\(XR\). Such a disagreement would occur strictly after \(XU\).
+At the next column \(B\) must be at most \((d+k,0)\), because
+it is below \(A\); to exceed \(XR\) later it must match
+\((d+k,0)\) there. This supplies in the target a vertex \(v\)
+with the same label zero as \(p\), lying in the subtree at \(p\).
+Its parent chain agrees up to its insertion position.
+
+Normalize the target subtrees at \(p\) and \(v\) by subtracting
+their respective root depths. Call the resulting words \(T\) and
+\(V\), and normalize \(R\) at depth \(d\) in the same way.
+After \(U\), the normalized comparison with \(R\) starts over at
+\(v\), since the remaining blocks are a translate of \(R\).
+The first upward disagreement must occur inside \(V\): after its
+last vertex the target returns to depth at most \(d+k\), whereas
+the ray stays strictly above \(d+k\) after the root of the second
+block. If the target ends there it is a prefix and cannot exceed
+the ray either. Consequently \(V\) first exceeds the normalized
+ray exactly \(|U|\) columns earlier than \(T\) does. At that earlier
+position \(T\) still agrees with the ray. It follows that \(V>T\).
+But \(G_0\) at the target vertex \(p\) contains the body of \(v\),
+so that body is strictly smaller than the body at \(p\). Their equal
+root labels give \(V<T\), a contradiction. The finite truncated ray
+has at least \(q+1\) columns after \(X\), enough to settle comparison
+with \(B\).
+
+For \(\Delta\), every target is smaller: if it begins with the
+first two columns of \(\Delta\), its third either has lesser depth
+or has depth two and label at most one. Use the same ray proof at
+\(p=(1,1)\), with \(U=((1,1))\), \(k=1\), and old final column
+\((2,2)\). A later upward disagreement requires that \(v=(2,1)\)
+be a direct child of \(p\) in the target. Now \(G_1\) at \(p\)
+includes the body of its label-one child. This again gives \(V<T\).
+
+In the positive pivot cases the first new column after the original
+prefix ending just before the old last column is smaller than that
+old column, or the new word is that prefix. All new depth lists are
+valid preorder lists: the first entry of a new copy in the row-one
+case has the depth of the old last vertex, relative to the preceding
+copy, and every other increase is copied. The row-zero case returns to
+the parent's depth. New roots still have label zero; at \(\Delta\)
+the retained initial zero is the only root. Nonemptiness follows
+from comparison with \(B\).
+\end{proof}
+
+\section{Finite paths and replay}
+At each numerical challenge \(b\), the physical word dominates the
+previous code, which strictly exceeds \(I(b)\). The first word
+\(\Delta\) itself exceeds \(I(b)\). Lemma~\ref{cover} therefore
+applies with digit \(s(b)\), proving the history assertion by induction
+on its length. If an exact path to \(B\) is wanted, take this same
+digit repeatedly and after each expansion truncate by zero digits
+to width \(W=|B|\) whenever necessary. Truncation preserves comparison
+with \(B\), because either the first difference is retained or \(B\)
+is a prefix. So long as the current boundary word exceeds \(B\), the
+next boundary word strictly decreases. Its first entries are at most
+their column indices, and its second entries are zero or one. There
+are at most \((W+1)(2W+2)^W\) such words of width at most \(W\).
+This bounds the number of rounds needed to reach \(B\) from any
+larger admissible word, including \(I(a)\), or from \(\Delta\).
+Each deletion list has length bounded by its computed child width.
+Conversely a changed native path strictly decreases the padded
+lexicographic order at every step, so reachability between encoded
+terms reflects strict comparison. The count \(s(b)\) cannot be
+uniformly decreased at finite targets: for \(A=((0,0),(1,0))\)
+the child at \(q\) consists of \(q+1\) zeros, and covers \(I(n)\)
+precisely when \(q\ge n\).
+
+All of this is arithmetic of finite lists. In particular the ray
+argument only reads the first \(|B|\) target columns; its \(i\)-th
+entry is computed by quotient and remainder modulo \(|U|\). The
+first difference and the two target subtrees are found by bounded
+scans. Its two comparisons with the ray need no infinite object.
+The count of boundary words and the comparison of a complete
+finite input history use numerical induction on bounded tests.
+These observations give the stated PRA verifications.
+
+\section{Agreement with the corrected pair translation}
+We use the pinned definitions of reduction, admissibility, marked
+replacement and translation \cite{pss}. We give details because
+interpreting the two coordinates as depth and principal subscript
+fails already on the diagonal \(\Delta\) itself. We use \(\Delta\)
+as the opening word and make the interpretation claim for the binary
+forests below it.
+
+First consider one rooted block of arbitrary numerical first entries,
+with the first entry at its root strictly smaller than all later
+entries and with binary labels. Decode its tree by the nearest-earlier-
+smaller parent. If its root label is \(c\), reduction replaces the
+first entries by \(c+\text{tree-depth}\) and leaves labels unchanged.
+For a singleton of label zero this is the zero-word clause. We verify
+the remaining cases of \texttt{RedAux}, with the fuel used by the
+definition. In a block with root \((0,0)\), the initial row-one trunk
+has final index \(t=0\) or \(1\), since row-one edges run only from
+zero to one. If \(t=1\), the second column is the first child of
+the root. If this is the whole tree, the diagonal clause normalizes it.
+Otherwise the branches after the trunk are the subtrees attached
+directly to its vertices. This follows from the nearest-smaller scan:
+the roots remaining after the trunk is removed are exactly those
+vertices whose parent lies in the trunk. Write \(j\in\{0,1\}\)
+for that parent position and \(c'\) for the branch root label.
+In the source equations the parameter \texttt{np} equals \(c'\):
+for \(c'=1\) its nearest zero-labelled ancestor is the original
+root, also when its immediate parent is the marked trunk child.
+The call on the branch replaces its first depth by \(j+1\), leaving
+its other first entries unchanged. This can only lower the depth of
+that root; all its descendants had strictly greater entries there.
+Consequently its internal parent tree is unchanged. By the induction
+hypothesis, reduction on the branch gives first entries \(c'\) plus
+internal depth. The outer addition of \(j+1-c'\) places this tree
+at exactly the desired depth.
+
+For root label zero and positive root first entry, \texttt{coreReduce}
+subtracts that entry throughout the tree, reducing to the preceding
+case. For root label one, \texttt{coreReduce} prefixes a virtual
+\((0,0)\) and raises the old first entries by one. The resulting
+word has trunk index one and the original tree as its unique root
+child. After normalizing it as above, the last clause drops the
+virtual root and retains the tree based at one. Its test
+\texttt{monoT} holds also for a singleton since its label is one.
+For completeness, the induction measure on a block of length \(n\)
+is \(\mu=2(n-t)\) at root \((0,0)\). At a positive first entry
+and root label zero it is one more than this measure on the lowered
+tree. At a root labelled one it is \(2n+1\), the virtual-root call
+having measure \(2n\). A branch at trunk index \(t\) has size at
+most \(n-t-1\), hence measure at most \(2(n-t-1)+1<2(n-t)\).
+The actual fuel \(\nu+1\) thus suffices. On a multiple forest the
+component split cuts at the roots, with \(\nu=1+\sum\mu\), sufficient
+for all blocks. In particular every admissible raw forest is already
+reduced.
+
+In a nontrivial rooted admissible forest, \(\Tr\) reads the literal
+labelled tree, and the mark of any vertex on the rightmost branch
+is that principal subtree. For the two-column tree the definition
+gives \(D_0(D_c0)\) and its two marks. Induct by removing the last
+leaf. The parent \(p\) lies on the shortened tree's rightmost branch.
+All positions are admissible for the marked translation: two
+successive strict row-one edges through a position are impossible.
+For a new leaf labelled zero condition I appends \(D_00\) to the
+argument at the parent. For label one under a parent of label one
+condition III appends \(D_10\). Under a zero-labelled parent,
+condition V does the same when there is a gap in column positions.
+In the adjacent case the parent was the preceding final leaf and
+had empty body. Condition VI replaces that empty body by \(D_10\),
+again appending the leaf as required. The marked occurrence is
+unique: its parsed occurrence has a suffix of closing parentheses
+only, so it is on the rightmost branch; two identical occurrences
+there could not be properly nested. The same replacement updates
+the marks of all ancestors of \(p\), and the new leaf receives
+\(D_c0\). This proves the induction. A multiple-forest translation
+concatenates its components, reading subsequent singleton leaves
+as \(D_00\). Its very first component, if it is a singleton, gives
+zero. For \(I(t)\) this last convention applies precisely to finite
+terms. This proves the last assertion of Theorem~\ref{main}.
+
+The translation induction uses the supplied finite predecessor and
+component calls, which strictly reduce width once reduction has been
+checked. To formalize the reduction induction in PRA one lists all calls
+up to the prescribed fuel before evaluating them: the words inside
+the recursive calls are the predetermined branches or the single
+\texttt{coreReduce} word. A final test may select among the computed
+answers. For translation one can likewise list the predecessor,
+component and mark calls before inspecting the returned values.
+Checking the claimed output at every relevant mark, node, and
+sufficient remaining fuel is a bounded test on these primitive
+recursively constructible tables. Induction over a table in
+bottom-up order verifies it. Together with the path and replay
+calculation this completes the proof.
+
+\section{Scope}
+The theorem gives a certified native move for each strict decrease
+of a standard term already supplied in this Buchholz segment. It
+also proves over arithmetic that pathlessness from \(\Delta\)
+implies pathlessness of the descending-tree presentation of that
+segment, by applying the digit rule to a proposed path. An application
+to a proof calculus still requires its reductions to supply such
+standard descending labels in the chosen base. For higher initial
+segments a principal subscript can exceed one. Already the literal
+depth--subscript code of \(D_0D_20\) is \(((0,0),(1,2))\). Its row-one
+parent gap is two, contrary to the unit-gap condition for a reduced
+pair. Its actual pair representative is the three-column diagonal
+\(\Delta\). More generally, in a reduced literal encoding every
+positive immediate child label of a zero-labelled root equals one:
+the root is its only possible row-one parent. In a standard countable
+term this puts every top-level argument below \(D_20\), and the
+\(G_0\) test then excludes all labels above one at greater depth.
+Thus larger initial segments require an encoding that changes the
+literal depth--subscript words.
+
+\begin{thebibliography}{9}
+\bibitem{buchholz} W. Buchholz, \emph{A new system of proof-theoretic
+ordinal functions}, Ann. Pure Appl. Logic \textbf{32} (1986), 195--207.
+\href{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}{Original article}.
+\bibitem{garcia} P. Garc\'ia Cornejo, \emph{Investigations on the
+structural properties of Carlson's \(<_{1}\)-relation},
+Corollary 7.44.
+\href{https://edoc.ub.uni-muenchen.de/14046/1/Garcia_Cornejo_Parmenides.pdf}{Dissertation}.
+\bibitem{pss} Koteitan and contributors, \emph{Pair sequence system},
+revision \texttt{d1be91f}; modules \texttt{PSS.Defs}, \texttt{Mono},
+\texttt{Red}, \texttt{Adm}, and \texttt{Trans}.
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a/lean/PSS}{Source}.
+\end{thebibliography}
+\end{document}

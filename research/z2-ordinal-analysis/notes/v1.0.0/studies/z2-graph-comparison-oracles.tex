@@ -1,0 +1,405 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\RCA}{\mathsf{RCA}_0}
+\title{Arithmetic truth between successive graph comparison problems}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Fix a height $h$ in the colored graph presentation of Bashicu
+expansion. Let $K_h$ be the index set of recursive challenge trees
+that admit a root-preserving, edge-preserving map into the tree of
+$h$-color plays. If $\lambda_h$ is the root rank, the strict rank
+cut is lightface $\Sigma^c_{\lambda_h}$-complete, while $K_h$ and
+all its finite successor rank cuts are $\Pi^c_{\lambda_h+1}$-complete.
+The reductions can output trees with a common proof of pathlessness.
+Arithmetic truth with predicate $K_h$, and its
+Turing jump, many-one reduce to $K_{h+1}$. The challenge trees in the
+reduction have a common elementary proof of pathlessness relative
+to pathlessness of the target game. The separation concerns the cost
+of comparing well-founded inputs with a fixed graph rank. It uses
+no identification of individual heights with comprehension ordinals.
+\end{abstract}
+\maketitle
+
+Let $G_h$ have one root, with one child for each finite ordered
+$h$-color graph. Below this child put its finite plays under the
+colored interval copying rule, allowing only legal moves. The
+earlier graph comparison gives two inputs to this paper:
+$G_h$ is recursive and well-founded, and its root ranks
+$\lambda_h=\Theta_h$ for $h\ge1$ are strictly increasing epsilon
+numbers~\cite{graphs,sparse}. The result below works for any two
+recursive trees with those rank properties.
+
+Use a joint primitive recursive family $T_e$ of rooted challenge trees.
+One convention is to attach to each letter of a path the first accepting
+computation time of machine $e$ on the corresponding nonempty prefix.
+Check each certificate by bounded simulation, and admit the empty word.
+Compiling a decider for a recursive rooted tree into this family
+preserves its tree up to a recursive isomorphism. Each genuine prefix
+has exactly one certificate tuple. Let
+\[
+ K_h=\{e:\text{there exists a rooted edge-preserving map }T_e\to G_h\}.
+\]
+An edge maps to a single edge. Different children may have the same
+image. Externally, $e\in K_h$ iff $T_e$ is well-founded and
+$\rk(T_e)\le\lambda_h$. Indeed, a map bounds ranks by induction on
+the target. Conversely, when a source rank is at most the target
+rank, each source child can be sent to a target child of sufficiently
+large rank. Choosing the least eligible child at each finite position
+gives a map. The definition of $K_h$ makes no reference to a proof system.
+
+\begin{theorem}\label{main}
+Let $h\ge1$. Given an arithmetic sentence $\varphi$ in the language
+with a predicate for $K_h$, one can compute an index $f(h,\varphi)$
+such that the tree $S_\varphi=T_{f(h,\varphi)}$ is well-founded and
+\[
+\begin{array}{ll}
+ \rk(S_\varphi)<\lambda_h+\omega^2,
+       &\text{if }\varphi\text{ is true in }(\mathbb N,K_h),\\
+ \rk(S_\varphi)=\lambda_{h+1}+1,
+       &\text{otherwise}.
+\end{array}
+\]
+The codes can be generated primitively recursively. For fixed $h$,
+$\RCA+\WF(G_{h+1})$ proves pathlessness for all the output codes by
+one projection. In particular, the reduction still works given this
+uniform certificate of well-foundedness.
+\end{theorem}
+
+\section{Comparing with a fixed tree}
+For a target node $t$ of $G_h$ and a source node $s$ of $T_e$, form a
+recursive infinitary Boolean formula
+\[
+ C_e(s,t)=\bigwedge_{s'\text{ child of }s}
+                  \bigvee_{t'\text{ child of }t} C_e(s',t').
+\]
+Use indices in $\mathbb N$ at every connective. An invalid source
+child contributes a true leaf, and an invalid target child a false
+leaf. A branch through this syntax would descend in $G_h$. Its value
+at the roots is the assertion $e\in K_h$: from true positions one
+can repeatedly select a witnessing target child. Conversely every
+edge-preserving map satisfies the formula by induction on $t$.
+This argument also applies to ill-founded source trees.
+
+Give leaves height zero and a connective height equal to the
+supremum of the child heights plus one inside the supremum.
+At target rank $\beta$ the displayed formula has height at most
+$2\cdot\beta+2$. For a legal target child of rank $\xi<\beta$,
+the induction hypothesis bounds its formula by $2\cdot\xi+2$.
+The disjunction thus has height at most $2\cdot\beta+1$, including
+the terminal case, and the conjunction adds at most one. Dualizing
+all connectives and leaves preserves height.
+
+Expand an arithmetic sentence in negation normal form. Instantiate
+number quantifiers by conjunctions and disjunctions. Evaluate
+arithmetic atoms at the current assignment. At a signed oracle atom
+insert $C_e$ at its roots or the dual of this formula. If the enclosing
+finite syntax has depth $d$, the resulting recursive diagram has
+height at most
+\[
+  2\cdot\lambda_h+2+d=\lambda_h+2+d .
+\]
+The algorithm for reading a local label needs only the finite address
+of that label and the numerical syntax. It never computes a rank.
+
+\section{Witness trees with controlled failure rank}
+\begin{lemma}\label{witness}
+From a recursive, well-founded infinitary Boolean formula $A$ of
+height $\gamma$ one obtains a rooted recursive tree $W(A)$.
+If $A$ is true the tree has a path. If $A$ is false it has rank at
+most $\omega\cdot(\gamma+1)$. The transformation of indices is
+effective independently of $\gamma$.
+\end{lemma}
+\begin{proof}
+For a true leaf use an infinite unary chain, and for a false leaf
+use the root alone. At a disjunction use a new root over the child
+trees, with the first letter choosing the disjunct. At a conjunction
+use a simultaneous product. Letter $j$, numbered from zero, gives
+one next symbol for each component $i<j$. Require a canonical
+encoding of exactly $j$ symbols. A word of length $m$ therefore
+projects in component $i$ to length $\max(m-i-1,0)$.
+Check every active component. Each recursive membership test at
+a nonempty word goes to strictly shorter words, including in
+component zero. This defines a uniform decider from the local syntax
+reader. For the diagrams used here the finite rules compile to
+machine codes by primitive recursion. The time certificates in the
+index convention make the resulting tree predicates jointly
+primitive recursive.
+
+A path through a conjunction gives a path in every factor, and
+paths in all factors assemble into a path. The latter assertion
+uses ordinary classical countable choice in the external argument.
+A true disjunct supplies its chosen path. For a false disjunction the
+root rank is $\sup_i(\rk W(A_i)+1)$, within the claimed bound by
+induction. For a false conjunction choose a false factor $i$ of
+height $\delta<\gamma$. From level $i+1$ onwards, each edge projects
+to an edge in that factor. The ranks there are at most the factor's
+root rank. Moving the bound back $i+1$ levels bounds the root by
+$\omega\cdot(\delta+1)+(i+1)\le\omega\cdot(\gamma+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemma~\ref{witness} to the expansion of $\neg\varphi$. Take the
+synchronous product with the tree $U$ formed by adding one new
+root with a single child, the old root of $G_{h+1}$. A product word
+contains one symbol from each tree at every level. Projection to
+$U$ bounds the rank of the product and proves the asserted uniform
+pathlessness over $\RCA$. With time certificates, first discard the
+times and project the parsed pairs. The second-coordinate test is a
+direct guard on acceptance of every nonempty prefix.
+
+If $\varphi$ is true, projection to the failed witness tree bounds
+the rank by $\omega\cdot(\lambda_h+3+d)=\lambda_h+\omega\cdot(3+d)$,
+where $d$ is the finite depth after taking the negation in normal form.
+If $\varphi$ is false, fix a path in its falsity witness tree. Pairing
+its successive initial segments with nodes of $U$ embeds $U$ in the
+product, giving exact rank $\lambda_{h+1}+1$. Since
+$\lambda_h+\omega^2<\lambda_{h+1}$, membership in $K_{h+1}$
+distinguishes the two cases.
+\end{proof}
+
+\section{The strict and inclusive rank cuts}
+For an ordinal $\alpha$ write $I_{<\alpha}$ and $I_{\le\alpha}$ for
+the indices $e$ of well-founded $T_e$ with root rank respectively
+less than and at most $\alpha$. Leaves have rank zero. We keep the
+jointly primitive recursive presentation of rooted trees fixed above.
+Completeness here uses total computable many-one reductions on natural
+numbers.
+
+Use the lightface effective Borel hierarchy on $\mathbb N$. At level
+zero take computable predicates. For $\alpha>0$, a $\Sigma^c_\alpha$
+code specifies an effective countable union of $\Pi^c_\beta$ predicates
+with $\beta<\alpha$. The dual codes specify intersections. At a
+recursive limit the lower levels may vary with the summand.
+We use effective ordinal notations for these bounds. A limit notation
+supplies a computable sequence of subnotations cofinal in its value.
+All claims of membership below are for a fixed recursive ordinal with
+such a notation. An effective enumeration of children can be read
+by checking whether a specified event occurred at a specified stage.
+An unused index gives a false disjunct or a true conjunct. This
+convention gives total local syntax readers without waiting for a
+particular child to be enumerated.
+
+\begin{theorem}\label{cutoffs}
+Fix $h\ge1$ and put $\lambda=\lambda_h$. Then $I_{<\lambda}$ is
+$\Sigma^c_\lambda$-complete. For each fixed $k<\omega$,
+$I_{\le\lambda+k}$ is $\Pi^c_{\lambda+1}$-complete. In particular
+$K_h=I_{\le\lambda}$. For each cut the hardness reductions may output
+only well-founded trees. For those outputs $\RCA+\WF(G_h)$ proves
+pathlessness uniformly in the numerical input.
+\end{theorem}
+\begin{proof}
+The Kleene--Brouwer order of the recursive well-founded tree $G_h$
+is a recursive well-order bounding its rank, so $\lambda$ is a
+recursive ordinal. Fix a limit notation for $\lambda$ with cofinal
+values $\beta_j<\lambda$. From a notation for $\beta$ build a
+recursive target of rank $\beta$: zero gives a leaf, a successor
+adds a root with one child, and a limit places a root above the
+targets for its cofinal sequence. Reading a finite address uses
+only finitely many subnotations. Comparison with this target, as in
+the first section, tests $\rk(T_e)\le\beta$ and excludes ill-founded
+sources. Its outer conjunction has an effective
+$\Pi^c_{2\cdot\beta+2}$ code. Indeed the target-child comparison at
+rank $\xi<\beta$ has a $\Pi$ code of level at most $2\cdot\xi+2$.
+The disjunction over these children has level at most $2\cdot\beta+1$,
+and the outer conjunction adds one. At a leaf one uses just the
+source-child tests. The code is obtained uniformly from the
+subnotation by generating these two connective instructions at
+each target node.
+
+Since $2\cdot\beta_j+2<\lambda$, the union over $j$ of these
+comparisons puts $I_{<\lambda}$ in $\Sigma^c_\lambda$.
+A tree has rank at most $\lambda$ precisely when every child roots
+a tree of rank less than $\lambda$. Thus $I_{\le\lambda}$ belongs
+to $\Pi^c_{\lambda+1}$. A child subtree has an index uniformly
+computable from its parent index and its first letter. Empty child
+positions contribute a true conjunct. Repeating the child test
+$k$ times gives the inclusive cut at $\lambda+k$; consecutive
+effective intersections merge into a single intersection indexed by
+a finite tuple. This proves the same upper bound for every finite $k$.
+
+For hardness of the strict cut, take a $\Sigma^c_\lambda$ predicate
+$A(x)=\bigvee_i B_i(x)$, with effective child codes of levels
+$\delta_i<\lambda$. At input $x$ take the simultaneous product of
+the falsity-witness trees $W(\neg B_i(x))$ from Lemma~\ref{witness}.
+The Boolean diagrams for these child predicates have heights
+$\gamma_i<\lambda$: expanding a coded union or intersection adds
+one connective, and invalid enumeration positions add only leaves.
+Equivalently the bound $2\cdot\delta_i+2$ allows these extra leaf
+cases at every level. If $B_i(x)$ is true, the product rank is at
+most $\omega\cdot(\gamma_i+1)+i+1<\lambda$. Here the epsilon-number
+hypothesis ensures closure under the displayed operations below
+$\lambda$. If all $B_i(x)$ are false, the product has an infinite
+path. This gives, uniformly, rank less than $\lambda$ on members
+and an ill-founded tree on nonmembers.
+
+For a $\Pi^c_{\lambda+1}$ predicate write $A(x)=\bigwedge_j A_j(x)$
+with uniformly given $\Sigma^c_\lambda$ codes, allowing lower-level
+codes at the same bound. Place a common root above the preceding
+uncapped trees for $A_j(x)$. If all conjuncts are true, the root
+rank is the supremum of child ranks plus one inside the supremum,
+hence at most $\lambda$. A false conjunct gives an infinite path.
+This proves hardness of $I_{\le\lambda}$. For $I_{\le\lambda+k}$
+put $k$ single-child roots above this tree. For each true input
+the rank increases by exactly $k$; a false input still gives a path.
+
+Finally synchronize each output with a fixed target. For the strict
+cut use $G_h$ itself. For the inclusive cut at $\lambda+k$ add
+$k+1$ consecutive single-child roots above $G_h$. A low-rank input
+retains its required upper bound by projection, and a path in the
+uncapped tree gives a section of the other projection, hence the
+exact rejecting rank $\lambda$ or $\lambda+k+1$, respectively.
+Put the cap test first in the finite-word decider and compile that
+decider into the certified index family. Dropping the time
+certificates and reading the cap coordinates projects every path to
+the fixed cap. This projection proves uniform pathlessness in the
+stated base independently of the truth of $A(x)$.
+\end{proof}
+
+For trees coded by reals under continuous reductions, Luzin's theorem
+gives $\Sigma^0_{2\cdot\mu}$-completeness at the strict cut
+$\omega\cdot\mu$ and $\Pi^0_{2\cdot\mu+1}$-completeness at the
+strict cuts $\omega\cdot\mu+k+1$ for $0<\mu<\omega_1$ and finite
+$k$~\cite{zafrany}. Taking $\mu=\lambda$ gives the two levels above,
+since $\omega\cdot\lambda=2\cdot\lambda=\lambda$.
+Theorem~\ref{cutoffs} gives the numerical index reductions for the
+graph rank and the common pathlessness certificate for their outputs.
+
+\section{Strictness and reflection}
+\begin{corollary}\label{trans}
+The same reduction works, as a promise problem, for a recursive
+well-founded Boolean diagram of height $\beta<\lambda_{h+1}$ with
+signed $K_h$-queries at its leaves. No notation for $\beta$ is an
+input to the reduction. A true input yields a tree of rank strictly
+below $\lambda_{h+1}$; a false input yields rank $\lambda_{h+1}+1$.
+\end{corollary}
+\begin{proof}
+The input code computes the connective or labeled leaf at a finite
+address. After inserting the comparison formulas the new diagram has
+height at most $(\lambda_h+2)+\beta$. This follows by induction on the
+original diagram: ordinal addition is continuous in its right
+argument at limits. Dualization leaves this bound unchanged. The
+bound and its image under $\gamma\mapsto\omega\cdot(\gamma+1)$ are
+strictly below the epsilon number $\lambda_{h+1}$. Apply
+Lemma~\ref{witness} and the same cap. Compiling the finite-word test
+uses the index of the local reader as a subroutine, so the index
+transformation makes sense before one knows that the reader is total
+or that the diagram is well-founded. Correctness is asserted on the
+stated domain.
+\end{proof}
+
+Let $J_h$ be the set of true arithmetic sentences with predicate $K_h$,
+using a fixed effective encoding; its Turing degree is the
+$\omega$-jump of $K_h$. Theorem~\ref{main} gives $J_h\le_m K_{h+1}$.
+In fact
+\[
+                   J_h'\ \le_m\ K_{h+1},
+                 \qquad J_h <_T K_{h+1}.
+\]
+To see this, express halting of a machine with oracle $J_h$ by the
+existence of a finite halting transcript whose oracle answers are
+correct. A query for a sentence code is replaced by its arithmetic
+expansion from the first section; use the dual expansion for a
+negative answer, and reject malformed positive queries. For fixed
+transcript the conjunction of answers is finite. Across all
+transcripts their expanded heights are bounded by $\lambda_h+\omega$.
+The outer numerical quantifier and the finite checks at the transcript
+node add only finitely many levels to this bound. For a true halting
+assertion, fix one correct transcript of index $i$. Its finite list
+of checks has expanded height at most $\lambda_h+d$ for some finite
+$d$, so its falsity witness has rank at most
+$\lambda_h+\omega\cdot(d+1)$. The falsity witness for the outer
+existential is a simultaneous product; this single factor bounds its
+rank by $\lambda_h+\omega\cdot(d+1)+i+1<\lambda_h+\omega^2$.
+For a false halting assertion the witness has a path. The product
+with $U$ works as before.
+Strictness follows from the Turing jump theorem.
+
+For a fixed $h$, $K_h$ is itself hyperarithmetic. Perform the
+displayed recursion defining $C$ along the Kleene--Brouwer order of
+$G_h$, for all pairs $(e,s)$ together. Its clauses are arithmetical
+and the order is a recursive well-order. The unique resulting truth
+table gives an oracle for all the comparisons. The jump separation
+quantifies the additional information at the next graph height.
+It does not furnish a computable comparison strategy from an
+individual proof. The use of a common cap in Theorem~\ref{main}
+explains why a supplied pathlessness proof alone gives no such
+uniform strategy selector: even a total arithmetical procedure
+producing correct maps on all positive instances would make the
+positive index set arithmetical, by checking the proposed mappings
+on all finite edges. The same argument applies to uniformly indexed
+partial maps by including totality on the source nodes in the check.
+
+Write $K(T)$ for the comparison index set with an arbitrary recursive
+well-founded target $T$, using the same enumeration of source trees.
+Equal root ranks give literally equal sets. Conversely, when one root
+rank is higher, an index for that target itself distinguishes the sets.
+For distinct epsilon-number ranks the preceding proof shows more:
+the jump of arithmetic truth relative to the smaller comparison set
+many-one reduces to the larger one. This statement is uniform given
+codes for the two recursive targets with the stipulated rank properties.
+
+\begin{corollary}[One extra edge]
+For $h\ge2$, let $D_h$ have three ordered vertices, the two consecutive
+edges in color $h$, and a direct edge from the first to the last
+vertex in each of the colors $1,\ldots,h-1$. Add the direct edge
+in color $h$ to obtain $D_h^+$. Interpret $K(D)$ using the rooted
+play tree starting at this fixed graph. Then the jump of full
+arithmetic truth relative to $K(D_h)$ many-one reduces to $K(D_h^+)$.
+\end{corollary}
+\begin{proof}
+The single-edge rank theorem~\cite{sparse} gives root ranks
+$\lambda_{h-1}$ and $\lambda_h$, respectively. Apply the preceding
+comparison to these two fixed targets. Even the output certification
+can use the play tree from $D_h^+$ as its cap, after adjoining one root.
+\end{proof}
+
+For a connection with comprehension, take the universal tree $B_n$
+whose first move picks a proof in $\Pi^1_n\text{-}\mathsf{CA}_0$ that
+a numbered recursive tree is pathless and whose remaining moves
+play in that tree. Its root rank is
+$p_n=|\Pi^1_n\text{-}\mathsf{CA}_0|_{\Pi^1_1}$~\cite{refl}.
+Thus its index belongs to $K_h$ exactly when $p_n\le\Theta_h$.
+Since $p_n$ is an epsilon number, the graph and fragment index
+sets satisfy a trichotomy. In particular
+\[
+ p_n\le\Theta_h\ \Longleftrightarrow\ K(B_n)\le_T K_h,\qquad
+ p_n=\Theta_h\ \Longleftrightarrow\ K(B_n)\equiv_T K_h .
+\]
+Indeed a strict rank increase gives a strict Turing-degree increase
+by the jump separation, and the trichotomy of ordinals exhausts
+the alternatives. At $p_n=\Theta_h$ we have $K(B_n)=K_h$.
+On either strict inequality, the jump of arithmetic truth for the
+smaller set reduces to the larger set. In particular the external
+two-row calibration $\Theta_2=p_1$, when used, identifies the upper
+comparison set for $D_2^+$ exactly with $K(B_1)$. At the uncalibrated
+heights, deciding which case holds requires a fragment comparison.
+The companion Lean module \texttt{GraphComparisonWitness} checks
+the triangular product's branch equivalence, the one-level advance
+after a factor starts, and the synchronous cap's section and
+projection. The transfinite rank estimates and the index reductions
+are proved here on paper.
+\begin{thebibliography}{9}
+\bibitem{graphs} Companion papers \emph{Colored interval copies} and
+\emph{Graph pivot normalization}, rank and height comparison theorems.
+\bibitem{sparse} Companion paper \emph{Sparse parent graphs}, theorem
+on a single added edge on three vertices.
+\bibitem{refl} Companion paper \emph{Certified reflection trees},
+lemma on the rank of the universal fragment tree.
+\bibitem{simpson} S. G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, second edition, Cambridge University Press, 2009,
+Chapter V.
+\bibitem{zafrany} S. Zafrany, \emph{Borel ideals vs. Borel sets of
+countable relations and trees}, Annals of Pure and Applied Logic
+\textbf{43} (1989), 161--195. See the theorem attributed to Luzin
+in the introduction.
+\href{https://doi.org/10.1016/0168-0072(80)90003-2}{Publisher's article}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,725 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\F}{\mathcal F}
+\newcommand{\KB}{\operatorname{KB}}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\ot}{\operatorname{otp}}
+\title{Iterating a dilator along its own value}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+We give a recursive $2$-ptyx provable in full second-order arithmetic.
+Its terms are finite trees; an entry of $D(\omega)$ indexes the stage
+at which a node applies $D$ to earlier trees. Over $\mathsf{ACA}_0$
+preservation of well-foundedness by this construction is equivalent
+to $\Pi^1_1$ transfinite induction on countable well-orders, even
+on inputs of finite values empty through a fixed arity. Allowing the
+Bachmann--Howard comparison on the same stage-indexed symbols gives a
+larger order whose well-foundedness principle is equivalent to
+$\Pi^1_1$ comprehension. The stage-restricted construction has no
+natural embedding into any ordered sum of evaluations whose calls to
+$D$ follow fixed countable well-orders, even when trace-matching
+orders are interspersed in the sum. The witnesses can have finite
+values on finite orders and be empty through any prescribed arity.
+On the dilator formed from a matrix order of epsilon type $\beta$ with
+locally finite positive arities, the value is exactly
+$\omega^{\beta^2\cdot\omega+\beta}$. We also identify $\omega^2$ as the
+least ordinal on which finite packets of argument tuples can exhibit
+all pairwise trace comparisons.
+\end{abstract}
+\maketitle
+
+\section{Finite tests at one ordinal}
+The difference between the two constructions is a restriction on
+children. In $\F$, each subtree must have smaller stage than its
+parent. This makes well-foundedness of a single stage a progressive
+$\Pi^1_1$ predicate. Theorem~\ref{reversal} recovers an arbitrary such
+induction instance by encoding its predecessor trees in a dilator.
+The comparison with unrestricted Bachmann--Howard trees is
+Theorem~\ref{bh}. These reversals and the nonembedding theorem are
+independent of the scalar BM4 comparison. Its role is to identify the
+cofinal matrix orders to which the calculation in
+Corollary~\ref{heights} applies.
+
+Use countable linear orders and order embeddings. A trace symbol of a
+predilator $D$ at arity $r$ represents a full-support element of $D(r)$.
+Every element of $D(X)$ has a unique such symbol on a strictly
+increasing tuple of $X$. A pair of tuples of lengths $r,s$ has a
+\emph{joint order type} recording all comparisons, including
+equalities, of their positions. Evaluating both symbols on a pair
+that realizes this type determines their comparison on every pair of
+the same type. This follows by restricting to the union of the two
+supports. We use Jeon's category of order-valued $2$-preptykes, with
+natural embeddings as morphisms \cite{jeon}.
+
+\begin{proposition}\label{packet}
+The least ordinal $X$ with the following property is $\omega^2$.
+There are finite packets $P_r\subseteq[X]^r$, for $r<\omega$, such
+that $P_r\times P_s$ realizes every joint order type of an $r$-tuple
+and an $s$-tuple.
+\end{proposition}
+\begin{proof}
+At arity $r$ designate the tuple $(\omega,\,\omega\cdot2,\ldots,
+\omega\cdot r)$, empty when $r=0$. It has room for any finite number
+of entries in each gap. For each $s$ include in $P_s$ its designated
+tuple and one realization against the designated $r$-tuple of each
+joint order type with $r\le s$. Shared coordinates use the designated
+point itself; intervening points use finite offsets in its gap.
+There are finitely many choices to make and they can be made
+primitive recursively. Swapping the roles covers $r>s$.
+
+Conversely fix $r>0$ and ask for an $(r+1)n$-tuple with exactly $n$
+points in each open gap of an $r$-tuple, counting its two outer gaps.
+Some member of the finite $P_r$ serves unboundedly many $n$. Each
+of its $r+1$ gaps is infinite, so $X\ge\omega\cdot(r+1)$. Take the
+supremum over $r$.
+\end{proof}
+Consequently all comparisons of any two symbols can be read from the
+relative positions of their finite packets in $D(\omega^2)$, with the
+tuples labeled by their argument positions. Proposition~\ref{packet}
+concerns the information in such samples. It does not assert that
+every ptyx factors through evaluation at $\omega^2$.
+
+\section{A finite tree constructor}
+For a predilator $D$ form an order $I(D)$ of finite terms. The stage
+of a term is an element $\gamma$ of $D(\omega)$. At stage $\gamma$
+take one $D$-symbol with its arguments in $I_{<\gamma}(D)+\omega$,
+where $I_{<\gamma}(D)$ consists of the terms at strictly earlier
+stages. An argument in the first summand is an immediate subtree;
+an argument in the second is a natural number. Require a strictly
+increasing list of arguments of the symbol's arity. Compare stages
+first. At an equal stage compare the two $D$-terms on the joint
+order of their arguments. Define
+\[
+                 \F(D)=D(I(D)+\omega).
+\]
+The outermost symbol accepts subtrees of every stage. The numerical
+tail allows positive-arity symbols to start a tree. A stage itself
+is a trace symbol on a finite tuple of numbers.
+
+\begin{lemma}\label{cert}
+$I$ and $\F$ are recursive $2$-preptykes. $\Z$ proves that both are
+$2$-ptykes.
+\end{lemma}
+\begin{proof}
+Start with no trees. At height at most $n+1$ take the ordered sum over
+$\gamma\in D(\omega)$ of $D(I^{n}_{<\gamma}+\omega)$ using the terms of
+height at most $n$. The inclusions between consecutive approximations
+preserve their order by induction, using the action of $D$ on each
+earlier-stage inclusion. Their union gives the stated linear order
+even on ill-founded inputs. Comparison and validity of finite trees
+use smaller subtrees and finite trace tests. A morphism relabels the
+stage and node symbols, fixing numerical coordinates. A term lifts
+along a morphism exactly when all its symbols, including those in the
+stage labels, lift. Indeed lift the children first and use the range
+condition for $D$ on their joint support. This gives pullbacks and
+directed colimits, and the same argument includes the outermost
+symbol of $\F$. For a dilator $D$, $D(\omega)$ is well-ordered.
+By transfinite induction on its stages, all earlier strata being
+well-ordered makes their ordered sum well-ordered, hence also its
+sum with $\omega$ and its image under $D$. This induction on the
+recursive tree presentation and the final application of $D$ are
+available in $\Z$.
+\end{proof}
+
+\section{A separation for fixed schedules of evaluation}
+A schedule has a fixed countable ordinal $\delta$ of calls to $D$.
+At call $s<\delta$ it uses a fixed functor $G_s$ of the family of
+earlier answers, taking well-orders to a well-order and componentwise
+embeddings to embeddings. Its query $Y_s$ and answer $V_s$ are
+\[
+       Y_s=G_s((V_t)_{t<s}),\qquad V_s=D(Y_s).
+\]
+A further such functor $G_\delta$ on all answers gives the output.
+There is no restriction to finite arity, finite depth, or recursive
+functors in the separation theorem. Constants and ordinary dilators
+are allowed. A fixed well-founded expression tree of countably many
+such operations admits a schedule by well-ordering its calls with
+dependencies first. The well-order of calls is chosen independently
+of $D$. All schedule outputs below carry their induced actions on
+embeddings.
+
+We also allow the levels $H_k$ of the trace-matching order $\Q$
+of \cite{trace}. We need one property of them. Suppose $R_0,R_1$
+each have a single trace symbol, of different arities. For
+$x_i\in H_k(R_i)$ the comparison of their images under the summand
+inclusions in $R_0+R_1$ and in $R_1+R_0$ is the same. At a common
+matched digit the numerical record already determines the arity;
+a match from each side is impossible there. The first different
+numerical digit or the prefix relation therefore decides the same
+way in both sums. Different $H_k$ block indices are ordered
+independently of the input. This argument also works for single
+symbols of equal arity distinguished by a self-comparison in their
+finite tables \cite[Corollary 4.2]{trace}.
+
+\begin{theorem}\label{sep}
+Let $U$ be any ordered sum indexed independently of $D$, each summand
+being either a fixed schedule as above or one of the $H_k$.
+There is no natural embedding $\F\to U$. For every $q<\omega$ the
+failure already holds on dilators with finite values on finite orders
+and empty values on $0,\ldots,q$. For a uniformly recursive schedule
+on a recursive well-order of calls with computable query and output
+operations on codes, the separating inputs for that schedule may
+be chosen recursive.
+\end{theorem}
+
+\subsection{A tree testing simultaneous embeddings}
+Fix a schedule and assign each $s<\delta$ a distinct natural code.
+We will choose infinite countable well-orders $\rho_s$. Present each
+on the natural numbers. For $t\le\delta$ and a countable well-order
+$L$ define $K_{t,L}(X)$ as a Kleene--Brouwer tree order. Siblings
+at its $m$th digit are ordered by a natural number followed by a
+lexicographic $(m+1)$-tuple in $1+X$. The first entry is a name of
+an element of $L$ and these elements must strictly descend. For
+each $s<t$ with numerical code $j\le m$, tuple coordinate $j$ is in
+$X$ and matches element $m-j$ of $\rho_s$. Require it to extend
+the previous finite order embedding for that coordinate.
+Unused coordinates contain the dummy in $1+X$. Order the empty
+node last, with proper extensions smaller. This is a simultaneous
+version of the embedding and descent tree of Aguilera and Pakhomov
+\cite{ap}.
+
+\begin{lemma}\label{gate}
+$K_{t,L}$ is a dilator. If all $\rho_s$ with $s<t$ embed in $X$,
+for $X$ a well-order, then $\ot K_{t,L}(X)\ge\ot L$.
+For $s<t$ and $\ot X<\ot\rho_s$ there is one well-order
+$P_s(X)$ into which $K_{t,L}(X)$ embeds, independent of $t,L$ and
+all the other thresholds.
+\end{lemma}
+\begin{proof}
+Postcompose coordinate matches. A node uses finitely many entries of
+$X$ and lifts exactly when they lift. At a well-order the sibling
+orders are well-founded, and any branch would descend in $L$.
+Well-foundedness of the Kleene--Brouwer order follows by stabilization
+of successive digits. If there is an embedding at each required
+coordinate, fix these embeddings and use their restrictions.
+The tree of descending strings of $L$ then maps into the search tree
+preserving extensions. Its root has rank $\ot L$, bounded by the
+Kleene--Brouwer position of the target root.
+
+For $P_s(X)$ use the same ordered alphabets. Keep just the matching
+requirements for the coordinate of $s$, starting at its numerical
+code. Permit arbitrary entries elsewhere, and arbitrary numerical
+first digits. A branch would give $\rho_s\hookrightarrow X$, so
+this relaxed tree still has well-ordered Kleene--Brouwer order. The
+inclusion of the original tree preserves comparison literally.
+The delayed start is finite even when the order type of $s$ is infinite.
+\end{proof}
+
+\subsection{Bounding every answer in a schedule}
+Fix one marker dilator $R(X)=[X]^r$ for some $r>q$, in increasing-tuple
+lexicographic order. The following argument also works with the
+last-coordinate-first order. For a still undetermined payload $L$
+use the raw dilator
+\[
+  W_L(X)=\underline{\delta}(X)+
+         \sum_{t\le\delta}K_{t,B_t}(X),\qquad
+       B_t=\rho_t\ (t<\delta),\quad B_\delta=L .
+\]
+Here $\underline{\delta}$ is the constant dilator with value $\delta$.
+
+For a countable dilator $W$, inject its trace symbols into $\mathbb N$.
+In $\widehat W$ increase the arity $a$ of symbol $\sigma$ by
+$q+1+\mathrm{code}(\sigma)$, storing the additional arguments
+\emph{after} the original ones. Compare the original $W$-values
+first, then the additional tuple lexicographically on ties.
+This padding is applied to one input at a time and requires no
+naturality in $W$. It gives a dilator with the stipulated finite
+values and cutoff. Two embeddings used below are
+\[
+   W(X)\hookrightarrow\widehat W(X+\omega),\qquad
+   \widehat W(X)\hookrightarrow
+          \sum_{w\in W(X)}\ \sum_{p<\omega}[X]^p .
+\]
+The first appends as many entries from the fresh tail as are required;
+the second separates the primary value and its extra tuple. Set
+$D_L=R+\widehat W_L+R$. The two outside copies will keep track of
+an interval under embeddings.
+
+We construct $\rho_s$ and bounds $T_s$ for the answers to every call
+on $D_L$, independently of $L$. At step $s$ put
+\[
+        X_s=G_s((T_v)_{v<s}),\qquad \rho_s=X_s+\omega
+\]
+using a presentation on $\mathbb N$ of the latter order.
+At $X_s$ bound the raw $W_L$ by the same sum with all terms of
+index $t>s$ replaced by $P_s(X_s)$. Call the result $M_s$.
+The summands for $t\le s$ have known payloads, including the newly
+chosen $\rho_s$. For $t>s$ Lemma~\ref{gate} applies since
+$\ot X_s<\ot\rho_s$. Put
+\[
+ T_s=R(X_s)+\left(\sum_{u\in M_s}\ \sum_{p<\omega}[X_s]^p\right)+R(X_s).
+\]
+This completes the recursion without using $L$. For the actual run
+on $D_L$, induction gives $Y_s\hookrightarrow X_s$ by functoriality
+of $G_s$ on the earlier bounds. Apply $D_L$ to that embedding, then
+the raw bound and the padding bound, to obtain $V_s\hookrightarrow T_s$.
+In particular the whole output embeds into
+$T_*=G_\delta((T_s)_{s<\delta})$. Now take $L=T_*+\omega$.
+This includes $\delta=0$, when there are no queries and $G_\delta$
+is a fixed order.
+
+For the effective assertion, assume a uniform oracle algorithm for
+each of the $G_s$, including the output, on coded families (with
+the index $s$ as an argument). The construction is effective also
+at a recursive limit of calls. To answer a query about the code
+of $X_s$, simulate $G_s$ with queries about $T_v$ delegated to the
+same procedure at $v<s$. At the next phase the code for $\rho_s$ is
+obtained from $X_s+\omega$: enumerate its infinite recursive domain
+in numerical order to present it on $\mathbb N$. Computing a bit
+of $T_s$ uses $X_s$, the thresholds for $v\le s$, and the relaxed
+tree. Every test of a candidate node uses only finitely many of their
+bits. Implement this mutual procedure by ordinary recursive calls
+with phase order $X_s,\rho_s,T_s$ at each $s$. By external induction
+on the well-order of calls, each lower oracle is total and codes the
+indicated order, so the higher simulation terminates. The algorithm
+does not decide whether a purported schedule is well-founded.
+These codes give a recursive presentation of $W_L$ and its trace,
+for which the padding can use the existing numerical symbol codes.
+No computation of ordinal isomorphisms between bounds is needed.
+
+\subsection{The interval in the iterated evaluation}
+The constant $\delta$ in $W_L(0)$ embeds in $\widehat W_L(\omega)$ by
+padding. Thus $D_L(\omega)$ has distinct increasing stage markers
+$\gamma_s$ for $s<\delta$. At stage $\gamma_s$ of $I(D_L)$ we claim
+the stratum has type at least $\rho_s$. Indeed, by induction the
+sum of earlier strata contains a copy of each $\rho_v$ for $v<s$.
+Apply Lemma~\ref{gate} at $I_{<\gamma_s}(D_L)$ to the $s$th gate
+with payload $\rho_s$. The first padding embedding then puts this
+whole raw value inside $D_L(I_{<\gamma_s}+\omega)$, as required.
+At the final gate all thresholds embed into $I(D_L)$. Its contribution
+of type at least $L$ lies in the middle summand
+$\widehat W_L(I(D_L)+\omega)$ of $\F(D_L)$.
+
+In $\F(R)$ mark the $R$-symbol on the first $r$ points of its final
+$\omega$ tail. Its two images under the inclusions $R\to D_L$
+lie in the first and last outer $R$ summands of $\F(D_L)$.
+Thus the open interval between them contains the middle contribution.
+If a natural embedding $\F\to U$ placed the original marker in the
+specified schedule block, both images would lie in that same block.
+Its value at $D_L$ embeds into $T_*$, so the intervening copy of
+$L=T_*+\omega$ cannot fit. This rules out \emph{each} schedule
+block for the marker, regardless of the blocks preceding it.
+
+Take distinct arities $r_0,r_1>q$, with the indicated markers in
+$\F(R_i)$. They must both map into trace-matching levels.
+In $R_0+R_1$ and $R_1+R_0$ the outermost symbols of their images
+compare oppositely. In distinct target blocks their comparison is
+fixed by the block indices. In the same matching level it is fixed
+by the disjoint-arity property above. This proves Theorem~\ref{sep}.
+Alternatively take the same arity $r\ge\max(2,q+1)$ and the two tuple
+orders distinguished by comparing $(0,3)$ and $(1,2)$ in increasing
+argument pairs, adding a common increasing suffix for higher arities:
+use first-coordinate-first and last-coordinate-first priorities.
+Their self-comparison tables differ and their marked outer symbols
+again exchange order in the two amalgams. The witnesses $D_L$ still
+use padding of potentially unbounded arity.
+
+\section{Ordinal value on a matrix input}
+Let $B$ be a countable well-order of epsilon type $\beta=\omega^\beta$.
+Give its elements positive arities $m(b)$ with finite sublevel sets
+and define the dilator $A_B(X)=\sum_{b\in B}[X]^{m(b)}$ using
+first-coordinate-first lexicographic order. The copy-history order
+of \cite{rows,eval} is the intended example; its identification with
+$|\Z|_{\Pi^1_1}$ uses the fixed-height theorem and Goucher's BM4
+comparison \cite{goucher}. This scalar ordinal is an epsilon number:
+provable orders are closed under $\alpha\mapsto\omega^\alpha$ and
+under successor, and the exponential is continuous at their supremum.
+
+\begin{theorem}\label{scalar}
+For every such $B$,
+\[
+ \ot A_B(\omega)=\beta,\qquad
+ \ot I(A_B)=\omega^{\beta^2},\qquad
+ \ot\F(A_B)=\omega^{\beta^2\cdot\omega+\beta}.
+\]
+\end{theorem}
+\begin{proof}
+For $Y$ any ordinal let $\omega^\xi\le Y+\omega<\omega^{\xi+1}$,
+so $\xi\ge1$. For positive $m$ the increasing $m$-tuples on the
+additively indecomposable $\omega^\xi$ have type $\omega^{\xi m}$,
+by induction on $m$ using the fact that every tail above a first
+coordinate still has type $\omega^\xi$. All $m$-tuples on $Y+\omega$
+have type bounded above by $\omega^{(\xi+1)m}$. On each consecutive
+$\omega$-block of $B$ the arities are unbounded and
+$\xi\cdot\omega=(\xi+1)\cdot\omega$. The sum on that block is exactly
+$\omega^{\xi\cdot\omega}$: every finite partial sum is smaller, and
+the lower estimates are cofinal. There are $\beta$ such blocks since
+$\omega\cdot\beta=\beta$. Hence
+\[
+             \ot A_B(Y+\omega)=\omega^{\xi\cdot\omega+\beta}.
+\]
+Putting $Y=0$ gives $\beta$. Write $u_s$ for the cumulative type
+before stage $s\le\beta$. Then $u_0=0$, $u_1=\beta$ and
+$u_{s+1}=u_s+\ot A_B(u_s+\omega)$, with suprema at limits.
+For $s\ge1$ write $u_s=\omega^{\beta\cdot k_s}$. The displayed
+formula gives $k_1=1$ and $k_{s+1}=k_s\cdot\omega+1$, with suprema
+at nonzero limits. For $2\le n<\omega$ this is $k_n=\omega^{n-1}+1$.
+From $\omega$ onwards it is $\omega^s$ at limits and $\omega^s+1$
+at successors, by induction. In particular $k_\beta=\omega^\beta
+=\beta$. This gives $u_\beta$ and applying $A_B$ once more to
+$u_\beta+\omega$ gives the third equality.
+\end{proof}
+
+\begin{corollary}\label{heights}
+Let $L_h$ be the sum of the first $h+1$ copy-history blocks of
+\cite{rows}. In $B_h^*$ replace each history by a consecutive
+$\omega$-sequence of numbered copies. Write $\alpha=\ot L_h$,
+$\omega^\lambda\le\alpha<\omega^{\lambda+1}$,
+$\tau=\omega+\lambda$ and $a=\omega^\omega\cdot\alpha$.
+With arity one plus the length of the serialized history and copy
+number, one has
+\[
+ \ot A_{B_h^*}(\omega)=a,\quad
+ \ot I(A_{B_h^*})=\omega^{\tau\cdot\omega^a},\quad
+ \ot\F(A_{B_h^*})=\omega^{\tau\cdot\omega^{a+1}}\cdot\alpha .
+\]
+The formulas apply to every nonempty countable well-order in place
+of $L_h$. Under the copy-history theorem, the last values increase
+strictly with $h$, are individually provably well-ordered in $\Z$,
+and are cofinal in $|\Z|_{\Pi^1_1}$.
+\end{corollary}
+\begin{proof}
+The block calculation in Theorem~\ref{scalar} now gives
+$A_{B_h^*}(Y+\omega)$ type $\omega^{\xi\cdot\omega}\cdot\alpha$.
+Its leading exponent is $\xi\cdot\omega+\lambda$, including when
+$\lambda=0$. Hence the stage index has type $a$, a nonzero limit.
+As before let $u_s$ be the sum of strata below $s$, and for $s>0$
+write $\mu_s$ for the leading exponent of $u_s$. One has
+$\mu_1=\tau$, $\mu_{s+1}=\mu_s\cdot\omega+\lambda$ for $s>0$.
+Indeed the new stratum has larger leading exponent than $u_s$,
+so it absorbs $u_s$ on the left. At a nonzero limit $s$ the strictly
+increasing exponents give $u_s=\omega^{\sup_{0<v<s}\mu_v}$.
+For $n\ge2$ finite,
+$\mu_n=\tau\cdot\omega^{n-1}+\lambda$. For infinite $s$,
+$\mu_s=\tau\cdot\omega^s$ at limits and
+$\mu_s=\tau\cdot\omega^s+\lambda$ at successors. Induction uses
+$\lambda\le\tau$ and $(\theta+\lambda)\cdot\omega=\theta\cdot\omega$
+when $\theta\ge\tau>0$ and $\lambda\le\theta$.
+Substitute $s=a$ and apply the block calculation once more.
+
+Increasing $\alpha>0$ increases $a$ strictly, leaves $\tau$
+nondecreasing, and strictly increases the last displayed value
+(ordinal multiplication is strictly increasing in its right argument
+for positive left factor). These values dominate $\alpha$.
+By \cite{rows}, the $\ot L_h$ are cofinal and $\Z$ proves
+$\WO(L_h)$ for each fixed $h$. It then proves $\WO(B_h^*)$, that
+$A_{B_h^*}$ is a dilator, and by Lemma~\ref{cert} that its
+$\F$-value and its successor are well-ordered. This gives the
+upper bound for the supremum.
+\end{proof}
+In particular, for any fixed finite comprehension depth $n$ the
+strict inequality $|S_n|<|\Z|$ of \cite{rows} puts some one of these
+matrix evaluations above $|S_n|$. Conversely each fixed evaluation
+is provable in some finite comprehension fragment, by inspecting its
+$\Z$ proof. These comparisons do not identify a least height for
+$\Pi^1_n$ comprehension.
+
+\section{The exact induction principle}
+Write $\Pi^1_1\text{-}\mathrm{TI}$ for the scheme of induction for
+$\Pi^1_1$ formulas with set parameters along every coded countable
+well-order. This is also called $\Pi^1_1$-bar induction. Freund and
+Rathjen \cite{fr} proved over $\mathsf{ACA}_0$ that it is equivalent to
+well-foundedness preservation by the derivative of each normal dilator.
+Their reversal tests the embedding of earlier trees and uses their
+Kleene--Brouwer comparisons. We use that method here for $\F$.
+The input may be nonnormal and may have arbitrarily many empty
+initial arities. No derivative operator occurs in the assertion.
+
+\begin{theorem}\label{reversal}
+Over $\mathsf{ACA}_0$ the following are equivalent.
+\begin{enumerate}
+\item $\Pi^1_1\text{-}\mathrm{TI}$.
+\item For every coded dilator $D$, $\WO(\F(D))$.
+\item The assertion in (2) for dilators with finite values on finite
+orders and empty through arity $q$, for any fixed $q<\omega$.
+\end{enumerate}
+The quantifiers here range over all coded inputs, with arbitrary real
+parameters. The implication from (3) to (1) is uniform in the cutoff.
+\end{theorem}
+\begin{proof}
+For (1) to (2), the assertion that the fiber of $I(D)$ at $\gamma$
+is well-ordered is $\Pi^1_1$ with parameter $D$. Suppose it holds
+at every earlier stage. A descent in the earlier sum would eventually
+remain at one stage: otherwise arithmetical selection of the strict
+stage drops would contradict $\WO(D(\omega))$. Thus that sum is
+well-ordered and so is its image, after appending $\omega$, under
+$D$. This proves progressiveness for the fiber assertion. Apply
+(1), then use the same stabilization for the entire sum and apply
+$D$ once more. The finite-tree construction and its order identities
+use only arithmetic induction on finite encodings. Restriction gives
+(3).
+
+For the reverse direction let $S$ be a coded well-order and suppose
+$P(s)$ is progressive on $S$, where $P$ is $\Pi^1_1$. By the
+parameter-uniform Kleene normal form take numerical trees $T_s$ such
+that $\mathsf{ACA}_0$ proves $P(s)$ equivalent to pathlessness of
+$T_s$; all their nodes may be taken recursive in the given parameters.
+Put $C_s=\KB(T_s)$ with numerical sibling order. Then
+$P(s)\leftrightarrow\WO(C_s)$ over the base. We shall build actual
+embeddings of the $C_s$, regardless of whether $P(s)$ holds.
+
+For $s\in S$ modify the tree defining $K_{s,L}(X)$ in
+Lemma~\ref{gate}. In the numerical digit follow a node of $T_s$;
+in the other coordinates match earlier $C_v$ into $X$ for $v<_S s$.
+Use distinct natural codes of the elements of $S$ to schedule these
+matches as before. At index $m-j$ of an earlier tree match its node
+if that numerical code belongs to the tree, and use a dummy otherwise.
+Allow the empty root, taking the normal-form trees rooted.
+Call its Kleene--Brouwer order $K_s(X)$. It is a predilator by the
+finite range test in Lemma~\ref{gate}. For any well-ordered $X$ a
+branch would give both a path in $T_s$ and embeddings $C_v\to X$ for
+every $v<_S s$. These embeddings imply every such $P(v)$; progressiveness
+gives $P(s)$, contradicting the path. Hence $K_s(X)$ is well-ordered.
+The passage from a Kleene--Brouwer descent to a path is available in
+$\mathsf{ACA}_0$ also with these varying sibling alphabets. At each
+length its sibling order is a suborder of a finite lexicographic
+product of well-orders. For a given putative descent stabilization
+of its coordinate prefixes is arithmetic induction with that sequence
+as parameter. To extract the branch one takes the unique prefix at
+each length that eventually persists; these prefixes are arithmetical
+in the descent. This argument requires no induction over $S$ for the
+predicate $P$.
+
+Form the raw input and its padded version as in Section 3,
+\[
+            W(Y)=\underline S(Y)+\sum_{s\in S}K_s(Y)+Y,\qquad
+            D=\widehat W.
+\]
+By the preceding argument and stabilization in an ordered sum, $W$
+is a dilator. Padding preserves dilation, is arithmetic on its trace
+code, and makes $D$ eligible for (3). In particular, the injections
+$W(X)\to D(X+\omega)$ used in Section 3 are available in the base
+uniformly in $X$. By (3), $\F(D)$ is well-ordered. Its suborder
+given by the identity summand of $W(I(D))$ and this injection is
+a copy of $I(D)$.
+
+Use the image of $s$ from the constant $S$ in $W(0)\to D(\omega)$
+as a stage tag $\gamma_s$. We describe a single partial oracle program
+$e(s,w)$ for $w\in T_s$. Its intended value is a term at $\gamma_s$.
+To decorate the numerical word $w$ as a node of
+$K_s(I_{<\gamma_s}(D))$, fill each required match from an earlier
+tree with $e(v,u)$ for the indicated node code $u\in T_v$; fill
+unused slots with the dummy. The other digits are just those of $w$.
+Use the resulting element of $W(I_{<\gamma_s})$ in the padding
+injection, giving an element of $D(I_{<\gamma_s}+\omega)$. This is
+the desired term at $\gamma_s$. Conversion to trace notation sorts
+the finitely many actual arguments by the tree comparison, removes
+duplicates, and replaces arguments by their finite positions. It
+uses no suborder test with infinite domain. Padding then uses the
+fresh numerical tail for the extra arguments. A stack of pending
+calls implements the program; its only recursive calls have $v<_S s$.
+
+For precision the induction assertion at $s$ says that this
+\emph{fixed program} halts on every node of $T_s$, yields valid terms
+at $\gamma_s$, and preserves and reflects their Kleene--Brouwer
+comparisons. This is an \emph{arithmetic} assertion in the original
+parameters, using finite computations; it has no existential real
+quantifier. Under the assertion at earlier stages the finitely many
+calls terminate and their values give valid partial matches. If two
+words are compared, every match through their common prefix is the
+same, since the earlier program values depend only on $(v,u)$.
+Proper extension is preserved. At the first different digit the
+numerical tree entries differ and decide the comparison before the
+tuple of matches. The two subsequent embeddings into the stratum
+preserve and reflect it. This proves the arithmetic induction
+assertion; arithmetic comprehension and $\WO(S)$ justify its use at
+all stages. In particular, this step does not assume even a sequence
+of previously chosen embeddings. The one program supplies their
+graphs by arithmetic comprehension.
+
+We now have $C_s\hookrightarrow I(D)$ for every $s$. Thus all $C_s$
+are well-ordered, giving all $P(s)$ as required.
+\end{proof}
+
+By the equivalences recalled in \cite{fr}, this also gives the
+strength of the tree principle in terms of $\Sigma^1_1$ dependent
+choice. In particular $\Pi^1_1\text{-}\mathsf{CA}_0$ proves it.
+A concrete obstruction to proving it in $\mathsf{ATR}_0$ is the
+usual recursive Veblen dilator $V(X)=\varphi(X,0)$, whose dilation
+is provable there by the Friedman well-ordering theorem
+\cite{mm}. The first $\omega$ stages of $I(V)$ dominate the finite
+iterates of $\alpha\mapsto\varphi(\alpha,0)$ starting from zero:
+at each successor the previous stratum is available as an input
+suborder, and the initial one has at least $V(0)$. Their supremum
+is $\Gamma_0$. The recursive $\F(V)$ has type at least $\Gamma_0$
+because $\varphi(\alpha,0)\ge\alpha$. A proof of its well-ordering
+in $\mathsf{ATR}_0$ would put its type strictly below that theory's
+ordinary ordinal $\Gamma_0$. This use of a specific recursive input
+is separate from the parameter-uniform reversal.
+
+\subsection{A comparison with the Bachmann--Howard trees}
+For a predilator $D$ put
+\[
+   T_D(Y)=\left(\sum_{\gamma\in D(\omega)+1}D(Y+\omega)\right)+1,
+       \qquad \mathcal B(D)=\vartheta(T_D),
+\]
+where $\vartheta$ is Freund's computable Bachmann--Howard term order
+\cite{bh}. The final $1$ supplies a nullary symbol $c$. The preceding
+greatest stage supplies an entire copy of $D(Y+\omega)$.
+
+\begin{theorem}\label{bh}
+There is a natural embedding $\F(D)+1\to\mathcal B(D)$. Over
+$\mathsf{ACA}_0$, well-foundedness of $\mathcal B(D)$ for every
+dilator $D$ is equivalent to $\Pi^1_1$ comprehension, also on the
+restricted inputs of Theorem~\ref{reversal}(3).
+\end{theorem}
+\begin{proof}
+Translate a tree at stage $\gamma$ to the $\vartheta$-node at that
+stage. Its numerical tail arguments are part of the $T_D$-symbol;
+its actual children are the translated arguments from earlier stages.
+Translate an outermost term at the greatest stage, and send the
+adjoined point to the nullary $\vartheta$-node for $c$.
+
+For two translated terms with unequal stages the one at the smaller
+stage is smaller in Freund's comparison: its root denotation is
+smaller, and each of its children, having still smaller stage, is
+below the opposing root. The cap counts as above all stages.
+At equal stages every child on either side is below the opposing
+root. Thus the second Bachmann--Howard clause, putting a term at or
+below a right child below the right root, cannot apply. The first
+clause compares exactly the original $D$-values on the joint order
+of their arguments. Formally, construct admissible images by height,
+using the comparison result for lower heights to verify each
+increasing argument list. At a fixed maximum height verify the
+comparison by induction on the sum of node counts; each child/child
+or child/root test decreases this sum. Equality of root denotations
+recovers the original trace and arguments by the lower-height
+comparison. Relabeling commutes at every node. This proves the
+embedding on arbitrary coded predilators.
+
+If $D$ is a dilator then so is $T_D$, by the well-ordered sum and
+the tail extension. Freund's equivalence between $\Pi^1_1$
+comprehension and $\WO(\vartheta(A))$ for every coded dilator $A$
+gives one direction. Conversely start with any coded dilator $A$.
+For this fixed $A$ appending padding arguments gives an embedding
+$A(Y)\to\widehat A(Y+\omega)$ natural in $Y$. Place it at the
+greatest stage of $T_{\widehat A}$. Relabeling nodes gives
+$\vartheta(A)\hookrightarrow\mathcal B(\widehat A)$. This is
+arithmetic in the base and $\widehat A$ obeys the cutoff. Use
+Freund's equivalence in the reverse direction.
+\end{proof}
+
+The padding argument is general. For any coded order-valued preptyx
+$P$ with base-verifiable action, testing $\WO(P(A))$ on all dilators
+is equivalent to testing $\WO(P(Y\mapsto D(Y+\omega)))$ on weakly
+finite dilators $D$ empty through $q$. Indeed $A$ embeds in
+$Y\mapsto\widehat A(Y+\omega)$, and the tail extension of a dilator
+is a dilator. Padding is computable from a presentation; a choice
+natural in the input $A$ is impossible in general. If a functor
+$A\mapsto P_A$ into weakly finite dilators admitted natural
+embeddings $A(Y)\to P_A(Y+\omega)$, apply them at $Y=0$ to the
+constant singleton and its infinitely many embeddings into the
+constant $\omega$. The singleton image uses one arity $m$ and a
+fixed tuple in $\omega$. All its images in $P_{\underline\omega}
+(\omega)$ use that same tuple and arity. There are only finitely many
+symbols at that arity, contradicting injectivity on $\underline\omega(0)$.
+
+\begin{corollary}\label{iterated}
+Fix an infinite coded well-order $\nu$ and any cutoff $q$. Over
+$\mathsf{ACA}_0$, $\Pi^1_1$ recursion along $\nu$ is equivalent to
+$\WO(\psi_\nu(T_D))$ for every weakly finite dilator $D$ empty through
+$q$, using the $\nu$-fixed-point terms of Freund and Rathjen.
+\end{corollary}
+\begin{proof}
+Apply their Theorem 1.6 \cite{nu} in the forward direction at
+$T_D$. Conversely, for each dilator $A$ use
+$A\hookrightarrow T_{\widehat A}$ as above. Their Definitions
+2.5, 2.6 and 2.8 give the required embedding of $\psi_\nu$ terms
+by relabeling each full-support symbol, keeping its $\nu$ index
+and relabeling its children. Induction on terms and on pairs
+preserves the finite joint-support comparison. The finite sets
+$G_\gamma^+$ in the admissibility condition are carried to their
+images: the recursion uses the same index test, the relabeled root
+denotation, and the union over the relabeled children. Thus every
+original admissible term remains admissible and comparisons are
+reflected. We get $\WO(\psi_\nu(A))$ for every dilator and apply
+the reverse implication of the cited theorem. This use of the
+published iterated-comprehension theorem concerns iteration of
+$\Pi^1_1$ recursion, with $\nu$ specified. It supplies no
+calibration for arbitrary projective comprehension schemes.
+\end{proof}
+
+\section{Comparison with the proof-theoretic ptyx}
+Consider an effective $\omega$-sum $U$ of individually $\Z$-certified
+fixed schedules and the levels $H_k$ of \cite{trace}. Include all the
+$H_k$ in their original order as a subsequence. Both $U$ and
+$\F+U$ naturally embed in Jeon's proof-theoretic ptyx $\J_{\Z}$:
+assign each certified summand an arbitrarily late occurrence in its
+padded proof sum. Both have its exact order type on every recursive
+dilator with base-verifiable presentation, by the trace-matching
+evaluation theorem. Nevertheless $U$ is strictly below $\F+U$ in
+natural embeddability by Theorem~\ref{sep}.
+
+The second embedding is strict as well. To see this choose the two
+markers used above, and take a fixed $\Z$-provable well-order $C$
+strictly larger than each of $\F(R_i+R_i)$, for example their
+ordered sum with a greatest element. The functor
+$V(D)=\sum_{a\in\F(D)} C$ is $\Z$-certified. If it embedded in
+$\F+U$, restrict to the first point over each $a$ to obtain an
+embedding of $\F$. Its two marker images cannot lie in schedule
+blocks by the interval argument. A marker cannot lie in the
+prepended $\F$ block either: in $R_i+R_i$ its two copies would then
+bound, in that block, the copy of $C$ over the first marker (including
+the left endpoint). This contradicts the choice of $C$. The two
+trace-matching levels give the same reversal contradiction as before.
+We have therefore proved
+\[
+                    U <_{\rm emb} \F+U <_{\rm emb}\J_{\Z}.
+\]
+The middle construction implements a comparison of whole
+earlier-stage trees on a joint argument support. Its definition
+contains no formulas, verification programs, or model records in
+$\F$ itself. The level calibration of $U$ and the reverse embedding
+problem for the full ptyx retain the dependencies described in
+\cite{trace}. In particular these strict inclusions do not identify a
+matrix presentation of the full proof-theoretic ptyx.
+
+The accompanying Lean file \texttt{IteratedDilator.lean} checks
+relabeling for the recursive tree comparison and validity tests, the
+assembly of well-founded strata, the packet coordinates, extraction
+of an embedding from a delayed-coordinate branch, and preservation
+of the Kleene--Brouwer comparison when a numerical tree is decorated.
+The reversals, ordinal calculations, and schedule separation above
+are paper proofs.
+
+\begin{thebibliography}{9}
+\bibitem{ap} J.~P. Aguilera and F. Pakhomov,
+\emph{The $\Pi^1_2$ consequences of a theory},
+\href{https://doi.org/10.1112/jlms.12707}{J. London Math. Soc.}
+\bibitem{fr} A. Freund and M. Rathjen,
+\href{https://arxiv.org/abs/1904.04630}{\emph{Derivatives of normal
+functions in reverse mathematics}}, especially Section 3.
+\bibitem{bh} A. Freund,
+\href{https://arxiv.org/abs/1809.06774}{\emph{Computable aspects of
+the Bachmann--Howard principle}}, Definition 4.4 and the main equivalence.
+\bibitem{nu} A. Freund and M. Rathjen,
+\href{https://doi.org/10.1007/s00029-023-00879-2}{\emph{Well ordering
+principles for iterated $\Pi^1_1$-comprehension}}, Selecta Math.
+29, article 76 (2023).
+\bibitem{mm} A. Marcone and A. Montalb\'an,
+\href{https://arxiv.org/abs/0910.5442}{\emph{The Veblen functions
+for computability theorists}}, J. Symbolic Logic 76 (2011).
+\bibitem{jeon} H. Jeon, \emph{Proof theory for higher pointclasses},
+\href{https://doi.org/10.7298/yzf2-a604}{Cornell dissertation, 2026}.
+\bibitem{rows} \emph{An adjacent-row lower bound for finite copy diagrams},
+companion manuscript, Theorem 2.2.
+\bibitem{eval} \emph{Evaluating the proof-theoretic ptyx on a matrix
+order}, companion manuscript, Section 2.
+\bibitem{trace} \emph{Trace matching and the ordinals of comprehension
+fragments}, companion manuscript, Theorem 1.1 and Section 4.
+\bibitem{goucher} A.~P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{revision \texttt{fd800ec}}.
+\end{thebibliography}
+\end{document}

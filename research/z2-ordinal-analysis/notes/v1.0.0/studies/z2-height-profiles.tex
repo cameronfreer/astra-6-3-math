@@ -1,0 +1,218 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\prf}{\operatorname{prof}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\argp}{X}
+\title{Computing a Bashicu seed height through substitution}
+\date{}
+\begin{document}
+\maketitle
+The single-seed reduction assigns a natural number to an ordinary
+proof in full second-order arithmetic of the minimum principle for a
+bounded-witness relation. Its earlier construction assigned a row count
+and a polynomial to each subproof. We give a calculation with three
+natural numbers at each inference that returns exactly the same seed
+height. It isolates the part of numerical proof compilation associated
+with substitution and duplication.
+
+\section{Two depth coefficients}
+A polynomial expression is a tree on a variable \(X\), constants \(n\in
+\mathbb N\), addition and multiplication. In either binary operation
+the depth increases by one. Give a constant leaf \(n\) weight \(n\)
+and a variable leaf weight zero. The complexity \(c(p)\) used by the
+compiler is the largest weighted leaf depth. Write \(\prf(p)=(a,b)\).
+Here \(a\) is one plus the greatest depth of a variable leaf and \(b\)
+is one plus the greatest weighted depth of a constant leaf.
+An absent class contributes zero. Thus
+\(\prf(X)=(1,0)\), \(\prf(n)=(0,n+1)\), and
+\(c(p)=\max(a,b)-1\).
+
+Set \(s(0)=0\), \(s(k)=k+1\) for \(k>0\), and define
+\[
+ i\odot j =
+ \begin{cases}
+ i+j-1 & i,j>0,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+For \(A=(a,b)\), \(B=(u,v)\), put
+\[
+ J(A,B)=(s(\max(a,u)),s(\max(b,v))),\qquad
+ A\circ B=(a\odot u,\max(b,a\odot v)).
+\]
+\begin{lemma}
+Both binary polynomial operations act by \(J\) on profiles.
+For simultaneous substitution of the same polynomial at every occurrence
+of \(X\), \(\prf(p[q/X])=\prf(p)\circ\prf(q)\).
+\end{lemma}
+\begin{proof}
+Each surviving variable path consists of a variable path of \(p\)
+followed by a variable path of \(q\). The lengths add and the depth
+encoding contributes the subtraction of one. A constant comes either
+from an original constant of \(p\) or from a constant of an inserted
+copy of \(q\). Every occurrence of \(X\) receives the same tree, so a
+longest variable path in \(p\) can be paired with a longest path of
+the desired class in \(q\). These observations give both maxima,
+including the cases when one class of paths is absent.
+\end{proof}
+For instance, start from \(X\) and substitute \(X+X\) at every leaf,
+\(n\) times. The expanded expression has \(2^n\) leaves. Its profile
+is \((n+1,0)\). Both coefficients matter. For example \(p=5\) and
+\(q=5X\) have different responses to substitution: the complexity of
+\(p[t/X]\) is fixed, whereas the complexity of \(q[t/X]\) grows with
+that of \(t\). Even equal initial complexities do not determine a response:
+\(6\) and \(5X\) both have complexity six.
+
+\newpage
+\section{The height of an ordinary proof}
+Let \(D\) be an accepted annotated Hilbert proof and \(g\) its input
+guard. The original parser checks that \(D\) concludes the minimum
+principle for \(v\prec_g u\) defined by
+\(\exists d\,g(d,(v+u)^2+v+1)\). Each proof instruction acts on a
+stack of triples \((r,a,b)\). A logical or theory leaf pushes its
+local row charge and the profile of its local polynomial. Modus
+ponens adds the two row counts and the original formula-rank surcharge,
+and joins the profiles by \(J\). Generalization adds its row surcharge.
+Strengthening leaves the triple unchanged. A substitution composes
+the premise profile on the right with the profile of its term
+substitution and retains the row count.
+
+\begin{theorem}
+On every accepted guard and proof, postfix evaluation of these
+instructions on the supplied proof and the fixed transfer proof
+specialized to its guard yields the original emitted height.
+The stack calculation works above any pre-existing stack.
+\end{theorem}
+\begin{proof}
+Induct on the proof tree. Each leaf pushes the required triple.
+At modus ponens, replaying both subtrees leaves their triples at the
+top of the stack in premise order. The final instruction applies the
+row and join equations. The substitution case is the lemma.
+The remaining unary rules apply their displayed operations.
+The same induction on arithmetic terms and on bounded formulas computes
+the substitution and guard profiles directly from the syntax.
+In particular a bounded quantifier with term profile \(t\) and body
+profile \(u\) gives \(J(q,u\circ q)\), where \(q=J((1,0),t)\).
+The compiler uses the proof polynomials in the final height only
+through the complexity of the control polynomial. Applying
+\(c(p)=\max(a,b)-1\) to its profile gives the same height.
+\end{proof}
+
+More explicitly, let \(x,y\) be the profiles returned for the source
+and transfer proofs, let \(m\) be the comparison guard's profile, and
+write \(E=(1,0)\). If \(v\) is the computed row cap and \(r=v+2\),
+then the numerical output is
+\[
+ v+3+\max\left\{2,\ 2r+1+r\frac{r(r+1)}{2},\
+ c^*\!\left(J(E,J(E,J(J(x,y),m)))\right)\right\},
+ \qquad c^*(a,b)=\max(a,b)-1 .
+\]
+Thus the two instruction lists, their final row surcharge, the rank
+of the comparison formula, and \(m\) determine the answer by primitive
+recursion. This includes the final computation of the initial matrix
+size from \(v\).
+
+Two operands can already be read from the original numerical syntax.
+For a substitution tuple, a single traversal of its literal digits
+computes the two coefficients used by the substitution instruction,
+including the empty-tuple case. A second traversal returns the row
+rank of an ordinary formula; it distinguishes numerical equality from
+set equality. A generic fold over the original digit representation
+computes any primitive recursive atom-and-fork interpretation.
+The lemmas \texttt{AddressRawTermProfile.substitution\_instruction}
+and \texttt{AddressFormulaRowCorrect.row\_encode} identify the two
+readers with the typed compiler.
+
+The stack operations, including execution of an entire instruction list,
+are primitive recursive. The proof of correctness relates them to the
+typed proof tree. The leaf grants still use the local axiom-cost
+calculation, including equality normalization where needed. A PRA proof
+for the original numerical compiler must still account for obtaining
+the annotated instructions and those grants from the raw input, and
+prove that every legal word survives at the emitted height. The
+external proof of that last assertion uses the finite-box reduction.
+
+\smallskip
+\noindent\textit{Verification.}
+In \texttt{AddressHeightProfile}, the lemmas \texttt{subst\_exact}
+and \texttt{depth\_exact} prove the profile equations.
+In \texttt{AddressProofHeightTape}, \texttt{replay\_exact} is the stack
+invariant and \texttt{numeric\_emitted} identifies the output on accepted
+numerical proofs. In \texttt{AddressProfilePrimitive},
+\texttt{heightNat\_primrec} certifies primitive recursion for the
+numerical evaluator and \texttt{heightNat\_encode} specifies its inputs.
+
+\newpage
+\section{The calculation in primitive recursive arithmetic}
+There is also a verification in \(\mathsf{PRA}\) for the part beginning
+with a polynomial-valued instruction list. We give the induction
+predicates because ordinary structural induction with higher-type
+parameters would establish a different formalization result.
+
+Use a fixed primitive recursive pairing with projections and code lists
+by \(0\) and one plus a pair. Choose pairing so that each component of
+a cons is smaller than the cons code. Represent expressions by tagged
+nodes with smaller child codes (adding one to a paired tag and payload
+suffices). Define validity, substitution, and the two profile
+coordinates by course-of-values primitive recursion on the node code.
+Each definition builds a finite table up to the input code; a lookup
+at either child is a bounded list operation. On invalid syntax choose
+a default. This specifies primitive recursive functions even when
+repeated substitution produces much larger expression codes.
+
+Take an instruction list \(L\) with a polynomial in every grant and
+substitution operand. Let \(R(L,S)\) be the reference evaluator from a
+stack \(S\) of pairs \((r,p)\). At a substitution it constructs the
+entire new expression \(p[q/X]\). It returns failure on stack
+underflow. Let \(L^*\) and \(S^*\) replace every polynomial operand
+and stack entry by its profile. Denote the numerical stack evaluator
+by \(B\). All four maps have primitive recursive definitions.
+
+\begin{theorem}
+For well-formed codes the following implication is provable in
+\(\mathsf{PRA}\), with free numerical parameters \(L,S,T\):
+\[
+                  R(L,S)=\operatorname{some}(T)
+                  \ \Longrightarrow\ B(L^*,S^*)=T^* .
+\]
+\end{theorem}
+\begin{proof}
+First fix a valid substitution operand \(q\). Let \(b(i,q)\) be the
+Boolean test which accepts invalid \(i\) and otherwise tests equality
+of the two sides of the profile substitution lemma for the term
+denoted by \(i\). Use quantifier-free induction on \(n\) with the equation
+\[
+               \operatorname{all}_{i<n} b(i,q)=1.
+\]
+Here \(\operatorname{all}\) is a primitive recursive finite Boolean
+fold. Its conjunction equation, and the fact that a successful fold
+has value one at every specified index below \(n\), follow by
+quantifier-free induction with that index free. At a binary node of
+code \(n\) both children have smaller codes, so their tests are
+available. The induction step uses
+\(J(A,B)\circ C=J(A\circ C,B\circ C)\).
+This identity follows by distributing maximum over the monotone
+maps \(s\) and \((\,\cdot\,)\odot c\), and by
+\(s(a)\odot c=s(a\odot c)\). All are numerical equations checked by
+the zero and positive cases. The two leaf tests hold by definition.
+The same argument proves the complexity equation.
+
+Now fix \(L,S\) and compute both stacks after the first \(j\)
+instructions, capping the prefix at the length of \(L\).
+The induction predicate is a Boolean disjunction: either the
+reference evaluation has failed, or the two computed stacks are
+equal after applying the profile map to the reference stack.
+Failure persists. Each successful step is a stack-head equation;
+for substitution it uses the preceding uniform identity with the
+actual operand as parameter. The base case is \(S^*=S^*\).
+Quantifier-free induction to the length of \(L\) proves the claim.
+\end{proof}
+The Lean theorem \texttt{AddressReferenceTape.simulation} checks the
+stack equation on typed lists. The preceding coding and induction
+argument gives its weak-base formalization on paper. The implication
+starts after the proof's numerical leaf costs have been supplied.
+\end{document}

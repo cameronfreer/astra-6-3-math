@@ -1,0 +1,441 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\WF}{\operatorname{WF}}
+\setlength{\emergencystretch}{1em}
+\title{Parent forests for Bashicu expansion}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We compute every immediate parent after a Bashicu expansion. A
+parent in a different copy can occur only at the first column of
+a block and strictly below the pivot row. On generated arrays
+the resulting rule on finite forests recovers each entry as a
+depth and commutes with every digit. The calculation gives a
+direct proof of the finite step-certificate implication by
+primitive recursive inductions. Consequently full second-order
+arithmetic proves termination of the native expansion tree at
+each fixed standard height without the universal arithmetic
+assumptions used in the earlier comparison.
+Allowing every finite nested family of parent forests as an initial
+position gives a primitive recursive order of the same proof-theoretic
+ordinal, with membership decided directly on pointers.
+\end{abstract}
+\maketitle
+
+\section{An expansion on parent pointers}
+Use the BM4 copying convention in \cite{g}. Work in a fixed
+rectangle with trailing zero rows restored. Its columns have indices
+$0,\ldots,b$. In row $k$ let $P_k(x)$ be the parent of column $x$,
+or $\bot$ if there is none. In the auxiliary row $-1$ put
+$P_{-1}(x)=x-1$ for $x>0$, and $P_{-1}(0)=\bot$. In row $k\ge0$
+follow the strict $P_{k-1}$ ancestors of $x$ in order and take
+the first $y$ with $A(y,k)<A(x,k)$. Write $y\preceq_k x$ if $y$
+is $x$ or one of its row-$k$ ancestors. Each parent points strictly
+to the left. Its entire ancestor chain consists of the successive
+strict record minima on the lower-row chain starting with value
+$A(x,k)$. Indeed the tail of the candidate list after any selected
+column is that column's candidate list. This proves the record
+description by induction on the remaining length. In particular
+row-$k$ ancestry is contained in row-$(k-1)$ ancestry.
+In the pinned source these are \texttt{parent} and
+\texttt{ancestorChain}. Selecting the greatest eligible column
+is selecting the first on the decreasing candidate chain. The
+fuel equal to its starting index suffices because indices strictly
+decrease. Formula (1) below reads the tests in \texttt{ascending},
+\texttt{copyBlock} and \texttt{expandRaw} of \texttt{Reference.lean}.
+Literal arithmetic statements here use these bounded operations
+on the indicated finite coding.
+
+If $b$ has no parent in any row, delete $b$. Otherwise let $r$ be
+its highest row with a parent and put $p=P_r(b)$, $L=b-p$. At
+digit $v$, keep $G=[0,p)$ and take $v+1$ copies of $U=[p,b)$,
+numbered $t=0,\ldots,v$. Write $x_t=x+tL$ for the occurrence of
+$x\in U$. Its value in row $k$ is
+\[
+ A'(x_t,k)=A(x,k)+
+ \begin{cases}
+ t\bigl(A(b,k)-A(p,k)\bigr),& k<r\ \text{and}\ p\preceq_k x,\\
+ 0,&\text{otherwise}.
+ \end{cases}                                                     \tag{1}
+\]
+The entries in $G$ are unchanged. At digit zero this also gives
+deletion. A prefix deletion preserves the parents of all surviving
+columns because every parent test scans to the left.
+
+\begin{theorem}\label{parents}
+For every rectangle in the copying case, $P'_k(g)=P_k(g)$ for
+$g\in G$. For $x\in U$ put $y=P_k(x)$. Then
+\[
+P'_k(x_t)=
+\begin{cases}
+ (P_k(b))_{t-1}, &x=p,\ t>0,\ k<r,\\
+ y_t, &\text{otherwise and } y\in U,\\
+ y, &\text{otherwise}.
+\end{cases}                                                       \tag{2}
+\]
+In the first case $P_k(b)\in U$. The last line includes $\bot$.
+\end{theorem}
+\begin{proof}
+The inclusion of the row ancestries gives $p\prec_k b$ for every
+$k\le r$, hence $p\le P_k(b)<b$. Induct upwards on $k$. In the
+auxiliary row the immediate predecessor of $p_t$ for $t>0$ is
+$(b-1)_{t-1}$, so the lower-row rule used to start the induction
+holds there as well.
+
+First suppose $k\le r$. For a column $x_t$ follow the lower-row
+chain, including its starting point. If the old lower chain of $x$
+misses $p$, it runs in its own copy until it enters $G$ or stops.
+None of these columns is shifted in row $k$: a shifted column
+would have $p$ as a lower-row ancestor or would equal $p$.
+The row-$k$ scan therefore gives the old result with copied names.
+
+If the old lower chain hits $p$, let $J$ be the old lower chain
+from $P_{k-1}(b)$ through $p$, inclusive. By the induction
+hypothesis the new candidate word, including its starting column,
+consists of the following consecutive pieces:
+\[
+   [x,\ldots,p]_t,\quad J_{t-1},\ \ldots,\ J_0,\quad
+                      [P_{k-1}(p),\ldots]\ \text{in }G.          \tag{3}
+\]
+Here a missing parent gives an empty final piece. In the auxiliary
+row the same decomposition follows by reading columns backwards.
+
+For $k<r$ write $a=A(p,k)$, $d=A(b,k)-a>0$. On a lower chain
+ending at $p$, a point $z\ne p$ satisfies $p\preceq_k z$ exactly
+when all the values from $z$ through the point just before $p$
+are $>a$. This is the strict record criterion, including ties.
+Thus the shifted part of any such piece in (3) is a suffix ending
+at $p$. On $J$ the whole piece is shifted, since $p\prec_k b$.
+Its entries before $p$ have values $>a$. The last has value $a$.
+
+When $x$ is in the shifted suffix, all comparisons through $p_t$
+agree with the old comparisons after addition of the same $td$.
+If $x\ne p$, the scan finds a parent by this point, since the
+value at $p_t$ is strictly smaller. If $x=p$ and $t>0$, the
+starting threshold is $a+td=A(b,k)+(t-1)d$. The next piece
+$J_{t-1}$ is a translate by $(t-1)d$ of precisely the old
+candidate list for $b$ up through $p$. A parent is found there,
+at $(P_k(b))_{t-1}$. For $p_0$ the ordinary scan goes into $G$.
+
+When $x$ is outside the shifted suffix, the last unshifted entry
+before the suffix has value at most $a$. If a parent was found
+in this initial unshifted part, its position is the old one.
+Otherwise the starting value is at most that last value and thus
+at most $a$. All remaining entries through $p_0$ have value at
+least $a$, in both the original scan and its expanded counterpart
+where present. None can be the first smaller entry. The same
+unchanged tail in $G$ settles both scans. This covers absence
+of a parent as well.
+
+For $k=r$ there are no shifts. Every value in $J$ up to but
+excluding $p$ is at least $A(b,r)>A(p,r)$, by the defining
+first-smaller property of $p=P_r(b)$. If the scan has not found
+a smaller entry by $p_t$, its threshold is at most $A(p,r)$,
+also when the scan starts at $p_t$. Thus every extra $J$ can be
+deleted without affecting the result. For $k>r$, the preceding
+row has no crossing between copies by (2). Its chains are the
+old chains in one copy followed by $G$, and row $k$ has no shift.
+This completes the induction.
+\end{proof}
+
+\section{A presentation by finite forests}
+A position is an ordered list of columns carrying one backward
+parent pointer or a null in each row. Seed $s_h$ has two
+columns, with the second pointing to the first in each of $h$
+rows. Delete or duplicate the indicated interval by (2), choosing
+the highest nonnull last-column pointer as pivot. All-null
+trailing rows may be dropped. Generate positions from these seeds,
+and order them by the same nonempty finite reachability as in
+the generated BM4 order. The rule itself compares only positions,
+row indices and null pointers.
+
+\begin{theorem}\label{iso}
+Taking the parent pointers and taking their depths are mutually
+inverse on the generated systems. Both maps are primitive recursive,
+preserve each seed and commute with each digit. In particular the
+two generated orders are isomorphic, including their fixed-height
+expansion trees.
+\end{theorem}
+\begin{proof}
+In a row let the depth of a root be zero. Initially every entry is
+its depth. Suppose this holds before a copy. Without passing through
+a crossing in (2), the path to the root has its old length. If
+$k<r$ and $p\preceq_k x$, the chain from $x_t$ first goes to $p_t$
+as in the old copy. For every $j=t,\ldots,1$ the chain from $p_j$
+to $p_{j-1}$ uses as many edges as the old chain from $b$ to $p$.
+This number is $\operatorname{depth}_k(b)-\operatorname{depth}_k(p)$.
+After reaching $p_0$ the old tail is unchanged. In all cases the
+new depth is exactly (1). Deletion preserves the assertion.
+An all-zero row is an all-null row under this invariant. Padding
+by rows of zeros creates no parents, so normalization also commutes.
+Induction on a generation history now proves the two identities,
+including for different histories that give the same array. The
+parent and depth scans take at most the width many predecessor
+steps for each column and row.
+\end{proof}
+
+\begin{lemma}\label{canonical}
+There is a bounded test for a finite family of backward pointers
+to be the parent table of some rectangular array. For each
+nonnull $y=P_k(x)$ require that $y$ lie on the strict lower-row
+chain from $x$ and that every lower-chain vertex strictly between
+$x$ and $y$ have $y$ as a row-$k$ ancestor. If the test succeeds,
+the depth array realizes the table.
+\end{lemma}
+\begin{proof}
+For necessity, all intervening row values are at least $A(x,k)$,
+and $A(y,k)<A(x,k)$. Scanning from any intervening vertex therefore
+records $y$ as a strict minimum. For sufficiency induct on $k$.
+The lower chain used by the scan agrees with the supplied one.
+A root has depth zero and cannot find a smaller value. If
+$y=P_k(x)$, each intervening vertex has depth at least
+$\operatorname{depth}_k(y)+1=\operatorname{depth}_k(x)$, whereas
+$y$ itself has depth one less than $x$. Thus the scan first
+selects $y$. In particular taking the parents of an arbitrary
+rectangle and replacing all entries by depths preserves its
+entire parent table. Assertion (2) then preserves this agreement
+under every sequence of digits in a fixed padded rectangle.
+\end{proof}
+
+\section{A direct numerical certificate}
+Use the finite certificate language of \cite{g,conservation}. Its
+order facts and its individual row relations admit transitivity.
+A request at $aR_rb$ has a list of lower operands strictly below
+$a$ and upper operands in $[a,b)$. Preparation creates a name
+for the image of each upper operand. Every lower operand precedes
+every image, images preserve order and the row edges inside the
+upper list, and each image is below $a$. An edge from a lower
+operand to an upper one is inherited by its image. If $uR_kb$
+with $k<r$, the boundary rule gives $u'R_ka$ for its image.
+All facts discussed here are positive lines of the checker.
+
+\begin{theorem}\label{emit}
+For the finite-word coding in \cite{conservation}, the implication
+from a legal changed step with canonical masks to the success of
+a specified primitive recursive certificate constructor has a proof
+in primitive recursive arithmetic. The constructor uses $v$
+requests in a copying move, or none for a prefix deletion.
+\end{theorem}
+\begin{proof}
+Open all the input order, sentinel-bound and marked ancestor facts.
+On deletion take the surviving old labels and the old last column
+as bound. In the copying case take $a=p$ in the old chart, with
+upper operands $U$. Use the original $U$ as the last block.
+For each $0\le t<v$ use $G$ followed by
+all the preceding image blocks as the lower list. Every lower
+operand is below $a$ by input order or the image bound. Every
+upper operand is $a$ or above it and strictly below $b$; $aR_rb$
+is an input mark. Thus each preparation is licensed. Use the
+source's numerical constructor for image names. Its disjointness,
+freshness and size inequalities follow from the injective tagged
+pair and the bounds of the $\beta$-tuple entries as in
+\cite[Lemma 1.1]{conservation}. Number the output by $G$ and then
+the $v$ image blocks and then the original upper operands. The
+prefix and inside rules order the image blocks. Every image is
+below $a$, hence also below the later original upper operands and
+below $b$ by transitivity. The old order lines handle $G$ and the
+last block. Use $b$ as the bound; it is below the sentinel.
+
+For an immediate output row edge read (2). Edges internal to $G$
+are input marks. An old parent in the same block uses the inside
+rule. An old parent in $G$ uses the inherited prefix row. There
+remains exactly one case. Write $u=P_k(b)$ with $k<r$ and $t>0$.
+In request $t-1$ the old mark $uR_kb$ gives the boundary fact
+$u_{t-1}R_ka$ on image labels. In request $t$ this image is
+a lower operand, and $a$ is the first upper operand, provided $t<v$.
+The inherited prefix row gives $u_{t-1}R_kp_t$. At $t=v$ the
+boundary fact is already the required edge because $p_v$ uses
+the original $a$. Noncrossing edges ending in the last block
+have their original input marks. Process all immediate
+edges first. For each target follow its parent chain and append one
+transitivity line per further ancestor. This supplies every marked
+target pair and completes the certificate. No fixed-point closure
+or unbounded witness search occurs.
+
+Here are the induction bounds relevant to the metatheory. For given
+height $h$, width $b+1$ and digit $v$, every output column lies below
+$W=p+(v+1)(b-p)$ in the copying case. The tests for an ancestor,
+for its first smaller candidate and for a strict record all scan at
+most $W+b+2$ positions in a specified row. In the row induction of
+Theorem~\ref{parents} the invariant quantifies only over the columns,
+rows and positions of those finite chains. The values, shifts,
+parent tables and translated words in (3) have primitive recursive
+codes in the inputs; the displayed list in (3) has at most the
+output width many distinct columns. Check a chain equality by scanning
+its bounded positions, including its end marker. The record criterion,
+the suffix test and skipping a list above threshold are inductions
+on these bounded lists. Thus every induction predicate becomes a
+Boolean primitive recursive test after bounded quantifiers are
+evaluated. This gives quantifier-free induction with the input
+rectangle as parameter. The same applies to the depth invariant,
+using bounded scans at each prefix of a coded history.
+
+For numerical lines iterate the prescribed request constructor and
+the finite lists of operands, appending the rule and its already
+available premises. For $h$ rows and $W$ output columns there
+are at most $hW^2$ strict output ancestor facts to establish.
+Line values themselves are bounded by primitive recursion through
+the construction, with no size bound required of the form
+polynomial in the input. To encode a $\beta$-table use the
+factorial moduli of \cite[Lemma 1.1]{conservation}; for a coprime
+new modulus $m$ the first $m$ multiples of the old product have
+distinct residues by Euclid's algorithm and hence exhaust the
+residues by bounded counting. Update the accumulated residue below
+the new product. These are again primitive recursive loops with
+bounded invariants. Replaying each line in the source's arithmetic
+trace test is induction on the constructed line count with earlier
+membership witnessed by its stored index. This establishes a PRA
+derivation in primitive recursive notation. A formal proof file
+for that entire arithmetization is not supplied here.
+\end{proof}
+
+\begin{corollary}\label{fixed}
+For each standard $h$, $\Z\vdash\WF(S_h)$ for the ordinary
+raw expansion tree. In particular the entire theory
+$\A+\{\WF(S_h):h\ge1\}$ is contained in $\Z$. For each $n\ge1$
+there are $m>n$ and $h$ such that
+\[
+ \Pi^1_m\text{-}\mathsf{CA}_0\vdash B_h,\qquad
+ \Pi^1_n\text{-}\mathsf{CA}_0+\mathsf{Tr}_1\nvdash B_h ,
+\]
+where $B_h$ is literal termination on all inputs of the run from
+$s_h$ with successive indices $x,x+1,\ldots$.
+\end{corollary}
+\begin{proof}
+Rank soundness of the numerical certificate tree gives a $\Z$ proof
+of $\WF(K_h)$ for each fixed standard $h$
+\cite[Lemma 2.1]{spectrum}. Apply Theorem~\ref{emit} at every move
+of a hypothesized branch, starting from the forward mask of the seed.
+The computable resulting branch belongs to the set domain by
+arithmetical comprehension relative to the given branch. The proof
+uses no universal truth axiom. Every step from a nonempty generated
+matrix changes it: deletion shortens it and equality of widths in
+a copy requires $v=1$ and $L=1$, in which case the last pivot-row
+entry decreases. This finite observation and the prescribed digits
+give $\Z\vdash B_h$. Take a separating $h$ from
+\cite[Corollary 3.2]{conservation}. The single $\Z$ proof of $B_h$
+uses only finitely many comprehension instances. For some $m>n$
+the higher fragment proves them, via prenex normalization, yielding
+the stated bare upper bound. The cited lower argument is unchanged.
+\end{proof}
+
+This result internalizes the direction from an actual matrix step
+to a checked certificate. The converse comparison, which takes an
+arbitrary $\Z$ proof as input and assigns a decreasing matrix
+history, uses a different compiler. Its uniform finite correctness
+in PRA and the optimal heights of the comprehension fragments remain
+separate questions.
+
+\section{Starting from arbitrary nested forests}
+Fix $h$. Start with any finite width and $h$ rows of backward
+pointers. Call the family nested if every nonnull pointer in row
+$k>0$ points to an ancestor in row $k-1$. Row zero has no further
+restriction. This is a primitive recursive membership test. For
+example, the one-row forest with two roots followed by a child of
+the first root passes the test. It cannot be the row-zero parent
+forest of any three entries: the second root is at most the
+first in value, so it would be eligible whenever the first was
+eligible for the third column.
+
+\begin{lemma}\label{nested}
+Rule (2) preserves nesting and backwardness on all such families.
+The direct certificate construction applies to every move from a
+nonempty family, using the ancestor masks of its pointers.
+\end{lemma}
+\begin{proof}
+At a pivot $p=P_r(b)$, nesting gives $p\prec_k b$ for $k\le r$.
+All pointers written by (2) are therefore backward. To check a
+nonnull pointer in row $k>0$, follow the new row-$(k-1)$ chain.
+From $x_t$ it follows its old chain inside its own block down to
+$p_t$ if present, and then, only if $k-1<r$, takes the successive
+copies of the old segment from $P_{k-1}(b)$ through $p$. It
+then follows the original chain in $G$. If it misses $p$, it
+goes directly to the old tail in $G$ or stops. This follows by
+tracing (2); no entry comparison is used. Thus it still visits
+every old lower ancestor in $G$ or in the starting block with
+its prescribed name. In the crossing case the row-$k$ target
+is $(P_k(b))_{t-1}$. Nesting puts $P_k(b)$ in the lower
+segment from $P_{k-1}(b)$ up to and including $p$, since
+$p\preceq_k P_k(b)$. The lower chain therefore visits this
+target too. The prefix and deletion cases retain all required
+ancestors. The proof of Theorem~\ref{emit} reads only (2),
+nesting at the pivot and the input marks; hence its lines apply
+to these forests verbatim. This whole check is bounded by the
+same finite widths and row counts. In particular one need not
+find a matrix realizing the initial pointers.
+\end{proof}
+
+Let $D_h$ have an empty word as root. Its first digit specifies a
+well-formed nested $h$-row forest in a fixed canonical finite
+encoding. Subsequent digits perform (2), with terminal deletion,
+as long as the current forest is nonempty. Keep the height fixed
+by padding. Write $\mathrm{KB}$ for the Kleene--Brouwer order
+(extension first, natural order at the first differing digit).
+
+\begin{theorem}\label{both}
+The order $\displaystyle C_{\rm forest}=\sum_{h<\omega}\mathrm{KB}(D_h)$
+has primitive recursive domain and comparison and satisfies
+\[
+                       \operatorname{otp}(C_{\rm forest})=|\Z|_{\Pi^1_1}.
+\]
+For every standard $h$, $\Z$ proves $\WF(D_h)$, uniformly in the
+sense that its single tree proof covers all initial forests of
+that height in the model.
+\end{theorem}
+\begin{proof}
+Finite replay decides domain membership; lexicographic comparison
+after the prefix test decides the order. At fixed standard height
+$h$, the initial header in $K_h$ admits every forward mask.
+Send the forest header to its width and ancestor mask, and send
+each following digit to the certificate of Lemma~\ref{nested}.
+The root maps to the root, so this primitive recursive simulation
+preserves proper extension also at the opening move. In $\Z$ it
+sends any path through $D_h$ to one through $K_h$. The fixed-height
+rank proof thus gives $\WF(D_h)$. Height zero can also be treated
+by width decrease. Arithmetical comprehension proves the usual
+well-ordering of the Kleene--Brouwer order of a well-founded tree
+on the naturals. Every finite initial sum of these recursive orders
+is consequently $\Z$-verified. Taking the supremum gives the
+upper ordinal bound.
+
+For the lower bound let $L$ be a recursive well-order verified
+in $\Z$ of order type $\alpha$. Use the tree of finite descents,
+with comparison transcripts attached to edges if required for
+a primitive recursive membership test. Its root rank is at
+least $\alpha$ by induction on the last element. By the fixed
+proof-to-history compiler \cite[Theorem 1.1]{seed} applied to
+the bounded relation for certified one-entry extensions
+\cite[Section 2]{conservation}, its histories map to $S_h$ for
+some standard $h$ with every extension proper. Prefix the forest
+seed header, using Theorem~\ref{iso}. In a well-founded tree a
+proper-extension map bounds the source rank at each node by the
+rank of its image, by induction from the children. The position
+of a node in the Kleene--Brouwer order in turn bounds its tree
+rank. Hence $\alpha\le\operatorname{otp}(\mathrm{KB}(D_h))$.
+Taking the supremum over $L$ proves the opposite bound. Only
+the fixed-proof simulation is used here; the lower bound still
+depends on that companion theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{g} A. P. Goucher, The proof-theoretic ordinal of full
+second-order arithmetic, \href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision \texttt{fd800ecc}}. See
+the \href{https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Source/Foundation/BMS/Reference.lean}{reference expansion} and
+also \href{https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Converse/StandardCertificate.lean}{the numerical step certificate}.
+\bibitem{conservation}\emph{Fixed Bashicu seeds and the consequences of
+full comprehension}, companion manuscript.
+\bibitem{spectrum}\emph{Reflection measured by Bashicu expansions},
+companion manuscript.
+\bibitem{seed}\emph{Uniform seed selection for proofs in second-order
+arithmetic}, companion manuscript.
+\end{thebibliography}
+\end{document}

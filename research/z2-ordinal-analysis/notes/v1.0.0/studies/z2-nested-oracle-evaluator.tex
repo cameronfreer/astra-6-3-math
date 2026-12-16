@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\ev}{\operatorname{Eval}}
+\newcommand{\cl}{\mathcal F}
+\title{Primitive recursion relative to bounded-height Bashicu clocks}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single clock at height \(h+1\) evaluates primitive recursive programs
+with an oracle for stopping times at all heights at most \(h\). A recursion
+counter can be the result of an earlier oracle call. We construct digit
+histories for the two levels of suspended computation, including the case
+\(h=1\). Diagonalization places the relative primitive recursive functions
+strictly between the provably total functions of two successive clock
+theories, even with true universal arithmetic available at the lower height.
+\end{abstract}
+
+\section{The functions and the clock theories}
+Write \(s_h=(0^h,1^h)\) for the two-column seed. A digit \(q\) takes a
+nonempty word \(A\) to its BM4 child \(A[q]\), and fixes the empty word.
+Words are padded with trailing zero rows when used together. Digit zero
+deletes the last column of a nonempty word. Number moves from zero. For
+a primitive recursive digit program \(e\), let \(F_h(g,e,x)\) be the
+index of the first stationary move from \(s_g\) on digits
+\(d_e(x,0),d_e(x,1),\dots\), where \(1\le g\le h\). Set the value to zero
+for invalid height, syntax, or arity. Codes refer to the ordinary
+primitive recursive schemes with tuple coding. As throughout the
+standard interpretation we use termination of each fixed-height
+native clock. The definition of \(F_h\) has a variable program code.
+
+Let \(\N_h\) be \(\PRA\) with the separate stopping axioms for each fixed
+\(g\le h\) and ordinary primitive recursive \(d\). Each axiom asserts
+the existence of the first stationary time at every numerical input.
+There is no oracle symbol in this theory. Write \(\cl(T)\) for the
+extensional numerical functions having a machine whose totality \(T\)
+proves. Write \(\PR^{F_h}\) for the closure of the initial functions
+and the single oracle \(F_h\) under composition and primitive recursion.
+For each fixed \(h\), let \(\ev^{F_h}(p,x)\) denote evaluation of unary
+schemes of this latter language, with value zero on invalid codes.
+
+\begin{theorem}\label{main}
+For each \(h\ge1\), the function \((p,x)\mapsto\ev^{F_h}(p,x)\) has a
+machine whose totality \(\N_{h+1}\) proves using one stopping axiom at
+height \(h+1\). In particular the computation can call a variable-code
+lower clock inside a recursion with an input-dependent number of steps.
+\end{theorem}
+
+\section{Restoring a suspended clock}
+For a nonempty rooted word \(K\) (first column zero, all subsequent
+first entries positive), put \(D_K(A)=K(\up A)\), where \(\up\) adds one
+to the first entry of every column. Use based words \(A\) reached from a
+seed, including the empty word. Each column with first entry zero is
+zero in every row. In a suffix starting at a zero column all row-zero
+parent searches stay internal, and higher-row searches follow these
+chains. Thus a path in such a suffix lifts across any fixed prefix.
+
+\begin{lemma}\label{reset}
+Suppose \(K\) is rooted and \(A\) is a nonempty based clock. For every
+digit \(q\) a primitive recursive construction gives a nonempty list
+of changed digits from \(D_K(A)\) to \(D_K(A[q])K\).
+\end{lemma}
+\begin{proof}
+Put \(P=D_K(A[q])\), so that \(K\) is a prefix of the rooted word \(P\).
+If the last column of \(A\) is zero, the last column of \(D_K(A)\) has
+first entry one and all others zero. Its row-zero parent is the unique
+initial zero of \(P\), and digit one gives \(P^2\).
+For a positive last column, the one-shift rule
+\(D_K(A)[j]=D_K(A[j])\) follows from the row-parent rule
+\cite[Theorem on one-shift exponentiation]{epsilon}. The row-zero
+parent of the shifted last column remains inside the suffix.
+In higher rows an old row-zero root has zero entries, so no additional
+higher parent is introduced from \(K\). The pivot, copy interval, and
+increments therefore agree on the two sides. Take digit \(q+1\).
+The result strictly extends \(P\), since at least one additional
+column was copied. Every column of the extra block has positive first
+entry.
+
+More generally suppose a rooted \(P\) has been reached with an extra
+positive column. Delete any columns to its right, obtaining \(Pe\).
+Let \(j\) be the pivot row and \(p\) its parent column. They exist
+because the initial zero is smaller than the first entry of \(e\).
+When \(j=p=0\), digit one gives \(P^2\). Otherwise take digit one and
+truncate to \(|P|+1\). The retained column agrees with \(e\) below
+row \(j\), is strictly smaller at \(j\), and from that row onward
+has the entries of column \(p\). This is the first column of the
+new copy. Its first entry is positive, since it either stays unchanged
+or comes from a noninitial column of \(P\). All its entries are at
+most the largest original entry \(M\) of \(Pe\).
+The retained column strictly decreases lexicographically in a grid
+of size \((M+1)^b\), with \(b\) the padded height. Within that many
+rounds the copying case must occur. Truncate the second \(P\) to its
+prefix \(K\). The bounds on rounds, widths and truncations are
+primitive recursive in the given finite data.
+\end{proof}
+
+In the state \(D_K(A)K\), the last \(K\) is available for calculations.
+After they finish, delete any unused part of that final copy. Each
+changed move of \(A\) then restores a fresh \(K\) by Lemma~\ref{reset}.
+An arbitrary number of such restorations requires no increase of the
+height. The lemma also applies when \(A[q]\) is empty.
+
+\section{The numerical instruction stack}
+For \(k\ge0\) let \(J_k\) be the one-row word consisting of zero
+followed by \(k\) ones. A frame of a primitive recursive interpreter
+has a code and a padded depth \(k\). Assign the root its syntax height,
+using at least one. A composite instruction expands to its argument
+computations, then its outer function, using a numerical value stack.
+For a recursion at counter \(n\), queue its base call followed by its
+\(n\) step calls in order, with the successive indices, parameters and
+an accumulator slot. Arguments in slots are read when the frame begins.
+Thus no unknown value is needed to create a pending frame.
+Data-stack bookkeeping can be included in the instruction tags or
+queued as elementary frames. All new frames receive padded budget
+\(k-1\), which suffices for each proper subcode. A leaf, including
+an oracle leaf, returns a value and creates no frames. Arity and
+slot checks are finite. Creating \(n\) frames is a primitive
+recursive operation even when \(n\) is an earlier oracle output.
+
+Represent the pending frames by their words \(J_k\), the next to run
+at the right end. Replacing a frame by \(m>0\) smaller frames is one
+move, since \(J_k[m-1]=J_{k-1}^{\,m}\) for \(k>0\). Completing a leaf
+deletes its \(k+1\) columns by zero digits. Both operations lift
+across preceding frames. This proves the stack invariant by induction
+on the executed instructions. Any depth can be initialized:
+\(s_2[2]=(0,1,2)\), and a further digit \(k-1\) gives \(J_k\)
+for \(k\ge1\); deletions give \(J_0\). This construction evaluates
+ordinary variable-code primitive recursion without taking universal
+primitive recursive evaluation as one numerical step.
+
+\section{Physical initialization and execution}
+First suppose \(h\ge2\). Set \(S=s_h\) and write
+\(B_j=S(\up S)^j\), where the exponent on a word denotes repetition.
+Each \(B_j\) is rooted. Put \(c=(1,0,\dots)\) and \(t=(1,1,0,\dots)\).
+From \(s_{h+1}\) one can reach \(St\) by a bounded digit construction
+\cite[Corollary on the next epsilon number above a seed]{epsilon}.
+For clarity, the first digit two gives \(S\,2^h\). On a terminal
+column of the form \(2^a1^b0^c\), use digit one and truncate back
+to three columns. For \(b>0\) the retained column has one fewer
+one and one more zero. For \(b=0,\ a>0\) it is \(2^{a-1}1^{h-a+1}\).
+Stop at \(t\). The superscripts here denote runs of entries.
+Digit two from \(St\) gives \(S(\up S)(\up^2 S)\); delete the final
+column to obtain \(L=S(\up S)(\up^2 0^h)\). Its last column has
+row-zero parent the first column of \(\up S\). Thus \(L[q]=B_{q+1}\).
+
+Set \(K=B_2\). The word \(B_4=L[3]\) strictly extends
+\(B_3=D_K(S)\) with a positive column. The protected-prefix
+construction in Lemma~\ref{reset} gives \(B_3^2\);
+truncate the second copy to \(K\). The physical state is now
+\(D_K(S)K\). Lower the virtual \(S\) to \(s_2\) by digit one at
+each excess height and then to the \(J_k\) of the input program.
+For each changed virtual digit discard the last budget and use
+Lemma~\ref{reset}. This initializes \(D_K(J_k)K\).
+
+During the outer instruction computation let \(A\) be its entire
+pending \(J\)-stack. At entry to each instruction the physical state
+is \(D_K(A)K\). For ordinary instructions discard the unused final
+budget. For an oracle instruction spend it as follows. The word
+\(K=B_2\) extends \(B_1=D_S(S)\) by a positive column. Copying the
+protected prefix and truncating gives \(B_1 S=D_S(S)S\).
+All these digits act inside the last \(K\). This supplies an inner
+virtual clock \(C=S\) with a detachable budget \(S\).
+Lower \(C\) to the requested \(s_g\). At time \(i\) of that clock
+specialize the detachable \(S\) to the instruction stack \(J_j\)
+for the ordinary digit program \(e\) and compute \(d_e(x,i)\).
+No oracle calls occur in this inner program. The remaining word is
+\(D_S(C)\). If \(C\) is nonempty, apply Lemma~\ref{reset} using the
+computed digit to restore \(D_S(C[q])S\), and increment \(i\).
+At \(C=\varnothing\) return \(i\), the index of the next move,
+which is stationary independently of its digit. Invalid oracle
+arguments return zero. Delete the unused inner suffix on return.
+The outer word is again \(D_K(A)\). Retire the oracle leaf,
+restoring \(K\) at each changed virtual digit. This argument covers
+recursion counters returned by any earlier inner clock.
+
+For \(h=1\) all displayed words in the following construction are
+one-row words. Write \(P=(0,1,2)\), \(K=(0,1,2,3)\). From \(s_2\)
+the digits \(4,1,1,0\) give successively
+\[
+ (0,1,2,3,4),\quad (0,1,2,3,3),\quad
+ (0,1,2,3,2,3),\quad (0,1,2,3,2).
+\]
+Digit two now gives \(K(1,2,3)^2\). Its prefix \(K(1,2,3)=D_K(P)\)
+can be copied and the second copy truncated to \(K\).
+Specialize \(P\) to the required \(J_k\) with fresh \(K\) at
+each step. During an oracle instruction delete \(K\) to \(P\) and
+use it to evaluate the ordinary program \(e\) at \((x,0)\).
+If the result is \(q\), the first move on \(s_1\) gives exactly
+\(q+1\) zero columns. The first stationary move is at index
+\(q+2\). The outer instruction therefore receives \(q+2\).
+The same outer invariant holds at this height.
+
+\paragraph{Provable totality.}
+To finish Theorem~\ref{main}, give the machine a default return value
+if the requested digit is stationary before ordinary completion, or if
+a syntax, stack or finite invariant check fails. On malformed outer
+codes it returns zero. Each nonterminal tick computes a next digit by
+primitive recursive operations on the finite state and performs one
+changed move. Lists for the protected-copy routine, initialization,
+and frame deletion can be constructed with the displayed bounds;
+execute them digit by digit. Decisions between lists are bounded:
+at an instruction boundary initialize its budget, perform its
+elementary operation or enter the inner clock, then start the next
+nonempty list. Leaf retirement always consumes a digit, including
+at depth zero. No universal program evaluation is performed as
+bookkeeping. A completed call may discard a whole suffix by zero
+digits. Empty cleanup lists can be skipped in this finite dispatch.
+An ordinary primitive recursive digit schedule on input \((p,x)\)
+replays this state transition for a specified finite number of
+ticks; use digit zero after return. In \(\PRA\), induction on this
+bounded replay shows that a stationary move entails return by that
+tick, with the default in case of a failed check. The single axiom
+for this schedule in \(\N_{h+1}\) proves the machine total.
+In the standard interpretation the displayed invariants guarantee
+the intended output on every valid code. Ordinary digit programs
+terminate, the lower calls stop by the fixed-height hypothesis,
+and relative primitive recursion terminates by the defining
+induction on the scheme and counter. These facts justify the
+extensional identification of the provably total machine.
+
+\section{Separation}
+\begin{corollary}
+For every \(h\ge1\), with \(\mathrm{Tr}_1\) the true universal
+arithmetic sentences in the primitive recursive language,
+\[
+ \cl(\N_h+\mathrm{Tr}_1)
+ \ \subsetneq\ \PR^{F_h}\
+ \subsetneq\ \cl(\N_{h+1}).
+\]
+\end{corollary}
+\begin{proof}
+In a fixed proof of machine totality at the lower height, Skolemize
+each used stopping axiom with its own fixed stopping function.
+The ordinary language of \(\PRA\) admits a universal presentation:
+for each quantifier-free induction predicate a bounded first-failure
+search witnesses any failure of its bounded conclusion. Induction
+is used only in the original language. Herbrand's theorem yields
+finitely many witness-time terms in the Skolem functions, ordinary
+primitive recursive functions and the input. Each universal instance
+used is true in the standard interpretation. Taking the maximum
+of the candidate times and running the specified machine for that
+long returns its output. This gives a single finite term for each
+lower function \cite[Section on native termination axioms]{cert}.
+
+The joint evaluator \(V_h\) of those finite terms belongs to
+\(\PR^{F_h}\). Evaluate a supplied term in postorder by bounded
+iteration. A Skolem node is a direct \(F_h\) call. An ordinary
+primitive recursive node of variable code is also evaluated using
+\(F_h\): form a height-one schedule with the requested function
+value as first digit, then subtract two from its stopping time.
+The code transform only inserts a tuple projection and ignores the
+time argument. Use zero on invalid term codes. Thus
+\(V_h(n,n)+1\) is relative primitive recursive and disagrees with
+every unary lower function at a code of its finite term.
+
+Specializing Theorem~\ref{main} embeds every relative primitive
+recursive function extensionally in the upper class. The function
+\(\ev^{F_h}(n,n)+1\) also has a provably total representative there,
+and diagonalization excludes it from \(\PR^{F_h}\).
+\end{proof}
+
+The height in the theorem counts a native resource for nested
+numerical computation. Identifying a height with the full ordinal of
+a projective comprehension fragment requires bounds for that
+fragment's arbitrary proofs of well-ordering. The construction
+does not supply those bounds.
+
+\begin{thebibliography}{9}
+\bibitem{epsilon} \emph{Successive epsilon numbers above the two-row segment of the Bashicu matrix system},
+project manuscript, source \texttt{z2-native-epsilon.tex}.
+\bibitem{cert} \emph{Shortest Bashicu paths and a finitary criterion for proof labels},
+project manuscript, source \texttt{z2-certified-matrix-descent.tex}.
+\end{thebibliography}
+\end{document}

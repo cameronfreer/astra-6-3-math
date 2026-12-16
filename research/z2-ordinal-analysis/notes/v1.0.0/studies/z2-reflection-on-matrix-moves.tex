@@ -1,0 +1,232 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\WF}{WF}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Rf}{\mathsf{RFN}_{\Pi^1_1}}
+\title[Reflection along matrix moves]{Uniform reflection along the moves of a Bashicu matrix}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Put one reflection axiom at a matrix for each of its changed
+expansions. The axiom asserts uniform $\Pi^1_1$ reflection for the
+theory at the child. Over a theory with a coded $\beta$-model of the
+base, reflection for the theory at the starting matrix is equivalent
+to absence of an infinite run. The implication from reflection to
+pathlessness already holds in arithmetic comprehension. Applying
+the equivalence to fixed three-row diagonals gives reflection
+progressions over first projective comprehension whose well-foundedness
+is provable in second projective comprehension.
+\end{abstract}
+\maketitle
+
+\section{A theory at each position}
+Let $P$ be a fixed recursively axiomatized extension of $\A$ in the
+usual two-sorted language. Let $m(u,d)$ be a primitive recursive
+transition on positions, with a primitive recursive test for whether
+$d$ gives a legal move. The formula $\WF(u)$ says that no real codes
+an infinite sequence of legal moves from $u$. For a Bashicu matrix
+the move is expansion at digit $d$ and it is legal when the array changes.
+Write $\Rf(S)$ for ordinary lightface uniform reflection with
+numerical parameters. Use a single universal $\Pi^1_1$ formula in
+recursive tree normal form. For each fixed $\Pi^1_1$ formula the
+usual effective specialization gives its reflection instance in
+$\A$. The proof requires reflection for conclusions with numerical
+parameters; new set constants in the proof language are unnecessary.
+
+Use a simultaneous effective presentation of the theories
+\[
+ P_u=P+\{\Rf(P_{m(u,d)}): d\text{ legal at }u\}.
+\tag{1}
+\]
+This definition makes sense on arbitrary directed graphs. For
+precision an enumeration program with proposed code $e$, on input
+$u$, lists the base axioms and, for each legal $d$, the reflection
+sentence for the $m(u,d)$-section of program $e$. The parameterized
+recursion theorem gives a single code with this behavior. Equivalently
+the syntactic fixed point first specializes a program parameter to
+its own numeral, then prints the indicated formulas. This construction
+does not run any child enumeration. In checking a nonbase axiom one
+can supply $d$ and test its exact printed formula. Consequently a
+legal edge gives a primitive recursive, arithmetically verifiable
+one-line proof of its child's reflection in the parent's theory.
+
+\begin{theorem}\label{reflect}
+For each such presentation $\A$ proves uniformly in $u$ that
+$\Rf(P_u)\to\WF(u)$. In any extension proving the existence of a
+coded $\beta$-model of $P$ with its satisfaction relation, one also
+has uniformly in $u$ that $\WF(u)\to\Rf(P_u)$.
+\end{theorem}
+\begin{proof}
+Here is the proof of the first assertion. For a proposed one-variable
+formula with number $e$, consider paths from $u$ whose every edge
+also carries a $P_{\rm parent}$-proof of the formula with number $e$
+instantiated at the child. Absence of such paths is $\Pi^1_1$ in
+$e,u$, since checking a finite certificate is arithmetic. The
+parameterized diagonal lemma gives a fixed $\Pi^1_1$ formula $J(u)$
+such that $\A$ proves
+\[
+ J(u)\ \longleftrightarrow\
+ \text{there is no such path from }u\text{ certified by proofs of }J.
+\tag{2}
+\]
+Complexity is preserved because substitution of a numeral acts only
+on the numerical test inside the path predicate.
+
+In $\A$, $\Rf(P_u)$ implies $J(u)$. Indeed a path on the right of
+(2) witnessing failure supplies, on its first edge to $v$, a
+$P_u$-proof of $J(\bar v)$. Reflection gives $J(v)$, whereas the
+tail of the same certified path witnesses $\neg J(v)$. This argument
+is a single derivation with $u$ free. On any legal edge $a\to b$,
+combine its specialization at $b$ with the axiom $\Rf(P_b)$ of
+$P_a$. The resulting proof of $J(\bar b)$ in $P_a$ is obtained by
+a primitive recursive function of $a$ and the move certificate.
+Consequently \emph{every} infinite legal run acquires exactly the
+certificates in (2), by arithmetic comprehension along its digits.
+This gives $J(u)\to\WF(u)$ and proves the first assertion.
+
+For the converse fix a coded $\beta$-model $M$ of $P$ and its
+satisfaction set. Suppose the tree of finite runs from $u$ is
+well-founded. At a history ending in $a$, assert that all axioms
+of $P_a$ hold in $M$. This is an arithmetic predicate of the
+history with the two fixed set parameters. If it holds at a child
+$b$, soundness for finite proofs in the coded structure gives
+truth in $M$ of each $\Pi^1_1$ conclusion of $P_b$. The structure
+has the same numbers, so it agrees on proof codes, and it satisfies
+the reflection sentence $\Rf(P_b)$. These child conclusions give
+every extra axiom at the parent by (1). Arithmetic induction up the
+well-founded tree now gives $M\models P_u$. Equivalently, from a
+failing history one could recursively choose the least failing child
+using the satisfaction set. Finally soundness in $M$ and its
+$\beta$-correctness imply external truth of all $\Pi^1_1$
+conclusions of $P_u$, as required.
+\end{proof}
+
+The first implication gives a direct proof for this effective graph
+presentation of descent along the reflection ordering. For the general
+well-foundedness theorem and its use with notation systems see
+Pakhomov and Walsh \cite[Theorem 3.2 and Section 6]{pw}.
+
+\section{Projective comprehension}
+Write $T_k=\Pi^1_k\text{-}\mathsf{CA}_0$, with set induction.
+For each fixed $k\ge1$, $T_{k+1}$ has a coded $\beta$-model of $T_k$.
+We use the coded model theorem recorded by Simpson
+\cite[Section I.13, p.~57, summarizing Section VII.7]{simpson}: already
+$\Delta^1_{k+1}$ comprehension proves existence of such a model.
+The ambient $T_{k+1}$ forms its full satisfaction set by arithmetical
+transfinite recursion along formula depth. Thus with $P=T_k$ the
+equivalence in Theorem~\ref{reflect} is provable in $T_{k+1}$.
+This statement is a metatheorem for each fixed $k$.
+
+\begin{corollary}\label{matrix}
+For every fixed $j$, $T_2$ proves $\Rf(P_{d_j})$ for $P=T_1$ and
+the three-row diagonal $d_j=((0,0,0),(1,1,1),\ldots,(j,j,j))$.
+Over $T_2$ the single assertion $\forall j\,\Rf(P_{d_j})$ is
+equivalent to $\WF(s_4)$, where $s_4=(0^4,1^4)$.
+\end{corollary}
+\begin{proof}
+The first conclusion uses the separate proofs
+$T_2\vdash\WF(d_j)$ in the finite-diagonal paper \cite{rows}.
+The children of $s_4$ are exactly the $d_j$ up to zero padding.
+An infinite run chooses a particular first digit, and prepending
+that digit extends any infinite child run. Apply Theorem~\ref{reflect}
+uniformly. This proves the equivalence without inferring a proof
+of its universally quantified left side from the separate instances.
+\end{proof}
+
+There is also an external ordinal lower bound. Write $|S|$ for the
+ordinary $\Pi^1_1$ ordinal of a sound recursively axiomatized
+extension of $\A$. A sound theory proving $\Rf(S)$ has ordinal
+strictly larger than $|S|$. One verification uses reflection ranks
+\cite[Theorem 1.2]{walsh} for extensions of $\mathsf{ACA}_0^+$,
+which covers $T_1$ and all theories used below. Equivalently,
+take the recursive sum, in proof-code order, of the primitive
+recursive linear orders certified well-ordered by $S$, using empty
+summands for unused codes and the standard time-certified presentations.
+Reflection proves this sum well-ordered. Its type is at least the
+supremum $|S|$, and adjoining one point gives strictness.
+
+At a well-founded matrix $A$, ordinary external induction shows the
+theories at all reachable nodes are sound. Each parent proves
+reflection for every child. If $\rho(A)$ is the rank of the tree of
+changed moves, induction therefore gives
+\[
+              |P_A|\ \ge\ |T_1|+\rho(A)\qquad(P=T_1).
+\]
+Indeed the ordinal rank at a node is the supremum of the child
+ranks plus one, and ordinal addition is continuous in its right
+argument. At a leaf $P_A=T_1$. In particular $|T_2|>|P_{d_j}|$
+for each fixed $j$. For $d_1=s_3$ the pair comparison gives
+$\rho(s_3)=|T_1|$ \cite{pair}, giving
+$|T_2|>|P_{s_3}|\ge |T_1|\cdot2$. The stage index and its successors
+here are actual matrices and expansions. The interpretation at a
+stage uses ordinary provability, and this construction gives no
+reduction of arbitrary $T_2$ proofs into three-row expansions.
+The matching ordinal upper bound remains open here.
+
+\section{What the union gives for full second-order arithmetic}
+For a fixed position $A$ let $T_{k,A}$ denote the theory in (1)
+with base $T_k$. Form the recursively axiomatized theory
+\[
+ R_A=\A+\{\Rf(T_{k,A}):k=1,2,\ldots\}.
+\]
+Here $k$ indexes separate axioms. The following criterion applies
+even when well-foundedness of $A$ is in doubt.
+
+\begin{theorem}
+For every fixed $A$, $R_A$ contains every $\Pi^1_1$ consequence of
+$Z_2$ and proves $\WF(A)$. Every theorem of $R_A$ is provable in
+$Z_2+\WF(A)$. Consequently
+\[
+ R_A\equiv_{\Pi^1_1}Z_2
+       \quad\Longleftrightarrow\quad Z_2\vdash\WF(A).
+\]
+When $Z_2\vdash\WF(A)$, the two theories also prove totality for
+exactly the same individual numerical machine indices.
+\end{theorem}
+\begin{proof}
+A finite $Z_2$ derivation uses comprehension from some fixed $T_k$.
+To see this for mixed quantifier prefixes, put each matrix into
+two-sorted prenex form. A number quantified in that prefix can be
+represented by a set, decoding a nonempty set by its least member
+and the empty set by zero. Every number has its singleton code.
+Use the arithmetical graph of decoding in the remaining number
+matrix. This needs no choice of a sequence of witnesses. Add a
+vacuous universal set quantifier if necessary and take a common
+finite bound on the resulting alternations. Full number induction,
+if used as a scheme, follows by comprehension and set induction.
+For a fixed $Z_2$ proof of a $\Pi^1_1$ sentence we therefore have
+a $T_k$ proof, hence a $T_{k,A}$ proof. The corresponding axiom
+of $R_A$ yields the conclusion on specializing to its proof.
+Theorem~\ref{reflect} at $k=1$ gives $\WF(A)$ in $R_A$.
+In the opposite direction $Z_2+\WF(A)$ proves each separate axiom
+of $R_A$, using the coded model for its fixed base $T_k$.
+This gives the criterion. Each numerical totality sentence is
+arithmetical, hence is equivalent to a $\Pi^1_1$ sentence in $\A$.
+\end{proof}
+
+For instance $A=s_3$ meets the criterion. So does the empty
+matrix. This last example locates the source of the full $Z_2$
+strength in the unbounded list of reflected bases. The criterion
+does not turn the empty matrix or the fixed three-row seed into a
+notation for $|Z_2|$. A matrix analysis of that ordinal must also
+account for the increase in strength as $k$ varies.
+
+\begin{thebibliography}{9}
+\bibitem{simpson} S.~G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, second edition, Cambridge University Press, 2009,
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{Chapter I,
+summary of the coded model theorems of Chapter VII}.
+\bibitem{walsh} J.~Walsh, \emph{Reflection ranks via infinitary
+derivations}, \href{https://arxiv.org/abs/2107.03521}{arXiv:2107.03521}.
+\bibitem{pw} F.~Pakhomov and J.~Walsh, \emph{Reflection ranks and
+ordinal analysis}, \href{https://doi.org/10.1017/jsl.2020.9}{J. Symbolic Logic}.
+\bibitem{rows} \emph{Finite three-row diagonals in the Bashicu matrix
+system and second projective comprehension}, companion, Theorem 1.1.
+\bibitem{pair} \emph{The pair-sequence comparison}, companion,
+\texttt{z2-pair-segment.tex}.
+\end{thebibliography}
+\end{document}

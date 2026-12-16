@@ -1,0 +1,117 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\dir}{\mathcal D}
+\newcommand{\src}{\mathcal L}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{1.2em}
+\title{Predicate dependencies under Bashicu copying}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+For a typed reduction of a proof in second-order arithmetic we give a finite representation of the predicate directory and bound the number of different trees obtained by expanding its references. Each new declaration contributes at most one tree. A block copy, including a copy of a stored higher-order procedure, contributes none. The bound counts executed declarations, independently of the widths of the copied blocks. We also show that every finite ordered full binary tree occurs in a declaration history for a single quantifier-free formula.
+\end{abstract}
+\maketitle
+
+\section{Proof occurrences and addresses}
+Consider the Hilbert compiler and native matrix system of Goucher \cite{g}, with the numerical address interpretation of \cite{addresses}. Both sorts have carrier $\NN$. A number denotes itself. A positive set name $i+1$ refers to column $i$ and zero is an external name. The membership relation of the address structure is empty. Comprehension is implemented by allocating a marker and supplying two procedures for packing and unpacking its payload.
+
+Fix an annotated proof $u$ after the elimination of primitive set equality. Form the list $\src(u)$ of occurrences of comprehension axioms. An entry consists of the sorts of the parameters and the formula $\varphi(n,\vec v)$ of the instance. Concatenate lists at modus ponens and carry the list unchanged through generalization, substitution and strengthening. The resulting indices are local to a proof. The definition of a Bashicu matrix, the parent tests and all the expansion indices of the fixed schedule in \cite{addresses} are independent of this list.
+
+\begin{theorem}\label{compiler}
+One can construct from $u$ a producer with the previously computed grade and polynomial bounds, carrying, at each future fresh instruction, an index into $\src(u)$ and an assignment to the parameters of that occurrence. The family required by the instruction agrees at every numeral with the family read from this occurrence and assignment.
+\end{theorem}
+\begin{proof}
+For a comprehension leaf the index is zero. The assignment is the environment at the point of opening the schema, before extending it by the new name. Universal closure pushes the supplied arguments into the environment. The programs for logical and numerical axioms use ordinary calls and allocations. In induction the variable-length batch contains only the successor handlers and its final continuation. These cases require no comprehension sites. At modus ponens shift the indices of the second list by the length of the first, including in saved continuations. At substitution pull the assignment back along the substitution. At strengthening use the default value zero. At generalization use the extended assignment for each future argument. These operations follow the original producer, so its grade and inspection inequalities hold for the very same code. The declaration \texttt{BM4DeclarationCompiler.build} constructs the producer together with both inequalities and the occurrence data.
+\end{proof}
+
+\newpage
+\section{The physical directory}
+Write $\dir(i)$ for the optional declaration at column $i$. A declaration contains a formula and its assignment. A directory is ordered if a set parameter $j+1$ of any declaration at $i$ satisfies $j<i$. Its extent $b$ starts at zero. Installing at $i$ sets the extent to $\max(b,i+1)$. In the executions below $i\ge b$. This last inequality prevents a later allocation from filling a hole to which an old declaration refers.
+
+\begin{lemma}\label{dir}
+During a compiled execution the entire directory is represented by a list of length $b$. Each occupied cell stores a site in $\src(u)$ and a list of natural numbers. Decoding this list gives the original directory pointwise, including beyond the extent.
+\end{lemma}
+\begin{proof}
+Serialize the free assignment in context order. Reading the field for a variable inverts serialization by induction on the variable. Theorem~\ref{compiler} supplies the formula at the indicated site. Trim unused large set parameters as in \cite[Thm.~3.1]{addresses}. This changes neither the site nor the family. Extend the list with vacant cells up to the new column, and install the serialized record.
+
+For an opening copy let $a$ be the parent, $\ell$ the terminal column and $w=\ell-a$. Write $\sigma$ for the interchange of the adjacent intervals of names
+\[
+                 [a+1,\ell+1),\qquad [\ell+1,\ell+w+1).
+\]
+Apply $\sigma$ to the set fields alone. The new directory is
+\[
+ \dir'(j)=
+ \begin{cases}
+ \dir(j)&j<\ell,\\
+ \sigma\dir(j-w)&\ell\le j<\ell+w,\\
+ \text{vacant}&j\ge\ell+w .
+ \end{cases}
+\]
+Here the action fixes a vacant cell. The permutation equals the typed copy permutation on every name \cite{addresses}. Generating the indicated list of length $\ell+w$ therefore commutes with decoding. All other transitions retain the directory.
+\end{proof}
+
+Copying a callback also transports the evidence of Theorem~\ref{compiler}. For a new input $v$, enter the old callback at the inverse image of $v$ and transport the resulting command. Rename the assignment of each fresh instruction by the forward permutation, keeping its site. A captured variable is recovered by looking up the old tag at the same list position. Thus the argument works recursively through captured records. A call concatenates the evidence for actual arguments and saved records. Ordinary installation saves the evidence of the body. A batch uses induction on the actual sequence of installations. Pack saves the marker and the value. Unpack retains the caller and transports the payload with all its captures. An external receipt has no children or callable branches.
+
+The data carried for future callbacks are still dependent functions in Lean. Lemma~\ref{dir} represents the directory itself by finite lists. The rest of the heap requires a further representation theorem.
+
+\newpage
+\section{A bound independent of the number of copies}
+Let $U_d(\dir,i)$ be the tree seen at column $i$ to depth $d$. At depth zero return an unknown symbol. At depth $d+1$ return a vacancy symbol if the slot is empty. Otherwise place the formula and its parameter sorts at the root. For the successive fields attach a number leaf for a number, an external leaf for set name zero, and $U_d(\dir,j)$ for set name $j+1$. These are syntactic dependency trees. There is no evaluation of the formula at a node.
+
+\begin{lemma}\label{copy}
+For the copy in Lemma~\ref{dir}, put $\tau(i)=i$ if $i<a$, and $\tau(i)=i+w$ if $a\le i<\ell$. For every $i<\ell$ and $d$,
+\[
+       U_d(\dir',i)=U_d(\dir,i)=U_d(\dir',\tau(i)).
+\]
+\end{lemma}
+\begin{proof}
+For the first equality, any two directories agreeing below $\ell$ have identical depth-$d$ views there if the original is ordered. Induct on $d$ and use $j<i$ for every recursive call. For the second equality the cell at $\tau(i)$ is precisely the renamed old cell. This also holds for $i<a$, since all its references precede $a$. Vacancies are carried to vacancies. At a positive field, $j<i<\ell$ gives $\sigma(j+1)=\tau(j)+1$. Apply the induction hypothesis at $j$. Number fields and the external name are fixed.
+\end{proof}
+
+\begin{theorem}\label{pool}
+In an ordered history starting empty, with every installation at or beyond the old extent, let $f$ count fresh declarations. There is a list of length $f$ such that at every occupied column $i$, all views $U_d(\dir,i)$ with $d>f$ agree and belong to this list. A copy leaves the list unchanged.
+\end{theorem}
+\begin{proof}
+Keep a list in reverse order of creation. The assertion holds for the empty directory, and vacant slots have the same view at all positive depths. At an insertion at $i$, retain all earlier views by the common-prefix argument of Lemma~\ref{copy}. Every previous occupied slot is earlier than $i$. For the new entry, substitute into its set fields the old views at depth $f+1$. These views are stable by induction. Prepend the resulting tree. At any depth greater than $f+1$ the new root sees exactly those old views, since all referenced indices are below $i$. At a copy use Lemma~\ref{copy} for retained and moved cells. The rest of the new directory is vacant.
+\end{proof}
+
+In the compiler the state estimate gives $b\le u$ and the control satisfies $u\le P(u)$. The fresh fork places the new marker at $i\ge P(u)$. Thus the extra hypothesis on insertion follows from the established resource estimate. Mere vacancy would be insufficient. For example a declaration at column one could refer to the vacant column zero, whose subsequent filling would change the tree at column one.
+
+\newpage
+\section{Application to the reduction}
+Let $u$ prove the set minimum principle for a bounded comparison $\rho$. Suppose $R(y,x)$ implies $\rho(y,x)$ on the numerical carrier. The compiler links $u$ to the challenger that requests consecutive elements of an alleged descending chain.
+\begin{theorem}\label{run}
+For any $x_0,\ldots,x_t$ with $R(x_{j+1},x_j)$ for $j<t$, the linked start state admits a run of $t$ instructions. Each instruction gives a nonempty finite sequence of changed Bashicu expansions. At the endpoint every occupied cell has its formula in $\src(u)$, and the stable views at all occupied cells belong to one list of length at most $t$. Depth $t+1$ suffices.
+\end{theorem}
+\begin{proof}
+Start with the empty directory. Use the compiled code of Theorem~\ref{compiler} and the argument of Lemma~\ref{dir} at each transition. For a request for a successor, the receipt invariant identifies the argument with $x_j$ already seen, so the next premise supplies the reply. The bounded placement construction gives the nonempty segments \cite{addresses}. Calls and token openings use the chosen placement of the target and of the copied payload, respectively. Even an empty induction batch performs the initial fork. Each instruction adds at most one fresh declaration. Apply Theorem~\ref{pool}.
+\end{proof}
+
+The formal relation \texttt{Action} specifies the eight state updates. Its strict matrix decrease is proved separately in \texttt{Action.down}. The stronger run certificate retains the finite expansion segments. The declarations \texttt{BM4DeclarationClock.execute} and \texttt{witness} use the same proof producer and history construction. The latter gives the original fixed-schedule witness bound for arbitrary annotated minimum proofs after equality translation.
+
+\begin{theorem}\label{binary}
+In the ordered directory calculus, every finite ordered full binary tree with $k$ internal nodes is realized with $k$ fresh declarations of the single formula
+\[
+                        n\in Y\ \longrightarrow\ n\in Z .
+\]
+\end{theorem}
+\begin{proof}
+Encode a leaf by the external name. For an internal node build its left subtree, extend that directory by its right subtree and append the displayed formula with the two returned names in order. The common-prefix lemma preserves the left view. Induction proves the size equation and the readback at every depth at least the number of internal nodes, with distinct trees giving distinct views.
+\end{proof}
+
+This converse concerns directory histories. Reachability from a specified proof carries additional restrictions. Theorem~\ref{binary} rules out reading projective complexity directly from the branching and depth of arbitrary legal directories. Locating the ordinal of the next comprehension fragment requires further information about the permitted uses of a predicate. Uniform verification of the higher-order executor in $\PRA$ also remains open.
+
+\begin{thebibliography}{2}
+\bibitem{g} A.~P.~Goucher, \emph{The proof-theoretic ordinal of full second-order arithmetic and the Bashicu matrix system}, \href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Lean sources, revision fd800ec}.
+\bibitem{addresses} \emph{Numerical predicate names in a Bashicu reduction of second-order proofs}, companion manuscript and Lean files.
+\end{thebibliography}
+\end{document}

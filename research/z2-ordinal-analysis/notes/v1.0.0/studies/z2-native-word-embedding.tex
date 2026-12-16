@@ -1,0 +1,292 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\KB}{\mathsf{KB}}
+\newcommand{\emp}{\varnothing}
+\title{From finite ranks over matrix histories to individual Bashicu moves}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+The Kleene--Brouwer order on the histories of a Bashicu seed embeds
+by a primitive recursive map into the matrices reachable from the
+next seed. The embedding distinguishes digits even when they give
+the same child. We also give a native embedding of finite decreasing
+lists over every order with such a representation. Both constructions
+produce the paths witnessing reachability. It follows that a primitive
+recursive tree admits a PRA-verified online digit labeling at some seed
+exactly when arithmetic comprehension proves it pathless with the aid
+of finitely many fixed-seed termination axioms.
+\end{abstract}
+\maketitle
+
+\section{Duplicating the endpoint of a change}
+Use the normalized digit convention, so that digit zero at a
+nonempty word deletes its last column. Let $\mathcal B$ comprise
+the empty word and words beginning at zero in which every column
+with first entry zero is entirely zero. Matrix histories below a
+seed lie in $\mathcal B$. A rooted word has exactly one column with
+zero first entry, its initial column. For a fixed rooted word $A$
+write $P(W)=A(\up W)$, where $\up$ adds one to every first entry.
+In particular $P(\emp)=A$. All the $P(W)$ are rooted. If a current
+suffix starts at a zero column, expansions in that suffix ignore
+the prefix on its left \cite[Section 2]{epsilon}. Paths and
+finite strict comparisons will always be on matrices padded to the
+same height, in the column lexicographic comparison of \cite{cert}.
+
+\begin{lemma}\label{copies}
+From any changed move $W\to V=W[q]$ on $\mathcal B$ and $n\ge1$
+one can produce a nonempty changed path $P(W)\leadsto P(V)^n$.
+Here $n$ denotes the number of concatenated copies. The algorithm
+is primitive recursive with finite verification in $\PRA$.
+\end{lemma}
+\begin{proof}
+If $W$ ends in zero, the last column after shifting is $(1,0,\ldots)$.
+Its row-zero parent is the initial column of $A$ and it has no
+higher parent. Digit $n-1$ gives $P(V)^n$ directly. Otherwise the
+last first entry of $W$ is positive. Its row-zero parent stays in
+the shifted word, and the higher parent tests there agree with the
+unshifted ones. A zero-first-entry column of $W$ is all zero, so
+a search in row one cannot newly pass such a root to find a
+parent in $A$. The child at $q+1$ is $P(W[q+1])$, which extends
+$P(V)$ by a nonempty block of columns with positive first entries.
+Truncate to $Qe$ with $Q=P(V)$ and the first such column $e$.
+
+We recall the protected-prefix copying operation from
+\cite[Lemma 3.1]{interpreter}. At $Qe$, if the pivot is in row
+zero with parent at the initial column, digit $n-1$ gives $Q^n$.
+Otherwise expand at digit one and truncate to $|Q|+1$ columns.
+The prefix $Q$ is retained. The new last column agrees below the
+pivot, decreases at the pivot, and has bounded entries taken from
+$Q$ at and above it. At a higher pivot its first entry stays
+positive. At a row-zero pivot with noninitial parent the copied
+first entry is positive because $Q$ is rooted. Thus until the
+desired pivot is reached the last column decreases in a fixed
+finite lexicographic grid. For height $H$ and maximum initial
+entry $b$, $(b+1)^H$ bounds the number of these iterations.
+All trimming uses digit zero. This verifies the construction by
+bounded replay, including $n=1$.
+\end{proof}
+
+We use another concrete path from \cite[Theorem 3.2]{interpreter}:
+for $g\ge2$, $s_{g+1}$ reaches $P(s_g)$ for $A=s_g$. Take the
+initialization with one outer copy and delete its final evaluation
+suffix. The initialization is a nonempty exhibited path and its
+finite replay is verified there. A second input from
+\cite[Theorem 1.2]{cert} is interpolation: given two exhibited
+paths from a common matrix, if their endpoints compare $V<U$
+one obtains a nonempty path $U\leadsto V$ by deletion followed by
+a suffix of the exhibited path to $V$. This uses only comparisons
+and finite scans. In particular we do not infer existence of paths
+from an external identification of order types.
+
+\section{The history order}
+Let $K_g$ be the Kleene--Brouwer order on changed digit histories
+from $s_g$. Proper extensions are smaller; at a first difference
+the smaller natural digit is smaller. A represented order has a
+primitive recursive map to endpoints and given paths from one
+common seed. Its certificate is a $\PRA$ proof of reachability by
+those paths and of strict preservation of comparison on valid
+codes. We require verifiable linear-order laws of the source.
+\begin{theorem}\label{history}
+For $g\ge2$, $2+K_g+1$ is represented from $s_{g+1}$.
+\end{theorem}
+\begin{proof}
+Set $A=s_g$. Starting in matrix $W$ with remaining legal history
+$u$, form the word
+\[
+ H(W,\emp)=P(W),\qquad
+ H(W,q^\frown t)=P(W[q])^{q+1}\,H(W[q],t).
+\]
+Lemma~\ref{copies} makes $q+2$ copies from $P(W)$. Keep the first
+$q+1$ intact and continue inside the last one. Thus $H(W,u)$ is
+reachable from $P(W)$, and a proper extension replaces its last
+active block by a nonempty changed path. The two bottom markers
+are represented by the empty word and a single zero column. Both
+are below every $H(s_g,u)$, which begins with $s_g$. Their deletion
+paths from the common seed are immediate. The upper marker is
+$s_{g+1}$, strictly above $P(s_g)$.
+
+At a first differing digit $i<j$ at $W$, the child $W[i]$ is a
+prefix of $W[j]$. If the prefix is proper, the earlier history
+starts its local word with $P(W[i])$ followed by a zero column,
+while the corresponding column of $P(W[j])$ has positive first
+entry. If the children coincide, put $Q=P(W[i])$. The earlier
+local word is at most $Q^{i+2}$ since its last part descends
+from $Q$. The later local word begins with at least $i+2$ whole
+copies and still has a nonempty suffix if there are exactly
+$i+2$ such initial copies. Hence it is strictly larger in both
+cases. Earlier common history contributes the identical prefix.
+All these checks take place on the finite history and the constructed
+paths. Counts at a deletion may have arbitrarily many aliases;
+the multiplicity $q+1$ distinguishes them.
+\end{proof}
+
+\section{Finite lists of exponents}
+Let $\Omega(L)$ consist of finite weakly decreasing lists in $L$,
+compared lexicographically with shorter proper prefixes first.
+\begin{theorem}\label{list}
+If $L$ is represented from $s_g$, $g\ge2$, then $\Omega(L)$
+is represented from $s_{g+2}$.
+\end{theorem}
+\begin{proof}
+Write $v(x)$ for the old endpoint. Set $A=s_{g+1}$ and use this
+$A$ in $P$. Represent the list $x_1,\ldots,x_n$ by the word
+\[
+             P(v(x_1))\,P(v(x_2))\cdots P(v(x_n)).
+\]
+Represent the empty list by the empty word. Each block starts at
+zero and has only positive first entries after its initial column,
+so these boundaries are recoverable. If $v(x)$ and $v(y)$ first
+differ at a column, their shifted versions have the same comparison.
+If $v(x)$ is a proper prefix of $v(y)$, the next column in the
+longer shifted block is positive, whereas the shorter block either
+ends the word or is followed by zero. These facts give exactly
+the list comparison, including proper prefixes of lists.
+
+For reachability start at $P(A)$, reached from $s_{g+2}$ by the
+initialization above. $A$ strictly dominates every $v(x)$: digit
+one leads from $A$ to $s_g$, followed by the given path to $v(x)$.
+For a nonempty list group equal entries into consecutive runs.
+Use the path from $A$ to the first endpoint for the first run;
+between successive distinct endpoints obtain a nonempty path
+by interpolation of the two old histories. On the path for a run
+lift every change except the last by Lemma~\ref{copies} with
+one copy. At its last change ask for as many copies as the run
+requires, and one extra if any later run remains. In this latter
+case continue inside the last copy while protecting all preceding
+ones. The strict drop between distinct runs guarantees that there
+is a last change available for every fresh group. For an empty
+list simply delete to the empty word.
+
+Bounded scans form the groups and the intervening paths; in
+particular computing the path between two old endpoints uses their
+given histories, independently of the output built so far. Process
+the finite sequence of moves by ordinary primitive recursion and
+append the explicit lists from Lemma~\ref{copies}. Every copied
+suffix starts at zero. These facts give formation, strict comparison
+and path verification in $\PRA$. This is a construction from a
+given representation with its proof, and assumes no uniform
+primitive recursive evaluator for varying program definitions.
+\end{proof}
+
+\section{The exact scope of literal responses}
+Write $M=\A+\{\WF(C_h):h\ge1\}$ with separate axioms and
+$U_k=\Omega^k(2+K_{k+1}+1)$ for $k\ge1$.
+\begin{theorem}\label{exact}
+For any primitive recursive rooted tree $D$ with verifiable prefix
+closure, the following are equivalent.
+\begin{enumerate}
+\item $M$ proves $\WF(D)$.
+\item There are a fixed $H$, a primitive recursive digit function on
+the nonempty nodes of $D$, and a $\PRA$ proof that the replies along
+every legal node form a history of changed expansions from $s_H$.
+\end{enumerate}
+Given a verified rank in $U_k$, height $3k+2$ suffices in item 2.
+\end{theorem}
+\begin{proof}
+From item 1 obtain a $\PRA$-verified rank in some $U_k$ by the
+finite-block theorem \cite{blocks,tower}. Theorem~\ref{history}
+represents its bottom order from $s_{k+2}$. Apply
+Theorem~\ref{list} the fixed number $k$ of times. The rank of
+every source node is now given by an independent path from the
+same $s_{3k+2}$, and comparison strictly drops on source edges.
+Maintain a path witnessing that the current physical matrix is
+at or above the current target, initially the given root path.
+On an edge interpolate between the histories of the old and new
+targets, and concatenate to the maintained path. Emit its first
+digit, keeping the remaining suffix for the new target. The strict
+target change ensures the concatenation is nonempty. Primitive
+recursion on the supplied source history, for this fixed $k$,
+verifies each reply in $\PRA$. Conversely $M$ proves pathlessness
+of $C_H$; a $D$-path would give a path there by recursive
+comprehension.
+\end{proof}
+
+The digit maps above may assign the same reply to different siblings.
+There is a uniform way to preserve the numerical order of siblings
+when that is required.
+\begin{lemma}
+Any certified one-digit response on $D$ from $s_H$ can be replaced
+at the same height by one whose replies to the legal children of
+each node strictly increase with the input digit. In particular the
+resulting map of histories embeds $\KB(D)$ into $K_H$.
+\end{lemma}
+\begin{proof}
+Track the original response as a separate run. Maintain an explicit
+path from the actual word down to its current word, initially empty.
+For each potential child $i$ let $b_i$ be the first digit of that
+path if it is nonempty, and the original reply at $i$ otherwise.
+Use total defaults on illegal input. On child $j$ emit
+$j+\max_{i\le j}b_i$. This is strictly increasing in $j$ for
+fixed parent state. The new actual child reaches the child at
+$b_j$ by deletions, since children of a word are nested prefixes
+in increasing digit order. If the old path was nonempty, append
+its unused suffix and the original step on $j$; otherwise the
+deletions alone reach the new original word. A legal edge ensures
+the actual starting word is nonempty, so the emitted move changes it.
+These bounded computations maintain the invariant in $\PRA$.
+Preservation of proper extension and of the first differing digit
+now gives the claimed strict comparison on histories.
+\end{proof}
+
+Let $\mathcal N_h[f]$ be first-order primitive recursive arithmetic
+relative to a free number function $f$ with the stopping axioms for
+each fixed primitive recursive-in-$f$ digit schedule from seeds of
+heights at most $h$, and take their union over standard $h$. Use
+$\mathcal N_h$ for the language without $f$.
+\begin{corollary}
+The two assertions of Theorem~\ref{exact} are equivalent to
+$\mathcal N_\omega[f]\vdash \exists n\,(f\restriction n\notin D)$.
+Without an oracle, $M$ and $\mathcal N_\omega$ prove totality of
+exactly the same specified machine indices.
+\end{corollary}
+\begin{proof}
+On tick $i$, apply the certified digit function to the first $i+1$
+entries of $f$. If all these prefixes are legal the replay must
+keep changing; at the stationary time its prefix or an earlier
+one is illegal. This argument with bounded finite prefixes is in
+the first-order theory. Conversely $M$ proves all the required
+stopping axioms relative to each supplied total function and
+proves relative primitive recursion, giving $\WF(D)$.
+For the numerical assertion use the rooted live tree
+$\langle x\rangle0^t$ for machine $e$ still running after $t$
+steps. Read the certificate on this computable stream for each
+input $x$. Its stopping axiom forces a halting time on that input.
+Conversely $M$ proves the numerical axioms.
+\end{proof}
+
+For an individual $\A+\WF(C_h)$ proof, the fixed block and its
+native simulation use finitely many list levels. We have not used a
+joint primitive recursive bound for the repeated native embedding
+algorithm when the number of levels is also input.
+
+Applying Theorem~\ref{exact} to the trees $B_n$ reduces existence of
+online native certificates for every $Z_2$-provably pathless tree
+to ordinary $\Pi^1_1$ conservation of $Z_2$ over $M$, by
+\cite{blocks}. This is a criterion for arbitrary source proofs.
+The finite gap-tree rank at $B_1$ still needs a weak-base
+comparison with a specified matrix seed. No such comparison for
+that tree is assumed in the construction of the embeddings.
+
+\begin{thebibliography}{9}
+\bibitem{epsilon} \emph{Successive epsilon numbers above the two-row
+segment of the Bashicu matrix system}, companion manuscript.
+\bibitem{interpreter} \emph{One additional Bashicu row for a universal
+numerical interpreter}, companion, Lemma 3.1 and Theorem 3.2.
+\bibitem{cert} \emph{Shortest Bashicu paths and a finitary criterion for
+proof labels}, companion, Section 1.
+\bibitem{blocks} \emph{A finite-word order and the conservation question
+for full comprehension}, accompanying paper, Theorem 1.1.
+\bibitem{tower} \emph{Finite towers for tree proofs relative to a well-order},
+accompanying paper on the syntactic translation.
+\end{thebibliography}
+\end{document}

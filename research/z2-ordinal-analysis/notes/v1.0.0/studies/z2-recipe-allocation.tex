@@ -1,0 +1,92 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\floorval}{floor}
+\title{The finite support of a comprehension allocation}
+\date{}
+\begin{document}
+\maketitle
+Consider the comprehension inference in the Bashicu reduction of a
+Hilbert derivation in full second-order arithmetic. Its input includes
+the open formula $\varphi(n,\vec z)$ and a finite assignment $a$ to
+the parameters $\vec z$ in de Bruijn order. Number and set parameters
+both occupy slots. Each set name in the address model is a natural
+number. An allocation uses the support of the translated body to choose
+a fresh binder and to clip the assignment stored in the directory.
+
+\begin{theorem}\label{source}
+There is a jointly primitive recursive function $F(a,e)$ of a list
+and a natural number with the following property. If $e$ is the
+original serialized comprehension leaf for $\varphi$, then $F(a,e)$
+is exactly the allocation floor of the recipe for the equality
+translation of $\varphi$ with assignment $a$. The condition that the
+family of this recipe fits below $k$ is equivalent to $F(a,e)\le k$.
+\end{theorem}
+\begin{proof}
+In the fixed leaf serialization, take the right child three times to
+obtain the original formula number. Prepend zero to $a$ for the
+distinguished number variable. A bound set variable contributes zero;
+a free set variable contributes its entry in the resulting list,
+using zero as the default for an absent entry. The support is zero for
+truth, falsity, and number equality. At membership use the set
+argument, and at set equality take the maximum of the two set
+arguments. Negation and the quantifiers pass on the support of the
+body. A binary connective takes the maximum of both supports.
+
+All entries of the formula table depend only on earlier rows indexed
+by strict subcodes. List lookup, numeral projections, maximum, and
+bounded table recursion are primitive recursive. This gives totality
+on arbitrary codes and finite lists. To check the value on an actual
+formula, induct with the invariant that bound set variables have
+value zero and free set variables agree with list lookup. The support
+definition under a new quantifier instantiates its bound variable at
+zero, so the invariant is preserved for either sort. Under equality
+translation, $s=t$ for sets becomes a universal number quantifier
+over the biconditional of two membership atoms. The quantified
+number is ignored by support; weakening preserves each set argument's
+value. Thus its support is still exactly the original maximum.
+The remaining translation clauses preserve support by induction.
+Apply the minimum-floor characterization for a known recipe to obtain
+the stated equivalence.
+\end{proof}
+
+For a successful fresh event the typed transition uses the maximum
+of this floor and the history bound as its argument to the placement
+function. The directory stores the recipe after clipping set names
+above the floor. Clipping preserves its finite descriptor code: set
+variables actually read by membership or equality have values at most
+the floor, and the other positions do not affect that code. Both records
+therefore answer every fixed finite sequence of descriptor queries
+identically, including a query that fails. At a physical copy the same
+calculation applies to the moved list, with a newly computed floor.
+
+\begin{proposition}
+Recognizing whether an arbitrary primitive recursive rank-zero family
+fits below zero is $\Pi^0_1$-complete on families with just two possible
+values and with first value $\mathsf{bot}$.
+\end{proposition}
+\begin{proof}
+Use $\mathsf{bot}$ and the rank-zero number equality
+$\mathsf{eqv}(0,0)$ as values. A recipe interprets one fixed formula
+body. For every argument, the outer constructor of its descriptor is
+determined by that body. Consequently, if the family is represented by
+a recipe and has first value $\mathsf{bot}$, all its values are
+$\mathsf{bot}$. The constantly $\mathsf{bot}$ family has a falsum recipe
+with no parameters and floor zero. Thus the promised test is equivalent
+to checking that all values are $\mathsf{bot}$. For a machine $d$,
+let the value on $n+1$ be $\mathsf{eqv}(0,0)$ if $d$ halts within
+$n$ steps and $\mathsf{bot}$ otherwise. This is a uniform primitive
+recursive presentation; it passes exactly for nonhalting machines.
+\end{proof}
+
+Theorem~\ref{source} takes a formula and its assignment as input. This
+is information that the comprehension step actually supplies. The
+proposition explains why an algorithm that discards this information
+and attempts to recover a recipe from an arbitrary index encounters
+an undecidable recognition problem. For uniform correctness in
+primitive recursive arithmetic it remains to carry these codes through
+the control transitions, including calls, packing and unpacking, and
+prove that every admissible finite input produces a strict matrix play.
+\end{document}

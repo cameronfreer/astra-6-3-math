@@ -1,0 +1,607 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\CN}{\mathcal C}
+\newcommand{\RC}{\mathsf{RCA}_0}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\WO}{\mathrm{WO}}
+\title{Ranks of finite copy diagrams and the finite Veblen hierarchy}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+For the copy relation on arbitrary finite forward diagrams with one row,
+we compute the rank of its tree of certified plays as $\varepsilon_0$.
+Every diagram has a primitive recursive decreasing label obtained by
+minimizing a Cantor normal form over the ordered forests on its columns.
+Conversely, every strict comparison of hereditary Cantor normal forms
+compiles into one move between their ancestry diagrams. At every positive
+height with a well-founded game, adding a root on the first row gives
+rank at least $\omega^\alpha$ from rank $\alpha$. A pivot on a higher
+row realizes arbitrary finite iterations of the preceding root
+operation around a surviving diagram. The resulting restricted game
+of finite terms has rank exactly $\varphi_h(0)$ at height $h\ge1$.
+Each term step compiles to one certificate of the full copy game.
+Over $\mathsf{ACA}_0$, one parameter-free $\Pi^1_1$ comprehension
+instance for the accessible terms is equivalent to termination of
+this restricted game at the specified height.
+\end{abstract}
+\maketitle
+
+\section{Diagrams and certified moves}
+A diagram $D$ consists of a finite linear order of columns and $h$ binary
+relations on it, each contained in the strict order. The empty diagram is
+allowed. We recall the copy rules of the companion note~\cite{copy},
+drawn from the numerical certificates for the BM4 comparison~\cite{bm}.
+The tree $T_h$ first chooses \emph{any} diagram of height $h$. Thereafter
+each edge is a move with its certificate. For a well-founded tree, write
+$r_h(D)$ for the rank of the node just after choosing $D$ and
+$\theta_h=\sup_D(r_h(D)+1)$ for the rank of the root.
+
+A certificate starts with the columns, an extra label $*$, the strict
+column comparisons, each $x<*$ for a column $x$, and the row marks
+$xR_jy$. Facts may be closed under transitivity in each relation, and
+$xR_jy$ implies $x<y$. Given a pivot $aR_rb$, choose finite lists
+$L,U$ of existing labels. Require $x<a$ for $x\in L$ and
+$a\le y_i<b$ for every entry of $U$, allowing literal equality at $a$.
+Prepare one fresh label $y'_i$ for each position in $U$. The request
+licenses the following additional facts, including when a premise is
+derived later:
+\begin{align*}
+ y'_i<a,\quad &x<y'_i &&(x\in L\text{ for the second inequality}),\\
+ xR_ky_i&\ \Longrightarrow\ xR_ky'_i &&(x\in L),\\
+ y_i S y_j&\ \Longrightarrow\ y'_i S y'_j &&(S={<}\text{ or }R_k),\\
+ y_i R_k b&\ \Longrightarrow\ y'_i R_k a &&(k<r).
+\end{align*}
+To finish a move $D\to E$, exhibit a bound $d<*$ and labels strictly
+below $d$ for all columns of $E$, proving every comparison and mark of
+$E$ there. Additional marks can be forgotten. The next certificate
+starts afresh. No rule puts $*$ on the left of a comparison or at an
+endpoint of a row fact, by induction on recorded facts. In particular
+the pivot, all list entries and the terminal bound are ordinary labels.
+
+\section{A decreasing Cantor normal form}
+An ordered forest has a left-to-right ordering of roots and of each
+node's children. Number its nodes in preorder. Write $[t]$ for a
+one-tree forest and $c(t)$ for the forest of children of $t$. Define
+\[
+ v([t_1,\ldots,t_m])=
+ \omega^{v(c(t_1))}+\cdots+\omega^{v(c(t_m))},\qquad v([])=0.
+\]
+Addition is ordinary ordinal addition, in the indicated order. Each
+value has a hereditary Cantor normal form below $\varepsilon_0$. A
+forest on the columns of a one-row diagram \emph{covers} the diagram if
+its preorder is the column order and every mark joins a strict ancestor
+to its descendant. A single chain covers every diagram. Put
+\[
+ b(D)=\min\{v(F): F\text{ covers }D\}.
+\]
+The minimum is a finite search. One can enumerate parent lists whose
+entries are either an earlier node or a root marker, retain those with
+the given preorder, and test each mark by following parent pointers.
+All these operations, including finite Cantor addition and comparison,
+are primitive recursive.
+
+\begin{lemma}\label{prune}
+Restricting a forest to a subset of its nodes with induced ancestry
+does not increase its value. Restriction to a proper preorder prefix
+strictly decreases it.
+\end{lemma}
+\begin{proof}
+Deleting one node promotes its children, replacing a summand
+$\omega^\gamma$ by $\gamma\le\omega^\gamma$. Addition is monotone in
+both arguments and exponentiation to base $\omega$ is increasing.
+Iterate for an arbitrary subset. For strictness, delete the last
+preorder node first. It is the last leaf on the rightmost branch.
+Removal of its final summand $1$ strictly decreases the value of its
+sibling list. Each enclosing operation on that branch has the form
+$\xi\mapsto\eta+\omega^\xi$, which is strictly increasing. Further
+deletions preserve the strict inequality with the original value.
+\end{proof}
+
+\begin{theorem}\label{upper}
+Every one-row certificate for $D\to E$ satisfies $b(E)<b(D)$.
+\end{theorem}
+\begin{proof}
+Start with a minimizing cover of $D$. Interpret ordinary labels by
+nodes, the order by preorder, and the row by strict ancestry. Interpret
+$*$ by a sentinel above all nodes. We extend this interpretation at
+each preparation, preserving the value of the entire forest.
+
+Write $a,b$ also for the nodes interpreting a pivot. Since $b$ is a
+proper descendant of $a$, every node of the interval $[a,b)$ lies in
+the subtree rooted at $a$. Take the distinct nodes interpreting the
+upper list and let $G$ be their induced forest. They lie in a proper
+preorder prefix of $[t_a]$, since $b$ is omitted. Lemma~\ref{prune}
+gives $v(G)<v([t_a])=\omega^{v(c(t_a))}$. Insert a disjoint copy of
+$G$ immediately before $a$ in its sibling list, making new roots when
+$a$ was a root. Then
+\[
+                 v(G)+\omega^{v(c(t_a))}=\omega^{v(c(t_a))}.
+\]
+This insertion preserves the value at the sibling list and at every
+ancestor. Map each fresh label to the copy of its old node. Repeated
+upper entries can have the same image. A strict comparison required
+by a certificate always has distinct interpretations.
+
+All old pairwise comparisons and ancestry relations are preserved and
+reflected by the insertion. Each lower entry precedes the insertion.
+If it is an ancestor of an upper entry, it is a strict ancestor of $a$:
+its subtree contains that entry and begins before $a$, and subtrees are
+nested or disjoint. Thus it is an ancestor of the corresponding new
+node. The induced forest preserves every internal comparison and
+ancestry fact between the upper entries. These properties concern
+all true relations on the prepared tuple, so they also validate
+consequences drawn from the request at a later line. There is no row
+below the pivot row at this height. This verifies every rule.
+
+At termination the target images are distinct, occur in order and
+lie strictly before the ordinary node $d$. Their induced forest covers
+$E$. Apply Lemma~\ref{prune} to the prefix before $d$ and then to the
+target subset. Its value is strictly below the final forest value,
+which is $b(D)$.
+\end{proof}
+The inequality in Theorem~\ref{upper} has a finitary reading. All the
+forests during verification have at most the initial width plus the
+total number of prepared images. Parent lists, minimized covers and
+normalized sums can be included in a primitive recursive verification.
+The prefix and absorption inequalities are inequalities between finite
+Cantor terms, proved by induction on finite lists and term size. Thus
+the local descent proof uses only finite induction on primitive recursive
+checks, as available in primitive recursive arithmetic. Using the
+well-order of the resulting terms to conclude termination is a further
+step.
+
+\section{Realizing every strict comparison}
+Let $\CN$ be the finite forests in which the child forests are themselves
+in $\CN$ and the exponents in each sibling list are weakly decreasing.
+These are hereditary Cantor normal forms with repeated summands.
+Identify $\alpha$ with its forest $F_\alpha$ when no confusion arises.
+Write $D_\alpha$ for the diagram marking every strict ancestor-descendant
+pair in $F_\alpha$. Thus $v(F_\alpha)=\alpha$.
+
+\begin{theorem}\label{lower}
+There is a primitive recursive construction that, given
+$\beta<\alpha$ in $\CN$, produces one certificate for
+$D_\alpha\to D_\beta$.
+\end{theorem}
+\begin{proof}
+Keep the initial top-level trees on which the two normal forms agree,
+including all their columns. If the target is exhausted, take the
+root of the next source tree as $d$. The kept columns supply the entire
+target. Otherwise the next source tree has root $p$ with child forest
+$F_\delta$. Its exponent exceeds the first unmatched target exponent
+by lexicographic comparison. Consequently \emph{every} remaining
+target exponent $\gamma_i$ is below $\delta$.
+
+For each unmatched target term, run the recursive comparison
+$D_\delta\to D_{\gamma_i}$ on the original children of $p$. Interpret
+the inner cap as the outer cap. Give every inner request the additional
+lower entries consisting of the kept prefix and $p$ (and any earlier
+frozen entries from an enclosing call). They precede the pivot: this
+holds initially, and the prefix order rule preserves it for new images.
+The root $p$ points by the row to all original children and their
+descendants. Whenever it points to all upper entries it also points
+to all images, by the prefix row rule. It therefore points to every
+ordinary label in the recursive call, including its terminal bound
+$d_i$. The inner result supplies an ordered copy of $D_{\gamma_i}$
+strictly between $p$ and $d_i$.
+
+Now prepare a request at $pR_0d_i$. Take as its upper list $p$ followed
+by this entire inner result. Its lower list consists of the kept and
+frozen columns and all target columns already produced below $p$.
+The inside rule copies every required ancestry mark from the root and
+within the child forest. The prefix order rule puts the new tree after
+all earlier target trees and before $p$. Repeat using the same original
+children for the next exponent. At the end $p$ supplies the bound.
+Empty child lists, repeated exponents and a nonempty common prefix
+require no changes to this construction.
+
+Each recursive call consumes a proper source subtree and one unmatched
+target root. Distinct calls at a given stage work on disjoint target
+subtrees. Indeed the recursion tree injects, apart from its initial
+call, into the nodes of the target. Each noninitial call accounts for
+one final copying request in its caller, with at most one plus the size
+of its target forest many upper entries. Hence the number of requests
+is at most the target size and the total number of fresh names is at
+most its size times one plus its size. Frozen lists can be stored
+without repetitions. An explicit stack and finite closures of the
+resulting fact tables give a primitive recursive compiler, also if
+each inference used in closure must be written on a separate line.
+\end{proof}
+
+\begin{corollary}\label{rank}
+For every $\alpha<\varepsilon_0$,
+$r_1(D_\alpha)=b(D_\alpha)=\alpha$. In particular $\theta_1=\varepsilon_0$.
+Over $\RC$ one has
+$\WF(T_1)\longleftrightarrow\WO(\CN)$, with well-foundedness expressed
+as absence of infinite plays or descending sequences, respectively.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{upper} bounds every node rank by $b(D)$.
+For $D_\alpha$ the defining forest gives $b(D_\alpha)\le\alpha$.
+Induct on $\alpha$ in the metatheory. Every smaller $\beta$ occurs as
+the endpoint of one move by Theorem~\ref{lower}, so the rank is at least
+$\sup_{\beta<\alpha}(\beta+1)=\alpha$. Taking the supremum over diagrams
+proves the rank statement. For the weak-base equivalence, apply $b$ to
+each diagram of a play in one direction. In the other, apply the compiler
+to successive entries of a descending sequence, adjoining the initial
+diagram. Both sequences are available by recursive comprehension relative
+to the given input. This last argument does not form ordinal ranks in
+the weak base.
+\end{proof}
+
+For example, a root with two leaf children has value $\omega^2$.
+It can produce any finite ordered list of roots with one leaf each.
+In the inner comparison retain one leaf and take the second as bound.
+Copy the root and the retained leaf below the original root, putting
+earlier copies in the lower list each time. The resulting diagrams
+have ranks $\omega n$ for all finite $n$.
+
+\section{One comprehension instance}
+Let $H$ be the single parameter-free comprehension instance
+\[
+  \exists I\subseteq\CN\ \forall t\in\CN\,
+       \bigl(t\in I\ \longleftrightarrow\
+             \WO(\CN{\upharpoonright}{\le t})\bigr).
+\]
+Here $\CN{\upharpoonright}{\le t}$ is the recursive inclusive initial
+segment of the Cantor terms ending at $t$. The defining predicate for
+$I$ is $\Pi^1_1$. Its formula mentions only Cantor terms.
+
+\begin{corollary}
+Over $\mathsf{ACA}_0$, $H$ is equivalent to termination of the one-row
+copy game. If $\mathsf{PA}$ is consistent, $\mathsf{ACA}_0$ alone
+cannot prove that termination assertion.
+\end{corollary}
+\begin{proof}
+If $\CN$ is well-ordered, take $I=\CN$. Conversely suppose $I$ exists.
+The empty term belongs to $I$. For a nonempty term $t$ let $u$ be its
+leading exponent, itself a smaller finite tree expression. If $u\in I$,
+the order $X=\CN{\upharpoonright}{\le u}$ is well-ordered. Arithmetical
+comprehension proves that the lexicographic order $\omega^X$ of weakly
+decreasing finite lists from $X$ is well-ordered, by the ordinal
+exponentiation theorem of Girard and Hirst~\cite{wop}. Each term at
+most $t$ maps to its list of exponents in $\omega^X$, and lexicographic
+comparison makes this an order embedding. Thus $t\in I$. Induction on
+finite term size with the set parameter $I$ gives $I=\CN$. Any
+descending sequence would start in an inclusive initial segment it
+witnesses to be ill-founded. Hence $\WO(\CN)$, and
+Corollary~\ref{rank} gives the equivalence.
+
+For strictness use Gentzen's consistency proof for $\mathsf{PA}$ by
+descent below $\varepsilon_0$. Its primitive recursive descent would
+give a descending sequence of Cantor terms from a contradiction proof.
+Consequently $\mathsf{ACA}_0+\WO(\CN)$ proves $\mathrm{Con}(\mathsf{PA})$.
+Arithmetical conservativity of $\mathsf{ACA}_0$ over $\mathsf{PA}$
+and the second incompleteness theorem yield the assertion.
+\end{proof}
+This instance defines the well-founded part of one particular recursive
+order. The corollary fixes the strength of that instance over the
+stated base. It does not identify the rank of the full
+$\Pi^1_1$ comprehension scheme.
+
+\section{Adding a root in higher rows}
+For diagrams of the same height, let $P\oplus Q$ mean concatenation
+without cross marks. For $h\ge1$ let $A(D)$ prepend a root $p$ pointing
+on every row to every column of $D$.
+
+\begin{theorem}\label{exp}
+At every positive height with well-founded $T_h$ one has
+\[
+ r_h(P\oplus Q)\ge r_h(P)+r_h(Q),\qquad
+ r_h(A(D))\ge\omega^{r_h(D)},\qquad \omega^{\theta_h}=\theta_h .
+\]
+\end{theorem}
+\begin{proof}
+One may simulate a move from $P$ in $P\oplus Q$, discarding $Q$ at
+the end. Hence $r_h(P\oplus Q)\ge r_h(P)$. A move $Q\to Q'$ can also
+be simulated while retaining $P$: include the columns of $P$ in all
+lower lists, so that they precede every ordinary suffix label and
+the terminal suffix bound. This gives $P\oplus Q\to P\oplus Q'$.
+Induction on $r_h(Q)$ and continuity of addition on the right give
+the first inequality.
+
+For $D\to E$ simulate its certificate above $p$, placing $p$ in every
+lower list. By the prefix row rule $p$ points to every ordinary label
+on every row, including the bound $d$. At the pivot $pR_0d$, copy the
+tuple consisting of $p$ followed by the target columns. Repeat this
+request with all previous copies in the lower list. The inside rule
+preserves every required row in each copy. With terminal bound $p$
+this yields $A(D)\to A(E)^{\oplus q}$ for any positive integer $q$.
+Also $A(D)$ always moves to the empty diagram with bound $p$.
+Induction on $r_h(D)$ now gives the second inequality. In detail, for
+each successor position $E$ the available ranks are at least
+$\omega^{r_h(E)}q$ for all $q$, by the first inequality and induction.
+Their supremum is $\omega^{r_h(E)+1}$. Take the supremum over $E$,
+using the empty-target move for the zero case.
+
+Appending a last unmarked column makes every $D$ accessible in one
+move from a larger diagram. Thus $\theta_h$ is a nonzero limit and the
+diagram ranks are cofinal in it. Exponentiation on these ranks gives
+$\omega^{\theta_h}\le\theta_h$ by the second inequality. The reverse
+inequality holds for every ordinal.
+\end{proof}
+
+If $T_h$ and $T_{h+1}$ are well-founded, the two-column diagram with
+its pair marked on \emph{every} row at height $h+1$ can move to every
+$h$-row diagram padded by a blank top row. At each request the boundary
+rule transmits all lower marks to the new pair ending at the original
+pivot. This builds a lower-row clique of any prescribed width, as in
+the two-column pivot lemma of~\cite{copy}. For successive insertions
+use the original top pivot and upper list consisting of the left
+endpoint alone, with previously created vertices in the lower list.
+Each old vertex points to the left endpoint on every lower row, so the
+prefix row rule supplies all edges from earlier vertices to the new
+one. Take the original left endpoint as the terminal bound and discard
+unwanted marks. Padding an old play gives a play at the larger height.
+Thus the diagram with the fully marked pair has rank at least $\theta_h$,
+and $\theta_{h+1}>\theta_h$. Together with Theorem~\ref{exp} this yields
+$\theta_h\ge\varepsilon_{h-1}$ for finite $h\ge1$ whenever all the
+intervening trees are well-founded. The well-foundedness input for the
+higher rows is discussed in~\cite{copy}.
+
+\section{Iteration of the lower-row root}
+At a fixed height write $B_j(D)$ for $D$ with one new first column
+pointing to every old column on rows $0,\ldots,j$, where $0\le j<h$.
+The old marks on all $h$ rows are retained. Write $I$ for one unmarked
+column. Superscripts on $B_j$ denote repeated application.
+
+\begin{lemma}\label{nested}
+Let $1\le j<h$. For every certificate $D\to E$ and every $q\ge0$
+there is a single certificate
+\[
+ B_j(D)\ \longrightarrow\ B_{j-1}^{\,q}\bigl(B_j(E)\oplus I\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Write $p$ for the new first column. Replay the certificate above $p$,
+including $p$ in the lower list of each request. Every ordinary label
+in this replay, including its terminal bound $d$, lies above $p$ and
+receives a mark from $p$ on each row $k\le j$. This holds for the
+original columns by definition and for new images by the prefix row
+rule applied to the old upper entry. Write $e_1,\ldots,e_m$ for the
+terminal tuple. Its entries are strictly below $d$.
+
+Use $pR_jd$ as the pivot for all subsequent requests, listing all
+previous images of these subsequent requests in each lower list.
+First request the singleton upper list $[p]$ successively $q$ times.
+Write $u_1,\ldots,u_q$ for the images. The boundary rule gives
+$u_iR_kp$ for $k<j$, using $pR_kd$. For $\ell<i$ the prefix rule
+then gives $u_\ell R_k u_i$. Next request $[p,e_1,\ldots,e_m]$.
+Its images carry the whole diagram $B_j(E)$ by the inside rule,
+including all old marks of $E$ above row $j$. Each $u_i$ points
+on rows $k<j$ to every one of these images: use $u_iR_kp$ and
+$pR_ke_a$, transitivity, and the prefix rule. Finally request $[p]$
+once more. Its image supplies $I$ and receives the same lower-row
+marks from the $u_i$. The successive lists put all images in the
+required column order below $p$. Finish with bound $p$, forgetting
+any extra marks. This includes $q=0$ and $m=0$.
+\end{proof}
+
+Set $\psi_0(\alpha)=\omega^\alpha$. For $j\ge1$ let $\psi_j$ be the
+increasing enumeration, beginning at index zero, of $0$ together
+with the positive fixed points of $\psi_{j-1}$. These functions are
+normal (strictly increasing and continuous at nonzero limits).
+In particular $\psi_j(0)=0$ for $j\ge1$ and
+\[
+ \psi_j(\alpha+1)
+   =\sup_{q<\omega}\psi_{j-1}^{\,q}\bigl(\psi_j(\alpha)+1\bigr).
+\]
+The starting successor matters. Iteration from an existing fixed
+point alone would leave the rank unchanged.
+
+\begin{theorem}\label{veblen}
+If $T_h$ is well-founded, then for every $0\le j<h$ and every diagram $D$,
+\[
+            r_h(B_j(D))\ \ge\ \psi_j(r_h(D)).
+\]
+Consequently $\theta_h\ge\varphi_h(0)$ for $h\ge1$, with
+$\varphi_0(\alpha)=\omega^\alpha$ and $\varphi_{j+1}$ the normal
+enumeration of the fixed points of $\varphi_j$. In particular
+$\theta_2\ge\zeta_0$, the least $\alpha$ satisfying $\varepsilon_\alpha=\alpha$.
+\end{theorem}
+\begin{proof}
+For $j=0$ the proof of Theorem~\ref{exp} works with $B_0$:
+in the replay $pR_0d$ licenses the final copies, and the inside
+rule retains every internal mark. An empty suffix still gives a
+move to the empty diagram. This proves the exponential bound.
+Induct on $j$, and for the successor row induct on $r_h(D)$.
+For a move $D\to E$, write $\beta=r_h(E)$. By concatenation and the
+move $I\to\varnothing$,
+\[
+ r_h(B_j(E)\oplus I)\ge r_h(B_j(E))+1\ge\psi_j(\beta)+1 .
+\]
+Lemma~\ref{nested} and $q$ applications of the lower-row induction
+hypothesis give rank at least
+$\psi_{j-1}^{\,q}(\psi_j(\beta)+1)$ at the target. Taking the
+supremum over $q$ gives $\psi_j(\beta+1)$ as a lower bound at the
+source. Take the supremum over $D\to E$ and use normality, with the
+zero case given by $\psi_j(0)=0$.
+
+The diagram ranks are cofinal in the nonzero limit $\theta_h$.
+The inequality at $j=h-1$ and continuity imply that $\theta_h$ is
+a positive fixed point of $\psi_{h-1}$. To compare indices, $\psi_1$
+enumerates $0$ followed by the epsilon numbers. At each infinite
+index it agrees with $\varphi_1$, since $1+\alpha=\alpha$ for such
+indices. Both functions take infinite values at positive finite
+indices, hence have the same positive fixed points. Induction repeats
+this argument for all $j\ge1$. Thus the least positive fixed point
+of $\psi_{h-1}$ is $\varphi_h(0)$, also for $h=1$.
+\end{proof}
+
+\section{A finite term game of exact rank}
+Fix $h\ge1$. Terms are $0$, $1$, $x+y$ and $b_j(x)$ for $0\le j<h$.
+Their diagrams are respectively empty, $I$, concatenation, and $B_j$
+applied to the diagram of $x$. Parentheses are part of a term. Write
+$s^{[q]}$ for a sum of $q$ copies, with the empty sum $0$. Let
+$b_j^q$ denote $q$ nested applications. The following inductive
+rules define all moves; $q$ is any natural number:
+\begin{align*}
+ 1&\to0, & b_0(x)&\to0,\\
+ x+y&\to x+y' &&(y\to y'),\\
+ x+y&\to x' &&(x\to x'),\\
+ b_0(x)&\to b_0(x')^{[q]} &&(x\to x'),\\
+ b_j(x)&\to b_{j-1}^{q}\bigl(b_j(x')+1\bigr)
+                              &&(x\to x',\ 1\le j<h).
+\end{align*}
+For example $b_1(0)$ is terminal under these rules even though its
+diagram has one column and can move in the full game. Terms carry
+their indicated parse throughout a play.
+
+\begin{theorem}\label{exact-terms}
+Assign $v(0)=0$, $v(1)=1$, $v(x+y)=v(x)+v(y)$ in ordinal addition
+and $v(b_j(x))=\psi_j(v(x))$. Every term has tree rank $v(x)$.
+The tree which first chooses any term and then follows term moves
+has rank exactly $\varphi_h(0)$. Each term move, supplied with its
+finite rule derivation, compiles to one diagram certificate.
+\end{theorem}
+\begin{proof}
+For compilation induct on the rule derivation. The first two rules
+use the unique column or the new root as bound. For the two sum
+rules preserve the prefix during the suffix move, or replay the
+prefix move ignoring the extra suffix. Use the repeated copies
+in the proof of Theorem~\ref{exp} for the $b_0$ rule and
+Lemma~\ref{nested} for the last rule. The certificate construction
+uses only the displayed finite lists, including when $q=0$.
+
+Each move decreases $v$. For a sum this uses strict increase of
+ordinal addition in its right argument; dropping the suffix after a
+prefix move gives $v(x')<v(x)\le v(x+y)$. For $b_0$ use
+$\omega^\beta q<\omega^{\beta+1}$. For $j>0$ put $\beta=v(x')$.
+The orbit under $\psi_{j-1}$ starting at $\psi_j(\beta)+1$ is
+strictly increasing and has supremum $\psi_j(\beta+1)$. Indeed
+the starting point is a positive successor, whereas every positive
+fixed point of $\psi_{j-1}$ is a limit. Hence every finite iterate
+is strictly below $\psi_j(\beta+1)\le\psi_j(v(x))$.
+
+To see that the values give the exact ranks, prove by induction on
+the formation of $s$ that
+\[
+                  v(s)=\sup_{s\to t}\bigl(v(t)+1\bigr).
+\]
+The constants are immediate. In a sum with $v(y)=0$ the prefix
+moves suffice. If $v(y)>0$, suffix moves suffice by the induction
+hypothesis for $y$ and continuity of addition, with the last term
+attained when $v(y)$ is a successor. For $b_0(x)$ of value $1$
+use the move to $0$. Otherwise each $x\to x'$ of value $\beta$ at
+the target yields a supremum of $\omega^{\beta+1}$ over copy counts.
+The induction hypothesis for $x$ and normality give $\omega^{v(x)}$.
+In the last rule the corresponding supremum is $\psi_j(\beta+1)$.
+Taking the supremum over $x\to x'$ gives $\psi_j(v(x))$, including
+the empty supremum for $v(x)=0$. The recursion for well-founded
+tree rank now gives the assertion at every term.
+
+All term values are below $\lambda=\varphi_h(0)$. This ordinal is a
+fixed point of each $\psi_j$ for $j<h$, is closed under addition of
+smaller ordinals, and exceeds $1$. Conversely, the supremum of the
+values is a positive limit, since $s+1$ is available for every $s$.
+Closure under $b_{h-1}$ and normality make that supremum a fixed
+point of $\psi_{h-1}$. The least such positive point is $\lambda$,
+which proves equality. This calculation uses only the term game.
+\end{proof}
+
+For example, at height two the term $b_1(1)$ has rank
+$\varepsilon_0$. Repeated applications of $b_1$ yield ranks
+$\varepsilon_{\varepsilon_0},\ldots$ with supremum $\zeta_0$.
+The additional row enters the computation only when the pivot at
+row one creates a mark at row zero in Lemma~\ref{nested}.
+
+\subsection{Comprehension for the restricted game}
+Fix $h\ge1$ externally. Let $\operatorname{Acc}_h(s)$ say there is no
+infinite sequence of term moves beginning at $s$, and let $H_h$ be
+the single parameter-free comprehension instance forming
+$\{s:s\text{ is a term of height at most }h
+          \text{ and }\operatorname{Acc}_h(s)\}$.
+Here height at most $h$ means that the allowed constructors have
+indices $j<h$; term nesting is unrestricted. A move can be witnessed
+by a finite rule derivation. The predicate $\operatorname{Acc}_h$ is
+$\Pi^1_1$ in ordinary arithmetic coding.
+
+\begin{corollary}\label{accessible-terms}
+Over $\mathsf{ACA}_0$, $H_h$ is equivalent to termination of every
+play of the restricted height-$h$ game.
+\end{corollary}
+\begin{proof}
+If every play terminates, the arithmetical set of all legal terms
+witnesses $H_h$. Conversely let $I$ witness $H_h$. A legal term is in
+$I$ exactly when all its immediate successors are in $I$, by taking
+the first step of a path or adjoining it. Arithmetical induction
+along reduction is available on $I$ for predicates with parameter
+$I$: an arithmetically defined counterexample set with no minimal
+member would produce a path in $I$ by recursively choosing the least
+coded successor and witness in that set.
+
+The constants belong to $I$. Fix $x\in I$ and induct along $y\in I$
+to show $x+y\in I$. A prefix move ends at a successor of $x$, hence
+in $I$. A suffix move is covered by the induction hypothesis for $y$.
+Thus $I$ is closed under sums and, by numerical induction, under finite
+repeated sums. For $b_0$, induct along $x\in I$. Each successor
+is either $0$ or a finite sum of $b_0(x')$ with $x\to x'$, already
+in $I$. Proceed through the finitely many rows. If $I$ is closed
+under $b_{j-1}$, it is closed under every finite iteration of that
+operation. In the induction along $x$ for $b_j$, the inner induction
+hypothesis gives $b_j(x')\in I$. Addition of $1$ and the required
+iterations then put every permitted successor in $I$. All these
+induction predicates are arithmetical in the one set $I$. Induction
+on finite term formation gives $s\in I$ for every legal term.
+\end{proof}
+Existence of a well-founded-part set alone would not imply that an
+arbitrary recursive relation terminates. Here the proof is the closure
+of that set under the specific root and sum constructors. The exact
+rank in Theorem~\ref{exact-terms} is an external calculation; the
+corollary does not use that ordinal as an induction axiom.
+
+\section{Scope}
+The rank here is the rank of a tree starting from all forward diagrams.
+The native BM4 seed and the Kleene--Brouwer linearization of the tree
+are different objects. Carlson's analysis of finite patterns of order
+one already relates tree exponents to $\varepsilon_0$ \cite[\S10]{carlson}.
+Wilken gives elementary recursive order isomorphisms for pure patterns
+of order two and a classical notation system for $\Pi^1_1$-$\mathsf{CA}_0$
+\cite{wilken}. Applying that result to this game would require a
+comparison preserving its particular certificate moves.
+Here the covering-forest bound handles arbitrary positive diagrams and
+the compiler realizes each strict comparison in the specific certificate
+calculus. The one-row calculation uses no comprehension model. At height
+two the boundary rule can force a new mark from a copied node to its old
+pivot. Sibling insertion in the proof of Theorem~\ref{upper} would make
+these nodes incomparable by ancestry. A matching upper bound for that
+rule, and a calibration of impredicative comprehension fragments by
+these rows, remain open in this construction. Theorem~\ref{veblen}
+accounts for a lower bound on the growth by the row restriction
+$k<j$ in the boundary rule. An exact rank calculation at height two
+would also have to control all other legal uses of this rule.
+
+The companion program checks the compiler on all $3{,}570$ strict
+comparisons among the $85$ hereditary normal forms with at most six
+nodes and checks the minimizing bound on all $85$ canonical diagrams.
+The separate copy-certificate checker accepts $54$ nested-root examples
+on two through four rows, including zero iterations and empty suffix
+targets. It rejects the attempted transmission of the pivot's own
+row between roots in the positive-iteration examples. The rank
+calculations and general certificate transformations above are paper proofs.
+
+\begin{thebibliography}{5}
+\bibitem{carlson} T.~J. Carlson, \emph{Elementary patterns of resemblance},
+\href{https://people.math.osu.edu/carlson.6/research/patterns.pdf}{author's manuscript},
+\S10.
+\bibitem{bm} A.~P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision
+\texttt{fd800ec}}, certificate syntax and transfer.
+\bibitem{copy} \emph{An adjacent-row lower bound for finite copy diagrams},
+companion project note, December 2026.
+\bibitem{wop} J.~L. Hirst,
+\href{https://doi.org/10.1016/0168-0072(94)90076-0}{\emph{Reverse
+mathematics and ordinal exponentiation}}, Ann. Pure Appl. Logic
+\textbf{66} (1994), 1--18.
+\bibitem{wilken} G.~Wilken, \emph{Pure patterns of order 2},
+Ann. Pure Appl. Logic \textbf{169} (2018), 54--82,
+\href{https://arxiv.org/abs/1608.08421}{arXiv:1608.08421}.
+\end{thebibliography}
+\end{document}

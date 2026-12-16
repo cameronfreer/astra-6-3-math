@@ -1,0 +1,193 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\htm}{\operatorname{ht}}
+\title{Physical matrix height and the least level of comprehension}
+\date{}
+\begin{document}
+\maketitle
+Let $P_0=\ACA$ and let $P_n=\Pi^1_n\text{-}\mathsf{CA}_0$ for $n\ge1$,
+with set parameters and set induction. For a generated Bashicu matrix $A$
+let $W(A)$ say that there is no infinite sequence of changed expansions
+from $A$. Write $P_n^+$ for $P_n$ with all true closed lightface
+$\Sigma^1_1$ sentences adjoined. We compare the two least indices
+\[
+ c(A)=\min\{n:P_n\vdash W(A)\},\qquad
+ c^+(A)=\min\{n:P_n^+\vdash W(A)\}.
+\]
+The height counts physical rows after trimming trailing all-zero rows.
+The reduced height can be read off the entries of $A$.
+
+\begin{theorem}\label{cost}
+Assume the fixed-diagonal theorem of \cite[Sections 1--2]{bounds}:
+for each standard $h\ge3$ and each standard $t$, the bare theory
+$P_{h+1}$ proves $W(D_h(t))$, where
+$D_h(t)=(0^h)(1^h)\cdots(t^h)$ after trimming.
+For every generated matrix $A$ of height $h\ge3$,
+\[
+             h-1\ \le\ c^+(A)\ \le\ c(A)\ \le\ h+1 .
+\]
+The lower bound is independent of the fixed-diagonal theorem.
+\end{theorem}
+
+\begin{proof}
+Put $S_k=(0^k)(1^k)$, $\rho(A)$ equal to the position of $A$ in
+the generated well-order, and $\beta_j=\rho(S_{j+1})$.
+The matrices strictly below $S_{j+1}$ are exactly those of height
+at most $j$ \cite{rows}. Thus
+\[
+             S_h\le A<S_{h+1},\qquad
+             \beta_{h-1}\le\rho(A)<\beta_h .
+\]
+Put $p_n=|P_n|_{\Pi^1_1}$ in the primitive recursive presentation
+convention. The indexed upper bound of \cite{upper} and the comparison
+of conventions in \cite{bounds} give
+$p_{h-2}\le\beta_{h-1}$, since $h-2\ge1$.
+
+Here is the strict inequality needed to use that bound at its endpoint.
+The primitive recursive tree $C_A$ of finite changed-move digit strings
+has root rank $\rho(A)$. Immediate children are expansions, and every
+strict predecessor is reached through one of those children. These two
+facts give the rank identity by induction on the generated order.
+If $P_{h-2}^+$ proved $W(A)$, it would prove well-ordering of the
+Kleene--Brouwer order of $C_A$, by arithmetical comprehension.
+Every child precedes its parent in that order. The root rank is at
+most the root's position, hence strictly below the order type.
+Kreisel invariance gives $|P_{h-2}^+|_{\Pi^1_1}=p_{h-2}$ \cite{walsh}.
+This would give $\rho(A)<p_{h-2}\le\rho(A)$. Inclusion of the
+fragments excludes every smaller index as well.
+
+For the other end, $A<S_{h+1}$ supplies an actual nonempty expansion
+path. Its first digit $t$ yields $D_h(t)$. Fix the remaining finite
+path to $A$, allowing it to be empty. Prepending this suffix to a
+putative branch from $A$ gives a branch from $D_h(t)$.
+The finite moves can be checked in $\ACA$, so $P_{h+1}$ proves
+$W(D_h(t))\to W(A)$. Apply the assumed derivation at this particular
+$t$. This proves existence of both minima. The middle inequality
+follows by inclusion of the axiom sets.
+\end{proof}
+
+\newpage
+\begin{corollary}\label{row}
+For every $n\ge1$, the change from $P_n^+$ to bare $P_{n+3}$
+separates every matrix of exact height $h=n+2$: the first theory
+proves none of their termination statements and the second proves
+each one, under the hypothesis of Theorem~\ref{cost}. The set of
+positions so obtained is exactly the interval $[\beta_{h-1},\beta_h)$.
+In particular, for any choice of one matrix $A_h$ of each height
+$h\ge3$, one has $c(A_h)/h\to1$ and
+$c(A_{h+3})>c(A_h)$.
+\end{corollary}
+\begin{proof}
+Specialize Theorem~\ref{cost}. The row characterization in \cite{rows}
+and surjectivity of position onto the order type identify the whole
+interval. For the final inequality,
+$c(A_{h+3})\ge h+2>h+1\ge c(A_h)$.
+\end{proof}
+
+For example, every three-row matrix, including the seed $(000)(111)$,
+has an unprovable termination statement in $P_1^+$. The fixed-diagonal
+argument at height three places each such statement in $P_4$.
+The question which of these statements already have proofs in $P_2$
+is finer. The quantifier over matrices in Theorem~\ref{cost} is external:
+the proof uses a particular diagonal derivation and a particular finite
+path for each input. An internal theorem quantifying over every first
+digit would also give termination of $S_{h+1}$.
+
+\begin{theorem}[The first unprovable matrix]\label{boundary}
+For each $n\ge1$ there is a unique generated matrix $B_n$ such that,
+on standard generated inputs, $P_n\vdash W(A)$ exactly when $A<B_n$.
+The matrix $B_n$ has limit rank. In every two-sorted model of
+$P_n+\neg W(B_n)$, every infinite changed play from $B_n$ has a
+nonstandard first digit. The function sending $n$ to the finite
+matrix $B_n$ is computable relative to the second Turing jump.
+For $n\ge4$, under the fixed-diagonal hypothesis,
+\[
+              S_n\ \le\ B_n\ \le\ S_{n+2}.
+\]
+\end{theorem}
+\begin{proof}
+Provability is downward closed by the finite-path argument above.
+The upper inequality for $p_n$ excludes $S_{n+2}$ even in $P_n^+$.
+Take the least excluded matrix in the generated well-order. It is
+nonempty. A last column with no parent gives just one possible child,
+whose termination implies termination of the parent already in $\ACA$.
+Thus $B_n$ has a pivot. Every fixed child has a proof of termination
+in $P_n$. Successive digits give proper extensions of the copied word,
+and deleting the extra copy by zero digits returns the preceding
+child. Their ranks are strictly increasing and cofinal below $B_n$.
+Any infinite internal play with standard first digit $t$ would restrict
+to an internal infinite play from the standard child $B_n[t]$,
+contradicting its particular $P_n$ theorem.
+
+Enumerate generated matrices with their finite generation histories.
+Start with $S_{n+2}$. The first jump decides whether $P_n$ proves
+$W(A)$ for a specified word. Given a current excluded matrix $B$,
+search this enumeration for an excluded $A<B$ using that oracle;
+comparison is numerical lexicographic comparison on generated words.
+The second jump decides whether the search succeeds. On success
+update to the word found, and otherwise output $B$. Each update
+strictly decreases a genuine well-order, so this algorithm terminates.
+Finally every $A<S_n$ is covered by a diagonal at height $n-1\ge3$,
+and the assumed fixed instance is provable in $P_n$.
+\end{proof}
+
+The distinction between $B_n$ and the matrix at position $p_n$ is
+testable. One always has $\rho(B_n)\le p_n$: the matrix at position
+$p_n$ exists since $p_n\le\beta_{n+1}$ and is excluded by the
+Kleene--Brouwer argument. If the inequality is strict, choose a
+$P_n$-provable well-order longer than $\rho(B_n)$. Existence of a
+map from the nodes of $C_{B_n}$ into this order decreasing along edges
+is one true closed $\Sigma^1_1$ sentence. With it $P_n$ proves
+$W(B_n)$. Conversely, if $\rho(B_n)=p_n$, Kreisel invariance excludes
+such a proof even with all the true analytic axioms. This identifies
+precisely what would distinguish the bare and augmented cuts.
+
+For the next comprehension fragment, a first-order premise suffices
+at the bare boundary. Fix the standard word $B=B_n$. Let $e_B$,
+on input $t$, enumerate $P_n$ proofs until one proves the specific
+sentence $W(B[t])$. Theorem~\ref{boundary} proves externally that this
+partial recursive program is total. Its totality is a single true
+arithmetical $\Pi^0_2$ sentence. Then
+\[
+                P_{n+1}+\operatorname{Tot}(e_B)\ \vdash\ W(B).
+\]
+Indeed $P_{n+1}$ proves existence of a coded $\beta$-model of
+$\Delta^1_{n+1}$ comprehension and hence of $P_n$
+\cite[Corollary VII.7.9]{simpson}. In $P_{n+1}$ form the satisfaction
+relation of that coded structure by arithmetical transfinite recursion
+through the finite formula complexities. Induction on a proof code
+gives satisfaction of its conclusion. The totality premise supplies
+a checked proof at every input $t$; $\beta$-correctness transfers the
+resulting tree-well-foundedness assertions to the ambient universe.
+Every changed branch from $B$ must begin with some such $t$.
+This argument leaves open whether $P_{n+1}$ alone proves $W(B_n)$.
+
+The accompanying Lean file \texttt{BM4FragmentHeight.lean} treats the
+rank comparison and diagonal coverage on the generated arrays of the
+pinned development. The Kleene--Brouwer argument, invariance and
+fixed-diagonal derivations enter separately as described above. The
+result measures the increase in comprehension needed for native matrix
+termination. A uniform assignment of descent labels to arbitrary proof
+reductions in primitive recursive arithmetic is a different theorem.
+
+\begin{thebibliography}{9}
+\bibitem{bounds} hzy, \emph{Finite-row bounds for the proof-theoretic
+ordinals of analytical comprehension}, revision \texttt{aecb272},
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/PROOF.md}{proof and conventions}.
+\bibitem{rows} hzy, same revision,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/RowLimit.lean}{\texttt{rows\_iff\_below\_seed} and \texttt{below\_seed\_iff\_diagonal}}.
+\bibitem{upper} hzy, same revision,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/FiniteRowUpper.lean}{\texttt{pto\_le\_next\_row}}.
+\bibitem{walsh} J.~Walsh, \emph{Characterizations of ordinal analysis},
+\href{https://arxiv.org/abs/2209.09765}{Proposition 2.1}. Finite
+proofs use a finite conjunction of true analytic axioms.
+\bibitem{simpson} S.~G.~Simpson, \emph{Subsystems of Second Order
+Arithmetic}, second edition, \href{https://doi.org/10.1017/CBO9780511581007.008}{Chapter VII}.
+\end{thebibliography}
+\end{document}

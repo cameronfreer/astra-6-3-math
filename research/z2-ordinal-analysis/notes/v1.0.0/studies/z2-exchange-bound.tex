@@ -1,0 +1,174 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Trans}
+\title{A digit bound for a smaller Buchholz term}
+\date{December 2026}
+\begin{document}
+\maketitle
+Let $b$ be a standard Buchholz term in the finite-index language
+used by the pinned pair-sequence comparison \cite{pin}. Write $s(b)$
+for the total number of occurrences of principal symbols $D_v$,
+with sums stored as lists and multiplicities written out. Thus
+$s(0)=0$, the size of a list is at least its length, and the body
+of its first summand is strictly smaller in size than the list.
+Let $a[m]$ denote \texttt{operB} at the numeral $m$, using the
+corrected operation in that source. All term comparisons below
+use the standard syntactic order on valid terms.
+
+\begin{lemma}
+If $b<a$ are standard $D_\omega$-free terms and $a$ has domain
+$\omega$, then $b\le a[2s(b)]$.
+\end{lemma}
+\begin{proof}
+We give bounds on the natural witnesses in the syntactic cofinality
+proof of \cite{cof}. This also specifies which branch needs the
+admissibility condition on the terms. In the tower auxiliary lemma
+\texttt{y4\_inner}, fix the tower host $c_0$ of domain $T_u$ and its
+iterates $x_n=\texttt{xseq}(c_0,u,n)$. The comparison requested
+for $y<c'$ is $y\le c'[x_n]$. Strengthen the hypothesis for each
+$z\in G_u(y)$ to provide a natural witness $m\le2s(z)$ for
+$z\le c_0[x_m]$. Strengthen the conclusion to $n\le2s(y)$.
+The induction on the finite weight of $c'$ is unchanged.
+
+For $c'=D_{u+1}0$, the empty target or a smaller leading index
+uses $n=0$. For a matching index $u$ on the target's leading
+$D_u y_1$, the hypothesis applies to $y_1\in G_u(y)$.
+The source advances twice in the tower and uses $m+2$.
+Since $s(y_1)+1\le s(y)$, the bound follows. For a nonzero
+body of a single head of $c'$, the matching-index case recurses on
+the two bodies. It adds one to the response for the target body,
+and transfers the $G$ hypotheses by transitivity of gathering.
+The other cases use zero. For a sum $c'$, a matching leading
+summand passes to the two tails and retains the response; a
+smaller leading summand uses zero. This exhausts the witness
+choices in \texttt{y4\_inner}. In \texttt{y4\_xseq\_cof},
+induct on the finite weight of the target $e$. Each member of
+$G_u(e)$ is a proper subterm, so the induction supplies just the
+strengthened hypotheses of the inner lemma. Its output is bounded
+by $2s(e)$ independently of the tower host.
+
+In \texttt{y4\_bachmann} strengthen the numerical-domain conclusion
+to witness $n\le2s(b)$; keep its below-domain conclusion with its
+original term witness. For a single head with empty body the
+numerical witness, if required, is zero. For a nonempty body of
+successor domain the output is either zero or the length of the
+target's tail, according as the comparison is strict at the head or
+requires repeated equal heads. The subsidiary numeric witness used
+to compare with the predecessor drops out because the successor
+fundamental sequence is constant. In the collapsing domain case
+the only positive witness is $n+1$ from the tower lemma on the
+target head body. In the inherited numerical domain case it is
+$n+1$ from the induction on the two bodies. Both are bounded by
+$2s(b)$. For a sum the output is zero or the unchanged witness
+on the two tails. The original proof covers the below-domain
+conclusion without changing the chosen term. Thus some
+$n\le2s(b)$ works. Numerical monotonicity (\texttt{y4\_N\_mono})
+permits using $2s(b)$ itself.
+\end{proof}
+
+\begin{lemma}
+If a nonempty generated pair word $M$ has $\Tr(M)$ of domain
+$\omega$, its normalized BM4 child at digit $m+1$ has translation
+at least $\Tr(M)[m]$.
+\end{lemma}
+\begin{proof}
+The normalized BM4 digit is $n-1$ in the positive pair convention.
+In \cite{exchange}, \texttt{fseq\_relation} gives $1\le n\le m+2$.
+To see the upper bound, in the
+single-component proof inspect the six cases:
+\[
+\begin{array}{c|c}
+\text{case}& \text{index used}\\ \hline
+\mathrm I&m+1\ \text{or }m+2\\
+\mathrm {II}&m+2-c,\quad c\in\{0,1\}\\
+\mathrm {III},\mathrm {IV}&m+2\\
+\mathrm V\ (\text{admissible})&m+2\\
+\mathrm V\ (\text{other})&2\ (m=0),\quad m+1\ (m>0)\\
+\mathrm {VI}&m+1\ \text{or }m+2
+\end{array}
+\]
+The second case is the explicit count in \texttt{16d}; cases III
+and IV with no required parent contradict the domain assumption.
+The multi-component proof (\texttt{16a}) passes to the final
+component and uses its very same index in the whole word.
+Increasing the pair index to $m+2$ extends the child by whole
+copied blocks or leaves it unchanged. Its former prefix is
+reachable by terminal deletions. The order-preserving direction
+of the pair translation therefore preserves the inequality.
+\end{proof}
+
+\begin{theorem}
+Let $M$ be a nonempty generated pair word below the three-row seed
+$s_3$, and $b<\Tr(M)$ a standard target term. The single normalized
+BM4 digit
+\[
+                         q(b)=2s(b)+1
+\]
+has changed child $M[q(b)]$ with $b\le\Tr(M[q(b)])$.
+\end{theorem}
+\begin{proof}
+All standard pair translations lie in $OT_B$, hence contain no
+$D_\omega$ (\texttt{8.7-termination.lean},
+\texttt{Trans\_STPS\_OT\_B}). Every valid target below the top
+$D_0D_\omega0$ also has this property by surjectivity,
+\texttt{trans\_bijOn} in file 23. For a target already supplied
+in the finite-index language this use of surjectivity is unnecessary.
+The nonzero countable translation has domain $\omega$ or successor
+by \texttt{domTag\_cases\_of\_bound} used in file 21.
+For domain $\omega$ combine the lemmas. At a successor the
+translated child is the predecessor at every positive pair index
+by \texttt{successor\_fseq} in \cite{exchange}.
+\end{proof}
+
+Consequently a sequence of strictly descending standard source
+terms can be followed from any given dominating pair word by one
+changed expansion per edge, as long as the nonzero clock
+translations have the indicated domains. Only the next source
+term is inspected. Neither computing $\Tr$ during play nor
+finding an inverse image of the target is required. The digit
+function is primitive recursive. Its correctness here uses the
+pinned comparisons and the bounded-witness refinement above;
+this is a mathematical proof, not a kernel rerun or a PRA
+formalization of the translation. Relating proof reductions in
+another convention for Buchholz terms to these valid terms
+requires its own comparison.
+
+The order of growth in expanded target size cannot be improved.
+Take $M=((0,0),(1,0))$, of translation $D_0(D_00)$ with
+$D_00$ denoting $D_0(0)$. Its child at digit $q$ is a list of
+$q+1$ zero columns with translation the numeral $q$ (file 16b,
+the two-column case I at first index zero). Covering the numeral
+$m$ requires $q\ge m$, and $s(m)=m$.
+
+There is also a finite search list for the exact inverse. Start
+above a fixed $b$ and play the \emph{constant} digit $q(b)$ until
+empty. As long as the current translation is strictly above $b$,
+the theorem keeps the next translation at or above $b$.
+The final nonempty word on a run from the pair segment is the
+singleton zero with translation zero. Consequently the itinerary
+contains a word translating to $b$, even when $b=0$. For
+uniform initialization at $s_3$ take a two-row diagonal whose
+translation $D_0D_j0$ exceeds $b$. One can choose $j$ larger
+than every finite index in $b$, and at least one, by the
+lexicographic comparison at the leading inner head.
+The stopping axiom for this single schedule returns the entire
+candidate list by bounded numerical replay. Identifying a
+particular list item with $b$ still requires a comparison.
+
+\begin{thebibliography}{9}
+\bibitem{pin} Koteitan and contributors, \emph{Pair sequence system
+formalization}, revision
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{d1be91f}.
+\bibitem{cof} Ibid., \texttt{lean/OTB-well-founded-syntactic/},
+\texttt{OTB-well-founded-syntactic-cofinality.lean},
+proofs of \texttt{y4\_inner}, \texttt{y4\_xseq\_cof}, and
+\texttt{y4\_bachmann}, lines 1190--1750.
+\bibitem{exchange} Ibid., \texttt{bijectivity/lean/Bijectivity/},
+files 15, 16, and 16a--16d. For the digit convention see
+the companion \texttt{z2-pair-segment.tex}, one-step comparison.
+\end{thebibliography}
+\end{document}

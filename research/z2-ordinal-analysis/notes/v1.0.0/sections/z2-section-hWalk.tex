@@ -1,0 +1,170 @@
+\subsection{What a normalized proof rules out}
+Let $H(i,z)$ abbreviate $\langle i,z\rangle\in H$.
+Call a pair of arithmetic conditions local if it has the form
+\begin{align}
+ L_0 &={} \forall z\,(H(0,z)\to\delta_0(z,X)),\notag\\
+ L_1 &={} \forall i,u,z\,
+        (H(i,u)\land H(i+1,z)\to\delta_1(i,u,z,X)),
+                                                        \label{hcheck}
+\end{align}
+where the two matrices $\delta$ have only bounded numerical
+quantifiers. Omit $X$ at type zero. Data of length $L$ give
+the first $L$ values $z_i$ of a function and the first $L$
+bits of $X$. The function bits below $L$ are determined since
+the pairing is at least each argument. Say that these data pass
+if the initial test when $L>0$ and all indicated consecutive
+tests through $L-1$ hold for \emph{every} continuation of the
+bits of $X$.
+
+\begin{lemma}[Columns tested by a proof]\label{columnproof}
+Use the columns of Section~\ref{hrect} with no size bound and at
+most $n$ row operations. Suppose that all comprehension matrices
+of an input proof and all formulas of its end sequent are such
+columns. In the derivation given by Theorem~\ref{finiteCE} the
+comprehension matrices are still columns. At every node the only
+possible exceptions to the column grammar are of the forms
+\[
+             -\nt x(U,\kc V),\qquad +\kc V ,
+\]
+where $U,V$ are columns. An exceptional left occurrence is an
+inherited direction of a section equation.
+\end{lemma}
+\begin{proof}
+Substitution of number terms and set parameters preserves the
+column grammar. Apply the assertion on matrices in
+Theorem~\ref{finiteCE}. Now work from the end sequent upwards.
+The operands of a column, including the result of dropping a
+leading row operation, are columns. The right rule on $+\kc V$
+introduces $-V$. The left rule on a defining direction introduces
+either $+U(t)$ or $+\kc V(t)$. The two directions are introduced
+only at a comprehension, with $U,V$ the defining column and
+the incidence test in one order or the other. Induction adds
+only atoms. These cases exhaust the cumulative rules, and
+the leaf certificates deal only with atoms.
+\end{proof}
+
+\begin{lemma}[Exclusion]\label{hexclude}
+Suppose $P_n$ proves the sequent
+\begin{equation}\label{hdeny}
+             \Xi_r(X),\ \operatorname{Fun}(H),\
+                     L_0,\ L_1\ \seq\ .
+\end{equation}
+One can compute $k\ge k_r$ from the proof such that
+$\Ftb_{r,n,k}(L)$ fails for all passing data, at every length.
+For fixed proof the finite implication is verifiable in $\A$.
+\end{lemma}
+\begin{proof}
+Put the proof in the calculus of Section~\ref{sources}.
+Comprehension can use just the columns (1)--(3) without the
+size bound. In a prenex block code the tuple of sets as sections
+of one set. For each fixed block length the recovery and formation
+of the tuple use arithmetic comprehension. Eliminate defined
+number operations throughout the proof, using their total
+single-valued arithmetic graphs in the signature $0,S,+,\cdot$.
+At an instantiation by a defined term, prove existence of its
+value, use a fresh variable with the graph hypothesis, then
+discharge this hypothesis by existential elimination. Uniqueness
+identifies the values at repeated uses. The defining equations
+follow by the finite sequence argument of Section~\ref{sources},
+using only arithmetic comprehension and induction. Thus on
+prenex matrices this elimination takes place inside the
+arithmetic part. At the end retain the specified formulas
+in the small signature. A complemented instance uses the
+complement of an existing set. These are proof transformations
+inside $P_n$.
+Normalize by Theorem~\ref{finiteCE}. By Lemma~\ref{columnproof}
+it suffices to read columns, use a complementary bit on the
+right and retain the section equations on the left. In particular
+we do not require an additional numerical projection outside
+the alternating row operations. A formula occurring only at
+an eliminated cut need never be tested.
+
+Here are details of the finite reserve needed in the walk.
+A number term of depth $a$ on arguments below $R_i$ has value
+below $R_{i+a+1}$ if that layer exists. Hence a column read
+after a term substitution agrees with its value on the evaluated
+arguments when enough layers remain. The same assertion holds
+when free slots are renamed, repeated or unused. For atoms
+increase the layer until their values fit, then apply (1).
+At a discrepancy on a complemented projection, choose a witness
+for the zero at the next layer. The one on the other side
+forbids simultaneous ones there. This gives a discrepancy
+on an operand with the same new argument. In the absence of
+a projection just use the Boolean equation. Induction down
+the column proves agreement. In particular once the substituted
+arguments have been evaluated the cost is at most one layer
+per projection followed by the maximum numerical term depth
+plus one. Choices made on one occurrence need never be chosen
+independently on its other occurrence.
+
+Likewise a fixed bounded arithmetic formula agrees with
+ordinary bounded evaluation in any continuation of the named
+rows if enough layers remain. At a bounded quantifier first
+fit the value of the bound. All smaller numbers are then
+available. A purported counterexample outside the bound
+fails its bound test, and any real counterexample inside the
+bound is available for the projection. In writing $a<b$ as
+$\exists w\,(Sa+w=b)$, a true test has a witness at most $b$,
+and any designated witness of the equation must satisfy it
+in the actual arithmetic. This proves the assertion by induction,
+including all membership indices that occur in the evaluation.
+Thus the bits for \eqref{hcheck} must be positive on passing
+data. For if a bit were false, successively expose witnesses
+to the failure of the universal conditions. Their numerical
+arguments, their successors and their pair codes fit before
+the final layer. The positive graph bits therefore give the
+actual listed $z_i$ at positions less than $L$. The bounded
+test agrees with the given successful check, a contradiction.
+
+Start now with all left occurrences true and all right
+occurrences false. Unassigned parameters have default index
+zero. Maintain this falsification in the following way.
+\begin{enumerate}
+\item At a right negative universal choose its witness. At a
+left one evaluate the supplied term. The true bit forces a
+false instance of an operand. Follow that premise using the
+substitution agreement just proved. The same rules with no
+new coordinate use only the Boolean tests.
+\item At comprehension choose the section from (3) for the
+assigned parameters. Retain the two left definitions as records
+of this section. When a definition is used at a number term,
+evaluate the term and compare membership with the matrix bit
+on that value. They agree even if this number has only now
+come within range. Hence at least one operand of the definition
+is false. A single negation of a column here uses its complementary
+bit. This realizes the corresponding left rule.
+\item At induction evaluate $t$. If $M(0)$ is false take the
+first premise. If $M(t)$ is true take the last. Otherwise some
+$i<t$ has $M(i)$ true and $M(Si)$ false, so use the middle
+premise at that $i$. All tests are on one row.
+\item At an atomic leaf fit every term of its finite certificate.
+Numerical equality, the defining equations, injectivity and
+substitution into an incidence bit preserve truth throughout
+the certificate. It cannot yield a false right atom or $Su=0$.
+\end{enumerate}
+All retained occurrences keep their values. Lifting at a
+fresh variable only extends the assignment. Thus the walk
+must fail before it reaches a leaf.
+
+For explicit slack take $a\ge 2$ larger than the sizes,
+term depths and list widths of the individual tests just used,
+including both sides of each substitution check and the
+expansions of \eqref{hcheck} and its bounds. Let $h$ bound
+the number of nodes of a proof branch, including a leaf
+certificate. One may take
+\[
+                   k=\max(k_r,100(h+2)(a+2)^2).
+\]
+Indeed in bounded evaluation each of at most $a$ nested tests
+can require a term evaluation, a new argument, a bound comparison
+and evaluation of an atomic index, each using at most $a+2$
+layers. In a rule of the walk the term and witness choices
+use at most $a+2$ layers each. The operand comparisons use
+at most $a$ further projections and a final term evaluation.
+Take maxima for parallel checks of all values in a bound or
+all terms of a certificate. These estimates also cover the
+initial tests. They count layers independently of the sizes
+of the numbers supplied by earlier steps. No use of truth of
+an unbounded sentence on the finite domain was made. For a
+fixed proof these are numerical verifications on finite arrays.
+\end{proof}

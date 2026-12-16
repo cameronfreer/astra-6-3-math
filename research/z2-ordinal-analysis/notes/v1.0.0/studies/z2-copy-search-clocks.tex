@@ -1,0 +1,445 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\Z}{\mathsf Z_2}
+\title{A strict growth theorem for bounded searches through copy diagrams}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+For finite diagrams with $h$ rows let $L_h$ be the first empty layer
+of the controlled play tree, and let $Q_h$ count its nonroot nodes.
+We fix an explicit Ackermann control. The clocks from fixed one-row
+diagrams characterize exactly the provably total numerical functions
+of Peano arithmetic. A single play at height $h+1$
+can explore all branches at height $h$ and then use their count to
+set the length of a final descent. For $h\ge1$, each of $L_{h+1}$ and
+$Q_{h+1}$ eventually strictly dominates every primitive recursive
+postprocessing of either lower clock on shifted input. Both higher
+clocks also recover all such computations by bounded simulation.
+We give an explicit compiler from native BM4 expansions to copy
+certificates and isolate a quantitative condition on a totality proof
+sufficient for the reverse function inclusion.
+\end{abstract}
+\maketitle
+
+\section{The clocks}
+A position is a finite linear order of columns with $h$ forward binary
+relations. A move has the following finite witnesses~\cite{rows}.
+Add a sentinel $*$ larger than all columns. Close the order and each
+row under transitivity and infer order from any row. At a pivot
+$aR_rb$ one may specify lists $L<a$ and $a\le U<b$. For each entry
+$y$ of $U$ make a fresh image $y'<a$. Every $x\in L$ precedes every
+image. A row edge from $x\in L$ to $y$ is inherited by $y'$.
+All order and row edges inside the upper list are inherited by its
+image. If $yR_kb$ with $k<r$, add $y'R_ka$. A prepared request can
+be used when further facts have been derived on its operands.
+To finish, exhibit an ordinary bound $d<*$ and labels below $d$
+in target order, with all target marks. Extra marks may be discarded.
+
+Fix primitive recursive tuple codes with primitive recursive encoding,
+decoding and validation, for example binary strings with length-prefixed
+fields. One digit chooses an initial diagram. Each later digit chooses
+a target \emph{and the entire certificate}. The predicate deciding
+eligibility at a node is primitive recursive. Duplicate choices with
+different digit codes count separately. Use zero-based digit positions.
+
+Set $F_0(x)=x+1$ and $F_{i+1}(x)=F_i^{\,x+1}(x+1)$, where the superscript
+denotes iteration. Take $B(s)=F_s(s+2)$. This choice has two convenient
+properties.
+\begin{enumerate}
+\item For each fixed primitive recursive $P$, eventually
+$P(s,B(s))<B(s+1)$. Indeed each fixed primitive recursive function
+is bounded on a box of side $x$ by $F_k(x)$ for some fixed $k$
+and all sufficiently large $x$. This follows by induction on its
+definition: composition is absorbed by a fixed number of iterates
+of a common majorant, and primitive recursion by iterating the
+majorant for the step at most $x$ times after bounding the start
+(one may raise the index for the step and once again for the loop).
+The functions increase in both arguments. For $s$ sufficiently large,
+the computation of $F_{s+1}(s+3)$ includes at least two applications
+of $F_s$, and its first application already exceeds $B(s)$.
+\item $B$ has a $\mathsf{PA}$-provably total algorithm whose running
+time is bounded by a fixed primitive recursive function of $s,B(s)$.
+Evaluate the iterates with an explicit stack. To apply $F_{i+1}(x)$,
+save the repetition count $x+1$, increase the argument by one, then
+call $F_i$ that many times on the running argument. Each call increases
+the running argument on entry, including base calls. The number of
+calls is bounded by the final register value. The stack depth is at
+most $s+1$ and the counters never exceed $B(s)+1$. These bounds give
+the stated time estimate on a conventional register or tape machine.
+Induction on $i$ proves totality in $\mathsf{PA}$.
+\end{enumerate}
+
+For input $m$ bound digit $j$ by $B(m+j)$. Write $T_h(m)$ for this
+finitely branching tree, $L_h(m)$ for its first empty layer (the root
+is at depth zero), and $Q_h(m)$ for the number of nonroot nodes. The
+statements about total functions below assume well-foundedness of the
+fixed-height games in question. For the application to $\Z$ we use the
+companion's fixed-height well-foundedness theorem~\cite{rows,bm}.
+In $\Z$ this yields totality of each fixed clock by arithmetic
+comprehension and finite branching. For $C=L,Q$ put
+\[
+ \mathcal F_h^C=
+ \{\,n\mapsto p(n,C_h(n+c)):p\in\PR,\ c\in\mathbb N\,\}.
+\]
+Membership concerns numerical functions extensionally.
+
+\section{An exact function theorem at one row}
+For a fixed one-row diagram $D$ define $L_D,Q_D$ using $D$ itself
+as root. Digit zero is now the first move, and $Q_D$ omits the root.
+
+\begin{theorem}
+For either choice $C=L,Q$, the functions with a $\mathsf{PA}$-provably
+total numerical index are precisely
+\[
+       n\longmapsto p(n,C_D(n+c)),
+       \qquad D\text{ fixed with one row},\quad c\in\mathbb N,\quad p\in\PR .
+\]
+Allowing the starting diagram to vary in the first digit of the play
+changes the result: each of $L_1$ and $Q_1$ eventually strictly
+dominates every $\mathsf{PA}$-provably total function.
+\end{theorem}
+\begin{proof}
+Use the two finite algorithms of~\cite{one}. The first computes a
+Cantor term $b(E)<\varepsilon_0$ from any one-row diagram; primitive
+recursive arithmetic verifies strict decrease on certified moves.
+The second compiles every comparison $\beta<\alpha$ of hereditary
+Cantor normal forms into a single certified move $D_\alpha\to D_\beta$
+between their ancestry diagrams.
+
+For fixed $D$, $\mathsf{PA}$ proves arithmetical transfinite induction
+up to the fixed term $b(D)+1$. Apply it to the arithmetical assertion
+that the depth-first enumeration terminates from each diagram with
+the current label, for all inputs and starting depth offsets. The
+program computes the next cutoff and tests finitely many digits.
+Each accepted child has smaller label, so the induction hypothesis
+gives termination on each child; ordinary finite induction combines
+the terminating calls. The traversal can return both the number of
+nodes and the maximum depth. This proves totality of both fixed clocks
+and their stated postprocessings. The induction assertion quantifies
+over numerical machine computations, so it is available in
+first-order arithmetic.
+
+Conversely suppose $\mathsf{PA}$ proves totality of machine $e$.
+Its first halting time $u(n)$ and $n+u(n)+2$ are also provably total.
+By Weiermann's Hardy majorization theorem~\cite[Corollary 2]{hardy},
+some fixed $\alpha<\varepsilon_0$ satisfies
+$H_\alpha(n)\ge n+u(n)+2$ (eventual majorization suffices).
+Use his convention $H_0(x)=x$ and
+$H_\gamma(x)=H_{\gamma[x]}(x+1)$ for $\gamma>0$.
+Starting from $(\alpha,n)$ the number of steps to reach zero is
+exactly $H_\alpha(n)-n$. The standard operations $\gamma[x]$ on
+finite Cantor terms are primitive recursive: drop the last unit at
+a successor, replace a final $\omega^{\delta+1}$ by $x+1$ copies
+of $\omega^\delta$, and recurse on the final exponent when it is a
+limit. The term after $j$ steps, keeping zero stationary, is thus
+primitive recursive in $(n,j)$ for this fixed starting term.
+Compile each positive step with the comparison compiler. Each entire
+digit has a primitive recursive bound in $n+j$ and therefore fits
+the control $B(n+c+j)$ for a fixed shift $c$. This path from
+$D_\alpha$ gives both clocks enough time to simulate $e$ at $n$.
+Finite exceptions may be absorbed in the primitive recursive
+postprocessing.
+
+Finally apply the same argument to a $\mathsf{PA}$-provably total
+program for $n+f(n)+2$, using its \emph{value} in the Hardy
+majorization. The resulting path has more than $f(n)$ steps.
+For all sufficiently large $n$ the constant header for $D_\alpha$
+and every move already fit the unshifted control $B(n+j)$, since it
+eventually dominates each fixed primitive recursive majorant.
+The free-start clocks both exceed $f(n)$ there.
+\end{proof}
+Arithmetical conservativity gives the same fixed-start classification
+for $\mathsf{ACA}_0$-provably total numerical functions.
+
+\section{A certificate for a list of successors}
+Write $\oplus$ for concatenation without cross marks. At height $h\ge1$
+write $A(D)$ for $D$ with a new first column $a$ pointing on every row
+to every column of $D$.
+
+\begin{lemma}\label{batch}
+Given certificates for $D\to E_i$ for $i<k$, one can construct a
+single certificate, primitive recursively, for
+\[
+ P\oplus A(D)\ \longrightarrow\
+ P\oplus A(E_0)\oplus\cdots\oplus A(E_{k-1}).
+\]
+The list may be empty and its entries may differ or coincide.
+\end{lemma}
+\begin{proof}
+Retain $P$. Replay each certificate on the original $D$, renaming its
+fresh labels independently. In every replayed request add the columns
+of $P$ and the root $a$ to the lower list. They precede all ordinary
+replay labels, and $a$ points on every row to each one by the prefix
+row rule. Thus $aR_0d_i$ for the bound supplied by the $i$th certificate.
+Use this pivot to copy the tuple consisting of $a$ and the target
+labels for $E_i$. Put $P$ and all outputs of completed blocks in the
+lower list. The inside rule gives every required mark within $A(E_i)$.
+These final blocks are ordered and lie below $a$; that column also
+works as the final bound when $k=0$. List scans, renaming, and finite
+fact closure give the asserted construction.
+\end{proof}
+
+\begin{lemma}\label{pair}
+At height $h+1$, the two columns of a fully marked pair $K$ can
+produce in one move any $h$-row diagram of width $w$, padded by an
+empty top row. An arbitrary prefix can be retained.
+\end{lemma}
+\begin{proof}
+At the top pivot $aR_hb$ copy the singleton $a$ a total of $w$ times,
+including all earlier images in the lower list. The boundary rule puts
+each image in every lower row relation to $a$. The prefix row rule
+therefore gives all forward lower edges among the images. Take $a$ as
+bound. A retained prefix is placed in all lower lists.
+\end{proof}
+
+\section{Strict domination and bounded simulation}
+\begin{theorem}\label{growth}
+For $h\ge1$ each of $L_{h+1}$ and $Q_{h+1}$ eventually strictly
+dominates every function in $\mathcal F_h^L\cup\mathcal F_h^Q$.
+Moreover,
+\[
+ \mathcal F_h^L\cup\mathcal F_h^Q
+       \ \subsetneq\ \mathcal F_{h+1}^L\cap\mathcal F_{h+1}^Q .
+\]
+\end{theorem}
+\begin{proof}
+We construct one long play at input $n$ for the higher clock. In the
+following bounds $h$ and the coding convention are fixed and $n$ is
+sufficiently large. Start with $K\oplus K$ followed by $3n$ blank
+columns. Delete the blanks one at a time by using the last column as
+bound. The initial diagram and all these digits have codes bounded
+by a primitive recursive function of $n$, hence are admissible.
+
+Set $m=2n$. List \emph{all} allowed initial digits of $T_h(m)$.
+For every such digit coding $D$, put $A(D)$ in a list, padded to height
+$h+1$ with its \emph{top row empty}, including at the new root.
+Lemma~\ref{pair} turns the second $K$ into this entire list, retaining
+the first $K$. Regard it as a stack. With its last entry associate the
+history of the corresponding node in $T_h(m)$. When processing that
+entry $A(D)$, enumerate all eligible next digits for that history;
+each gives a certificate for $D\to E_i$. Apply Lemma~\ref{batch} on
+the old rows to replace $A(D)$ by the list $A(E_i)$. All preceding
+columns remain available as a protected prefix, including the first
+$K$ with its original top mark. The prefix proof only uses its column
+order to justify lower-list membership. A leaf is removed by the empty
+case of the lemma. Each pop visits one nonroot node exactly once,
+including when different histories end at the same diagram.
+
+We check the digit bounds before using the visit count. At the
+initialization the search cutoff is $B(m)$. After $t$ visits the next
+node, if one exists, has depth at most $t+1$. Its successor cutoff
+is at most $M=B(m+t+1)$. There is a fixed primitive recursive bound
+$P(m+t+1,M)$ for the code of the entire next higher digit.
+For an explicit bounding procedure, use $M$ in place of every earlier
+cutoff, enumerate at most $M+1$ codes per visited node, and bound
+every decoded diagram and request list by the maximum over codes
+$\le M$. At most $(t+2)(M+1)$ entries have been put on the stack.
+Their histories have length at most $t+2$. Prefix widths are bounded
+by the sum of the widths of these entries. The batched certificate
+then uses bounded loops to rename and copy the decoded lists.
+Taking maxima of the encoder over boxes with these bounds is
+primitive recursive. This argument bounds existing digits without
+having to compute a bounded tree of unbounded depth. Initialization
+has the same estimate with no preceding visits. By the first property
+of $B$, the displayed bound is below $B(m+t+2)$ eventually, uniformly
+in $t$. At that higher digit the $3n$ preliminary deletions have
+already occurred. Its permitted cutoff is at least $B(n+3n+t)$,
+which supplies the required room.
+
+Put $q=Q_h(2n)$ and $s=2n+q+2$. After $q$ visits only the first $K$
+remains. Use it to make $B(s+1)$ blank columns by Lemma~\ref{pair};
+then delete them individually. Making them requires a digit primitive
+recursively bounded in $B(s+1)$ and $s+1$, hence below $B(s+2)$
+eventually. The same bound applies to all single deletions. At the
+first such digit the higher time coordinate $n+j$ is already at least
+$4n+q$. These digits fit as well. The play gives
+\[
+             \min(L_{h+1}(n),Q_{h+1}(n))\ \ge\ B(s+1).
+\]
+
+For fixed $c$ and sufficiently large $n$, $n+c\le2n$ and hence
+$Q_h(n+c)\le q$, $L_h(n+c)\le q+1$. More is needed for the
+extensional inclusion: consider the actual runtime of the lower
+search. A depth-first enumeration at input $n+c$ processes at most
+$q+1$ nodes including its root. It tries at most $B(s)+1$ digits per
+node and keeps histories of length at most $q+1$. Computing each
+cutoff costs at most a primitive recursive function of $s,B(s)$ by
+the second property of $B$. Decoding, checking, preserving the stack,
+and counting or recording maximum depth have the same kind of bound.
+This can be seen by enumerating all primitive recursive tests on the
+box of bounded code lengths and bounded input digits. Computing a
+fixed primitive recursive postprocessing has primitive recursive time
+in its arguments, using its recursion program. Thus the runtime and
+output of the specified lower program are bounded by some
+$P'(s,B(s))<B(s+1)$ eventually.
+
+The higher clock consequently strictly dominates its output. Using
+either higher clock as a numerical time limit, primitive recursive
+bounded simulation recovers that output. Finitely many small inputs
+can be supplied by a fixed finite table. For proper inclusion take
+\[
+                    J_h(n)=B(2n+Q_h(2n)+2)=B(s).
+\]
+The lower postprocessing arguments $n$ and $C_h(n+c)$ are both at
+most $s$ eventually. Hence $J_h$ eventually strictly dominates every
+lower function. To compute $J_h$, perform the search at $2n$ and
+then evaluate $B(s)$. The same enumeration estimate and the second
+property of $B$ bound its running time primitive recursively in
+$(s,B(s))$. Thus either higher clock computes $J_h$ by bounded
+simulation. This supplies a single witness to proper inclusion.
+\end{proof}
+
+\section{From native expansions to controlled plays}
+We record what the finite-resource argument needs of a proof in BM4.
+The ancestor diagram marks $iR_kj$ when $i$ is a strict row-$k$ ancestor
+of $j$. Use the BM4 expansion convention of~\cite{bm}; in a nonterminal
+expansion $b$ is the last source column, $r$ its highest parent row,
+$a$ that parent, $G$ the columns before $a$, and $U=[a,b)$ in order.
+
+\begin{lemma}\label{native}
+For a changed expansion of index $v$, a certificate between its
+ancestry diagrams is primitive recursive in the array and $v$. In
+the nonterminal case it uses exactly $v+1$ requests with upper list
+$U$, all at $aR_rb$.
+\end{lemma}
+\begin{proof}
+At each request use as lower list $G$ followed by all earlier images.
+Keep $G$ and all $v+1$ image blocks, with $a$ as terminal bound.
+For the ancestry verification use the finite expansion assembly of
+\cite[\texttt{ExpansionReflectionInput}]{bm}. Its state at index $i$
+represents $G$, then $i$ image blocks, then the original $U$. The
+initial state is the restricted source. Its \texttt{reflectionInput}
+has exactly our pivot and lists: \texttt{lastCopy\_eq} identifies the
+pivot with the original $a$. In the relation of derivable facts, the
+fresh images with the prefix, inside and boundary rules form a witness
+to every field of that reflection input. Instantiate
+\texttt{successorRepresentation} with these very images. Its
+good-column, earlier-copy, current-copy and last-copy equations retain
+$G$ and earlier images, insert the new images, and keep original $U$
+last. Induction gives the stated invariant. The restriction used in
+\texttt{boundedExpansionRepresentation} takes the prefix of the
+$(v+1)$st state ending just before the original $U$, and verifies the
+target ancestry, including after zero-row trimming. This is why the
+extra request at $v=0$ is valid. For a terminal deletion restrict to
+the columns before $b$ with bound $b$. All parent scans and list
+constructions are primitive recursive. For explicit proof lines,
+saturate the finite facts for the listed requests, storing the first
+derivation of each fact. This argument imports the BM4 ancestry
+assembly, and imposes no search for unbounded certificates.
+\end{proof}
+
+\begin{corollary}\label{time}
+Suppose there are a fixed seed and a fixed $c$ such that for every
+input $n$ and every time $t$ when a given machine is still running,
+there exists a history of $t$ changed native expansions from the
+seed. Require only that its $j$th expansion index be at most
+$B(n+c+j)$ for $j<t$. The witnesses may depend on $t$.
+Then, under the fixed-height well-foundedness assumption, that machine
+is total and its numerical function belongs to $\mathcal F_h^L$
+for the seed height $h$.
+\end{corollary}
+\begin{proof}
+Include the seed diagram as the initial digit. Its height bounds
+all the later heights. Put $z=n+c+j$ and $M=B(z)$. Bound the codes
+of the first $j+1$ arrays by primitive recursion: start with the
+fixed seed code, and at each stage take the maximum of the previous
+bound and the expansion codes for all valid input codes under the
+bound and all indices $\le M$. Equivalently use a total primitive
+recursive implementation of raw expansion on all list codes. This
+recursion has primitive recursive cost as a \emph{bound function}
+of $(j,M)$, regardless of how large its values are. Applying
+Lemma~\ref{native} and coding the target and certificate likewise
+gives a primitive recursive majorant in $(z,M)$ for the digit.
+Hence one further input shift makes every digit admissible, including
+exceptional small values. If the machine is live at time $t$, the
+controlled height-$h$ tree contains a word of length $t+1$. Its
+first empty layer bounds the halting time. Bounded simulation returns
+the machine's output.
+\end{proof}
+In particular the controlled native \emph{length} searches have
+$L_h^{\rm nat}(m)\le L_h(m+c')$ up to a harmless additive constant
+for initial-root conventions. Here the native root is the fixed
+height-$h$ seed and each native digit is an index for a changed
+expansion bounded by $B(m+j)$. The same translation applies to every
+word of the native tree. Even if several indices give the same target,
+the native search for lengths or node counts still tries at most
+$B(m+j)+1$ digits at depth $j$. For fixed shifts $m=n+c$ and all
+large $n$, its depth is at most $Q_h(2n)+O(1)$. A sharper count with
+these conventions is immediate: a native word of length $d$ lifts
+to a diagram word of length $d+1$, so $d+1\le Q_h(2n)$ whenever
+$n+c+c'\le2n$. Thus all branching bounds are at most $B(s)$ for
+$s=2n+Q_h(2n)+2$. The total node count is bounded by
+$(B(s)+2)^{s+1}$. The preceding primitive recursive expansion
+majorant bounds the work per edge in $(s,B(s))$. The runtime of
+either native search and any fixed primitive recursive postprocessing
+is therefore below $B(s+1)$ eventually. The proof of
+Theorem~\ref{growth} puts these native clock functions in
+$\mathcal F_{h+1}^L\cap\mathcal F_{h+1}^Q$ for $h\ge1$.
+
+Only finite histories of the indicated lengths are needed. A single
+computable choice of history, compatibility between different $t$,
+and a program for the order embedding are unnecessary for the
+extensional conclusion. The source theorem \texttt{advanceRun}
+gives a strict matrix decrease along a chosen answer at each
+extension, and \texttt{rankFromEntry} minimizes over reachable labels.
+Neither signature bounds the indices of the elementary native expansions
+in terms of input and elapsed play. Corollary~\ref{time} does not
+establish such a bound for an arbitrary $\Z$ proof. Consequently the
+strict hierarchy theorem leaves open whether these combinatorial
+clocks exhaust the $\Z$-provably total functions.
+
+\paragraph{An obstruction to reading the bound from the evaluator.}
+There is one explicit choice where unrestricted oracle evaluation would
+already fail. In \texttt{IntrinsicDescriptorHeap.fullSupply} the name
+with address $i$ is the singleton $\{i\}$. In
+\texttt{IntrinsicStoredAllocation.earlierBound}, one parameter $Y$
+requires a number $u$ satisfying
+\[
+                   \forall j\;(Y=\{j+1\}\ \Longrightarrow\ j<u).
+\]
+No continuous functional on Cantor space supplies such a $u$ for
+all $Y$. At the empty set it would give a fixed $u$ on a neighborhood
+specified by finitely many zero bits. Choose $j\ge u$ with $j+1$
+outside that finite set. The singleton $\{j+1\}$ belongs to the
+same neighborhood, a contradiction. Hence mere oracle access to the
+real parameters cannot implement this part of \texttt{sourceWidth}.
+With a finite list of named parameters carrying their singleton
+addresses, however, one plus the maximum of the addresses is a
+primitive recursive choice. The distinguished external address zero
+also causes no difficulty. The source signature has no set-valued
+function symbols, so evaluation of a set term in such an assignment
+just looks up a variable. An extension of this observation to the
+whole compiled proof would have to supply the witnesses used at
+fresh declarations and preserve these addresses through stored calls
+and quantified continuations. The unrestricted discontinuity argument
+alone says nothing about which assignments a closed proof reaches.
+
+The accompanying executable checks 24 branching certificates with
+empty, repeated and unequal successors, nested requests, marked prefixes
+and three heights. It also computes numeric BM4 children independently
+of the certificate builder and checks 1,016 expansions from generated
+arrays at four seed heights, including 484 multi-column block copies
+and 144 terminal deletions. The stated growth results are paper proofs.
+\begin{thebibliography}{4}
+\bibitem{rows} \emph{An adjacent-row lower bound for finite copy diagrams},
+companion project note, December 2026.
+\bibitem{bm} A.~P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision
+\texttt{fd800ec}}. See \texttt{Foundation/BMS/ExpansionReflectionInput},
+\texttt{Converse/ExpansionCertificate} and \texttt{IntrinsicSourceRanking}.
+\bibitem{one} \emph{The rank of the one-row copy relation},
+companion project note, December 2026, Theorems 2.2 and 3.1.
+\bibitem{hardy} A.~Weiermann,
+\href{https://cage.ugent.be/~weierman/bsl.pdf}{\emph{Classifying the
+provably total functions of PA}}, in particular Corollary 2 and the
+proof of Theorem 3.
+\end{thebibliography}
+\end{document}

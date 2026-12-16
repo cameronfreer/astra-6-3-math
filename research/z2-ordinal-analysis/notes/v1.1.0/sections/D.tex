@@ -1,0 +1,582 @@
+\section{A finite obstruction to consistency}\label{calibration}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\pv}{\operatorname{Prov}}
+\newcommand{\Obst}{\mathsf{Obst}}
+
+Which termination assertion is needed for consistency alone?
+In this appendix $T$ denotes $\Z$, or $P_n$ for a fixed $n\ge1$.
+We give a single bit $H(i,t)$ in each case. Its two arguments are a
+size and a time. We consider three assertions.
+\begin{enumerate}
+\item $K$ excludes finite equational derivations of the identity
+$H(\bar i,t)=0$ in the variable $t$, for any $i\ge1$.
+\item $U$ asserts $\forall i\ge1\,\exists t\,H(i,t)=1$.
+\item $A$ asserts the absence of infinite plays with arbitrary
+choices of digits, in the corresponding range of initial positions.
+\end{enumerate}
+We will have $K$ equivalent to consistency, $U$ equivalent to totality
+reflection and $A$ equivalent to tree reflection. Both increases
+are strict under the consistency hypotheses given below. In
+particular, a proof that all the indicated runs stop has paid for
+more than consistency.
+
+\subsection{Starting with one fixed budget}
+
+Use the bit which is one just when the following displayed test holds.
+\begin{equation}\label{unitbits}
+\begin{array}{c|c|c}
+T & H(i,t)=1 & A\\
+\hline
+\Z & E(i,1,t) & \forall h\ge1\, A_h\\
+P_n & E_{n+1,i}(0,t) & \forall m\ge1\, A_{n+1,m}
+\end{array}
+\end{equation}
+Take $H(0,t)=1$ and keep an empty position empty. In the first
+line the initial width is two. In the second the height bound is
+$n+1$ and the initial width is $i$. The canonical rule, the tests
+on numbers and the encoding of the finite loop in the recursion
+alphabet of Appendix~\ref{qfti} are fixed. In particular computing
+the bit never requires finding a stopping time.
+
+\begin{lemma}[Trading height or width for time]\label{trade}
+Uniformly on numbers, $\PRA$ proves
+\begin{align}
+ E(h+k,b,t) &\ \longrightarrow\
+   k<t\ \land\ E(h,b+k,t-k) &&(h,b\ge1),\label{htrade}\\
+ E_{h,m+k}(b,t) &\ \longrightarrow\
+   k<t\ \land\ E_{h,m}(b+k,t-k) &&(m\ge1,\ b,h\ge0).\label{mtrade}
+\end{align}
+On either line one may decrease the new budget or increase the
+new time bound.
+\end{lemma}
+\begin{proof}
+For \eqref{htrade} use a comparison play with $k$ digits equal
+to one, starting at $S_{h+k}$. These moves are legal at the
+successive budgets and leave $S_h$. For \eqref{mtrade} take
+$k$ deletions, using digit zero. This leaves $K_m^h$.
+The comparison plays still have a vertex. Continue with the
+smaller budget's greedy moves. A play of length $t$ ending
+nonempty would admit another deletion, contrary to the finite
+comparison in Section~\ref{digits}. This also excludes $t\le k$
+by taking just the required initial part. Thus the remaining
+time suffices. All comparisons are on supplied or bounded
+finite plays. The initial ones in \eqref{htrade} are on the
+comparison play. In general they are not the first $k$ greedy
+digits.
+\end{proof}
+
+\begin{corollary}\label{unit-reflection}
+With the proof checks of $T$ one has
+\begin{align*}
+ \PRA&\vdash U\ \longleftrightarrow\
+       \forall p,a\,(\Prf_T(p,\Tot(a))\to\Tot(a)),\\
+ \A&\vdash A\ \longleftrightarrow\
+       \forall p,e\,(\Prf_T(p,W_e)\to W_e).
+\end{align*}
+For $\Z$, every fixed positive initial budget gives the same
+first equivalence. For $P_n$ this holds at every fixed budget,
+including zero.
+\end{corollary}
+\begin{proof}
+To obtain $E(h,x,t)$ use $k=x$ and $E(h+x,b,t)$ with $b\ge1$.
+For $E_{h,m}(x,t)$ use $E_{h,m+x}(b,t)$ with any $b$.
+In the opposite direction simply specialize the budget.
+Apply Corollary~\ref{reflect} and Theorem~\ref{fragreflection}
+with its first-move comparisons. In contrast, $E(h,0,2)$
+holds for every $h\ge1$ by two deletions. Thus zero would
+give a trivial principle in the first line of \eqref{unitbits}.
+\end{proof}
+
+\subsection{A calculus of numerical identities}\label{algebra}
+
+A term uses variables and the finite primitive recursive definition
+trees of Appendix~\ref{qfti}. Write $1=S0$. Let $C(0,u,v)=u$ and
+$C(Sx,u,v)=v$. Use the equality test $e(x,y)$, zero for equality
+and one for inequality. For example take the sign of the sum
+of the two truncated differences. Write $\mathcal Q$ for the
+following calculus. Its lines are equations with free variables.
+\begin{enumerate}
+\item Use the defining equations, reflexivity, symmetry,
+transitivity, congruence and simultaneous substitution of terms.
+Include the following fixed identities for the tests:
+\[
+\begin{gathered}
+ e(x,x)=0,\qquad C(e(x,y),x,y)=y,\\
+ e(Sx,Sy)=e(x,y),\qquad e(0,Sx)=e(Sx,0)=1 .
+\end{gathered}
+\]
+\item For terms $u,v$ in $x,\vec z$ and a term $F$ in
+$x,y,\vec z$, use uniqueness for recursion. From
+\[
+ \begin{split}
+ u(0)&=v(0),\\
+ u(Sx)&=F(x,u(x)),\qquad v(Sx)=F(x,v(x))
+ \end{split}
+\]
+infer $u(x)=v(x)$. The common parameters $\vec z$ have been
+suppressed. The slot $y$ is fresh for $u,v$. No other free
+variables are allowed in $F$.
+\end{enumerate}
+These rules concern numerical functions only. The fixed identities
+for $e$ follow in elementary arithmetic since $x\mathbin{\dot-}y$
+is zero exactly when $x\le y$ and successor on both arguments
+leaves the difference unchanged. For example, iterating predecessor
+$y$ times on $x$ gives the difference. A further predecessor
+changes a positive value by one and leaves zero fixed. Induction
+gives these two assertions and hence the displayed identities.
+They may equivalently be given their own fixed arithmetic proofs
+when interpreting the rules.
+
+A certificate contains the list of definitions with arities, the
+list of equations, prior line numbers and the substitution data,
+including the slots for the last rule. Abbreviated definitions are
+acyclic and can be expanded by a finite scan in dependency order.
+The checker compares the resulting terms literally, after the
+indicated substitutions. Thus the following is a primitive recursive
+predicate:
+\[
+ \Obst(i,q)\quad\Longleftrightarrow\quad
+ i\ge1\ \land\ q\text{ is a }\mathcal Q\text{ derivation ending in }
+                 H(\bar i,t)=0 .
+\]
+The last $t$ is a specified free variable, not a numeral chosen
+by the certificate. In particular $K$ is the $\Pi^0_1$ sentence
+$\forall i,q\,\neg\Obst(i,q)$. This definition of $K$ mentions
+no derivability in $T$.
+
+\begin{lemma}\label{q-reduction}
+If first-order $\PRA$ proves the universal closure of an
+equation, the equation has a $\mathcal Q$ derivation. For this
+lemma the first-order axioms are the recursion equations, the
+zero and successor axioms, and quantifier-free number induction.
+The proof translation is primitive recursive, with its check
+provable in $\PRA$. This holds also with an extra universally
+closed equation on both sides.
+\end{lemma}
+\begin{proof}
+First use open arithmetic, with propositional logic, equality,
+the numerical axioms, substitution and the induction rule on
+open formulas. Cases on a variable are available in $\mathcal Q$:
+from agreement of two terms at zero and at $Sx$ obtain agreement
+everywhere by taking $F(x,y)=u(Sx)$ in the uniqueness rule.
+
+Encode truth by zero, falsity by $1$, atomic equality by $e$
+and implication by $C(a,b,0)$ on the two truth codes $a,b$.
+These suffice for classical logic. Here a positive truth code
+represents a false proposition. A propositional tautology gives
+the identity with zero by cases on variables for the propositional
+letters, followed by term substitution. Modus ponens uses the
+equation at zero for $C$. The axioms for successor are among
+the fixed test calculations. For equality replacement use
+\[
+ C(c,V(x),w)=C(c,V(C(c,x,y)),w),
+\]
+proved by cases on $c$, then put $c=e(x,y)$. In a context
+guarded by $e(x,y)$ one can therefore replace any selected
+occurrences of $x$ by $y$. This gives the truth identity for
+the replacement axiom, first with variable slots and then
+with terms inserted.
+
+For induction let $p(x)$ be the truth code. From
+$p(0)=0$ and $C(p(x),p(Sx),0)=0$ derive $p(x)=0$
+by comparing $p$ with the constant zero, using
+\[
+                         F(x,y)=C(y,0,p(Sx)).
+\]
+Indeed $C(c,C(c,u,0),u)=u$ by cases on $c$. Substituting the
+step identity gives the required recursion for $p$. This proves
+the translation of open arithmetic. At an equational conclusion
+$e(u,v)=0$ implies $u=v$ by the selector equation.
+
+We include the passage from first-order proofs since open
+induction as a rule cannot simply be substituted for a quantified
+induction axiom. For each open $P(i)$ with parameters, open
+arithmetic proves
+\begin{equation}\label{firstfailure}
+ P(0)\land\neg P(t)\ \longrightarrow\
+                P(g(t))\land\neg P(Sg(t))
+\end{equation}
+for a primitive recursive $g$ depending on $P$. Take $g(0)=0$.
+Put $g(St)=t$ if $P(t)$, and $g(St)=g(t)$ otherwise. This
+is a primitive recursion since the truth test of an open
+formula is given by composition of the displayed terms.
+In open arithmetic the alternative
+$x=0\lor x=S(\operatorname{pred}(x))$ follows by open induction,
+using the predecessor equation at successors. Thus both cases
+of $C$ are available even when its argument is a compound term. Its defining cases are verified
+in open arithmetic by walking the formula. For atomic equality
+the truncated differences give the test, or use the selector
+equation and $e(x,x)=0$. The displayed test equations may be included as
+open axioms. Each is either a defining equation, a fixed
+identity of $\mathcal Q$, or follows by the cases already
+proved there. The induction for \eqref{firstfailure} uses
+the displayed open formula. In the step, $P(t)$ gives the new
+pair of adjacent values and $\neg P(t)$ retains the previous
+pair.
+
+Here is a syntactic passage from first-order proofs. Use the
+number part of the logical rules \eqref{logic}, with the cumulative
+convention of Section~\ref{finorm} and finite sets of signed
+occurrences. An initial sequent contains an open sequent whose
+disjunction (negating the antecedents) has a supplied open proof.
+Allow arbitrary cuts. Adding side formulas and substituting terms
+are admissible without increasing logical height. Freshen the
+eigenvariables and use open substitution on leaf certificates.
+An extra open axiom in this argument is allowed with all its
+term instances.
+
+Translate a first-order derivation into these rules. Identity
+expands to atomic identities by induction on the formula, applying
+the right rule at a fresh variable and the left rule at that same
+variable. For equality replacement derive the sequent transporting
+the principal formula under the equation. At atoms this is open.
+At a negative universal apply its right rule, instantiate the
+opposite occurrence at the fresh variable and use the smaller
+transports in the opposite direction. Cut with the transport
+sequent. The zero, successor and defining axioms are open.
+Prove the induction axiom from \eqref{firstfailure}. Assuming
+the base and the universal step, instantiate the step at $g(t)$
+to refute $\neg P(t)$, then generalize on $t$. The open leaf
+needed here is \eqref{firstfailure} with the indicated
+parameters. Take universal closures of axioms by the logical
+rules. Weakening into the premises gives the cumulative convention.
+Specialize the final universal closure at fresh variables by
+logic and cut, so the end sequent is open.
+
+We give the cut calculation because a bound on the resulting
+syntax is useful. Give a quantifier-free formula weight zero
+and a formula containing a quantifier weight its logical depth.
+Term substitution preserves the weight. Given proofs of
+$\Gamma,+A$ and $\Delta,-A$ with all cut weights less than
+$d$, where $A$ has weight $d>0$, make a proof of
+$\Gamma,\Delta$ with the same strict bound. Recurse on the
+sum of the two heights. If a removed sign already belongs to
+its own side context, weaken that proof. At a leaf the open
+certificate cannot need the removed sign. If a last rule
+on either side is not principal on the indicated sign, pass the
+operation to each premise on that side and restore the rule
+over the enlarged context. This includes a last cut of
+weight less than $d$. Retain in the premise context every
+formula added by the rule even when it coincides with the sign
+being removed. Take each eigenvariable fresh for the entire
+other derivation.
+
+In the principal case write $A=\nt z(B_1,\ldots,B_j)$.
+The positive rule has a premise with all $-B_i(w)$ added,
+where $w$ is fresh. The negative rule adds $+B_i(v)$ in its
+$i$th premise. The two principal signs are retained in these
+premises. Apply the operation recursively to the positive
+premise and the original negative derivation, and to the
+original positive derivation and each negative premise.
+With common context $\Gamma,\Delta$ the results have,
+respectively, all $-B_i(w)$ and each separate $+B_i(v)$.
+Now substitute $v$ for $w$ in the first result, and cut
+successively on $B_i(v)$, weakening to common contexts.
+Repeated components may be contracted. If there is no binder,
+omit the substitution. All new cuts have weight less than $d$.
+In particular no recursive call is made on a result of the
+substitution or on a proof just obtained by a new cut.
+
+For each weight in descending order process the proof from
+the leaves to the end. When the children have been processed,
+use this operation at a cut of the current weight. What remains
+has only open cuts. Read upwards from the open end sequent.
+Every premise is open, since the retained principal formulas
+are open and the cuts are open. The remaining proof gives an
+open proof of the end disjunction by propositional logic.
+Use the translation above to obtain the equation in $\mathcal Q$.
+
+All these operations are primitive recursive. For one application
+of the two-proof operation, store the calls to depth at most the
+sum of the input heights, with at most three children per call.
+Renaming does not change this bound. Fill the results backwards,
+checking contexts and the cut bound at each return. Substitution
+and weakening here are ordinary traversals of proofs already
+constructed. A pass makes one traversal of its input tree, and
+the number of passes is bounded by the original maximum weight.
+For the open translation, enumerate all truth cases of the
+finitely many formula letters of a propositional inference.
+Induction on each loop verifies the local proof checks and the
+recorded end formulas. As in Lemma~\ref{template} these are
+quantifier-free inductions on the tables of codes. In particular
+$\PRA$ verifies the translation. It also works in the presence
+of an additional universally closed equation, admitting the
+corresponding free equation in $\mathcal Q$.
+\end{proof}
+
+\subsection{Counterexamples in both directions}
+
+Fix an arithmetical contradiction $\bot$, say $0=S0$. Conversion
+to and from the empty end sequent is by fixed logical and
+arithmetic inferences. Write $\Con(T)=\forall p\,\neg\Prf_T(p,\bot)$.
+
+\begin{theorem}\label{finite-consistency}
+There are primitive recursive functions $i(p),q(p),r(i,q)$
+such that $\PRA$ proves both implications
+\begin{align*}
+ \Prf_T(p,\bot)&\ \longrightarrow\ \Obst(i(p),q(p)),\\
+ \Obst(i,q)&\ \longrightarrow\ \Prf_T(r(i,q),\bot).
+\end{align*}
+In particular $\PRA\vdash K\leftrightarrow\Con(T)$.
+For $P_n$ the functions are asserted for each fixed $n\ge1$.
+\end{theorem}
+\begin{proof}
+Let $\ell$ be the index of a fixed program looping at its
+initial instruction. Its liveness at input zero for every time
+is verified by induction on time. From a putative proof $p$ of
+$\bot$, append explosion to obtain a derivation $p'$ of
+$\Tot(\bar\ell)$. For $\Z$ take
+\[
+          i(p)=s_0(p',\ell)+c_0(p',\ell).
+\]
+Theorem~\ref{numerical} at input zero and \eqref{htrade}
+show in $\PRA$ that under the proof check $i(p)\ge1$ and
+$H(i(p),t)=0$ for every $t$. For $P_n$ take
+$i(p)=m+c$, with $m,c$ extracted from $p',\ell$ by
+Theorem~\ref{widththm}. Apply \eqref{mtrade} with budget
+zero. In both cases give the size function a positive default
+on invalid inputs.
+
+Let $b(p)$ be zero on a successful contradiction check and one
+otherwise. We have a proof in $\PRA$ of the universal closure
+of the single equation
+\begin{equation}\label{fixed-obstruction}
+                C(b(p),H(i(p),t),0)=0.
+\end{equation}
+Apply Lemma~\ref{q-reduction} once. In the resulting $\mathcal Q$
+derivation substitute the numeral $\bar p$, leaving $t$ free.
+The evaluations of $b$ and $i$ on numerals have primitive
+recursive printers for equational derivations. At composition
+paste the argument computations into the outer one. At
+recursion carry the current numeral and its equation through
+the prescribed number of steps. For each fixed definition
+these loops and their equation checks are verified in $\PRA$
+by induction on the loop counters. Thus when $b(p)=0$ the
+selector equation yields a derivation of
+$H(\overline{i(p)},t)=0$. No value of a variable primitive
+recursive definition was computed by this printer.
+
+In the other direction translate an arbitrary $\mathcal Q$
+certificate into $T$ with the free variables universally
+closed. Use Lemma~\ref{qi-cert} for all the supplied definitions.
+The fixed test identities have the elementary arithmetic
+proofs above. Congruence and substitution use the unique
+values of the term graphs as in Appendix~\ref{qfti}.
+For the recursion rule print induction on the equation
+$u(x)=v(x)$ in graph notation. Equal values at $x$ give
+the same next value by functionality of the graph for $F$.
+Only arithmetic induction is used, so this template also
+works in $P_n$. The proof table keeps a checked derivation
+of the expanded universal closure for each earlier equation.
+Checking freshness, reading the earlier entries, applying
+the templates and renumbering premises are primitive
+recursive. The invariant on this finite table is a Boolean
+test and is proved by quantifier-free induction, as in
+Lemma~\ref{template} and the proof of Theorem~\ref{qi-main}.
+
+For the given $i\ge1$, print in $T$ a proof of
+$\exists t\,H(\bar i,t)=1$. For $\Z$ use Theorem~\ref{prints}
+on the clock index at height $i$ and specialize to input
+one. For $P_n$ use Lemma~\ref{fragprint} at width $i$ and
+specialize to input zero. The fixed trace verification and
+the fixed bit definition identify the two tests. Cut this
+proof against the translated universal equation and use
+$0\ne1$. All proof checks are uniform in $i,q$. These are
+the required functions, with defaults on failed checks.
+\end{proof}
+
+The second implication combines two proofs inside $T$. It does
+not use the inference from consistency to soundness for a
+class of sentences. The first implication turns an arbitrary
+contradictory proof into an identity in a language fixed
+without any symbol for the target proof predicate. Auxiliary
+definitions in a certificate can of course describe proof
+checks. The equivalence alone cannot justify accepting $K$.
+
+\subsection{How much stronger is termination?}
+
+There is a useful form of the separation which allows arbitrary
+additional sentences of the indicated complexities. In $\Con(T+R)$
+the sentence $R$ is a single added axiom.
+
+\begin{theorem}\label{separation-cost}
+For each fixed numerical $\Pi^0_1$ sentence $R$, and for each fixed
+arithmetical sentence $B$, respectively,
+\begin{align}
+ \PRA&\vdash U\land R\ \longrightarrow\ \Con(T+R),
+                                                     \label{uplus}\\
+ \A&\vdash A\land B\ \longrightarrow\ \Con(T+B).
+                                                     \label{aplus}
+\end{align}
+Consequently $U$ implies $K$ and $\Con(T+\Con(T))$ over $\PRA$,
+and $A$ implies $U$ and $\Con(T+U)$ over $\A$.
+If $T+\Con(T)$ is consistent it does not prove $U$.
+If $T+U$ is consistent it does not prove $A$.
+\end{theorem}
+\begin{proof}
+A contradiction proof with one additional closed axiom gives
+a $T$ proof of its negation. Carry the axiom on the left,
+weakening at old leaves and using identity at the new leaves,
+then introduce negation. The side formula has no free variables
+and the proof-code transformation has a bounded check.
+
+Write $R=\forall z\,D(z)$ with primitive recursive $D$.
+Use a fixed program which on every input searches for a $z$
+violating $D$. In $T$, $\neg R$ implies totality of this program,
+by the finite trace construction of Section~\ref{sources}.
+From a contradiction code for $T+R$ one therefore gets a checked
+$T$ proof of that totality. By Corollary~\ref{unit-reflection},
+$U$ yields actual termination at input zero. Its trace gives
+a counterexample to $R$ in $\PRA$. This proves \eqref{uplus}.
+
+For \eqref{aplus} use the tree conversion of
+Section~\ref{logicend} on the fixed assertion $\neg B$.
+It supplies a fixed index $e$ and an $\A$ proof of
+$\neg B\leftrightarrow W_e$. The contradiction code for
+$T+B$ now gives a $T$ proof of $W_e$. By the other line of
+Corollary~\ref{unit-reflection}, $A$ yields $W_e$, contrary
+to $B$. For $B=U$ the tree can simply request a successful
+time for size $j+1$ at coordinate $j$, with the fixed
+computation certificates. When all such times exist one
+can take the least successful ones by arithmetical
+comprehension.
+
+Take $R$ true by logic to get $\Con(T)$ and apply
+Theorem~\ref{finite-consistency}. Now put $R=\Con(T)$
+in \eqref{uplus}. An endless greedy play would already be
+a path in the corresponding tree, so $A$ implies $U$ over
+$\A$. Put $B=U$ in \eqref{aplus}.
+
+For completeness we recall the syntactic obstruction to
+reversing these implications. For either finite extension
+$S$ of $T$ in question write $\pv_S(F)$ for existence of a
+checked derivation of $F$. In $S$ this predicate preserves
+modus ponens by the operation of pasting two proofs. Every
+theorem of $S$ has its provability provable in $S$, by the
+check on its fixed proof code. Also
+\[
+          S\vdash \pv_S(F)\to\pv_S(\pv_S(F)).
+\]
+Indeed, from a proof code print the numeral calculation of
+its successful check and introduce an existential quantifier.
+Correctness of this syntactic operation is proved in arithmetic
+by the fixed-definition calculation of Appendix~\ref{qfti}.
+These facts apply to the expanded arithmetic formulas for the
+proof predicates as well.
+
+If $d(x)$ is the primitive recursive function substituting the
+numeral for $x$ into the distinguished slot of the formula with
+code $x$, apply this substitution to the formula saying that
+no proof has conclusion $d(x)$. The resulting sentence $G$
+satisfies $S\vdash G\leftrightarrow\neg\pv_S(G)$, using just
+the fixed numeral computation. Provability of the forward
+implication, combined with the preceding facts, gives
+$S\vdash\pv_S(G)\to\pv_S(\bot)$. Hence $S$ proves
+$\Con(S)\to G$. A proof of $\Con(S)$ would give proofs
+of both $\pv_S(G)$ and its negation. This is impossible for
+consistent $S$. Apply this argument to $T+\Con(T)$ and
+$T+U$, using \eqref{uplus} and \eqref{aplus}, respectively.
+\end{proof}
+
+In fact, if $T+U$ is consistent, no set of $\Pi^0_1$ sentences
+provable there can replace $U$ over $T$. Otherwise only finitely
+many would be used to prove $U$. For their conjunction $R$,
+the theories $T+R$ and $T+U$ would prove one another's axioms.
+Then \eqref{uplus} would give $T+R$ a proof of its own
+consistency. With $T+A$ consistent the same argument using
+\eqref{aplus} excludes even a set of arithmetical sentences
+provable there as a replacement for $A$ over $T$.
+
+In particular an increase in the strength of the target has a
+cost. Suppose a proposed further analysis uses the same
+numerical premise $U$ and establishes over $\PRA$ that it
+implies consistency of an effectively axiomatized theory $S$
+extending $T$, proving $U$ and satisfying the preceding
+derivability conditions. Such an $S$ cannot be consistent. The same obstruction
+applies over $\A$ with $A$ in place of $U$. A general method
+of reduction may persist through a change in theory, but its
+termination premise cannot be kept fixed through arbitrary
+reflection steps.
+
+\subsection{Adding one identity}
+
+What happens if the equational calculus may use one extra true
+identity? The choice of identity matters. There is a uniform
+description of the increase from $K$ to $U$.
+
+Fix a primitive recursive term $d(z,u)$ and put
+$R_z=\forall u\,(d(\bar z,u)=0)$ when used as a new axiom
+with index $z$. In formulas quantifying over $z$ write $R_z$
+for the same condition at the variable $z$. Let $K_d(z)$
+exclude the same certificates as $K$, now allowing also the
+equation $d(\bar z,u)=0$ in $\mathcal Q$, with $u$ free.
+There is no test for truth of the new equation in checking a
+certificate. The parameter $z$ may code a tuple.
+
+\begin{theorem}\label{price-identity}
+For each fixed $d$,
+\[
+       \PRA\vdash\forall z\,
+           \big(K_d(z)\longleftrightarrow\Con(T+R_z)\big).
+\]
+The two transformations of counterexamples are primitive
+recursive with their checks uniform in $z$. In particular take
+$d(\langle a,n\rangle,u)=0$ to test that machine $a$ on
+input $n$ is still live at time $u$. Then
+\begin{align*}
+ \PRA&\vdash U \longleftrightarrow
+                     \forall z\,(R_z\to K_d(z)),\\
+ \A&\vdash A \longleftrightarrow
+                     \forall e\,(\neg W_e\to\Con(T+\neg W_e)).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Given a certificate, the reverse construction of
+Theorem~\ref{finite-consistency} uses the new axiom and
+universal instantiation at each extra line. In the forward
+direction let $b(z,p)$ be zero on a contradiction proof for
+$T+R_z$ and one otherwise. Make the proof of totality of
+the search for a violation of $R_z$ as in \eqref{uplus}.
+Use a program with a prefix loading $z$ and a fixed loop
+testing $u=0,1,\ldots$ until it finds a nonzero value.
+The prefix, the last test on a halting trace, and the proof
+that a first success gives a trace are handled exactly as in
+\eqref{qi-search}. In particular, the proof-code conversion
+is uniform in $z$. From a trace of length $t$ at input zero
+read the successful $u$ as $g(z,t)$, with a default when the
+trace is absent. This is a bounded simulation.
+
+Take $i(z,p)$ from the numerical bound on the resulting proof
+as in Theorem~\ref{finite-consistency}, again with positive
+default. If $b(z,p)=0$ and $H(i(z,p),t)=1$, the machine has
+halted by time $t$. Hence $d(z,g(z,t))\ne0$. Thus already
+without an extra axiom $\PRA$ proves the identity
+\[
+ C\big(b(z,p),C(d(z,g(z,t)),H(i(z,p),t),0),0\big)=0.
+\]
+Apply Lemma~\ref{q-reduction}. Specialize $z,p$ to numerals,
+perform the fixed numeral computations, and use the new
+identity at $g(\bar z,t)$. This produces the required
+certificate with $t$ still free. In particular no use of
+substitution has varied the fixed parameter of an extra axiom.
+
+For the liveness test, $U$ rules out every contradiction
+proof for $T+R_z$ when $R_z$ holds, by the uniform search
+argument. Conversely if $T$ proves totality of $a$ and
+$R_{\langle a,n\rangle}$ holds, the proof and that axiom
+give a contradiction by specialization to $n$. Apply
+Corollary~\ref{unit-reflection}. For the last line, a
+contradiction proof with the extra axiom $\neg W_e$ gives
+a $T$ proof of $W_e$ by moving the axiom to the left and
+using classical logic. Conversely such a proof contradicts
+the extra axiom. Both operations are syntactic uniformly in
+$e$. Apply the tree equivalence of the same corollary.
+\end{proof}
+
+The first equivalence involving $U$ now speaks only of
+numerical identities, finite computations and the copying
+rule. It quantifies over correct nonhalting assertions for
+one fixed simulation. There is no general truth predicate
+for a variable vocabulary. Requiring exclusion after
+\emph{arbitrary} extra identities would be false, since
+$1=0$ makes every equation derivable by the two cases of $C$.

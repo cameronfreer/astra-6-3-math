@@ -1,0 +1,367 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PT}{\operatorname{PT}}
+\newcommand{\PR}{\operatorname{PR}}
+\newcommand{\G}{\mathcal G}
+\title{A diagonal Bashicu clock and the functions of comprehension fragments}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+Start with the two-column seed of height $k$ and apply Bashicu
+expansions with indices $2,3,4,\ldots$ until the array is empty.
+The resulting unary function eventually strictly dominates every
+function provably total in full second-order arithmetic. We derive
+this from a finite calculation: each additional seed row doubles
+the budget available for a run at the preceding height. A purported
+Hilbert proof of falsity gives a height from which the fixed linear
+run would continue indefinitely. The finite correctness argument
+still uses the semantic proof compiler. We also give two recursive
+assignments placing the provably total functions of the projective
+comprehension fragments and the fixed-height matrix clock classes
+cofinally among one another by strict inclusion.
+\end{abstract}
+\maketitle
+
+\section{Exchanging rows for time}
+Use normalized BM4 expansion as in \cite{bm}. Write $A[v]$ for
+the expansion at digit $v$, and $s_h=(0^h,1^h)$ for the seed.
+A linear play from $(A,x)$ is a finite sequence of expansions
+from nonempty positions with $j$th digit at most $x+j$, numbering
+from zero. The greedy play takes $x+j$ each time. Write $T_h(x)$
+for the first time the greedy array from $(s_h,x)$ is empty and put
+\[
+                         \Delta(k)=T_k(2).
+\]
+Computability of the partial run needs only the local rules. Its
+totality in the standard model uses well-foundedness of the native
+expansion \cite{bm}. For instance $\Delta(0)=2$ and $\Delta(1)=4$.
+
+\begin{theorem}\label{budget}
+Suppose $x\ge1$. Every linear play of length $t$ from
+$(s_h,2^r x)$ extends at its beginning to a linear play from
+$(s_{h+r},x)$ of length $(2^r x-x)+t$. In particular
+\[
+               T_{h+r}(x)\ \ge\ (2^r x-x)+T_h(2^r x).
+\]
+Over primitive recursive arithmetic, totality of $\Delta$ is
+equivalent to totality of $(h,x)\mapsto T_h(x)$ for the literal
+greedy programs.
+\end{theorem}
+\begin{proof}
+Expand $s_{h+1}$ at $x$. Its $x+1$ columns, after normalization,
+are the constant columns with entries $0,\ldots,x$ in $h$ rows.
+Remove the last $x-1$ columns by zero expansions. In exactly $x$
+moves one arrives at $s_h$ with budget $2x$, also for $h=0$.
+Iteration proves the play assertion. The greedy length bounds
+the length of every linear play with the same starting position
+and budget \cite[Sec.~2]{greedy}. This gives the inequality.
+
+For the equivalence, suppose a finite trace witnesses $\Delta(h+r)=u$,
+where $2^{r+1}\ge x$. Any linear play of length $t$ from $(s_h,x)$
+also fits initial budget $2^{r+1}$. The first assertion and the greedy
+bound give $t\le u$. If the smaller greedy run had no empty array
+through time $u$, its first $u+1$ moves would contradict this bound.
+Hence simulation through $u$ finds an empty array. One may take
+$r=x$. The converse specializes $x$ to two.
+
+Here are details of the proof base in this equivalence. Code finite
+traces by lists and check liveness, digits and array equality at
+their displayed positions. The prefix comparison for greedy runs
+starts with the two current arrays equal. If the smaller array
+is a proper prefix, one greedy move preserves that prefix while
+the smaller play waits. This follows since every expansion retains
+the prefix through the penultimate column. If the arrays agree, use
+the next smaller digit: its expansion is a prefix of the greedy
+expansion at the larger digit and both plays advance. The greedy
+budget remains at least as large. Induction on the supplied finite
+trace verifies the invariant, including the case of an empty larger
+array. Each prefix is checked by at most the displayed width many
+zero deletions. The doubling prefix above is formed by bounded
+loops. With primitive recursive coding these checks and inductions
+have quantifier-free predicates. This argument compares two given
+finite computations and uses no well-founded induction. The Lean
+proofs over typed arrays are \texttt{BM4DiagonalClock.liftBudget},
+\texttt{stop\_iff} and \texttt{diagonal\_iff}.
+\end{proof}
+
+\section{A contradiction and a single prescribed run}
+We use the uniform bounded-minimum theorem \cite{seed}. Its input is
+an annotated Hilbert derivation of the set minimum principle for a
+bounded arithmetic comparison. Its seed height $h$, initial resource
+$I$ and inspection polynomial $b$ are primitive recursive in the
+input. For any chain $x_0,\ldots,x_t$ the theorem gives $t$ changed
+expansions with prescribed digits $\mathrm{move}(b,I,x,j)$ depending
+only on the chain so far. This result permits full impredicative
+comprehension and primitive set equality in the derivation.
+
+\begin{theorem}\label{contra}
+There is a primitive recursive height assignment $K$ to annotated
+Hilbert proofs such that, if $d$ concludes closed falsity in $\Z$,
+the linear run from $(s_{K(d)},2)$ has a nonempty array at every
+time. The only parameter of the run supplied by the proof is its
+initial number of rows.
+\end{theorem}
+\begin{proof}
+Append the logical axiom $\bot\to\mathrm{Min}(\top)$ and modus ponens
+to $d$. The comparison $\top$ accepts the infinite constant-zero
+chain. For its finite prefixes the compiler gives compatible words.
+The matrix at time $t+1$ is the expansion at its prescribed digit
+of the matrix at time $t$, and these matrices differ. This is
+\texttt{BM4ContradictionRun.run\_changed}. No reduction of a cut
+or reorganization of the initial proof is required at this step.
+
+We first replace the proof-dependent digits by one fixed primitive
+recursive schedule $p$. Use the cutoff of \cite[Sec.~6]{bounded}
+in the implementation (declaration \texttt{BM4WitnessSearch.cutoff})
+and put $p(j)=\mathrm{cutoff}(j)+2$. For polynomial expressions set
+\[
+ l(X)=0,\quad l(m)=m,\quad
+ l(u+v)=l(uv)=1+\max(l(u),l(v)),\qquad
+ c=\max(I,l(X+b)).
+\]
+At argument $z\ge l(u)$, at most $l(u)$ iterations of
+$z\mapsto(z+1)^2$ starting at $z$ dominate $u(z)$. This follows
+by induction on the displayed expression. In the cutoff resource
+recurrence the resource at time $s$ is at least $s$.
+Monotonicity of the next resource in the old size, inspected value
+and source name bound now gives
+$\mathrm{move}(b,I,0,j)\le p(c+j)$ by induction.
+The statement with this explicit offset is
+\texttt{BM4FixedSchedule.capture}.
+
+Prefix the old history with $c$ index-one moves from $s_{h+c}$
+to $s_h$. The resulting digits at every position $j$ are at most
+$p(j)$. The scheduled-prefix lemma \cite[Sec.~5]{history}
+runs the fixed digits $p(0),p(1),\dots$ for at least the same
+number of changed steps. It applies to every finite prefix.
+Thus $H=h+c$ is computed and the $p$-run from $s_H$ changes at
+each stage. Lean checks this in \texttt{BM4FixedSchedule.fixedSteps}.
+
+Finally apply the finite ramp simulation of \cite[Sec.~3]{greedy}.
+For clarity its constants can be made numerical here. Write
+$F_0(v)=v+1$ and $F_{r+1}(v)=F_r^{\,v}(v+1)$, with the superscript
+denoting iteration. We claim $F_6(v)\ge p(v)+2$ for $v\ge32$.
+For such $v$, one application of $F_3$ bounds addition,
+multiplication and exponentiation on $[0,v]$. Indeed
+$F_2(v)=2^v(v+2)-1$ and $F_3(v)\ge F_2(F_2(v))\ge
+2^{2^v}\ge v^v$. Also $P(u)=\mathrm{box}(u,u)$ is bounded by
+$F_3(v)$ for $u\le v$: each squaring step $(z+1)^2$ is at most
+$F_2(z)$ at $z\ge32$ and we may start the majorant at $v$.
+
+Here is the operation count for one cutoff resource update. With
+$u$ the old resource, $j$ the counter and $A=P(u)$, compute
+\[
+\begin{split}
+ k&=2(u+A)+6,\qquad e=(u+1)^u(3u+1)+A+1,\\
+ w&=u+k+e+(k+2)^e u+1,\\
+ u'&=\max(u,w,2u+1,j^2+j).
+\end{split}
+\]
+Besides maxima this uses one $P$ and fewer than $30$ arithmetic
+operations on earlier entries and constants at most six. If
+$u,j\le v$, $v\ge32$, then $u'\le F_3^{32}(v)\le F_4(v)$.
+After $v$ updates starting from zero, the resource is at most
+$F_5(v)$. The final computation of $p(v)+2=2(u+P(u))+10$
+takes fewer than $32$ further operations, and so is bounded by
+$F_4(F_5(v))\le F_5^2(v)\le F_6(v)$. This proves the claim.
+
+The ramp construction at level six inserts seven initial ramp rows
+and one initialization row. Using starting budget $32$, it turns
+every $t$-step $p$-controlled play from $s_H$ into a linear play
+of length at least $t$ from $(s_{H+8},32)$. In particular the first
+delay covers $p(0)+1$; at stage $j$ the budget is at least $32+j$,
+so the next delay covers $p(j+1)+1$. By Theorem~\ref{budget},
+four more rows at budget two supply budget $32$. Thus
+\[
+                         K(d)=H+12 .
+\]
+Any terminating greedy trace from this seed would bound all the
+resulting play lengths. The last transfer and the displayed
+majorization use the paper proof of the ramp lemma.
+\end{proof}
+
+For precision, let $E(k,t)$ be the primitive recursive predicate
+that the array at time $t$ in the diagonal run is empty. For an
+ordinary finite proof coding, with a default height on malformed
+inputs, the missing assertion for this route to a relative
+consistency proof over $\mathsf{PRA}$ is the single sentence
+\[
+ \forall d,t\
+ \bigl(\mathrm{Proof}_{\Z}(d,\bot)\ \longrightarrow\ \neg E(K(d),t)\bigr).
+ \tag{1}
+\]
+Theorem~\ref{contra} establishes (1) externally using the semantic
+simulation. For the fixed cutoff stage the kernel reports
+propositional extensionality, classical choice and quotient
+soundness. It gives no bound on the arithmetic proof strength
+of (1). Over $\mathsf{PRA}+\forall k\exists t\,E(k,t)$, (1) is
+equivalent to $\mathrm{Con}(\Z)$: instantiate at $K(d)$ for one
+direction and use the absence of contradiction proofs for the other.
+Thus separate proofs of the true instances of (1) would still leave
+its uniform verification to be done. The matrix run is a consequence
+of a purported contradiction. It does not enumerate the cut
+conversions of a sequent-calculus proof.
+
+\section{Growth at fixed initial budget}
+A program is provably total if its usual totality sentence has a
+derivation. For a theory $S$ write $\PT(S)$ for the standard unary
+numerical functions having some such program. Put
+\[
+ \G_h=\{\,n\mapsto f(n,T_h(n+c)):f\in\PR,\ c\in\mathbb N\,\}.
+\]
+We use the two companion results that every $\Z$-provably total
+program has a fixed-height linear clock bound on its first-halting
+search and that a fixed height has a provably total index
+\cite{bounded,greedy}. For domination one only needs the first
+direction. In particular a program proving totality of $f$ can be
+changed to count down through its output before halting; bounding
+its time then bounds $f$.
+
+\begin{corollary}
+$\Delta$ eventually strictly dominates every member of $\PT(\Z)$.
+The sentence $\forall k\exists t\,E(k,t)$ is true and unprovable
+in $\Z$. Every fixed numeral instance is provable in
+$\mathsf{PRA}$.
+\end{corollary}
+\begin{proof}
+The function $g(n)=1+f(n)$ is provably total in $\Z$.
+For fixed $h,c$, $g(n)\le T_h(n+c)$ for all sufficiently large
+$n$, by the clock bound with the countdown. For $m\ge h$ take
+$r=m-h$. Eventually $2^{r+1}\ge m+c$. Apply Theorem~\ref{budget}
+at $x=2$ with this $r$ and use monotonicity in the lower starting
+budget. It follows that $\Delta(m)\ge g(m)>f(m)$ eventually.
+If the total diagonal run were provable, $\Delta$ would itself
+belong to $\PT(\Z)$, contrary to this conclusion. At a fixed
+numeral height its terminating finite trace can be verified in PRA.
+\end{proof}
+
+\section{Strict inclusions for comprehension fragments}
+Write $S_0=\mathsf{ACA}_0$ and $S_n=\Pi^1_n\text{-}\mathsf{CA}_0$
+for $n>0$, with parameters and set induction. Use the fixed-height
+copy-diagram theorem of \cite[Sec.~2]{rows} for the positive
+provability assertions. Its inputs are the fixed-height internal
+rank graph and certificate transfer at revision \texttt{fd800ec}
+of \cite{bm}. We also use the preceding paper's bounded-minimum
+compiler and the numerical simulation of native plays by copy
+certificates \cite{search}.
+
+\begin{theorem}\label{classes}
+There exist total recursive $a,b$ such that for all $n,h$
+\[
+       \PT(S_n)\subsetneq\G_{a(n)},\qquad
+       \G_h\subsetneq\PT(S_{b(h)}).
+\]
+They can be taken increasing. Thus two computable subsequences
+of the two hierarchies strictly alternate by inclusion. The matrix
+classes themselves use only deterministic expansion from a seed.
+\end{theorem}
+\begin{proof}
+For $S_n$ enumerate the annotated proofs of totality of deterministic
+programs. On input $m$ execute each program whose certified proof
+code is at most $m$, on input $m$, and return one plus the maximum
+of the outputs and running times (including zero). Let $e_n$ be
+this specified program. Full second-order arithmetic proves its
+totality for each $n$: a coded $\omega$-model of the fixed fragment,
+with its satisfaction relation, validates all the displayed proofs.
+Number computations are absolute. This is the fixed-fragment
+reflection input in \cite{bounded,history}. Each $S_n$ proof
+eventually occurs at every input. Consequently the output of $e_n$
+eventually strictly exceeds every $S_n$-provably total function and
+bounds the running time of each of its certified programs.
+
+Here effective selection of a clock requires care. For a universal
+bounded accepting-tableau predicate $A(e,w,m)$, choose codes $w$
+bounding the output and duration. Put $\pi(m,j)=(m+j)^2+m$. The
+bounded relation used in \cite{bounded} goes from $\pi(m,j)$ to
+$\pi(m,j+1)$ exactly when no $w\le j$ verifies $A(e_n,w,m)$.
+Full second-order arithmetic proves its minimum principle: if an
+inhabited set has no minimal point, induction along the component
+puts all later indices in the set, contradicting any witness for
+$m$. This holds internally for nonstandard starting indices
+as well. Search for an annotated proof of this one effective
+sentence; termination follows from the preceding argument. On the
+resulting proof compute $h,I,b$ using \cite{seed}.
+
+The chain names through stage $j$ are bounded by
+$(m+j)^2+(m+j)$ and the next name by the same polynomial at
+$m+j+1$. Starting the compiled resource recurrence at $I$ and
+using this polynomial schedule from time zero gives a single
+increasing primitive recursive majorant $p_{I,b}(s)$ for the
+prescribed digit at $s=m+j$: add the next-name bound and two
+to the maximum of $I$ and the resource digit cap at $s$.
+Monotonicity proves the claim by induction on $j$. The majorant
+is primitive recursive jointly in $I$, the finite polynomial
+expression $b$, and $s$. To use the ramp simulation uniformly,
+take a single unary maximum of these values over $I$ and
+polynomial codes and time arguments at most its input, skipping
+invalid syntax. After shifting the input by
+$\max(I,\mathrm{code}(b))$, this fixed primitive recursive
+function suffices. The ramp lemma gives a computable height
+$a(n)\ge2$ and shift $c_n$ with $T_{a(n)}(m+c_n)$ bounding the
+least accepting witness, hence the output of $e_n$. More explicitly,
+if the least witness is $w$, the failed searches at $j<w$ give
+$w$ changed moves. The simulation bounds this length.
+
+The shifted clock therefore eventually bounds each certified program's
+running time. Bounded simulation retrieves the output by primitive
+recursion in $m$ and the clock value. Finitely many exceptions
+can be stored as constants for that program. This proves inclusion
+of the whole class. The shifted clock itself belongs to $\G_{a(n)}$
+and eventually strictly exceeds every member of $\PT(S_n)$, giving
+strictness.
+
+For the other direction, for each fixed $k$ use the actual program
+for the bounded search depth of the height-$k$ copy-diagram tree
+in \cite{search}. Full second-order arithmetic proves its totality
+by the fixed-height theorem and finite branching. With a fixed
+input shift this depth bounds the linear native duration:
+each native move lifts to a numerically certified copy move and
+the control on copy certificates absorbs the coding costs
+\cite[Sec.~5]{search}. Simulating the native program up to this
+bound gives an extensionally correct index for $T_k$. To compute
+$b(h)$ search for fragment proofs of totality of these specified
+diagram-search programs for $k=h,h+1$. Both searches terminate:
+every full proof uses finitely many comprehension instances, and
+prenex conversion and comprehension with parameters place it in
+a finite projective fragment. Take a fragment containing both
+proofs. Any fixed shift is available there. This search compares
+no candidate programs for extensional equality.
+
+The fragment therefore contains $\G_h$ and $T_{h+1}$. For $h\ge1$,
+$T_{h+1}$ eventually strictly dominates $\G_h$ by
+\cite[Thm.~1.1]{greedy}. For $h=0$ use $k=2$ as well, since
+$\G_0=\G_1=\PR$. Enlarge heights and fragment indices at each
+stage to get increasing choices, using monotonicity of both
+class hierarchies. Alternating the two strict inclusions proves
+the last assertion.
+\end{proof}
+The theorem compares computation classes for arbitrarily strong
+finite fragments. Its proof supplies upper and lower comparisons
+at computable indices. It leaves the least such indices and the
+order type belonging to one additional comprehension alternation
+undetermined.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A.~P. Goucher, \emph{The proof-theoretic ordinal of
+full second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision \texttt{fd800ec}}.
+\bibitem{seed} \emph{Uniform seed selection for proofs in
+second-order arithmetic}, companion note.
+\bibitem{history} \emph{Compiling ordered descent histories into
+single Bashicu matrices}, companion note.
+\bibitem{bounded} \emph{Bounded native matrix histories from
+numerical totality proofs}, companion note.
+\bibitem{greedy} \emph{Greedy lengths in the Bashicu matrix system},
+companion note.
+\bibitem{rows} \emph{An adjacent-row lower bound for finite copy
+diagrams}, companion note.
+\bibitem{search} \emph{A strict growth theorem for bounded searches
+through copy diagrams}, companion note.
+\end{thebibliography}
+\end{document}

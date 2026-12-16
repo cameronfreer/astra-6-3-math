@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\CA}{\mathsf{CA}_0}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\IND}{\mathsf{IND}}
+\title{A comprehension separation for finite Bashicu matrices\\with full number induction}
+\author{}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P_j=\Pi^1_j\text{-}\CA$ and let $Q_j$ add the whole scheme of number induction in the two-sorted language to $P_j$. We bound the well-ordering consequences of $Q_1$ in bare $P_2$ by constructing a countable model above any real. For every standard $n\ge1$, no generated matrix of height $n+3$ has provable termination in $Q_n$, even with true analytic axioms. The fixed-diagonal bound gives termination of each in $P_{n+4}$. At the first adjacent pair, the four-row seed $(0000)(1111)$ separates $Q_1$ from $Q_2$ under the uniform three-row theorem of the companion manuscript.
+\end{abstract}
+
+\section{An upper bound independent of the matrix calibration}
+We use classical two-sorted arithmetic. Comprehension and induction allow parameters. A superscript $+$ adds all parameter-free true $\Sigma^1_1$ sentences as separate axioms. In a particular proof only finitely many occur. We write $\WF(T)$ for the absence of a path through a tree on the natural numbers.
+
+\begin{lemma}\label{tower}
+$P_2$ proves that for every $X$ there is one real coding a sequence $(A_i)_{i\in\mathbb N}$ such that $A_0=X$ and $A_{i+1}=A_i\oplus H(A_i)$, where $H(A)$ is the set of indices of well-founded $A$-recursive trees in a fixed uniform normal form.
+\end{lemma}
+\begin{proof}
+Use an indexing by oracle primitive recursive tree predicates, with effective indices for restrictions below a finite node and the usual uniform reduction of $\Pi^1_1$ predicates to well-foundedness. If $T_e^A$ is ill-founded, its path can be obtained uniformly from $A\oplus H(A)$: at each node choose the least child whose subtree is ill-founded. Thus one application of $\Pi^1_1$ comprehension supplies both $H(A)$ and, by relative recursive comprehension, one list of paths for all its negative entries. A dummy column suffices for the other entries.
+
+A certificate of length $k$ contains the columns $A_0,\ldots,A_k$ and all the path columns used in its $k$ transitions. It asserts the join equations, well-foundedness for every positive hyperjump entry, and the path condition for every negative entry. With the columns supplied this is $\Pi^1_1$, uniformly in $k$. Existence of a certificate is $\Sigma^1_2$. The empty transition list starts the induction. The preceding construction extends a given certificate by one transition. Induction for this particular $\Sigma^1_2$ formula follows by comprehension in $P_2$ and set induction.
+
+Two certificates of the same length agree on the tower columns: an alleged difference at the next hyperjump would supply both well-foundedness and a path for the same tree. The induction establishing agreement is arithmetical in the two codes. Finally put $a\in A_k$ precisely if some length-$k$ certificate places $a$ in its last column. This $\Sigma^1_2$ definition yields the joint set by comprehension in $P_2$. Restriction and uniqueness show that adjacent columns satisfy the required equation. No selection of one sequence of certificates is needed.
+\end{proof}
+
+\begin{theorem}\label{reflect}
+Every $\Pi^1_1$ sentence provable in $Q_1$ is provable in $P_2$. The same implication holds from $Q_1^+$ to $P_2^+$.
+\end{theorem}
+\begin{proof}
+Work in $P_2$. Above a parameter $X$ take a tower from Lemma~\ref{tower}. Form the countable coded collection $M$ of sets recursive in some $A_i$. One presentation enumerates the sets computed by total characteristic programs relative to $A_i$, with the empty set in invalid slots. The enumeration is arithmetical in the tower. This collection is a Turing ideal containing $X$, since the tower is increasing in Turing degree.
+
+For a tuple of parameters in $M$ take a common $A_i$ computing them. The tree associated to a fixed analytic formula with these parameters is recursive in $A_i$ in the normal form above. Whenever the tree has a path externally to $M$, $A_{i+1}$ computes a path, and the path is in $M$. Arithmetical truth is absolute and the normal-form manipulations hold in $M$, which is closed under all finite Turing jumps. Thus $M$ is correct for analytic formulas. For each $\Pi^1_1$ comprehension instance with parameters recursive in $A_i$, the required truth set is recursive in $A_{i+1}$ by the uniform reduction to $H(A_i)$. By correctness this very set witnesses the internal comprehension instance.
+
+To transfer a fixed proof, relativize every set quantifier to indices in $M$ and every membership assertion to the coded column. Translate set equality extensionally. Every resulting formula is arithmetical in the model code and the number parameters. In particular each translated instance of \emph{full} number induction follows by arithmetical induction in $P_2$. The preceding paragraph verifies the translated comprehension axioms. All logical inferences preserve the translation. The remaining arithmetic axioms hold on the common number domain. For a conclusion $\forall U\,\theta(U)$ with $\theta$ arithmetical, use a model containing an arbitrary $U$ and transfer $\theta(U)$ back by arithmetic absoluteness.
+
+For the extension by true analytic sentences, conjoin the finitely many auxiliary axioms and write the conjunction as $\exists V\,b(V)$ with $b$ arithmetical. In $P_2^+$ choose such a $V$ and start the tower over $U\oplus V$. The same $V$ witnesses the auxiliary axiom inside $M$. This proves the asserted transfer without any truth predicate for the collection of auxiliary axioms.
+\end{proof}
+
+\section{Reflection at the higher levels}
+Write $p_n=|P_n|_{\Pi^1_1}$ and $q_n=|Q_n|_{\Pi^1_1}$, using primitive recursive presentations on recursive domains. All comparisons below refer to an individual standard $n$. The following known comparison is also implicit in the stronger chain bounds of the chain theorem of the companion manuscript (\texttt{z2-diagonal-models.tex}, equation (11)). We include the short argument to identify the assumptions used for the matrix application.
+
+\begin{lemma}\label{strict}
+For every $n\ge1$, $q_n<p_{n+1}$. Every $\Pi^1_1$ consequence of $Q_n^+$ is a consequence of $P_{n+1}^+$.
+\end{lemma}
+\begin{proof}
+Simpson's countable coded $\beta$-model theorem gives in $\Delta^1_{n+1}\text{-}\CA$, hence in $P_{n+1}$, a coded $\beta$-model $M$ of $P_n$ \cite[\S VII.7, summarized in \S I.13]{simpson}. At $n=1$ we can use Lemma~\ref{tower} instead. The ambient theory forms a satisfaction relation for the coded countable structure by arithmetical recursion through the finite formula depths (one $\omega$-jump of its code suffices). Given any formula code and assignments, the truth of the successive instances of that formula in $M$ is now an arithmetical predicate relative to this single satisfaction set. Arithmetical induction in the ambient theory verifies all the full induction axioms in $M$. Soundness by induction on the proof code gives uniform reflection for $Q_n$ proofs of well-ordering assertions: a $\beta$-model is correct about the existence of a descending sequence. For a proof using finitely many true analytic premises, $\beta$-correctness also transfers their conjunction into $M$ within $P_{n+1}^+$. This proves the consequence assertion.
+
+For strictness enumerate proof codes $d$ and use a canonical sentence $\WO(e)$ for the primitive recursive presentation indexed by $e$. Require both linearity and well-foundedness. In the $d$-th block place the certified order if $d$ checks as a $Q_n$ proof of such a sentence, and a singleton otherwise. The canonical presentation codes use a uniform syntax for primitive recursive programs. Switching from the minimum-principle convention for externally recursive comparisons to this convention preserves the ordinal by the arithmetic-agreement argument in \cite{hzy}. This is a recursive order, and $P_{n+1}$ proves its well-foundedness: on a putative descent the block numbers eventually stabilize, contradicting reflection in the resulting block. For an explicitly primitive recursive presentation one may use the Kleene--Brouwer order of the tree of finite descents in the sum. Each added tree entry carries one number and a complete accepting computation trace for its comparison with the previous entry, when present. Its node predicate is primitive recursive, and $P_{n+1}$ proves well-foundedness of the tree and its Kleene--Brouwer order. Universal evaluation of primitive recursive codes is total in $P_{n+1}$. Primitive recursiveness of that universal evaluator is unnecessary. The tree rank at its empty node dominates every block type, since finite descents in any block extend by appending a certified comparison. The order type of the Kleene--Brouwer order strictly exceeds that root rank. Every certified block contributes and their types have supremum $q_n$. Hence $P_{n+1}$ proves a primitive recursive order of type greater than $q_n$, giving $q_n<p_{n+1}$.
+\end{proof}
+
+\section{Matrix witnesses}
+A column $a^h$ has $h$ entries equal to $a$. Write
+\[
+  S_h=(0^h)(1^h),\qquad D_h(t)=(0^h)(1^h)\cdots(t^h).
+\]
+All matrices below are generated BM4 arrays. $W(A)$ says that no infinite sequence of digits produces a changed expansion at every step starting at $A$. Height is counted after zero padding is trimmed. Write $\rho(A)$ for position in the generated order and $\beta_j=\rho(S_{j+1})$. We use two results from the pinned finite-row work \cite{hzy}. Its indexed upper bound is $p_k\le\beta_{k+1}$ for $k\ge1$. Its separate fixed-diagonal paper argument gives $P_{h+1}\vdash W(D_h(t))$ for each standard $h\ge3,t$. The latter hypothesis is needed only for the indicated positive bounds.
+
+For clarity, two elementary consequences of the array comparison will be used. The rank of the tree of changed plays from $A$ equals $\rho(A)$, since proper descendants constitute the strict initial segment at $A$. Each node precedes its parent in the tree's Kleene--Brouwer order. Thus $T^+\vdash W(A)$ implies $\rho(A)<|T|_{\Pi^1_1}$ for our theories: use the primitive recursive play tree, arithmetical comprehension and invariance under true $\Sigma^1_1$ axioms \cite{walsh}. Conversely if $\rho(A)<|T|_{\Pi^1_1}$, take a $T$-provably well-ordered presentation longer than $\rho(A)$. Existence of a map from the play tree into this order decreasing on edges is a single true closed $\Sigma^1_1$ sentence. With this sentence $T^+$ proves $W(A)$.
+
+\begin{theorem}\label{height}
+For $n\ge1$ and every generated matrix $A$ of exact height $n+3$,
+\[
+              Q_n^+\nvdash W(A).
+\]
+Under the fixed-diagonal paper bound, $P_{n+4}\vdash W(A)$ and hence $Q_{n+4}\vdash W(A)$. In particular, with full number induction on both sides, increasing only the allowed comprehension level separates a whole interval of matrices specified by their physical height.
+\end{theorem}
+\begin{proof}
+The height characterization gives $\rho(A)\ge\rho(S_{n+3})=\beta_{n+2}\ge p_{n+1}>q_n$. The preceding tree argument excludes the lower proof. For the positive assertion put $h=n+3$. The array $A<S_{h+1}$ is reached from $S_{h+1}$ by a nonempty finite play. The first expansion is $D_h(t)$ for some fixed $t$, and the remaining finite play gives $W(D_h(t))\to W(A)$ in arithmetical comprehension. Apply the fixed-diagonal theorem at this $t$.
+\end{proof}
+
+For each $n$ the interval $[q_n,p_{n+1})$ is nonempty and consists entirely of matrix positions. Indeed its upper end is at most $\beta_{n+2}$, which itself is a position in the full array order. At every position in this interval $Q_n^+$ fails to prove termination and $P_{n+1}^+$ proves it. This adjacent-level statement makes use of true analytic auxiliaries on the positive side. Theorem~\ref{height} supplies written arrays with a larger gap between the two indices and removes those auxiliaries on the positive side.
+
+\begin{corollary}\label{four}
+Let $S=(0000)(1111)$. Then $Q_1^+\nvdash W(S)$ and $P_2^+\nvdash W(S)$. Conditional on the uniform three-row theorem of \cite{three}, $Q_2\vdash W(S)$. Conditional on the fixed-instance part of that theorem alone, for all sufficiently large standard $t$,
+\[
+         Q_1^+\nvdash W(D_3(t)),\qquad P_2\vdash W(D_3(t)).
+\]
+\end{corollary}
+\begin{proof}
+The bound $p_2\le\rho(S)$ excludes a proof even in $P_2^+$. Apply Theorem~\ref{height} at $n=1$ to exclude $Q_1^+$. The uniform three-row theorem proves termination of $S$ in $P_2+\Sigma^1_3\text{-}\IND$, a subtheory of $Q_2$. For the last assertion the increasing child ranks $\rho(D_3(t))$ are cofinal in $\rho(S)\ge p_2>q_1$. Every sufficiently late child has rank at least $q_1$. Each standard child has its own bare $P_2$ derivation by the fixed-instance hypothesis. This proof gives no numerical value for the first such digit.
+\end{proof}
+
+
+\begin{corollary}[Cost of full induction]\label{exactcost}
+For any matrix $A$ let $c(A)$ and $c_{\mathrm I}(A)$ be the least indices $j\ge1$ at which $P_j$ and $Q_j$ respectively prove $W(A)$, when they exist. They exist together, and
+\[
+                 c_{\mathrm I}(A)\ \le\ c(A)\ \le\ c_{\mathrm I}(A)+1.
+\]
+The same statement holds when both sides admit true analytic axioms. Under the uniform three-row theorem this estimate is sharp at the explicit parent:
+\[
+             (c_{\mathrm I}(S_4),c(S_4))=(2,3).
+\]
+Under the fixed-instance three-row theorem alone, there is a standard $t_0$ such that every generated $A$ in the final interval
+\[
+                       D_3(t_0)\ \le A<S_4
+\]
+has $(c_{\mathrm I}(A),c(A))=(2,2)$. Both exact pairs remain the same with true analytic axioms. Under the general fixed-diagonal bound, for arrays of height $h\ge4$ one has $h-2\le c_{\mathrm I}(A)\le h+1$. In particular the ratio $c_{\mathrm I}(A)/h$ tends to one along any sequence of increasing heights.
+\end{corollary}
+\begin{proof}
+Inclusion $P_j\subseteq Q_j$ gives the first inequality. The model proof of Lemma~\ref{strict}, applied without auxiliary premises, transfers $Q_j\vdash W(A)$ to $P_{j+1}\vdash W(A)$. It also transfers the augmented version. At the parent, Corollary~\ref{four} excludes $P_2^+$ and $Q_1^+$ and puts $W(S_4)$ in $Q_2$, hence in bare $P_3$. For the last interval choose $t_0$ with $\rho(D_3(t_0))\ge q_1$. The lower exclusion holds throughout. Every such $A$ is reached through a fixed first expansion of $S_4$, so is covered by some $P_2$-provable diagonal. Finally apply Theorem~\ref{height} at $n=h-3$ and use inclusion for the upper bound.
+\end{proof}
+
+The role of induction can be read directly from the last example. Bare $P_2$ fails at the common parent under the indexed upper bound. Its asserted proofs for each fixed child, and the passage to their common parent with $\Sigma^1_3$ induction, come from the restriction and reflection lemmas of the three-row manuscript. They are manuscript proofs. No part of this deduction establishes a uniform primitive recursive labeling of arbitrary $Z_2$ reduction histories.
+
+\begin{thebibliography}{9}
+\bibitem{simpson} S. G. Simpson, \emph{Subsystems of Second Order Arithmetic}, 2nd ed., Chapter VII, especially \S VII.7. See \href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{the author's overview, \S I.13, p.~57}, for the precise direction of coded $\beta$-model existence, and Remark I.5.4 for the hyperjump construction.
+\bibitem{hzy} hzy, \emph{Finite-row bounds for the proof-theoretic ordinals of analytical comprehension}, revision \texttt{aecb272}. \href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/FiniteRowUpper.lean}{Indexed upper theorem} and \href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/PROOF.md}{comparison conventions and fixed-diagonal argument, \S\S1--2}.
+\bibitem{walsh} J. Walsh, \emph{Characterizations of ordinal analysis}, \href{https://arxiv.org/abs/2209.09765}{Proposition 2.1}.
+\bibitem{three} \emph{Finite three-row diagonals in the Bashicu matrix system and second projective comprehension}, companion manuscript, Theorem 1.1 and its proof, December 2026.
+\end{thebibliography}
+\end{document}

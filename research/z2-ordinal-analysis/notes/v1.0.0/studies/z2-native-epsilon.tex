@@ -1,0 +1,366 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\nex}{\ep^{+}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\laa}{\lambda_1}
+\newcommand{\NN}{\mathbb N}
+\DeclareMathOperator{\otp}{otp}
+\setlength{\emergencystretch}{2em}
+\title[Successive epsilon numbers in BM4]{Successive epsilon numbers above the two-row segment of the Bashicu matrix system}
+\author{}\date{Research note, December 2026}
+\begin{document}
+\begin{abstract}
+Appending the column $(1,1,0,\ldots)$ to a rooted Bashicu matrix of
+expansion rank $\alpha$ gives the least epsilon number greater than
+$\alpha$. Its immediate expansions have ranks given by finite
+iteration of $x\mapsto\alpha\omega^x$. We prove the identity at every
+height by following the parent tests in BM4. At the three-row seed
+it gives an explicit matrix for the next epsilon number above the
+ordinal of $\Pi^1_1$ comprehension. We give a finite column
+substitution representing every ensuing epsilon number up to the
+$\varepsilon_0$-th, and a five-column matrix at the endpoint.
+\end{abstract}
+\maketitle
+\section{Expansion rank}
+Use the normalized reference expansion of Goucher~\cite{bm}. Its
+arguments are finite words of columns of natural numbers. Pad all
+columns by trailing zeros to a common height whenever needed.
+Rows and columns start at zero. The row-zero parent of a column is
+the nearest earlier column with smaller entry in that row. In row
+$r+1$ search the strict row-$r$ ancestors, again taking the nearest
+one with smaller entry in the new row. If the last column $t$ has no
+parent, its expansion deletes it. Otherwise let $s$ be its highest
+row with a parent and let $p$ be that parent. Keep the prefix before
+$p$. At index $q$ copy the interval $[p,t)$ a total of $q+1$ times.
+In copy $i$, entry $x_{jr}$ increases by $i(x_{tr}-x_{pr})$ precisely
+when $r<s$ and either $j=p$ or $p$ is a row-$r$ ancestor of $j$.
+Finally trim common trailing zero rows. Padding commutes with the raw
+rule since an all-zero row has no parent and no positive increment.
+Write $M[q]$ for an expansion.
+
+The rank $\rho(M)$ is the rank of the tree of changed expansions of
+$M$, when this tree is well-founded. For the empty word it is zero.
+For any nonempty word, index zero deletes its last column. At a
+pivot all steps change the word. For $q>0$ the first column of the
+second copy still has the old pivot-row entry of $p$, strictly less
+than that of $t$, at the old position of $t$. Moreover $M[q+1]$
+reduces to $M[q]$ by deleting the last copy one column at a time.
+Thus the child ranks at a pivot are strictly increasing and
+\[
+                  \rho(M)=\sup_{q<\omega}\rho(M[q]).
+\]
+Without a pivot the rank is the prefix rank plus one. In the
+generated BM4 well-order, strict comparison is nonempty finite
+reachability. The rank of a generated matrix therefore equals the
+order type of its strict initial segment: induction on the generated
+order gives the same rank recurrence, since every path out of $M$
+starts at an immediate child. The identities below also apply to
+words outside the generated order. We give reachability proofs when
+we use them to locate an ordinal in that order.
+
+Write $\mathcal B$ for the empty word together with the words starting
+in a zero column in which every column with first entry zero is
+entirely zero. Call such a nonempty word \emph{rooted} if only its
+first column starts with zero. Every generated matrix belongs to
+$\mathcal B$. To check preservation, let $p$ be a strict row-zero
+ancestor of $t$. Every intervening first entry exceeds that of $p$:
+for a direct parent it is at least the entry of $t$, and the direct
+intervals along the parent chain cover the interval from $p$ to $t$.
+Every intervening column also has $p$ on its own row-zero chain,
+since while its entry exceeds that of $p$ its parent cannot jump
+past $p$. At a pivot $s>0$, $p$ is a row-zero ancestor of $t$.
+Consequently every first entry in each new copy $i>0$ increases
+strictly. At $s=0$ all copies are unchanged. The first copy and good
+prefix together form the old word with its last column removed.
+These observations prove preservation, including at a deletion.
+
+\section{Addition and exponentiation on words}
+Juxtaposition denotes concatenation. Write $\up B$ for the word
+obtained by adding one to the first entry of every column of $B$.
+For rooted $A$ define $D_A(B)=A(\up B)$.
+
+\begin{lemma}\label{add}
+For well-founded $A$ and well-founded $B\in\mathcal B$, the
+concatenation is well-founded and $\rho(AB)=\rho(A)+\rho(B)$.
+\end{lemma}
+\begin{proof}
+For nonempty $B$, any positive first entry already has an eligible
+parent in $B$, and a zero first entry has none anywhere. Thus all
+first-row parent chains out of $B$ stay inside it. The same holds
+for the higher rows, since their parent searches use these chains.
+The prefix $A$ is untouched, also when the last column of $B$ is
+deleted. Hence $(AB)[q]=A(B[q])$. Induct on $\rho(B)$, starting
+with $B=\emp$. At a deletion use the successor equation for ordinal
+addition, and at a pivot use its continuity in the right argument.
+The induction also proves well-foundedness of each resulting tree.
+\end{proof}
+
+\begin{theorem}\label{exp}
+For rooted well-founded $A$ and well-founded $B\in\mathcal B$,
+the word $D_A(B)$ is well-founded and
+\[
+                 \rho(D_A(B))=\rho(A)\,\omega^{\rho(B)}.
+\]
+\end{theorem}
+\begin{proof}
+In the shifted suffix a first-row chain agrees internally with the
+old chain in $B$. Its old root, now of first entry one, acquires the
+unique first-row zero in $A$ as its parent. In row one, if a suffix
+entry is positive, its old row-zero root had second entry zero by
+the defining condition of $\mathcal B$. It was therefore already
+eligible. If its second entry is zero no parent is eligible.
+All row-one parent relations of suffix columns consequently agree
+with the old ones and stay in the suffix. This proves the same for
+each higher row by induction. A suffix column that was a zero
+column has no row-one parent either. In particular, for a last
+column of $B$ with positive first entry, the pivot and its parent
+are unchanged within the suffix. The ancestry guards on the copied
+interval agree row by row. The first-row difference is unchanged
+by uniform translation. We obtain the identity
+\[
+                D_A(B)[q]=D_A(B[q]).
+\]
+
+If $B=B'0$ ends with a zero column, its shifted last column is
+$(1,0,\ldots)$. The pivot is in row zero, its parent is the first
+column of $A$, and the entire preceding word is copied unchanged.
+Thus $D_A(B)[q]=D_A(B')^{q+1}$, where a superscript on a word
+denotes repeated concatenation. All these words are well-founded
+by induction and Lemma~\ref{add}, since $D_A(B')$ is rooted.
+Putting $\alpha=\rho(A)>0$, their ranks have supremum
+$\alpha\omega^{\rho(B')}\omega=\alpha\omega^{\rho(B)}$.
+If the last first entry was positive it had an internal parent, so
+$\rho(B)$ is a limit and the first identity and continuity give the
+result. At $B=\emp$ both sides give $\alpha$.
+\end{proof}
+
+\section{The next epsilon number}
+Let $t=(1,1,0,\ldots)$, $E(A)=At$, and let $\nex(\alpha)$ denote
+the least $\xi>\alpha$ satisfying $\omega^\xi=\xi$.
+
+\begin{theorem}\label{eps}
+For every rooted well-founded $A$ of any height (padded to at least
+two), $E(A)$ is well-founded and
+\[
+ \rho(E(A))=\nex(\alpha),\qquad
+ \rho(E(A)[q])=f_\alpha^{\,q+1}(0),\qquad
+ \alpha=\rho(A),\quad f_\alpha(x)=\alpha\omega^x .
+\]
+\end{theorem}
+\begin{proof}
+The row-zero parent of $t$ is the initial column of $A$, which is
+also its row-one parent. No higher coordinate of $t$ has a parent.
+Every other column of $A$ has the initial column on its row-zero
+chain. Copy $i$ therefore raises the first entry of every column
+by $i$, leaving every higher entry unchanged. In particular
+\[
+ E(A)[q]=A(\up A)\cdots(\up^{\,q}A)=D_A^{\,q+1}(\emp).
+\]
+Theorem~\ref{exp} gives the stated child ranks. The function
+$f_\alpha$ is normal and the finite iterates from zero strictly
+increase, starting with $0<\alpha$. Their supremum is its least
+fixed point, strictly above $\alpha$. If $x=f_\alpha(x)$, then
+$x\ge\omega^x\ge x$. Conversely if $x>\alpha$ is epsilon,
+the leading exponent $\gamma$ of $\alpha$ is below $x$, so
+$\alpha\omega^x=\omega^{\gamma+x}=\omega^x=x$.
+\end{proof}
+
+For each $h\ge2$ put $s_h=(0^h,1^h)$, where the exponents within
+columns denote runs of equal entries.
+\begin{corollary}\label{seed}
+The word $E(s_h)$ is generated and lies strictly between $s_h$
+and $s_{h+1}$. Its position is $\nex(\rho(s_h))$.
+\end{corollary}
+\begin{proof}
+The first move $s_{h+1}[2]$ gives $s_h\,2^h$. Consider the last
+column $z=2^a1^b0^c$, $a+b+c=h$. If $b>0$, its highest parent
+is in row $a+b-1$ at column zero: below the first $a$ rows the
+intermediate column of ones is bypassed as soon as the entry of $z$
+equals one. At every higher row of the trailing zero run there is
+no parent. At index one the first column of the new copy is
+$2^a1^{b-1}0^{c+1}$. Delete its companion by index zero. If $b=0$
+and $a>0$, its highest parent is in row $a-1$ at the middle
+column, and index one gives $s_h\,2^{a-1}1^{h-a+1}$. These
+rules lower $a$ until $z=1^h$, then lower $b$ to two. The result
+is $s_h t$. Deleting $t$ gives $s_h$.
+\end{proof}
+
+\section{A sequence of epsilon numbers above the first impredicative fragment}
+Let $B$ be a one-row word in $\mathcal B$. Set $c(0)=t$ and
+$c(a)=(a+1,0,\ldots)$ for positive $a$. Write
+$I_A(B)=A\,c(B)$, applying $c$ column by column. For any
+$\alpha>0$ define the strictly increasing continuous function
+$j_\alpha$ by
+\[
+ j_\alpha(0)=\alpha,\qquad
+ j_\alpha(\beta+1)=\nex(j_\alpha(\beta)),\qquad
+ j_\alpha(\delta)=\sup_{\beta<\delta}j_\alpha(\beta)
+ \quad(\delta\text{ a nonzero limit}).
+\]
+\begin{theorem}\label{sub}
+For rooted well-founded $A$ and well-founded one-row $B\in\mathcal B$,
+\[
+                  \rho(I_A(B))=j_{\rho(A)}(\rho(B)).
+\]
+Each one-row expansion of $B$ is simulated by one expansion of
+$I_A(B)$ to $I_A(B[q])$.
+\end{theorem}
+\begin{proof}
+For a positive last entry the pivot on the image side is in row
+zero: all higher entries of its last column vanish. Its parent
+lies within the encoded word and is the old nearest smaller entry,
+since first entries there have all increased by one. Consequently
+the old interval is copied without increments, flags included.
+For a terminal zero, $I_A(B'0)=E(I_A(B'))$. Theorem~\ref{eps}
+gives the successor rule; index zero simulates deletion in the
+original word at every original index. At a positive last entry
+the limit rule follows by induction from the cofinal child ranks.
+At the empty word the result is $A$.
+\end{proof}
+
+Write $\laa=|\Pi^1_1\text{-}\mathsf{CA}_0|$ for the ordinary
+proof-theoretic ordinal. The pair-sequence comparison of~\cite{pair}
+gives $\rho(s_3)=\laa=\psi_0(\Omega_\omega)$, using the standard
+pair-sequence order isomorphism~\cite{ps} and Buchholz's collapse
+convention~\cite{buch}. We use also $\ep_{\laa}=\laa$.
+Indeed, for $n=1,2$, let $\lambda_n=|\Pi^1_n\text{-}\mathsf{CA}_0|$.
+Both theories contain $\mathsf{ACA}_0^+$ and hence prove that
+$X\mapsto\ep_X$ preserves well-orders by \cite[Theorem 1.7]{mm}.
+Their provably well-ordered recursive orders are cofinal in their
+respective ordinals and closed under adjoining a greatest element.
+Applying the same theory's well-ordering principle to each such
+order, then taking the supremum, gives
+$\ep_{\lambda_n}\le\lambda_n$. Normality gives the reverse inequality.
+One can keep $j_{\rho(s_3)}$ in the following
+calculation to dispense with both ordinal identifications.
+
+\begin{lemma}\label{allhost}
+For each $h\ge3$ the five-column matrix
+\[
+ H_h=s_h\,(1,1,0,\ldots)(2,0,0,\ldots)(3,1,0,\ldots)
+\]
+is generated strictly below $s_{h+1}$. Its expansion at $q$ is
+$I_{s_h}(d_{q+1})$, where $d_k=(0,1,\ldots,k)$ is a one-row word.
+\end{lemma}
+\begin{proof}
+Run the construction of Corollary~\ref{seed} until the final
+column is $1^30^{h-3}$. At index one its second copy consists of
+$t$ and $2^21^{h-2}$. Keep the prefix $s_ht$. In a terminal column
+$2^21^b0^{h-2-b}$, $b>0$, the immediately preceding $t$ is the
+parent in each row through row $b+1$, since its entries are
+strictly smaller throughout those rows. At index one the copied
+interval is a singleton. Its new column agrees with the terminal
+one below the pivot and with $t$ from the pivot onwards. Repeating
+this removes the trailing ones, giving $2^20^{h-2}$. One more
+singleton expansion gives $(2,1,0,\ldots)$.
+
+Now the row-zero chain of the last column passes through $t$
+to the initial zero column. Its row-one parent is that zero column,
+since $t$ has second entry one. Expanding at one copies the prefix
+$s_ht$ with two added to each first entry. Delete the last column
+of this copy. The new suffix after $s_ht$ is
+$(2,0,\ldots)(3,1^{h-1})$. The immediately preceding
+$(2,0,\ldots)$ is a parent in every initial positive row of the
+last column. As above, successive singleton expansions erase its
+trailing ones until it is $(3,1,0,\ldots)$. This reaches $H_h$.
+At $H_h$ the pivot is in row one at this same parent. Its copies
+are $(2+i,0,\ldots)$ for $0\le i\le q$, as asserted.
+\end{proof}
+
+\begin{theorem}\label{host}
+In the generated BM4 order put
+\[
+              H=(000,111,110,200,310)
+\]
+in column notation. Every $\beta<\ep_0$ has a one-row matrix $B$
+of rank $\beta$ for which $I_{s_3}(B)$ is generated below $H$.
+Its position and the position of $H$ are respectively
+\[
+           \ep_{\laa+\beta},\qquad \ep_{\laa+\ep_0}.
+\]
+More generally, if $h\ge3$ and $\alpha_h=\rho(s_h)$, all positions
+$j_{\alpha_h}(\beta)$ for $\beta<\ep_0$ occur at $I_{s_h}(B)$
+below $H_h$, and $\rho(H_h)=j_{\alpha_h}(\ep_0)<\rho(s_{h+1})$.
+\end{theorem}
+\begin{proof}
+From $s_4$ the following expansion indices reach $H$, as can be
+checked from the rule of Section 1 (the accompanying Lean proof
+checks each edge):
+\[
+                 2,1,1,0,1,1,0,1,0,1,1,1,1,1,0,1 .
+\]
+By Lemma~\ref{allhost}, $H_h[q]=I_{s_h}(d_{q+1})$. The word $d_0$ has rank one
+and $d_{k+1}=D_{(0)}(d_k)$, giving
+$\rho(d_{k+1})=\omega^{\rho(d_k)}$ by Theorem~\ref{exp}.
+These ranks are cofinal in $\ep_0$. More explicitly all $d_k$
+are children of $s_2$, whose rank is therefore $\ep_0$.
+The linear generated order below $s_2$ represents each
+$\beta<\ep_0$ by a descendant $B$ of some $d_k$. We may take
+$k\ge1$, since $d_1[0]=d_0$. Theorem~\ref{sub} lifts the
+remaining steps from $H_h[k-1]$ to $I_{s_h}(B)$. This gives
+the general formula by continuity at $\ep_0$.
+
+For $\alpha=\ep_\kappa$, transfinite induction gives
+$j_\alpha(\beta)=\ep_{\kappa+\beta}$, including at $\beta=0$.
+Apply this at $\kappa=\laa$ and take the supremum of the child
+ranks to compute $\rho(H)$.
+\end{proof}
+
+\begin{corollary}
+The five-column position belongs to the open interval between the
+ordinary ordinals of $\Pi^1_1$ and $\Pi^1_2$ comprehension:
+\[
+        \lambda_1 < \rho(H)=\ep_{\lambda_1+\ep_0}<\lambda_2.
+\]
+\end{corollary}
+\begin{proof}
+Use the fragment strictness $\lambda_1<\lambda_2$
+from~\cite[Theorem 4.1]{priority}. Since $\lambda_2=\ep_{\lambda_2}$,
+it is additively indecomposable. Both $\lambda_1$ and $\ep_0$ lie
+below it, and hence so does their sum. Strict monotonicity of the
+epsilon enumeration gives the upper inequality. For the lower one
+use $\lambda_1=\ep_{\lambda_1}$ and $\lambda_1<\lambda_1+\ep_0$.
+\end{proof}
+
+For example $E(s_3)=(000,111,110)$ is at $\ep_{\laa+1}$.
+Shamlin~\cite{shamlin} already lists this matrix in collapsing-function
+notation and describes the effect of adjoining $110$. The rank proof
+above works over an arbitrary rooted prefix, constructs an interval
+of epsilon indices and verifies its endpoint in the generated order.
+The construction makes no choices of codes for formulas. Its only
+use of comprehension theory is to identify its starting ordinal.
+Computing which matrix marks the ordinal of $\Pi^1_2$ comprehension
+requires a further comparison. The epsilon operation here calculates
+ordinal values. Identifying a proof-theoretic ptyx would in addition
+require an action on dilators and their morphisms.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A. P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{revision fd800ec},
+\texttt{Z2BM4/Source/Foundation/BMS/Reference.lean}.
+\bibitem{buch} W. Buchholz, \emph{A new system of proof-theoretic
+ordinal functions}, Ann. Pure Appl. Logic 32 (1986), 195--207.
+\bibitem{mm} A. Marcone and A. Montalb\'an,
+\emph{The Veblen functions for computability theorists},
+\href{https://arxiv.org/abs/0910.5442}{author version}, Theorem 1.7.
+\bibitem{pair} \emph{The two-row segment of BM4 and the first
+impredicative comprehension fragment}, companion note, December 2026,
+Theorem 1.2.
+\bibitem{priority} \emph{Priority rows for provable dilators and
+fixed points between comprehension fragments}, companion note,
+December 2026, Section 4.
+\bibitem{ps} Koteitan, Naruyoko and collaborators,
+\emph{Pair sequence system and Buchholz's ordinal terms},
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{formalization at revision d1be91f}.
+\bibitem{shamlin} D. Shamlin, \emph{Bashicu Matrix Analysis},
+\href{https://sites.google.com/view/dshamlin-bms-analysis/home/tss-i}{TSS I}.
+\end{thebibliography}
+\end{document}

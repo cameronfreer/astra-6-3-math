@@ -1,0 +1,458 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\KB}{KB}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\G}{\mathsf G}
+\newcommand{\A}{\mathsf{ACA}_0}
+\title{Matrix comparison games at comprehension ordinals}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+A game in which the players extend a finite table and expand a Bashicu
+matrix identifies the position of each finite difference-determinacy
+ordinal and each finite projective comprehension ordinal in the
+generated BM4 order. The tests for these positions are uniformly
+hyperarithmetical. A recursive challenge tree of rank $\omega$
+separates positional comparison from effective simulation. Its least
+winning native position is $\omega$. Every winning strategy at a
+position $\omega+n$ computes the halting problem, whereas a primitive
+recursive strategy works at $\omega\cdot2$. A second primitive
+recursive tree of rank $\omega$ admits no computable response from
+any generated matrix. Its Kleene--Brouwer order is a recursive copy
+of $\omega+1$ with no computable embedding into BM4. Restricting the
+construction to a fixed three-row diagonal gives examples provably
+well-founded in second projective comprehension.
+\end{abstract}
+\maketitle
+
+\section{Comparing a tree with a matrix}
+Use normalized BM4 with seed $s_h=(0^h,1^h)$, digit $q$ and expansion
+$A[q]$ as in \cite{bm,hist}. A move is legal if $A[q]\ne A$.
+Write $q:A\to A[q]$ for such a move. For a generated matrix write
+$\rho(A)$ for its zero-based position in the generated order.
+We use the well-ordering and the description of its strict order by
+nonempty finite paths. They imply
+\[
+   \rho(A)=\sup_{q:A\to A[q]}(\rho(A[q])+1).
+\]
+Indeed every strict predecessor is at or below a first child, and
+every legal child is strictly below $A$. Finite move tests also
+make sense on normalized raw arrays without a generation certificate.
+
+Let $T$ be a recursive, well-founded tree of finite words, with root
+$o$. The challenger chooses a child of $t$ and the respondent chooses
+a changed expansion of $A$. Repeat at the new pair. In the reversed
+game the challenger chooses a changed expansion and the respondent a
+child. A player unable to make a legal move loses. Choices are natural
+numbers, and an illegal choice loses immediately. In either game an
+infinite legal play would give a branch in $T$.
+
+For all raw arrays simultaneously define sets $L_t$ by recursion
+along the tree. Put
+\[
+  \partial X=\{A:\ \forall q\,(A[q]\ne A\ \longrightarrow\ A[q]\in X)\},
+  \qquad
+  L_t=\bigcup_{u\text{ child of }t}\partial L_u,\qquad E_t=\partial L_t .
+                                                        \tag{1}
+\]
+The empty union is empty. When the table moves first, $L_t$ is the
+challenger's winning set. When the matrix moves first, $E_t$ is the
+respondent's winning set.
+
+\begin{theorem}\label{cut}
+For each generated matrix $A$ and $t\in T$,
+\[
+ A\in L_t\ \longleftrightarrow\ \rho(A)<\rk(t),\qquad
+ A\in E_t\ \longleftrightarrow\ \rho(A)\le\rk(t).       \tag{2}
+\]
+If $\rk(o)$ is a position, its unique matrix is the one at which the
+respondent wins both games. A single arithmetical transfinite recursion
+along $\KB(T)$ computes the sets in (1) for all raw inputs.
+\end{theorem}
+\begin{proof}
+If $L_u$ consists on generated inputs of the positions below $\rk(u)$,
+membership of $A$ in $\partial L_u$ says every child of $A$ has
+position below $\rk(u)$. This is precisely $\rho(A)\le\rk(u)$,
+including when $A$ has no child. The union in (1) says
+$\rho(A)<\sup_u(\rk(u)+1)$. This proves the induction step and the
+first equivalence. Applying $\partial$ proves the second.
+
+If $A\in L_t$ the challenger chooses a witnessing child $u$ and after
+every legal response can repeat the construction. If $A\notin L_t$,
+after each challenger child $u$ the respondent chooses the least legal
+$q$ with $A[q]\notin L_u$. These choices win since legal play ends.
+With matrix first, membership in $E_t$ supplies a winning table
+response to every legal first move by (1); outside $E_t$ some digit
+defeats every table response. The definitions include the case of a
+leaf. Transfinite recursion needs only the earlier sets $L_u$ and
+number quantification over rows and digits. On a recursive
+well-founded tree its Kleene--Brouwer order is a recursive well-order,
+so this recursion is hyperarithmetical. Least-witness search gives
+strategies relative to the recursion and its arithmetic jump; default
+values on irrelevant positions can be chosen using that jump.
+\end{proof}
+
+\section{The exact cuts of the table hierarchies}
+Let $\G_m=\A+m\text{-}\Pi^0_3\text{-}\mathsf{Det}$ for alternating
+binary games with real payoff codes. Put
+$\Pj_n=\Pi^1_n\text{-}\mathsf{CA}_0$ for $n\ge1$,
+$g_m=|\G_m|_{\Pi^1_1}$ and $p_n=|\Pj_n|_{\Pi^1_1}$.
+Use the trees $B_{m,k}$ of failed finite tables from \cite[Sections
+2--3]{games}. A move appends a finite numerical row. Membership
+is primitive recursive: the test exhausts the finite interpretations
+of a fixed list of strategy and arithmetic operations on the available
+names. The game level bounds payoff difference length; the second
+index bounds rounds of closure. For $\Pj_n$ use the section-operation
+tables of \cite[Sections 2--3]{section} with the admissible budgets
+$k$ from that construction. Write $F$ for the tree with one root
+child per budget and a copy of the corresponding $B$ below that child,
+identifying the child with the empty table word.
+
+\begin{lemma}\label{rank}
+The rank of the root of $F$ is $g_m$ for the game tables and $p_n$
+for the section tables.
+\end{lemma}
+\begin{proof}
+We need the two separate estimates in the table arguments. Equality
+of a sum of Kleene--Brouwer order types alone would not establish the
+assertion about tree rank. For each fixed budget the relevant theory
+proves well-ordering of $\KB(B)$ and of this order with a last point.
+Hence $\rk(B)+1$ is bounded by a provable order type. Conversely,
+for each verified primitive recursive well-order $R$ of the theory
+the ground-instance argument produces one budget and a map from
+finite $R$-descents to failed words, preserving the root and each
+one-entry extension. The rows include the accepting comparison
+computations. Therefore $\operatorname{otp}(R)\le\rk(B)$.
+The verified orders are cofinal under the ordinary ordinal convention
+of the companions. Taking $\sup_k(\rk(B_k)+1)$ gives the assertion.
+\end{proof}
+
+\begin{theorem}\label{levels}
+For every $m$ the game-table tree singles out a generated matrix
+$a_m$ by the following two requirements: it lies in $E_o$ and
+outside $L_o$. There is exactly one, and its position is $g_m$.
+The identical test for the section tables singles out a unique
+$b_n$ at $p_n$. Both sequences of normalized arrays are uniformly
+hyperarithmetical. Under the ordinary BM4 calibration they satisfy
+\[
+ b_{m+1}<a_m<b_{m+2}<a_{m+1},\qquad
+ \sup_m\rho(a_m)=|\Z|_{\Pi^1_1}.                         \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+We import the calibration $\operatorname{otp}(\mathrm{BM4})
+=|\Z|_{\Pi^1_1}$ in \cite{bm,hist} and the strict bounds
+$p_{m+1}<g_m<p_{m+2}<g_{m+1}$ in \cite[Section 1]{games}.
+The latter use the seeded model theorems of \cite{ms}. Every indicated
+ordinal is strictly below the total type and therefore has one matrix.
+Lemma~\ref{rank} and (2) identify it and give (3).
+
+For uniformity take the recursive disjoint union of all the fan trees
+of both kinds under one new root. This is well-founded externally:
+from its first move a branch would fix a single level. Carry out
+(1) on its Kleene--Brouwer order. With this hyperarithmetical set as
+oracle, enumerate all seeds and finite expansion histories in parallel,
+testing their normalized endpoints for $E_o\setminus L_o$ at the
+specified level. Existence gives termination, and uniqueness makes
+the first successful output independent of the enumeration.
+This does not assert that $\Z$ proves well-foundedness of the combined
+tree. For one fixed game level, $\Pj_{m+2}$ already proves that the
+recursion in (1) exists: Corollary 3.2 of \cite{games} gives
+well-ordering of the sum of the budget blocks, and adding a last
+point gives the Kleene--Brouwer order of the fan with its root.
+\end{proof}
+
+At $s_4$ this yields an exact test for the missing inequality
+$p_2\le\rho(s_4)$. It holds if and only if for every fixed depth-two
+section budget the respondent can answer each table extension by one
+changed matrix expansion, starting at $s_4$ \emph{after} the budget
+has been fixed, with the following strictness detail. Matching an
+entire budget tree from $s_4$ means $\rk(B_{2,k})\le\rho(s_4)$.
+Their ranks are cofinal in $p_2$ by Lemma~\ref{rank}, and each is
+strictly below it. Consequently these separate weak comparisons are
+equivalent to $p_2\le\rho(s_4)$. For the game on the entire fan the
+budget choice itself consumes a move; (2) gives the same comparison.
+The converse ordinal inequality $\rho(s_4)\le p_2$ is the conclusion
+of the finite-diagonal argument in \cite{finite}. The test isolates
+the unproved direction. It supplies a transfinite decision procedure
+for the comparison without evaluating its answer at $s_4$.
+
+\section{An exact separation for effective strategies}
+Write a one-row matrix as its string of entries. The empty word has
+rank zero, $0^j$ has rank $j$, and $01[q]=0^{q+1}$ where the brackets
+act on the whole word. Thus $\rho(01)=\omega$. Trailing zeros
+delete one at a time, independent of the chosen digit, so
+$\rho(01\,0^n)=\omega+n$. Finally
+\[
+    (0101)[q]=01\,0^{q+1},\qquad \rho(0101)=\omega\cdot2 .
+                                                               \tag{4}
+\]
+These are generated words. Starting at $s_2$, digit two gives $012$
+after normalization; from $012$ digit one gives $011$ and from $011$
+digit one gives $0101$. The words in (4) and their zero deletions
+exhaust all positions below $\omega\cdot2$ by uniqueness in the
+generated well-order.
+
+\begin{theorem}\label{delay}
+There is a tree $T$ with primitive recursive membership and root rank
+$\omega$ for which the least native position admitting a winning
+respondent in the table-first game is $\omega$, and the least
+admitting a computable respondent is $\omega\cdot2$. At the latter
+position a primitive recursive strategy works. At every position
+$\omega+n$ the least Turing degree of a winning strategy is $0'$.
+\end{theorem}
+\begin{proof}
+Fix an ordinary effective enumeration of machines and let $K$ be
+the set of $i$ for which machine $i$ halts on $i$. The test for first
+halt at exactly $s$ steps is primitive recursive, including $s=0$
+if allowed by the machine convention. The first move selects a pair
+$(i,d)$. There follow $d$ forced dummy moves. The next move must name
+a time $s$ of first halt. If it does, precisely $s$ further dummy
+moves are available, one at each step. Use disjoint tags for pairs,
+times and dummies. Every legal prefix is admitted, also when a first
+halt will never be named. A bounded scan of a proposed word checks
+these rules. Below each first child there is just a finite path.
+Its length is $d$ for a nonhalting index and $d+1+s$ otherwise.
+The arbitrary delay gives root rank $\omega$.
+
+Fix $n$ and start at $01\,0^n$. To compute $K$ from a winning
+strategy on input $i$, challenge with $(i,n)$ and then its $n$ forced
+dummies. These $n+1$ challenges exist independently of halting.
+The first $n$ answers delete the trailing zeros, and the last answer
+chooses a digit $q$ at $01$. The remaining resource is $0^{q+1}$.
+If the first halt time is $s$, naming it followed by $s$ dummies
+requires $s+1$ further answers, so $s\le q$. Simulating $i$ on $i$
+through $q$ steps decides membership in $K$. This includes $n=0$,
+where the first answer already commits to $q$. Conversely $0'$
+computes the entire remaining length after the pair is announced:
+decide halting, and on a positive answer run the machine to its
+first halt. When play reaches $01$ choose a digit at least the
+remaining length. Other replies can use digit zero.
+
+At $0101$, respond to $(i,d)$ with digit $d$. The resulting
+$01\,0^{d+1}$ has one trailing zero for every forced dummy and one
+for the time announcement. Respond to all those moves with digit
+zero. If a positive $s$ is announced, the first of the $s$ final
+dummies meets $01$; choose digit $s$. There are enough zeros for the
+rest. For $s=0$ play has already ended after the time announcement.
+All instructions are primitive recursive in the history. A finite
+position fails against sufficiently many dummies. The preceding
+halting reduction rules out every computable strategy at each
+remaining smaller position by (4).
+\end{proof}
+
+In particular, even a true sharp ordinal bound for a primitive
+recursive challenge relation can leave every algorithm short of
+the required native responses. In this example one extra successor,
+or any fixed finite number of them, does not repair the problem.
+The last pivot of $0101$ makes the difference: the announced delay
+determines the number of zeros one can spend before choosing the
+final finite supply. Theorem~\ref{delay} concerns a specific test
+tree. Whether the depth-two tables admit computable, or primitive
+recursive, responses at $s_4$ requires a construction for those
+tables.
+
+\section{One recursive copy of \texorpdfstring{$\omega+1$}{omega+1}
+outside the computable embeddings}
+The halting-time test forces the respondent to wait for one disclosure.
+The following construction lets the successive moves certify the
+respondent's own computations. Only deterministic bounded simulation
+enters its membership test.
+
+\begin{theorem}\label{diagonal}
+There is a primitive recursive tree $D$ with the following properties.
+\begin{enumerate}
+\item Its root has rank $\omega$ and $\KB(D)$ has type $\omega+1$.
+\item There is a $0'$-computable winning response from $01$. No
+computable respondent wins from any generated matrix.
+\item There is no computable order embedding of $\KB(D)$ into the
+generated BM4 order. There is a $0'$-computable isomorphism onto
+the segment ending at $01$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At the first move allow two disjoint tags. One chooses $(i,d)$ and
+plays the tree of Theorem~\ref{delay}. The other chooses $(\pi,e)$.
+Here $\pi$ gives a seed and a finite legal path from it to $B$, and
+$e$ is a machine index. The empty path is allowed. Set $A=B$.
+At a nonroot position the machine input is the complete list of
+challenges so far, including the tagged first move. A child of the
+position is a number $s$ satisfying both of the following conditions:
+machine $e$ on this input first halts at step $s$ with some output
+$q$, and $A[q]\ne A$. Pass to $A[q]$ and append $s$ to the list.
+A deterministic respondent which also expects previous replies
+can compute them from its own code and the list of challenges.
+Total strategies and strategies partial off their legal plays are
+both covered.
+
+To check a finite word, verify the generation certificate and replay
+each claimed computation for the stated number of steps. Reject a
+premature halt, an incorrect tag or a stationary expansion. A bounded
+simulation and one primitive recursive matrix step suffice per entry.
+This is primitive recursion on the length of the word. At most one
+child is legal below each first move. A component indexed by
+$(\pi,e)$ cannot be infinite, since it would give an infinite changed
+expansion from $B$. Each component is therefore a finite chain.
+The other tag gives arbitrarily long chains. In Kleene--Brouwer
+order the nonempty components are finite blocks indexed in natural
+order by an infinite subset of $\mathbb N$, followed by the one
+root. This proves both type assertions.
+
+With oracle $0'$ decide at a current nonroot node whether any
+child exists. When one does, search for it and continue. This
+computes the full finite size of every component. After the first
+challenge a respondent at $01$ can buy enough zero columns for
+all remaining rounds. Summing the sizes of the finitely many earlier
+numerical components and counting within the current one also gives
+the exact position of any nonroot word. Send position $j$ to $0^j$
+and the root to $01$. The inverse is obtained by effective search
+relative to the same oracle.
+
+Suppose a computable strategy wins from a particular generated $B$.
+Fix a finite generation certificate $\pi$ for $B$. Let $e$ compute
+the strategy on the challenge list. Open with $(\pi,e)$. The reply
+must converge and change $B$. Its exact computation time is a legal
+new challenge. At every later stage the matrix tracked by the test
+equals the matrix actually reached by the strategy. Hence each
+answer again creates a legal new challenge, producing an infinite
+branch. This contradicts the finiteness just proved. The first move
+supplies the program index as input; the construction uses no
+recursion theorem. In particular the least winning degree at $01$
+is exactly $0'$ by the first tag and Theorem~\ref{delay}.
+
+Finally suppose $f$ computably embeds $\KB(D)$ into generated words.
+Start at $f(o)$. Maintain a matrix at or above $f(t)$. After a legal
+extension $u$ one has $f(u)<f(t)$. Enumerate paths of changed expansions
+from the current matrix until one ends at $f(u)$ and answer with its
+first digit. The path exists, is nonempty and leaves a matrix at or
+above $f(u)$. Search terminates on every legal challenge. This gives
+the prohibited computable strategy, even if $f$ supplies no path
+certificates itself.
+\end{proof}
+
+\begin{corollary}\label{localdiag}
+For each generated $B$ there is a uniformly primitive recursive tree
+$D_{\le B}$ of root rank $\omega$ whose Kleene--Brouwer order has
+type $\omega+1$ and cannot be computably embedded in the segment
+ending at $B$. Over $\A$, termination at $B$ implies well-ordering
+of $\KB(D_{\le B})$ and finiteness of every nonroot component.
+For each fixed three-row diagonal $d_j=(000)(111)\cdots(jjj)$ the
+resulting well-ordering has a $\Pj_2$ proof, using \cite{finite}.
+\end{corollary}
+\begin{proof}
+Use paths from $B$ as certificates in the second tag instead of
+paths from arbitrary seeds. Every word at or below $B$ has such a
+certificate, including $B$ itself. The same diagonalization works
+from any of them. Internally, a branch would project to a changed
+expansion path from an endpoint of such a certificate; prepend the
+certificate to contradict termination at $B$. Each component is
+unary, and in $\A$ an infinite unary component has a branch by
+arithmetic comprehension. The forced finite chains and the
+Kleene--Brouwer argument are available there as well. Substitute
+the fixed-diagonal termination proof for the last assertion.
+\end{proof}
+
+This gives a demand on the actual depth-two tables. Apply the
+one-entry extension map of Lemma~\ref{rank} to the proved order
+$R=\KB(D_{\le d_j})$. Its comparison and an accepting computation
+for it are primitive recursive. Map a node to the sequence of its
+successive prefixes in $R$, starting with the root; every extension
+gives one new strict comparison and one new row in a single fixed
+budget. If a computable respondent from a matrix at or below $d_j$
+could match all row extensions in this budget, first feed it the
+row for the root. From its resulting matrix, still at or below
+$d_j$, it could then respond to every challenge from $D_{\le d_j}$.
+This contradicts Corollary~\ref{localdiag}. Thus for every standard
+$j$ some specific finite depth-two budget defeats all computable
+responses from that whole diagonal segment. The embedded challenge
+already has rank $\omega$. This conclusion, unlike the equality
+$p_2=\rho(s_4)$, uses only the established direction of the
+finite-diagonal argument and the table construction.
+
+\section{The strength of the global termination claim}
+Write $\mathrm{RecTerm}(B)$ for the assertion that no total recursive
+sequence gives infinitely many successive changed moves from $B$
+without a stationary move. For the global $D$, $\A$ proves
+\[
+ \mathrm{WF}(D)\quad\longleftrightarrow\quad
+ \forall B\,\bigl(B\text{ generated}\ \longrightarrow\
+                        \mathrm{RecTerm}(B)\bigr).            \tag{5}
+\]
+Here indices are ordinary unrelativized machine indices on both sides.
+Given a branch in a diagonal component, compute its digits without
+the branch as oracle: run $e$ on the current list until it halts,
+append its exact running time and continue. Induction on prefixes of
+the given branch proves totality and agreement. Conversely given a
+total recursive changed-digit sequence from $B$, take an index
+returning its $j$th digit on a challenge list of length $j+1$.
+Use a certificate for $B$ in the opening move. Totality constructs
+the successive times and arithmetic comprehension collects the
+branch. No component from the first tag can have a branch.
+
+The same proof over $\A$ gives
+\[
+  \mathrm{WF}(D_{\le B})\ \longleftrightarrow\
+  \mathrm{RecTerm}(B).
+\]
+A computable infinite path from an endpoint of a finite certificate
+lifts to one from $B$ by prepending the certificate. For the converse
+use the empty certificate. In arithmetic this becomes
+\[
+       \forall e\,\exists n\,\forall t\,\neg H(B,e,n,t),
+\]
+where the primitive recursive predicate $H$ checks that the first $n$ digits
+computed by $e$ within $t$ steps form a legal history from $B$.
+A missing digit fails the check.
+
+Thus a positive answer to the \emph{effective} three-row assertion
+would force $\Pj_2\nvdash\mathrm{RecTerm}(s_4)$. Indeed a proof
+of this arithmetic sentence would give a $\Pj_2$ proof of
+well-ordering of $\KB(D_{\le s_4})$ by the tree equivalence and the
+Kleene--Brouwer theorem. Even its restriction to one-entry
+extensions has no computable respondent from $s_4$. This implication
+applies when the effective assertion promises such a respondent for
+every proved recursive minimum principle, or for every fixed
+depth-two table via the extension map above. It does not follow
+merely from $p_2=\rho(s_4)$. For each fixed diagonal $d_j$ the
+weaker arithmetic sentence $\mathrm{RecTerm}(d_j)$ already follows
+from the finite-diagonal theorem.
+
+The global well-ordering of $\KB(D)$ is consequently a true statement
+about a low ordinal presentation. It has no $\Z$ proof, assuming the
+causal simulation theorem of \cite[Sections 5--6]{hist}. Indeed a
+putative proof would give a $\Z$ minimum proof for its verified
+primitive recursive comparison. The pointwise embedding theorem of
+that paper, using accepting computation transcripts for the
+comparison, would produce a computable embedding in one native
+segment, contrary to Theorem~\ref{diagonal}. This deduction uses
+the effective embedding conclusion of the imported theorem. Its
+ordinal equality alone would have no such consequence.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A. P. Goucher, answer on the proof-theoretic ordinal
+of the Bashicu matrix system,
+\href{https://mathoverflow.net/questions/518288/518402}{MathOverflow 518402}.
+\bibitem{ms} A. Montalb\'an and R. A. Shore, The limits of determinacy
+in second order arithmetic: consistency and complexity strength,
+\emph{Israel J. Math.} 204 (2014), 477--508.
+\href{https://richardashore.github.io/papers/pdf/DetPi3ConRev6.pdf}{Authors' text}.
+\bibitem{hist} \emph{Compiling ordered descent histories into single
+Bashicu matrices}, companion manuscript, Sections 1 and 6.
+\bibitem{games} \emph{Finite difference games and two ordinal
+invariants of analysis}, companion manuscript, Sections 1--3.
+\bibitem{section} \emph{Section depth in finite tables and the
+ordinals of projective comprehension}, companion manuscript,
+Sections 2--3.
+\bibitem{finite} \emph{Finite three-row diagonals in the Bashicu
+matrix system and second projective comprehension}, companion
+manuscript, Theorem 1.1.
+\end{thebibliography}
+\end{document}

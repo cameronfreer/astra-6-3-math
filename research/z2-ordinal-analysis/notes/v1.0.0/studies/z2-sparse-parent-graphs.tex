@@ -1,0 +1,338 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[left=1in,right=1in,top=.88in,bottom=.88in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Par}{Par}
+\DeclareMathOperator{\Anc}{Anc}
+\DeclareMathOperator{\WF}{WF}
+\newcommand{\R}{\mathsf{RCA}_0}
+\title{Sparse parent graphs for Bashicu expansion}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Every graph between the immediate-parent and strict-ancestor graphs of a
+native Bashicu position has its exact descent rank. In particular, a
+path with every edge marked in each of $h$ colors attains the maximum
+rank at its width. We also calculate the ranks of two terminal stars
+that differ only by interchanging their two leaves. They attain
+successive color levels. For arbitrary one-color graphs transitive
+closure preserves rank. In higher colors a single transitive edge on
+three vertices raises the rank from one entire color level to the next.
+\end{abstract}
+\maketitle
+\section{The game and the comparison used}
+On a finite linear order $0,\dots,b$ take forward edge relations
+$R_0,\ldots,R_{h-1}$. Delete $b$, or choose $aR_rb$ and replace
+$[a,b]$ by $m\ge1$ consecutive copies of $[a,b)$.
+Copy all edges internal to a block or the prefix $[0,a)$, and all
+edges from the prefix into a block. For two distinct copies $i<j$
+insert exactly the edges
+\begin{equation}\label{rect}
+x_iR'_ky_j\quad\Longleftrightarrow\quad
+k<r,\quad xR_kb,\quad(y=a\ \text{or}\ aR_ky).
+\end{equation}
+The empty graph has no moves. Write $r(D)$ for the rank of the tree of
+plays, with leaves of rank zero, and $\Theta_h=\sup_D(r(D)+1)$ over
+graphs in $h$ colors. The complete graph $K_n^h$ dominates every
+graph of width $n$ by positivity of the rule. Empty colors can be
+omitted, preserving the relative order of the others.
+
+We use two comparison results from the companion papers.
+The native move of a Bashicu array $A$ acts on its strict row-ancestor
+relations $\Anc(A)$ by \eqref{rect} at its native pivot. Conversely,
+every graph move on $\Anc(A)$ is realized by a nonempty finite native
+path ending with exactly that ancestor graph \cite{pivots,graphs}.
+Thus $r(\Anc(A))$ is the native rank $\rho(A)$, and the simulations
+transfer infinite plays over $\R$. These inputs apply also when the
+same graph has several legal pivots. Hunter gives the underlying
+matrix expansion and its well-ordering proof \cite{hunter}.
+
+\section{Keeping only immediate parents}
+Let $\Par(A)$ retain the edge from the immediate row-$k$ parent to
+each column having such a parent, for every $k$. Each column's
+ancestors in a given row form a single chain.
+
+\begin{theorem}\label{sparse}
+For every native position $A$ and every graph $D$ on its columns with
+$\Par(A)\subseteq D\subseteq\Anc(A)$, one has $r(D)=\rho(A)$.
+Over $\R$, absence of an infinite play from $D$ is equivalent to
+absence of an infinite native play from $A$.
+\end{theorem}
+\begin{proof}
+The native pivot uses an immediate edge and so is available in $D$.
+Let $A'$ be its native child. We check that its graph child $D'$
+satisfies the same two inclusions. Positivity and the full-ancestor
+move give the upper inclusion.
+
+Consider an immediate edge in $\Anc(A')$. Within a copy, or from the
+prefix to a copy, any intermediate old ancestor would survive in the
+prefix or the same copy. Thus an immediate edge of this kind already
+comes from an immediate edge in $A$. The assertion inside the prefix
+is identical. For an edge $x_i\to y_j$ between copies, \eqref{rect}
+on the full graph gives $k<r$ and $xR_kb$. If $y\ne a$, the path
+through $a_j$ contradicts immediacy. If $j>i+1$, the path through
+$a_{i+1}$ also contradicts immediacy: the native pivot $a$ is an
+ancestor of $b$ in every lower row. Finally, if $x$ is not the
+immediate $k$-parent of $b$, that parent $p$ satisfies $x<p<b$.
+Then $x_i\to p_i\to a_j$ contradicts immediacy. Hence $y=a$ and
+the required source edge $xR_kb$ belongs to $\Par(A)$.
+Formula \eqref{rect} supplies the direct edge in $D'$. Deletion
+preserves the inclusions by restriction.
+
+Iterating gives a one-move-per-step simulation of every native play
+from $A$ by $D$. In the other direction, play the same actions on
+$\Anc(A)$ and use the finite native paths of Section~1.
+Both maps on plays are effective by finite recursion and each
+simulated move makes positive progress. Rank comparison and the
+pathlessness equivalence follow.
+\end{proof}
+
+For the native diagonal with $n$ columns the strict-ancestor graph
+is $K_n^h$. Its immediate-parent graph is the path on $n$ vertices,
+with each adjacent edge in all $h$ colors. Thus $h(n-1)$ marks suffice
+for the maximum rank at that width. More generally the theorem applies
+whenever the rowwise transitive closure of $D$ equals $\Anc(A)$:
+a cover edge in a finite order cannot be supplied by a path of length
+two or more.
+
+\section{An ordinal jump from interchanging two leaves}
+An ordered injection preserving all indicated edges permits simulation
+of the smaller graph. Trim surplus vertices above the image of its
+last vertex before each action. A deletion removes that image. A copy
+uses the image pivot and the same multiplicity, giving the evident
+injection of the new blocks. Formula \eqref{rect} verifies all
+indicated edges, including those with target equal to the pivot.
+Thus ranks are monotone under this more general embedding as well.
+
+We need a second simulation. Represent vertex $i$ by two vertices
+$s_i<t_i<s_{i+1}$. In each logical color $k$ require
+$s_iR_kt_i$ and, for each logical edge $iR_kj$, require $s_iR_kt_j$.
+Interpret colors by a fixed strictly increasing map if necessary.
+Trim to $t_b$, then play a logical pivot $aR_rb$ at $s_aR_rt_b$.
+The copied physical interval contains both representatives of all
+logical vertices of $[a,b)$. Extra vertices, including $s_b$, are
+unassigned. Inside each copy and from the prefix the requirements are
+inherited. In \eqref{rect} the factor for a logical target $y=a$
+is supplied by $s_aR_kt_a$. For $aR_ky$ it is supplied by $s_aR_kt_y$.
+The source factor is $s_xR_kt_b$. Internal pair edges survive in the
+prefix or a single copy. For deletion one removes $t_b$ and forgets
+the remaining representative. This proves a positive finite simulation
+at every move.
+
+Call a graph a terminal star if all its marks end at $b$. Put
+$P(x)=\{k:xR_kb\}$. For a fixed pivot $(a,r)$ let $B(a,r)$ denote
+the supremum over its children of their ranks plus one. Set
+\[
+ I_x=P(x)\cap[0,r),\qquad
+ d=\left|\bigcup_{a\le x<b}I_x\right|,
+ \qquad e=\max_{a\le x<b}|I_x|.
+\]
+\begin{theorem}\label{star}
+For each pivot of a terminal star,
+$\Theta_e\le B(a,r)\le\Theta_d$. In particular, if one source carries
+all surviving colors then $B(a,r)=\Theta_d$. The same bounds hold
+as implications between the corresponding pathlessness assertions
+over $\R$: termination for all $d$-color starts implies termination
+for all children of this pivot, which implies termination for all
+$e$-color starts.
+\end{theorem}
+\begin{proof}
+Children have no internal marks. Every mark is from a copy of $x$
+to a later copy of $a$, of color in $I_x$. This gives the upper bound.
+Choose $x$ with $|I_x|=e$. In a child with $2n$ copies take
+$s_i=x_{2i}$ and $t_i=a_{2i+1}$ for $0\le i<n$. These pairs
+represent $K_n^e$ by the preceding simulation, including when $x=a$.
+Their ranks are cofinal as $n$ varies. For zero colors, width alone
+gives cofinality in $\Theta_0=\omega$. The inclusions of plays just
+constructed give the stated implications without forming ordinals.
+\end{proof}
+
+\begin{corollary}\label{swap}
+On $0<1<2$, mark $0\to2$ in color $h$ and $1\to2$ in all colors
+below $h$, where $h\ge1$. This graph has rank $\Theta_h$. Interchange
+vertices 0 and 1, leaving the marks attached to their vertices.
+Its rank becomes $\Theta_{h-1}$. For each graph, pathlessness is
+equivalent over $\R$ to termination at every start in the indicated
+number of colors.
+\end{corollary}
+\begin{proof}
+In the first order the highest pivot retains all $h$ lower colors
+at one source. In the reversed order it retains none. The pivot in
+color $h-1$ at vertex 0 now retains exactly the $h-1$ colors below
+it, all at vertex 0. All other pivots have at most that many surviving
+colors. Deletion leads to a finite edgeless graph. Apply
+Theorem~\ref{star} to this finite list of actions.
+\end{proof}
+
+The orders of this corollary are distinct since
+$\Theta_0=\omega$, $\Theta_1=\varepsilon_0$ and, for $h\ge1$,
+$\Theta_{h+1}$ is at least the first epsilon number above $\Theta_h$
+\cite{graphs}. Exactly $h+1$ marks are necessary to attain rank
+$\Theta_h$ in any finite graph: at most $h$ marks use at most $h$
+distinct colors, where every single start has smaller rank.
+The first star attains this minimum. At $h=2$ the two ranks are
+$|\Pi^1_1\text{-}\mathsf{CA}_0|$ and $\varepsilon_0$ by the two-row
+comparison of \cite{pivots}. Thus the location of a single high-color
+source relative to the lower-color source changes which fixed finite
+game has the strength of termination at every two-color start. The
+calculation uses neither a formula enumeration nor the proposed
+three-row comprehension bound.
+
+\section{Transitive closure off the native diagrams}
+Write $D^+$ for rowwise transitive closure.
+\begin{theorem}\label{tc}
+In one color $r(D^+)=r(D)$ for every ordered graph, and pathlessness
+is equivalent over $\R$.
+\end{theorem}
+\begin{proof}
+For one color a copy introduces no edges between copies. Transitive
+closure therefore commutes with deletion and, at any given pivot,
+with the graph construction for copying. Indeed every path in a
+copy can use only that copy and the prefix, whose union reproduces
+the old graph below $b$. There are no paths between distinct copies.
+
+Suppose $a\to b$ in $D^+$, witnessed by
+$a=v_0\to v_1\to\cdots\to v_l=b$ in $D$. To expose the edge at
+the same width, pivot first at $v_{l-1}$ with two copies, when
+$l>1$. Trim the second copy to its first vertex. The new prefix
+below $b$ is unchanged, and vertices below $v_{l-1}$ send an edge
+to the new terminal precisely when they sent an edge to $v_{l-1}$.
+Thus $v_{l-2}$ now has a direct edge to the terminal. Repeat down
+the path until $a$ has a direct edge, and play the original
+multiplicity there. The final construction depends only on the
+unchanged prefix below $b$. Its transitive closure is exactly the
+prescribed child of $D^+$. This gives a positive finite simulation
+and the reverse simulation follows by inclusion. Each preparatory
+operation takes at most $b$ moves, and there are at most $b-1$ of
+them for $b\ge1$.
+\end{proof}
+
+\begin{lemma}\label{passive}
+Suppose the vertices have two types, active and passive. There are
+$d$ ordinary colors between active vertices, and one additional
+color whose edges all go from active to passive vertices. There are
+no other edges. The tree of plays embeds by a step-preserving
+simulation into the game in $\max(1,d)$ colors.
+\end{lemma}
+\begin{proof}
+Types are inherited by copies. A pivot in the additional color ends
+at a passive vertex, so there are no incoming marks of another color
+to generate crossing edges. An ordinary pivot has active endpoints.
+In the additional color a crossing edge cannot be generated, since
+its source would have to send that color to the active last vertex.
+In any ordinary crossing edge the source is active, and the target
+equals the active pivot or receives an ordinary edge from it. Thus
+the type conditions persist. Rename the ordinary colors in their
+original order and send the additional color to zero. Replay every
+logical move using its new color in a physical graph containing all
+the relabeled edges. Every required crossing uses two ordinary colors
+whose strict comparison was preserved. Consequently the physical
+graph continues to contain every required edge. Extra physical
+edges are harmless. Each step is a single move on the same columns.
+\end{proof}
+
+\begin{theorem}\label{jump}
+For $h\ge1$ let $D_h$ have vertices $0<1<2$, edges $0\to1\to2$
+in color $h$, and $0\to2$ in every color below $h$. Rowwise
+transitive closure adds the single mark $0R_h2$. Then
+\[
+ r(D_h)=
+ \begin{cases}\omega^\omega& h=1,\\ \Theta_{h-1}& h\ge2,\end{cases}
+ \qquad r(D_h^+)=\Theta_h .
+\]
+For $h\ge2$, pathlessness for $D_h$ is equivalent over $\R$ to
+termination at all $(h-1)$-color starts. For every $h\ge1$ the
+corresponding equivalence for $D_h^+$ uses $h$ colors.
+\end{theorem}
+\begin{proof}
+The pivot at 1 gives a root with $m$ leaves in the single color $h$.
+There is no lower source in its copied singleton. This child's
+rank is $\omega^m$ by the root exponentiation formula \cite{graphs}.
+Deletion gives one edge. A pivot in color $r<h$ at 0 gives $m$ pairs
+$(0_i,1_i)$. Within each pair its only edge has color $h$. The
+$0_i$ form a complete graph in the $r$ colors below $r$, and there
+are no other edges. Indeed the only possible lower source is 0,
+and none of the lower colors joins 0 to 1. The new pivot at 0
+in $D_h^+$ gives precisely the same configuration with $r=h$.
+
+For $r\ge1$, embed $K_m^r$ on the first vertices of the pairs.
+Lemma~\ref{passive} with the second vertices passive gives a
+finite $r$-color majorant for each child. As $m$ varies the supremum
+of the child ranks plus one is therefore exactly $\Theta_r$.
+For $r=0$ the configuration consists of $m$ disjoint single edges
+of rank $\omega$ each. Disjoint concatenation adds ranks
+\cite{graphs}, giving $\omega\cdot m$. The contributions from
+$r=0$ and the pivot at 1 thus have suprema $\omega^2$ and
+$\omega^\omega$, respectively. Now $\Theta_1=\varepsilon_0$ and
+the color levels increase strictly. Taking the largest of these
+finitely many branch suprema proves the formulas.
+
+For the pathlessness assertions, all children on the upper-bound
+side have simulations in the stated palette, using one color for
+the disjoint edges and the root with leaves. In the other direction,
+given a graph on $m$ vertices use the pivot producing $m$ pairs at
+the maximal indicated ordinary palette. The first vertices contain
+its complete majorant. The opening move, the embedding, and all
+subsequent play translations require only finite recursion.
+\end{proof}
+
+Three vertices are necessary for a transitive shortcut. Here is a
+proof-theoretic consequence at the first impredicative level.
+
+\begin{corollary}
+Put $P=\Pi^1_1\text{-}\mathsf{CA}_0$. Then $P$ proves termination
+from $D_2$, and cannot prove termination from $D_2^+$. There is a
+single Boolean oracle program which, initialized at these respective
+graphs, computes functionals of minimum decision-tree ranks
+$\varepsilon_0$ and $|P|_{\Pi^1_1}$. The first initialization has a
+$P$ proof of totality. The second functional has no $P$-provably
+total oracle-machine representative.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{jump} identifies the two termination assertions with
+one-color and two-color termination. The former follows in $P$ from
+the one-color comparison with $\varepsilon_0$. The latter has a
+recursive history tree of rank $\Theta_2=|P|_{\Pi^1_1}$
+\cite{pivots}. If $P$ proved its pathlessness, arithmetic
+comprehension would make its root-inclusive Kleene--Brouwer order
+a $P$-provable well-order of type at least $|P|_{\Pi^1_1}+1$.
+
+Use the program of \cite[Section 5]{graphs}. At a live graph it asks
+the oracle at the address of the play so far. Two replies return
+the two bits. A continuation gives a move and a copy index,
+appended to the address. Invalid moves and the empty graph return
+zero. The minimum-rank calculation in that paper applies to every
+fixed starting graph. The first initialization terminates provably
+in $P$. A $P$-provably total oracle machine at the second
+initialization would supply a $P$-provably pathless recursive tree
+of finite computations with consistent oracle answers. An infinite
+branch would give an oracle witnessing divergence. The tree's
+Kleene--Brouwer order would therefore be a $P$-provable well-order,
+of type strictly below $|P|_{\Pi^1_1}$ since $P$ can append a last
+point to any of its provable well-orders. Suppressing deterministic
+steps and reusing answers to repeated queries gives a decision tree
+of no greater rank. This contradicts the minimum just computed.
+\end{proof}
+
+At arbitrary finite heights
+the upper ranks in Theorem~\ref{jump} have supremum
+$|Z_2|_{\Pi^1_1}$ under the global Bashicu comparison of \cite{graphs,pivots}.
+Theorem~\ref{sparse} uses that each row is a native parent forest
+and that the row relations fit the native pivot. The three-vertex
+example shows why rowwise transitive closure alone cannot extend it
+to arbitrary colored graphs. The finite rank theorems here do not
+verify a uniform translation of arbitrary $Z_2$ proofs in PRA.
+
+\begin{thebibliography}{9}
+\bibitem{graphs} \emph{Ordinal ranks of colored interval copies},
+companion paper, Sections 1--4.
+\bibitem{pivots} \emph{Choosing a pivot in the Bashicu matrix system},
+companion paper, theorem on native simulation and corollaries on
+the two-row comparison.
+\bibitem{hunter} R. Hunter, \emph{Well-Orderedness of the Bashicu Matrix
+System}, \href{https://arxiv.org/abs/2307.04606}{arXiv:2307.04606v3}.
+\end{thebibliography}
+\end{document}

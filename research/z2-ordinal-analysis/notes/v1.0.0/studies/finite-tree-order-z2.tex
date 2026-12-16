@@ -1,0 +1,677 @@
+% Compile twice with pdflatex. The bibliography is included in this file.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A finite-tree order for Z2 and a relative consistency proof}}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\IS}{\mathsf I\Sigma_1}
+\newcommand{\ot}{\operatorname{ot}}
+\newcommand{\WF}{\operatorname{WF}}
+\newcommand{\WO}{\operatorname{WO}}
+\newcommand{\TI}{\operatorname{TI}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Bad}{\operatorname{Bad}}
+\newcommand{\stage}{\operatorname{st}}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\emptyw}{\langle\rangle}
+\newcommand{\pto}{\lvert\Z\rvert_{\Pi^1_1}}
+\title[An order for full second-order arithmetic]{A finite-tree order for \(\Z\)\\ and a relative consistency proof}
+\date{December 2, 2026. Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We give a primitive recursive presentation of the proof-theoretic ordinal of full second-order arithmetic. Its terms are finite records of Boolean matrices, quantified formula evaluations, and pairs of natural numbers. A proof interrogates a trial record in a bounded number of successive requests. The remaining requests and the wait for the next input digit give the scalar decrease. Each finite collection of matrix requirements has realizable prefixes in full second-order arithmetic. We assign labels to contractions of negatively translated proofs and read cut-free arithmetic \(\omega\)-derivations from them. For each provable recursive well-order \(R\), an induction sequent forces every such cut-free derivation to have rank at least \(\ot(R)\). Closed head reduction gives a relative consistency proof over primitive recursive arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(\Z\) be classical two-sorted arithmetic with full comprehension, including set parameters. If \(R\) is a recursive presentation of a linear order, write \(\WO(R)\) for the assertion that no set codes an infinite descending sequence in \(R\). We use the ordinary definition
+\[
+   \pto=\sup\{\ot(R):R\text{ is recursive and }\Z\vdash\WO(R)\}.
+\]
+Statements about actual order types are made in the classical metatheory, with \(\Pi^1_1\)-soundness of \(\Z\). Derivability statements specify their base theories.
+
+The definition by a supremum leaves open how to present the ordinal. One can enumerate proofs of well-ordering and form a sum of their presentations. Our single-matrix order \(C^\dagger\), defined in Section~\ref{sec:counters}, instead compares finite strings by elementary tests on Boolean entries, witnesses, and pairs of counters. Theorem~\ref{thm:counterrank} identifies its order type and proves its local rank decrease. Corollary~\ref{cor:counterscons} derives consistency using one parameterized quantifier-free induction instance. For these two results one may read Section~\ref{sec:counters} directly, using the numerical word convention in Section~\ref{sec:order}, the timed descent tree in Section~\ref{sec:tree}, and the elementary Kleene--Brouwer path argument. The proof uses neither an external arithmetic rank certificate nor a reflection theorem about coded models. The proof reductions and their necessary ordinal heights are in Sections~\ref{sec:head}--\ref{sec:reader}.
+
+We first give a related two-table order. Its game length controls which comprehension axioms can be interpreted in the lower table. A second parameter bounds the finite ordinal labels placed on the tree of attempts to construct the tables. This first construction uses a finite-level reflection theorem and an arithmetic rank theorem.
+
+\begin{theorem}\label{thm:main}
+The primitive recursive order \(O\) of Definition~\ref{def:order} has the following properties.
+\begin{enumerate}
+\item \(\ot(O)=\pto\). For every standard \(u\in O\), \(\Z\) proves that the segment below \(u\) is well-ordered.
+\item From a \(\Z\)-proof of a closed \(\Pi^1_1\) sentence one obtains a cut-free arithmetic \(\omega\)-derivation of its matrix, with free set parameters. Its positions have primitive recursive \(O\)-labels, strictly decreasing from an inference to each premise.
+\item There are primitive recursive functions \(a,\stage\) such that \(\PRA\) proves
+\begin{equation}\label{eq:main}
+\Bad(p)\ \longrightarrow\
+ a(p,t)\in O\ \land\ a(p,t+1)<_O a(p,t)\
+                 \land\ \stage(a(p,t))=t .
+\end{equation}
+Here \(\Bad(p)\) means that \(p\) is a \(\Z\)-proof of \(0=1\). In particular \(\PRA\) plus one parameterized instance of quantifier-free transfinite induction on \(O\) proves \(\Con(\Z)\).
+\end{enumerate}
+\end{theorem}
+
+Finite-level reflection supplies enough models to rule out a descent in each fixed block. In the reverse direction one proof in \(\ACA\) rules out a path in an auxiliary tree \(U\), since its paths would provide both a derivation and a counterexample to its end sequent. Arai's arithmetic ranking theorem yields a primitive recursive rank for \(U\) below a fixed ordinal less than \(\varepsilon_0\). We use this rank for two different proof constructions. The arithmetic \(\omega\)-derivation in (2) is reconstructed from its end formula. Section~\ref{sec:head} instead reduces a translation of the supplied derivation, transferring instance-wise normalization certificates to decreasing ordinal labels on actual contractions. The latter labels depend on the initial proof and the preceding steps.
+
+\section{Finite records and the order}\label{sec:order}
+Write \(\pi(i,j)=(i+j)(i+j+1)/2+j\) for Cantor pairing. Code numerical words by
+\[
+ c(\emptyw)=0,\qquad c(v\cat\pair j)=1+\pi(c(v),j).
+\]
+The parent of every positive code is strictly smaller. Bounded iteration decodes the word, and \(|v|\le c(v)\). All tuples of variable length below use this coding. In a table \(S\) a row \(S_i\colon\mathbb N\to\mathbb N\) represents the set \(\{j:S_i(j)>0\}\).
+
+\begin{definition}\label{def:record}
+Fix \(r\ge1\) and \(x\in\mathbb N^{\mathbb N}\). A \emph{record over \(x\)} names tables \(A,M\), an \(A\)-row equal to \(x\), an \(M\)-row equal to each given \(A\)-row, and one \(M\)-row \(u\) satisfying \(u(\pi(i,j))=A_i(j)\) for all \(i,j\).
+
+In each table the record gives indices for zero, successor, identity and the two pairing projections. Given rows \(a,b\), it supplies indices for their composition, their pointwise pair, and the row \(w\) given by
+\[
+ w(\pi(t,0))=a(t),\qquad
+ w(\pi(t,j+1))=b\bigl(\pi(\pi(t,j),w(\pi(t,j)))\bigr).
+\]
+For each \(a\) it names a section-search row. Its value at \(t\) is zero if the section has no zero; otherwise it is one plus the least \(j\) with \(a(\pi(t,j))=0\). The selectors for these operations are cells in the record.
+
+For each board \(e=A_i\), play \(r\) alternating row choices from \(S\), where \(S=A\) or \(M\). The first choice is existential. For the chosen rows \(y_1,\ldots,y_r\), put
+\[
+ b(t)=e\bigl(c(\pair{c(y_1\res t),\ldots,c(y_r\res t)})\bigr).
+\]
+The terminal assertion is \(\exists t\,b(t)=0\) for even \(r\) and \(\forall t\,b(t)>0\) for odd \(r\). The record gives a bit at every position of either game. At an existential position a true bit names a true child; a false bit requires all children to be false. Universal positions use the dual conditions. At a terminal position use the same witness and challenger rules for the length \(t\). The two root bits must agree for each \(i\).
+\end{definition}
+
+Let \(P_r\) be the tree of pairs \((s,v)\) of words of the same length \(m\), approximating \(x\) and its record respectively. Enumerate the numerical instances of the rules in Definition~\ref{def:record}; a universally quantified entry has a numerical challenger in its instance. At length \(m\) inspect the first \(m\) instances. Defer an instance when it first requests a missing digit, and reject any completed failure. Appendix~\ref{app:coding} fixes the enumeration. This is a primitive recursive test, uniformly in \(r,s,v\). A completed failure persists on extensions. Conversely, a violation in an infinite record is detected at some finite length: both the instance number and the finite list of coordinates used in its test are bounded.
+
+Let \(G_0\) consist of the single code \(0\), and let \(G_{k+1}\) consist of the finite nonincreasing lists over \(G_k\), ordered lexicographically, a proper prefix coming first. By Cantor normal form,
+\[
+ \gamma_0=1,\qquad \gamma_{k+1}=\omega^{\gamma_k},\qquad
+ \ot(G_k)=\gamma_k .
+\]
+Validity and comparison are primitive recursive jointly in depth and the numerical codes. Each entry of a nonempty word has smaller code than the word. Thus the tests can be computed by bounded tables of comparisons on subcodes, working up through the depths.
+
+\begin{definition}\label{def:order}
+For \(r,k\ge1\) let \(Q_{r,k}\) be the tree of finite words of pairs \((s(j),l(j))_{j<m}\), where \(l(j)\in G_k\). A word \(v\) is \emph{active} if
+\[
+ c(v)<m,\qquad (s\res |v|,v)\in P_r .
+\]
+For every active nonempty \(v\) with parent \(v^-\), require \(l(c(v))<_{G_k}l(c(v^-))\).
+Let \(B_{r,k}=\mathrm{KB}(Q_{r,k})\) use the Kleene--Brouwer order on the paired numerical digits: extensions precede their proper prefixes, and at the first differing digit use the numerical order. Let \(C\) be the ordered sum of these blocks in increasing lexicographic order of \((r+k,r)\). Let \(O\) be the lexicographic order of finite nonincreasing lists over \(C\), a proper prefix coming first.
+\end{definition}
+
+The active parent has a smaller address and is itself active. Once a slot is present, its activity depends only on the prefix already read. These observations give prefix closure of \(Q_{r,k}\) and primitive recursiveness of the domain and comparison of \(O\). For example, take zero input digits in \(Q_{1,1}\). At the first three slots \(v\) is respectively \(\emptyw,\pair0,\pair{0,0}\). All three are active. The \(G_1\)-labels \(2,1,0\), where \(n\) denotes the list of \(n\) zero exponents, give a term strictly below each of its proper prefixes. Replacing its last label with \(1\) violates the parent inequality.
+
+\section{Well-foundedness of the blocks}
+\begin{lemma}\label{lem:reflect}
+For each standard \(r\ge1\), \(\Pi^1_r\text{-}\mathsf{CA}_0\) proves that every input \(x\) admits a record as in Definition~\ref{def:record}.
+\end{lemma}
+\begin{proof}
+Work first in strong \(\Sigma^1_r\) dependent choice. By \cite[Theorem~2.7]{asy} there is a coded \(\beta_r\)-model containing \(x\), and another containing \(x\) and the code of the first. Here correctness is for formulas with parameters from the respective model. The models have the same numbers. Every column of the first belongs to the second by arithmetic comprehension.
+
+Convert each code to a table by listing the total functions whose graphs are its columns, replacing a nongraph by the zero function. This operation is arithmetic in the model code. In particular the second model contains the entire first table as one function. Arithmetic comprehension yields the graphs of the required output rows; arithmetic comprehension in the ambient theory selects least indices for them. The board assertion for a lower parameter has \(r\) alternating function quantifiers followed by an arithmetic formula. Quantification over total functions can be expressed by quantification over their graphs in either model. Correctness therefore gives agreement of the two roots. For fixed \(r\), the bits at all positions are arithmetic in the two codes, by a fixed finite nesting of number quantifiers over row indices. Arithmetic comprehension gives their table and the least witnesses. This yields an infinite record.
+
+The statement \(\forall x\exists v\,\forall m\,((x\res m,v\res m)\in P_r)\) is \(\Pi^1_2\). Apply the conservation of strong \(\Sigma^1_r\) dependent choice over \(\Pi^1_r\text{-}\mathsf{CA}_0\) used in \cite[Corollary~2.15, \(e=0,\ i=r\)]{asy}. Only the fixed-\(r\) instance is used.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+For fixed \(r,k\ge1\), \(\Z\vdash\WO(B_{r,k})\). Every individual \(O\)-term lies in an initial segment provably well-ordered in \(\Z\). In particular \(\ot(O)\le\pto\).
+\end{proposition}
+\begin{proof}
+In \(\ACA\), a descending sequence in the KB order of a numerical tree yields a path. Indeed, after a prefix has stabilized the exact prefix itself can occur at most once. Thereafter the next digit can only decrease until it too stabilizes. For each depth the unique prefix eventually extended by all terms is arithmetic in the sequence. Comprehension collects the compatible prefixes.
+
+Apply this to a purported descent in \(B_{r,k}\). The resulting path gives an input \(x\) and infinitely many labels. By Lemma~\ref{lem:reflect} take a record \(v\) over \(x\). Each prefix of \(v\) is active at its address on the path. Their labels descend strictly in \(G_k\), a contradiction.
+
+For completeness, \(\Z\) proves that taking finite nonincreasing lists preserves well-ordering. Induct on an exponent \(b\) in the given well-order. Lists with entries strictly below \(b\) are a nested union of initial segments of lists with entries at most \(a\), for \(a<b\), with the empty list included. A descent would remain in the segment containing its first term. Allowing \(b\) as well gives an \(\omega\)-sum of copies of the former order, according to the number of leading \(b\)'s. Full comprehension licenses transfinite induction on this property. This proves \(\WO(G_k)\) for each fixed \(k\) and also applies to the list order over a finite sum of blocks.
+
+Every block has finitely many predecessors. Thus the finite initial sums of blocks, and the list orders over those sums, are recursive well-orders provable in \(\Z\). Every term of \(O\) occurs in such a list order, and each is an initial segment of \(O\). Their union has type at most \(\pto\).
+\end{proof}
+
+\begin{proposition}[External well-ordering of the finite-record terms]\label{prop:external}
+Classical set theory with choice proves \(\WO(C)\) and \(\WO(O)\) directly from Definition~\ref{def:order}.
+\end{proposition}
+\begin{proof}
+Given \(x\in\mathbb N^\mathbb N\), consider the two-sorted set structure \((\mathbb N,\mathcal P(\mathbb N))\) in the arithmetic language. Close the graph of \(x\) and the numerals under countably many Skolem functions, chosen for the formulas of this language. The resulting countable elementary substructure has the standard numbers. Code an enumeration of its predicate sort by one real. Make a second countable elementary substructure containing that real and the graph of \(x\). It contains each column of the first code, as well as the coded table of all its graph columns with nongraphs replaced by zero. These inclusions follow by arithmetic definability in the second structure. Represent each predicate sort by a table of total functions as in Lemma~\ref{lem:reflect}. Both substructures agree with the full structure on the sentence asserting a win for a given lower board, at each finite length \(r\). The actual truth values at all finite positions and least witnesses give a complete record over \(x\), for whichever \(r\) is required.
+
+An infinite descending sequence in \(C\) eventually stays in one block, since its block indices form a nonincreasing sequence of natural numbers. Within that block it yields a path in \(Q_{r,k}\). Take the record just constructed over the path's input. At the successive addresses of its prefixes the path supplies a strictly descending sequence in \(G_k\), contrary to Cantor normal form below \(\gamma_k\). The list argument of Proposition~\ref{prop:upper} gives \(\WO(O)\). This argument quantifies over a set structure in the external metatheory. Its proof uses no soundness premise for the target deductive system and no normalization certificate. The internal claim that \(\Z\) proves particular proper segments uses the fixed-level conservation argument of Lemma~\ref{lem:reflect}.
+\end{proof}
+\section{A tree indexed by source proofs}\label{sec:tree}
+We use a one-sided classical sequent calculus with cut. Formulas are in negation normal form. Number terms are built from \(0,S,+,\cdot\); literals are number equalities, set memberships and their negations. Set equality is an extensional abbreviation. The nonlogical initial sequents are elementary arithmetic, set induction and all instances of comprehension with parameters. Formula induction follows by comprehension and set induction. Proof codes identify the matrix at a comprehension initial sequent. Formation, substitution, freshness and local proof checking are primitive recursive.
+
+Fix a universal machine. Let \(H_e\) consist of the empty word and the words \(\pair{\pi(b_0,h_0),\ldots,\pi(b_{m-1},h_{m-1})}\) such that, for each \(i<m\), machine \(e\) accepts \(c(\pair{b_0,\ldots,b_i})\) within \(h_i\) steps. This is a uniformly primitive recursive family of trees. Let \(N(e)\) be the fixed formula asserting that no set coding a total numerical function gives a path through \(H_e\). When \(e\) is an index in a proof code, use its numeral in this formula.
+
+A \emph{header} \(z\) is of one of two kinds. The first consists of \(e\) and a derivation \(p\) of \(N(e)\); put \(H(z)=H_e\). The second consists of a derivation \(p\) of \(0=1\); put \(H(z)=\{0^t:t\in\mathbb N\}\). Use disjoint numerical tags for the two kinds. For an accepted header let \(L(p)\) be one more than the largest height of a comprehension matrix in \(p\), using one if there are none. Height counts connectives and quantifiers on the longest branch. Put \(r(p)=2+2L(p)\).
+
+Define a numerical tree \(U\) with empty root. A nonempty node begins with an accepted header \(z\); its remaining digits are coordinatewise pairs of words \(s,v\) of equal length such that
+\begin{equation}\label{eq:U}
+ s\in H(z), \qquad (s,v)\in P_{r(p)}.
+\end{equation}
+Both tests in~\eqref{eq:U} are prefix closed and primitive recursive. The proof we need concerns the single tree \(U\), with the quantifier over headers internal to \(\ACA\).
+
+\begin{lemma}[Lower-table satisfaction]\label{lem:sat}
+Work in \(\ACA\) with a complete record \(f\) as parameter. There is an arithmetic predicate \(T(\varphi,d)\) on formula codes and assignments satisfying the compositional truth clauses for the structure whose set domain is given by the positive sets of the \(A\)-rows. Moreover, for each \(\varphi(j)\) and assignment to its parameters the set of \(j\) satisfying \(T(\varphi,d[j])\) is represented by an \(M\)-row.
+\end{lemma}
+\begin{proof}
+Represent a set assignment by a lower row index. In \(M\) construct, by course-of-values recursion on syntax, an index \(I(\varphi)\) for a row whose argument is the numerical assignment code \(d\). At number literals evaluate the terms; at membership literals read \(u(\pi(i,j))\), where \(i\) names the assigned lower row and \(j\) is the evaluated argument. At Boolean nodes take the corresponding pointwise operation on the previously obtained rows. At an existential node with immediate subformula \(\psi\), form the row on \(\pi(d,i)\) which is zero precisely when the row \(I(\psi)\) is true on the assignment updated by \(i\). Section search followed by the positivity test gives the desired row on \(d\). For a universal node search instead for a false instance. In the number sort \(i\) ranges over numbers, and in the set sort it ranges over lower row indices.
+
+Each constructor requires only selectors for fixed row operations. In particular the indices can be computed by primitive recursion relative to \(f\), without a search for indices satisfying a truth specification. Define \(T(\varphi,d)\) by positivity of \(M_{I(\varphi)}(d)\), with an arbitrary default on malformed codes. The selector equations give the truth clauses. Arithmetic induction on syntax gives duality, substitution, invariance under changes to unused names and extensional invariance of set assignments. This uses a truth predicate for the \emph{lower} structure defined from the \emph{upper} table and its selectors. Composing \(I(\varphi)\) with the numerical update \(j\mapsto d[j]\) gives the last assertion.
+\end{proof}
+
+\begin{lemma}[Comprehension transfer]\label{lem:transfer}
+In \(\ACA\), let \(f\) be a record of even game length \(2+2L\). For every matrix \(\varphi\) of height at most \(L\) and every assignment \(d\) of its parameters in \(A\), there is an \(A\)-row \(Z\) such that
+\begin{equation}\label{eq:transfer}
+ Z(j)>0 \quad\longleftrightarrow\quad T(\varphi,d[j])
+ \qquad(j\in\mathbb N).
+\end{equation}
+The assertion is uniform in \(L,\varphi,d\).
+\end{lemma}
+\begin{proof}
+First compile a matrix of height at most \(L\) into an evaluation game with \(L\) pairs of moves. Each pair has an existential row followed by a universal row. A disjunction is selected by the parity of the existential row's zeroth entry, and a conjunction by that of the universal row. A number quantifier takes the corresponding player's zeroth entry. A set quantifier binds that player's entire row. Ignore the other move of the pair. After a literal is reached, all remaining moves are dummy.
+
+On a tuple of finite prefixes the board returns zero precisely when the test has reached a true literal with all its queries answered. Missing digits, malformed inputs and false literals give a positive value. Every true literal along complete rows is detected at a finite length, since evaluation of the given terms and choices uses finitely many coordinates. Detection persists on extensions. The evaluator performs primitive recursion on numerical formula and term codes. A finite list of parameter rows can be packed into a single lower row by recursion on the list, adding one tag by a primitive recursive case distinction at each step. The evaluator thus defines an \(A\)-board uniformly from the formula, its assignment and the number of moves. In \(M\) this board is evaluated with exactly the same entries.
+
+Two properties of the recorded bits will be used. In a single table, positions with the same remaining quantifiers have equal bits if their terminal payoffs agree on each common continuation. Induct on the number of remaining moves using the existential and universal child clauses. Here the terminal payoff is the existence of a zero, irrespective of the length at which it is detected. Secondly, in \(A\) the bit at an evaluation position with enough remaining pairs equals \(T\) for its residual formula and updated assignment. Induct on residual height, with an induction on the dummy moves at a literal. Constant rows realize both parities and every number. All lower set indices are available as moves, and an unused choice has no effect. Both inductions quantify only over numerical codes relative to \(f\).
+
+For each \(j\) let \(B_j^+,B_j^-\) ignore the first pair and then play respectively \(\varphi(j)\) and its syntactic dual. Their lower root bits are \(T(\varphi,d[j])\) and its complement. Their upper root bits have the same respective values by agreement. Define a third lower board \(E\). Its first existential row is a candidate \(Z\); the zeroth entry of its first universal row is a challenge \(j\). Continue with the positive game if \(Z(j)>0\), and the negative game otherwise. The terminal test waits until the entry \(Z(j)\) is available.
+
+In \(M\) play the row \(Y\) of Lemma~\ref{lem:sat} for the existential move on \(E\). After a challenge \(j\), all subsequent complete plays have the same payoffs as in the appropriate \(B_j^\pm\) after two dummy moves. The first bit property identifies the residual upper bit with the root of that board. By the choice of \(Y\) it is true for every challenge. Thus \(E\) has true upper root, and therefore true lower root. Its named lower existential witness \(Z\) succeeds against every constant challenge \(j\). The same comparison of residual bits, now in \(A\), proves~\eqref{eq:transfer}.
+\end{proof}
+
+\begin{proposition}\label{prop:master}
+\(\ACA\vdash\WF(U)\).
+\end{proposition}
+\begin{proof}
+A path would give a header \(z\), a proof \(p\), an input \(x\) and a complete record \(f\). The input is an \(A\)-row. For each line of \(p\) assert that under every assignment its sequent has a \(T\)-true formula. This assertion is arithmetic in \(f\), so induction over the lines of \(p\) is available. Elementary arithmetic holds on the common number sort. Set induction follows from arithmetic induction on positivity of the designated row. Lemma~\ref{lem:transfer} proves every comprehension initial sequent in \(p\) at all its parameter assignments. The Boolean rules preserve disjunctive truth. Existential introduction uses the interpreted witness; universal introduction varies the fresh eigenvariable over its sort. Cut uses duality at its cut formula, with no bound on the latter's height. The structural rules preserve truth.
+
+For the contradiction header the end sequent is false. For the first kind of header the graph of the input row is represented in \(A\), by primitive recursive row closure. The formula \(N(e)\) tests this graph by a fixed arithmetic path predicate. Its computation has the same numerical meaning in the lower structure, since the numbers and the graph entries agree. Induction on the numeral for \(e\) handles the variable index. Every prefix passes the path test by~\eqref{eq:U}. This too contradicts the end sequent.
+\end{proof}
+
+\section{Rank extraction and cofinality}
+\begin{proposition}\label{prop:label}
+There are a fixed \(K\ge1\) and a primitive recursive \(F\) with the following properties, provable in \(\IS\). If \(z\) is a header with proof \(p\) and \(s\in H(z)\), then \(F(z,s)\) is a word of length \(|s|\) in \(Q_{r(p),K}\). If \(s\cat\pair b\in H(z)\), then \(F(z,s\cat\pair b)\) properly extends \(F(z,s)\).
+\end{proposition}
+\begin{proof}
+Order the nodes of \(U\) by strict extension, with longer words smaller. Adjoin a new point above all nodes and leave unused codes isolated. The resulting primitive recursive relation \(\prec\) is provably irreflexive and transitive in \(\IS\). In \(\ACA\), a nonempty set without a \(\prec\)-minimal element yields a descending chain by least numerical choices. Removing the optional first point, the chain gives compatible words of unbounded length in \(U\), contrary to Proposition~\ref{prop:master}. Hence \(\ACA\vdash\TI(\prec)\).
+
+By \cite[Theorem~1.1]{arai-rank} there are a primitive recursive \(g\) and an \(\alpha<\varepsilon_0\) for which \(\IS\) proves
+\[
+ y\prec w \quad\Longrightarrow\quad g(y)<_{\varepsilon_0}g(w)<_{\varepsilon_0}\alpha.
+\]
+The adjoined point bounds every node value. Fix \(K\) with \(\alpha<\gamma_K\). Below this fixed bound, hereditary Cantor normal forms convert to \(G_K\)-codes by recursively expanding exponent lists. Induction on the fixed depth verifies preservation of comparison in \(\IS\). Give the conversion a default value elsewhere, and write \(g_K\) for its composite with \(g\).
+
+Give \(F(z,s)\) input digits \(s\). For each slot \(j=c(v)<|s|\), give it label zero if \(v\) is inactive. Otherwise give it the label
+\[
+     g_K\bigl(\pair z\cat [s\res |v|,v]\bigr),
+\]
+where \([q,v]\) denotes the word of coordinatewise paired digits. Its argument is a \(U\)-node by prefix closure of \(H(z)\). For an active nonroot \(v\) the parent slot uses the corresponding proper prefix of that node. The rank inequality is exactly the required slot inequality. An old slot uses the same input prefix after extension, so the next word properly extends the previous one. These are bounded checks on the slot indices and the fixed rank certificate. Totalize \(F\) off its indicated domain.
+\end{proof}
+
+The constants \(K,g_K\) can be specified by taking the first triple in an effective enumeration of depths, primitive recursive definitions and \(\IS\)-derivations of rank validity on \(U\) and strict decrease on its edges. Proposition~\ref{prop:label} guarantees termination of this metatheoretic search. No such search occurs in the comparison of terms or in the evaluation of \(F\) with its constants fixed. We have not extracted the numerical certificate. Appendix~\ref{app:rank} gives the direct tree version of the extraction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(1)}]
+Let \(\Z\vdash\WO(R)\) for a recursive presentation \(R\). Choose a machine \(e\) accepting each finite nonempty string of elements of the domain that descends in \(R\). A path in \(H_e\) projects to an \(R\)-descent: the certifications give the successful domain and comparison computations on each prefix. This implication is provable in \(\ACA\), using the individual computation histories rather than a totality assumption on general machine indices. The source proof therefore gives a proof \(p\) of \(N(e)\).
+
+In the metatheory decorate each nonempty prefix of an actual finite \(R\)-descent by its first accepting time. This embeds the rooted descent tree into \(H_e\), taking children to children. Composing with \(F((e,p),\cdot)\) gives a value in one block of \(C\) that decreases on every child. The tree rank of a nonempty chain ending at \(u\) is the order type strictly below \(u\), by induction in \(R\). The rank at its empty root is therefore \(\ot(R)\). For any decreasing map into a well-order the tree rank at a node is at most the position of its image: take the supremum of the successors of the child ranks. It follows that \(\ot(R)\) is strictly below the type of the selected block. Taking the supremum and using singleton lists to embed \(C\) in \(O\) gives
+\[
+     \pto\le \ot(C)\le\ot(O)\le\pto,
+\]
+where the last inequality is Proposition~\ref{prop:upper}. The assertion concerning individual segments follows from the same proposition.
+\end{proof}
+
+\section{Derivations and relative consistency}
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(2)}]
+Let the end sentence be \(\forall X\,\theta(X)\), with arithmetic matrix in negation normal form. A finite tuple of predicates can be treated separately. At the root of a search tree \(S_\theta\) put the sequent consisting of the matrix alone. Keep the sequent as an indexed list, retaining old formulas in the context. Close a node if it contains a true numerical literal or complementary membership literals at the same evaluated number for the same predicate.
+
+At depth \(t\) schedule the pair \((i,b)\) obtained by unpairing the exponent of \(2\) in \(t+1\); every pair recurs infinitely often. An absent index or a literal gives a unary repetition. At a disjunction append both children. At a conjunction branch between the two sequents obtained by appending one conjunct. At an existential number quantifier append the instance at \(b\). At a universal number quantifier take all numeral instances as separate premises. These are cut-free arithmetic rules with retained principals, contraction and repetition. The legal finite words of premise indices, their sequents and their rule tags are primitive recursive.
+
+Over \(\ACA\), a path through \(S_\theta\) determines a falsifying assignment: put \(n\) into a free predicate exactly when its negative membership literal at \(n\) occurs along the path. Since no axiom occurs, all encountered literals are false. Fairness and persistence give both children at each disjunction, one at each conjunction, every numeral instance at each existential and one at each universal. Induction on the subformula shapes of the fixed matrix shows that every encountered formula is false. Conversely a falsifying assignment produces a path by choosing a false premise at each split, using least numerical choices for the fixed arithmetic formula. Hence
+\[
+   \ACA\vdash \WF(S_\theta)\ \longleftrightarrow\ \forall X\,\theta(X).
+\]
+Implement the primitive recursive tree test by a machine \(e\) with a primitive recursive bound for its running time. Such an implementation follows by induction on the primitive recursive definition, accumulating times in the recursive case. Decorate each prefix by its time bound to obtain a primitive recursive map \(q\mapsto\widehat q\) into \(H_e\) commuting with extension. Projection gives a proof \(p\) of \(N(e)\) from the given source proof. The desired label at \(q\) is the singleton list with exponent \(F((e,p),\widehat q)\). Proposition~\ref{prop:label} proves its decrease at each premise, including every premise of an \(\omega\)-rule.
+\end{proof}
+
+\subsection{The order type of the labels used in arithmetic proofs}
+Write \(C^*=\sum_{r=2+2i,\ i\ge1} B_{r,K}\), with \(K\) fixed by Proposition~\ref{prop:label}. This is a recursive suborder of \(C\). There is also a noneffective verification of its calibration for some fixed \(K\), requiring only the ordinary ordinal of \(\ACA\). Indeed \(\ACA\) proves the well-ordering of \(\mathrm{KB}(U)\), by Proposition~\ref{prop:master} and the path argument of Proposition~\ref{prop:upper}. Its type is strictly below \(\varepsilon_0=|\ACA|_{\Pi^1_1}\): adjoining a greatest element still gives a provable well-order. Choose \(K\) with that type below \(\gamma_K\) and embed the nodes in \(G_K\) in the metatheory. The same active-slot construction then maps each certified descent tree into \(B_{r(p),K}\). This proves \(\ot(C^*)=\pto\) for this choice of \(K\), without claiming that this particular embedding is computable. For the effective results below we use the original \(K,F\).
+
+For a primitive recursive tree \(H=H_e\) with empty root write \(X(j,b)\) for membership at \(\pi(j,b)\). Use the sentence \(\forall X(A(X)\lor B_H(X))\), where
+\[
+\begin{split}
+ A(X)&=\exists j\,\forall b\,\neg X(j,b),\\
+ B_H(X)&=\exists w\bigl[w\notin H\ \land\
+                    \forall j\, (j\ge|w|\lor X(j,w_j))\bigr].
+\end{split}
+\]
+Here \(w\) codes a word and \(w_j\) has a default outside its length. These formulas use the conservative arithmetic language with primitive recursive function and relation symbols. Over \(\ACA\) the sentence is equivalent to absence of an infinite path in \(H\). A falsifier is left-total; taking the least value in each section gives a path. Conversely the graph of a path falsifies both disjuncts.
+
+\begin{proposition}\label{prop:used}
+There is a family of actual cut-free arithmetic \(\omega\)-derivations, obtained from certified headers \((e,p)\), for which the suborder of \(O\) consisting of the labels occurring at their nodes has order type \(\pto\). This assertion uses the order on the occurring labels themselves.
+\end{proposition}
+\begin{proof}
+At a valid prefix \(v\in H\), keep \(A,B_H\) and the literals \(\neg X(i,v_i)\) for \(i<|v|\). Introduce the instance \(|v|\) of the existential in \(A\), retaining the principal formula; then use the \(\omega\)-rule on its universal quantifier. Branch \(b\) adds \(\neg X(|v|,b)\). If \(w=v^\frown\langle b\rangle\in H\), continue at \(w\). Otherwise instantiate \(B_H\) at \(w\) and split the conjunction. Its left premise closes on the true primitive recursive literal. At the right premise use the \(\omega\)-rule and split the disjunction in its one-sided form. For \(j\ge |w|\) there is a true numerical literal; for \(j<|w|\) there is a complementary membership pair. At the initial root use disjunction introduction. Extra context can be retained throughout. Thus there is no cut on a queried set value.
+
+For \(v\in H\) let \(c_v=F((e,p),v)\). For clarity, a phase \(d\) at \(v\) has the \(O\)-label consisting of \(d\) copies of \(c_v\). Give the initial disjunction phase eight. Give the existential and universal at a valid prefix phases seven and six. On an invalid extension use its last \emph{valid} prefix with phases five downwards at the existential, conjunction, universal, disjunction and axioms, decreasing on every branch. On a valid extension, phase seven at \(w\) is below phase six at \(v\) because \(c_w<c_v\). All labels and proof positions are primitive recursive given the constants of Proposition~\ref{prop:label}. Replacing a list of \(d\) copies of \(c_v\) by \(d\) natural-sum copies of the epsilon constant \(e_{c_v}\) also preserves every indicated comparison, giving the same result in the epsilon-term order.
+
+Let \(S\) be the set of labels that occur. Its order type is at most \(\ot(O)\). For the opposite inequality choose any recursive \(R\) whose well-ordering is provable in \(\Z\), and take the timed descent tree and header from the proof of Theorem~\ref{thm:main}(1). Every decorated finite \(R\)-descent occurs as a valid prefix in the displayed arithmetic proof. Its phase-seven node is an actual inference. These nodes give a strictly decreasing map of the descent tree into \(S\). Using positions in the suborder \(S\), tree-rank induction gives \(\ot(R)\le\ot(S)\). Take the supremum over \(R\). In contrast the roots alone use only one fixed phase at the empty prefix of each selected block and have order type at most \(\omega\). Their possible cofinality in the ambient order would not prove the assertion about \(S\).
+\end{proof}
+
+Thus the calibration can be witnessed within the cut-free arithmetic output calculus. The time-bounded descent tree in the lower-bound argument does not presume that \(\Z\) proves totality of all machines presenting actual recursive well-orders. On the upper-bound side only the fixed-\(r\) reflection equivalence and the conservation theorem in the proof of~\cite[Corollary~2.15]{asy} are used. The finite-tower characterization in that corollary is unnecessary for this calculation.
+\begin{corollary}
+\(\ACA+\{\WO(B_{r,k}):r,k\ge1\}\) and \(\Z\) have the same closed \(\Pi^1_1\) consequences.
+\end{corollary}
+\begin{proof}
+Every indicated block axiom is a \(\Z\)-theorem. In the converse direction a path in the search tree of the preceding proof would give a descent in its one selected block. The base theory verifies the rank decrease and the equivalence between absence of paths and the end sentence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(3)}]
+When \(\Bad(p)\) holds, let \(z_p\) be the contradiction header and let \(a(p,t)\) be the singleton list with exponent \(F(z_p,0^t)\). Otherwise put \(a(p,t)=\emptyw\), the least \(O\)-term. For a singleton \(u\), let \(\stage(u)\) be the digit length of its exponent, and put \(\stage(u)=0\) in other cases. Both functions are primitive recursive. Since \(H(z_p)\) contains every zero word, Proposition~\ref{prop:label} gives~\eqref{eq:main} in \(\IS\), uniformly in \(p,t\). Its universal closure has a primitive recursive matrix. Parsons' conservation theorem \cite[Theorem~1.1]{ferreira} gives the same assertion in \(\PRA\). In the language without primitive recursive function symbols one can use computation transcripts and their \(\PRA\)-provable totality.
+
+For a predicate \(D_p\) put
+\[
+ \TI_O(D_p)\equiv
+ \bigl[\forall u\in O\,((\forall v<_O u\,D_p(v))\to D_p(u))\bigr]
+                      \ \to\ \forall u\in O\,D_p(u),
+\]
+with predecessor quantification restricted to \(O\). Take the quantifier-free predicate \(D_p(u)\equiv u\ne a(p,\stage(u))\). Under \(\Bad(p)\), every failure of \(D_p\) at \(u\in O\) gives a failure at a strictly smaller term. Indeed, let \(t=\stage(u)\); then \(u=a(p,t)\), and~\eqref{eq:main} gives \(v=a(p,t+1)<_O u\) with \(\stage(v)=t+1\). Thus \(D_p\) is progressive. Transfinite induction makes it true at \(a(p,0)\), where by~\eqref{eq:main} it fails. Discharging the supposition proves \(\Con(\Z)\).
+\end{proof}
+
+\begin{remark}
+With the stated default for \(a\) one also has
+\[
+   \PRA\vdash \Con(\Z)\ \longleftrightarrow\ \forall p\,\TI_O(D_p).
+\]
+Under consistency \(D_p\) fails at the empty list, independently of \(p\). Since that list has no predecessors, progressiveness is false, giving the reverse implication. The exact order type and the reconstruction for arbitrary closed \(\Pi^1_1\) theorems are separate assertions of Theorem~\ref{thm:main}.
+\end{remark}
+
+\section{Ranks on proof reductions}
+The preceding search proofs rebuild the arithmetic sequent. The same tree-rank theorem can also be applied to a tree whose edges are contractions in the given proof. We give two applications. They use proof certificates specific to the initial derivation. A label is a function of the initial derivation and of the reduction history. It need not factor through the current reduct alone.
+
+\begin{lemma}[Transfer to legal reduction histories]\label{lem:history}
+Suppose \(D\) is a finite input and \(J_D\) is the tree of finite sequences of legal elementary operations from \(D\). Assume its test is jointly primitive recursive, with empty root. From a \(\Z\)-derivation of \(\WF(J_D)\) one obtains a history rank in \(C^*\) which decreases strictly on every legal step. The rank is primitive recursive in the certificate, \(D\) and the history, with the constants of Proposition~\ref{prop:label}.
+\end{lemma}
+\begin{proof}
+Specialize a fixed machine for the test to \(D\), obtaining \(e_D\). A fixed primitive recursive runtime majorant for the test (including specialization) gives a time for each accepted prefix. Decorate the history by its prefix times; the resulting \(\widehat h\) is in \(H_{e_D}\), and decoration commutes with extension. Conversely a path in \(H_{e_D}\) projects to a path in \(J_D\). This last implication has an arithmetic proof from the definition of the test and its verifying computation histories. Append it to the supplied proof to obtain the header \(z_D\). Set the rank to \(F(z_D,\widehat h)\). Proposition~\ref{prop:label} proves the asserted strict decrease in \(\IS\) when the header check and legal step test succeed. Its universal closure with primitive recursive matrix transfers to \(\PRA\) by the same conservation argument used for~\eqref{eq:main}. No decision about the well-foundedness of an arbitrary input tree occurs in this computation.
+\end{proof}
+
+\subsection{Contractions in the second-order implicational calculus}
+Use the explicitly typed calculus with types \(X,A\to B,\forall X\,A\), term and type abstractions, and the corresponding applications. Permit both beta contractions in every term context, including under an abstraction. Predicate instantiation at \((\Lambda X.m)[B]\) has no bound on the complexity of \(B\). The reduction tree records the address of the contracted redex at each step. Its test is primitive recursive: inspect the given address, perform capture-avoiding substitution, and iterate on the finite list of addresses.
+
+\begin{proposition}\label{prop:F}
+For every well-typed input derivation \(D\) in this calculus the reductions at all legal addresses have a history rank as in Lemma~\ref{lem:history}. One can construct the source certificate by primitive recursion on \(D\).
+\end{proposition}
+\begin{proof}
+We detail the instance-wise construction to distinguish it from an internal uniform normalization theorem. Use the raw language of variables, lambda abstraction and application, together with a unary delay and force. Erase term types; erase \(\Lambda X.m\) to delay and \(m[B]\) to force. The additional contraction is \(\operatorname{force}(\operatorname{delay}(u))\to u\). Erasure commutes with term substitution and ignores type substitution. Each contraction, including each type contraction, therefore remains a contraction at the same address. This last property would fail if both type constructs were simply deleted.
+
+Let \(\mathrm{SN}(u)\) mean that for some number \(k\) there is no reduction of length \(k\) from \(u\). The tree is finitely branching with a primitive recursive list of one-step reducts, so this is arithmetic. Write \(h(u)\) for the least such \(k\) when it exists. In the ambient proof a candidate is a set of raw terms contained in \(\mathrm{SN}\), closed under one step, and containing every neutral term all of whose one-step reducts it contains. A neutral term is one whose outer constructor is neither an abstraction nor delay; in particular an application or force redex counts as neutral. The set \(\mathrm{SN}\) is a candidate: finitely many immediate reducts with finite bounds have a common finite bound. Every variable belongs to every candidate.
+
+For each fixed type build a second-order formula for its interpretation. A variable uses its assigned candidate. An arrow contains \(u\) when \(u\,v\) is in its result interpretation for every \(v\) in its argument interpretation. A universal type contains \(u\) when \(\operatorname{force}(u)\) is in the body interpretation for every candidate assigned to the bound variable. Each interpretation is a candidate. For the arrow case, apply to a fresh variable to obtain a normalization bound and use closure of the result candidate for one-step closure. For neutral expansion at \(u\), induct on \(h(v)\) for \(v\) in the argument candidate. A reduct of \(u\,v\) either reduces \(u\), where the hypothesis on its reducts applies, or reduces \(v\), where the induction applies. There is no head contraction because \(u\) is neutral. At the universal type instantiate with the candidate \(\mathrm{SN}\) to get a bound on \(u\). If \(u\) is neutral, every reduct of \(\operatorname{force}(u)\) takes a step in \(u\), so neutral expansion in each body candidate applies. The one-step closure is immediate. These arguments give a finite derivation in \(\Z\) for each type.
+
+Under a realizing substitution for the free variables, the erased proof belongs to its type interpretation. At lambda introduction, write \(s\) for the body after the other substitutions. For each \(v\) in the argument candidate the body hypothesis gives \(s[v/x]\) in the result candidate. Substitution of a fresh variable gives \(\mathrm{SN}(s)\). Induction on \(h(s)+h(v)\), using neutral expansion, gives \((\lambda x.s)v\) in the result candidate. Its head contractum is covered by the hypothesis; a contraction in the body preserves that hypothesis for all arguments by one-step closure and substitution, and a contraction of the argument leaves it in its candidate. At type introduction use the eigenvariable condition, and for each candidate use induction on \(h(s)\) to put \(\operatorname{force}(\operatorname{delay}(s))\) in the body interpretation. At type elimination use comprehension to form the candidate interpreting the given \(B\). Induction on the type expression gives the substitution equation for its interpretation. Both applications and the variable case now follow from the definitions. With variables realized by themselves the conclusion gives \(\mathrm{SN}\) of the erased term, hence \(\WF(J_D)\) for the annotated reductions.
+
+This is the candidate argument of~\cite[Ch.~14]{girard}, specialized to the finite types and typing rules occurring in \(D\). Formula construction, bound-variable renaming, and insertion of the arrow, universal, application and abstraction proof templates are primitive recursive operations on syntax. The inductions on \(h\) are object-theory induction instances for the constructed formulas. A table indexed by subtypes and subderivations builds the certificate; a type substitution equation is built by a separate structural recursion on that type. There is no second-order satisfaction predicate ranging over all types. Lemma~\ref{lem:history} now gives the rank on the original reductions.
+\end{proof}
+\subsection{Weak-head reduction of translated arithmetic proofs}\label{sec:head}
+To obtain a consistency reduction for full arithmetic one must account for induction, equality and the arithmetic axioms. Strong normalization of the pure implicational calculus alone would leave that task open. We describe a deterministic reduction on translated proofs which evaluates the head of a closed proof. Its ordinal labels still use Lemma~\ref{lem:history}.
+
+Use intuitionistic formulas formed from arithmetic atoms, \(X(t)\), \(\bot,\land,\to,\forall n,\forall X\). Quantification over predicates has unrestricted formula instantiation. Use separate variables for proofs, numbers and predicates. The ordinary proof constructors are proof abstraction/application, pairing/projection, number abstraction/application, and predicate abstraction/application. A proof of \(\bot\) may eliminate into any formula. Add the following arithmetic constructors.
+\begin{enumerate}
+\item For each true closed numerical atom there is a checked atomic value. For a false closed numerical atom \(R\) and \(h:R\), there is a term \(\operatorname{refute}_R(h):\bot\). Both guards are checked by evaluating the ground terms. There is no atomic value of \(\bot\).
+\item From \(h:s=t\) and \(u:A(s)\) one can cast \(u\) to \(A(t)\). There is a constructor \(\operatorname{ind}_A(t,b,k):A(t)\) for \(b:A(0)\), \(k:\forall n(A(n)\to A(Sn))\).
+\item Fix the elementary arithmetic axioms in their universal, quantifier-free presentation for \(0,S,+,\cdot\), with successor discrimination and injectivity, and the equality laws. A numerical instance of one of their fixed matrices \(D\), or its negative translation, has a proof constructor. Numerical equality substitution on an arbitrary formula uses the preceding cast. If the presentation includes the zero-or-successor axiom, derive it by induction at \(n\), using \(0\) in the base case and its predecessor as witness in the successor case, before negative translation. The elementary axioms used here have their numerical truth verified in \(\PRA\).
+\end{enumerate}
+Use closed numerical computation as definitional conversion; under a binder normalize closed numerical subterms. More formally one can allow conversion of any numerically closed subterm to its evaluated numeral, also inside a larger numerical expression. This gives \(A(s)\equiv A(t)\) for equal ground values and is preserved by substitution. Proof redexes are not contracted in types.
+
+The following weak-head strategy is used throughout. At an elimination inspect and, if necessary, reduce its principal proof, with leftmost principal priority. Contract a proof application of a lambda by proof substitution, number application by substitution of its numerical argument, predicate application by formula substitution, and a projection of a pair by selecting its component. Leave pair components and abstraction bodies unevaluated. A cast first evaluates its equality proof and on an atomic equality value continues with \(u\). An abort or a refutation inspects its principal proof. It has no successful value. Induction at zero continues with \(b\); at \(Sn\) continue with \(k(n)(\operatorname{ind}_A(n,b,k))\). All numerical terms inspected at these positions are ground on a closed run.
+
+At a ground arithmetic axiom expand its true matrix by a primitive recursion \(\mathrm{good}_D\). Simultaneously define \(\mathrm{bad}_D(h):\bot\) for a false matrix \(D\) and \(h:D\). For a true atom use its checked value, for a false atom use its refutation, and for false \(\bot\) use \(h\) itself. At a true conjunction pair the two proofs; at a false one refute a false projection. At a true implication with true consequent return its proof under a lambda. If the consequent is false, the antecedent is false, so under the lambda refute the argument and use abort. A false implication is refuted by applying \(h\) to the proof of its true antecedent and refuting the result. This covers negation as implication into \(\bot\). It also covers the negative translation of a quantifier-free disjunction, written with negation and conjunction. The constructor for an open numerical instance is evaluated only when its arguments are ground.
+
+\begin{lemma}\label{lem:headprogress}
+For a closed well-typed term the weak-head step test and step computation are primitive recursive. A step preserves closed typing. An irreducible such term is a value: a checked true atom, a pair, or an abstraction of the sort indicated by its formula. A closed proof of \(\bot\) therefore always has another step.
+\end{lemma}
+\begin{proof}
+The search for a head redex follows proper subterms to the first contraction and rebuilds the context. Ground evaluation, all three substitutions and axiom expansion are primitive recursive. For subject reduction use proof, number and predicate substitution on the typing derivation, with fresh names at the independent binders. A cast with a checked value has equal numerical endpoints. Induction at \(Sn\) uses the indicated instance of the step premise. The simultaneous recursion for good and bad gives the required type in each ground case. For progress induct on the active term. A closed operator in an elimination either steps or has the required value by the induction hypothesis and inversion of its typing. An abort cannot encounter a value of \(\bot\); a guarded refutation cannot encounter a checked value of its false atom. All remaining active constructors have their indicated ground step. These are inductions on finite syntactic objects. With explicit derivation annotations, their local certificates and the updated typing derivation are computed by recursion on codes. In particular the invariants of a run of prescribed length are provable in \(\PRA\) by carrying the updated codes in its state.
+\end{proof}
+
+\begin{lemma}\label{lem:headcert}
+From a finite typing derivation \(D\) one can construct by primitive recursion a \(\Z\)-proof of well-foundedness for contraction in \emph{every proof-term context} of the translated calculus, including under each kind of binder.
+\end{lemma}
+\begin{proof}
+Use the beta, projection, ground arithmetic expansion, induction and cast contractions just described, with arbitrary proof addresses. Number beta substitutes its numerical argument capture-free, also when that argument is open. Arithmetic computation of a numerical expression is used only in guards and ground recursion or expansion; there is no additional rewrite relation on numerical expressions or on proof types. A cast contracts when its first proof is a checked atomic value at the required equality. Abort and guarded refutation have only steps in their operands. These choices include the closed head strategy.
+
+In the raw language retain number terms and their binders, pairs, projections, induction, cast, guarded refutation, abort and the finite axiom templates. Erase proof types, replace checked atomic values by unit, and use delay and force for predicate abstraction and application. A raw cast contracts when its first operand is unit. The raw axiom step is the erasure of the appropriate ground expansion, computable from its template and numerical arguments. Erasure commutes with proof and number substitution and is unchanged by predicate substitution. Every annotated contraction gives a concrete raw contraction at its address, including under an abstraction. For numerical substitution into a reduction, an already enabled ground guard retains its numerical value. De Bruijn lifting or fresh variable conventions prevent capture.
+
+Apply the candidate conditions in Proposition~\ref{prop:F} to this finitely branching raw reduction. The neutral terms exclude the three abstraction constructors and pair formation. Numerical atoms and \(\bot\) are interpreted by \(\mathrm{SN}\), and \(X(t)\) by the candidate assigned to \(X\), independently of \(t\). This interpretation measures normalization; the empty-formula canonical-value argument is the separate Lemma~\ref{lem:headprogress}. Use the earlier arrow and predicate-universal clauses. A conjunction contains \(u\) if both its projections are in the indicated candidates. A number universal contains \(u\) if every number application \(u(s)\), including those at open numerical terms, belongs to its matrix candidate. These interpretations ignore numerical arguments of atomic formulas, so substituting a numerical expression for a number variable in a type does not change the interpretation. By induction on formulas a formula substitution for a predicate is interpreted by substituting the corresponding candidate, as before.
+
+The conjunction and number-universal interpretations are candidates. Either projection, or application to zero, yields a bound for the underlying term. One-step closure is inherited from the result candidates. At neutral expansion there is no head contraction of a projection or number application of the neutral term; only a reduct of its operator need be considered. For pair introduction apply neutral expansion to each projection of a pair, inducting on the sum of the two component heights. The root reduct is the required component and the other reducts reduce those heights. For number abstraction the body hypothesis holds under every substitution of a numerical term. Use a fresh number variable to bound the body's height. Induction on that height proves the application at \(s\) belongs to the matrix candidate: the root reduct is the instantiated body and any contraction in the body preserves its hypothesis by one-step closure. The proof and predicate abstractions are handled as in Proposition~\ref{prop:F}.
+
+A stuck elimination \(\operatorname{abort}(u)\) or \(\operatorname{refute}(u)\), with \(u\) strongly normalizing, belongs to every candidate by neutral expansion and induction on \(h(u)\). If \(v\in D'\) and \(u\) is strongly normalizing, \(\operatorname{cast}(u,v)\in D'\) by induction on \(h(u)+h(v)\): the possible root reduct is \(v\) and every other reduct reduces a height. Thus the equality cast preserves the motive candidate, which is independent of its numerical argument.
+
+For induction put \(D'=R_{A}\), the candidate of the motive, suppose \(b\in D'\) and \(k\in R_{\forall n(A(n)\to A(Sn))}\). If the numerical argument \(t\) is open the induction constructor has no root contraction; induction on \(h(b)+h(k)\) and neutral expansion suffice. If \(t\) evaluates to \(n\), induct lexicographically on \((n,h(b)+h(k))\). A contraction in an operand reduces the second coordinate and preserves membership. The root reduct is \(b\) at zero. At \(Sn\) the outer induction gives the recursive operand in \(D'\), and the number and proof application clauses put the successor reduct in \(D'\). This lexicographic induction on numbers is available in the certificate theory.
+
+A fixed arithmetic axiom constructor with open arguments has no root contraction and no proof operands. At ground arguments its only reduct is the erasure of its good expansion. For each fixed licensed matrix, structural induction on its quantifier-free connectives verifies that the true good expansion belongs to the matrix candidate, and the false bad expansion applied to a candidate argument belongs to \(\mathrm{SN}\). Atoms use unit or the stuck refutation; conjunctions use the projection and pair facts; the true arrow cases use lambda introduction and the abort fact; the false arrow case uses application. Neutral expansion now covers the axiom constructor. Its numerical truth is needed only to authorize the particular expansion.
+
+These arguments give, by structural recursion on \(D\), a derivation that the erased term belongs to its formula candidate under every realizing proof substitution and every numerical substitution. Use comprehension at the predicate-elimination rule to form the candidate for the actual witness, including its free predicate parameters. Under identity substitution all proof variables belong to their candidates. Hence the erased term has an arithmetic finite-height bound. By simulation this excludes infinite annotated reductions. As in Proposition~\ref{prop:F}, the recursions on heights are emitted as induction instances for fixed formulas, not run by the proof compiler. The remaining operations build small fixed rule templates, interpretations of subformulas, and particular substitution derivations by primitive recursion. Syntactic correctness of the accumulated output proofs is checked locally at each typing node. There is no claim that \(\Z\) proves the truth of all these certificates by a single internal normalization argument.
+\end{proof}
+
+Classical deductions are admitted through the negative translation. Use \(R^N=\neg\neg R\) and \(X(t)^N=\neg\neg X(t)\), leave \(\bot\) fixed, commute with implication, conjunction and both universals, translate a disjunction as \(\neg(\neg A^N\land\neg B^N)\), and an existential as the negation of the corresponding universal of the negated matrix. Each translated formula is stable by a structural intuitionistic proof, using stability of the result at implication and pointwise stability at universals. Thus the usual sequent translation takes \(\Gamma\Rightarrow\Delta\) to a deduction of \(\bot\) from \(\Gamma^N\) and \(\{\neg C^N:C\in\Delta\}\). At cut, the right premise with its translated cut assumption supplies, by abstraction, the negated assumption needed by the left premise. The connective clauses are intuitionistic introduction and elimination at these definitions, using stability to discharge double negations; eigenvariables are freshened. For predicate instantiation, substitution at \(X(t)^N\) initially gives \(\neg\neg B^N(t)\). The equivalence with \(B^N(t)\) follows by stability and introduction of double negation. It propagates through the matrix by structural induction, reversing direction as necessary in antecedents. For comprehension with parameters instantiate the negated universal at the translated defining formula itself. The equivalence just proved gives the required pointwise biconditional, contradicting the hypothesized failure of that instance. Negative translations of induction instances follow by the induction constructor at the translated matrix. Double-negated numerical equality can be eliminated into a stable translated result by assuming its negation and using a cast at the underlying equality. These operations build typing derivations by structural recursion on the source proof and formulas. In particular a source proof of \(0=1\) gives a closed proof of \(\bot\), since \(0=1\) is a false closed numerical atom.
+
+\begin{proposition}[Consistency by descent on the translated proof]\label{prop:headcons}
+Given a closed translated arithmetic proof, contraction at an arbitrary legal proof address has primitive recursive, strictly decreasing history labels in \(C^*\), using the fixed certificate of Proposition~\ref{prop:label}. From an alleged \(\Z\)-proof of \(0=1\) one obtains such a descent by repeatedly reducing the translated proof at its head.
+\end{proposition}
+\begin{proof}
+Use the legal history tree whose digits select redex addresses. Its one-step test and updates are jointly primitive recursive. Lemma~\ref{lem:headcert} supplies the certificate for Lemma~\ref{lem:history}, giving a strict decrease for every enabled contraction in the specified translated calculus. For a purported contradictory input proof use the negative translation above. Its result is closed of type \(\bot\). Lemma~\ref{lem:headprogress} preserves that type and computes an enabled head address at every finite stage. Thus the transferred rank decreases at each step of this computation. Its block-word length is the number of executed steps. As in~\eqref{eq:main}, this length permits the single parameterized quantifier-free induction predicate excluding the term reached at its own stage.
+\end{proof}
+
+Proposition~\ref{prop:headcons} ranks contextual contractions after translation. Proposition~\ref{prop:used} calibrates the labels of the infinitary arithmetic output proofs. The next section tests open translated proofs against a progressiveness premise to determine the ranks of their actual interaction trees.
+\section{The ordinal of interactions with proofs of induction}\label{sec:interact}
+
+A fixed strongly normalizing proof with only finitely many choices at each step has a finite reduction tree. This follows from the finite height bound of Lemma~\ref{lem:headcert}. Even the ordinal sum, in numerical order, of all these finite trees in Kleene--Brouwer order has type at most \(\omega\). To obtain larger tree ranks from the behavior of proofs, we evaluate open deductions of induction against possible challenges to their progressiveness premise.
+
+Let \(E_e(v,w)\) say that \(v\) codes an immediate child of \(w\) in \(H_e\), and let \(o\) code its empty word. We use a fixed primitive recursive numerical predicate for this test. One can add its characteristic function and the finitely many functions in its primitive recursive definition to arithmetic by definitions. Their recursion equations have true quantifier-free ground instances. Numerical computation in the proof calculus then evaluates these fixed functions along with the original ones. Induction proves totality and uniqueness for each of their graph definitions. This gives the translations between the two presentations for all formulas used below.
+
+Fix a distinguished free predicate \(Y\) which cannot be bound in a test. Put
+\[
+ L(w)=Y(w)\to\bot,\qquad
+ G_e=\forall w\,[(\forall v(\neg\neg E_e(v,w)\to L(v)))\to L(w)] .
+\]
+An initial test consists of an ordinary finite typing derivation with free proof variables among \(g:G_e\) and \(u_j:Y(n_j)\), together with the index \(e\) and the finitely many numerals \(n_j\). There are no free number variables or other free predicates. The result type is arbitrary. Replace \(u_j\) by an opaque constant \(\tau_{n_j}:Y(n_j)\) and replace \(g\) by
+\[
+ \lambda w.\lambda k.\lambda y.\operatorname{ask}_e(w,k,y).
+\]
+The first lambda here binds a number. The syntax of the initial deduction contains neither token constants nor the request constructor. In the evaluator the only new root step is
+\begin{equation}\label{eq:answer}
+ \operatorname{ask}_e(w,k,\tau_w)
+ \ \longrightarrow\
+ k(v)(\lambda j.j(\mathrm{ok}_{E_e(v,w)}))(\tau_v)
+ \qquad\bigl(E_e(v,w)\bigr),
+\end{equation}
+where \(w,v\) are ground and indices are compared by numerical value.
+The middle argument proves \(\neg\neg E_e(v,w)\). The entire expression on either side has type \(\bot\). Each reply comes from a separate choice of \(v\). No term constructor forms a token from an arbitrary number term in the input deduction.
+
+Allow ordinary contractions and replies at any proof address. A move names an address and either an ordinary contraction or a numerical reply. Testing a named move and updating the typed state are primitive recursive. Let \(T_i\) be the tree of finite legal move histories, where \(i\) codes an initial test. Also admit a separate tag for the ordinary finite typings and reductions of Lemma~\ref{lem:headcert}. Take \(T_i\) empty for invalid initial codes. Define
+\[
+             J=\sum_{i<\omega}\mathrm{KB}(T_i)
+\]
+in numerical order of \(i\), with longer extensions smaller and ordinary numerical order at the first differing move. Membership asks for a typing derivation and replays the moves. In particular it makes no assumption about \(\WF(H_e)\).
+
+\begin{lemma}\label{lem:testsn}
+For each fixed valid \(i\), \(\Z\vdash\WF(T_i)\).
+\end{lemma}
+\begin{proof}
+For the ordinary tag use Lemma~\ref{lem:headcert}. For the test tag, extend its raw syntax by tokens and requests, retaining the numerical guard and token indices, and erasing the checked arithmetic proof to unit. Write \(W(t)\) if no set codes an infinite raw sequence of steps from \(t\), including the choices in replies. This definition admits countable branching. It is closed under reduction. If all immediate reducts of \(t\) belong to \(W\), an infinite path from \(t\) would contradict that condition at its first move. Thus \(W\) is a reducibility candidate. For any fixed formula with parameters, \(\Z\) proves induction on the descendants of \(t\in W\). Comprehension collects the descendants violating the formula. Starting at a bad descendant of a progressive formula, iteration of least numerical choices of bad successors gives an infinite path. The same argument includes the move code if several codes give the same successor.
+
+Use the interpretations in Lemma~\ref{lem:headcert} with \(W\) in place of finite-height normalization. For clarity, the inductions on a component height there are now inductions on its descendants. For two operands first induct on descendants of the first, for all permitted second operands, and then induct on descendants of the second. This covers a step in either operand. In the induction constructor the outermost induction is on the numerical argument when ground. An infinite path inside one fixed operand would also be a path inside the enclosing term. Thus the projections, the applications to a fresh variable or zero, and forcing a delay still imply accessibility of their operator whenever the resulting term belongs to its result candidate. Substitution, neutral expansion and the introduction arguments otherwise use only immediate contractions. These give proofs for the finitely many formulas and constructors of the particular typing derivation.
+
+Each \(\tau_n\) is neutral without reducts, so it belongs to any candidate assigned to \(Y\). To verify a request, fix a realizing numerical substitution and realizing arguments \(k,y\) of the displayed types. Induct successively on the descendants of \(k\) and \(y\). Internal contractions preserve candidate membership and reduce one of these operands. For each available root reply the true checked atom realizes its arithmetic type. Hence \(\lambda j.j(\mathrm{unit})\) realizes its double negation. The numerical application at \(v\), followed by applications to that proof and to \(\tau_v\), belongs to the result candidate \(W\) by the hypothesis on \(k\). This covers all successors of the request, also when there are none. An open numerical argument has no root reply until it is ground. The ordinary abstraction argument now makes the replacement for \(g\) a realizer for \(G_e\). Apply the fundamental lemma to the initial deduction with these substitutions. Every annotated move still projects to a raw move at its address. This proves the assertion for the specified initial code, even when \(H_e\) has a path.
+\end{proof}
+
+\begin{lemma}\label{lem:frontier}
+If \(\Z\vdash N(e)\), there is a tested translation of a \(\Z\)-deduction and a map from \(H_e\) into its head-evaluation histories that takes proper extensions to proper extensions.
+\end{lemma}
+\begin{proof}
+From \(N(e)\) derive induction at the root along \(E_e\). Explicitly, if a progressive set \(P\) omits the root, each node outside \(P\) has an immediate child outside \(P\). Starting at the root, arithmetical recursion relative to \(P\) selects the least such child and gives a path. Generalize over \(P\). Negative translation of this proof gives the translated induction principle. Instantiate its predicate with \(L\). At occurrences of \(P(w)\) the instance is \(\neg\neg L(w)\), which is intuitionistically equivalent to \(L(w)\) by stability of negation. Transport these implications through the progressiveness premise and the conclusion. In the context \(g:G_e\) this yields \(L(o)\). Its application to \(u:Y(o)\) gives an ordinary initial deduction \(M:\bot\). Supply the replacements above, initially issuing just \(\tau_o\).
+
+In head evaluation a request first evaluates its token operand, leaving its continuation unevaluated. The proof of Lemma~\ref{lem:headprogress}, with the additional value \(\tau_n:Y(n)\), gives three possibilities for a closed active computation with free predicate constant \(Y\): an ordinary step, a value of the indicated type, or a pending request at a ground token. Indeed a request's active operand has type \(Y(w)\), whose only possible head value is \(\tau_w\). An outstanding request found inside an elimination remains the active request of the enclosing term. A checked arithmetic value cannot have type \(Y(w)\), and a cast on equal numerals preserves the token index. A request is recognizable even at a leaf, where it has no legal reply. At result type \(\bot\) the value alternative is impossible.
+
+Ordinary steps can copy or discard existing tokens. They create none: inspect substitution, ground arithmetic expansion, recursion, projection and cast. Only a reply introduces a new token. From \(M\), ordinary head steps therefore lead to a request at \(o\). Otherwise they would give an infinite path contrary to Lemma~\ref{lem:testsn}. Freeze the history just before that reply. Inductively suppose a history has been frozen at a request for \(w\), with only tokens on the prescribed root-to-\(w\) chain issued so far. For a child \(v\) of \(w\), reply with \(v\). Perform ordinary head steps until the next request. At any earlier node on the chain answer with its previously selected successor. Freeze the first request at \(v\). Until that request, every issued token is on the extended chain and every request at an earlier node has a legal answer. If the computation never requested \(v\), these instructions would give an infinite path, again contrary to the lemma. The frozen history at \(v\) properly extends the one at \(w\) and begins its extension with the selected reply. Recursion on finite words defines the asserted map. Its construction only requires eventual arrival at each specified request. It asserts no primitive recursive waiting time.
+\end{proof}
+
+\begin{theorem}\label{thm:interaction}
+The primitive recursive linear order \(J\) has type \(\pto\). The supremum of the ranks of the head-interaction trees of the proofs in Lemma~\ref{lem:frontier} is already \(\pto\). Every individual proper initial segment of \(J\) is provably well-ordered in \(\Z\).
+\end{theorem}
+\begin{proof}
+For a fixed standard \(i\), Lemma~\ref{lem:testsn} and the Kleene--Brouwer path lemma prove well-ordering in \(\Z\) for every block up to \(i\). Their finite sum is provably well-ordered. This bounds each such sum by \(\pto\), proves the assertion about proper initial segments, and gives \(\ot(J)\le\pto\) by taking the supremum. The rank at the root of any nonempty component tree is at most its root's position in that block, since every child has smaller position.
+
+For a recursive \(R\) with \(\Z\vdash\WO(R)\), use the accepting machine for descending strings in the proof of Theorem~\ref{thm:main}(1). Its timed tree \(H_e\) contains an extension-preserving image of the descent tree of \(R\). Its root has rank at least \(\ot(R)\). Lemma~\ref{lem:frontier} transfers this inequality to an actual head-interaction tree. Taking the supremum over \(R\) proves both equalities.
+\end{proof}
+
+The history rank supplies an explicit operation for the principal predicate cut. In continuation form let \(u\) introduce the existential with witness \(B\) and let the opposing premise use a fresh predicate \(X\) and assumption \(a\) to derive \(v:\bot\). Use the matrix substitution equivalences of Section~\ref{sec:head} in the premises to give \(u\) the instantiated matrix type. Write \(B'\) for the translated predicate and \(K=\Lambda X.\lambda a.v\). The principal term and its contractions are
+\[
+\begin{aligned}
+  (\lambda k.k[B']u)K &\longrightarrow K[B']u\\
+    &\longrightarrow (\lambda a.v[B'/X])u\\
+    &\longrightarrow v[B'/X,u/a].
+\end{aligned}
+\]
+These proof, predicate, and proof substitutions preserve the result and all undischarged hypotheses. No bound on the complexity of \(B\) is used. For the version with side sequents, let the witness premise derive \(\bot\) from its side assumptions and a continuation \(j:\neg(A(B))^N\). Existential introduction replaces \(j\) by \(\lambda a.c(\lambda k.k[B']T(a))\), where \(c\) refutes the translated existential and \(T\) is the matrix substitution coercion. A principal opposing premise replaces \(c\) by \(\lambda e.eK\). Under the binder for \(a\), contract this last application and the three redexes displayed above with \(u=T(a)\). The resulting continuation is \(\lambda a.v[B'/X,T(a)/a_0]\), where \(a_0\) names the fresh matrix assumption in \(v\). Substitution in the witness premise therefore gives the translated cut at the instantiated matrix. Unused and repeated occurrences of \(j\) respectively omit and duplicate the conversion. Contractions under binders are allowed, so one can carry it out in each copy with its side assumptions intact.
+
+At each contraction the operation on its \(J\)-label is \((i,h)\mapsto(i,h\cat\pair q)\) for the named move \(q\). The same rule applies through every finite nesting of predicate quantifiers. In the ordinary component, the contradiction translation of Proposition~\ref{prop:headcons} always has an enabled head step. In \(\PRA\) update the derivation and append its move at each step. The history length is the stage, giving~\eqref{eq:main} with \(J\) in place of \(O\) by finite syntactic induction. This particular relative consistency proof requires no numerical arithmetic rank certificate.
+
+\begin{proposition}\label{prop:interactionimage}
+With the fixed arithmetic rank of Proposition~\ref{prop:label}, there is a primitive recursive order embedding \(E:J\to C\). There is a primitive recursive operation on a finite-record term and a move code that appends one digit to \(E(i,h)\) for every legal move at \(h\). Its local decrease and the order embedding laws are provable in \(\PRA\).
+\end{proposition}
+\begin{proof}
+Specialize the fixed primitive recursive history checker at \(i\), giving a machine \(d_i\). Project a path in \(H_{d_i}\) to its move digits, as in Lemma~\ref{lem:history}. We describe how to construct a proof \(p_i^0\) of \(N(d_i)\) by primitive recursion for each valid \(i\). Give malformed inputs a fixed default code.
+
+Use a formula \(I_A(t;\vec Z)\) for membership in the interpretation of \(A\), with one set parameter per free predicate. Its atomic clauses are \(W(t)\) or \(t\in Z\), according to the atom. The arrow clause quantifies over term codes, restricting the argument by \(I_B\); the product clause takes the two projections. Number universals quantify over number-term codes. At a predicate universal quantify over a set satisfying the three candidate clauses and use the formula for the matrix at the forced term. Construct \(I_A\) by recursion on the formula tree. Replacing a predicate variable by the interpretation of a witness uses the comprehension instance with matrix \(I_B\) and the substitution equation constructed by induction on the receiving formula. Quantifying over all sets in \(I_A\) only adds a quantifier to a finite formula code.
+
+For the accessibility induction used in Lemma~\ref{lem:testsn}, take a single proof with a free set letter for the proposed inductive property. Its bad-descendant set exists by comprehension, and least bad successor recursion is arithmetic relative to that set. Instantiate this proof by comprehension at the requested formula and its parameters. Nested inductions instantiate the same proof twice, with the assertion about the second operand included in the first induction formula. No traversal of the accessible terms is performed by the compiler. At each subformula store proofs of the three candidate clauses; at each typing node store the proof under arbitrary realizing substitutions, using earlier entries for its premises. Lemmas~\ref{lem:headcert} and~\ref{lem:testsn} give the finite rule cases. In particular the request case inserts one proof with a free numeral variable \(v\) and assumption \(E_e(v,w)\), and then universally generalizes. It never lists the replies. Append the realization of the initial substitutions, raw simulation, and the path projection. The ordinary tag can use the same \(W\)-interpretation with the request case omitted.
+
+These operations construct formulas and proofs by structural recursion on the input syntax and concatenate finite proof templates. To check the output uniformly, carry at each node the formula code, its free-name list and the concluding sequents of the stored proofs. Substituting fresh names and replacing a schematic set by its comprehended set preserves the local inference checks; the relevant eigenvariables are chosen beyond the names in both templates. Induction on the bounded table of nodes verifies that its entries are checked derivations with the specified concluding sequents. These are primitive recursive predicates on codes, so the syntactic verification uses quantifier-free induction in \(\PRA\). It proves that \(p_i^0\) passes the header check when \(i\) passes the type check. The truth of the statements proved by all \(p_i^0\) is not an induction invariant.
+
+Put \(m_i=1+i+\max_{j\le i}L(p_j^0)\), ignoring malformed inputs in the maximum and taking zero for an empty maximum. Choose a comprehension axiom \(A\) with matrix of height exactly \(m_i\), using vacuous number quantifiers above \(0=0\). Weaken the old end sequent by \(\neg A\), cut with the axiom \(A\), and recover the old sequent. For the resulting \(p_i\), the indices \(r(p_i)\) strictly increase with valid \(i\), and exceed \(i\). Now \(z_i=(d_i,p_i)\) is a header for Proposition~\ref{prop:label}.
+
+Within a component let \(t_i(h,b)\) be the maximum, over \(j\le b\), of the primitive recursive runtime majorant of Lemma~\ref{lem:history} on \(h\cat\pair j\). Decorate successive moves \(b\) by \(\pi(b,t_i(h,b))\), obtaining a timed word \(\widehat h\in H_{d_i}\) for each legal history. Map \(h\) to \(F(z_i,\widehat h)\) in its designated block. At the new slot \(j=|h|\), the auxiliary word of code \(j\) has length at most \(j\). Its activity and its rank label \(\lambda_{i,h}\) depend only on the preceding input prefix. Thus the exact update within the block is
+\[
+       E(i,h\cat\pair b)=E(i,h)\cat
+           \pair{\pi(\pi(b,t_i(h,b)),\lambda_{i,h})}.
+\]
+The paired digit strictly increases with \(b\) at fixed \(h\). Together with prefix preservation and the strict block indices, this proves preservation and reflection of Kleene--Brouwer comparison. Given an emitted term alone, recover \(i\) by bounded search below its block index and recover the moves of \(h\) by twice taking pairing projections. Recompute \(E(i,h)\) to check the decoding, using a default on failure. Hence the displayed update is an operation on a finite-record term and a proposed move. Its validity for legal moves, and the two directions of comparison for legal histories, follow in \(\IS\) by the bounded checks on these codes and Proposition~\ref{prop:label}. Their universal closures have primitive recursive matrices, so Parsons' theorem gives them in \(\PRA\).
+\end{proof}
+
+Here the order of comparisons is fixed by the interaction rules and by numerical order on move codes. Its terms explicitly contain a typing derivation and its history. Theorem~\ref{thm:interaction} identifies ordinal heights inherent in the evaluations of proofs of induction. The independent finite-record terms of Definition~\ref{def:order} have a different syntax. Neither identification yields a system of higher-type collapsing functions for Towsner's calculus.
+\subsection{Reading a cut-free arithmetic derivation from a translated proof}\label{sec:reader}
+We give a second test of a translated proof. It uses the witness actually passed to an existential continuation. In particular its output rule can depend on the supplied proof even for two proofs of the same closed formula.
+
+Let \(A\) be an arithmetic formula in negation normal form, with any fixed list of free set parameters \(\vec X\). Treat these parameters as distinct rigid predicate constants throughout a run. From a source deduction of \(\forall\vec X\,A\) obtain a proof \(u:A^N\) by the negative translation of Section~\ref{sec:head}. Explicitly, the translated one-sided deduction first gives \(\neg\neg(\forall\vec X\,A^N)\); use stability and instantiate the universal quantifiers at the respective parameters. There are no free number or proof variables. A state initially has sequent \(A\) and active computation \(\operatorname{obs}_A(u):\bot\). Retain all old sequent formulas at every inference. An observer carries its indicated formula as data. Its principal proof may still have reductions.
+
+\begin{enumerate}
+\item At \(\operatorname{obs}_{B\land D}(v)\), emit the conjunction inference. Its two successors have computations \(\operatorname{obs}_{B}(\operatorname{pr}_1 v)\) and \(\operatorname{obs}_{D}(\operatorname{pr}_2 v)\), with the selected conjunct added to the sequent. For \(\forall n\,B(n)\), emit the \(\omega\)-rule. Premise \(m\) adds \(B(m)\) and continues with \(\operatorname{obs}_{B(m)}(v(m))\).
+\item For \(B\lor D\), add both disjuncts in one premise. Apply \(v\) to the pair of continuations \(\lambda a.\operatorname{obs}_B(a)\) and \(\lambda b.\operatorname{obs}_D(b)\).
+\item For \(A'=\exists n\,B(n)\), take a repetition step to \(v(\lambda n.\lambda a.\operatorname{use}_{A'}(n,a))\). When \(\operatorname{use}_{A'}(m,a)\) becomes active, emit existential introduction at the numeral \(m\), add \(B(m)\), and continue with \(\operatorname{obs}_{B(m)}(a)\). A continuation can be copied and used at more than one numeral; the existential formula remains available at every later use.
+\item A true numerical literal gives an axiom. For a false positive atom \(R\), continue with \(v(\lambda a.\operatorname{refute}_{R}(a))\). For a false negative literal \(\neg R\), continue with \(v(\lambda j.j(\mathrm{ok}_{R}))\), since \(R\) is true. Both moves emit repetition.
+\item At the negative literal \(\neg X(m)\) take a repetition step to \(v(\lambda j.j(\tau_{X,m}))\), issuing a token of type \(X(m)\). At the positive literal \(X(m)\) take a repetition step to \(v(\lambda a.\operatorname{finish}_{X,m}(a))\). A finish inspects its principal argument at the head. On the token \(\tau_{X,m}\) close the branch.
+\end{enumerate}
+
+These are rules for the active head position, including a position inside an elimination. A nonterminal step replaces that subterm in its surrounding context, whose result type is unchanged. A terminal axiom closes the displayed sequent at once. Ordinary head contractions emit repetition without changing the sequent. One can retain annotated arithmetic terms in formula tags and take their ground values when using a rule. Equality casts preserve the indicated numerical values. In the rules for numerals, both the tagged sequent and the proof term can equivalently use their ground numeral forms.
+
+\begin{theorem}\label{thm:reader}
+The reader on \(u:A^N\) produces a cut-free, well-founded arithmetic \(\omega\)-derivation of \(A\) with its free set parameters. Computing a rule and a specified premise is primitive recursive in the initial deduction and the finite premise address. Each such premise step admits the one-digit finite-record update of Proposition~\ref{prop:interactionimage}, with a block assigned to this initial deduction.
+\end{theorem}
+\begin{proof}
+First verify the sequent rules without any well-foundedness assumption. At every state all observer tags that have been introduced designate formulas already in the sequent. A suspended existential use designates its closed existential formula, with a separate, possibly bound argument for the future witness. Every introduced finish designates a positive membership in the sequent, and every issued token designates a negative membership in it. Initially there is one observer and no other test syntax. Conjunction and universal moves introduce only the observer for the chosen added formula. Disjunction adds both formulas before introducing either observer. An existential observer introduces a use with the existing existential tag; only an executed use introduces the observer at its chosen instance. Each literal move has the stated effect. Ordinary substitution can copy or erase these tags. It cannot alter a closed tag's free parameters or its numerical values. In particular the witness binder of a use does not bind any free number in its existential tag. Predicate binders are fresh for the rigid parameters. No ordinary contraction manufactures a token. Thus a finish at a token has both complementary literals at the same number for the same parameter. A numerical axiom also has its literal in the sequent.
+
+Subject reduction follows from the types of the displayed terms. At a pending finish the closed principal computation can produce only the matching token as a value of its rigid atomic type. More generally the proof of Lemma~\ref{lem:headprogress} gives an ordinary head step, an active test instruction, or a value. Inspect the principal argument at a finish in the same way as at an equality cast. Each active test instruction has the specified output rule, and a closed type-\(\bot\) computation has no value. The guard tests, proof substitutions, selected premises and sequent updates are primitive recursive. Iteration on the finite address computes the local derivation data. Repetitions record all waiting steps; computing the next displayed rule requires no unbounded normalization.
+
+For well-foundedness, use raw reduction in all proof contexts with the new rules. Keep arithmetic formula tags as data; erase proof type annotations as in Lemma~\ref{lem:testsn}. A terminal true literal or finish at a token has no root reduct. Define \(W\) and the candidates for this reduction by the same clauses as in that lemma. Every token is still a neutral term without reducts. With \(a\in W\), a finish on \(a\) is accessible by induction on its descendants, since it has only operand steps. For each fixed arithmetic formula shape \(B\), every numerical substitution, and \(a\in I_{B^N}\), we claim \(\operatorname{obs}_B(a)\in W\). Induct on the shape and, within a shape, on descendants of \(a\). Operand steps preserve membership and use the inner induction. At a conjunct or universal the elimination clause puts each projected or instantiated argument in the appropriate candidate; the outer induction gives accessibility at every reply. At a disjunction, the two abstractions realize the respective negations by the outer induction. Pairing and application then cover the root reduct. Before the existential case verify that a suspended use at \(m\) with a realizing matrix argument is accessible: induct on the argument's descendants and apply the matrix induction hypothesis at the root step. An open witness has no root step until ground. Number and proof abstraction now realize the entire existential continuation, so its application to the input as in rule (3) gives the required reduct of type \(\bot\). For positive false numerical atoms use the refutation argument of Lemma~\ref{lem:headcert}. For negative false ones use the checked unit and double-negation introduction. For negative membership, a token realizes the assigned candidate, and for positive membership a finish maps that candidate into \(W\). These exhaust the possible literal root reductions. If an argument needed by a numerical guard or tag is open, the ground rule can wait. Already enabled reductions are preserved by capture-free substitution. The argument thus also supplies the open instances needed in abstraction.
+
+For each fixed typed input these accessibility proofs are in \(\Z\), by comprehension and descendant induction as in Lemma~\ref{lem:testsn}. Apply the fundamental lemma for the ordinary proof \(u\), using the enlarged raw reduction, then the observer claim at \(A\). Every nonterminal premise of the output derivation advances one legal move. An infinite branch would contradict \(W\) at the root.
+
+To assign finite-record terms, interleave indices for these reader inputs with the two earlier input tags, using disjoint numerical congruence classes. In the new tag accept only initial terms \(\operatorname{obs}_A(u)\) with the specified ordinary typing. Include all contextual reduction histories; the head moves just used form a subtree. The fixed raw accessibility templates above add cases for the two binary connectives, two quantifiers, numerical and predicate literals, use, and finish to the certificate compiler of Proposition~\ref{prop:interactionimage}. The outer induction is on the subformula tree. Verification of the local sequent update also carries the tagged-formula and issued-token invariants on each finite state, which are primitive recursive. The same padding and timed-digit formula apply to the combined list of inputs. Each individual finite sum of its Kleene--Brouwer blocks remains provably well-ordered in \(\Z\), and the earlier induction tests still embed in numerical order. Thus the combined history order and its image in \(C\) both have type \(\pto\). The one-digit update decreases also at every repetition in the extracted proof.
+\end{proof}
+
+For example, the translated term for the direct witness \(b\) of \(\exists n\,(n=n)\) can be taken as \(\lambda k.k(b)(\lambda j.j(\mathrm{ok}_{b=b}))\). The reader passes it a use continuation. The first existential inference adds \(b=b\) and its premise closes. Changing the source witness changes this inference even though the starting sequent is identical.
+
+A classical deduction can reuse that continuation. For \(\exists n\,(n=1)\) take \(\lambda k.k(0)(\lambda h.k(1)(\lambda j.j(\mathrm{ok}_{1=1})))\). The first existential use adds \(0=1\). Its observer supplies a refutation to the proof's abstraction at \(h\); the body ignores \(h\) and invokes the saved \(k\) at \(1\). The second existential use adds \(1=1\), closing the same branch. For \(X(3)\lor\neg X(3)\), the translated proof \(\lambda c.(\operatorname{pr}_2c)(\operatorname{pr}_1c)\) invokes the negative observer first. Its issued token passes through double-negation introduction to the positive observer, which closes at the complementary pair. No branching on membership in \(X\) occurs.
+\begin{proposition}[A necessary height for the cut-free outputs]\label{prop:necessary}
+For every recursive order \(R\) with \(\Z\vdash\WO(R)\) there is a closed \(\Pi^1_1\) theorem such that \emph{every} well-founded cut-free derivation of its arithmetic matrix by the reader's rules has root rank at least \(\ot(R)\). Consequently the supremum of the intrinsic ranks of the reader's outputs, and the order type of the suborder of \(C\) occupied by their actual labels, are both \(\pto\).
+\end{proposition}
+\begin{proof}
+Use the machine \(e\) accepting the nonempty finite descending strings of \(R\). In its timed tree \(H_e\), write \(o\) for the empty word and \(E_e(v,w)\) for immediate succession, coded by the fixed numerical predicate above. From \(\WO(R)\) the theory proves induction along this tree at the root, by the least-bad-child argument of Lemma~\ref{lem:frontier}. In negation normal form the desired theorem is the universal closure in \(X\) of
+\[
+  \bigl(\exists w\, C_w\bigr)\lor X(o),\qquad
+  C_w=\neg X(w)\land V_w,\qquad
+  V_w=\forall v\,(\neg E_e(v,w)\lor X(v)).
+\]
+Use \(E_e\) as a numerical atom. Let \(D\) be a well-founded derivation of the displayed matrix in the rules above. We describe how to follow \(D\) while building a chain in \(H_e\). Begin with the one-element chain \(o\). On this chain require every displayed positive membership to have an index on the chain, and every displayed negative membership to have an index off it. Every displayed \(V_w\) has \(w\) on the chain. Every instantiated matrix \(\neg E_e(v,w)\lor X(v)\) comes from a selected child \(v\) of \(w\) on the chain. Thus any numerical literal exposed from these matrices is false and no complementary pair occurs.
+
+Here are the choices maintaining the conditions. Repetition and disjunction have a single successor. Existential introduction adds \(C_w\) for the numeral selected by the derivation. At a conjunction \(C_w\) take the \(V_w\) premise if \(w\) is on the chain, and the \(\neg X(w)\) premise otherwise. At an \(\omega\)-inference on \(V_w\) for an earlier chain member select the premise for its stored successor. At an \(\omega\)-inference for the last chain member, stop before selecting a premise. These cases exhaust the formulas obtainable from the root by the reader's rules. Disjunction at the root can add only \(\exists w\,C_w\) and \(X(o)\); elsewhere it can expose only the two literals of an instantiated \(V_w\). The conditions preclude an axiom. If the stopping inference were never reached, the indicated premise choices would give an infinite branch through \(D\). Thus after finitely many moves a position is reached at which the derivation requests a child of the last chain member.
+
+Freeze this position. Given a legal next element \(b\) of the underlying \(R\)-descent, there are infinitely many different children \(v\) of the last timed word representing this same next element: append \(\pi(b,t)\) for any \(t\) at least the accepting time. Only finitely many indices occur in negative membership literals in the current sequent. Choose an eligible child outside those indices and take its premise. The longer chain still meets all conditions, including the conditions on earlier negative literals. Resume the choices until the next stopping inference. Different underlying elements give different immediate premise indices at the frozen position. Induction on finite descending strings therefore gives an extension-preserving map of the whole rooted \(R\)-descent tree into the actual inference positions of \(D\). Its empty word may map below the root of \(D\). Tree-rank induction proves \(\ot(R)\le\operatorname{rank}(D)\).
+
+The same argument works in the original arithmetic language after expanding the numerical relation \(E_e\). Track the arithmetic descendants of each instantiated \(\neg E_e(v,w)\) separately. That instance is false; in any descent through a false numerical formula, a disjunction adds two false disjuncts, a conjunction has a false premise, an existential has only false instances, and a universal has a false instance to select. Keep all such descendants false. These choices need only exist in the metatheory, and introduce no memberships or further \(V_w\) obligations. Thus expanding the fixed numerical definition cannot create an axiom along the chosen branch or avoid the next stopping inference.
+
+Theorem~\ref{thm:reader} supplies such an output from the source induction proof. In every output its decreasing labels bound its rank by the position of its root label even in the suborder of all occurring output labels. This suborder is contained in \(C\), of type \(\pto\). Taking the supremum over \(R\) proves both equalities. In particular, making repetitions shorter or using a different source proof of these induction sequents cannot remove the lower bound.
+\end{proof}
+\section{An assignment with two natural counters}\label{sec:counters}
+
+We give a variant of the finite-record order in which neither the arithmetic rank of Proposition~\ref{prop:label} nor the reflection theorem of Lemma~\ref{lem:reflect} is required. Its data consist of one Boolean matrix, evaluations of a finite list of formula trees on its rows, witnesses at quantified gates, and indices for selected matrix rows.
+
+Use a fixed finite definitional extension of the numerical language for pairing, word operations, and the primitive recursive predicate \(H_e(w)\). Give formula trees numerical codes. Let \(\mathcal F_\ell\) consist of the subformulas of the well-formed formula trees of code \(<\ell\), including each whole tree. For \(\ell\ge1\), a record over \(x\) consists of a Boolean matrix \(A_i(j)\) and the following numerical entries. A number assignment is by value and a predicate assignment by row index. An assignment is a finite default-zero map on variable names.
+\begin{enumerate}
+\item \(S(F,d)\in\{0,1\}\) for each \(F\in\mathcal F_\ell\) and assignment \(d\). At a literal require its computed value, using the designated Boolean row at a membership literal. At a binary connective require the Boolean gate equation. At an existential gate, a positive value names a positive child; a zero value requires zero at each challenged child. Use the dual rule at a universal gate. A child of a quantifier is evaluated at the updated assignment. Number and row indices both range over \(\mathbb N\).
+\item A row index \(q(F,d,j)\), for a matrix of code \(F<\ell\) with distinguished number variable \(j\), satisfies
+\[
+        A_{q(F,d,j)}(a)>0\ \longleftrightarrow\ S(F,d[j:=a])=1.
+\]
+An index \(g\) for the graph of the input satisfies
+\(A_g(\pi(j,b))>0\longleftrightarrow x(j)=b\).
+Both requirements have numerical challengers.
+\end{enumerate}
+Use array tags \(0,1,2,3,4\) for matrix entries, truth bits, quantified witnesses, matrix-row indices, and the graph index. Pair each tag with its argument tuple. Enumerate matrix-bit checks, gate-bit checks and equations, quantified-child checks (including the named child), matrix-row equations, and graph equations by a family tag and the full tuple of numerical arguments. Ignore malformed arguments. At length \(m\) check every instance of index \(<m\) for which all requested digits are present. Denote this primitive recursive tree of pairs by \(P^\dagger_\ell\).
+
+One concrete coding uses term and formula nodes \(1+\pi(t,a)\), with tag \(t\) and payload \(a\). Fixed-arity argument tuples are paired to the right. Term tags \(0,\ldots,7\) designate a numeral, variable, successor, sum, product, pairing, word length, or word entry. Formula tags \(0,\ldots,7\) designate equality, numerical comparison \(\ge\), timed tree membership, and row membership, in positive-negative pairs. Tags \(8,9\) are conjunction and disjunction. Tags \(10,\ldots,13\) are existential and universal quantification over numbers, followed by the corresponding two quantifiers over rows. A binary payload pairs its operands; a binder pairs its variable name with its matrix. Subformulas have smaller codes, so a valid formula belongs to \(\mathcal F_\ell\) exactly when its code is \(<\ell\). An assignment pairs two words of name-value bindings, with the last binding taking precedence. Instance families \(0,\ldots,4\) are respectively matrix-bit validity \((i,n)\), truth-bit validity \((F,d)\), a gate test \((F,d,k)\) with challenger \(k\), a matrix-row equation \((F,d,j,a)\), and a graph equation \((j,b)\). For the machine in the timed tree one may use finite register programs: begin with the input in register zero, allow accept, reject, increment, decrement with zero branch, and unconditional jump. Executing the accept instruction costs one step. The accompanying comparator implements this coding.
+
+\begin{lemma}\label{lem:realizable}
+For each fixed standard \(\ell\), \(\Z\) proves that every input \(x\) has a complete record for \(P^\dagger_\ell\).
+\end{lemma}
+\begin{proof}
+Reserve row zero for the graph of \(x\), and prescribe zero for the graph-index cell. For the finite family \(\mathcal F_\ell\), ordinary full second-order evaluation on a finite assignment of reals is given by a single formula of \(\Z\). To construct that formula take one disjunct for each tree in the list. In its formula insert the assigned numeral terms and interpret an assigned free predicate as the indicated column of a real coding row values. Bound predicates range over all sets. This is a construction for a fixed finite list of formulas. It requires no truth predicate for the whole language.
+
+Call a finite word of record digits \emph{realizable} if one real \(Y\) coding temporary rows realizes its specified cells as follows. Column zero is the graph of \(x\). Each specified matrix bit agrees with its column. Each specified truth bit agrees with full evaluation on the assigned columns of \(Y\). For a specified witness cell at an existential-true or universal-false gate the given numerical witness, or the column at its stored row index, realizes the indicated child. In the opposite cases there is no witness condition. For a specified matrix-row cell the indicated column of \(Y\) equals the set of all \(a\) making \(F\) true with the designated number variable assigned \(a\). The graph-index cell, if present, is zero. Inert cells impose no condition. Realizability, including the quantified column equality, is one formula with parameter \(x\), since evaluation uses only the fixed list. Full comprehension therefore collects the numerical codes of the realizable words in a set \(D\).
+
+The empty word is realizable. Fix a realization of a word while proving that it has a realizable extension by one digit. A matrix or truth bit can be read from the given realization. At a numerical witness cell choose a witness when one is required. At a predicate witness cell requiring a witness, choose a real satisfying the child in the full interpretation. Put it in a fresh column and use that index as the digit. At a matrix-row cell comprehension in \(\Z\) gives the prescribed set, which may likewise be put in a fresh column. Use zero in inactive witness cells and the graph-index cell. For freshness avoid zero, the row indices in the free assignments of the old cells and the new question, all previously designated witness and matrix-row indices, and indices of all previously read matrix bits. There are finitely many. Replacing a single fresh column is an arithmetic operation on the old code and the supplied real. Since bound predicates in the temporary evaluation range over the full set sort, replacing that column preserves every old evaluation with unchanged free columns. No old matrix-row equality is disturbed. Thus every word of \(D\) has a one-digit extension in \(D\).
+
+Iterate least numerical extension relative to \(D\), beginning at the empty word. Arithmetic comprehension collects the graph of this recursion: its finite runs exist by induction, are unique, and may be coded by numbers. This yields a single stream of digits. Every elementary record test on the stream reads only finitely many cells. A prefix containing all of them has a realization; ordinary evaluation in that realization satisfies the gate, quantified challenge, matrix-row equation, or graph equation in question. Hence the stream satisfies all tests, and so does each finite prefix when paired with the corresponding prefix of \(x\). This step does not choose a sequence of realizing reals, and the limiting rows need not be correct about the full set universe.
+\end{proof}
+
+Define \(Q^\dagger_\ell\) as in Definition~\ref{def:order} with activity tested against \(P^\dagger_\ell\). A scalar label is now a pair of natural numbers in lexicographic order, of type \(\omega^2\). The parent inequality uses this order. Put \(C^\dagger=\sum_{\ell\ge1}\mathrm{KB}(Q^\dagger_\ell)\) in increasing numerical order. As before, numerical order on the \emph{paired digit codes} breaks ties between siblings. The scalar lexicographic order only tests the labels at active parent and child slots.
+
+\subsection{A finite interrogation of a record}
+Take headers with a proof \(p\) of \(0=1\), or a proof \(p\) of the following specific presentation of absence of paths:
+\[
+ N^*(e)=\forall X\bigl[(\exists j\,\forall b\,\neg X(\pi(j,b)))\lor
+    \exists w\,(\neg H_e(w)\land
+       \forall j\,(j\ge |w|\lor X(\pi(j,w_j))))\bigr].
+\]
+Words and their entries use the default conventions of Section~\ref{sec:tree}. This is equivalent over \(\ACA\) to \(N(e)\), by the least-selection argument preceding Proposition~\ref{prop:used}. For a contradiction header let \(H(z)=\mathbb N^{<\omega}\). For the other header use \(H(z)=H_e\). Choose \(\ell\) strictly above the codes of all formulas and comprehension matrices in \(p\), their duals, and the fixed initial- and end-formula templates as instantiated in \(p\). The interrogation below changes the numerical and row assignments at quantified gates, keeping the formula tree fixed. Thus the cutoff is computable from \(p\) before any replies.
+
+A request asks for the two prefixes through a specified length. Between requests all calculations are primitive recursive on the header and the prefixes already supplied. A batch of finitely many known addresses constitutes one request up to their maximum plus one. The size of such a batch may depend on earlier replies. We distinguish the size of a batch from the number of sequential requests.
+
+\begin{lemma}\label{lem:rounds}
+There is an interrogation, primitive recursive on finite data, which for a header \(z\) makes at most \(b(z)\) requests with \(b\) primitive recursive. No pair of words \((s,v)\) with \(s\in H(z)\) and \((s,v)\in P^\dagger_\ell\) can supply all requested prefixes, including the final request. This assertion about finite data is provable in \(\PRA\).
+\end{lemma}
+\begin{proof}
+When using a record equation, log its index and all the addresses consulted, including the challenger for a universally quantified requirement. A missing digit prompts a request. In a proposed complete run, finish by requesting a length exceeding all the logged indices and addresses. This last request makes every used equation an actual test of the prefix. If an observed bit is malformed or an equation needed in the argument fails, log its corresponding instance and proceed to this final request. On a valid prefix all logged equations must then hold. We describe the remaining instructions under that condition.
+
+Read the end-formula bit at the default assignment. A positive bit for \(0=1\) contradicts its literal equation. For a positive bit for \(N^*(e)\), take the universal child at the graph row \(g\). Read the two disjunct bits and follow a true one. At the first disjunct read the named \(j\), fetch \(b=x(j)\), and challenge the universal bit at \(b\). Its negative membership literal contradicts the graph equation. At the second disjunct read the named word \(w\). The conjunction requires \(w\notin H_e\). In one batch fetch \(x(j)\) for all \(j<|w|\), requesting at least length \(|w|\). If \(w\) agrees with this prefix, the input word cannot be in the tree \(H_e\). Otherwise challenge the universal child at a disagreeing \(j\). Both literals of its disjunction are false, by numerical evaluation and the graph equation. In each case only a fixed number of requests is required, including when \(|w|\) is arbitrarily large.
+
+When the end bit is false, follow a path backwards through the finite source derivation, keeping an assignment under which every formula of the current sequent has bit zero. Read all bits of a specified sequent in one batch. At disjunction both component bits are false; at conjunction select a false conjunct. At an existential inference use the supplied term value or row index and compare the substitution bits. At a universal inference read the named false child, update the eigenvariable, and compare the bits for the side formulas. At cut inspect the cut bit and its dual and choose the premise containing the false one. Weakening, contraction, and exchange preserve the invariant on the selected premise. A complementary initial sequent violates the dual identity.
+
+Here substitution, duality and free-variable invariance are checks derived from the elementary gates. If a required identity fails for the displayed bits, trace that discrepancy to a failing elementary instance and finish. At Boolean gates one corresponding pair of children must still disagree after accounting for the indicated polarity. At quantified gates use the named child on the existential-true or universal-false side and challenge the other side at the same index. For duality complement the bit on the dual side and interchange the gate roles. For renaming or substitution carry the two assignments: at a binder fresh names ensure they still agree on the values of corresponding free arguments. At a literal the elementary substitution evaluation of a numerical term gives identical numerical inputs, and corresponding free predicate names designate the same matrix row. A discrepancy there violates a literal equation. One mismatch suffices; the trace descends a proper formula subtree at every iteration. This source calculus uses first-order quantifier rules in both sorts and separate comprehension axioms. A predicate-variable substitution in such a rule does not insert new formula gates.
+
+At an elementary arithmetic initial formula remove any universal prefix using named false children. Evaluate the fixed quantifier-free matrix by its gates and numerical literals. A false bit contradicts its true numerical instance. For set induction a false instance gives the true base bit, a true step universal, and a named \(m\) with false membership. Read all membership entries up to \(m\) in one batch. A false base or a transition from true to false gives a concrete violated instance, using the step universal at that index. At a comprehension initial sequent first remove its universally quantified parameters using their named false children. Challenge its false existential bit at the row \(q(F,d,j)\). The universal biconditional at that row is false, so read its named counterexample \(a\). Check the biconditional gates, the substitution and dual identities for the matrix occurrences, and the single matrix-row equation at \(a\). These give equal bits on the two sides, a contradiction. This check reads the cell for \(F\) directly. It needs no evaluation of all assignments to quantified variables of \(F\).
+
+For an explicit ceiling let \(n\) be one plus the node count of the fully displayed source deduction, its formula and term syntax, and the fixed initial-axiom and end-formula templates used in this routine. Count shared subexpressions at each occurrence. Take \(b(z)=512(1+n)^2\). In one proof-node visit first read the current bits, then any named child or cut bit, then the updated sequent bits, and finally the paired cells of the needed identities and literal checks. Sixteen batches suffice for these lists. If an identity fails, its single discrepancy trace visits at most \(n\) gates, with at most sixteen batches per gate, and then stops the entire run. At an initial sequent peeling a binder or testing a Boolean gate uses at most sixteen batches per syntax node. The induction interval and word-prefix tests each have just one variable-size list whose addresses are formed before the request. Finding the transition or disagreement in that list is a bounded numerical computation. Allow sixty-four further batches for the fixed graph, induction, and comprehension challenges and one for the final request. The displayed ceiling dominates these counts. All loops with a reply-dependent numerical length inside a batch operate on already supplied finite data.
+
+For the finite verification carry the current proof node, its numerical assignment, the bit list of its sequent, and the cumulative log. The decoder verifies each inference against its supplied premises. While following its chosen premise the zero-bit invariant follows from the logged individual equations. The invocation count is bounded by \(b(z)\); each proof-node visit passes to a proper premise. The initial-formula checks above rule out the last node when all logged instances pass. Prefix closure of \(H_e\) verifies the word-prefix case. All invariants are tests on bounded lists with primitive recursive entries. Induction on the finite run, with these lists as state, gives the assertion in \(\PRA\). It uses only the tests on a purported completed run and makes no assumption that an infinite record exists.
+\end{proof}
+
+\begin{theorem}\label{thm:counterrank}
+There is a primitive recursive rank for certified histories in \(C^\dagger\) whose calculation uses no arithmetic ranking theorem. Its local decrease is provable in \(\PRA\). The order has type \(\pto\), and \(\Z\) proves well-ordering of each of its individual proper segments.
+\end{theorem}
+\begin{proof}
+For \(s\in H(z)\) and a record trial \(v\) of the same length \(m\) in \(P^\dagger_\ell\), replay the interrogation on those prefixes. Let \(j\) be the number of requests supplied and \(M>m\) the length of the first request which cannot be supplied. Lemma~\ref{lem:rounds} ensures that there is such a request, even when all requests preceding the final one have been supplied. Give this pair of prefixes scalar rank
+\[
+                   (b(z)-j,\ M-m).
+\]
+Use a default on invalid inputs. Replay makes at most \(b(z)\) iterations. On a one-digit extension either the same request is pending, so the second coordinate decreases, or at least one more request has been supplied, so the first coordinate decreases. A supplied prefix is read only through its requested length. Hence later digits cannot change an earlier decision. The two inequalities are finite arithmetic consequences of the lemma.
+
+For the output term on a history \(s\), keep its digits as first coordinates. At slot \(c(v)<|s|\) use the scalar rank just given to \((s\res |v|,v)\) if active, and \((0,0)\) otherwise. Prefix closure and the scalar decrease give exactly the parent inequality. Old slots keep their values. At the next slot \(c(v)=|s|\), its label depends only on the preceding input, since \(|v|\le c(v)\). Consequently appending a legal digit produces a one-digit extension, and preserves numerical sibling order. These calculations and the validity of every slot are provable in \(\PRA\) by bounded induction.
+
+A descending sequence in one block gives a path, hence an input \(x\) and scalar labels. By Lemma~\ref{lem:realizable} take a complete record over \(x\) and use its successive active slots. Their pairs would descend lexicographically in \(\mathbb N^2\). Fixed block well-ordering and well-ordering of every fixed finite initial sum therefore hold in \(\Z\). Externally the same realizability proof in the standard set structure applies to each finite list, and any descent in the sum would eventually stay in one block. Thus the external proof of well-ordering uses no assumption of soundness of the deductive calculus being analyzed. The finite sums prove the segment property and \(\ot(C^\dagger)\le\pto\). For the converse take a provable recursive well-order \(R\), its timed descent tree, and a proof of \(N^*(e)\). The finite-record rank maps that tree strictly downwards within its one block. The underlying descent tree has root rank \(\ot(R)\), giving \(\ot(R)<\ot(C^\dagger)\). Take the supremum over \(R\).
+\end{proof}
+
+\begin{corollary}\label{cor:counterscons}
+\(\PRA\) plus one parameterized instance of quantifier-free transfinite induction on \(C^\dagger\) proves \(\Con(\Z)\). The descent can follow the actual head addresses in the translation of a purported contradictory proof.
+\end{corollary}
+\begin{proof}
+Use the supplied contradictory proof itself as the header; any word of head addresses is allowed by this header. Its matrix-code cutoff is read directly from the proof. Lemma~\ref{lem:headprogress} preserves the closed empty type and calculates the next head address. Theorem~\ref{thm:counterrank} appends a digit to its finite-record term. The term length is the number of steps, so the stage-indexed induction argument following~\eqref{eq:main} applies verbatim. No proof of termination of this particular input is generated in the reduction.
+\end{proof}
+
+\begin{corollary}[Effective bound for the translated proof]\label{cor:directbound}
+Every typed input \(i\) of Sections~\ref{sec:interact} and~\ref{sec:reader} has an effectively assigned root in \(C^\dagger\). A primitive recursive function of an emitted term and an enabled move gives the next, strictly smaller term; the local assertion with its input checks is provable in \(\PRA\). The suborder of actual labels of the cut-free arithmetic outputs has type \(\pto\).
+\end{corollary}
+\begin{proof}
+Specialize the primitive recursive move checker to \(i\), giving \(d_i\), and use the timed decoration of Lemma~\ref{lem:history}. A path in \(H_{d_i}\) projects to a reduction path from \(i\). The accessibility portions of Lemmas~\ref{lem:headcert},~\ref{lem:testsn} and Theorem~\ref{thm:reader} give a finite \(\Z\)-proof of \(N^*(d_i)\) for each indicated input. For an effective choice, enumerate syntactically checked finite proofs until one with this specified conclusion is found. The instance-wise accessibility proof establishes termination of preparation. Alternatively use the syntactic templates in Proposition~\ref{prop:interactionimage}. The effective assignment needs no uniform primitive recursive bound on proof search.
+
+Let \(p\) denote the chosen certificate and let \(m(p)\) be the largest formula code needed by the interrogation. Select the block
+\[
+                  \ell=1+\pi\bigl(m(p),\pi(i,p)\bigr).
+\]
+Its root is the initial bound and the block index decodes \(i,p\). For a move \(b\), let \(t_i(h,b)\) be the maximum of the runtime majorant for checking \(h\cat\pair a\) over \(a\le b\). Use input digit \(\pi(b,t_i(h,b))\). Recover \(h\) from the first coordinates of the previous paired digits, undoing the timed decoration. Verify the header, recompute the checks for the old word, and check the new move. At the new slot \(j=|h|\), decode the trial of code \(j\) and run the interrogation on its required input prefix to compute the scalar label if active. That prefix has length at most \(j\). Pair the new input digit with the new scalar code and append it. Use a fixed default on failed checks. Theorem~\ref{thm:counterrank} verifies the strict decrease in \(\PRA\), including contractions in a proof context and every premise step of the reader. This operational assertion is universal over \emph{checked} data; it does not invoke termination of certificate search inside \(\PRA\). For an alleged proof of \(0=1\), Corollary~\ref{cor:counterscons} uses its direct contradiction header and omits that search altogether.
+
+In particular the three contractions of the principal predicate cut in Section~\ref{sec:interact} each have this update, irrespective of the witness formula's quantifier depth. Starting from the translation of an arbitrary finite \(\Z\)-deduction bounds the entire contextual reduction tree below its assigned root. For a \(\Pi^1_1\) conclusion, use the reader's initial term and its corresponding root instead. Its positions give actual labels in \(C^\dagger\). Proposition~\ref{prop:necessary} bounds their suborder from below, and Theorem~\ref{thm:counterrank} bounds it from above. These arguments require none of the rank-transfer claims for the original two-table order.
+\end{proof}
+\section{A comparison in Arai's collection preprint}
+The strict-partial-order theorem used above is from \cite{arai-rank}. Arai's preprint on \(\Pi_N\)-Collection \cite{arai-coll} uses a different construction. We record a difficulty with the finite degree-label comparison in its fourth version.
+
+\begin{proposition}
+The relation \(<_{\mathrm{lx}}^0\) of \cite[Definition~3.25]{arai-coll} admits a strict cycle on three singleton labels.
+\end{proposition}
+\begin{proof}
+Write \(I=\mathbb I_N\) for the base ordinal. For labels supported at \(u<v\) with respective positive values \(x,y\), let \(\nu\) be the shortest nonempty segment of \(x\). In clause (2) of Definition~3.25, the first difference is at \(u\), and the only candidate for a later support is \(v\). At cutoff \(v\) the first suffix is empty and the second positive. Thus the earlier label precedes the later precisely when
+\[
+     \mathrm{tl}(\nu)\le \widetilde\theta_{v-u}(y;I).
+\]
+When this inequality fails, clause (1) gives the reverse comparison.
+
+Take labels \(A,B,C\), zero off their displayed supports, given by
+\[
+       A(0)=I^{I\cdot2},\qquad B(1)=I\cdot2,\qquad C(2)=1 .
+\]
+All are irreducible by Definition~3.24. For \(A,B\) the tail and the threshold are both \(I^{I\cdot2}\). For \(B,C\) they are both \(I\). Hence \(A<_{\mathrm{lx}}^0 B<_{\mathrm{lx}}^0 C\). For \(A,C\) the threshold is \(\widetilde\theta_2(1;I)=I^I<I^{I\cdot2}\), so \(C<_{\mathrm{lx}}^0 A\).
+\end{proof}
+
+In particular an ordinal-valued rank cannot respect all comparisons on the printed label domain. Definition~3.35(5e) uses this label relation in comparing collapse terms at equal index and stage, subject to further formation and comparison conditions. The calculation above concerns Definition~3.25 itself.
+
+\appendix
+\section{Enumeration of the finite tests}\label{app:coding}
+For clarity we fix the enumeration used to form \(P_r\). A cell with tag \(d\) and argument word \(w\) has address \(\pi(d,c(w))\). The table selector \(S\) is \(0\) for \(A\) and \(1\) for \(M\).
+\[
+\begin{array}{ccl}
+d & w & \text{value}\\ \hline
+0 &(S,i,t)& S_i(t)\\
+1 &()& \text{index for the input in }A\\
+2 &(i)& \text{index for the copy of }A_i\text{ in }M\\
+3 &()& \text{index for the whole lower table in }M\\
+4 &(S,d',\text{operands})& \text{output index for operation }d'\\
+5 &(S,e,h)& \text{bit at move history }h\text{ for board }A_e\\
+6 &(S,e,h)& \text{witness at that position}
+\end{array}
+\]
+For rule instance \(j\), the family is \(j\bmod14\) and the instance index is \(\lfloor j/14\rfloor\). Decode an index of fixed arity \(d\) by \(d-1\) successive inverse pairings, retaining the last remainder. Families 0 through 8 take \((S,a,b,t,i)\), reducing \(S\) modulo two. They check at \(t\), in order, zero, successor, identity, the two projections, composition, pointwise pairing, recursion and section search. The selector uses no operands for the first five, one for section search, and two for the remaining operations. For recursion unpair \(t\) into the parameter and the step. For search, a zero output must pass the nonzero test at challenger \(i\); an output \(h+1\) must give a zero at \(h\) and a nonzero entry at \(i\) whenever \(i<h\).
+
+Family 9 tests the input-row equality at the instance index. Families 10 and 11 unpair the index as \((i,t)\) and check inclusion and the whole-table equation, respectively. Family 12 takes \((S,e,h,i)\). Ignore histories longer than \(r\). Otherwise check bit validity and the applicable child or prefix test, using the named witness when one is required and challenger \(i\) otherwise. Family 13 compares the two root bits for the board given by the instance index. All of these checks are numerical; the only reads during a test at length \(m\) are to the supplied prefixes.
+
+\section{The arithmetic rank in the tree case}\label{app:rank}
+One can read the required rank directly from the cut-free proof used in \cite[\S2, display (1)]{arai-rank}. The arithmetic embedding and cut elimination applied to \(\ACA\vdash\TI(\prec)\) supply a primitive recursively coded infinitary derivation of \(E(n)\) for each numeral \(n\), with heights below a fixed bound less than \(\varepsilon_0\). Here \(E\) is fresh. Local correctness and the ordinal decrease to premises are verified in \(\IS\). Below the initial sequent of positive \(E\)-atoms one encounters repetition and progression. At progression on \(E(m)\) there is a premise for every \(y\prec m\), with old context and the new atom \(E(y)\).
+
+Start in the derivation for the empty root of \(U\). For each \(u\in U\) maintain a derivation position at which all sequent atoms \(E(m)\) name prefixes \(m\) of \(u\). For a child \(w\) of \(u\), follow the designated premise at repetition. At progression on \(E(m)\), follow the premise indexed by \(w\), since \(w\) properly extends \(m\). Retained atoms still name prefixes of \(w\), as does the new atom \(E(w)\). A progression without premises cannot occur at a position corresponding to a node with a child. The invariant starts at \(E(\emptyw)\) and is preserved in either case.
+
+Iteration on the finite string \(u\) computes this position by primitive recursion. Its displayed height strictly decreases at each tree edge. The invariant is a bounded test on a finite sequent and is verified by induction on the prefix length in \(\IS\). For a tree there is only one chain of prefixes reaching a given node, so this calculation suffices; the finite-chain construction in the general strict-partial-order theorem is unnecessary here. The infinitary arithmetic embedding and cut elimination supplying the initial derivation remain the external input.
+
+\begin{thebibliography}{9}
+\bibitem{girard} J.-Y.~Girard, Y.~Lafont and P.~Taylor, \emph{Proofs and Types}, Cambridge University Press, 1989, Chapters~14--15.
+\bibitem{asy} J.~P. Aguilera, Y.~Suzuki and K.~Yokoyama, \emph{On some subtheories of strong dependent choice}, Arch. Math. Logic \textbf{65} (2026), 809--822. References to numbered results are to \href{https://arxiv.org/abs/2411.17415v1}{arXiv:2411.17415v1}.
+\bibitem{arai-rank} T.~Arai, \emph{Provably well-founded strict partial orders}, 2023, \href{https://arxiv.org/abs/2303.14271}{arXiv:2303.14271}.
+\bibitem{arai-coll} T.~Arai, \emph{An ordinal analysis of \(\Pi_N\)-Collection}, version 4, 2025, \href{https://arxiv.org/abs/2311.12459v4}{arXiv:2311.12459v4}.
+\bibitem{ferreira} F.~Ferreira, \emph{A simple proof of Parsons' theorem}, Notre Dame J. Formal Logic \textbf{46} (2005), no.~1, 83--91. \href{https://doi.org/10.1305/ndjfl/1107220675}{doi:10.1305/ndjfl/1107220675}.
+\end{thebibliography}
+\end{document}

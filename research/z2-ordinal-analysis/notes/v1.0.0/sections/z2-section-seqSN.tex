@@ -1,0 +1,188 @@
+\subsection{Local reduction on derivation trees}\label{lposec}
+
+There is also a local normalization theorem for this sequent
+calculus. It allows principal cuts whose two premises still
+contain cuts. We specify which permutations are allowed.
+This qualification is relevant since permuting two cuts
+in both directions can restore the original derivation.
+
+Adjoin the rule
+\[
+       \frac{\Gamma,+C\qquad\Gamma,-C}{\Gamma}
+\]
+to $\mathcal N$, calling the result $\mathcal N^\times$.
+Here the two contexts are lifted as necessary at eigenvariables.
+A proof in the original calculus is translated into
+$\mathcal N^\times$ by a primitive recursive operation.
+Replace compound identities by their logical expansions
+and compound equality replacement by its derivation from
+atomic transport and cuts, as in Lemma~\ref{sharptranslation}.
+An atomic transport is a certificate under the two left
+assumptions. Cut this implication against the corresponding
+premise for transport in a context. The other arithmetic
+initial sequents are certificates. Pass to cumulative rules
+by weakening throughout the relevant premises. Exchange and
+contraction require only identification of occurrences.
+The proof check is by induction on the finite list of
+translated nodes. This preparation leaves induction and
+comprehension as rules.
+
+Denote a cut by $[D,E]_C$, with the right occurrence of
+$C$ in the conclusion of $D$. Reduce at any address by
+one of the following operations. Use the least available
+fresh indices when required, so the possible steps form
+a computable finite list. Freshening, simultaneous
+substitution of terms and set variables, and weakening
+are performed on the whole indicated subderivation.
+They preserve its inference tree and all its cut depths.
+\begin{enumerate}
+\item If the side context contains the designated occurrence
+on either side, retain just that premise. A leaf which
+closes without the indicated occurrence can likewise
+replace the cut. At two atomic leaves, if the first needs
+$+C$, it has a certificate of $C$ from the left side of
+$\Gamma$. Substitute it for every use of $-C$ in the closing
+certificate of the second. This includes closure at $Su=0$.
+\item If one last inference is not principal on the designated
+occurrence, commute the cut into all its premises. When
+this inference is itself a cut require its formula to have
+strictly smaller depth than $C$. More explicitly, if
+$D=I(D_1,\ldots,D_j)$ the result is
+\[
+             I([D_1,E_1]_C,\ldots,[D_j,E_j]_C),
+\]
+where $E_i$ is a freshened copy of $E$ weakened by the
+assumptions of premise $i$. Lift $C$ at a new eigenvariable.
+Use the symmetric rule on the other side. At \eqref{comp}
+the lifted copy has the two fresh defining implications in
+its side context. At \eqref{ind} there are three copies,
+with the fresh step variable in the middle one. A leaf
+is treated by the first operation, never by this permutation.
+\item If both rules are principal on $C=\nt z(B_1,\ldots,B_l)$,
+write $D_0$ for the right premise and $E_i$ for the left
+premises at $t$. Form the cuts
+\[
+                [D_0[t/z],E]_C,\qquad [D,E_i]_C
+                       \quad(1\le i\le l),
+\]
+with the weakenings in Lemma~\ref{sharpcut}. They conclude
+respectively with the extra $-B_i(t)$ together and
+$+B_i(t)$ separately. Join the results by cuts on the
+$B_i(t)$ in either possible order. For an absent binder
+omit the substitution. The displayed cuts are inserted as
+they stand. No recursive normalization is part of this step.
+\end{enumerate}
+All operations preserve the end context. With sets of
+occurrences retain in each new side context any formula
+also required there. For instance in the last operation
+the common context of a new cut includes the arguments
+still to be removed. A proof with cuts always admits a
+step, as is seen at a cut with cut-free premises.
+
+\begin{lemma}[A path order]\label{lpo}
+Take finite trees with one constant $o$ and binary symbols
+$f_i$ for $i\in\Nat$, in increasing precedence above $o$.
+Use the lexicographic path order of \cite{lpoRef}. In detail
+$u=f_i(a,b)$ is greater than $v$ if
+\begin{enumerate}
+\item $a\ge v$ or $b\ge v$, or
+\item $v=o$, or $v=f_j(c,d)$, both $c,d<u$, and
+$(j,c,d)<_{\rm lex}(i,a,b)$.
+\end{enumerate}
+The constant exceeds nothing. This is a primitive recursive
+strict linear order provably so in $\PRA$. It is monotone
+strictly in each argument. Its well-ordering is provable
+in $P_1$.
+\end{lemma}
+\begin{proof}
+Every call defining comparison decreases the combined number
+of nodes. Each parent exceeds its children. For transitivity
+in $u>v>w$ induct on total size. If a child of $u$ is at
+least $v$, it exceeds $w$ by the smaller comparison.
+Otherwise all children of $v$ are below $u$. If one of them
+is at least $w$, use the smaller triple again. In the
+remaining case $u$ exceeds both children of $w$ by induction
+and the two root comparisons compose by lexicographic
+transitivity on smaller triples. The constant cases follow
+immediately. A self-comparison through a child would give
+a self-comparison of that child by transitivity, and the
+root clause cannot compare a tuple strictly with itself
+by induction. This gives irreflexivity. For comparability
+first check the two child clauses in both directions.
+If neither applies, each tree exceeds all children of the
+other by the smaller comparisons. Compare the two root
+tuples, which agree only for identical trees. For strict
+monotonicity the larger parent exceeds both children of
+the smaller by transitivity or the child clause, and has
+the larger tuple. These inductions are bounded scans of
+all pairs and triples of subtrees of the given trees,
+in increasing total size.
+
+In $P_1$ form by comprehension the set $A$ of trees from
+which there is no infinite descent. This set is closed
+downwards. Every nonempty subset of it has a least element,
+since otherwise least numerical search would give a
+descent. We prove in increasing order of $i$ that $f_i$
+preserves membership in $A$. If this failed, choose the
+lexicographically least pair in $A^2$ for which
+$u=f_i(a,b)\notin A$. The two minimizations use arithmetic
+comprehension relative to $A$. Every $v<u$ belongs to $A$,
+by induction on its number of nodes. In the first clause
+use downward closure. In the second clause $o\in A$ and
+the two children of any other $v$ belong to $A$ by the
+size induction. Use preservation for a smaller symbol or
+minimality of the pair for the same symbol. Thus no descent
+can start at $u$, a contradiction. Induction on the tree
+now gives membership in $A$ for all trees. After $A$ was
+formed all inductions were arithmetic.
+\end{proof}
+
+\begin{theorem}[Contextual sequent reductions]\label{localSN}
+Every sequence of the displayed reductions is finite,
+and the terminal derivations are exactly the $\mathcal N$
+derivations. There is a fixed width $w$ and a primitive
+recursive labeling below $K_w^2$ in $\Ord$ such that $\PRA$
+verifies progress in the presence of a cut and strict
+decrease at every permitted step, uniformly on checked
+derivations.
+\end{theorem}
+\begin{proof}
+Label a certified leaf by $o$. Use $f_0$ at a noncut
+inference with two premises. At one premise take $f_0(a,o)$
+and at three take $f_0(a,f_0(b,c))$. Label a cut of depth
+$r$ with premise labels $a,b$ by $f_{r+1}(a,b)$.
+In the first reduction the result is a premise or a leaf.
+In a permutation every new cut of depth $r$ has replaced
+one argument by a strict subtree and left the other unchanged.
+Each new label is smaller by monotonicity. The reassembled
+root uses $f_0$ or a smaller cut symbol, so the second
+clause of Lemma~\ref{lpo} applies, twice for a ternary
+inference. At a principal conversion the new cuts on $C$
+likewise have strictly smaller labels. Every further cut
+used to join them has smaller depth, since the substitution
+changes only terms or set variables. Apply the second clause
+in the order of assembly. Monotonicity gives the result
+at any surrounding address.
+
+For the matrix label apply Corollary~\ref{elementembed}
+in the form following \eqref{fragup} to the fixed order
+of Lemma~\ref{lpo}. Its linearity is available in $\PRA$,
+so the embedding is unconditional there. Increase the
+bounding width by one for a strict bound. Equivalently fix
+one $P_1$ proof of pathlessness of its descending-list
+tree and use Theorem~\ref{sharpthm} and the least-record
+embedding of Section~\ref{logicend}. Freshening and
+substitution preserve the displayed labels by inspection
+of the finite output trees, including at duplicated cuts.
+The rule and comparison checks from a selected address
+to the root are bounded scans. Progress uses the last
+cut in a traversal listing parents before children.
+This supplies the claimed numerical verifications.
+\end{proof}
+
+The small bound here has a specific reason. The reductions
+remove all cuts while retaining \eqref{ind} and \eqref{comp}.
+They do not eliminate impredicative comprehension as a
+principle. The consistency reduction in Section~\ref{logicend}
+and the predicate contractions in the next section address
+different questions.

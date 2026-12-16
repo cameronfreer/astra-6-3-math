@@ -1,0 +1,667 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ot}{otp}
+\DeclareMathOperator{\KB}{KB}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\Dil}{\mathrm{Dil}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sel}{\mathrm{Sel}}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\ind}{\text{-}\mathsf{IND}}
+\newcommand{\AC}{\text{-}\mathsf{AC}}
+\setlength{\emergencystretch}{2em}
+\title[Graphs of simultaneous choices]{Graphs of simultaneous choices between consecutive comprehension ordinals}
+\author{}\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+We change a single graph in a finite rule for selecting rows.
+Nearest-neighbor agreement leaves the ordinal of the underlying
+projective comprehension fragment unchanged. Adding finite stars of
+unbounded size gives the ordinal of the fragment with number induction
+at the next projective level and a specified choice scheme. Adding
+one infinite star gives the next comprehension ordinal. The three
+graphs are connected and the inequalities are strict. The same
+distinction holds for provably total recursive functions. The local
+argument determines the exact radius forced by a bounded number of
+adaptive requests. The ordinal proof uses finite partial relation
+tables, ground instances and a choice conservation theorem.
+\end{abstract}
+\maketitle
+
+\section{The change in the rule}
+
+Write $T_0=\A$ and $T_n=\Pi^1_n\CA$ for $n>0$, with parameters,
+prenex comprehension and set induction. Let $R_0=T_0$ and put
+\[
+ R_n=T_n+\Sigma^1_n\AC\quad(n>0),\qquad
+ S_n=R_n+\Sigma^1_{n+1}\ind.
+\]
+Choice here collects witnesses indexed by numbers. Induction is
+number induction with set parameters. Write $|T|$ for the ordinary
+$\Pi^1_1$ ordinal and $\PT(T)$ for the extensional class of provably
+total recursive functions. We retain the choice assumption in $S_n$.
+In particular we do not use a conservation theorem after adjoining
+the stronger induction scheme.
+
+Use the Cantor bijection $p(a,b)=(a+b)(a+b+1)/2+b$. The graphs
+are reflexive and undirected on $\N$. Successively retain all edges
+already added.
+\begin{align*}
+ \LL &: \quad i\sim i+1,\\
+ \FF &: \quad p(m,0)\sim p(m,j) \quad (j\le m),\\
+ \HH &: \quad 0\sim i \quad(i\in\N).
+\end{align*}
+Thus $\FF$ has a path as well as its finite stars and $\HH$ includes
+both preceding graphs. At the last layer of the construction the
+only rule that changes is
+\begin{equation}\label{edge}
+             i\sim j\quad\Longrightarrow\quad U(P,i)=U(P,j).
+\end{equation}
+Equality means equality of row names. At a given coordinate the answer
+is required to do as well as any challenger in a binary test. The
+test and all three orders are specified below.
+
+\begin{theorem}\label{main}
+The primitive recursive orders $C_n(E)$ of Section~\ref{boards}
+satisfy, for every finite $n$,
+\[
+ \boxed{\quad
+ \ot C_n(\LL)=|T_n|\
+ <\ \ot C_n(\FF)=|S_n|\
+ <\ \ot C_n(\HH)=|T_{n+1}|.\quad}
+\]
+In each case every standard proper initial segment is provably
+well-ordered in the corresponding theory. The controlled lengths
+in the three systems give exactly $\PT(T_n)$, $\PT(S_n)$ and
+$\PT(T_{n+1})$, respectively, with both inclusions strict.
+\end{theorem}
+
+For example $R_1$ has the same strength as $T_1$ since
+$\Pi^1_1$ comprehension supplies analytic choice. Thus the middle
+order at the first impredicative level has type
+$|\Pi^1_1\CA+\Sigma^1_2\ind|$. All three orders use the same
+numerical alphabet, the same partial operations and the same
+sibling comparison. Passing to the equivalence relation generated
+by the edges before running the finite tests would destroy the
+distinction.
+
+\section{How far a choice must extend}\label{game}
+
+Let $E$ be any reflexive symmetric relation on a set $I$, with
+answer set $Y$ and condition $G(i,y)$. At each request for $i$
+give an answer $y$. At the end require $G$ at every answered
+coordinate and identical answers at every pair of requested
+neighbors. Requests may depend on all prior answers. Write
+$N_0=E$, $N_{r+1}=N_r\circ N_r$, $B_0$ for equality and
+$B_{r+1}=N_r\circ B_r$. Thus $N_r$ and $B_r$ are the relations
+of distance at most $2^r$ and $2^r-1$.
+
+\begin{theorem}\label{radius}
+The answering player can meet $q+1$ requests, starting with no
+answers, exactly when
+\[
+           \forall i\ \exists y\ \forall j\
+                     (B_q(i,j)\ \longrightarrow\ G(j,y)).
+\]
+\end{theorem}
+\begin{proof}
+With $r$ requests left call a history safe if answers agree across
+$N_r$ and each answer works throughout its $B_r$ neighborhood.
+Every winning history is safe. This holds at zero. At $r+1$, request
+a midpoint of two old positions related by $N_{r+1}$. By induction
+the new answer agrees with both. For $B_{r+1}(i,j)$ request an
+intermediate point $m$ with $N_r(i,m)$ and $B_r(m,j)$. Its answer
+equals the old one at $i$ and works at $j$. Applying this after the
+first request proves necessity.
+
+Conversely, from safety at $r+1$ answer at $i$ by reusing an old
+answer within $N_r$ if there is one. Any two such answers agree by
+the midpoint test. The old answer covers $B_r(i,-)$ by composition.
+If none is close, take a fresh answer covering that ball. This
+leaves safety at $r$. For $r\le q$ the assumed covers suffice.
+The empty history is safe at every depth.
+\end{proof}
+
+The companion Lean file \texttt{SelectorRadius.lean} proves the
+equivalence for arbitrary reflexive symmetric relations and arbitrary
+conditions. It also proves the distance formula on $\N$, the two-request
+hub case, and invariance of the game under surjective pullback of
+the graph and the condition, with corresponding histories. In the
+application only the sufficient direction is needed. Separate
+histories are kept for each first argument $P$ of the selector,
+so the proof allows later $P$'s to depend on earlier choices.
+
+On $\LL$ a ball of fixed radius $d$ contains at most $2d+1$ points,
+independently of the center. On $\FF$ it is finite with a bound
+depending on the center. In fact neighbors of $i$ are at most
+$h(i)=1+i+p(i,i)$, so the $d$-fold iterate of $h$ bounds the ball.
+At $p(m,0)$ even the unit ball contains at least $m+1$ points.
+On $\HH$ the unit ball at zero contains every point.
+
+\section{A binary test and its sections}\label{colors}
+
+We use the numerical and binary relation operations of
+\cite[Sec.~2]{last}. We recall the data to specify the modifications
+unambiguously. Rows are subsets of numbers with incidence $M(P,i)$,
+also read as binary relations $P(i,j)=M(P,p(i,j))$.
+Numbers use zero, successor, predecessor, addition, multiplication,
+order, pairing and its projections, with the defining universal
+rules of that paper. The graph row stores the input reads.
+The boundary rule supplies a $1$ followed by a $0$ whenever a row
+contains zero but omits a specified number. The fixed relation
+operations are Boolean operations, converse and composition with a
+middle-point witness, unary to diagonal conversion and its inverse
+on diagonals, and the graph constants for coordinate projections,
+constant maps, successor, sum and product of the two projections.
+No projective layer of \cite{last} is included.
+
+For clarity, these operations give arithmetic comprehension in a
+total structure. Graphs of two functions on the same tuple domain
+can be paired by intersecting their composites with the two
+converse projection graphs. Diagonal tests for term equality and
+membership follow by composition and intersection with identity.
+Project a diagonal test $B$ at the last numerical coordinate by
+taking the diagonal part of $l^\smile;B;l$, with $l$ the first
+projection and composition from left to right. This proves the
+claim by induction on each fixed arithmetic formula. The boundary
+rule gives set induction. Use agreement of bits for set equality
+in the reduct. Extra operations on names need not respect extensional
+identification.
+
+Read a row $F$ as a function $f(i)$ by taking one plus the least
+$y$ with $F(i,y)$, default zero. Use the value, prefix and graph
+rules of \cite[Sec.~2]{last}, including the graphs of both functions.
+Thus $t(F,0)=0$, $t(F,m+1)=1+p(t(F,m),f(m))$, and $F\otimes H$
+has values $p(f(i),h(i))$. Include a constant $O$ with all values
+zero. A row $Y$ codes a sequence of rows by
+$M(Y_x,z)\leftrightarrow M(Y,p(x,z))$. Use the diagonal section
+operation $P*Y$ with the cell equation
+\[
+        (P*Y)(x,t(H,m))\ \longleftrightarrow\
+                         P(x,t(Y_x\otimes H,m)).
+\]
+These helpers are arithmetic. A finite prefix can be decoded and
+zipped without a choice of its infinite extension. All finite
+prefixes have extensions by zeros.
+
+At level zero put
+\[
+       c_0(P,x)=1\quad\longleftrightarrow\quad
+                    \exists m\ \neg P(x,t(O,m)).
+\]
+Use a bit predicate with a numerical witness length when true and
+the requirement $P(x,t(O,m))$ for every tested $m$ when false.
+One new row operation $U_i$ per level suffices. Define the following
+abbreviations by finite substitution, with $0<1$ on bits:
+\begin{align}
+ c_i(P,x)&=1-c_{i-1}(P*U_i(P,0),x),\label{defbit}\\
+ c_{i-1}(P*U_i(P,x),x)&\le c_{i-1}(P*Z,x)
+                                      \quad\text{for each }Z.\label{min}
+\end{align}
+Impose \eqref{edge} on $U_i$. The abbreviations are just a chain
+of section calls followed by a test of $c_0$ with alternating
+polarity. There is no operation returning the truth set of a variable
+formula. In particular the bits $c_i$ for $i>0$ are not additional
+predicates with independently assigned values.
+
+Call a level full if its graph is $\HH$. Define the semantic tests
+by $A_0=c_0$ and
+\[
+       A_i(P,x)\ \longleftrightarrow\
+                   \exists Y\ \neg A_{i-1}(P*Y,x).
+\]
+Here and below we identify truth with bit one. Only component $Y_x$
+matters for this test. This follows by induction, since the section
+equation at $x$ reads only the old cells at $x$. A desired single
+component can be extended to an array by arithmetic comprehension.
+Each $A_i$ has a $\Sigma^1_i$ definition for $i>0$ by expanding
+the fixed arithmetic section operations.
+
+\begin{lemma}\label{normal}
+Over $\A$, for each $i>0$ every prenex $\Sigma^1_i$ predicate of a
+number, with parameters, is $A_i(P,x)$ for a row $P$ arithmetic in
+the parameters. In this description a witness for the outermost
+choice yields the first existential block by arithmetic decoding.
+\end{lemma}
+\begin{proof}
+Pack each block of real quantifiers into a single function. For the
+last existential block in its current polarity, include numerical
+Skolem functions for the arithmetic matrix, using least witnesses
+for the fixed subformulas. Passing all finite prefix tests expresses
+the remaining assertion. Specifically, check the first $m$ numerical
+instances for $m$ steps using the supplied prefixes, deferring a check
+when a required entry is unavailable. On a false full computation
+some finite prefix detects the failure. The outer tapes are available
+through the projections of the zipped entries. This is the path normal
+form of \cite[Sec.~3]{paths} with one change: each nested tuple now
+ends with a zero component, the tape $O$. Discard that component
+when decoding. At the innermost level $\neg A_0$ requires all prefixes
+to pass. Each earlier section fixes one more tape and reverses the
+polarity. Pairing is invertible and the first tape retains the original
+existential witnesses, also when $i=1$.
+\end{proof}
+
+\begin{lemma}\label{choice}
+In a total structure with $i$ full levels, $c_j=A_j$ for $j\le i$.
+Its reduct satisfies $R_i$. Conversely $R_i$ supplies a simultaneous
+minimizing array for any one request $P$ at each of these levels.
+\end{lemma}
+\begin{proof}
+The hub enforces equality with $U_j(P,0)$ at every coordinate.
+Thus \eqref{min} realizes the minimum, proving the identification by
+induction. The set of true bits exists by successive complements
+starting with arithmetic comprehension for $c_0$ on the resulting
+row. Lemma~\ref{normal} gives comprehension. For a total
+$\Sigma^1_j$ choice instance combine the requested set with the
+first existential block. Read the corresponding witnesses from
+$U_j(P,0)$ using Lemma~\ref{normal}. Their uniform decoding is
+arithmetic, so this gives the choice scheme.
+Conversely first form the $A_j$ truth set by comprehension, then
+apply choice to select successful components there and dummy components
+elsewhere. The guarded requirement on the component is $\Pi^1_{j-1}$
+(arithmetic for $j=1$) and fits the stated choice scheme.
+\end{proof}
+
+We use $|R_i|=|T_i|$ and $\PT(R_i)=\PT(T_i)$. At one, the hyperjump
+decides extendibility of all finite prefixes of the analytic witness
+trees, so taking least extendible successors gives analytic choice.
+At two use $\Sigma^1_2$ choice in $\Pi^1_2$ comprehension. At higher
+levels use the $\Pi^1_4$ conservation theorem for strong
+$\Sigma^1_i$ dependent choice over $\Pi^1_i$ comprehension
+\cite[Secs.~VII.5--7, summarized in I.13]{simpson}.
+Only $\Pi^1_1$ and arithmetic sentences are required for these
+equalities. The distinction between truth sets and arrays of witnesses
+is the reason for recording $R_i$ explicitly.
+
+\section{The finite stars and induction}
+
+Fix $n$ full levels. For the next request $P$ the condition on an
+answer $Y$ at $x$ is
+\[
+    G_P(x,Y)\quad\Longleftrightarrow\quad
+       \forall Z\ [A_n(P*Y,x)\le A_n(P*Z,x)] .
+\]
+It means that whenever a zero is attainable at $x$, the array
+attains it there. Simultaneous success on any fixed standard finite
+list follows in $R_n$ by finitely many cases of excluded middle and
+existential elimination. Repeated coordinates can use the same choice.
+
+\begin{lemma}\label{finite}
+Over $R_n$, existence for all $P,m$ of an array minimizing at
+every $x<m$ is equivalent to $\Sigma^1_{n+1}\ind$. A total structure
+with graph $\FF$ at its next level satisfies this induction scheme.
+\end{lemma}
+\begin{proof}
+With induction, consider the attainable sizes $b\le m$ of lists
+of distinct $x<m$ with a single array $Y$ satisfying
+$\neg A_n(P*Y,x)$ on the list. This assertion is $\Sigma^1_{n+1}$:
+the array is existential, and the remaining bounded universal
+requirements are $\Pi^1_n$ or arithmetic at zero. Code the numerical
+list together with the initial existential witness. Bounded universal
+number quantifiers before a universal real block are absorbed there.
+Induction gives a largest attainable size, since zero is attainable.
+If another position admits a zero, replace just that component by a
+witness and append its position. Arithmetic comprehension performs
+the replacement. This contradicts maximality.
+
+Conversely the selected array decides $A_{n+1}(P,x)$ below $m$
+by the complement of $A_n(P*Y,x)$, which is available in $R_n$.
+Bounded comprehension for each $\Sigma^1_{n+1}$ predicate follows
+from Lemma~\ref{normal}. Apply ordinary set induction up to any
+proposed counterexample to get the induction scheme.
+
+For $\FF$ first reindex the test to the coordinates $p(m,j)$,
+$j<m$. Use the row $P'$ with $P'(p(m,j),s)=P(j,s)$ there and
+arbitrary cells elsewhere. All these coordinates have the common
+answer $U_{n+1}(P',p(m,0))$ by a single edge each. Pull its indicated
+components back to $j$. The reindexing respects the tests by their
+pointwise property, so the array minimizes on the required segment.
+This uses the full equations in a total structure, including at
+nonstandard $m$.
+\end{proof}
+
+\section{The finite orders}\label{boards}
+
+Use $n$ full levels followed by one layer with graph $E$. In a word
+of length $\ell$ each digit is a finite numerical list, extended by
+zeros on the right. Its $j$th entry in digit $i$ gives $b(i,j)$.
+The input row has bit $M(G,p(i,p(j,y)))$ exactly when $b(i,j)=y$.
+Numerical operations have their actual values. Test the local rules
+of Section~\ref{colors} by the round convention of \cite[Sec.~3]{last}.
+For each sort take nested subsets of $[0,\ell)$ at rounds zero through
+$k$. Constants occur at zero. For each operation define its table
+on all tuples present at round $j<k$ with output in round $j+1$.
+Its domain is the union of those tuples. Values at identical inputs
+agree. Predicate bits are given on the final round. Require the rules
+on all assignments there for which every displayed call is defined,
+expanding \eqref{defbit} first. The edges can be tested by the
+projections of $p$, arithmetic and equality. Include the same
+numerical tests in all three cases, using the union of the relevant
+alternatives for \eqref{edge}. In particular the neighbor requirement
+is never dropped on moving to a larger graph.
+
+Let $B_{n,k}(E)$ contain the words for which there is no such board.
+A board persists on extending the input. Restriction to fewer rounds
+preserves the requirements there. Order siblings by length plus sum,
+then length, then lexicographically. With proper extensions smaller
+than prefixes put
+\[
+             C_n(E)=\sum_{k\ge1}\KB(B_{n,k}(E)).
+\]
+All formation and comparison tests are primitive recursive. In
+particular extending the graph adds requirements on a finite array,
+without taking a transitive closure through absent names.
+
+\begin{lemma}\label{upper}
+Each fixed block is provably well-ordered in $R_n,S_n,R_{n+1}$
+respectively for $\LL,\FF,\HH$.
+\end{lemma}
+\begin{proof}
+Given a proposed stream, assign actual sets and numbers to the
+constants. At each round add only the required outputs, giving new
+sets fresh names and retaining prior answers. The number of calls is
+bounded by a standard number before seeing the stream, by $k$ steps
+of a fixed polynomial size bound. For the first $n$ layers choose
+one simultaneous answer per input name using Lemma~\ref{choice}.
+Use the same name at every query for that input.
+
+At the last layer use Theorem~\ref{radius}, with the call bound
+as budget. For $\LL$ every required ball has a fixed standard size
+bound, so the finite choices preceding Lemma~\ref{finite} suffice.
+For $\FF$ cover the whole initial interval through the iterated
+neighbor bound by Lemma~\ref{finite}. For $\HH$ use
+Lemma~\ref{choice} at level $n+1$. Answers which must agree reuse
+an actual name. Separate input names keep separate histories.
+The argument unrolls a fixed number of choices, with new requests
+allowed to use any of the answers already obtained. It does not
+require a coded strategy. Calls arising from sections use their
+arithmetic interpretation. The lower full levels compute the correct
+colors whenever the displayed calls fit, by the same finite expansion
+as in Lemma~\ref{choice}.
+
+A prefix longer than all numerical values and names used admits the
+resulting board. This excludes a branch. Arithmetic comprehension
+takes a descending sequence in a block to a branch by successive
+stabilization of coordinates.
+\end{proof}
+
+\begin{lemma}\label{lower}
+If the respective theory $R_n,S_n,R_{n+1}$ excludes a total read
+graph satisfying fixed universal quantifier-free numerical conditions,
+one block contains every word satisfying all available checks.
+\end{lemma}
+\begin{proof}
+In the universal reading of the rules any total model has a reduct
+satisfying the indicated theory by Lemmas~\ref{choice} and
+\ref{finite}. In the first case simply forget the extra layer.
+Thus adjoining the numerical conditions is inconsistent. By
+Herbrand's theorem with equality a finite list of ground instances
+is inconsistent. Take a round bound covering all their term depths.
+A board interprets all those ground calls, by induction on depth,
+and respects congruence. All the required numerical reads are
+present, contradicting the ground refutation. This direction does
+not claim that all models of the weaker theory have an expansion
+satisfying the path equations.
+\end{proof}
+
+\begin{proof}[Proof of the equalities in Theorem~\ref{main}]
+Finite initial sums, with one point adjoined, give the upper bound
+by Lemma~\ref{upper}. For the lower bound use the decreasing-list
+construction of \cite[Sec.~3]{section}. In each digit place the new
+element and, after the first digit, the accepting time and fixed-width
+configuration records comparing it with its predecessor. Universal
+numerical checks of the start, each transition and acceptance force
+a descent on a total graph. Lemma~\ref{lower} puts the tree of
+decreasing lists into one block preserving single extensions.
+Its root rank bounds the type from below, and the Kleene--Brouwer
+position bounds that rank. For a recursive comparison given only by
+an arithmetical formula use the comparison tree from the same source,
+guessing arithmetic truth bits and numerical witnesses on prefixes.
+This supplies a certified recursive order of at least the old type.
+For each fixed proper segment one finite initial sum suffices.
+
+Let $H_{n,k,E}(u)$ be the first empty length with digit $j$ of
+weight at most $(u+j+2)^2$. The function class is exactly
+\[
+       \{u\mapsto f(u,H_{n,k,E}(u+c)):
+                        f\text{ primitive recursive},\ k\ge1,\ c\in\N\}.
+\]
+Indeed finite branching and the fixed block proof give totality,
+and a provably total counter program gives locally correct live
+configurations of weight at most $a(u+j+1)+b$. Shift the argument
+to accommodate this bound and simulate up to the first empty length.
+These arguments use the two lemmas exactly as in \cite[Sec.~3]{last}.
+Apply conservation to remove choice at the two endpoints.
+\end{proof}
+
+\section{Why the inequalities are strict}\label{strict}
+
+Use $C_n^0$ for the sum with just $n$ full levels, omitting the
+last graph layer altogether. Its type is $|T_n|$ with the same
+function characterization, by the preceding proof. This simpler
+presentation is important for uniformity.
+
+\begin{lemma}\label{unif}
+$S_n$ proves $\WO(C_n^0)$. The theory $T_{n+1}$ proves
+$\WO(C_n(\FF))$.
+\end{lemma}
+\begin{proof}
+For the first assertion, at a full level $i$ choose one array for
+each new input $P$ independent of the coordinate. Its semantic
+correctness is
+\[
+    \forall x\,\forall Z\
+          [A_{i-1}(P*Y,x)\le A_{i-1}(P*Z,x)].
+\]
+This is $\Pi^1_i$. Write the implication between the two
+$\Sigma^1_{i-1}$ tests as a disjunction of a negative and a positive
+test, pad to a universal-first prefix of length $i$ and merge the
+universal variables. At one the matrix inside is arithmetic.
+Only the selector calls need this check. In particular there is no
+extra row of truth bits whose correctness would require another
+alternation.
+
+With the stream as parameter, existence of a coded finite computation
+through a prescribed number of calls is $\Sigma^1_{n+1}$. One real
+codes the actual rows and numerical record. Universal number
+quantifiers over the calls merge into the universal checks just
+described, and all other tests are arithmetic. At zero the result
+is $\Sigma^1_1$. Induct on the number of calls using $S_n$, extending
+the code by one real using Lemma~\ref{choice}. The round bound is
+primitive recursive in $k$, allowing padding after the final call.
+This proves the contradiction to a branch for every $k$ simultaneously.
+The block index of a descending sequence in the sum eventually
+stabilizes.
+
+For the second assertion work temporarily with strong
+$\Sigma^1_{n+1}$ dependent choice at positive $n$, using the same
+conservation theorem as above. At zero use $\Pi^1_1$ comprehension.
+Every real then belongs to a countably coded $\beta_{n+1}$-model
+\cite[Secs.~VII.2 and VII.7]{simpson}. Put a proposed stream in
+such a model $M$. Arithmetic comprehension there follows by
+$\Sigma^1_1$ correctness for arithmetic set existence. The existence
+of each required full selector at $i\le n$ is $\Sigma^1_{i+1}$ by
+the preceding complexity calculation. The ambient theory supplies it,
+so correctness gives it inside $M$.
+
+For the finite stars we need bounded simultaneous choices at the
+new level. Here no transfer of a $\Sigma^1_{n+2}$ assertion is
+required. Evaluate the fixed formulas over the coded $M$. Their set
+quantifiers now run over numerical names, so their satisfaction is
+arithmetic in the code. For each of the finitely many coordinates
+in an interval choose in $M$ a minimizing component by the least
+successful name, using a dummy if none succeeds. To see why the
+array itself belongs to $M$, induct externally in the ambient theory
+on the interval length with the arithmetic assertion that some
+name in $M$ has the required components so far. Arithmetic
+comprehension \emph{in} $M$ supplies a new name after one replacement.
+The same reasoning, or the finite game proof with arithmetic
+satisfaction, constructs the board for any $k$. All tests on
+the resulting finite numerical board are absolute. This contradicts
+the stream. The conclusion is $\Pi^1_1$, so conservation applies.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+In each case of Lemma~\ref{unif} adjoining a last point proves
+strict inequality of ordinals. The proof also gives uniform totality
+of the corresponding controlled lengths over all blocks. Enumerate
+the primitive recursive postprocessings and the parameters $k,c$.
+On input $u$ evaluate the first $u$ resulting functions at $u$ and
+add one to their maximum. The universal evaluation of primitive
+recursive codes is provably total already in arithmetic, by induction
+on the codes. The finite maximum is therefore provably total in the
+upper theory. It eventually exceeds each function of the lower
+theory, by the characterization just proved.
+\end{proof}
+
+\section{What depends on the numbering?}
+
+Here is a more general form of the graph calculation. Take a fixed
+arithmetically specified reflexive symmetric graph on numbers with
+the following convention. Express its edge test by a fixed arithmetic
+definition, using the relation operations of Section~\ref{colors}
+to form its graph row. Concretely one can use a constant for this
+row and equate it cell by cell with the output of that fixed expression.
+Thus the universal reduct sees the specified relation and realization
+uses only arithmetic. This convention is needed only to extend the
+range of graphs. For the three explicit graphs the direct edge tests
+already suffice.
+
+\begin{theorem}\label{invariant}
+The ordinal and function calibrations of Theorem~\ref{main} hold
+with the following replacements, provided the graph properties
+indicated are provable in $\A$.
+\begin{enumerate}
+\item In place of $\LL$ use any graph with a fixed standard finite
+bound on all neighborhood sizes.
+\item In place of $\FF$ use any locally finite graph with no finite
+bound on the neighborhood sizes.
+\item In place of $\HH$ at the last layer use any graph with an
+infinite neighborhood.
+\end{enumerate}
+In particular the conclusions persist under any relabelling for
+which the base theory verifies the graph isomorphism.
+\end{theorem}
+\begin{proof}
+In the first case each ball of fixed standard radius has a fixed
+standard size bound by counting paths. In the second case each such
+ball is finite, by taking finite unions of neighborhoods in arithmetic.
+The bound may depend on the center. These are exactly the covers
+used in Lemma~\ref{upper}. In the last case a simultaneous global
+answer serves every edge.
+
+For the middle lower bound, given $m$ take a center and a coded
+list of $m$ distinct neighbors. Transfer the $m$ tests to this list
+as in Lemma~\ref{finite}. Each equality with the center is a single
+edge instance. The reindexed input and the array of pulled-back
+components exist by arithmetic comprehension with the numerical list
+as parameter. Even for nonstandard $m$ this uses no induction on
+equations involving the new operation.
+In the third case take an increasing enumeration of an infinite
+neighborhood by arithmetic recursion. Transfer all coordinates to
+that enumeration. The one answer at the center supplies the
+simultaneous selector in the reduct, giving $R_{n+1}$ by the proof
+of Lemma~\ref{choice}. The first lower bound simply forgets the
+operation. The ground-instance proof now applies in all three cases.
+\end{proof}
+
+The theorem compares order types and function classes. It does not
+assert equality of the finite board tests after a permutation. A
+statement about the external graph alone would omit the issue of
+which neighborhoods exist in the nonstandard structures used in
+the lower bound. Likewise connectedness of the standard graph
+does not provide paths of a uniformly bounded length.
+
+\section{The collapse and the limit}
+
+There is an ordinal consequence beyond strictness. Use $D$ for the
+priority-row dilator of the $n$ full levels and $D'$ for that of
+these levels followed by $\FF$. In both cases augment a board by a
+minimum operation for the order of the slots, precisely as in
+\cite[Sec.~4]{last}. This paragraph uses the priority embedding
+theorem of \cite{priority} in addition to the scalar results.
+For each fixed block the proofs above work with a well-ordered slot
+order. The minimum call is arithmetic in the row and the stream.
+In the coded-model proof the slot order remains well-ordered
+downwards, so the required minima exist there. The universal reduct
+has the set minimum principle for the slots. Thus the same two
+guarded hypotheses of the priority theorem hold, and the uniform
+proofs give
+\[
+              S_n\vdash\Dil(D),\qquad
+              T_{n+1}\vdash\Dil(D').
+\]
+At the endpoints the individual block certifications transfer by
+$\Pi^1_4$ conservation, since preservation of well-orders is
+$\Pi^1_2$. The priority proof also applies to the theory $S_n$
+itself by Lemma~\ref{lower}.
+
+\begin{corollary}\label{collapse}
+For $n\ge1$, write $\lambda_n=|T_n|$, $\sigma_n=|S_n|$ and
+$b_F(\alpha)=\ot\vartheta(F+\underline\alpha)$ for the collapse
+with last constants. Then
+\[
+ \lambda_n<b_D(1)<\sigma_n<b_{D'}(1)<\lambda_{n+1},
+ \qquad b_D(\sigma_n)=\sigma_n,\qquad
+ b_{D'}(\lambda_{n+1})=\lambda_{n+1}.
+\]
+\end{corollary}
+\begin{proof}
+Apply the last-symbol theorem \cite[Secs.~5--6]{last} to the two
+block sums. It uses only cofinality under natural embedding,
+certification of the individual blocks and $\Pi^1_1$ comprehension
+in the base theory. For any ordinal below the indicated upper
+endpoint take a larger certified recursive presentation there.
+The uniform certification just proved and Freund's theorem
+\cite[Thm.~4.6]{freund} put the collapse with these markers
+strictly below the endpoint. The function $b_F$ is continuous at
+nonzero limits and strictly increasing by its successor equation.
+It is thus at least the identity. Taking suprema proves both
+equalities.
+\end{proof}
+
+Finally take at block $k$ exactly $k$ full layers and $k$ rounds.
+Every fixed block is certified in $\Z$ by the endpoint argument.
+Every fixed proof in $\Z$ uses comprehensions equivalent to ones
+at finitely many projective levels, by replacing bound numbers
+with first entries of functions before prenex conversion. The
+finite refutation therefore fits a diagonal block. Both the ordinal
+and function proofs give the ordinary ordinal and provably total
+functions of $\Z$ for this one recursive sum.
+
+The graph theorem concerns the relation tables. Its lower bound
+uses ground instances and its higher-level upper bound uses choice
+conservation. The comparator on these words is distinct from native
+Bashicu expansion. No identification of a particular three-row
+Bashicu matrix at $\lambda_2$ follows. The only machine-checked
+parts in this note are the game and its radius formula.
+
+\begin{thebibliography}{9}
+\bibitem{last} \emph{Finite relation tables and one last symbol in a
+universal Bachmann--Howard collapse}, companion manuscript.
+\bibitem{section} \emph{Section depth in finite tables and the
+ordinals of projective comprehension}, companion manuscript.
+\bibitem{paths} \emph{A two-tape tree for comprehension and the
+exact rank of its well-founded sections}, companion manuscript.
+\bibitem{priority} \emph{Priority rows for provable dilators and fixed
+points between comprehension fragments}, companion manuscript.
+\bibitem{simpson} S.~G.~Simpson, \emph{Subsystems of Second Order
+Arithmetic}, 2nd ed., Sections VII.2 and VII.5--7, summarized in
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{Section I.13}.
+\bibitem{freund} A.~Freund, \emph{Computable aspects of the
+Bachmann--Howard principle},
+\href{https://arxiv.org/abs/1809.06774}{arXiv:1809.06774}.
+\end{thebibliography}
+\end{document}

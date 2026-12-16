@@ -1,0 +1,280 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Pa}{\mathsf{PA}}
+\newcommand{\Pra}{\mathsf{PRA}}
+\newcommand{\WF}{\operatorname{WF}}
+\newcommand{\WO}{\operatorname{WO}}
+\newcommand{\JT}{\mathcal J\mathcal T}
+\newcommand{\Path}{\operatorname{Path}}
+\newcommand{\uphar}{\mathbin{\upharpoonright}}
+\title{Primitive recursive ranks from pathlessness implications in
+arithmetical comprehension}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Fix a primitive recursive linear order $L$ and a primitive recursive
+tree $D$. We characterize provability of $\WO(L)\to\WF(D)$ in
+arithmetical comprehension by the existence of a primitive recursive
+rank whose strict decrease on proper extensions is provable in
+primitive recursive arithmetic. The target uses finite supports over
+$L$ and finitely many iterations of exponentiation with base $\omega$.
+A compactness argument bounds the number of oracle jumps needed for
+the fixed implication. The finite-string jump construction of Marcone
+and Montalb\'an removes one jump per exponentiation.
+\end{abstract}
+\maketitle
+
+\section{The transfer}
+Throughout, $\Pra$ verifies prefix closure of the given rooted tree
+and the strict linear-order laws on the given domain of $L$. Both
+domains and the comparison are primitive recursive. Write
+$E_0(A)=A$, $E_{j+1}(A)=\omega^{E_j(A)}$. Use the usual coding of
+$\omega^A$ by finite weakly decreasing sequences in $A$, with
+lexicographic comparison and the shorter proper prefix first.
+For $0<\gamma<\varepsilon_0$, let $F_\gamma(L)$ be the words
+$((a_i,z_i))_{i<k}$ with $\gamma>a_0>\cdots>a_{k-1}$ in canonical
+Cantor normal forms and $z_i\in L+2$, compared lexicographically
+\cite{support}. Its external order type for well-ordered $L$ is
+$(1+\operatorname{otp}(L)+2)^\gamma$.
+
+\begin{theorem}\label{equiv}
+The following are equivalent.
+\begin{enumerate}
+\item $\A\vdash\WO(L)\to\WF(D)$.
+\item For some standard $j\ge0$ and $0<\gamma<\varepsilon_0$, there
+is a primitive recursive $r$ and a $\Pra$ proof that its values on
+$D$ belong to $E_j(F_\gamma(L))$ and
+\[
+          u,v\in D,\quad u\subsetneq v
+              \quad\Longrightarrow\quad r(v)<r(u).
+\]
+\end{enumerate}
+The parameters and a certified rank can be selected recursively
+from a proof in (1). The selection assertion places no primitive
+recursive bound on the parameters as functions of the proof.
+\end{theorem}
+
+We first establish the bound on oracle jumps. Write $\Pa[X]$ for
+first-order arithmetic with a function symbol $X$ and full induction
+in its expanded language. Finite oracle jumps refer to the graph of
+$X$ and can be expressed by arithmetic formulas for each fixed
+standard iteration count.
+
+\begin{lemma}\label{finite}
+Under (1) there is a standard $j$ such that $\Pa[X]$ proves
+\[
+     \Path_D(X)\ \longrightarrow\
+     \exists e\ [\Phi_e^{X^{(j)}}\text{ is a total descent in }L].
+     \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Let $N_i(X)$ say that no $X^{(i)}$-index computes a total descent.
+If $\Pa[X]+\Path_D(X)+\{N_i(X):i\in\mathbb N\}$ had a model $M$,
+expand its number structure by all the subsets of $M$ arithmetically
+definable in $(M,X)$ with numerical parameters. The expansion satisfies
+$\A$. Formulas with finitely many of these sets can be converted to
+first-order formulas of $(M,X)$ by substitution. This proves arithmetic
+comprehension and induction in the expansion. The graph of $X$ is one
+of its sets, so (1) of Theorem~\ref{equiv} gives a descending sequence
+in $L$ in the expansion. Its graph has a definition by a fixed standard
+arithmetic formula with number parameters. Induction on this formula
+gives an oracle program deciding it from some fixed $X^{(i)}$:
+Boolean operations preserve decidability and an unbounded existential
+quantifier uses one more jump. The verification takes place in
+$\Pa[X]$ for this particular formula. Search the graph successively
+for the unique value at each argument. Substituting the number
+parameters by the parameter theorem gives an index in $M$, even if
+the parameters are nonstandard. This contradicts $N_i(X)$ in $M$.
+By first-order compactness a finite set of the $N_i$ suffices.
+A higher finite jump computes all the earlier jumps, provably for
+fixed indices of iteration in $\Pa[X]$. Take their maximum, or zero
+if the set is empty, and apply first-order completeness.
+One can search over $j$ and $\Pa[X]$ proofs of the displayed formula.
+\end{proof}
+
+\section{Removing a jump on finite strings}
+We give the finite comparisons used in
+\cite[Definitions 4.2 and 5.1, Lemmas 4.4, 4.8, 4.9 and 5.2]{mm}.
+For a string $\sigma$, let $H_i(\sigma)$ mean that machine $i$ on
+input $i$, with oracle $\sigma$, converges within the finite time
+and use bounds $|\sigma|$. Use the same bounded simulation convention
+throughout. It is monotone under extensions of $\sigma$. With
+$t_{-1}=1$, set $t_i$ equal to the maximum of $t_{i-1}+1$ and
+the first $t\le|\sigma|$ with $H_i(\sigma\uphar t)$, using zero
+if no such $t$ exists. Stop before the first $t_i>|\sigma|$. Write
+$J(\sigma)$ for the string of all the retained $\sigma\uphar t_i$.
+For nonempty $\tau$ let $K(\tau)$ be its last entry, and set
+$K(\varnothing)=\varnothing$. With sequence codes and defaults on
+invalid input all these functions are primitive recursive.
+
+For a tree $T$, the jump tree has the membership test
+\[
+             \tau=J(K(\tau))\quad\text{and}\quad K(\tau)\in T.
+             \tag{2}
+\]
+This equals $\{J(\sigma):\sigma\in T\}$. Indeed, $J(\sigma)$ is empty
+for $|\sigma|\le1$, and otherwise its last entry is $\sigma$: if
+the last retained stage were smaller than $|\sigma|$, the next
+stage would be at most $|\sigma|$. At each retained stage $t_i$,
+recomputing $J$ on $\sigma\uphar t_i$ returns the initial $i+1$
+entries. The previous stages and all computations producing them are
+unchanged. Thus prefixes of words passing (2) also pass (2). These
+are bounded searches and inductions on the computed arrays in
+$\Pra$.
+
+Along an infinite path $Y$ through $\JT(T)$ the string entries
+$Y(i)$ form strictly increasing finite prefixes of a path $X$ through
+$T$. Their union recovers $X$. The $i$th entry gives a correct stage
+for deciding membership of $i$ in $X'$: use $H_i(Y(i))$.
+Convergence appearing later than that stage would change an already
+fixed entry in $J$ of a sufficiently long member of the path.
+This also shows that $Y$ gives the true-stage jump of $X$, as in
+\cite[Lemmas 4.5 and 4.9]{mm}. Thus a path through $\JT^j(D)$
+computes $X^{(j)}$ for a path $X$ through $D$. The assertion and
+the reductions for fixed $j$ are provable in $\A$ by finite iteration.
+
+\begin{lemma}\label{lift}
+Suppose $g:\JT(T)\to A$ is primitive recursive with a $\Pra$ proof of
+formation and of strict decrease on \emph{every proper extension}.
+If $\Pra$ verifies the strict linear-order laws of $A$, there is
+such a rank $h_g:T\to\omega^A$.
+\end{lemma}
+\begin{proof}
+Use Marcone and Montalb\'an's formula
+\[
+ h_g(\sigma)=
+   \sum_{\substack{i<|J(\sigma)|\\\neg H_i(\sigma)}}
+       \omega^{g(J(\sigma)\uphar i)}
+        +\omega^{g(J(\sigma))}\cdot2
+       \quad(\sigma\ne\varnothing),\qquad
+ h_g(\varnothing)=\omega^{g(\varnothing)}\cdot3 .
+ \tag{3}
+\]
+Terms in the sum appear in increasing numerical order of $i$.
+Their exponents decrease strictly by the hypothesis about $g$, and
+so do all exponents preceding the doubled final term. Formula (3)
+therefore codes a normal form.
+
+For a proper extension $\rho$ of the root, the multiplicity of
+$g(\varnothing)$ drops from three to at most two and every smaller
+exponent compares below it. For $\varnothing\ne\sigma\subsetneq\rho$,
+first suppose none of the previously unresolved $H_i$ for
+$i<|J(\sigma)|$ becomes true. Then $J(\sigma)$ is a proper prefix of
+$J(\rho)$. Retained stages for old indices agree, and the next stage
+is retained because either it is $|\sigma|+1$ or its new first
+convergence occurs by $|\rho|$. This also covers $|\sigma|=1$.
+Higher terms agree and the final doubled exponent of the old
+word occurs at most once in the new word. Every following exponent
+is strictly lower. Otherwise take the least old $i$ at which
+$H_i$ becomes true. The two jump strings agree through the prefix
+of length $i$. The old term with exponent $g(J(\sigma)\uphar i)$
+disappears. Earlier terms agree, and all remaining exponents of
+the new word lie strictly below it. Indeed, the new successful
+computation is visible by $|\rho|$, so $J(\rho)$ has a retained
+$i$th entry. Both cases give strict comparison. This argument for
+arbitrary proper extensions uses only bounded searches for the first
+difference, comparison of bounded simulations, and the universal
+certificate for $g$. Quantifier-free induction on the arrays
+therefore proves it in $\Pra$. Weak monotonicity of $g$ would not
+justify the assertions about lower exponents.
+\end{proof}
+
+\section{The certificate and its converse}
+\begin{proof}[Proof of Theorem~\ref{equiv}]
+Fix $j$ from Lemma~\ref{finite}. On a path $Y$ through $\JT^j(D)$,
+arithmetic comprehension recovers $X$ and replaces the oracle
+$X^{(j)}$ in (1) by its reduction to $Y$. Hence $\A$ proves that
+some candidate oracle program, on $Y$, emits arbitrarily many
+validated strict descents in $L$. Apply the finite-support rank
+theorem \cite[Theorem 1.1]{support} to this jump tree. It provides a
+primitive recursive rank into $F_\gamma(L)$ with $\gamma<\varepsilon_0$
+and a $\Pra$ edge certificate. Since $\Pra$ verifies transitivity of
+$L$ and hence of the finite-word comparison, bounded induction on
+the successive prefixes gives strict comparison for every proper
+extension. Equivalently, in the finite-support construction one can
+require each new output to pass comparison with every earlier accepted
+output. At the first index whose count changes on any proper
+extension, the new last value then passes the test directly against
+the old. This gives the same strictness by the prefix comparison in
+that proof. Iterate Lemma~\ref{lift} exactly $j$ times. Formation and
+transitivity for each finite exponentiation order follow by bounded
+comparison of words.
+
+Conversely, assume (2) of the theorem and argue in $\A+\WO(L)$.
+Each fixed $\gamma<\varepsilon_0$ in the specified notation has
+an $\A$ proof of well-ordering. For example, embed its initial
+segment in a sufficiently high fixed finite tower of powers of
+$\omega$ and apply Girard's closure theorem
+\cite[Theorem 1.1]{mm} finitely often. Then $L+2$ and the
+lexicographic product of this order with primary coordinate
+$a<\gamma$ are well-orders. Exponentiation with base $\omega$
+on this product contains $F_\gamma(L)$, by sending a finite
+support to the sum of powers with its successive pairs as exponents.
+Another $j$ uses of the same closure theorem prove
+$\WO(E_j(F_\gamma(L)))$. A path in $D$ and the certificate would
+give a descent there. This proves (1).
+\end{proof}
+
+When $L$ is externally well-ordered with type $\lambda$, every fixed
+target in this theorem has type strictly below the least epsilon
+number greater than $\lambda$. Indeed this epsilon number is closed
+under addition, multiplication and exponentiation of smaller
+ordinals, and $\gamma<\varepsilon_0$.
+
+\begin{corollary}
+For $L$ as above of well-order type $\lambda$, the ordinary
+$\Pi^1_1$ proof ordinal of $\A+\WO(L)$ is exactly the least
+epsilon number strictly greater than $\lambda$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{equiv} to the tree of finite descents in any
+provably well-ordered primitive recursive presentation. The rank
+of its root equals the presented ordinal. Its value under the
+verified decreasing map bounds that rank and lies strictly below
+the epsilon number just described. Ordinary recursive presentations
+admit the usual computation-record version of the descent tree,
+with the same cofinal lower bound on its root rank: for each
+descent, append the unique accepting comparison records for its
+successive entries. Pathlessness is provable for that tree as
+well. Conversely the theory proves well-ordering of $L+1$ and,
+for every standard $i$, of $E_i(L+1)$ by finite iteration of
+Girard's theorem. Their types are cofinal in the least epsilon
+number above $\lambda$. This gives both bounds.
+\end{proof}
+
+\begin{corollary}
+Fix a rooted primitive recursive tree $C$ with verified prefix closure,
+for example the tree of changed expansions of a fixed Bashicu seed.
+Write $K_C$ for its Kleene--Brouwer order using the natural order on
+digits. Then $\A+\WF(C)\vdash\WF(D)$ if and only if a rank for $D$
+exists as in Theorem~\ref{equiv} with $L=K_C$.
+\end{corollary}
+\begin{proof}
+The comparison on $K_C$ has $\Pra$-verifiable order laws. Arithmetical
+comprehension proves $\WO(K_C)\leftrightarrow\WF(C)$, by recovering
+the stabilized prefixes of a Kleene--Brouwer descent
+\cite[Lemma 2.12]{mm}. Apply the theorem.
+\end{proof}
+The corollary assigns one rank decrease to each actual source edge.
+Its target consists of finite terms over digit histories. For a
+fixed native seed the accompanying finite-block and native embedding
+theorems convert the terms to one changed expansion per edge at a
+larger seed. The argument here alone gives no height-preserving
+conversion.
+
+\begin{thebibliography}{9}
+\bibitem{support} \emph{Finite-support ranks for the first
+impredicative reflection tree}, companion manuscript,
+\texttt{z2-finite-support-reflection.tex}.
+\bibitem{mm} A.~Marcone and A.~Montalb\'an, \emph{The Veblen functions
+for computability theorists}, J. Symbolic Logic 76 (2011), 575--602,
+\href{https://arxiv.org/abs/0910.5442}{arXiv:0910.5442}.
+\end{thebibliography}
+\end{document}

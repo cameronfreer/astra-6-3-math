@@ -1,0 +1,775 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\N^\N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\Tot}{Tot}
+\DeclareMathOperator{\WF}{WF}
+\title{Baire-space functionals, matrix computations, and analytic conservation}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+For sound extensions of arithmetic comprehension, inclusion of the
+classes of provably total Boolean-valued functionals on Baire space
+is equivalent to conservation for closed analytic universal
+sentences after adjoining true universal numerical sentences.
+The converse reads a bound on the first exit from a recursive tree
+from a single run with a zero auxiliary oracle. We also show that
+the supremum of the minimum decision-tree ranks of these Boolean
+functionals is the ordinary proof-theoretic ordinal. A construction
+with infinitely many disjoint copies of each successor realizes the
+exact rank of every individual matrix. The minimum
+ranges over all well-founded decision trees, including nonrecursive
+ones. A direct use of the proof-to-seed translation identifies the functionals
+represented by provably total programs of full second-order
+arithmetic with a class of finite Bashicu matrix computations.
+Consecutive matrix heights give different classes already for
+Boolean outputs. We specify the dependencies on the earlier
+matrix proof translations and the distinction from conservation
+for original program indices.
+\end{abstract}
+\maketitle
+
+\section{Computations with an arbitrary total function}
+Fix a deterministic oracle machine with primitive recursive
+one-step simulation. A query \(j\) returns \(f(j)\in\N\) in one
+transition. In second-order arithmetic the oracle \(f\) is a set
+coding the graph of a total single-valued function. Put
+\(\Tot_{\B}(e)=\forall f\in\B\,\forall n\,\exists t\,
+ \mathrm{Halt}(e,f,n,t)\).
+For a \(\Pi^1_1\)-sound extension \(T\) of \(\A\), let
+\(\F(T)\) consist of the actual functions
+\((f,n)\mapsto e^f(n)\) for which \(T\vdash\Tot_{\B}(e)\).
+The class is extensional: any one such index suffices.
+Let \(\F_2(T)\) be its Boolean-valued members. A numerical input
+or two oracle inputs can be combined with one oracle by pairing
+coordinates. This convention preserves provable totality.
+
+For a tree \(Y\subseteq\N^{<\N}\), write \(\WF(Y)\) for absence of
+a path. Closed \(\Pi^1_1\) sentences have primitive recursive
+tree normal forms over \(\A\). For clarity, Skolemize the number
+quantifiers in the arithmetic part of the negation, record its
+set and witness functions in one stream, and reject finite
+prefixes when a decidable ground test already fails. Bounded
+computation witnesses can be additional entries. Arithmetic
+comprehension supplies the Skolem functions if the negation
+holds. Thus provability of the original sentence is equivalent
+to provability of pathlessness of the resulting tree.
+
+Let \(\U\) comprise the true numerical \(\Pi^0_1\) sentences;
+each proof using it uses a finite conjunction \(\forall i\,R(i)\)
+with \(R\) primitive recursive. No computation has an oracle for
+membership in \(\U\).
+
+\begin{lemma}\label{race}
+\(\F(T+\U)=\F(T)\). The replacement can preserve the entire ordered
+list of oracle queries and replies on every standard run.
+\end{lemma}
+\begin{proof}
+For a fixed proof using \(U=\forall i\,R(i)\), interleave simulation
+of its program with a search for the first \(i\) failing \(R(i)\).
+On discovering one, stop with output zero. Both activities get
+unboundedly many steps on a nonterminating execution. The theory
+\(T\) proves totality by cases on \(U\). In the standard model
+the search never succeeds and it makes no oracle queries. The
+opposite inclusion follows by extension.
+\end{proof}
+
+\begin{theorem}\label{character}
+For \(\Pi^1_1\)-sound extensions \(T,S\) of \(\A\), the following
+are equivalent.
+\begin{enumerate}
+\item Each closed \(\Pi^1_1\) theorem of \(T+\U\) is provable
+in \(S+\U\).
+\item \(\F(T)\subseteq\F(S)\).
+\item \(\F_2(T)\subseteq\F_2(S)\).
+\end{enumerate}
+The equivalence concerns theorem sets and extensional classes.
+\end{theorem}
+\begin{proof}
+Assuming (1), transfer the sentence \(\Tot_{\B}(e)\) with the
+same index. Apply Lemma~\ref{race} in \(S\) to obtain (2).
+Restriction of outputs gives (3).
+
+For the converse suppose \(T+\U\vdash\WF(Y)\). Use two oracles,
+\(f\in\B\) and \(g\in\B\), and write
+\[
+ k_Y(f)=\min\{r:f\restriction r\notin Y\},\qquad
+ b_Y(f,g)=g(k_Y(f))\bmod 2 .
+\]
+The indicated program has a totality proof in \(T+\U\), so
+\(b_Y\in\F_2(T)\) by the lemma. Choose an \(S\)-provably total
+index \(p\) for this functional. Fix its numerical input to zero.
+Run it at \((f,0^\omega)\). For a completed run \(u\), let \(m(u)\)
+be the greatest index of any query to the second oracle, taking
+zero if the list is empty.
+
+Here is a single numerical universal assertion about \(p\) and \(Y\).
+For each finite halting transcript \(u\) consistent on repeated
+queries and using only zero replies from its second oracle, and
+each word \(s\) of length \(m(u)\) compatible with its first-oracle
+answers, one has \(s\notin Y\). All these tests are primitive
+recursive in the supplied data. To prove the assertion true,
+extend the finite first-oracle answers together with \(s\) by zeros
+to obtain \(f'\). If \(s\in Y\), prefix closure gives
+\(k_Y(f')>m(u)\). Changing just the second oracle's value at
+\(k_Y(f')\) from zero to one preserves the entire transcript
+and changes \(b_Y\). This contradicts that \(p\) represents it.
+
+In \(S+\U\) take any \(f\) and use totality of \(p\) to obtain \(u\)
+on \((f,0^\omega)\). Apply the universal assertion to
+\(s=f\restriction m(u)\). This gives an exit and proves \(\WF(Y)\).
+Tree normal form establishes (1).
+\end{proof}
+
+By contrast the assertion of totality for all \emph{binary} oracles
+at all numerical inputs is equivalent over \(\A\) to a numerical
+\(\Pi^0_2\) sentence. At a fixed input form the binary tree of
+live runs, using forced digits for ordinary transitions and
+enforcing repeated replies. An unbounded tree gives a path by weak
+K\"onig's lemma. A path extends to one binary oracle by arithmetic
+comprehension. Thus some finite time bound covers all runs, and the
+bounded check is primitive recursive. A promise that a binary
+oracle represents a total Baire function changes the assertion.
+
+\begin{corollary}\label{separation}
+There are sound recursively axiomatizable theories with identical
+arithmetic theorems and different classes of provably total
+Boolean-valued Baire functionals.
+\end{corollary}
+\begin{proof}
+Let \(T=\Z\), and let \(S\) adjoin to \(\A\) all closed arithmetic
+theorems of \(T\). Enumerate the axioms by enumerating \(T\)-proofs.
+Every \(S\)-proof translates to \(T\). The arithmetic theorem sets
+therefore coincide. By Kreisel's invariance under adjoining true
+arithmetic sentences \cite{walsh}, \(S+\U\) has the ordinal of
+\(\A\), namely \(\varepsilon_0\). It cannot prove well-ordering of
+the usual Cantor normal forms of type \(\varepsilon_0\): adjoining
+a greatest point would then give a provable order of larger type.
+The theory \(T\) proves this well-ordering. Apply the preceding
+proof to its tree of decreasing sequences. The explicit Boolean
+functional \(b_Y\) separates the two classes.
+\end{proof}
+
+\section{An ordinal invariant of Boolean functionals}
+A decision tree for a Boolean functional on \(\B\) is a
+well-founded rooted tree of queries. Each internal node asks for
+one coordinate and has a successor for every possible reply.
+Leaves give output bits. One may restrict successors at a repeated
+query to its earlier answer, or eliminate the repeated query.
+We allow arbitrary trees and labels, with no effectiveness
+condition. Give leaves rank zero and other nodes rank
+\(\sup_w(\mathrm{rk}(w)+1)\) over their children. For a functional
+admitting such a realization, let \(\delta(b)\) be the least possible
+rank of its root. For \(b_Y\), interleave \(f\) and \(g\); one
+coordinate of the combined oracle specifies one coordinate of
+exactly one component.
+
+\begin{lemma}[Disjoint copies of the successors]\label{copies}
+Let a well-founded countably branching transition system have
+decidable terminal states, with successor \(w[q]\) for each
+\(q\in\N\) at a live state \(w\). Write \(|w|\) for the rank of
+its tree of histories. There are Boolean functionals \(B_w\)
+with \(\delta(B_w)=|w|\). If the system is primitive recursive,
+one oracle program with a state parameter computes them.
+\end{lemma}
+\begin{proof}
+Use distinct numerical query addresses for all finite strings
+of pairs \((q,i)\). Start at the empty address. At a terminal
+state return zero. At a live state query the current address.
+On reply zero or one return that bit. Any other reply codes
+\((q,i)\); pass to \(w[q]\) and append \((q,i)\) to the address.
+Use primitive recursive coding and decoding. The integer \(i\)
+chooses a fresh copy of the same subproblem. The direct decision
+tree has rank \(|w|\), since copies duplicate successors and
+the two immediate bit replies add only leaves. This proves the
+upper bound. If \(v\) is reachable from \(w\), specifying the
+replies on the approach and leaving the chosen copy free also
+realizes \(B_v\) as a restriction of \(B_w\).
+
+For the converse induct on \(|w|\). At a live state \(B_w\)
+is nonconstant by the two immediate replies. Take any decision
+tree for it and let \(j\) be its first query. Fix an arbitrary
+successor digit \(q\). Choose \(i\) so that the subtree of
+addresses beginning with \((q,i)\) omits \(j\). Infinitely many
+disjoint copies are available. Force the empty address to the
+reply coding \((q,i)\), fix all other coordinates outside this
+copy to zero, and rename the coordinates inside it by removing
+the initial pair. All values of the new oracle \(y\) are free.
+The reply to \(j\) is now fixed independently of \(y\), also
+when \(j\) is the empty address. The decision tree following
+that reply computes \(B_{w[q]}(y)\) after answering fixed queries
+locally and renaming the others. Such a restriction never
+increases rank: at a fixed query take its one selected subtree,
+and at a renamed query retain its children. This follows by
+induction on the given well-founded decision tree. Thus the
+rank of the original root is at least \(\delta(B_{w[q]})+1\).
+Take the supremum over \(q\) and use the induction hypothesis.
+The terminal case has rank zero.
+\end{proof}
+
+In this lemma \emph{terminal} is an explicit state test. For
+an arbitrary recursive well-founded tree \(Y\) one can instead
+query at every \(s\in Y\), with transitions out of \(Y\)
+leading to terminal states. The rank at \(s\) in the resulting
+system is \(1+\mathrm{rk}_Y(s)\): it is one at a leaf, and at
+an internal node the formula follows by taking the supremum of
+the successor ranks plus one, also allowing terminal moves.
+Hence every infinite order type of a \(T\)-provable recursive
+well-order is realized \emph{exactly} as the minimum decision
+rank of a \(T\)-provably total Boolean functional. Apply the
+construction to finite descents. The additional initial unit in
+the ordinal sum disappears at every infinite ordinal. The next
+lemma treats the particular exit-bit observable used in the
+conservation theorem, where the successors have no extra copies.
+
+\begin{lemma}\label{comparison}
+If the rooted tree \(Y\) is well founded of rank \(\alpha\), then
+\[
+       \delta(b_Y)\le 2+\alpha,\qquad
+       \alpha<\omega\cdot(\delta(b_Y)+1).
+\]
+\end{lemma}
+\begin{proof}
+The sequential algorithm asks \(f(0),f(1),\ldots\) until the
+prefix first leaves \(Y\), then makes one query to \(g\).
+At a node \(s\in Y\) its query subtree has rank at most
+\(2+\mathrm{rk}_Y(s)\). A rejected child leaves one query.
+For accepted children use
+\((2+\mathrm{rk}_Y(sa))+1=2+(\mathrm{rk}_Y(sa)+1)\)
+and induction on \(Y\).
+
+For the lower bound take any decision tree of rank \(\xi\) for
+\(b_Y\). At a supplied prefix \(s\in Y\), run the tree with
+\(g=0^\omega\) and the known initial values of \(f\). Stop
+at a leaf or the first unanswered \(f(j)\), \(j\ge |s|\).
+This simulation ends by well-foundedness, even for a nonrecursive
+decision tree. At a leaf take \(m\) to be the largest queried
+\(g\)-index, or zero if there was none. As in the proof of
+Theorem~\ref{character}, \(k_Y(f)\le m\) on every extension.
+In particular \(m>|s|\). Give \(s\) label \(m-|s|\).
+If the simulation is waiting at node \(v\), give it label
+\[
+                \omega\cdot\mathrm{rk}(v)+(j-|s|).
+\]
+These labels decrease strictly along \(Y\). In the leaf case,
+a longer accepted prefix keeps the same run and uses one unit.
+While an unanswered coordinate remains out of reach the finite
+remainder drops by one. On answering it, a new waiting node is
+a proper descendant of \(v\), or the run returns at a leaf with
+a finite label. The rank of a waiting node is positive.
+Consequently the root label bounds \(\alpha\) and is strictly
+below \(\omega\cdot(\xi+1)\). This argument applies to a
+minimum-rank tree. The finite waiting term accounts for queries
+that skip ahead in \(f\), as in \cite{wait}.
+\end{proof}
+
+\begin{theorem}\label{spectrum}
+Let \(|T|_{\Pi^1_1}\) be the supremum of order types of recursive
+well-orders provably well-ordered in \(T\). Then
+\[
+       |T|_{\Pi^1_1}=
+       \sup\{\delta(b): b:\B\to\{0,1\}\text{ has a }
+                         T\text{-provably total index}\}.
+\]
+Indeed, whenever \(T\) proves well-ordering of a recursive
+presentation of \(\alpha=\omega^\lambda\) with \(\lambda\)
+a nonzero limit ordinal, the exit-bit functional for its
+descending-sequence tree has minimum rank exactly \(\alpha\).
+\end{theorem}
+\begin{proof}
+Given a \(T\)-proof of totality, its consistent finite run tree
+is provably pathless in \(T\), since a branch supplies a total
+oracle by completing its partial answers. Over \(\A\) the
+Kleene--Brouwer order of this primitive recursive tree is a
+well-order. Its order type bounds the root rank: every node occurs
+after each proper extension. Suppressing deterministic transitions
+gives a decision tree with rank at most this bound. Appending a
+greatest element gives another \(T\)-provable well-order, so each
+such bound lies strictly below the supremum on the left.
+
+For the converse take the tree of finite strict descents in a
+provable well-order of type \(\alpha\). Its rank is \(\alpha\):
+a node ending in \(a\) has rank the position of \(a\) in that
+order. For a recursive comparator one may include in each digit a
+bounded accepting computation for field membership and for the
+comparison with the preceding entry. This gives a primitive
+recursive tree. Projection verifies pathlessness from the
+well-order axiom, and every actual smaller element extends any
+certified prefix in one digit with a certificate. Induction
+therefore gives the same external rank. The associated \(b_Y\)
+is provably total. For the displayed
+class of \(\alpha\), \(2+\alpha=\alpha\), and
+\(\omega\cdot(\eta+1)<\alpha\) for every \(\eta<\alpha\).
+Indeed choose \(\gamma<\lambda\) with \(\eta+1<\omega^\gamma\)
+and use \(1+\gamma\le\gamma+1<\lambda\).
+Lemma~\ref{comparison} gives \(\delta(b_Y)=\alpha\).
+Such provable order types are cofinal: from any provable
+well-order of type \(\beta\), form \(\omega\cdot(\beta+1)\)
+by appending a top and replacing each point by a copy of
+\(\omega\). Its type is a nonzero limit greater than \(\beta\).
+The weakly decreasing finite lists over this order have type
+\(\omega^{\omega\cdot(\beta+1)}\). Both well-ordering
+constructions are provable in \(\A\).
+\end{proof}
+
+In particular the spectrum theorem applies directly to \(\Z\)
+without the companion matrix hypotheses. Its ordinal is read
+from the least possible depth, in the ordinal sense, of adaptive
+questions evaluating Boolean functions. Recoding formulas in
+the language of the theory changes none of these minima.
+
+\section{Finite matrix programs}
+Write \(s_h=(0^h,1^h)\), \(h\ge1\), for the usual two-column
+Bashicu seed. Use the normalized version-4 rule \(W[q]\). A move
+from a nonempty generated word changes it; the empty word is
+terminal. Let \(C_W\) be the tree of finite sequences of changed
+moves. Put \(M_h=\A+\WF(C_{s_h})\) and let \(M\) have these separate
+axioms for every standard \(h\).
+
+A program at height \(h\) starts with \(s_h\) and a finite numerical
+state initialized by a primitive recursive function of the input.
+At each round it may halt and return a primitive recursive output.
+If it continues from an empty matrix it returns zero. Otherwise
+it performs an internal action or queries one oracle coordinate.
+It updates the state and chooses a digit by primitive recursive
+functions of the state, the matrix and the reply (zero on an
+internal action). It takes one actual matrix move with that digit.
+The functions and the height are fixed in the program.
+Write \(\D_h\) for the functionals computed by these programs.
+This definition requires neither a proof code nor a certificate.
+
+\begin{theorem}\label{universal}
+Fix a live matrix \(W\). The Boolean functionals computed from
+\(W\) are exactly those of the form
+\[
+                 (f,n)\longmapsto B_W(x_{n,f}),
+\]
+where each coordinate \(x_{n,f}(a)\) is computed by primitive
+recursive operations on \(n,a\) and at most one value \(f(j(n,a))\);
+the index \(j\) and the decision whether to query are primitive
+recursive in \(n,a\). For unrestricted numerical outputs replace
+\(B_W\) by \(N_W\), whose reply alphabet has a return symbol
+for each number and a continuation symbol for each pair \((q,i)\).
+\end{theorem}
+\begin{proof}
+From such a transformation, compute the single requested coordinate
+as one internal or oracle round of the matrix program. Update the
+address on a continuation, and on a return save the value and spend
+a deletion. The fallback on an empty word is zero.
+
+Conversely take a fixed program started at \(W\). Reconstruct its
+state from \(n\) and the address \(a=((q_0,i_0),\ldots,(q_{r-1},i_{r-1}))\).
+For each earlier round interpret \(i_\ell\) as the earlier answer,
+or zero for an internal action, and replay the state update and
+digit \(q_\ell\). Default on malformed or inconsistent addresses.
+This is primitive recursion on the supplied finite string. The
+current state determines whether to return, perform an internal
+action or query \(f(j)\). Simulate one round using that one reply
+\(d\), or zero. If the resulting state is halted, emit its return
+symbol now. If the new word is empty and the program would use
+the fallback, emit zero. Otherwise emit the continuation symbol
+for \((q,d)\), where \(q\) is the program's chosen digit. A state
+already halted on entry uses a constant return. For Boolean-valued
+computations one may reduce numerical returns modulo two. On each
+actual address, induction identifies the reconstructed state with
+the original one. Anticipating the return at the last move avoids
+losing an output at the empty word. The same construction works
+for \(N_W\) with numerical returns unchanged.
+\end{proof}
+
+\begin{lemma}\label{runs}
+Each program in \(\D_h\) has its indicated totality proof in \(M_h\).
+Conversely, subject to the uniform one-column theorem of \cite{col},
+each \(M_h\)-provably total Baire program for \(h\ge2\) can be
+simulated by a program in \(\D_{h+1}\), with its query sequence
+and output preserved.
+\end{lemma}
+\begin{proof}
+Arithmetic comprehension relative to the input oracle would turn a
+divergent matrix computation into a path in \(C_{s_h}\). Primitive
+recursive operations in each individual round terminate.
+
+For the converse, form one ordinary primitive recursive tree \(D_e\).
+Its first digit is an input, and each successive digit performs one
+transition of \(e\), with dummy digit zero at internal transitions.
+At a query the digit is its answer. Repeated queries must receive
+the same answer; there is no transition from a halted state. A branch
+defines one oracle by taking its recorded answers with default zero
+off their domain, using arithmetic comprehension. Conversely a
+divergent run gives a branch. Thus \(\A\) proves
+\(\Tot_{\B}(e)\leftrightarrow\WF(D_e)\). The check on a finite
+history uses only finite replay. Use the bounded-acceptance
+presentation of \cite{col} for this tree by attaching the
+primitive recursive check times to its digits.
+
+The given \(M_h\)-proof of pathlessness supplies a fixed header in
+the reflection tree for \(M_h\). The one-column theorem gives a
+primitive recursive map on its finite histories with one changed
+move per edge from \(s_ht\), \(t=(1,1,0,\ldots)\). Prepend the
+exhibited approach from \(s_{h+1}\) to \(s_ht\). Store this path
+and the digit for the header in a queue. At initialization append
+the virtual output for the input digit of \(D_e\). At each subsequent
+transition of \(e\), append the next virtual digit and emit the
+oldest pending digit. The stored suffix leads from the actual
+matrix to the virtual one. Each live transition therefore spends
+one changed move. The queue and the finite history are numerical
+state; evaluating the fixed primitive recursive map requires no
+oracle call. The user program performs exactly the original queries.
+If the new state is halted, the return test takes precedence over
+the empty-matrix test. This includes runs halting at time zero.
+\end{proof}
+
+\begin{theorem}\label{z}
+Using the proof-to-seed translation of \cite{seed} and the
+fixed-height termination theorem of \cite{parent}, one has
+\[
+             \F(\Z)=\F(M)=\bigcup_{h\ge1}\D_h .
+\]
+The same equality holds on restricting all three sides to Boolean
+outputs. On each side one can choose representatives preserving the
+ordered list of oracle queries and replies of the given computation.
+In particular a single application of \(N_{s_h}\) to the
+coordinatewise primitive recursive transformation of
+Theorem~\ref{universal}, at some fixed \(h\), is an exact
+extensional normal form for the numerical outputs.
+\end{theorem}
+\begin{proof}
+For a fixed \(\Z\)-proof of \(\Tot_{\B}(e)\), take the numerical
+transcript tree \(D_e\) of Lemma~\ref{runs}. Represent each word
+by a number coding the word and an accepting table. Use the fixed
+root name \((\varnothing,0)\). Put the name of a one-digit extension
+below the old name when its table certifies that the new word is
+a legal extension of the old word. Test the projection to the old
+word without requiring its table again. A fixed bounded arithmetic
+formula checks the table for a universal verifier on these two
+endpoints with machine parameter \(e\) specialized to a numeral.
+One can use the bounded division-with-remainder table coding of
+\cite{cons}. For actual extensions the verifier runs finite replay
+of the supplied transcript; its accepting tables are primitive
+recursive functions of the finite history and \(e\).
+An infinite descent in this relation yields a path of \(D_e\):
+the projected words extend by one and each new word passes the
+entire tree test. In \(\A\), from an inhabited set of names with
+no minimal element one iterates least coded predecessors in the
+set. Thus pathlessness gives the literal minimum sentence for the
+bounded comparison. This argument is uniform in \(e\); a fixed
+Hilbert derivation can be specialized, then combined with the
+given proof. No oracle parameter occurs in the bounded comparison.
+
+Apply \cite[Theorem 1.1]{seed} to the resulting annotated proof.
+It supplies a finite height and a primitive recursive digit for
+each successive certified edge, starting at the fixed root name.
+Construct a guarded program. Its first internal round spends the
+digit for the input edge; store the certified chain as part of
+its state. At subsequent live rounds perform the ordinary transition
+of \(e\), using one real oracle reply when required. Append the
+new certified vertex and spend the corresponding digit. Test for
+an original halt before the empty-matrix fallback, including at
+initialization. On an actual run a live word always has a legal
+next extension, including when that transition reaches a halted
+state. The proof-to-seed theorem on the chain \emph{including} that
+edge forces its source matrix to be nonempty. Induction on the
+actual run shows that the fallback never fires and that the queries,
+replies, and output agree with the original. The schedule correctness
+here is an external theorem about the selected proof.
+
+Every such guarded program has its own totality proof in \(M_h\)
+by the first half of Lemma~\ref{runs}, independently of its
+simulation claim. Finally \cite[Corollary 3.2]{parent} proves in
+\(\Z\) each fixed axiom of \(M\). Hence
+\(\F(\Z)\subseteq\bigcup_h\D_h\subseteq\F(M)\subseteq\F(\Z)\),
+with the asserted representatives. A weak-base proof of simulation
+for arbitrary original indices would be a further conclusion.
+\end{proof}
+
+\begin{theorem}\label{diagonal}
+For every generated matrix \(W\), the greatest minimum decision
+rank of any single-input Boolean computation started at \(W\) is
+exactly \(\mathrm{rk}(C_W)\), and is attained by \(B_W\).
+In particular \(\D_h\subsetneq\D_{h+1}\) for every \(h\ge1\),
+already for Boolean outputs with no data input.
+\end{theorem}
+\begin{proof}
+Use external well-foundedness of generated matrices \cite{hunter}.
+Apply Lemma~\ref{copies} to the matrix rule, testing for an empty
+word at the start of each round. When an immediate bit reply is
+received, spend a deletion move and save the returned bit in a
+halting state. The return test precedes the empty-word fallback.
+This implements \(B_W\) with the stated one-query allowance.
+For the opposite bound, every single-input Boolean functional
+computed at \(W\) has a decision tree of rank at most \(\mathrm{rk}(C_W)\).
+At a fixed state label the computation by the rank of the digit
+history actually played. Upon continuation every possible reply
+results in a changed move, and hence a smaller label. This
+remains true if two replies give the same digit but different
+states. Induction on the label gives a decision tree of at most
+that rank: suppress an internal move, branch once at an oracle
+query, and take a leaf at termination. Thus the bound holds even
+for arbitrary state operations with no access to unqueried
+oracle values. Unit digit one at \(s_{h+1}\) reaches \(s_h\),
+so an initial internal round gives inclusion of the classes.
+The ranks of the seed trees strictly increase along this reverse
+sequence of changed moves. Thus \(B_{s_{h+1}}\) separates them.
+\end{proof}
+
+In fact the intrinsic rank gives the exact position of \(W\)
+within the generated lexicographic matrix order. Each changed
+move decreases that order. Conversely, for \(V<W\) take a
+common seed for their two exhibited paths by prepending unit
+digits. Finite interpolation \cite{interp} supplies a nonempty
+path \(W\leadsto V\). Induction on the well-order of generated
+words now shows that \(\mathrm{rk}(C_W)\) is the order type of
+its predecessors: immediate children give the upper inequality,
+and every strict predecessor is reachable and has smaller rank.
+Consequently \(B_V\) is obtained from \(B_W\) by fixing coordinates
+and renaming a copy, while the reverse reduction is impossible by
+strict rank. This identifies an observable attached to each
+matrix, independently of any enumeration of formulas. It uses
+matrix well-foundedness and finite interpolation.
+
+More explicitly, say \(b\preceq c\) when \(b(f)=c(x_f)\) by a
+primitive recursive one-coordinate transformation as in
+Theorem~\ref{universal}, with no numerical input. For any
+generated \(V,W\) one has
+\[
+                       V\le W \quad\Longleftrightarrow\quad
+                       B_V\preceq B_W .
+\]
+In the forward direction a fixed finite approach path gives
+constant replies followed by a renaming of one address cone.
+Equality uses the identity; a terminal word gives constant zero.
+In the reverse direction any query in a decision tree for \(B_W\)
+costs at most one query after the transformation. Hence
+\(\delta(B_V)\le\delta(B_W)\). This gives an effective comparison
+of the whole generated order by computations on Boolean functionals.
+
+There is also an external universality property if the coordinate
+functions are allowed to be arbitrary. For live \(W\), every
+Boolean \(b\) with \(\delta(b)\le\mathrm{rk}(C_W)\) reduces to
+\(B_W\) by such a one-coordinate transformation. Start with a
+decision tree for \(b\). When a source query receives answer \(d\),
+return a bit for a leaf child. For an internal child of rank
+\(\eta\) at an address with matrix \(U\), choose a digit \(q\)
+with \(\mathrm{rk}(C_{U[q]})\ge\eta\); it exists since
+\(\eta<\mathrm{rk}(C_U)\). Emit the continuation \((q,d)\).
+The copy address records all source replies, so it determines
+which query to make and which function to apply to its single
+answer. A leaf root uses a constant reply. This proves the
+converse to rank monotonicity for this target. The chosen digits
+in this paragraph may depend on comparisons of arbitrary countable
+ordinals; this external statement supplies no effective selector.
+
+\begin{theorem}\label{observable}
+For every standard generated \(W\) and \(\Pi^1_1\)-sound
+\(T\supseteq\A\),
+\[
+             B_W\in\F_2(T)
+             \quad\Longleftrightarrow\quad
+             T+\U\vdash\WF(C_W).
+\]
+\end{theorem}
+\begin{proof}
+From a termination proof the defining program is provably total;
+use Lemma~\ref{race}. Conversely, fix a \(T\)-provably total
+representative \(p\) of \(B_W\), at numerical input zero. To a
+digit sequence \(f\) associate an oracle \(x_f\). At the depth-\(j\)
+address \(((f(0),0),\ldots,(f(j-1),0))\) it gives the continuation
+reply coding \((f(j),0)\); at every other coordinate it gives zero.
+Thus the canonical matrix computation on \(x_f\) returns zero when
+the matrix becomes empty.
+
+For any completed transcript of \(p\), let \(m\) be one plus the
+greatest depth of a queried address, taking \(m=1\) if none was
+queried. Unused numerical addresses receive zero. Consider all
+words \(a\) of length \(m\) for which the transcript agrees with
+\(x_f\) for \(f\) extending \(a\). Agreement is a primitive
+recursive check on the finite data. The following is true: on each
+such \(a\), playing its digits from \(W\) leaves the empty word,
+using the stationary empty-word convention. Otherwise complete
+\(a\) by zeros. The canonical run is still live at its depth-\(m\)
+address. Alter that one reply to the immediate return bit one.
+No entry of the completed transcript changes, but the canonical
+output changes from zero to one. This contradicts representation.
+Truth here uses external well-foundedness of \(C_W\). The assertion
+quantifies universally over numerical words and transcripts.
+
+In \(T+\U\), given a putative infinite play \(f\), form \(x_f\)
+and run \(p\). Its provable totality supplies a completed
+transcript. Apply that single universal assertion to
+\(a=f\restriction m\). This precludes an infinite changed play.
+\end{proof}
+
+The proof of Theorem~\ref{observable} uses only a primitive
+recursive successor operation, a primitive recursive terminal
+test and external well-foundedness. It applies to every such
+system in Lemma~\ref{copies}. Thus a single Boolean observable
+at \(w\) both realizes the exact history rank and tests
+provability of that history tree's well-foundedness modulo \(\U\).
+
+\begin{corollary}[The first comprehension threshold]\label{first}
+Let \(P=\Pi^1_1\text{-}\mathsf{CA}_0\) and
+\(P_2=\Pi^1_2\text{-}\mathsf{CA}_0\). Assume the pair-segment
+calibration \(\operatorname{pos}(s_3)=|P|_{\Pi^1_1}\) and the
+fixed-word termination theorem of \cite{diags}. For every standard
+generated matrix \(W\),
+\[
+              B_W\in\F_2(P)\quad\Longleftrightarrow\quad W<s_3.
+\]
+The two-column functional \(B_{s_3}\) has least possible query
+rank \(|P|_{\Pi^1_1}\). It has a \(P_2\)-provably total index.
+\end{corollary}
+\begin{proof}
+Below \(s_3\), the cited theorem gives \(P\vdash\WF(C_W)\).
+At and above \(s_3\), the exact rank of \(B_W\) is at least
+\(|P|_{\Pi^1_1}\); the upper-bound proof of
+Theorem~\ref{spectrum} gives a strictly smaller rank for every
+\(P\)-provably total representative. Finally \cite{diags} proves
+in \(P_2\) termination from the three columns
+\((000)(111)(210)\). A deletion reaches \(s_3=(000)(111)\),
+so \(P_2\) proves termination there and proves totality of the
+specified program itself. Indeed the same deletion argument from
+\((000)(111)(200)\) works already in \(P+\Sigma^1_2\)-number
+induction by the other positive bound in \cite{diags}. This
+corollary identifies the exact cut for \(P\); it gives only a
+lower bound on the cut for \(P_2\).
+\end{proof}
+
+\begin{corollary}
+Write \(P_n=\Pi^1_n\text{-}\mathsf{CA}_0\). Under the fixed-seed
+and fragment separation results of \cite{cons}, for every \(n\ge1\)
+there are \(h\) and \(m>n\) such that the same explicit
+Boolean functional \(B_{s_h}\) belongs to \(\F_2(P_m)\) and has
+no \(P_n\)-provably total representative. The heights can be
+taken strictly increasing along a cofinal subsequence.
+\end{corollary}
+\begin{proof}
+Use the strictness corollary of \cite{cons} to choose \(h\) such
+that \(P_n+\U\) fails to prove termination of its specified
+linear digit schedule at \(s_h\) on all inputs. Full pathlessness
+implies this numerical consequence in \(\A\).
+Theorem~\ref{observable} excludes \(B_{s_h}\) at the lower
+fragment. On the other hand \cite{parent} proves
+\(\Z\vdash\WF(C_{s_h})\) for each fixed \(h\). That proof
+uses finitely many comprehension axioms, interpreted in some
+\(P_m\), which therefore proves totality of the indicated
+index of \(B_{s_h}\) itself. To pass a prescribed finite
+list of heights, first take a fragment proving pathlessness at
+all of them over \(\U\), then apply the lower separation there.
+\end{proof}
+
+The strictness calculation describes the increase between adjacent
+matrix heights. Identifying which comprehension inferences force
+a proof to leave a given height is a different problem. The matrix
+normal form in Theorem~\ref{z} uses the typed proof simulation
+and fixed-height pathlessness. The one-column theorem supplies
+the sharper height bound for a given \(M_h\)-proof in
+Lemma~\ref{runs}. Provability of the whole proof simulation in a
+weak base remains a substantive extra requirement for labeling
+arbitrary original proofs there.
+
+\section{The free predicate at the first comprehension stage}
+The following semantic reduction describes part of the transfer
+still needed for the raw Buchholz notation. Use a unary predicate
+\(X\) for an arbitrary set, and let \(I_{<\omega}(X)\) be the union
+of finite stages of positive inductive definitions over arithmetic
+in \(X\). At a new stage allow each positive arithmetic operator
+over the preceding language, using numerical tags for parameters
+and families. Include closure and leastness for definable prefixed
+points and number induction in the full final language. This
+specifies which version of the inductive-definition theories is
+meant. Put \(P=\Pi^1_1\text{-}\mathsf{CA}_0\).
+
+\begin{theorem}\label{id}
+For every arithmetic sentence \(\varphi(X)\),
+\[
+          P[X]\vdash\varphi(X)
+             \quad\Longleftrightarrow\quad
+          I_{<\omega}(X)\vdash\varphi(X).
+\]
+Here \(P[X]\) names an arbitrary set and the axiom schemes admit
+that parameter. Each transferred proof on the right uses finitely
+many stages.
+\end{theorem}
+\begin{proof}
+Let \(N\) be a first-order model of \(I_{<\omega}(X)\).
+Take as second-order domain all sets definable in its full
+language with number parameters. The resulting expansion satisfies
+\(\A\). For a \(\Pi^1_1\) comprehension instance represent its
+matrix by pathlessness in a uniform tree family with the indicated
+set parameters. The parameter definitions use a fixed finite stage.
+At one higher stage take the positive operator on pairs \((n,u)\)
+saying that \(u\) is in tree \(n\) and all its immediate tree
+successors are in the proposed set. Include the other numerical
+parameters by additional tuple coordinates. Let \(A\) be its
+accessible part, the least prefixed point in the expanded language.
+It is a fixed point: the operator applied to \(A\) is a definable
+prefixed point by closure and monotonicity, hence contains \(A\).
+
+If a root is outside \(A\), iterating the least successor outside
+\(A\) defines a path in the expansion (use rooted trees).
+Conversely, for any definable path the complement of the nodes on
+that path in its tagged tree is a prefixed point when all other
+coordinates are included. Every path node has its next node on
+the path. Leastness therefore excludes its root from \(A\).
+The path may be definable with predicates of later stages, which
+is why the scope of leastness matters. The set of \(n\) whose
+root is accessible is definable. This establishes the required
+comprehension instance in the expansion. First-order completeness
+now gives the forward implication, applied separately to each
+standard \(\varphi\).
+
+In the other direction consider the finitely many operators of
+a given proof in dependency order. In \(P[X]\), intersect all
+set-coded prefixed points of each positive operator by
+\(\Pi^1_1\)-comprehension relative to the earlier sets. Positivity
+gives closure, and arithmetic comprehension interprets every
+definable test used in an instance of leastness, with any sets
+already chosen. The defining predicates thus interpret the proof.
+\end{proof}
+
+For a recursive tree \(Y\) apply Theorem~\ref{id} to the statement
+that \(X\) cannot be the graph of a total path in \(Y\). This
+transfers an arbitrary \(P\)-proof to some finite inductive stage
+with a free set predicate. Recovering pathlessness from the fixed
+Buchholz segments requires soundness for such proofs with \(X\)
+arbitrary. A numerical reflection theorem without that parameter
+does not establish it. Nor does the model proof above give a
+primitive recursive output rank for each transition of an input
+proof. These are the points at which the present argument stops.
+
+\begin{thebibliography}{9}
+\bibitem{parent} \emph{Parent forests for Bashicu expansion},
+companion manuscript, Section 3.
+\bibitem{seed} \emph{Uniform seed selection for proofs in second-order
+arithmetic}, companion manuscript, Theorem 1.1.
+\bibitem{walsh} J. Walsh, \emph{Characterizations of ordinal analysis},
+especially Proposition 2.1 on Kreisel's theorem.
+\href{https://arxiv.org/abs/2209.09765}{Preprint}.
+\bibitem{cons} \emph{Fixed Bashicu seeds and the consequences of full
+comprehension}, companion manuscript, Theorem of section 2.
+\bibitem{col} \emph{One appended Bashicu column for a step of tree
+reflection}, companion manuscript, Theorem 1.1 and Corollary 3.1.
+\bibitem{wait} \emph{From an oracle exit computation to a Bashicu
+tree ranking}, companion manuscript, Lemma 1.1.
+\bibitem{interp} \emph{Shortest Bashicu paths and a finitary criterion
+for proof labels}, companion manuscript, Theorem 1.2.
+\bibitem{diags} Companion manuscript on finite diagonal classes,
+\texttt{z2-diagonal-classes.tex}, Theorems 1.1 and 1.2 and the
+pair-sequence comparison cited there.
+\bibitem{hunter} R. Hunter, \emph{Well-Orderedness of the Bashicu
+Matrix System}. \href{https://arxiv.org/abs/2307.04606}{Preprint}.
+\bibitem{gh} A. P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic}, with R. Hunter's matrix well-ordering as
+an input. \href{https://mathoverflow.net/a/518402}{Author's account}.
+\end{thebibliography}
+\end{document}

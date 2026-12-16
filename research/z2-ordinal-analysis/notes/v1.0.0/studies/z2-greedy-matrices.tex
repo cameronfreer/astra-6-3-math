@@ -1,0 +1,417 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\seed}{\mathsf S}
+\title{Greedy lengths in the Bashicu matrix system}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+From the two-column seed of height $h$, apply the BM4 expansion
+with indices $n,n+1,\ldots$ until the matrix is empty. Let $T_h(n)$
+be the number of steps. We prove that $T_{h+1}$ eventually strictly
+dominates every primitive recursive postprocessing of $n$ and
+$T_h(n+c)$, for each $h\ge1$. The proof runs a smaller computation
+inside a three-column prefix, then spends its elapsed time on a
+second run. A separate simulation converts every primitive recursively
+controlled history into a linearly controlled history at a higher
+seed. Applied to the bounded-history hypothesis for full second-order
+arithmetic, this gives an extensional characterization by the $T_h$.
+The adjacent-height inequality uses only the matrix rules and termination.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Write $A[v]$ for the native BM4 expansion with index $v$ in
+the convention of~\cite{source}. The seed is $\seed_h=(0^h,1^h)$,
+where $x^h$ denotes a column of $h$ copies of $x$. Starting at
+$A_0=\seed_h$, put $A_{j+1}=A_j[n+j]$ while $A_j$ is nonempty.
+Let $T_h(n)$ be the first $j$ for which $A_j$ is empty. Termination
+here is external well-foundedness for the native seeds; see
+\cite{hunter,source}. There is no choice of a formula enumeration,
+branching policy or auxiliary fast-growing function in $T_h$.
+Put
+\[
+ \mathcal G_h=\{\,n\mapsto f(n,T_h(n+c))\mid
+                   f\in\PR,\ c\in\NN\,\}.
+\]
+
+\begin{theorem}\label{main}
+For every $h\ge1$, every member of $\mathcal G_h$ is eventually
+strictly dominated by $T_{h+1}$, and
+$\mathcal G_h\subsetneq\mathcal G_{h+1}$.
+At the bottom $\mathcal G_0=\mathcal G_1=\PR$.
+For $h\ge1$ and every fixed $c$, the more explicit estimate
+\[
+             T_{h+1}(n)\ \ge\ T_h\bigl(n+T_h(n+c)\bigr)
+\]
+holds for sufficiently large $n$.
+\end{theorem}
+
+\begin{theorem}\label{transfer}
+Fix $h$ and a unary primitive recursive $p$. There exist $k,c$ such
+that for all $n,t$, every length-$t$ history from $\seed_h$ with
+digits $v_j\le p(n+j)$ satisfies $t\le T_k(n+c)$.
+The simulation requires no information about how the history was found.
+\end{theorem}
+
+\section{Prefixes and greedy length}
+Number columns and rows starting at zero. We identify a rectangular
+array with the result of dropping terminal all-zero rows; in a fixed
+height argument we restore these rows by padding. A prefix always
+undergoes the same normalization. The parent of column $b$ in row
+zero is the greatest earlier column with strictly smaller entry there.
+In row $r+1$ one also requires the candidate to be a strict
+row-$r$ ancestor of $b$. Ancestry is iteration of the parent map.
+An ancestor in row $r$ is an ancestor in each earlier row.
+
+If the last column $b$ has no parent, every index deletes it.
+Otherwise take its highest parent row $r$ and the direct parent $a$
+there. Retain the columns before $a$ and write $v+1$ copies,
+numbered $q=0,\ldots,v$, of $[a,b)$. In column $i$ of the original
+block and row $s<r$, add $q(A[b,s]-A[a,s])$ if $i=a$ or $a$ is
+a row-$s$ ancestor of $i$. Leave the other entries unchanged.
+The difference is nonnegative by lower-row ancestry.
+These rules imply that $A[0]$ deletes one column, $A[v]$ is a prefix
+of $A[w]$ for $v\le w$, and every expansion retains the prefix
+through the penultimate column. Every expansion of a nonempty array
+changes it. Indeed equal lengths at a nonterminal pivot require
+$v=1$ and $b-a=1$, in which case the new last entry at row $r$
+is strictly smaller.
+
+A linear play with initial budget $x$ may spend any index at most
+$x$, then any index at most $x+1$, and so on. A zero deletion
+costs one step and increases the budget by one just as a copy does.
+\begin{lemma}\label{greedy}
+A terminating greedy run has maximum length among all linear
+plays from the same array and budget. More generally it bounds the
+length of any linear play from a prefix with a smaller or equal budget.
+\end{lemma}
+\begin{proof}
+Induct on the remaining length of the greedy run. A prefix of the empty
+array is empty. If the other array is a proper prefix, it remains a
+prefix after one greedy expansion because only the last column can be
+lost. Its budget still fits. If the two arrays agree and the other play
+takes a step of index $v$, its successor is a prefix of the greedy
+successor. Apply induction with both budgets increased by one. The
+greedy run itself attains the bound.
+\end{proof}
+In particular $T_h$ is nondecreasing. The Lean theorem
+\texttt{BM4Greedy.Greedy.isLongest} formalizes this argument for
+the imported \texttt{ValidArray.expand}, with termination of the
+particular greedy run as its premise.
+
+There is also a kernel-checked comparison between actual seeds:
+\[
+                 T_{h+1}(n)\ \ge\ n+ T_h(2n) \qquad(n\ge1).
+\]
+The larger seed expanded at index one is the smaller seed; expansion
+at index $n$ leaves it as a prefix. Zero deletions of the surplus
+bring the time parameter to at least $2n$. The declaration
+\texttt{adjacent\_seed\_lower\_bound} allows any lower play at that
+parameter. The stronger twice-iterated comparison in Section~4 is
+proved on paper.
+
+\section{Spending time before deleting a column}
+Define $F_0(x)=x+1$ and $F_{r+1}(x)=F_r^{\,x}(x+1)$, where the
+superscript denotes iteration. On $x\ge2$ these functions increase
+in $x$ and weakly increase in $r$. Every fixed primitive recursive
+function on a numerical box of side $x$ is eventually bounded by
+some $F_r(x)$. For completeness, use bounds at all arguments with an
+enlarged fixed lower cutoff $x_0$. Constants, projections and successor
+have such bounds. For a composition take a common $F_r$ for the
+inner and outer maps; $F_r^2(x)$ suffices. For primitive recursion
+on at most $x$ iterations, one initial application bounds the base,
+and each further application bounds the step on its arguments, including
+the loop counter. Thus $F_r^{\,x+1}(x)$ suffices. Raising the level
+twice absorbs this iterate for $x\ge2$. Apply the argument also to
+the maximum of finitely many bounds and to a bound plus one.
+
+Call row $s$ a ramp when its entry in column $i$ is $i$.
+With $r$ initial ramp rows and at least two columns, the last column
+has a parent in every row below $r$, with direct parent the preceding
+column. If the highest pivot is $H$, each ramp row $s<H$ remains
+a ramp across every copy: the difference added per copy is the block
+length, and every position ascends there.
+
+\begin{lemma}\label{delay}
+If an array of width at least two has $r$ initial ramp rows, there
+is a linear play from budget $x\ge2$ which deletes its last column,
+recovers exactly the normalized prefix and ends with budget at least
+$F_r(x)$.
+\end{lemma}
+\begin{proof}
+For $r=0$ use index zero. For $r>0$ expand with index $x$.
+If the copied block has length $l$, the new array consists of the
+desired prefix followed by $xl$ surplus columns. At least $r-1$
+initial ramps survive, including throughout that suffix. Delete the
+surplus columns one by one by the induction hypothesis. Each deletion
+recovers the exact preceding prefix, and its starting width is at
+least two. There are at least $x$ such deletions, starting at budget
+$x+1$. This gives $F_{r-1}^{\,x}(x+1)$.
+\end{proof}
+
+For an array $A$ let $U_d(A)$ insert $d$ initial ramp rows, followed
+by the old rows. On a seed this raises the height by $d$.
+The old parent chains survive with their row numbers shifted by $d$:
+in the first old row every earlier column is now a lower-row ancestor,
+and induction handles the later rows.
+\begin{proof}[Proof of Theorem~\ref{transfer}]
+Choose $r$ and a cutoff beyond which $F_r(x)\ge p(x)+2$;
+use an increasing majorant of $p$ first. Put $d=r+1$ and
+$k=h+d+1$. Take $c$ above the cutoff and at least two. To initialize,
+expand $\seed_k$ at index two. This gives the three columns
+$(0^{k-1},1^{k-1},2^{k-1})$. Delete the last by Lemma~\ref{delay}
+using $r$ of its ramp rows. The result is $U_d(\seed_h)$ and its
+budget is at least $p(n)+1$.
+
+After $j$ simulated steps maintain the array $U_d(A_j)$ and a budget
+$x\ge p(n+j)+1$, also $x\ge n+j+c$. Suppose the old pivot exists
+and the requested index is $v$. Expand the lifted array at $v+1$.
+The first $v+1$ copies give exactly $U_d(A_j[v])$ after prefix
+normalization: the old pivot shifts by $d$, the lifted old copy rule
+agrees at all old entries, and the new rows remain ramps. At least
+one surplus column remains. If the old pivot does not exist and
+the width is at least two, use index one. The pivot now lies in the
+last ramp row and the desired old truncation is again a prefix,
+with at least one surplus column. In either case the enlarged array
+has at least $r$ ramp rows. Delete the last surplus column by
+Lemma~\ref{delay} and remove any others by zeros. This ends at budget
+at least $F_r(x+1)\ge p(n+j+1)+1$ and restores the required array.
+Here the slow deletion can be performed on the rightmost surplus
+column first regardless of how many others remain. A one-column
+array goes directly to the empty array by a zero step; there is no
+next digit to fund. Each simulated step costs at least one genuine
+expansion. Lemma~\ref{greedy} now gives $t\le T_k(n+c)$.
+\end{proof}
+
+\section{Running a lower seed twice}
+We require a second way of inserting one run into another. Use
+height $h$ throughout, padding old rows by zero. For a nonempty local
+array $A$ let $V(A)$ consist of one initial column $0^h$ followed by
+the old columns with one added to every coordinate. In particular
+$V(\seed_h)=(0^h,1^h,2^h)$. The outside column can introduce a
+higher pivot. A direct expansion at the local index need not produce
+the intended translated successor.
+
+\begin{lemma}\label{translate}
+If $A$ has at least two columns, then $V(A)$ reaches $V(A[v])$
+by a nonempty finite path using only indices $0,2,v$.
+\end{lemma}
+\begin{proof}
+Among local columns the row-zero parent is unchanged if it exists
+locally. Otherwise the new parent, if any, lies outside. The row-zero
+chain restricted to local columns is therefore the old chain. Induction
+on the row gives the same assertion at every row, since an ancestry
+chain which has gone outside cannot return. A local terminal deletion
+is realized by zero. Otherwise let $r$ be the local pivot row, let
+$a$ denote the translated direct parent there and let $b$ be the
+physical last position. The row-$r$ parent in $V(A)$ is $a$.
+
+While a higher row $H>r$ has a parent, take the highest one and its
+direct parent $u$. Expand at index two, then delete by zeros down to
+width $b+1$. Position $b$ now holds the first entry of positive copy
+one. All positions below $b$ keep their old entries. The new last column
+keeps its entries below $H$ and takes those of column $u$ in rows
+$H$ and above. In particular the row-$H$ entry strictly decreases.
+In lexicographic order with row zero first the active tuple strictly
+decreases within the finite product of the original coordinate sets.
+The row-$r$ parent stays $a$: its computation uses only rows through
+$r$, which are unchanged. Eventually $r$ is the highest pivot.
+Expand at $v$. The block is now the local one, and the entries relevant
+to all copied increments are the original translated entries in rows
+below $r$. The old last entries above $r$ disappear. Ascending tests
+within the copied block agree by the chain restriction above. The result
+is precisely $V(A[v])$, including those rows which would have been
+trimmed and then padded in the local array.
+\end{proof}
+
+\begin{lemma}\label{twice}
+For $h\ge1$ and $n\ge\max(3,c+2)$,
+$T_{h+1}(n)\ge T_h(n+T_h(n+c))$.
+\end{lemma}
+\begin{proof}
+Expand the higher seed at $n$, obtaining $(0^h,1^h,\ldots,n^h)$.
+Zero deletions down to width three leave budget $2n-1$.
+Simulate the greedy height-$h$ run on input $n+c$ in this prefix
+by Lemma~\ref{translate}, stopping just before its last deletion.
+The simulated digits fit: each simulated step costs at least one,
+and the two auxiliary indices fit throughout. The last local array
+has the single column $0^h$ after padding. Indeed the initial
+column is zero and is retained at every step of width at least
+two; a step to the empty array requires width one. Therefore the
+simulation leaves $V((0^h))=\seed_h$. Its budget $y$ satisfies
+\[
+ y\ \ge\ 2n-1+T_h(n+c)-1\ \ge\ n+T_h(n+c).
+\]
+Run this recovered lower seed greedily at $y$. Monotonicity and
+Lemma~\ref{greedy} give the claim.
+\end{proof}
+
+\begin{lemma}\label{two}
+$T_2$ eventually strictly dominates every primitive recursive function.
+\end{lemma}
+\begin{proof}
+After its first expansion on $n\ge2$, the height-two seed gives the
+one-row list $0,1,\ldots,n$. Consider any one-row list starting at
+zero whose successive entries increase by at most one. A last entry
+$j$ can be deleted from budget $x\ge2$ with final budget at least
+$F_j(x)$, while recovering the preceding prefix. Use a zero deletion
+for $j=0$. For $j>0$ the nearest smaller entry is $j-1$, since
+upward jumps are at most one. Expand at $x$: the prefix before the
+last column is followed by $x$ extra copies of a block starting
+with $j-1$. These copies are unmodified at a row-zero pivot.
+Process the surplus blocks from right to left. Delete by zeros
+to the first column of each block and delete that $j-1$ by
+induction. All encountered prefixes to which induction is applied
+start at zero and retain the unit bound on upward jumps, since
+joining copies involves a downward or equal step. Thus the $x$
+blocks yield the required iterate. Apply this to the terminal $n$
+in the list produced by the seed. The elapsed time from input $n$
+is at least $F_n(n+1)-n$. For any fixed primitive recursive $f$,
+choose a fixed level eventually exceeding $x+f(x)+1$. Monotonicity
+in the level and Lemma~\ref{greedy} give the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Directly $T_0(n)=2$ and $T_1(n)=n+2$. For $h\ge2$ all $T_h$
+inherit the domination of Lemma~\ref{two}: one expansion of the
+next seed and zero deletions reach the preceding seed at budget at
+least $n$ for $n\ge1$. For given $f,c$ set $s=n+T_h(n+c)$.
+Apply Lemma~\ref{twice} and eventual domination by $T_h(s)$ of
+the primitive recursive box maximum $\max_{u,v\le s} f(u,v)$.
+This proves the strict domination for $h\ge2$. The case $h=1$
+follows directly from Lemma~\ref{two}. For inclusion, iterate the
+primitive recursive native transition from $\seed_h$ on $n+c$ for
+at most $T_{h+1}(n)$ steps, recording the first empty time. This
+recovers $T_h(n+c)$ for all large $n$. Supply the finite initial
+exceptions as constants and then apply $f$. Since $T_{h+1}$ is in
+its own class, domination gives proper inclusion.
+\end{proof}
+
+\section{Depth and node counts under the earlier control}
+The same three-column construction settles the adjacent-height
+question for the native search clocks of~\cite{bounded}. Under the
+linear control the first empty layer is $T_h(n)+1$. The number of
+nonroot nodes gives the same postprocessing class as $T_h$: it bounds
+the longest path, and a primitive recursive traversal up to the
+known depth finds the node count. The bound $n+j$ makes all the
+finite loops primitive recursive in $n$ and that depth.
+
+For the earlier control write $B(s)=E_s(s+2)$, where $E_0(x)=x+1$
+and $E_{r+1}(x)=E_r^{\,x+1}(x+1)$. A step at time $j$ now permits
+an index through $B(n+j)$. Write $L_h^B,Q_h^B$ for the first empty
+layer and the nonroot node count. Write $T_h^B$ for the greedy
+duration using the maximal permitted index at each step.
+\begin{corollary}\label{earlier}
+For $h\ge1$, either of $L_{h+1}^B,Q_{h+1}^B$ eventually strictly
+dominates every primitive recursive postprocessing of $n$ and either
+lower clock on $n+c$. Each higher clock's postprocessing class
+properly contains both lower classes.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{greedy} applies to any nondecreasing cutoff as a function
+of the time parameter. In its induction replace comparison of indices
+by $v\le B(x)\le B(y)$. In particular $L_h^B=T_h^B+1$ and $Q_h^B\ge
+T_h^B$. At every positive height $T_h^B(y)\ge B(y)+1$ by the width
+after the first expansion. Start the higher run at time parameter $n$,
+expand at the permitted index $n$, and use the proof of
+Lemma~\ref{twice} with the greedy lower run at parameter $n+c$.
+The lower indices fit by monotonicity of $B$. The recovered lower
+seed now has parameter $y\ge 2n-2+T_h^B(n+c)$. Let
+$s=n+c+T_h^B(n+c)+1$. Eventually $y\ge s+1$; finishing from this
+seed shows that either higher clock is at least $B(s+1)$.
+
+Every lower digit at $n+c$ is at most $B(s)$, and the depth is less
+than $s$. Thus both lower clocks and their indicated postprocessings
+are bounded by a fixed primitive recursive function of $(s,B(s))$.
+For example $(B(s)+2)^{s+1}$ bounds the number of nodes, even when
+different digits lead to the same array. Each such bound is eventually
+strictly below $B(s+1)$: a fixed $E_j$ bounds the primitive recursive
+box majorant, and evaluating $E_{s+1}(s+3)$ includes at least two
+applications of $E_s$, the first already exceeding $B(s)$.
+
+For class inclusion consider the algorithm that enumerates the lower
+tree. Computing one cutoff $B(t)$ by the defining stack of iterates
+takes primitive recursively bounded time in $t,B(t)$: each invocation
+increases the running argument on entry, and the stack depth is
+at most $t+1$. The finite traversal takes primitive recursively bounded
+time in $s,B(s)$. Indeed it visits at most the displayed number of
+nodes, each array code is bounded by at most $s$ iterations of a
+primitive recursive one-step box maximum, and at most $B(s)+1$ digits
+are tried per node. These bounds also cover the unsuccessful children.
+Simulating this algorithm with the higher clock as time budget
+recovers either lower clock apart from finitely many initial values.
+Domination supplies strictness.
+\end{proof}
+
+\section{Application to second-order arithmetic}
+The application has two proof-theoretic inputs from~\cite{bounded}.
+First, each fixed native seed's search depth under the Ackermann
+control of that paper has a $\Z$-provably total numerical index.
+Second, a fixed $\Z$ proof of first-halt totality of $e$ supplies
+a seed and a primitive recursive $p$ such that each live time $t$
+on $n$ admits a length-$t$ history with digits $\le p(n+j)$.
+For a bounded arithmetic verifier $A(w,n)$ the companion verifies
+in Lean the passage from any native proof of $\forall n\,\exists w\,
+A(w,n)$ to the required matrix histories. It also gives one primitive
+recursive index rule, common to all such proofs, for which the
+duration of the greedy run bounds the least witness. A primitive
+recursive bounded search returns that witness. To use a particular
+machine numbering one must identify its first-halt proofs and output
+readout with those of a bounded verifier. The transfer to the linear
+index rule of this paper uses Theorem~\ref{transfer}.
+
+\begin{corollary}\label{exact}
+Relative to these two inputs, $\PT(\Z)=\bigcup_h\mathcal G_h$.
+For every standard bound $d$ on set-quantifier nesting in comprehension,
+some $T_h$ eventually strictly dominates every function provably
+total with that bound, and has a provably total index at a larger
+finite comprehension depth.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{transfer} to the second input. The first halt
+on $n$ is bounded by $1+T_k(n+c)$, so primitive recursive bounded
+simulation recovers the output. Conversely the greedy run's digits
+fit the Ackermann control, so its duration is bounded by the
+corresponding search depth. Primitive recursive iteration of the
+greedy transition with that budget computes $T_h$ extensionally.
+The first input yields the required provably total index. For the
+fragment assertion use the fixed-depth coded $\omega$-model argument
+of~\cite{bounded} to obtain a $\Z$-provably total diagonal function
+$D$ eventually exceeding every function of the given fragment.
+By the equality just proved $D\in\mathcal G_j$ for some $j$.
+Theorem~\ref{main} gives the asserted domination at height
+$\max(2,j+1)$. A proof for an index of this clock uses finitely many
+comprehension instances, hence fits a larger finite depth.
+\end{proof}
+
+The separation in Theorem~\ref{main} holds for \emph{every} adjacent
+pair above height zero. Its proof locates the extra computation in
+three columns of the larger seed. Corollary~\ref{exact} does not
+identify the least height for any specified comprehension fragment.
+Neither the corollary nor the kernel check of Lemma~\ref{greedy}
+verifies the compiler's witness invariant or provides a uniform
+assignment of decreasing labels to arbitrary proof histories in PRA.
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{3}
+\bibitem{hunter} R.~Hunter, \emph{Well-Orderedness of the Bashicu Matrix
+System}, \href{https://arxiv.org/abs/2307.04606}{arXiv:2307.04606}.
+\bibitem{source} A.~P.~Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision
+\texttt{fd800ec}}, especially \texttt{Foundation/BMS/Reference}
+and \texttt{ExpansionOrder}.
+\bibitem{bounded} \emph{Bounded native matrix histories from numerical
+totality proofs}, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,299 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pone}{\Pi^1_1\text{-}\mathsf{CA}_0}
+\newcommand{\Ptwo}{\Pi^1_2\text{-}\mathsf{CA}_0}
+\newcommand{\F}{\mathcal F}
+\title[Successive digits for first projective comprehension]{Successive Bashicu digits and the provably total functions of first projective comprehension}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Play the digits $x,x+1,x+2,\ldots$ until a Bashicu matrix becomes empty.
+Starting at fixed two-row diagonals, the resulting clocks, used once
+with an elementary readout, give exactly the numerical functions
+provably total in $\Pone$. Starting at the three-row seed, the same
+rule eventually strictly dominates every such function.
+The proof uses spare copies in a translated matrix to double the
+available digit at every simulated step. Its proof-theoretic input
+is the fixed-level comparison with iterated inductive definitions.
+\end{abstract}
+\maketitle
+
+\section{The clocks}
+Use the normalized Bashicu expansion $A[v]$ with natural digit $v$.
+Keep rectangular arrays during a computation, padding any omitted
+final zero rows. Put $B_j=((0,0),(1,1),\ldots,(j,j))$, and let
+$s_3=((0,0,0),(1,1,1))$, so $s_3[j]=B_j$ up to padding.
+Starting at $A$ with budget $x$, expand at the current budget and
+increase it by one. Let $L_A(x)$ count expansions to the empty
+matrix. Write $F_A(x)=x+L_A(x)$ for the final budget.
+This entire algorithm uses the input and the matrix expansion rule.
+
+\begin{theorem}\label{main}
+With set induction in $P=\Pone$, the standard numerical functions
+having a $P$-provably total index are precisely
+\[
+ \left\{x\longmapsto g\bigl(x,F_{B_j}(x+c)\bigr):
+        j,c\in\mathbb N,\quad g\ \text{elementary recursive}\right\}.
+\]
+Each of these functions is eventually strictly bounded by
+$L_{s_3}(x)$. The theory $\Ptwo$ proves totality of this particular
+three-row algorithm. Even $P$ augmented by all true $\Pi^0_1$
+sentences has no provably total index for its function.
+\end{theorem}
+
+The input from the preceding paper \cite{first} is an extensional
+characterization by finite terms in ordinary primitive recursive
+functions and particular two-row stopping functions $H_q$.
+Here $H_q(n)$ counts steps from $B_{q+2}$ at the digits
+$w(a(q,n,i+1))$, where $a(q,n,i)$ follows Arai's digit-one hydra
+and $w$ counts each $D_u$ with weight $u+1$.
+We use the fixed-diagonal proofs $P\vdash\mathrm{WF}(B_j)$ and
+$\Ptwo\vdash\mathrm{WF}(s_3)$ from \cite{diagonal,rows}.
+No effectiveness assertion for a proof-to-term selector is needed.
+
+\section{The cost of one hydra move}
+For each $q,n$, let $a_0=D_0D_k^n((D_k0)\cdot n)$, where $k=q+1$;
+write $a_{i+1}=a_i[1]$ and $0[1]=0$.
+
+\begin{lemma}\label{cost}
+Writing $h=1+2n(q+2)$, one has $w(a_0)=h$ and
+$w(a_i)\le 2^i h$ for every $i$.
+\end{lemma}
+\begin{proof}
+For any host admitting a digit-one move we show $w(a[1])\le2w(a)$.
+A last successor is removed. In a sum the untouched prefix contributes
+its weight only once. For a principal term $D_v b$ whose body has
+successor domain, the two copies in the expansion each weigh at most
+$w(D_v b)$. An inherited numerical-domain step follows by induction
+on the body. In the remaining case $b$ has domain $T_u$ and acts
+as a one-hole context: its terminal $D_{u+1}0$ is replaced by the
+supplied argument. The last-summand and inherited-domain clauses
+wrap this same hole. Thus if $C=w(b)-(u+2)$, one has $w(b[z])=C+w(z)$.
+At digit one the new body is $b[D_u(b[1])]$, of weight
+$2C+(u+1)+1=2C+u+2\le 2w(b)$. The outer symbol is retained once.
+These are Arai's clauses \cite[p.~126]{arai}; for domain $\{0\}$
+the move means removal of the last unit. Counting the symbols in
+$a_0$ and iterating proves the result.
+\end{proof}
+
+\section{Doubling the available digit in two rows}
+Call a play legal at budget $x$ if it uses a digit at most $x$,
+then one at most $x+1$, and so on. A greedy run that terminates
+has maximum length among such plays from the same matrix or a prefix
+of it. Indeed children at increasing digits are nested prefixes.
+If a comparison play is at a proper prefix, the larger play can
+take one step while retaining that prefix, and the comparison play
+can wait. If the arrays agree, step both. Induction on the remaining
+greedy length gives the claim, including when the comparison budget
+is smaller. Thus $F_A$ is nondecreasing for terminating clocks.
+
+For a two-row array set $V(A)=((0,0))$ followed by the columns of
+$A$ with one added to both entries. In particular $V(B_j)=B_{j+1}$.
+The following estimate concerns actual expansion paths.
+
+\begin{lemma}\label{delay}
+Let $A$ be nonempty with first column zero, and suppose it occurs in
+a play from a two-row diagonal. For $y\ge\max(2,2v)$ there is a
+legal path from $V(A)$ to $V(A[v])$ starting at budget $y$ and
+ending with budget at least $2y$.
+\end{lemma}
+\begin{proof}
+All local row-zero parents persist after translation. A chain which
+leaves the local block cannot return, so restriction of each translated
+parent chain to local columns gives the old chain, also in row one.
+Suppose first the local last column has a parent.
+If its highest parent row is unchanged, the local pivot and
+copying block are unchanged after shifting. The only obstruction
+in two rows is a local row-zero pivot with a new row-one parent at
+the outside zero. Expand there at digit two, then truncate by zeros
+to the original width. At the last position the first column of the
+first positive copy has the old last first coordinate and second
+coordinate zero. The local row-zero parent is therefore unchanged
+and the spurious row-one pivot has disappeared.
+All preceding columns are as before. This is the two-row case of
+the translated step in \cite[Section 4]{greedy}.
+
+Let $z\ge y$ be the budget after this preparation. Expand at $z$.
+The prefix ending after positive copy $v$ is exactly $V(A[v])$,
+where $v=0$ retains the translated penultimate prefix. The surplus
+has $(z-v)\ell$ columns for copying-block length $\ell\ge1$.
+Every one has positive first coordinate because it was copied from
+a translated local column and all increments are nonnegative.
+
+Any such surplus last column has a row-zero parent, since the
+initial column is zero. To remove it, play digit one and then delete
+by zeros until the preceding prefix is recovered. The first move
+adds a positive copy of a nonempty block after that prefix. This
+removal therefore costs at least two steps. Repeat from the right.
+The final budget is at least $z+1+2(z-v)\ge2y$.
+
+If the local last column has no parent, it has first coordinate zero.
+The physical last column has first coordinate one and positive
+second coordinate. Its only smaller first coordinate is the outside
+zero, which is also its row-one parent. Expand there at $y$. After
+the physical penultimate prefix there are at least $y$ surplus
+columns. Every positive copy of the outside zero has positive first
+coordinate by the row-zero increment, and the other copied columns
+already had positive first coordinate. Remove the surplus as above.
+This proof includes the singleton $A=((0,0))$.
+\end{proof}
+
+Apply the lemma successively to the virtual computation defining $H_q$.
+The $i$th requested digit is at most $2^{i+1}h$ by Lemma~\ref{cost}.
+An initial budget $4h$ doubles after each simulated move and so
+always suffices. Greedy maximality gives the pointwise bound
+\[
+ H_q(n)\ \le\ L_{B_{q+3}}\bigl(4+8n(q+2)\bigr).
+\tag{1}
+\]
+The physical greedy run never computes the digit on the left.
+
+\section{Arbitrary primitive recursive schedules}
+Write $H_{j,d}(n)$ for the length from $B_j$ using the digits
+$d(n,i)$, for a fixed primitive recursive $d$.
+
+\begin{theorem}\label{all}
+For some constant $c$ depending on $d$,
+$H_{j,d}(n)\le L_{B_{j+2}}(n+c)$ for every $j,n$.
+For $j\ge0$ and $x\ge2$ one also has
+\[
+ F_{B_{j+1}}(x)\ \ge\ F_{B_j}^{\,x+1}(x+1).
+\]
+\end{theorem}
+\begin{proof}
+We use a copying operation from \cite[proof of the reset lemma]{reset}.
+Suppose a prefix $P$ starts with zero and its other columns have
+positive first entries. Given $P$ followed by one column $e$ of
+positive first entry, take digit one and truncate to width $|P|+1$.
+The replacement for $e$ retains its entries below the pivot row
+and takes the parent's entries in and above it. Its tuple decreases
+lexicographically in the finite product of the original coordinate
+sets. Its first entry stays positive except at a row-zero pivot with
+parent the initial zero. Stop at that pivot. Digit $m-1$ now gives
+$m$ copies of $P$. Each copy can be used above the preceding ones:
+its initial zero prevents a local row-zero parent chain from crossing
+its left boundary, and subsequent parent rows follow that chain.
+A pivotless local zero is removed by digit zero.
+
+Fix a nondecreasing primitive recursive $p(t)$ exceeding all
+$d(a,b)+1$ for $a,b\le t+1$. Take $c\ge2$ such that
+$L_{B_1}(t)>p(t)$ for $t\ge c$, using the finite ramp argument
+in \cite[Section 4]{greedy}. Start at $B_{j+2}=B_{j+1}e$ with
+budget $n+c$. Make two copies of $B_{j+1}$, truncate the last to
+$B_1$ and play it out greedily. This leaves $B_{j+1}=V(B_j)$ with
+enough budget to play $d(n,0)+1$.
+
+Suppose the virtual move is from $A$ to a nonempty $A'=A[v]$.
+The prefix $P=V(A')$ begins with $B_1$. For a local pivot, use
+its preparation from Lemma~\ref{delay}, take digit $v+1$ and
+truncate to $P$ followed by one positive column. For a local
+terminal take digit one at the translated outside pivot; the first
+surplus column is then $(1,0)$. Again truncate to one extra column.
+Make two copies of $P$, truncate the last to $B_1$ and play that
+copy out. The resulting position is $V(A')$. At the start of this
+last clock its budget $t$ was at least $c$ and $n+i$, so its
+duration exceeds $d(n,i+1)+1$. This supplies the next digit.
+For the last move to the empty array use zero at the translated
+singleton. Every virtual move costs at least one physical step.
+Greedy maximality gives the first assertion. For the second,
+perform the copying operation on $B_{j+1}=B_j e$ and choose digit
+$x$ at its final pivot. Play out the $x+1$ copies of $B_j$ from
+the right. Their first budget is at least $x+1$.
+\end{proof}
+
+\section{One call suffices}
+\begin{lemma}\label{compose}
+For $x\ge2$ and $r,s\ge0$,
+\[
+ F_{B_{r+s+1}}(x)\ \ge\ F_{B_r}\bigl(F_{B_s}(x)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+The matrix on the left is $V^{r+1}(B_s)$. A step on a local word
+can be lifted through one $V$ by a nonempty path using digits
+$0,2,v$, with maximum at most $\max(2,v)$: use the pivot
+preparation of Lemma~\ref{delay} and then digit $v$; use zero for
+a terminal deletion. This also lifts the last singleton deletion.
+Every intermediate array starts at zero, and the proof only uses
+the parent chains and nonnegative entries. Iterate the lifting
+$r+1$ times. Each virtual greedy step consumes at least one real
+step, so all its lifted digits fit the current budget. When the
+local run ends the physical word is $V^{r+1}(\varnothing)=B_r$,
+with budget at least $F_{B_s}(x)$. Continue greedily and apply
+maximality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The clock $L_{B_1}=L_{s_2}$ eventually dominates each primitive
+recursive numerical function on a box, by the finite ramp delay
+argument of \cite[Section 4]{greedy}. For a multivariate function
+apply the unary bound to its primitive recursive box maximum.
+Equation (1) and monotonicity bound each clock in a given finite term
+by at most two applications of $F_{B_k}$ for sufficiently large input
+and fixed $k$: the first absorbs its affine input change and the
+second bounds the required run. More explicitly, bound all arguments
+in a box of side $t$ and take $k$ at least one and at least each
+$q+3$ occurring in the term. Greedy maximality bounds clocks on any
+prefix $B_j$ by those on $B_k$. Choose a constant $c$ above all the
+finitely many thresholds for the primitive recursive box bounds and
+affine changes. Starting with $t=x+c$, structural induction on the
+term bounds its value by a fixed iterate of $F_{B_k}$ at $t$.
+Lemma~\ref{compose} bounds that iterate by one $F_{B_j}(t)$.
+
+If $P$ proves a particular machine total, its running time also has
+a $P$-provably total index, by recording the first halting trace.
+Apply the preceding argument to this time function using \cite{first}.
+Bounded simulation of a fixed Turing machine for a supplied number
+of steps has an elementary output function in the usual binary
+coding (only that many additional tape cells can be visited).
+This gives $g$ in the statement. Conversely $P$ proves termination
+of each specified clock at a fixed $B_j$; composition gives
+totality of the displayed representative.
+
+Apply the same bound directly to the values of a $P$-provably total
+function $f$, obtaining $f(x)\le F_{B_j}(x+c)$. Fix a larger diagonal
+$B_k$ so its final budget at $t$ dominates
+$F_{B_1}(F_{B_j}(t))$ by Lemma~\ref{compose}.
+On input $x\ge k$ the first greedy move at $s_3$ gives $B_x$.
+Delete by zeros to $B_k$; the current budget is $2x+1-k$.
+For large $x$ this exceeds $x+c$. Thus the final budget at $s_3$
+is at least $F_{B_1}(F_{B_j}(x+c))$. For all large $t$,
+$F_{B_1}(t)>2t$, and $F_{B_j}(x+c)\ge x$.
+Subtracting $x$ proves strict eventual domination by the length.
+The stated upper theory proves $\mathrm{WF}(s_3)$ and hence
+termination. Adjoining true $\Pi^0_1$ sentences to $P$ leaves
+its extensional function class unchanged: for each finite conjunction
+of the added premises, race the given machine against search for a
+counterexample, returning zero if the search wins. $P$ proves
+termination of the race by cases, and in the standard model its
+output is the given machine's output. Strict domination excludes a
+representative of $L_{s_3}$ in this class.
+\end{proof}
+
+Theorem~\ref{main} compares standard functions. It uses the
+fixed-level reflection result for iterated inductive definitions
+and the comparison of pair sequences with Buchholz terms in
+\cite{first}. A proof in primitive recursive arithmetic assigning
+these clocks to arbitrary input proofs, and an analogous upper
+bound for $\Ptwo$, remain open here.
+
+\begin{thebibliography}{9}
+\bibitem{arai} T.~Arai, \emph{Consistency proof via pointwise
+induction}, RIMS K\^oky\^uroku 976 (1997), 125--134,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0976-11.pdf}{Theorem 1(2)}.
+\bibitem{first} \emph{Two-row Bashicu computations and the provably
+total functions of first projective comprehension}, companion, Theorem 1.1.
+\bibitem{greedy} \emph{Greedy lengths in the Bashicu matrix system},
+companion, Sections 2--4.
+\bibitem{reset} \emph{Nested oracle evaluation}, companion,
+\texttt{z2-nested-oracle-evaluator.tex}.
+\bibitem{diagonal} \emph{The two-row cut in the Bashicu matrix system
+and the effect of number induction}, companion, Theorem 1.1.
+\bibitem{rows} \emph{Finite three-row diagonals in the Bashicu
+matrix system and second projective comprehension}, companion, Theorem 1.1.
+\end{thebibliography}
+\end{document}

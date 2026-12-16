@@ -1,0 +1,275 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\Tot}{\mathsf{Tot}}
+\title{A finite-word order and the conservation question for full comprehension}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We form an order from histories of Bashicu matrix moves and finite
+sequences of exponents. A primitive recursive tree admits a primitive
+recursive edge rank in a single block, verifiable in primitive recursive
+arithmetic, precisely when its pathlessness follows in arithmetic
+comprehension from finitely many fixed-seed termination axioms.
+The sum of the blocks has the ordinary proof ordinal of full second-order
+arithmetic, subject to the established matrix ordinal comparison and
+individual seed theorems. We distinguish two consequences for recursive
+functions according as one specifies the function or its machine index.
+\end{abstract}
+\maketitle
+
+\section{The order}
+Use normalized Bashicu expansion. For $h\ge1$ let $C_h$ be the tree
+of digit lists along which every move from the two-column seed
+$(0^h,1^h)$ changes the matrix. Let $K_h$ be the Kleene--Brouwer
+order on $C_h$, with an extension preceding its proper prefixes and
+natural order at the first differing digit. For $h\le h'$ there is a
+fixed finite list of unit digits from $s_{h'}$ to $s_h$. Prefixing
+this list embeds $K_h$ into $K_{h'}$.
+
+For a linear order $L$, let $\Omega(L)$ be the order of finite
+nonincreasing lists from $L$, with the lexicographic order and
+shorter proper prefixes smaller. This is the usual presentation of
+$\omega^L$. Write $\Omega^0(L)=L$ and iterate by superscript.
+Adjoin two bottom markers and one top marker to $K_{k+1}$. For $k\ge1$ put
+\[
+       U_k=\Omega^k(2+K_{k+1}+1),
+       \qquad U=\sum_{k=1}^\infty U_k .
+\]
+Membership and comparison use no proof predicate or enumeration of
+comprehension formulas. To test a code, check its level and parse its
+finite list tree, test every matrix history at the leaves, and compare
+adjacent entries at the indicated levels. The table of comparisons
+between subterms of the two inputs is computed in increasing order
+of their combined sizes. A singleton list embeds any $L$ in $\Omega(L)$.
+All these tests are primitive recursive also when $k$ is input.
+Matrix replay iterates a fixed primitive recursive transition along a
+supplied list. An empty list at positive level is an ordinary term.
+
+Write $M=\A+\{\WF(C_h):h\ge1\}$, a scheme of separate sentences.
+Two external inputs about the matrices will be used for the
+calculation involving $Z_2$. The root ranks of $C_h$ are cofinal
+in $\alpha=|Z_2|_{\Pi^1_1}$ by the matrix ordinal comparison,
+and $Z_2$ proves pathlessness of each fixed $C_h$
+\cite{goucher,seeds}. The statement about $M$ in the next theorem
+uses neither comparison.
+
+\begin{theorem}\label{blocks}
+A primitive recursive rooted tree $D$ with verifiable prefix closure
+has $M\vdash\WF(D)$ if and only if for some $k$ it admits a primitive
+recursive map into $U_k$ with a $\PRA$ proof of membership and of
+strict decrease at each source edge. Moreover, with the two matrix
+inputs, $\operatorname{otp}(U)=\alpha$.
+\end{theorem}
+\begin{proof}
+Over $\A$, $\WF(C_h)$ is equivalent to $\WO(K_h)$. One direction
+takes prefixes of a path; in the other arithmetic comprehension
+recovers a path from a descending sequence by taking successive
+eventually stabilized coordinates. A proof in $M$ uses a fixed
+finite list of heights, so the largest suffices. Apply the finite-jump
+transfer theorem \cite{jump} to $\A+\WO(K_h)\vdash\WF(D)$.
+It gives a primitive recursive verified rank into
+$\Omega^m(F_\gamma(K_h))$ for fixed $m$ and $\gamma<\varepsilon_0$.
+Here $F_\gamma(L)$ consists of finite lists of pairs $(a,z)$ with
+strictly decreasing first coordinates $a<\gamma$ and $z\in L+2$,
+ordered lexicographically. We show directly that this alphabet embeds
+in a finite tower over $X=2+L+1$. Write $Y=L+2$ and let $T$ be the
+top marker of $X$. Embed $Y+1$ into $\Omega(X)$ by sending $z\in L$
+to its singleton and the three successive new points to one, two
+and three copies of $T$. Given an embedding $e:Y+A\to W$, embed
+$Y+\Omega(A)$ into $\Omega(W)$ as follows. Send $y$ to $[e(y)]$,
+the empty $A$-list to two copies of $e(\max Y)$, and each nonempty
+$A$-list to the list of its images. Each such nonempty list begins
+strictly above $e(\max Y)$. Iteration embeds $Y+\Omega^r(1)$
+into $\Omega^{r+1}(X)$. Choose $r$ sufficiently large to contain the
+segment below $\gamma$; the embedding reads a normal form of bounded
+depth as nested exponent lists, with finite coefficients expanded.
+Every smaller normal form fits the same tower, as follows recursively
+by comparing its leading exponent with that of the bounding tower.
+
+Using this embedding $e$, represent $(a,z)$ by $[e(a),e(z)]$ in
+the next list level, where $a$ belongs to the last summand and
+$z$ to the first. A list of such pairs from $F_\gamma$ is strictly
+decreasing, so its image is a legal term one level higher.
+Lift the resulting comparison-preserving map through the remaining
+$m$ list levels. Thus $\Omega^m(F_\gamma(L))$ embeds in
+$\Omega^{m+r+3}(X)$. All operations for the fixed bounds preserve
+comparisons by a first difference or proper prefix, with proofs in
+$\PRA$. Take $L=K_h$, choose $k\ge\max(h,m+r+3,1)$, prefix matrix
+histories as above and use singleton lists for spare levels.
+
+In the other direction $M$ proves $\WO(U_k)$ for each fixed $k$.
+In fact $\A+\WF(C_{k+1})$ proves this. Adjoining the three markers
+preserves well-ordering, and arithmetic comprehension proves
+preservation under $\Omega$. Apply this implication $k$ times.
+Reading a certified edge map on any putative
+$D$-path now proves $\WF(D)$.
+
+For the upper ordinal bound $Z_2$ proves the well-ordering of each
+fixed finite sum of the $U_k$ by the preceding paragraph and its
+fixed-seed theorems. Hence the supremum of these order types is at
+most $\alpha$. For the lower bound the order $K_{k+1}$ embeds in
+$U_k$ by inclusion of the middle summand followed by singleton lists.
+The position of the root in $K_{k+1}$ bounds its tree rank, since
+every child precedes its parent. Cofinality of those ranks gives
+the reverse inequality. Neither bound uses a proof that $Z_2$
+accepts the well-ordering of the full sum.
+\end{proof}
+
+\section{The effect of a single termination axiom}
+\begin{theorem}\label{onecolumn}
+Let $D$ be a primitive recursive well-founded rooted tree and let
+$\rho$ be its root rank. Then
+\[
+   |\A+\WF(D)|_{\Pi^1_1}=\varepsilon^+(\rho),
+   \qquad
+   \varepsilon^+(\rho)=\min\{\xi>\rho:\omega^\xi=\xi\}.
+\]
+In particular, for a rooted generated matrix $A$, adding termination
+of every digit run from $A$ to arithmetic comprehension gives a
+theory whose ordinary proof ordinal is the expansion rank of the
+matrix $A(1,1,0,\ldots)$. For $A=s_h$, $h\ge2$, the latter matrix
+is generated strictly between $s_h$ and $s_{h+1}$.
+\end{theorem}
+\begin{proof}
+Test all prefixes in the membership definition if necessary. This
+preserves the path assertion provably in $\A$ and the given tree
+extensionally. Use its Kleene--Brouwer order $L$. Its type $\lambda$ satisfies
+$\rho\le\lambda\le\omega^\rho+1$. For the upper bound, the order
+of the subtree at a node is the sum, in digit order, of the orders
+of its child subtrees, followed by one point. At a leaf its type is
+one. At successor rank $\beta+1$ every child has type at most
+$\omega^\beta+1$, whose countably many copies sum to at most
+$\omega^{\beta+1}$. At nonzero limit rank $\eta$ every finite sum
+of child types is below $\omega^\eta$. This proves the estimate by
+well-founded induction. The lower bound follows from the decreasing
+positions of the nodes. Hence $\lambda$ and $\rho$ have the same
+least strictly greater epsilon number. The sharp ordinal corollary
+of \cite{jump} gives $|\A+\WO(L)|_{\Pi^1_1}=\varepsilon^+(\lambda)$;
+the two axioms are equivalent over $\A$.
+
+For the matrix statement apply the copying calculation of
+\cite[Section 3]{epsilon}. Appending the indicated column to a rooted
+word of rank $\rho>0$ gives children whose ranks are the successive
+positive finite iterates of $x\mapsto\rho\omega^x$ at zero.
+Their supremum is $\varepsilon^+(\rho)$. The same construction gives
+the stated reachability bounds for a seed.
+\end{proof}
+For the native digit tree the intermediate Kleene--Brouwer type
+can also be calculated exactly. At the empty matrix it is one.
+At every nonempty well-founded matrix $W$ it is
+$\omega^{\rho(W)}+1$. Indeed at a deletion all natural digits give
+the same child, so the sum of the child order types is
+$\omega^{\rho(W')+1}$, also when $W'$ is empty. At a pivot the
+children have strictly increasing ranks cofinal in $\rho(W)$:
+the additional copied block can be deleted back to the preceding
+child. By induction the sum of their order types is exactly
+$\omega^{\rho(W)}$, by continuity and the preceding finite-sum
+bound. In each case the root supplies the final point.
+For example, since $s_2$ has rank $\varepsilon_0$, the theory
+$\A+\WF(C_2)$ has ordinary proof ordinal $\varepsilon_1$.
+This calculation concerns the theory obtained by adjoining the one
+axiom, including all its ordinary proof-theoretic consequences.
+
+\section{What remains for proofs and for functions}
+Let $B_0$ be the universal reflection tree for arithmetic comprehension,
+and $B_n$ the corresponding tree for $\Pi^1_n$ comprehension.
+At a header one chooses a proof of tree pathlessness and then plays
+nodes of the indicated tree. Use the single primitive recursive
+accepting-time family and numeral proof template of \cite{trees}.
+\begin{corollary}
+The following are equivalent.
+\begin{enumerate}
+\item Every $Z_2$-provably pathless primitive recursive tree has a
+primitive recursive edge rank certified in $\PRA$ into a fixed $U_k$.
+\item Every $B_n$ has such a rank, allowing $k$ to depend on $n$.
+\item $M$ proves the pathlessness of each $B_n$.
+\item $M$ and $Z_2$ have the same closed $\Pi^1_1$ consequences.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Each fixed $B_n$ is $Z_2$-provably pathless by the finite-fragment
+reflection argument of \cite{trees}. Restricting a map for $B_n$ to
+the subtrees below its headers works uniformly in the header. For a
+fixed proof in $Z_2$ all its comprehension instances belong, after
+prenex translation, to some finite fragment. Its accepting-time tree
+and its proof header provide the restriction for that proof.
+Theorem~\ref{blocks} gives the equivalence with provability in $M$.
+Each closed $\Pi^1_1$ sentence has over $\A$ a primitive recursive
+tree of counterexamples: on a branch record the real and numerical
+witness functions for the prenex arithmetic matrix. Least witnesses
+relative to that real for each fixed suffix exist by arithmetic
+comprehension. Finally all axioms of $M$ hold provably in $Z_2$ by
+fixed-height termination.
+\end{proof}
+The equivalence is a criterion for the proposed analysis. Equality
+of order types in Theorem~\ref{blocks} proves none of the four
+equivalent assertions by itself.
+By the independent path constructions in \cite{moves}, one can
+replace a certified rank into a fixed block in these assertions by
+a literal changed matrix move per edge from a fixed seed. The
+conversion from $U_k$ uses at most height $3k+2$.
+
+\begin{theorem}
+For a specified deterministic machine $e$, $M\vdash\Tot(e)$ if and only
+if its tree of native live computations admits a $\PRA$-verified
+primitive recursive edge rank into one fixed $U_k$. As functions on
+the standard natural numbers the total machines with such certificates
+compute exactly the $Z_2$-provably total recursive functions, using
+the earlier conservation theorem with true universal numerical
+premises \cite{conservation}.
+\end{theorem}
+\begin{proof}
+Use the root and words $\langle x\rangle 0^t$ on which the machine
+on $x$ is still live after $t$ transitions. The tree is primitive
+recursive, and $\A$ proves its pathlessness equivalent to $\Tot(e)$.
+Apply Theorem~\ref{blocks}. For the extensional assertion, the
+conservation theorem gives, for every $Z_2$-proved total $e$, a
+true $\pi=\forall v\,R(v)$ with primitive recursive $R$ such that
+$M\vdash\pi\to\Tot(e)$. Construct a machine $e'$ which races the
+given computation against a search for $v$ failing $R$, returning
+zero if the search succeeds first. $M$ proves $\Tot(e')$ by cases on
+$\pi$. On standard inputs $e'$ agrees with $e$. Conversely any
+certified machine is provably total in $M$, hence in $Z_2$. This
+argument gives no certificate for the original index $e$ in the
+forward direction unless $M$ proves its totality.
+\end{proof}
+
+The block order is a new presentation of the ordinal, with an exact
+certificate theorem for $M$. The online arithmetic theorem \cite{online}
+already supplies actual matrix moves at $B_0$. The gap-labelled tree
+rank for $B_1$ in \cite{support} uses a different alphabet. A
+finite-block certificate for this tree still requires a comparison
+with the specified matrix histories or a proof of its pathlessness in
+$M$. The same requirement occurs at each higher comprehension level.
+
+\begin{thebibliography}{9}
+\bibitem{jump} \emph{Primitive recursive ranks from pathlessness
+implications in arithmetical comprehension}, accompanying paper,
+Theorem 1.1.
+\bibitem{support} \emph{Finite-support ranks for the first impredicative
+reflection tree}, accompanying paper.
+\bibitem{online} \emph{An online Bashicu descent for arithmetic
+comprehension}, accompanying paper.
+\bibitem{moves} \emph{From finite ranks over matrix histories to
+individual Bashicu moves}, accompanying paper, Sections 2--4.
+\bibitem{trees} \emph{The height required to certify a Bashicu reduction},
+companion, Section 2.
+\bibitem{conservation} \emph{Fixed Bashicu seeds and the consequences
+of full comprehension}, companion, Theorem 2.1.
+\bibitem{seeds} \emph{Parent forests for Bashicu expansion},
+companion, fixed-height pathlessness corollary.
+\bibitem{epsilon} \emph{Successive epsilon numbers above the
+two-row segment of the Bashicu matrix system}, companion manuscript.
+\bibitem{goucher} A. P. Goucher, \emph{The proof-theoretic ordinal
+of second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{pinned source revision}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,263 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\WF}{\mathsf{WF}}
+\title[The ordinal needed to choose a seed]{The ordinal needed to choose a Bashicu seed}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Given a primitive recursive tree of rank below the order type of
+the Bashicu matrix system, choose any finite seed whose expansion
+tree has at least that rank. We prove that the least length of a
+recursive well-order along which one arithmetical transfinite
+recursion suffices to compute such choices is exactly the ordinary
+proof ordinal of full second-order arithmetic. At that length one
+can also choose a changed digit for every edge of the input tree.
+At any shorter length, even choosing an arbitrarily generous
+opening height is impossible on the entire promised domain.
+The input is a tree index. The proof uses Goucher's order-type
+equality, and makes no use of a finite-fragment lower bound.
+\end{abstract}
+\maketitle
+
+\section{The selection problem}
+Let $T=Z_2$ in the usual two-sorted proof calculus and let
+$\alpha=|T|_{\Pi^1_1}$ be its ordinary proof-theoretic ordinal.
+Use normalized generated Bashicu matrices ordered by nonempty
+finite changed reachability. The strict order agrees with their
+lexicographic comparison. For a generated $A$, let $\rho(A)$
+be its position in this order. It is the rank of the tree $C_A$
+of finite changed-digit runs from $A$, with the empty run as root.
+Indeed the height rank is unchanged on taking the transitive closure
+of the child relation, and below any matrix the reachable matrices
+are exactly its predecessors. Denote by $s_h=(0^h,1^h)$ the
+two-column seed of height $h\ge1$. Every generated matrix is at
+or below a seed, and every seed is strictly below a taller one.
+We use the equality of the type of this generated order with
+$\alpha$ \cite{hunter,goucher}. For the equivalence of the ordinary
+primitive recursive and externally recursive presentation conventions
+see \cite{conventions,walsh}.
+
+Fix ordinary expression codes for primitive recursive rooted trees
+$D_e$ on finite sequences of natural numbers. The root has rank
+zero when there is no child. The domain of the problem consists
+of the indices $e$ for which $D_e$ is well-founded of rank
+strictly less than $\alpha$. A correct output is any $h\ge1$ with
+$\operatorname{rk}(D_e)\le\rho(s_h)$. There is no minimality
+requirement. A selector must halt on this domain and may be
+undefined elsewhere. A stronger output includes a strategy which
+answers every legal edge of $D_e$ by one actual changed expansion
+from the current matrix, starting with the selected seed.
+
+Here is the comparison of computational resources. Take a recursive
+presentation $L$ of a well-order. One arithmetical recursion on $L$
+produces a real $H$ whose columns satisfy
+\[
+  k\in H_\ell\quad\Longleftrightarrow\quad
+       \vartheta(\ell,k,H{\upharpoonright}L_{<\ell}),
+       \qquad \ell\in L .
+\tag{1}
+\]
+The formula is arithmetical with no real parameters apart from the
+indicated earlier columns. Fixed numerical parameters, recursive
+relations, and an arithmetic output computation from $H$ are
+allowed. Require zero outside the coded domain. Thus the solution
+is unique and exists in the standard universe. The final selection
+algorithm may make ordinary Turing queries to the output. Allowing
+arithmetic output computations is immaterial for the lower proof:
+their defining equations can be included in the arithmetic condition
+specifying the oracle. In particular this convention allows any
+fixed finite number of additional jumps.
+
+\begin{theorem}\label{main}
+The minimum possible order type of $L$ is $\alpha$, for both the
+opening problem and the stronger digit-by-digit problem.
+\end{theorem}
+
+\section{A single recursion giving all responses}
+The generated order has a recursive presentation. Enumerate all
+finite runs from all seeds and skip repetitions, using numerical
+equality after normalization. There are infinitely many distinct
+outputs, so decoding the $i$th distinct output is total recursive.
+For any child its index can be found by waiting for its matrix to
+appear. Lexicographic comparison is decidable. This supplies one
+recursive order $L$ of type $\alpha$, together with effective
+conversion of seeds and their changed children to indices in $L$.
+
+At matrix $A$ use (1) to tabulate over $e$ and $t\in D_e$ the bits
+\[
+ H_A(e,t)\quad\Longleftrightarrow\quad
+ \forall i\,\bigl(ti\in D_e\ \longrightarrow\
+        \exists d\, [ A[d]\ne A\ \wedge\ H_{A[d]}(e,ti)]\bigr).
+\tag{2}
+\]
+Every bit requested on the right is in a strictly earlier column.
+Evaluation of a given primitive recursive expression on finite
+input is a recursive operation uniformly in its code. Hence this
+is an arithmetical recursion. By induction on $A$, (2) holds
+exactly when the subtree at $t$ is well-founded of rank at most
+$\rho(A)$. A true bit supplies true bits for every child and
+excludes an infinite input path. The ordinal comparison then
+follows from the supremum-of-successors formula, which also gives
+the converse: for each input child of smaller rank than $\rho(A)$
+some actual changed child of $A$ has at least its rank.
+
+On a promised input search the seeds for a true root bit; cofinality
+guarantees an answer. For each later edge search the digits for the
+first true child bit. This is a partial recursive procedure relative
+to $H$ and uses no further recursion stage to test whether the
+input met its promise.
+
+Even an arbitrary recursive presentation of
+type $\alpha$ suffices. At its point $\ell$ mark a node when every
+child was marked at some earlier point. Run this recursion on all
+the input trees and on the subtrees of all seed histories. The bit at $\ell$
+recognizes rank at most the position of $\ell$. Search for
+$(\ell,h)$ at which the input root is marked and the seed root
+is unmarked. At the position equal to the input rank some seed
+of strictly greater rank exists. Maintain this strict inequality:
+after an input edge, its child's rank plus one is at most the old
+input rank, which is less than the old clock rank. Some actual clock
+child therefore has rank strictly above the new input rank.
+Search for a digit and a point at which the new input node is marked
+and that clock child is unmarked. This gives all responses without a
+computable isomorphism to the matrix presentation.
+
+\section{Why a shorter recursion cannot choose a height}
+Temporarily allow proofs in $T^\dagger=T+\{\text{all true lightface
+$\Sigma^1_1$ sentences}\}$. Each individual proof uses only one
+finite conjunction of added sentences. This auxiliary theory
+specifies no operations in the selection problem.
+
+\begin{lemma}\label{promise}
+For each primitive recursive tree $D$, its index meets the promise
+if and only if $T^\dagger\vdash\WF(D)$. For every recursive
+well-order $L$ of type less than $\alpha$, $T^\dagger$ proves
+$\mathrm{WO}(L)$.
+\end{lemma}
+\begin{proof}
+For an order of smaller type, choose a $T$-provably well-ordered
+recursive order of larger type. Existence of an order embedding is
+a true analytic sentence. Arithmetic comprehension transfers
+well-foundedness of the target along this embedding. Similarly a tree of rank less than
+$\alpha$ admits an edge-decreasing assignment in such an order,
+again a true analytic witness. Conversely suppose a proof of
+$\WF(D)$ uses a finite true analytic conjunction $\sigma$.
+Take its primitive recursive witness tree $U$.
+The theory $T$ proves the synchronized product $U\times D$
+pathless, since an infinite branch would give both $\sigma$
+and a path through $D$. In $\A$ its root-inclusive
+Kleene--Brouwer order is then well-ordered. Externally a true
+witness gives a path in $U$, so pairing its prefixes with nodes
+of $D$ embeds the latter tree into this product. The provable
+order therefore has type at least $\operatorname{rk}(D)+1$.
+Unused numerical codes can occupy a separate summand in its
+primitive recursive presentation. This is the analytic-premise
+invariance argument in the exact form needed here \cite{walsh}.
+In particular $T^\dagger$ proves $\WF(C_{s_h})$
+separately for each standard $h$.
+\end{proof}
+
+Now suppose an order $L$ of type less than $\alpha$ and a solution
+of (1) provide the oracle of a selector $g$. Write $J(X)$ for the
+arithmetical assertion that $X$ codes the solution and any stipulated
+arithmetical output oracle; a fixed projection gives the actual oracle.
+By Lemma~\ref{promise} the auxiliary theory proves that any two
+solutions coincide: if there are differing columns, arithmetic
+comprehension with both reals forms their set of indices, and its
+least member contradicts the defining equation. The output column
+then agrees too. Existence of a solution is a true analytic premise.
+
+For an ordinary oracle-machine index $a$ construct a primitive
+recursive rooted tree $E_a$. Each candidate header $c$ describes a
+finite halting computation of that machine on input $a$, with
+recorded oracle replies and a proposed output $y\ge1$. The guard is
+\[
+       \exists X\,\bigl(J(X)\ \wedge\
+               c\text{ is a correct transcript relative to }X\bigr).
+\tag{3}
+\]
+This analytic assertion has a uniform primitive recursive witness
+tree $G_{a,c}$; $\A$ proves that having a path is equivalent to (3).
+For clarity write the arithmetic matrix in number prenex form.
+Include functions for its existential number moves, check the first
+finitely many ground instances at each finite stage, and postpone
+a check until the real and witness values it needs are present.
+Every fixed instance is eventually checked. Computational witnesses
+can be supplied with the moves. In $\A$, least-choice functions for
+each fixed arithmetic suffix exist relative to the witness real.
+This gives both directions of the normal form.
+
+Below header $c$ put the synchronized product of $G_{a,c}$ with
+$C_{s_y}$, using pairs of digits. Reject malformed headers.
+The function $f(a)$ giving the primitive recursive expression code
+of $E_a$ is computable. An infinite branch would choose a header,
+produce a correct computation for a solution of (1), and give an
+infinite run from the asserted output seed.
+
+For each fixed $a$, the theory $T^\dagger$ proves $\WF(E_a)$.
+If the actual oracle computation diverges, use the true analytic
+premise asserting existence of a solution with that divergence.
+Uniqueness rules out a path through any header guard. If it halts,
+use the true analytic premise giving a solution with its actual
+output. Determinism and uniqueness force every true guard to have
+that output. For a positive output use the separate theorem
+$\WF(C_{s_y})$ of Lemma~\ref{promise}; a zero output is excluded
+by the header syntax. These are separate proofs in the standard
+cases, not a uniform decision of the halting problem.
+
+Choose an oracle-machine code $e$ for the program which on input $a$
+runs the proposed selector on $f(a)$ with its own oracle.
+Lemma~\ref{promise} now applies to $E_e$, so $g(f(e))$ halts with
+a positive output $y$. Its actual transcript $c$ has a true guard.
+Fix a path in $G_{e,c}$. Pairing its prefixes with nodes of
+$C_{s_y}$ embeds this latter tree edge by edge below the header.
+Consequently
+\[
+         \operatorname{rk}(E_e)\ \ge\ \rho(s_y)+1 .
+\]
+This contradicts the meaning of the selected height $y$.
+There is no appeal here to a recursion theorem for primitive
+recursive expression codes. The index applied to itself is an
+ordinary oracle-machine index, and $f$ is the effective syntactic
+map from that index to the tree input. This completes the lower
+bound in Theorem~\ref{main}.
+
+\section{Scope}
+The argument applies to a sound recursively axiomatized extension
+$T$ of $\A$ whenever one supplies a recursive presentation of its
+ordinary proof ordinal and computably named cofinal clocks of ranks
+strictly below it, with uniformly recursive expansion histories.
+The strict comparison argument works directly on the input and
+clock trees. Thus the same opening-height result holds for
+$\Pi^1_1$ comprehension with the two-row diagonals, by the pair
+comparison. The three-row version for $\Pi^1_2$ comprehension
+follows if its proposed fixed-diagonal lower bound is established.
+
+The input, output and success test mention only recursive trees,
+finite matrices and their expansion ranks. The height choice alone
+already detects the full order type in the stated measure of
+transfinite recursion. The lower bound concerns algorithms given
+only the index on its promised domain. It leaves open how efficiently
+an algorithm can choose and verify labels when also given a
+formal proof. Likewise the measuring resource in (1) is the length
+of a parameter-free arithmetical recursion; Theorem~\ref{main}
+makes no claim of a least Turing degree among all selectors.
+
+\begin{thebibliography}{9}
+\bibitem{hunter} R. Hunter, \emph{Well-orderedness of the Bashicu
+Matrix System}, \href{https://arxiv.org/abs/2307.04606}{Corollary 2.4
+and Theorem 2.7}.
+\bibitem{goucher} A. P. Goucher, \emph{The proof-theoretic ordinal
+of full second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean}{revision fd800ec, Equality.lean}.
+\bibitem{conventions} hzy, \emph{Finite-row Bashicu matrix bounds},
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/PROOF.md}{section on presentation conventions}.
+\bibitem{walsh} J. Walsh, \emph{Characterizations of ordinal analysis},
+\href{https://arxiv.org/abs/2209.09765}{Proposition 2.1}.
+\end{thebibliography}
+\end{document}

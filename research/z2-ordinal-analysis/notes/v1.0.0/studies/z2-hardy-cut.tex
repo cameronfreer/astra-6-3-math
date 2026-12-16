@@ -1,0 +1,650 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ot}{otp}
+\DeclareMathOperator{\KB}{KB}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\ind}{\text{-}\mathsf{IND}}
+\newcommand{\AC}{\text{-}\mathsf{AC}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bh}{\mathbf h}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf s}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hit}{\mathsf{Hit}}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\Gen}{\mathcal G}
+\newcommand{\Ord}{\mathcal D}
+\newcommand{\cov}{\sqsubseteq}
+\newcommand{\fF}{\mathcal F}
+\newcommand{\M}{\mathsf M}
+\newcommand{\R}{\mathsf R}
+\newcommand{\D}{\mathsf D}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\zz}{\mathbf 0}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\el}{\operatorname{Elem}}
+\title[A Hardy hierarchy for full second-order arithmetic]{A Cantorian system of fundamental sequences and\\
+a Hardy hierarchy for full second-order arithmetic}
+\author{}\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+We construct primitive recursive fundamental sequences for the
+stream orders, extend them to Cantor normal forms with epsilon
+constants, and verify the Bachmann property and norm regularity.
+The resulting system has the ordinary ordinal of full second-order
+arithmetic. Truncating a three-entry address gives terms for the
+projective comprehension and induction ordinals. Below each such
+term the Hardy functions give an exact characterization of the
+provably total recursive functions by elementary postprocessing.
+The Hardy function at the term itself eventually dominates every
+function of the fragment. The argument uses the calibration of
+the stream trees in the companion papers. We also give a
+deterministic implementation of the tree test by copying finite
+vectors and cancelling equal pairs.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Use $T_n=\Pi^1_n\CA$ for $n\ge1$ and $T_{n,m}=T_n+\Sigma^1_m\ind$
+for $m\ge n$, with parameters, prenex schemes and set induction.
+Write $T_{n,\omega}$ for $T_n$ with unrestricted number induction.
+Let $\lambda_{n,m}=|T_{n,m}|_{\Pi^1_1}$ and
+$\Lambda=|\Z|_{\Pi^1_1}$, taking suprema over recursive orders
+provably well-ordered. We start at one so that all these theories
+prove the well-ordering principle for the epsilon function.
+
+Use the ordinary Hardy recursion
+\[
+ H_0(u)=u,\qquad H_{\alpha+1}(u)=H_\alpha(u+1),\qquad
+ H_\lambda(u)=H_{\lambda[u]}(u)\quad(\lambda\text{ a limit}).
+\]
+We use the definitions of a regular Bachmann system and of a
+Cantorian system in \cite[Definitions 5.1--5.2]{fw}. The hypotheses
+of those definitions are verified below. In particular the
+coefficient at a finite power of $\omega$ is indexed starting at
+zero.
+
+\begin{theorem}\label{main}
+There is a primitive recursive Cantorian regular Bachmann system
+$\E$ of type $\Lambda$. In the system put
+\[
+    a_{n,m}=\eps_{\langle n-1,m-n\rangle},\qquad
+    a_{n,\omega}=\eps_{\langle n-1\rangle}.
+\]
+The subscripts are addresses in the base order, not ordinals
+written in decimal. These terms have values $\lambda_{n,m}$ and
+$\lambda_{n,\omega}$, respectively. Their fundamental sequences are
+\begin{align*}
+  a_{n,m}[j]&=\eps_{\langle n-1,m-n,j\rangle},\\
+  a_{n,\omega}[j]&=a_{n,n+j}.
+\end{align*}
+Adjoin a single external endpoint $a_*=\eps_{\langle\rangle}$
+of value $\Lambda$ with $a_*[j]=a_{j+1,\omega}$.
+For each pair $(T,a)$ among $(T_{n,m},a_{n,m})$ including the
+limit and $(\Z,a_*)$,
+\begin{equation}\label{pt}
+ \PT(T)=
+ \{\,u\mapsto g(u,H_\alpha(u)):\ \alpha<a,\quad
+                               g\text{ elementary recursive}\,\}.
+\end{equation}
+Each function on the left is strictly bounded pointwise by a
+single $H_\alpha$ with $\alpha<a$. The recursive function $H_a$
+eventually strictly dominates all of them and has no totality
+proof in $T$. For finite $m$ its totality is provable in
+$T_{n,m+1}$, and at $m=\omega$ in $T_{n+1}$.
+\end{theorem}
+
+In particular a fragment boundary here is the limit of a specified
+sequence of terms for its own blocks. The passage from the ordinal
+calculation to \eqref{pt} uses a bound on the norms of individual
+computation prefixes. An order isomorphism with no control of norms
+would not give that argument.
+
+\section{The starting trees and the dependencies}\label{input}
+
+For $n\ge1$, $d,j\ge0$ take the stream tree of
+\cite[Section 2]{slopes} at $G_{n,n+d}$ and round $j+1$.
+Allow all words of length below two, a harmless finite-level
+enlargement. Denote this tree by $P_{n,d,j}$. Recall its
+construction. Use $n$ one-vertex graphs with loops $(1,0),(0,1)$
+and $d$ with loops $(1,0),(1,1)$. They request respectively all
+coordinates and the coordinates through a given bound. Each word
+is a unary numerical input. For the fixed round, expand the list
+of unary expressions, zero selections, replies and guarded copies
+in \cite[Section 2, equations (1)--(4)]{slopes}. Test equality of
+readings at equal arguments, selection of a zero with a nonzero
+predecessor when applicable, and optimality against the available
+challengers. At level zero the test reads two adjacent entries.
+All calculated values, including addresses, must be below the
+length of the word. A word of length at least two belongs if the
+list admits no filling. Section~\ref{parity} gives an alternative
+rule for the same membership test.
+
+We use the following results of the earlier construction. They
+are dependencies of this paper.
+\begin{enumerate}
+\item Each fixed tree is provably pathless in $T_{n,n+d}$.
+The sum of their Kleene--Brouwer orders over $j$ has type
+$\lambda_{n,n+d}$. The next induction theory proves simultaneous
+pathlessness over $j$, and $T_{n+1}$ proves it over $d,j$ for
+fixed $n$ \cite[Theorems 1.1 and 5.1 and their proofs]{slopes}.
+Admitting the two short levels preserves pathlessness uniformly.
+The lower bound is preserved by inclusion and the same upper
+bound applies.
+\item Given any counter program provably total in $T_{n,n+d}$,
+one fixed $j$ contains all the live computation words for every
+input $u$. At position $i$ the digit is bounded by $u+i+c$ for
+a program constant $c$. Indeed encode a configuration by a zero
+marker followed by the state and registers increased by one.
+Each violation of initial state, spacing, liveness or a unit
+transition is a finite two-arrow pattern. The theory proves that
+every total sequence has a violation. The finite containment
+argument \cite[Corollary 4.2]{slopes} and the frame construction
+\cite[Section 4]{arrows} give the claim. The unit bound follows
+because each register increases by at most one per step. A fixed
+counter simulation of a Turing machine is verified in arithmetic.
+\item The finite ordinals increase strictly with $m$ and their
+supremum $\lambda_{n,\omega}$ is strictly below
+$\lambda_{n+1,n+1}$ \cite[Sections 5--6]{bits}.
+The first induction step uses choice conservation after adding
+induction. The uniform limit step uses a coded $\beta$-model.
+Neither step is inferred from separate proofs for standard blocks.
+\end{enumerate}
+The union over $m$ gives unrestricted induction, and the union
+over $n$ gives $\Z$, by representing quantified numbers by functions
+read at zero before prenexing. Every proof uses only finitely many
+instances.
+
+\section{Copying vectors and cancelling pairs}\label{parity}
+
+Here is a deterministic implementation. It is useful to separate
+the rule used to compute a term from the argument explaining why
+it works. At word length $l\ge2$ use one axis for each numerical
+wire in the expanded list, including the input and output of each
+selection occurrence. Keep literal labels. The wires and tests can
+be drawn before any values are known because both sides of every
+test are evaluated. For two occurrences with the same selection
+label impose the local condition that equal input values have equal
+output values. A determination of an ordinary numerical output
+from its inputs is one local constraint. A result outside $[0,l)$
+is disallowed. The input gate reads the given word. Treat the
+Boolean tests in the same way. Splitting them into gates of fan-in
+two is permitted since $0,1<l$. In particular a copy uses a binary
+reachability gate on the cost and coordinate, followed by a bit
+gate. Thus each local constraint concerns at most four axes,
+including the four in the agreement condition.
+
+A board is a finite set of vectors in $[0,l)^q$ for $q$ axes.
+Add boards by symmetric difference and multiply by the rule
+\[
+      U\star V=\mathop{\triangle}_{a\in U,\ b\in V}\{a\vee b\},
+                \qquad (a\vee b)_i=\max(a_i,b_i).
+\]
+The identity is the singleton zero vector. Write $e_i(t)$ for
+the singleton with entry $t$ on axis $i$ and zero elsewhere,
+taking $e_i(l)$ to be the empty board. Put
+$J_i(t)=e_i(t)\triangle e_i(t+1)$.
+For a constraint on the distinct axes $I$ form
+\[
+                  Q=\mathop{\triangle}_{z\text{ allowed locally}}
+                              \ \mathop{\star}_{i\in I} J_i(z_i).
+\]
+Start with the identity. For each constraint copy the current board
+once for each vector of $Q$, raise coordinates to the indicated
+minima, and cancel equal copies in pairs. Admit the word just when
+the result is empty. The construction of an individual $Q$ scans
+at most $l^4$ local tuples. No step calls a solver or iterates over
+joint assignments to all blank readings. Intermediate boards may
+still have up to $l^q$ vectors.
+
+\begin{lemma}\label{xor}
+The copy rule gives exactly $P_{n,d,j}$, independently of the
+order of local constraints.
+\end{lemma}
+\begin{proof}
+At a vector $v$ evaluate a board by the parity of its members
+coordinatewise below or equal to $v$. Symmetric difference becomes
+addition modulo two, and the maximum rule becomes multiplication
+since $a\vee b\le v$ exactly when $a,b\le v$. Thus $J_i(t)$
+tests equality to $t$, and the disjoint local alternatives test the
+constraint. A nonempty board is detected at any minimal member,
+where its value is one. Consequently the product is empty exactly
+when no joint filling works. Evaluation is injective by applying
+the detection argument to a symmetric difference. This proves order
+independence as well.
+\end{proof}
+
+For instance at $l=3$ the condition $x=y$ gives the sum of
+$J_x(t)\star J_y(t)$ for $t=0,1,2$. Multiplication by $J_x(1)$
+retains only $J_x(1)\star J_y(1)$. A further multiplication by
+$J_y(0)$ empties the board. This is a change of basis in a finite
+Boolean algebra. Its interest for the present purpose is the fixed
+copy rule, without a claim of a smaller worst-case running time.
+
+\section{A regular system on addresses}\label{base}
+
+Use all finite addresses of the form
+\[
+       \langle n-1,d,j\rangle^\frown\sigma,\qquad
+              \sigma\in P_{n,d,j},
+\]
+together with their nonempty prefixes. Compare by proper extensions
+first, and by increasing digit at the first difference. Call the
+order $\B$. We sometimes allow the empty address as a last point.
+Use the norm
+\[
+               N(s)=1+\max(\{|s|\}\cup\{s_i:i<|s|\}).
+\]
+
+\begin{lemma}\label{children}
+Each address either has no children or has every child with digit
+at least $l+1$, where $l$ is the length of its block word.
+Before the block begins all children occur. The leaf test and
+the $u$-th available child, starting with number zero, are
+primitive recursive.
+\end{lemma}
+\begin{proof}
+At length $l+1\ge2$ a filling on a new digit at least $l+1$
+cannot read that digit, because its value would exceed the allowed
+range. Replacing the digit by any other then leaves this same
+filling valid. Thus if a large child is absent all children are
+absent. If one large child occurs they all do. At the shorter
+lengths this holds by convention. One test suffices and a scan
+through $l+1+u$ finds the child in the nonleaf case.
+\end{proof}
+
+At a nonleaf $s$ put $s[u]$ equal to the $u$-th available child.
+At a leaf find the rightmost place with an available smaller
+sibling, take the greatest such sibling and discard the remaining
+suffix. This is the immediate predecessor, since a sibling is
+greatest in its own subtree. If no such place exists the leaf is
+least and stays fixed. These are primitive recursive instructions,
+even though finding the least leaf from the root by iteration is
+a different problem.
+
+\begin{lemma}\label{address}
+The address system is regular. For every $u\ge0$ it satisfies
+\[
+   s[u]<t<s\ \Longrightarrow\ s[u]\le t[1],\qquad
+   t<s\ \Longrightarrow\ t\le s[N(t)].
+\]
+\end{lemma}
+\begin{proof}
+The children are strictly increasing and cofinal below a nonleaf.
+Any intervening address is in a later child's subtree. Its own
+child stays there, and its immediate predecessor, if applicable,
+cannot be below the selected child. This proves the first claim.
+An earlier address outside the subtree is below every child.
+Inside it, the next digit is at most $N(t)$ and the index among
+available children is no greater than that digit. The second
+claim follows. For leaves both assertions use the predecessor
+rule. The norm has finite sublevels.
+\end{proof}
+
+The position of $\langle n-1,d\rangle$ is $\lambda_{n,n+d}$,
+and that of $\langle n-1\rangle$ is $\lambda_{n,\omega}$.
+Indeed a theory ordinal is additively indecomposable by closure
+under finite sums of certified orders and adjoining one last
+point. Each new strictly larger block sum absorbs all preceding
+terms. At the limit take the supremum. The same argument gives
+$\ot\B=\Lambda$. Every fixed segment strictly short of a displayed
+cut is provably well-ordered in its theory. It is bounded by
+finitely many earlier complete rows, earlier complete induction
+levels in the current row, and finitely many individual blocks
+in the current level. Use the uniform assertions in
+Section~\ref{input} for the complete sums. The entire segment below
+each cut is provably well-ordered in the indicated next theory.
+
+\section{The Cantor extension}\label{cantor}
+
+Take zero, constants $\eps_s$ for addresses $s\in\B$, and nonempty
+Cantor lists $\omega^{\alpha_1}+\cdots+\omega^{\alpha_h}$ with
+nonincreasing exponents. Suppress a singleton power of an epsilon
+constant by writing the constant itself. When reading a sum an
+epsilon summand has itself as exponent. Compare constants by their
+addresses and lists lexicographically by their exponents, treating
+a constant against a list as a single power with that constant as
+exponent. Comparison terminates since a genuine list is shortened
+to a strict subterm at each recursive comparison. These are the
+usual terms below $\eps_{\ot\B}$. In particular every ordinal in
+that interval has a term by Cantor decomposition stopping at fixed
+points. The empty address, when used, gives only the external
+endpoint.
+
+Put $|\!|0|\!|=0$, $|\!|\eps_s|\!|=1+N(s)$ and, for a genuine list,
+\[
+              \|\alpha\|=\sum_{i=1}^h (1+\|\alpha_i\|).
+\]
+This norm has finite sublevels. Write $W_0(z)=z$ and
+$W_{j+1}(z)=\omega^{W_j(z)}$. Use the following rules.
+\begin{enumerate}
+\item Zero stays fixed. A successor loses its final one. For a
+genuine sum with more than one summand leave the prefix fixed and
+apply the rule to its final summand.
+\item For a single power other than an epsilon constant use
+\[
+ (\omega^{\gamma+1})[u]=\omega^\gamma c_\gamma(u),\qquad
+ c_\gamma(u)=
+ \begin{cases}u&\gamma<\omega,\\ u+1&\gamma\ge\omega,\end{cases}
+ \qquad
+ (\omega^\delta)[u]=\omega^{\delta[u]}
+             \quad(\delta\text{ a nonzero limit}).
+\]
+\item If the address $s$ is a limit, set
+$\eps_s[u]=\eps_{s[u]}$. If $s$ is least put $\eps_s[u]=W_u(1)$.
+If $s$ has predecessor $t$ put
+$\eps_s[u]=W_u(\eps_t+1)$.
+\end{enumerate}
+These operations are primitive recursive by structural recursion
+and finite iteration. At a limit they strictly increase to the
+specified term, by continuity of exponentiation and the epsilon
+function and the definition of the next fixed point. No recognition
+of the order type of a subtree is needed.
+
+The extra copy at an infinite exponent predecessor is important.
+If $e$ is an epsilon constant and one used coefficient $u$ at
+$\omega^{e+1}$, then $(\omega^{e+1})[1]=e$. With the displayed
+tower rule at the next epsilon constant $E$ this would give
+\[
+        E[1]=\omega^{e+1}<\eta=\omega^{\omega^{e+1}}<E,\qquad
+        \eta[1]=\omega^e=e<E[1].
+\]
+It would violate the Bachmann property. The finite coefficient
+rule is kept unchanged.
+
+\begin{lemma}\label{regular}
+If $\beta<\lambda$ then $\beta\le\lambda[\|\beta\|]$.
+\end{lemma}
+\begin{proof}
+Induct on $\lambda$. The successor case is immediate. In a sum
+with a fixed prefix, a smaller term above that prefix has the
+same prefix followed by a smaller tail, of norm at most the
+original norm. Use induction on the last summand and monotonicity
+of its approximations. Below a single power $\omega^{\gamma+1}$
+the number of initial copies of $\omega^\gamma$ is at most
+$\|\beta\|$, and strictly smaller if a nonempty tail remains.
+
+For $\omega^\delta$ with $\delta$ a limit and the power genuine,
+let $\xi$ be the leading exponent of nonzero $\beta$.
+Then $\xi\le\delta[\|\xi\|]$. For a genuine list
+$\|\beta\|>\|\xi\|$, giving the required strict inequality between
+the exponents at the larger argument. If $\beta$ is an epsilon
+constant then $\beta=\omega^\xi$ and a weak inequality suffices.
+
+At $\eps_s$ for limit $s$, every constant in $\beta$ has address
+$t<s$. Then $t\le s[N(t)]<s[\|\beta\|]$. Finite Cantor
+formation below an epsilon constant stays below it. At a least
+or successor address let $e$ be zero or the preceding epsilon
+constant respectively. Every constant in $\beta$ is at most $e$.
+Induction on the term for $\beta$ gives
+$\beta<W_{\|\beta\|}(e+1)$: a genuine list has all exponents
+strictly below the preceding tower bound, so its finite sum is
+below the next power. The zero and constant cases start the induction.
+\end{proof}
+
+\begin{lemma}\label{cross}
+For $u\ge1$, if $\lambda[u]<\eps_t<\lambda$ then $t$ is not
+least and $\lambda[u]\le\eps_{t[1]}$.
+\end{lemma}
+\begin{proof}
+Induct on $\lambda$. A sum of at least two summands exceeding
+$\eps_t$ retains an initial summand at least $\eps_t$, since
+finite formation below $\eps_t$ stays below it. A power with a
+successor exponent above $\eps_t$ has predecessor exponent at
+least $\eps_t$, and retains at least one copy. At a genuine power
+with limit exponent $\delta$ the inequalities imply
+$\delta[u]<\eps_t<\delta$. Apply induction and use
+$\omega^{\eps_{t[1]}}=\eps_{t[1]}$. A least or successor epsilon
+approximation cannot cross an earlier epsilon constant. At a
+limit address use Lemma~\ref{address} on the addresses.
+\end{proof}
+
+\begin{lemma}\label{tower}
+Let $E$ be the first epsilon constant or one at a successor address,
+and $e$ zero or the previous constant respectively. For $j\ge0$,
+\[
+          W_j(e+1)<\eta<E\quad\Longrightarrow\quad
+                        W_j(e+1)\le\eta[1].
+\]
+\end{lemma}
+\begin{proof}
+For $j=0$ the successor case is immediate. A genuine sum greater
+than $e+1$ with prefix greater than $e$ retains at least $e+1$.
+If its prefix is $e$ the final summand is greater than one and
+retains at least one at index one. For a single power
+$\eta=\omega^\xi>e+1$, we have $\xi>e$. If $\xi=\gamma+1$,
+then $\gamma\ge e$. At $\gamma=e>0$ the extra copy gives
+$e\cdot2\ge e+1$, and at $\gamma=e=0$ the coefficient is one.
+For $\gamma>e$ the conclusion follows already from one copy.
+If $\xi$ is a limit then $\xi>e+1$ and the same argument by
+induction on $\eta$ gives $\xi[1]\ge e+1$. There is no epsilon
+constant strictly between $e$ and $E$.
+
+For the induction step write $z=W_j(e+1)$. A genuine sum above
+$\omega^z$ retains its leading summand at least $\omega^z$.
+For a single power $\omega^\xi$ we have $z<\xi<E$.
+A successor exponent retains a copy with exponent at least $z$.
+For a limit exponent apply the assertion at $j$ to $\xi$.
+\end{proof}
+
+\begin{theorem}\label{bach}
+The system is Cantorian and regular, with
+\[
+  \lambda[u]<\eta<\lambda,\quad u\ge1
+           \quad\Longrightarrow\quad \lambda[u]\le\eta[1].
+\]
+\end{theorem}
+\begin{proof}
+Induct on $\lambda$. Successors leave no interval. For a sum,
+remove the common fixed prefix and apply induction. At a single
+power with successor exponent, the approximation is a whole
+number of copies of the preceding power. A larger intermediate
+term retains at least those copies when its last summand changes.
+
+At a genuine power with limit exponent $\delta$, an intermediate
+epsilon constant is handled by Lemma~\ref{cross}. A sum with
+several summands retains its first one, at least
+$\omega^{\delta[u]}$. A genuine single power $\omega^\xi$ has
+$\delta[u]<\xi<\delta$. For a successor exponent one copy at the
+predecessor suffices. For a limit exponent use induction on
+$\delta$.
+
+At a least or successor epsilon address apply Lemma~\ref{tower}.
+At a limit epsilon address write $z=\eps_{s[u]}$. For
+$z<\eta<\eps_s$ prove $\eta[1]\ge z$ by induction on $\eta$.
+For an epsilon constant use the address property. A sum retains
+its first summand at least $z$. A genuine power must have exponent
+greater than $z$ since $z$ is fixed. A successor exponent retains
+at least one copy at exponent at least $z$, and a limit exponent
+uses the inner induction. This proves the Bachmann condition.
+
+Regularity is Lemma~\ref{regular}. In a sum in Cantor normal form
+with positive last part the rules act on the last part. They give
+$(\omega^{m+1})[u]=\omega^m u$ for finite $m$. For a nonempty
+Cantor list let $q$ be the maximum of its length and all exponent
+norms. Its norm lies between $q$ and $(q+1)^2$, including the
+suppressed singleton at a fixed point. Also
+$\|\omega^m\|=m+1$ for finite $m$. These verify the remaining
+Cantorian conditions of \cite[Definition 5.2]{fw}.
+\end{proof}
+
+\section{Values and internal well-ordering}
+
+For any theory $T$ used here, $T$ proves that a coded well-order
+$X$ yields a well-order of the Cantor terms with epsilon constants
+indexed by $X$. We use the epsilon well-ordering principle of
+Marcone and Montalb\'an \cite[Sections 1--3]{mm}, already available
+in $\mathsf{ACA}_0^+$, which is contained in $T_1$. The presentation
+above is the usual one with the trivial identification of a
+singleton fixed power. Writing an epsilon summand as a power with
+the constant as exponent, or suppressing this occurrence, gives
+the arithmetic comparison translation.
+
+Consequently if $\theta=|T|_{\Pi^1_1}$, then $\eps_\theta=\theta$.
+Indeed for cofinally many $\xi<\theta$ the theory certifies an
+order of type $\xi$ and hence of type $\eps_\xi$. Take suprema,
+using continuity and $\xi\le\eps_\xi$. Apply this first at each
+of the address cuts in Section~\ref{base}, then at $\Lambda$.
+It gives the claimed values and type. The displayed fundamental
+sequences of Theorem~\ref{main} follow since every digit at the
+header positions is available.
+
+For $\alpha<a$ choose an address strictly before the cut but
+beyond every constant of $\alpha$, which is possible since the
+cut has limit address. Its bounded initial order, including that
+address, is provably well-ordered in the fragment by
+Section~\ref{base}. The epsilon principle therefore certifies a
+term order containing $\alpha$ and its entire preceding segment.
+In the indicated next theory the same argument works for the
+whole address segment below the cut, after adding the cut itself.
+This proves totality of the corresponding Hardy evaluations:
+the step rules are primitive recursive and an infinite nonterminal
+execution would give a descending sequence. The local comparisons
+needed for decrease follow arithmetically from the term rules.
+
+\section{Hardy descent and provable totality}\label{hardy}
+
+A Hardy evaluation is a walk on pairs $(\alpha,u)$. At a successor
+it goes to the predecessor and increases $u$ by one. At a limit
+it takes the indicated approximation and leaves $u$ unchanged.
+At zero it returns $u$.
+
+\begin{lemma}\label{barrier}
+Suppose a terminating evaluation starts at $(\beta,u)$.
+If $\gamma<\beta$ and $\|\gamma\|\le u$, it visits $(\gamma,v)$
+for some $v\ge u$. More generally, let
+$\beta_0=\beta,\ldots,\beta_l$ satisfy
+\[
+       \beta_{i+1}+1<\beta_i,\qquad
+       \|\beta_{i+1}+1\|\le u+i\quad (i<l).
+\]
+Then the evaluation visits $\beta_i$ with argument at least $u+i$
+for each $i$, and $H_\beta(u)\ge u+l$.
+\end{lemma}
+\begin{proof}
+As long as the current ordinal $\xi$ is above $\gamma$, regularity
+and monotonicity in the approximation index give
+$\xi[v]\ge\xi[\|\gamma\|]\ge\gamma$. This includes successor
+steps. Since the walk terminates, it must hit $\gamma$.
+For the second assertion apply the first to $\beta_{i+1}+1$
+and take its successor step. The argument increases there.
+\end{proof}
+
+This lemma only uses the norm bound and the local step inequalities.
+In particular it does not assume that a path selected by a program
+is the path chosen by the fundamental sequences.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The only assertions left concern functions. Fix $T,a$ and a
+provably total counter program. By finiteness of proofs use one
+finite level available in $T$. Let $s$ be its three-entry block
+address from Section~\ref{input}. Write $w$ for the live computation
+word at input $u$, and for its prefixes put
+\[
+        \beta_i=\eps_{s^\frown(w\upharpoonright i)}
+                        \qquad (0\le i\le |w|).
+\]
+All these terms are below $a$. Proper extension gives strict
+descent, and the larger ordinal in each pair is a limit, giving
+the strict successor gap of Lemma~\ref{barrier}. The address has
+length $3+i$, and each entry in its suffix at position $h$ is
+at most $u+h+c$. The maximum in the address norm therefore gives
+a fixed constant $C$ such that
+\[
+                \|\beta_{i+1}+1\|\le u+C+i
+                        \qquad(i<|w|).
+\]
+The use of a maximum rather than a sum of the digits is essential
+for this estimate. Increase $C$ to at least one. We obtain
+\[
+       H_{\eps_s+C}(u)=H_{\eps_s}(u+C)\ \ge\ u+C+|w|.
+\]
+There is at least one digit per live step. With a designated output
+register initially at most $u$ and unit increments, this strictly
+bounds the result as well. The finite shift stays below $a$.
+A simulation for the indicated number of steps is elementary:
+a fixed number of registers stay below $u$ plus the step bound
+and a fixed constant, so the entire trace has an elementary code
+bound. This proves the forward inclusion of \eqref{pt} and the
+pointwise assertion. In the opposite direction each fixed
+$H_\alpha$ below the cut is provably total by the preceding
+section, and the theory is closed under elementary postprocessing.
+
+For eventual domination apply the pointwise assertion to
+$u\mapsto\max_{i\le u} f(i)$, which is provably total if $f$ is.
+Let $H_\alpha$ strictly bound this maximum. For $u\ge\|\alpha\|$
+the walk from $(a,u)$ reaches $(\alpha,v)$ with $v\ge u$ by
+Lemma~\ref{barrier}. Thus
+\[
+              H_a(u)=H_\alpha(v)>\max_{i\le v}f(i)\ge f(u).
+\]
+No independent monotonicity theorem for Hardy functions is needed.
+Totality of $H_a$ in $T$ would now contradict strict domination
+applied to that very function. The external endpoint uses the
+empty address in the same argument. This finishes the proof.
+\end{proof}
+
+\section{Scope of the result}
+
+The verification of the Cantorian conditions is a statement about
+the operations on terms. The value of each address cut and the
+particular norm control on live computations use the earlier
+stream analysis. In particular the regularity axioms alone cannot
+identify an ordinal. The address argument works for other trees
+with the same branching condition. The epsilon extension is also
+general. Their combination here gives explicit fundamental
+sequences and the two directions of \eqref{pt}.
+
+The parity rule removes explicit enumeration of whole assignments
+from the algorithm. Its correctness is an algebraic representation
+of finite feasibility. It is therefore insufficient by itself to
+show that the generating expressions have the same intrinsic
+ordinal structure as native Bashicu matrices. Neither an equivalence
+to those expansions nor a new formalized consistency reduction in
+primitive recursive arithmetic is asserted.
+
+The file \texttt{HardyBarrier.lean} proves the trace assertions of
+Lemma~\ref{barrier} for abstract rules with the local regularity
+inequality. It does not assume a monotonicity theorem or a
+well-ordering of the abstract type. Termination is supplied as a
+finite trace. The file \texttt{ParityCopies.lean} checks the product
+evaluation, cancellation, detection at a specified minimal member
+and the maximum law. The ordinal calculations, the Cantorian
+conditions for the specific system and the earlier calibration
+remain paper arguments.
+
+\begin{thebibliography}{9}
+\bibitem{fw} D.~Fern\'andez-Duque and A.~Weiermann,
+\href{https://doi.org/10.1016/j.apal.2024.103455}{Fundamental
+sequences and fast-growing hierarchies for the Bachmann--Howard
+ordinal}, \emph{Ann. Pure Appl. Logic} \textbf{175} (2024), 103455.
+\bibitem{mm} A.~Marcone and A.~Montalb\'an,
+\href{https://arxiv.org/abs/0910.5442}{The Veblen functions for
+computability theorists}, arXiv:0910.5442.
+\bibitem{bits} \emph{Collecting bits in finite relations and the
+ordinals of induction and comprehension}, companion manuscript.
+\bibitem{arrows} \emph{Two arrows and projective comprehension},
+companion manuscript.
+\bibitem{slopes} \emph{Slopes of finite walks and the ordinals of
+comprehension}, companion manuscript.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,569 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\R}{\mathsf{RCA}_0}
+\newcommand{\A}{\mathsf{ACA}_0}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\WO}{WO}
+\DeclareMathOperator{\KB}{KB}
+\DeclareMathOperator{\otp}{otp}
+\title{Ordinal ranks of colored interval copies}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Consider a finite ordered graph with colored forward edges. A move at
+an edge into the last vertex copies an interval and joins the copies
+by one rectangle of edges for each lower color. We show that the
+two-vertex complete graph in one more color has exactly the rank of
+the tree of all starting graphs in the preceding colors. Adjoining a
+vertex joined to every other vertex in the least color exponentiates
+the rank to base $\omega$. At one color the rank of the tree of all
+starts is $\varepsilon_0$. Over recursive comprehension its
+termination is equivalent to the well-ordering of hereditary Cantor
+normal forms. A uniform construction with a new least color gives
+$\Theta_{h+1}\ge\varepsilon_{\Theta_h}$ for the ranks of the trees
+of all starts, for $h\ge1$. In all finite colors the Kleene--Brouwer sum presents
+the ordinary proof-theoretic ordinal of full second-order arithmetic,
+using the two indicated directions of the Bashicu comparison. A
+Boolean oracle computation separates every pair of adjacent colors.
+\end{abstract}
+\maketitle
+
+\section{The rule}
+Fix $h\ge0$. A graph has vertices $0,\ldots,b$ in this order and
+arbitrary subsets $R_k\subseteq\{(x,y):x<y\}$ for $0\le k<h$.
+The empty graph is allowed. It has no moves. From a nonempty graph one
+may delete its last vertex. Alternatively choose $aR_rb$ and a number
+$v\ge0$. Keep $G=[0,a)$, replace the remaining columns by $v+1$
+ordered copies of $U=[a,b)$, and discard $b$. Write $x_i$ for the
+copy of $x$ in block $i$. Keep the induced relations in $G$ and each
+$U_i$. Put $gR'_ky_i$ exactly when $gR_ky$ for $g\in G$. Between
+distinct blocks $i<j$ put
+\[
+ x_iR'_ky_j\quad\Longleftrightarrow\quad
+ k<r,\quad xR_kb,\quad (y=a\ \text{or}\ aR_ky).
+ \tag{1}
+\]
+These are all the edges. Thus a single column mask times a single row
+mask specifies each off-diagonal block, over the Boolean semiring.
+Even when a pair of vertices is joined in several colors, the player
+may choose any one of them as pivot.
+
+Let $G_h$ be the tree with an empty root, one opening digit per graph
+in a fixed primitive recursive canonical encoding, and one digit for
+each subsequent legal move. Use a separate digit for deletion.
+Distinct digits may lead to the same graph. Code the copy action by
+the triple $(a,r,v)$, independently of the current width. Fix natural
+sibling order and extension before prefix in $\KB(G_h)$. All finite
+replay and comparison operations are primitive recursive. In
+particular an edge of this tree requires no derivation of a graph
+judgment. When the tree is well founded, let $r_h(D)$ be the rank
+after the opening graph $D$, and write
+$\Theta_h=\sup_D(r_h(D)+1)$ for the rank at the empty root.
+
+\section{Comparison with the Bashicu expansion}
+We state the inputs to the general ordinal calculation explicitly.
+The numerical certificate calculus of \cite{bm} permits arbitrary
+forward masks in its initial header. At each fixed standard height
+$h$, its rank construction gives a $\Z$ proof of pathlessness of
+the tree of successful certificates \cite{forest,spectrum}. In the
+opposite direction, an annotated $\Z$ proof of the minimum principle
+for a bounded numerical comparison gives a height and a digit
+schedule taking every edge of a finite descending input chain to
+one changed BM4 expansion \cite{seed}. Applying this to certified
+extensions of a recursive tree covers the finite descents in any
+$\Z$-provable recursive well-order. These are substantive inputs.
+The definition in Section 1 and the rank identities in Section 3
+make sense independently of their proof-theoretic interpretation.
+
+\begin{lemma}\label{chart}
+One graph move has a finite positive certificate at the same height.
+The certificate is primitive recursive in the graph and the chosen
+action.
+\end{lemma}
+\begin{proof}
+Initially the checker supplies strict column order, an upper sentinel,
+and the indicated marks. A request at $aR_rb$ prepares images of a
+list in $[a,b)$, above specified lower operands $<a$ and below $a$.
+It preserves inside order and marks, and inherits an edge from a lower
+operand to an upper operand at the corresponding image. For $k<r$ a
+mark $xR_kb$ gives $x'R_ka$ for the image $x'$.
+
+For deletion use the old $b$ as the new upper bound. For copying use
+that same bound and use the original $U$ as the \emph{last} block.
+For $i=0,\ldots,v-1$ request images of all of $U$, with lower list
+$G$ followed by the previously prepared blocks. Earlier images lie
+below $a$, as required. Inside order, prefix order and the image
+bounds give the required order lines. Inside and inherited marks
+supply the prescribed edges except possibly (1). For such an edge,
+request $i$ gives $x_iR_ka$ by the boundary rule. When $y\ne a$
+combine this with the original $aR_ky$ by row transitivity. We now
+have $x_iR_ky$. If $j<v$, request $j$ inherits this mark since
+$x_i$ is one of its lower operands. For $j=v$ the mark already has
+its target name. This proves every specified positive fact. Extra
+facts in the checker can be discarded. There are $v$ preparations;
+enumerate the remaining facts by loops over rows and ordered pairs
+of input and output columns. Names, line indices and list codes are
+given by the finite arithmetic constructors of \cite{forest}.
+\end{proof}
+
+\begin{lemma}\label{native}
+The native BM4 game starting at its height-$h$ seed has a
+step-preserving simulation by $h$-color graphs.
+\end{lemma}
+\begin{proof}
+Use strict row ancestry for the masks. Choose the native pivot $a$,
+the parent of $b$ in its highest eligible row $r$. By the
+parent-pointer formula \cite[Theorem 1.1]{forest}, at $k\ge r$ a
+parent cannot cross blocks. At $k<r$ the only crossing pointer starts
+at $a_j$ and ends at the old parent of $b$ in block $j-1$. In that
+block it follows the old chain from that parent through $a$.
+Nesting puts $a$ on this chain. Thus the chain starting at $y_j$
+can cross precisely when $y=a$ or $aR_ky$. In any earlier block
+it visits precisely those vertices of $U$ on the strict old chain
+of $b$. After the zeroth block it takes the old tail in $G$.
+Within the starting block and in $G$ the old ancestry is retained.
+This proves (1) and the two inheritance rules. When there is no
+native pivot, deletion suffices. Different native digits can
+simulate by the same deletion. Every simulated edge still increases
+history length by one.
+\end{proof}
+
+\begin{theorem}\label{global}
+For each fixed standard $h$, $\Z\vdash\WF(G_h)$. With the comparison
+inputs above,
+\[
+ \sup_{h<\omega}\Theta_h
+   =\otp\left(\sum_{h<\omega}\KB(G_h)\right)
+   =|\Z|_{\Pi^1_1}.
+\]
+\end{theorem}
+\begin{proof}
+Send a header to its actual mask and each move to Lemma~\ref{chart}'s
+certificate. Arithmetic comprehension relative to a proposed branch
+supplies a certificate branch in the same model. The fixed-height
+rank theorem rules it out. $\A$ proves that a pathless tree on
+natural numbers has well-ordered Kleene--Brouwer order. For instance,
+along a putative infinite descent the first differing digits at each
+surviving prefix eventually stabilize; arithmetic comprehension
+forms the successive stable prefixes. Every finite sum of the
+blocks is therefore a $\Z$-provable recursive well-order. Their
+supremum bounds the full sum above by $|\Z|_{\Pi^1_1}$, the supremum
+of the order types of such well-orders.
+
+For the reverse inequality take one such order of type $\alpha$.
+Its tree of finite descents has root rank $\alpha$. Give each
+comparison an accepting computation trace when its test requires
+one. This preserves a copy of the original descents. The annotated
+minimum-proof construction \cite{seed,forest} sends descents, after a
+fixed starting vertex, to a single native seed at some standard $h$.
+Lemma~\ref{native} sends each new digit to one graph move. A proper
+extension map bounds ranks by induction, with no injectivity condition
+on siblings. Thus $\alpha\le\Theta_h$. Finally each tree rank is
+bounded by the order type of its Kleene--Brouwer order. Taking
+suprema proves both equalities.
+\end{proof}
+
+\section{Rank calculations at every finite height}
+Write $K_n^h$ for the $n$-vertex graph complete in every one of
+$h$ colors. Write $D+E$ for ordered concatenation without any
+edges between the parts. For $h\ge1$ let $S(D)$ prepend one vertex
+joined to every vertex of $D$ in color zero alone. In this section
+all ranks refer to the graph game, including when the same underlying
+array can also be used as a Bashicu position.
+
+\begin{lemma}\label{ord}
+On a fixed ordered vertex set, adding marks can only increase rank
+in the weak sense. Disjoint concatenation satisfies
+\[
+ r_h(D+E)=r_h(D)+r_h(E).
+\]
+A nonempty graph has successor rank precisely when its last vertex
+has no incoming edge. In that case its rank is $r_h(D^-)+1$,
+where $D^-$ deletes its last vertex.
+\end{lemma}
+\begin{proof}
+All the tests and writes in (1) are positive. The same action on
+a larger mask produces a larger mask, giving a simulation by induction
+on the length of the play. While $E$ is nonempty, no pivot in $D$
+can reach the last vertex of $E$. Every move is exactly a move of
+$E$ with $D$ retained on the left. Induct on $r_h(E)$ and use
+continuity of ordinal addition in its right argument at limits;
+at successors use the attained child rank.
+
+In the absence of a pivot, deletion is the sole move. For each
+fixed pivot, the target at digit $v+1$ can reach the target at $v$
+by deleting its final extra block. This is a positive number of
+deletions, and the remaining marks agree by (1). Digit zero gives
+the deletion target. Consequently every possible child has another
+child of strictly greater rank when some pivot is available. The
+parent then has nonzero limit rank.
+\end{proof}
+
+\begin{theorem}\label{exp}
+For every $h\ge1$ and every finite $h$-color graph,
+\[
+                        r_h(S(D))=\omega^{r_h(D)} .
+\]
+\end{theorem}
+\begin{proof}
+Induct on $r_h(D)$; for empty $D$, $S(D)$ has rank one.
+Deletion or a pivot inside nonempty $D$ leads to $S(E)$ for the
+corresponding child $E$ of $D$. The new vertex is in the retained
+prefix and its zero-color marks are inherited in every block. The
+only extra pivot uses the new vertex in color zero. No color lies
+below it. Thus the target is a disjoint sum of $v+1$ copies of
+$S(D^-)$. Write $\delta=r_h(D^-)$. By induction and
+Lemma~\ref{ord}, these extra children have ranks
+$\omega^\delta\cdot(v+1)$. If $r_h(D)$ is a successor, deletion
+is the unique old action and $r_h(D)=\delta+1$. The supremum of
+all child ranks plus one is $\omega^{\delta+1}$. If $r_h(D)$ is a
+limit $\lambda$, the old child ranks are cofinal in $\lambda$, so the
+children $S(E)$ are cofinal in $\omega^\lambda$. Every extra child
+also has rank below $\omega^\lambda$ since $\delta<\lambda$.
+\end{proof}
+
+\begin{theorem}\label{seed}
+For every $h\ge0$,
+\[
+                  r_{h+1}(K_2^{h+1})=\Theta_h .
+\]
+Each $\Theta_h$ for $h\ge1$ is an epsilon number. In particular
+$\Theta_{h+1}$ is at least the least epsilon number strictly above
+$\Theta_h$. Over $\R$, termination from $K_2^{h+1}$ is equivalent
+to $\WF(G_h)$.
+\end{theorem}
+\begin{proof}
+At the two-vertex start the pivot copies a singleton. With pivot
+color $h$ and digit $n-1$, (1) gives $K_n^h$ for every $n\ge1$,
+with the top color empty. Such a color remains empty under play.
+Every other pivot with the same digit gives a subgraph of this
+graph; deletion gives one vertex. Lemma~\ref{ord} says that $K_n^h$
+has the largest rank among graphs of width $n$. Taking the
+supremum of child ranks plus one proves the identity. Width zero
+has rank zero and does not affect it.
+
+Appending an isolated point raises rank by one. Thus $\Theta_h$ is
+a limit. Exponentiation from Theorem~\ref{exp} preserves the set
+of realized ranks. Continuity gives $\omega^{\Theta_h}\le\Theta_h$,
+and the opposite inequality holds for all ordinals. The seed
+identity gives $\Theta_{h+1}>\Theta_h$. This also covers $h=0$,
+where widths decrease by one and $\Theta_0=\omega$.
+
+For the assertion over $\R$ use the moves directly. Given an
+infinite $h$-color play, its opening graph has some width $n>0$.
+First expand the two-vertex seed to $K_n^h$ by its top pivot.
+Copy all subsequent actions of the given play. Positivity of (1)
+maintains containment of the actual source graph after every move.
+Conversely the first action from the two-vertex seed leaves the top
+color empty forever. Erase it, use that first resulting graph as
+header and replay the remaining actions. Both branch maps are
+primitive recursion relative to the supplied sequence.
+\end{proof}
+
+\begin{theorem}\label{amplify}
+For $h\ge1$, one has $\Theta_{h+1}\ge\varepsilon_{\Theta_h}$.
+\end{theorem}
+\begin{proof}
+For an $h$-color graph $D$, prepend a vertex $o$, shift the old
+colors up by one, make color zero complete on all vertices, and put
+$oR_1x$ for every old $x$. Give $o$ no further marks. Denote the
+result by $J(D)$. Every move $D\to E$ lifts to $J(D)\to J(E)$:
+at an old pivot, its shifted color is positive, and both factors
+in (1) for color zero hold for all $x,y\in U$. The higher-color
+tests inside the copied portion are the original tests. The new
+vertex lies in the retained prefix.
+
+Let $D$ be nonempty and put $A=J(D^-)$. Use $o$ as pivot in
+color one. The children obtained in this way are $A^{\star n}$
+for $n\ge1$, where $P\star Q$ denotes ordered juxtaposition with
+all forward color-zero edges across the boundary and no other
+edges across it. Indeed (1) now copies precisely the complete
+zero-color rectangle. For nonempty $P$, $P\star Q$ contains, on
+the same vertex set, $|P|-1$ isolated vertices followed by $S(Q)$:
+use the last vertex of $P$ as its root. Therefore
+$r(P\star Q)\ge\omega^{r(Q)}$ by Lemma~\ref{ord} and
+Theorem~\ref{exp}. Also $r(A\star A)>r(A)$ by deleting the last
+copy. Starting at the second power and prepending successive
+copies, the supremum of the ranks is consequently at least the
+least epsilon number strictly greater than $r(A)$. To see this,
+iterate $\xi\mapsto\omega^\xi$ from $r(A\star A)>r(A)$.
+The supremum of these iterates is a fixed point and still exceeds
+$r(A)$.
+
+Define $j(0)=1$, $j(\beta+1)$ to be the least epsilon number
+strictly above $j(\beta)$, and take suprema at limits. We claim
+$r(J(D))\ge j(r(D))$. At the empty graph the two sides are one.
+If $r(D)$ is a successor, it is $r(D^-)+1$, and the preceding
+calculation with $A$ and the induction hypothesis gives the claim.
+If $r(D)$ is a nonzero limit, the children have cofinal ranks;
+their lifted moves and continuity of $j$ suffice. This is
+induction on the source rank. For positive finite $n$,
+$j(n)=\varepsilon_{n-1}$, and for every infinite $\beta$,
+$j(\beta)=\varepsilon_\beta$ by continuity and the successor
+clause. Take the supremum over $D$, using that $\Theta_h$ is
+an infinite limit and is at least $\varepsilon_0$ for $h\ge1$.
+\end{proof}
+
+\noindent The same construction works above a prescribed initial
+graph $A$ in the larger palette, provided its first vertex $o$
+has a zero-color edge to each other vertex. Retain $A$, append the
+shifted $D$, put all zero-color edges across the boundary and within
+$D$, and add just $oR_1x$ from the base in positive colors for each
+$x\in D$. The induced graph at $D=\varnothing$ is now $A$.
+A pivot at $o$ in color one, into the last vertex of nonempty $D$,
+still gives complete zero-color rectangles: every vertex before
+the last points to it in color zero, and $o$ points to every
+later vertex in that color. The lifted old moves and the copy
+calculation are unchanged. The same induction gives lower bound
+$j_{r(A)}(r(D))$, where $j_\xi$ has the recursion in
+Theorem~\ref{amplify} with initial value $\xi$. Such a base is
+available above any prescribed graph $Q$ by taking $A=S(Q)$.
+
+\section{The first color}
+Identify a finite plane forest with its list of roots in preorder.
+An edge in a graph covered by the forest must join a strict ancestor
+to a descendant. The chain covers any initial graph. Define
+\[
+ H([T_1,\ldots,T_m])=\sum_{i=1}^m\omega^{H(\mathrm{children}(T_i))}.
+\]
+The empty forest has value zero. This is ordinary ordinal addition
+in the indicated order. Finite forests have values below
+$\varepsilon_0$. Each hereditary Cantor normal form below
+$\varepsilon_0$ has a canonical forest, using one tree per principal
+summand and iterating the construction on its exponent.
+
+\begin{theorem}\label{one}
+At one color $\Theta_1=\varepsilon_0$ and
+$\otp(\KB(G_1))=\varepsilon_0+1$. Over $\R$,
+$\WF(G_1)\leftrightarrow\WO(\varepsilon_0)$ for the ordinary
+hereditary Cantor terms. On the graph of all strict ancestries in
+any finite plane forest $F$, the exact position rank is $H(F)$.
+\end{theorem}
+\begin{proof}
+For the upper bound maintain a covering forest through the play.
+Deletion removes its last leaf $b$. At a pivot $a\to b$, $a$ is
+an ancestor on the rightmost branch. Replace its subtree by $v+1$
+copies of that same subtree with its final leaf removed. This
+preserves coverage, since no edge crosses copies, and the old
+vertices in the prefix pointing into a copy were ancestors of $a$.
+Removing a rightmost leaf strictly decreases forest value: the
+last $1$ disappears from its sibling list, and each enclosing
+map $\xi\mapsto\eta+\omega^\xi$ is strictly increasing. At $a$,
+the exponent therefore drops from $\gamma$ to $\gamma'<\gamma$.
+The sum of finitely many copies of $\omega^{\gamma'}$ is below
+$\omega^\gamma$. Lifting this comparison up the rightmost branch
+proves strict descent. Initial and subsequent forests can be
+computed by primitive recursion on the given play. Every individual
+rank is thus below $\varepsilon_0$.
+
+For a graph of all strict ancestries, disjoint forests give
+disjoint sums and a tree is $S$ applied to the forest of children.
+Lemmas~\ref{ord} and Theorem~\ref{exp} therefore evaluate the
+rank as $H(F)$ by induction on the finite forest. All Cantor
+terms occur, proving $\Theta_1=\varepsilon_0$. For arbitrary
+graphs a covering forest can overestimate rank. On three vertices
+with the sole mark $0\to2$, copying gives arbitrarily many edgeless
+pairs and deletion gives one such pair. Its rank is $\omega$, while
+the covering tree with both later vertices as children has value
+$\omega^2$.
+
+For the Kleene--Brouwer upper bound, a subtree at a node of rank
+$\xi$ has order type at most $\omega^{\xi+1}+1$. At a leaf this
+holds. Inductively the type at each child of rank $\eta$ is at most
+$\omega^{\eta+1}+1$, with $\eta<\xi$. Finite sums of child types are below
+$\omega^{\xi+1}$ since every individual child type is below it
+and it is additively indecomposable. This yields the asserted
+bound by summing in natural digit order and appending the node.
+For each header the bound is below
+$\varepsilon_0$. Finite sums of header sections stay below
+$\varepsilon_0$ and their total is at least $\Theta_1$ by
+cofinality of the state ranks. The common root adds one last point.
+
+For the reverse-mathematical lower bound a cofinality assertion in
+the standard model would be insufficient. Use expanded Cantor terms,
+writing each coefficient as repetitions, and let $|\beta|$ count
+their forest vertices. At a successor term delete the final leaf
+root, giving the predecessor. At a limit term
+$\alpha=P+\omega^\gamma$, cut at the immediate parent of the
+last leaf, with digit $q$. On canonical ancestry graphs this yields
+the graph of the canonical term with value
+\[
+ \alpha[q]=
+ \begin{cases}
+ P+\omega^\delta(q+1)&\gamma=\delta+1,\\
+ P+\omega^{\gamma[q]}&\gamma\text{ limit}.
+ \end{cases}
+\]
+All parents of the changed subtree that lie in the prefix retain
+their edges to each copy. The new siblings have no edges between
+them. Thus these equations describe actual moves even within a
+larger forest. Comparing expanded lists proves
+\[
+ \beta<\alpha,\quad\alpha\text{ limit},\quad q\ge|\beta|
+             \quad\Longrightarrow\quad \beta<\alpha[q].
+\]
+Indeed $\beta\le P$ is immediate. Otherwise $\beta$ extends the
+summand list $P$ by a nonempty tail whose first exponent is
+$\tau<\gamma$. At $\gamma=\delta+1$ this tail has exponent at
+most $\delta$ and at most $q$ summands. At limit $\gamma$ apply
+the same assertion inside $\gamma$ to $\tau$, whose size is at
+most $|\beta|$. This is finite induction on the nesting depth
+of the limit term (equivalently bounded verification along its
+rightmost branch). Given an infinite descending sequence of terms,
+start with its first forest and keep the current term at least the
+current input. At the next input $\beta$ take the indicated
+successor step or limit step with digit $|\beta|$. Primitive
+recursion relative to the input forms a path of $G_1$ in $\R$.
+Conversely the explicit covering-forest update sends any path
+to a descent in Cantor terms in $\R$. This proves the equivalence.
+\end{proof}
+
+\section{What the extra color computes}
+A numerical oracle program at a fixed finite graph may ask at most
+one Baire-oracle question per live round, perform primitive recursive
+arithmetic on its state, and either return a value or take a legal
+move. Use a zero fallback on an illegal action or exhaustion.
+The program can record an oracle answer and return it on the same
+round. At a terminal graph its return depends only on the stored
+state.
+
+\begin{corollary}\label{functions}
+The numerical functions with a $Z_2$-provably total index are
+exactly those computed by the finite graph programs above from
+$K_2^h$ for some standard $h\ge1$, using no oracle. With one
+Baire oracle the analogous equality holds for numerical-output
+functionals. The simulation can preserve the ordered list of oracle
+questions and replies.
+\end{corollary}
+\begin{proof}
+For the inclusion into the graph programs use the direct
+proof-to-seed normal form of \cite[Theorem 3.3]{baire}.
+It yields a guarded native program spending a digit per live
+round. Retain its numerical state and raw matrix in the graph
+program. The strict ancestry mask of the two-column seed is
+$K_2^h$. Compute its native pivot by the bounded parent scan
+each round, submitting this pivot and its digit, or deletion
+when appropriate. Lemma~\ref{native} shows by finite induction
+that the graph is the required mask at every step. No additional
+oracle query occurs. For the opposite inclusion
+Theorem~\ref{global} gives a $Z_2$ proof of termination for the
+indicated graph index: a divergent run on a fixed input and
+oracle would give an infinite sequence of legal moves. The
+no-oracle case uses the same constructions on machines without
+query instructions (or substitutes the constant zero oracle).
+The characterization concerns functions and representatives.
+\end{proof}
+
+For a Boolean functional $F$, write $\delta(F)$ for the
+least root rank of any well-founded decision tree computing it.
+Arbitrary trees are allowed in this minimum.
+
+\begin{corollary}\label{obs}
+At a fixed start $D$ the maximum $\delta(F)$ of a Boolean computation
+with no free numerical input is $r_h(D)$. In particular the
+two-vertex complete $(h+1)$-color graph computes a single Boolean
+functional of minimum decision rank exactly $\Theta_h$. Every
+Boolean computation from a single fixed $h$-color graph has
+strictly smaller minimum decision rank.
+\end{corollary}
+\begin{proof}
+The run tree gives the upper bound by induction on state rank,
+folding internal rounds and invalid or returning moves into their
+outputs. For the lower bound, use as oracle addresses the finite
+strings of pairs of natural numbers. At a live graph query the
+current address. Replies zero and one return the indicated bit.
+Any other reply decodes as $(d,i)$ with move digit $d$. If legal,
+make the move and append $(d,i)$ to the address. Otherwise return
+zero. At the empty graph return zero. To see why no decision tree
+can do better, fix its first queried coordinate and a legal move
+$d$. Choose $i$ so the subtree of addresses starting with $(d,i)$
+omits that coordinate. Fix the empty-address reply to select
+$(d,i)$ and fix all other addresses outside the chosen subtree.
+The first answer is now forced. Its child computes the entire
+successor functional on the unrestricted subtree after renaming
+coordinates. Restriction cannot increase rank, by induction on
+the decision tree. Take the supremum over $d$ and use induction
+on graph rank. A live graph computes a nonconstant functional by
+the two immediate bit replies. Apply Theorem~\ref{seed}.
+\end{proof}
+
+\begin{corollary}\label{criterion}
+Write $B_{h+1}$ for the explicit Boolean functional of
+Corollary~\ref{obs} at the two-vertex $(h+1)$-color seed.
+Let $T\supseteq\A$ be $\Pi^1_1$-sound and let $\mathcal U$
+consist of the true universal primitive recursive numerical
+sentences. Then $B_{h+1}$ has a $T$-provably total representative
+if and only if $T+\mathcal U\vdash\WF(G_h)$.
+\end{corollary}
+\begin{proof}
+Apply the observable criterion of \cite[Theorem 3.5]{baire}
+to the graph program. For that application replace any illegal
+continuation by a move to a terminal position returning zero.
+This modification preserves the functional and the existence of
+an infinite play. Concretely, suppose a provably total
+representative has halted on an oracle encoding continuation
+along a proposed play, with zero on other branches. Take one
+plus the greatest depth of its queried addresses, or one for an
+empty transcript. If a compatible legal play were still live
+there, changing the unqueried continuation to an immediate one-bit
+return would change the correct output while preserving the
+transcript. This gives a true universal numerical assertion
+about finite transcripts and finite plays. With that sentence
+the theory proves termination from the seed by running the
+representative. Conversely a termination proof in $T+\mathcal U$
+uses only finitely many numerical premises; run the canonical
+program while searching for a counterexample to those premises,
+returning zero if one is found. $T$ proves this program total by
+cases on the conjunction, and its standard behavior agrees with
+the original. Theorem~\ref{seed} identifies the seed assertion
+with termination of the entire preceding color class.
+\end{proof}
+
+There is a consequence for the projective fragments. Put
+$P_n=\Pi^1_n\text{-}\mathsf{CA}_0$. Whenever
+$|P_n|_{\Pi^1_1}<|\Z|_{\Pi^1_1}$, choose $h$ with
+$\Theta_h>|P_n|_{\Pi^1_1}$ by Theorem~\ref{global}. The explicit
+functional of Corollary~\ref{obs} at this height has no
+$P_n$-provably total representative. Indeed the transcript tree
+of such a representative, at fixed numerical input, would be
+$P_n$-provably well founded. Its recursive Kleene--Brouwer order
+would bound its decision rank by $|P_n|_{\Pi^1_1}$, by collapsing
+internal transitions. On the other hand the \emph{given} graph
+program has a $\Z$ proof of totality by fixed-height pathlessness.
+A single proof uses finitely many comprehension instances, so
+some $P_m$ with $m>n$ proves totality of this very index. This
+argument uses the displayed ordinal gap; it does not compute $h$
+from $n$. In particular, the exact adjacent-color calculation is
+compatible with a fixed comprehension fragment spanning many colors.
+
+The calculation concerns the ordinary $\Pi^1_1$ ordinal and specified
+computations. It does not establish a whole-compiler correctness
+proof in primitive recursive arithmetic, a determination of the
+least color for each projective fragment, or an ordinal analysis
+of set theory.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A. P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic}, \href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision
+\texttt{fd800ecc}}, especially \texttt{CertificateSyntax},
+\texttt{CertificateRank}, and the BM4 reference expansion.
+\bibitem{forest} \emph{Parent forests for Bashicu expansion},
+companion manuscript, especially Sections 1, 3 and 4.
+\bibitem{seed} \emph{Uniform seed selection for proofs in
+second-order arithmetic}, companion manuscript, Theorem 1.1.
+\bibitem{spectrum} \emph{Reflection measured by Bashicu expansions},
+companion manuscript, Lemma 2.1.
+\bibitem{one} \emph{Ranks of finite copy diagrams and the finite
+Veblen hierarchy}, companion manuscript on the more permissive
+certified move relation.
+\bibitem{baire} \emph{Baire-space functionals, matrix computations,
+and analytic conservation}, revised companion manuscript.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,478 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\KB}{KB}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\WO}{WO}
+\DeclareMathOperator{\RFN}{RFN}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\R}{\mathsf{RCA}_0}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\emp}{\varnothing}
+\title{One appended Bashicu column for a step of tree reflection}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let \(A\) be a rooted Bashicu matrix. Appending the column
+\(t=(1,1,0,\ldots)\) gives a matrix whose termination is equivalent
+over recursive comprehension to tree reflection for arithmetic
+comprehension with termination from \(A\). We give primitive
+recursive maps on finite histories in both directions, using the
+relative finite-tower proof translation. The cut depth selects the
+first digit, while the starting matrix stays fixed. For the usual
+seed at height \(h\ge2\), the least seed height sufficient for this
+reflection is \(h+1\), assuming consistency of the reflected
+theory. Substitution of one-row words iterates the result through
+the one-row expansion order, including its limit positions.
+The provably total numerical functions of each single-matrix
+theory are primitive recursive postprocessings of stopping times
+from the individual children of the appended matrix.
+\end{abstract}
+\maketitle
+
+\section{Reflection and matrix moves}
+Pad all columns to a common height of at least two. Let
+\(s_h=(0^h,1^h)\). Use normalized BM4 expansion \(W[q]\):
+digit zero deletes the last column, a nonempty word always
+changes, and the empty word stays fixed. A word is \emph{ordinary}
+if it is empty or starts in zero and every column with first entry
+zero is entirely zero. It is \emph{rooted} if it is nonempty and
+only its first column starts in zero. We take rooted words to be
+ordinary. All definitions can be restricted to generated matrices.
+Let \(C_W\) consist of finite histories of changed moves from \(W\),
+including the empty history. Write \(K_W=\KB(C_W)\), extensions
+first and digits increasing at the first difference.
+
+Use the uniform primitive recursive family \(P_e\) of rooted trees
+whose nodes carry bounded accepting-time witnesses, as in
+\cite{online}. For a theory \(T\) let \(B(T)\) have one child
+\((e,p)\) of its root for each \(T\)-proof \(p\) of
+\(\WF(P_{\bar e})\). The tree below that child is \(P_e\).
+Thus \(\WF(B(T))\) expresses uniform reflection for these tree
+sentences, denoted \(\RFN_{\rm tree}(T)\). We use closed numeral
+instances. A path, if one exists, may be any set in the second-order
+universe. Use an annotated primitive recursive proof predicate
+displaying its nonlogical axiom instances. The annotations can also
+be recovered by finite parsing for the single extra axiom below.
+A map of histories in this paper preserves the root and emits one
+edge of the target on each edge of the source. Siblings may have
+the same image.
+
+Fix rooted \(A\). Put \(T_A=\A+\WF(C_A)\),
+\(E(A)=At\), \(t=(1,1,0,\ldots)\), and set
+\[
+ Q(W)=A(\up W),\qquad X_0=A,\qquad X_{j+1}=Q(X_j).
+\]
+The arrow adds one to every first entry, leaving higher rows fixed.
+The letter \(A\) in \(Q\) is fixed throughout the iteration. The
+finite expansion formula is
+\[
+ E(A)[j]=X_j=A(\up A)\cdots(\up^j A).
+ \tag{1}
+\]
+Indeed the highest parent of \(t\) is the initial column in row one.
+All columns of \(A\) lie over that initial column in row zero, so
+the copies have exactly the indicated successive increments
+\cite{eps}. In particular \(X_i\) is a strict prefix of \(X_{i+1}\).
+
+\begin{theorem}\label{main}
+There are primitive recursive maps of histories, uniformly in the
+rooted matrix \(A\), in both directions between
+\(B(T_A)\) and \(C_{E(A)}\). Their edge properties are verifiable in
+\(\PRA\), using the relative tower translation of \cite{tower}.
+Consequently, over \(\R\),
+\[
+        \WF(C_{E(A)})\ \longleftrightarrow\ \RFN_{\rm tree}(T_A).
+\]
+\end{theorem}
+
+\section{All finite cut depths below one matrix}
+For a linear order \(L\), let \(\Om(L)\) be its finite
+weakly decreasing lists ordered lexicographically, proper prefixes
+first. Set \(\Om^0(L)=L\) and iterate. An endpoint representation
+from \(V\) gives a word for each order element and an exhibited
+path from \(V\) to that word. The word comparison must strictly
+preserve the order. We call a representation strict at \(V\)
+if none of its endpoints is \(V\).
+
+We use two finite facts about BM4. From a changed edge \(W\to W'\)
+of ordinary words one can reach \(Q(W')^n\) from \(Q(W)\) for
+each \(n\ge1\), by a nonempty path. Also, from exhibited paths
+from one start to \(U,V\) with \(V<U\), one obtains a nonempty
+path from \(U\) to \(V\). Both algorithms and their checks are
+primitive recursive. The first is the protected-prefix copying
+lemma of \cite{embed}. For the second, delete to the last prefix of
+\(U\) on the exhibited path to \(V\), then take the remaining
+suffix of that path \cite{interpolate}. A copied block beginning
+in zero can be processed inside the last copy while retaining all
+earlier copies.
+
+\begin{lemma}\label{base}
+\(2+K_A+1\) has a representation strict at \(X_3\).
+\end{lemma}
+\begin{proof}
+From \(X_1=Q(A)\) represent history \(u\) by \(H(A,u)\), where
+\[
+ H(W,\emp)=Q(W),\qquad
+ H(W,q^\frown v)=Q(W[q])^{q+1}\,H(W[q],v).
+\]
+To perform one step, make \(q+2\) copies of \(Q(W[q])\) and
+continue inside the last. A proper history extension decreases
+the endpoint. At the first differing digits \(i<j\), \(W[i]\)
+is a prefix of \(W[j]\). For a proper prefix, the next entry of
+the shifted longer word is positive in row zero, whereas the
+shorter copy is followed by a zero column. For equal children
+write \(Q'=Q(W[i])\). The smaller image is at most
+\((Q')^{i+2}\). The larger image starts with at least \(i+2\)
+whole copies, followed by a nonempty word. This proves the
+Kleene--Brouwer comparison as in \cite{embed}.
+The two bottom markers are the empty word and the singleton zero.
+Every history image exceeds both: the empty history has a
+shifted copy after \(A\), and every nonempty history retains a
+nonempty block followed by another. Use \(X_2\) as the upper marker.
+The path from \(X_3\) to each of \(X_1,X_2\) consists of deletions.
+All endpoints are strictly below \(X_3\).
+\end{proof}
+
+\begin{lemma}\label{layers}
+Uniformly in \(j\), the order \(\Om^j(2+K_A+1)\) has a primitive
+recursive representation strict at \(X_{j+3}\), with its comparisons
+and exhibited paths verified in \(\PRA\).
+\end{lemma}
+\begin{proof}
+Suppose \(v\) represents \(L\) strictly below \(X_i\).
+Represent a nonincreasing list by
+\[
+       Q(v(x_1))\cdots Q(v(x_n)),
+\]
+with empty word for the empty list. Every block begins in zero
+and has positive first entries thereafter. At a first difference
+the shifted words retain the old comparison. At a proper-prefix
+difference within a block, the next shifted column is positive and
+the shorter block is followed by the end or by zero. Hence the
+representation gives exactly the list comparison.
+
+Start at \(X_{i+1}=Q(X_i)\). For a nonempty list, use a path from
+\(X_i\) to its first value, then connect distinct successive values
+by interpolation. These paths have positive length, including the
+first by strictness. Lift each edge by the copying lemma. On the
+last edge for a run of equal values, request its multiplicity plus
+one spare copy if a later run remains. Continue only in the spare
+copy. For an empty list simply delete the initial word. Every
+output is reached by at least one move, proving strictness for
+the next level.
+
+The construction is also uniform at variable depth. Parse the
+input nested list bottom up. At each node its children already
+have endpoints and paths from the same \(X_i\). The routine just
+described takes these data as ordinary numerical arguments. Its
+loops run over groups of children and edges of explicitly supplied
+paths. Thus a single primitive recursion over the supplied code
+produces tables of all paths and endpoints. The comparison check
+uses the first difference at each list level, or uses a table for
+pairs of subterms in order of increasing combined size. The
+invariants assert finite path tests, and bounded checks on tables
+give quantifier-free induction. In particular the construction
+does not iterate an evaluator for variable primitive recursive
+programs.
+\end{proof}
+
+\begin{proof}[Proof of the forward map in Theorem \ref{main}]
+Over \(\A\), \(\WF(C_A)\) is equivalent to \(\WO(K_A)\). A path
+gives descending prefixes. In the converse direction arithmetic
+comprehension takes the eventually stable digits of a descending
+sequence. This equivalence has one proof with a number parameter
+for \(A\). At a proof header \((e,p)\) replace uses of the extra
+axiom by this consequence of \(\WO(K_A)\). Apply the relative
+tower theorem of \cite{tower}. Its uniform version for a fixed
+primitive recursive family gives a level \(j\) and assigns each
+node of \(P_e\) a term in \(\Om^j(2+K_A+1)\), strictly decreasing
+on edges. Both the evaluation on a supplied prefix and its local
+verification are uniform in the input proof.
+
+Emit digit \(j+3\) at the header. By (1) the new matrix is
+\(X_{j+3}\). Store the path to the representation of the root
+label. On the next edge interpolate from the old label word to
+the strictly smaller new one, taking the two paths supplied by
+Lemma \ref{layers}. Append this path to the stored remainder.
+Emit its first digit and store the remaining suffix. The appended
+path always has positive length. Finite replay verifies that
+the suffix leads from the physical matrix to the current label.
+This proves the edge assertion by primitive recursion on the
+supplied input history.
+\end{proof}
+
+\section{Proofs for the children}
+\begin{lemma}\label{product}
+There is a single proof in \(\A\), with number parameters, that
+\(\WF(C_A)\land\WF(C_W)\) implies \(\WF(C_{Q(W)})\) for rooted
+\(A\) and ordinary \(W\).
+\end{lemma}
+\begin{proof}
+Keep an ordered list of pending tasks. An \(A\)-task records a
+history of a nonempty current word \(V\) in a run from \(A\) and
+denotes \(V\). A \(W\)-task records a history of a nonempty
+current word \(V\) from \(W\) and denotes \(Q(V)\). Whenever a
+new \(W\)-task would have \(V=\emp\), use instead a fresh
+\(A\)-task at its root. Initially take the \(W\)-task at its
+root with the same convention. The concatenated denotations
+give the physical matrix. Each begins in zero; an expansion acts
+on the last task alone.
+
+At an \(A\)-task follow the actual digit and discard the task if
+it becomes empty. At a \(W\)-task whose final first entry is
+positive, update to its one \(W\)-child at the actual digit.
+The pivot and the increments in the shifted suffix are internal:
+the row-zero chain there reaches a shifted zero root, whose
+higher coordinates vanish. A row-one search either succeeds by
+that root or has no smaller value to seek; subsequent parent
+searches stay in the suffix. When the final first entry is zero,
+write \(V=V'0\). The shifted last column has first entry one
+and higher entries zero. Its pivot is in row zero at the
+initial column of \(A\), so digit \(q\) replaces this task by
+\(q+1\) copies for \(V'\). Each records the history extended by
+the actual \(q\), since all digits delete a terminal zero. Apply
+the fresh-task convention in each copy if \(V'=\emp\).
+
+Order task labels by \(K_A+K_W\), putting \(A\)-tasks in the
+lower summand. Each update deletes a label or replaces it by a
+finite list of strictly smaller labels. Sorting the pending
+labels in nonincreasing order therefore gives a strict descent
+in \(\Om(K_A+K_W)\) on each changed edge. The field, sorting
+and comparison checks are finite, with number parameters for
+the initial words. Under the hypotheses \(\A\) proves both
+summands well-ordered and proves well-ordering of their sum and
+of its finite decreasing lists \cite{mm}. This rules out a path.
+\end{proof}
+
+\begin{proof}[Proof of the reverse map in Theorem \ref{main}]
+For each digit \(q\) construct a \(T_A\)-proof of \(\WF(C_{X_q})\).
+Start with the extra axiom at \(q=0\); use Lemma \ref{product}
+on \(A,X_i\) to pass from \(i\) to \(i+1\). This is an iteration
+on proof \emph{codes}: a primitive recursive function supplies
+the proof at \(q\) and \(\PRA\) checks its instances. For numeral
+words one inserts their finite calculation proofs. This does
+not require one \(T_A\)-proof asserting the conclusion for every
+\(q\). The tree test for replay from \(X_q\) is a single primitive
+recursive algorithm with \(A,q\) as inputs. Specialize its
+machine index to obtain \(e\), and append the elementary proof
+that the accepting-time presentation projects to \(C_{X_q}\).
+Send the first digit \(q\) to this proof header. For each later
+source digit append that digit with its first accepting time
+for the projected history. The times can be computed by a
+primitive recursive bound for this fixed primitive recursive
+algorithm. Equation (1) gives the path invariant. Either map
+sends a hypothetical path to a path by recursive comprehension.
+\end{proof}
+
+\begin{corollary}\label{height}
+For \(h\ge2\) the least seed height admitting a verified
+one-digit response on \(B(T_{s_h})\) is \(h+1\), assuming
+consistency of \(T_{s_h}\).
+\end{corollary}
+\begin{proof}
+There is an explicit path \(s_{h+1}\leadsto s_ht\)
+\cite[Corollary 3.2]{eps}; prepend it to the simulation and keep
+the unused suffix as in the forward proof. At heights at most \(h\),
+\(T_{s_h}\) proves termination of the target via the unit-digit
+paths between seeds. A verified response would give
+\(T_{s_h}\vdash\RFN_{\rm tree}(T_{s_h})\). A contradiction proof
+would yield a header for the machine accepting every string, with
+an explicit infinite path. Reflection thus implies consistency,
+contrary to the second incompleteness theorem.
+\end{proof}
+
+\section{A characterization of provably total functions}
+Fix a deterministic machine model with a primitive recursive bounded
+simulation. Write \(\mathrm{Halt}(e,n,r)\) when index \(e\) halts
+on input \(n\) within \(r\) steps. For a specified matrix \(V\) and
+primitive recursive \(d(n,i)\), run from \(V\) with digit \(d(n,i)\)
+at tick \(i\), starting at zero. Write \(\mathrm{Stop}_{V,d}(n,r)\)
+when \(r\) is the first tick with no change. This is a primitive
+recursive test. Its first stopping time, when it exists, is
+\(S_{V,d}(n)\).
+
+\begin{theorem}\label{functions}
+For a fixed rooted \(A\), \(T_A\vdash\mathrm{Tot}(\bar e)\) if and
+only if there are a natural number \(j\), a primitive recursive
+digit function \(d\), and a proof in \(\PRA\) of
+\[
+  \forall n,r\ \bigl(\mathrm{Stop}_{X_j,d}(n,r)
+                   \ \longrightarrow\ \mathrm{Halt}(e,n,r+1)\bigr).
+ \tag{2}
+\]
+If \(C_A\) is well-founded, the numerical functions with a
+\(T_A\)-provably total index are exactly
+\[
+             n\longmapsto F(n,S_{X_j,d}(n)),
+ \tag{3}
+\]
+for primitive recursive \(F,d\) and fixed \(j\). The definition
+of the class (3) uses no proof codes.
+\end{theorem}
+\begin{proof}
+Use a primitive recursive tree \(D_e\) with an unconditional
+child \(n\) at its root. Below this header the only possible
+entries are zeros. A positive number \(k\) of zeros is legal
+when \(\neg\mathrm{Halt}(e,n,k)\). Thus \(\R\) proves
+\(\WF(D_e)\leftrightarrow\mathrm{Tot}(e)\): on a divergent input
+the constant-zero tail gives a path, and any path gives a
+divergent input. For a proof of totality apply the tower
+translation directly to this family and use Lemma \ref{layers}.
+For the resulting fixed \(j\) (including the three spare levels)
+the root label is reachable from \(X_j\). Buffer the initial
+path and follow decreasing labels as in Theorem \ref{main}.
+This gives a primitive recursive digit responder from \(X_j\)
+on \(D_e\), with verified edge property. Define \(d(n,i)\) by
+running it on the formal prefix \(n0^i\); the algorithm has
+total defaults regardless of legality. If it stops at \(r\)
+and \(e\) has not halted by \(r+1\), the prefix \(n0^r\) is
+legal. Its \(r+1\) replies, including tick \(r\), must all
+change the matrix. This finite contradiction proves (2) in
+\(\PRA\). Conversely \(T_A\) proves \(\WF(C_{X_j})\) for each
+fixed \(j\) by Lemma \ref{product}. It proves the digit stream
+exists on each input and has a first stationary tick. Applying
+(2) proves totality of the given index.
+
+For (3), take \(F(n,r)\) to be bounded simulation of the
+original index for \(r+1\) steps, returning its output if it
+halts and zero otherwise. Equation (2) gives the desired value.
+Conversely the program that searches for the first stationary tick
+and then evaluates \(F\) has a \(T_A\)-proof of totality by the
+same fixed-child theorem. Actual well-foundedness supplies the
+stopping times in the standard model.
+\end{proof}
+
+\section{Iteration along the one-row order}
+For an ordinary one-row word \(B\), replace each zero by \(t\) and
+each positive entry \(b\) by \((b+1,0,\ldots)\), obtaining \(c(B)\).
+Put \(I_A(B)=A\,c(B)\). This is rooted. A positive terminal entry
+has its row-zero parent inside the encoded suffix and no higher
+parent. Thus \(I_A(B)[q]=I_A(B[q])\) for every digit in this case.
+Deleting a terminal zero is simulated by digit zero. In particular
+\(I_A(C0)=E(I_A(C))\), where \(0\) denotes a one-row zero column.
+
+Let \(S_{A,B}\) consist of \(\A\) and the individual axioms
+\(\WF(C_{I_A(C)})\) for all \emph{strict} descendants \(C\) of \(B\).
+An axiom use supplies its nonempty path \(B\leadsto C\). This gives
+one primitive recursive annotated proof predicate, including when
+\(A,B\) vary.
+\begin{theorem}\label{progression}
+For every nonempty ordinary one-row \(B\) and rooted \(A\), there
+are uniform primitive recursive maps of histories in both
+directions between \(B(S_{A,B})\) and \(C_{I_A(B)}\), verifiable
+in \(\PRA\) with the same tower input. Thus, over \(\R\),
+\[
+       \WF(C_{I_A(B)})\ \longleftrightarrow\
+                         \RFN_{\rm tree}(S_{A,B}).
+\]
+\end{theorem}
+\begin{proof}
+First observe that a nonempty one-row path \(B\leadsto C\)
+supplies a possibly empty path \(B\leadsto C0\). For the last
+edge \(W\to C\), deletion at a zero ending gives \(W=C0\).
+At a positive ending increase the last digit by one; the child
+then has prefix \(C\) and at least one more entry. Delete to the
+first such entry \(b\). If \(b>0\), expand at digit one and trim
+again to length \(|C|+1\); the entry in question becomes its
+strictly smaller parent value from \(C\). Repeat at most \(b\)
+times. The prefix starts in zero, so a positive last entry does
+have a parent. This yields \(C0\). Keep the earlier path up to \(W\).
+
+Given a proof header for \(S_{A,B}\), take the largest, in the
+one-row lexicographic order, of the finitely many \(C\)'s used.
+Include the empty word among the candidates, using the deletion
+path from nonempty \(B\). From the path to this largest \(C\)
+and the paths to the other words, interpolation gives paths
+from \(C\) to the others. Lift them through \(I_A\). Termination
+at \(I_A(C)\) therefore implies each of the listed axioms, with
+uniform finite proof constructions. The resulting proof is in
+\(T_{I_A(C)}\). The first observation gives a path from \(I_A(B)\)
+to \(I_A(C0)=E(I_A(C))\). Follow Theorem \ref{main} at that
+root, buffering the preparation path. Even when the preparation
+is empty the translated header provides a digit.
+
+Conversely, if \(B\) ends positively, its \(q\)-child translates
+exactly to \(I_A(B[q])\). The proof of termination there is a
+single axiom of \(S_{A,B}\) with its one-step witness. If \(B=C0\),
+the theory contains \(\WF(C_{I_A(C)})\) by the deletion witness;
+use the child proofs from the reverse direction of Theorem \ref{main}
+at \(I_A(C)\). In both cases turn this proof into a header and
+then copy the subsequent digits with their accepting times.
+\end{proof}
+
+For example \(I_A(0^k)=At^k\). The one-row word \((0,1)\) gives
+\(At(2,0,\ldots)\), whose \(q\)-child is \(At^{q+1}\).
+Its termination expresses reflection for the union of all the
+finite stages with their separate axioms. More generally the
+generated one-row words have order type \(\varepsilon_0\)
+\cite{online}. Theorem \ref{progression} identifies a reflection
+principle at each nonzero position by actual moves. It gives no
+uniform reduction from arbitrary \(\Pi^1_1\)-comprehension proofs
+to any one of these stages. That is a further requirement in the
+proposed analysis of \(Z_2\). Every \(I_A(B)\) is rooted, so
+Theorem \ref{functions} also describes the numerical functions
+at each of the resulting single-axiom stages. For clarity, the
+maps in these theorems concern specified starting words and
+their run trees. Membership in the global generated order is
+a separate property; \cite{eps} supplies a common host below
+\(s_{h+1}\) for the generated one-row substitutions at \(A=s_h\),
+\(h\ge3\). For example the distinction is necessary at \(A=s_1\).
+The padded \(s_1t=((0,0),(1,0),(1,1))\) is lexicographically
+below \(s_2=((0,0),(1,1))\). If both were generated, interpolation
+from a common larger seed would give a path from \(s_2\) to
+\(s_1t\). Every proper descendant of \(s_2\) has at most one
+nonzero row, so no such path exists.
+
+\begin{corollary}
+For \(h\ge3\), put \(A=s_h\), \(H_h=At(2,0,\ldots)(3,1,0,\ldots)\).
+Let \(S_h\) be \(\A\) with the separate termination axioms at
+\(I_A(B)\) for generated one-row \(B\), using witnessed generation.
+Then \(\WF(C_{H_h})\leftrightarrow\RFN_{\rm tree}(S_h)\) over
+\(\R\), again by mutually reducing the trees on finite histories.
+Here \(H_h\) itself is generated strictly below \(s_{h+1}\).
+\end{corollary}
+\begin{proof}
+Write \(d_i=(0,1,\ldots,i)\). A one-row generation certificate
+starts at some \(d_i\); each such start is one move from \(s_2\).
+By the host calculation of \cite{eps}, the \(q\)-child of \(H_h\)
+is \(I_A(d_{q+1})\). It has a proof of termination in \(S_h\)
+given by a single axiom, supplying the reverse map. For a proof
+in \(S_h\), take the largest starting diagonal index \(r\) among
+its axiom certificates, or zero for an empty list. From \(d_r\)
+delete to each starting diagonal and then follow the certificate.
+Thus the proof transfers to \(T_{I_A(d_r)}\). Emit \(r\) from
+\(H_h\). Trim and lower the final entry of \(d_{r+1}=d_r(r+1)\)
+as in Theorem \ref{progression} to reach \(d_r0\). Lift this
+path to reach \(E(I_A(d_r))\). Buffer it together with the
+one-column simulation, emitting one digit per input edge: after
+the first digit, also keep the entire simulated header step as
+part of the remaining path. A strictly decreasing virtual edge
+always supplies at least one more digit. Generation of \(H_h\)
+is the explicit finite path in \cite{eps}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{embed} \emph{From finite ranks over matrix histories to
+individual Bashicu moves}, companion, Sections 1--2.
+\bibitem{eps} \emph{Successive epsilon numbers above the two-row
+segment of the Bashicu matrix system}, companion, Sections 3--4.
+\bibitem{interpolate} \emph{Shortest Bashicu paths and a finitary
+criterion for proof labels}, companion, Theorem 1.2.
+\bibitem{mm} A. Marcone and A. Montalb\'an, \emph{The Veblen
+functions for computability theorists}, J. Symbolic Logic 76 (2011),
+575--602. \href{https://arxiv.org/abs/0910.5442}{Preprint}.
+\bibitem{online} \emph{An online Bashicu descent for arithmetic
+comprehension}, companion, Sections 1 and 4.
+\bibitem{tower} \emph{Finite towers for tree proofs relative to a
+well-order}, companion, Theorem 1.1 and its uniform proof-code
+version in Sections 4--5.
+\end{thebibliography}
+\end{document}

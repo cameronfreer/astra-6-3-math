@@ -1,0 +1,235 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Trans}
+\DeclareMathOperator{\op}{oper}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\WO}{WO}
+\newcommand{\B}{\mathcal B}
+\title{A symbol-count bound for following Buchholz descent in Bashicu matrices}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Consider the normal Buchholz terms strictly below \(D_0D_\omega0\)
+in the pair-sequence presentation. In an arbitrary decreasing list
+of these terms, the number of \(D\)'s in the next term determines a
+legal Bashicu digit. After one initial diagonal the digit for \(b\) is
+\(2N(b)+1\), independently of the current matrix. The resulting
+replay gives an upper bound for lengths of controlled bad sequences
+by a single matrix computation. The proof strengthens the syntactic
+cofinality and exchange estimates in the pair-sequence formalization.
+We specify the additional soundness implication needed to apply the
+construction to proofs of impredicative comprehension.
+\end{abstract}
+\maketitle
+
+\section{The presentations}
+Use the finite term syntax and comparison of \cite{terms,pss}.
+A term is a list \((D_{i_1}a_1,\ldots,D_{i_k}a_k)\), with zero
+the empty list. A principal symbol compares first by its subscript
+and then by its body. Lists compare lexicographically, a proper
+prefix coming first. Restrict to \emph{normal} terms (the predicate
+\texttt{isOT\_BT}), with the subterm conditions in that predicate.
+Let \(\B\) be the open initial segment below the single principal term
+\(D_0D_\omega0\). Its members have finite subscripts
+(\cite{pss}, module 19). We use the \emph{corrected} fundamental
+sequences of the pinned implementation, including
+\[
+ x_0=D_u0,\qquad x_{i+1}=D_u(c[x_i]),\qquad
+ (D_vc)[n]=D_v(c[x_n])
+\]
+when the domain of \(c\) is the lower band with index \(u\) and
+\(v\le u\). Write \([m]\) for substitution of the numeral for
+\(m\). Write \(N(0)=0\) and
+\[
+ N((D_{i_j}a_j)_{j=1}^k)=k+\sum_{j=1}^k N(a_j).
+\]
+In particular the magnitude of a subscript does not enter \(N\).
+
+In normalized Bashicu notation let \(s_3=(000,111)\) be two
+three-entry columns. Its child at digit \(q\), padded to two rows,
+is \(d_q=((0,0),(1,1),\ldots,(q,q))\). On a generated nonempty
+pair word of length at least two, native digit \(q\) is the
+positive pair-sequence index \(q+1\) \cite{pair}. In this paper
+\(M[q]\) denotes the \emph{native} child and \(\op(M,n)\) the
+positive-index child. The singleton \(((0,0))\) translates to zero.
+
+\section{Bounding the cofinality index}
+\begin{lemma}\label{num}
+Let \(b<a\) be normal terms with finite subscripts. If the
+domain of \(a\) is the singleton or the natural numbers, there
+is an \(m\le 2N(b)\) such that \(b\le a[m]\).
+\end{lemma}
+\begin{proof}
+We track the witnesses of \texttt{y4\_inner},
+\texttt{y4\_xseq\_cof} and \texttt{y4\_bachmann} in the syntactic
+cofinality module of \cite{pss}. Here are the details of the cost in
+the collapsing clause. Fix a normal host \(c_0\) of lower-band
+domain \(u\), with its tower \(x_i\) as above. In the inner lemma
+\(y<c'\), where \(c'\) also has domain \(u\). Strengthen the
+induction hypothesis on generators to
+\[
+ \forall z\in G_u(y)\quad
+ \exists k\le2N(z)\quad z\le c_0[x_k].
+\]
+The resulting witness for \(y\le c'[x_n]\) satisfies \(n\le2N(y)\).
+Induct on the syntax of \(c'\). For \(y=0\) use zero. At
+\(c'=D_{u+1}0\) with leading principal \(D_u e\) in \(y\),
+the generator \(e\) has a witness \(k\). Strict increase of the
+tower substitutions gives \(e<c_0[x_{k+1}]\). The head of
+\(x_{k+2}\) then strictly exceeds the head of \(y\), even when
+\(y\) has a tail. This costs \(k+2\le2N(e)+2\le2N(y)\).
+A smaller leading subscript costs zero. At a wrapping principal
+with matching leading subscript, the recursive comparison concerns
+the body \(e\) of the head of \(y\). The generator bounds for it
+are inherited by transitivity of \(G_u\). Increase its witness
+by one to make the head comparison strict, at cost at most
+\(2N(e)+1\). A smaller leading subscript again costs zero.
+For a sum, smaller first principal costs zero and equal first
+principals reduce to the tails with the same witness. These are
+all the clauses of \texttt{y4\_inner}. For
+\texttt{y4\_xseq\_cof}, apply this inner assertion with \(c'=c_0\).
+Every generator is a proper subterm, so induction on \(N(y)\)
+supplies precisely the strengthened generator hypothesis under the
+original requirement \(G_u(y)<c_0\).
+
+Now follow the finite structural induction on \(a\) in
+\texttt{y4\_bachmann}. An empty lower term uses zero. A list with
+at least two principals either settles the head comparison with
+witness zero or reuses the witness for the tails.
+For \(a=D_vc\), a zero body in the countable-domain case gives
+\(a=D_00\), whose only predecessor is zero. A smaller leading
+subscript of \(b\) costs zero. For a matching subscript write the
+head of \(b\) as \(D_v e\).
+\begin{enumerate}
+\item If \(c\) is a successor, \(a[m]\) repeats
+\(D_v(c[0])\) exactly \(m+1\) times. The body comparison gives
+\(e\le c[0]\) by the singleton-domain induction case. Strict
+inequality costs zero; for equality use the length of the tail
+of \(b\), which is at most \(N(b)\). Normality bounds every tail
+principal by the head.
+\item In the collapsing clause, normality of \(D_v e\) supplies
+\(G_u(e)<c\). The preceding tower estimate gives \(k\le2N(e)\).
+Take \(m=k+1\) to dominate the whole lower list.
+\item If the domain is inherited through the wrapper, increase
+the recursive numeric witness for the body comparison by one
+to dominate the tail. This also costs at most \(2N(e)+1\).
+\end{enumerate}
+An uncountable-domain conclusion for \(D_v0\) or an inherited
+uncountable domain is outside the asserted implication. In all
+numeric cases the chosen witness fits the budget.
+\end{proof}
+
+\begin{lemma}\label{exchange}
+If a countable standard pair word \(M\) has \(a=\Tr(M)\) of
+natural-number domain, then \(a[m]\le\Tr(M[m+1])\) for every
+\(m\). The additive offset one in this native-index inequality
+cannot be reduced to zero.
+\end{lemma}
+\begin{proof}
+Inspect the positive-index witnesses in the proof of
+\texttt{fseq\_relation} in modules 16a--16d of \cite{pss}.
+For a single component, cases I and VI choose \(m+1\) or \(m+2\).
+Case II chooses \(m+2-c\) with \(c=0\) or \(1\). Cases III and IV
+choose \(m+2\). Case V chooses \(m+2\) in the admissible case.
+In the other branch it chooses \(2\) at \(m=0\), and \(m+1\)
+at positive \(m\). For a sum, module 16a uses the witness from
+the final component without changing it. Thus a positive index
+from \(\{m+1,m+2\}\) suffices. For increasing positive indices
+the earlier child is a prefix of the later one
+(\texttt{oper\_prefix}, module 06). These children are countable
+standard. Translation preserves their lexicographic order
+(module 18), so the larger index always works. Converting to the
+native convention gives the assertion. For
+\(M=((0,0),(1,0))\), \(a=D_0D_00\), \(a[m]\) is the numeral
+\(m+1\), and \(\Tr(M[q])\) is the numeral \(q\). This gives strict
+failure at \(q=m\).
+\end{proof}
+
+\section{One digit per term}
+\begin{theorem}\label{digit}
+Let \(t_0>\cdots>t_{\ell-1}\) be a nonempty decreasing sequence
+in \(\B\). Choose as first digit \(q_0=2+\max\{i:D_i
+\text{ occurs in }t_0\}\), using zero for an empty maximum.
+For \(0<i<\ell\) choose any \(q_i\ge2N(t_i)+1\). These \(\ell\)
+digits are changed moves from \(s_3\). After move \(i\) the
+padded matrix \(M_i\) satisfies \(t_i\le\Tr(M_i)\).
+\end{theorem}
+\begin{proof}
+For \(v>0\), \(\Tr(d_v)=D_0D_v0\) (module 20). The head of
+nonzero \(t_0\) has subscript zero, and the head of its body,
+if present, has subscript strictly less than \(q_0\). Thus the
+first move strictly majorizes \(t_0\), including the zero case.
+Suppose \(b=t_i<t_{i-1}\le a=\Tr(M_{i-1})\).
+The generated translation \(a\) is normal and below the endpoint
+(module 20 and \texttt{Trans\_STPS\_OT\_B}). Since \(a>0\),
+the word has length at least two and its domain is singleton or
+numeric (module 19). In the singleton case every positive-index
+child translates to the immediate predecessor (\texttt{successor\_fseq},
+module 15, and the finite list comparison for appending \(D_00\)).
+In the numeric case Lemmas \ref{num} and \ref{exchange} and
+prefix monotonicity give \(b\le\Tr(M_{i-1}[q_i])\).
+Every selected digit changes the word, as also follows from
+\texttt{Trans\_fseq\_descend} on words of length greater than one.
+This proves the invariant through the last digit.
+\end{proof}
+
+\begin{corollary}\label{length}
+Fix \(s\in\mathbb N\) and a control \(g:\mathbb N\to\mathbb N\).
+Run \(s_3\) on the digits \(s+2,2g(1)+1,2g(2)+1,\ldots\).
+If the first stationary move has index \(H\), starting at index
+zero, then every strictly decreasing list in \(\B\) with first
+subscripts at most \(s\) and \(N(t_i)\le g(i)\) for \(i\ge1\)
+has length at most \(H\).
+\end{corollary}
+\begin{proof}
+The diagonal proof uses only a strict upper bound on the
+subscripts. Theorem \ref{digit} forces the first \(\ell\) moves
+of this particular run to change. This gives \(\ell\le H\).
+\end{proof}
+
+\section{What remains for reflection}
+On a supplied list of term codes the exact digits in Theorem
+\ref{digit} are primitive recursive. They use only an initial
+subscript bound and thereafter a symbol count. In particular, the
+statement \(E\) that every legal finite decreasing list maps to a
+changed digit history is a single true \(\Pi^0_1\) sentence
+in primitive recursive notation. It omits \(\Tr\), ordinal
+evaluation, and fundamental-sequence evaluation entirely.
+Over \(\mathsf{RCA}_0+E\), \(\WF(C_3)\) implies \(\WO(\B)\):
+on a putative descending sequence the displayed digits form a
+path by recursive comprehension. The external proof above uses
+the cited finite comparison theorems. We have not verified a
+\(\mathsf{PRA}\) derivation of \(E\).
+
+The first impredicative application also requires a weak-base
+proof that well-ordering of this specific presentation implies
+the desired \(\Pi^1_1\) reflection principle for
+\(\Pi^1_1\text{-}\mathsf{CA}_0\). Buchholz's external comparison
+of proof ordinals in \cite[Theorem 3.7]{terms} provides no
+procedure for taking an arbitrary proof and a hypothetical
+counterexample path to a descending list in \(\B\).
+Thus the present digit estimate bounds the length of a
+\emph{supplied} term descent. To bound a proof reduction by it,
+one must still construct that descent from the proof.
+
+\begin{thebibliography}{9}
+\bibitem{terms} W. Buchholz, \emph{A new system of proof-theoretic
+ordinal functions}, Ann. Pure Appl. Logic 32 (1986), 195--207.
+\href{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}{Author's copy}.
+\bibitem{pss} Koteitan and contributors, \emph{pss-proof},
+formalizations of the pair-sequence termination proof and
+Naruyoko's bijectivity argument,
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{revision d1be91f}.
+For Lemma \ref{num}, see the syntactic cofinality file,
+lines 1196--1353, 1398--1413 and 1438--1750.
+\bibitem{pair} \emph{The two-row segment of BM4 and the first
+impredicative comprehension fragment}, companion manuscript,
+Lemma 1.1. The BM4 expansion convention is the one in
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Goucher, revision fd800ec}.
+\end{thebibliography}
+\end{document}

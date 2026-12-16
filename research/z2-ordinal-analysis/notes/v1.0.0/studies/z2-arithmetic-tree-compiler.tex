@@ -1,0 +1,263 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\R}{\mathsf{RCA}_0}
+\newcommand{\PRA}{\mathsf{PRA}}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\Prf}{Prf}
+\title{A recursive Bashicu simulation for the tree proofs of arithmetic comprehension}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Every fixed proof of pathlessness of a primitive recursive tree in
+arithmetical comprehension yields a primitive recursive map into a
+one-row Bashicu digit tree. Each edge is sent to one changed expansion.
+The correctness of the individual map is provable in primitive recursive
+arithmetic. Arai's effective ranking theorem gives the finite certificate;
+one-row interpolation converts it into digits. A single recursive map
+handles all proofs in a uniform primitive recursive family of trees,
+using the two-row seed to choose a starting diagonal at each proof
+header. As a consequence recursive comprehension augmented by the
+separate one-row diagonal termination axioms proves exactly the same
+pathlessness assertions for primitive recursive trees as arithmetical
+comprehension.
+\end{abstract}
+\maketitle
+
+\section{From a proof to a certificate}
+All trees here are rooted trees of finite sequences of natural
+numbers, closed under prefixes. Fix a primitive recursive predicate
+$U(e,\sigma)$ for such a family, including its root. Use the prefix
+tests in the definition of membership, so closure under prefixes is
+provable uniformly. This convention leaves the path statement
+unchanged even for a proposed tree index with unchecked closure. We use
+primitive recursive sequence codes with validity tests. Put
+$T_e=\{\sigma:U(e,\sigma)\}$. Equivalently one may take a single
+primitive recursive tree. If starting with machine indices, nodes
+can instead carry accepting computation records for their prefixes.
+The assertions below refer to the specified presentations.
+
+Use the normalized Bashicu matrix rules. Put
+$s_2=((0,0),(1,1))$ and $d_j=(0,1,\ldots,j)$. With zero row
+padding understood, $s_2[j]=d_j$. The tree $C_B$ consists of
+finite digit strings along which every expansion from $B$ changes
+the matrix. Each digit changes a nonempty word, and the empty
+word is stationary. In the one-row words used here the first
+entry is zero and each upward increment is at most one.
+
+\begin{theorem}\label{fixed}
+Suppose $\A\vdash\WF(T_e)$ for a fixed $e$. There are a number $j$,
+a primitive recursive map $h$ on finite nodes to finite digit
+histories, and a $\PRA$ proof of its following properties:
+$h(\varnothing)=\varnothing$, $h$ sends $T_e$ into $C_{d_j}$,
+and whenever $\sigma^\frown i\in T_e$, $h(\sigma^\frown i)$
+extends $h(\sigma)$ by exactly one digit. Siblings may receive
+the same digit. Such certificates can be selected recursively from
+the source proof.
+\end{theorem}
+\begin{proof}
+On natural numbers define $u\prec_e v$ when both code nodes of
+$T_e$ and $u$ properly extends $v$. Other numbers are isolated.
+The partial-order laws are provable in $\PRA$ by the coding of
+proper extension. The pathlessness hypothesis gives in $\A$
+transfinite induction along $\prec_e$ for arbitrary sets.
+Indeed a nonempty counterexample set with no minimal element yields,
+by successively choosing the least coded counterexample extension,
+a strictly increasing chain of strings. Its union is a path.
+
+Apply Arai's ranking theorem \cite[Theorem 1.1]{arai}. It supplies
+a primitive recursive $f$ and an ordinal bound below $\varepsilon_0$.
+In $\mathsf I\Sigma_1$, under the partial-order laws, every
+$u\prec_e v$ satisfies $f(u)<_{\varepsilon_0}f(v)$ in the
+standard ordinal notations. We use canonical hereditary Cantor
+normal forms with finite coefficients, and the usual finite
+normalization of codes. To account also for isolated arguments,
+replace ill-formed or out-of-bound outputs by zero. The bound and
+well-formedness in Arai's comparison apply to both endpoints of
+every pair, so this convention preserves every required decrease.
+The resulting comparison statement is universal numerical with a
+primitive recursive test. Parsons' conservativity theorem therefore
+gives a $\PRA$ proof of it \cite{parsons}. All values can now
+uniformly be treated as normal forms.
+
+Write $E(a)$ for the preorder depth word of the normal forest of
+$a$: set $E(0)$ empty, and for a sum of powers concatenate the
+blocks $0\,\uparrow E(b)$ for its successive exponents $b$,
+repeated by multiplicity. Here $\uparrow$ raises all entries by
+one. Strict ordinal comparison is strict lexicographic comparison
+of these words; proper prefixes compare smaller. We use the
+primitive recursive path construction of \cite[Lemma 1.1]{worm}:
+for any one-row word $B$ starting at zero with upward increments
+at most one, and normal target $E(b)<_{\rm lex} B$, it gives a
+nonempty changed path from $B$ to $E(b)$, verifiably in $\PRA$.
+Every step of that path strictly decreases the word in the
+lexicographic order and preserves the increment bound.
+
+Set $j=|E(f(\varnothing))|+1$. Its diagonal $d_j$ exceeds the
+root word since the entry at position $i$ of a depth word is at
+most $i$ (positions start at zero). Begin at $d_j$. At a node
+$\sigma$ maintain a current word $B\ge_{\rm lex}E(f(\sigma))$.
+For a child $\tau$ its normal target $E(f(\tau))$ is strictly
+smaller than $B$. Compute the path just described and emit its
+first digit only. The resulting word lies at or above the target,
+because the rest of that path decreases to it. The invariant
+therefore holds at $\tau$. Primitive recursion on the supplied
+string computes the entire history, with default behavior on
+invalid nodes. Bounded replay along its prefixes proves these
+properties in $\PRA$ using the fixed certificate for $f$.
+
+For effectivity search for $f$ and a $\PRA$ proof of its
+normal-form and edge-decrease assertions for the given $e$.
+Syntax, substitutions and proof verification are recursive.
+Arai's theorem and the preceding conservation argument guarantee
+a successful search on each valid source proof. Invalid proof
+codes can be rejected before searching. Numerical evaluation of
+the selected definition is total. This gives one total recursive
+selection and evaluation procedure. The proof does not bound its
+search by a primitive recursive function of the source proof.
+\end{proof}
+
+\section{A single simulation and the converse}
+Take the recursive tree $Q$ with one child $(p,e)$ of its root
+for each $\A$ proof $p$ of $\WF(T_{\bar e})$, attaching $T_e$
+at that child by identifying their roots. Theorem~\ref{fixed}
+gives a single recursive rooted edge map $Q\to C_{s_2}$. From
+the root choose the digit $j$ for this proof, then use $h$ on
+its attached tree. In particular the simulation of all these
+proofs requires no real parameter. The argument proves in the
+metatheory that the joint map is total. A uniform $\PRA$ proof
+of the joint search's totality is a further claim.
+
+\begin{corollary}
+For each fixed primitive recursive tree $T$ one has
+\[
+ \A\vdash\WF(T)\quad\Longleftrightarrow\quad
+ \R+\{\WF(C_{d_j}):j\in\mathbb N\}\vdash\WF(T).
+\]
+\end{corollary}
+\begin{proof}
+In the forward direction the fixed map from Theorem~\ref{fixed}
+and its proof suffice in $\R$: an infinite path gives an infinite
+digit run by recursive comprehension. Use the axiom for that $j$.
+
+For the converse $\A$ proves each fixed diagonal axiom. To see
+this directly, read a one-row word as an ordered forest via its
+preorder depths. Give the empty forest value zero and concatenate
+trees by ordinary ordinal sum. A tree with children of total
+value $\gamma$ has value $\omega^\gamma$. Forests here may have
+children in any order; normalize the ordinal sums. A terminal
+zero deletes the last root leaf, strictly decreasing its finite
+last summand. For a terminal positive entry $k$ its last smaller
+predecessor is $k-1$, its parent. The subtree at that parent
+has other children of total value $\gamma$ followed by the
+final leaf. Expansion at $q$ replaces its value
+$\omega^{\gamma+1}$ by $\omega^\gamma(q+1)$. This strictly
+decreases the total value because changes take place on the
+rightmost branch, where adding a fixed prefix on the left and
+exponentiation are strictly increasing. Each new copy preserves
+the depth-word condition. These calculations are primitive
+recursive calculations on Cantor normal forms. For a fixed $j$,
+$d_j$ is a single chain with a fixed value below $\varepsilon_0$.
+Arithmetic comprehension proves well-ordering of the canonical
+segment through this fixed tower: from a well-order it proves
+well-ordering of its Cantor exponentiation, iterated here a fixed
+finite number of times. This proves the particular axiom.
+\end{proof}
+
+\section{The universal diagonal and uniform reflection}
+Write $\mathcal E$ for the recursive order on hereditary Cantor
+normal forms below $\varepsilon_0$. Use the ordinary two-sorted
+language and proof predicate for $\A$. For a formula $\varphi(n)$
+of that language let the corresponding reflection instance be
+\[
+ \forall n\bigl(\operatorname{Pr}_{\A}
+       (\ulcorner\varphi(\dot n)\urcorner)\longrightarrow\varphi(n)\bigr).
+\]
+Here $n$ represents a tuple of numerical parameters, the dot
+denotes numeral substitution, and there are no free set parameters.
+Bound universal set quantifiers are allowed. For the class
+$\Pi^1_1$ the instances are equivalent over $\A$ to reflection
+for a universal $\Pi^1_1$ formula \cite[\S2.1]{walsh}.
+
+\begin{theorem}
+Over $\R$, $\WF(C_{s_2})$ is equivalent to
+$\operatorname{WO}(\mathcal E)$. Over $\A$ it is equivalent to
+uniform $\Pi^1_1$ reflection for $\A$. In particular it implies
+the single instance
+\[
+ \forall e\bigl(\operatorname{Pr}_{\A}
+       (\ulcorner\WF(T_{\dot e})\urcorner)\longrightarrow\WF(T_e)\bigr)
+\]
+for the tree family specified in Section~1.
+\end{theorem}
+\begin{proof}
+An infinite changed run begins with some digit $j$ and continues
+from $d_j$. The forest valuation in the preceding proof now
+yields an infinite descending sequence in $\mathcal E$. Conversely,
+given a descending sequence $a_0,a_1,\ldots$ in $\mathcal E$, take
+$j=|E(a_0)|+1$. From $d_j$ successively take the first digit of
+the interpolation to $E(a_{i+1})$. The current word is always
+at least $E(a_i)$, so this digit exists, changes the word, and
+maintains the invariant for $i+1$. Both constructions are
+recursive in the given sequence, and the local checks were proved
+in $\PRA$ above. This proves the first equivalence in $\R$.
+
+Apply Walsh's Theorem~4.4 at the empty order $\alpha=0$
+\cite{walsh}. Its $\varepsilon_\alpha$ at empty support is the
+ordinary system of Cantor terms, with no added epsilon constants.
+Writing repetitions as finite coefficients, or expanding those
+coefficients, recodes the two canonical orders in $\A$.
+The fixed-point definition of iterated reflection at $1+0$ uses
+one reflection step over $\A$ augmented by the vacuous iterate at
+zero. Adding or deleting a logically provable axiom admits
+primitive recursive proof translations. This gives ordinary
+uniform reflection for the proof predicate just specified.
+Finally $\WF(T_e)$ is a $\Pi^1_1$ formula in the numerical
+parameter $e$, so substitution yields the displayed implication.
+\end{proof}
+
+There is an arithmetic counterpart with a different base and a
+fixed schedule. Write $D_*$ for termination on all numerical
+inputs of the particular primitive recursive schedule from
+\cite[Theorem~2.1]{worm}. Then over $\PRA$,
+\[
+    D_* \ \longleftrightarrow\
+    \operatorname{RFN}_{\Sigma^0_1}(\A).
+\]
+Indeed the schedule theorem and the worm calculation
+\cite[Corollary~3.1]{worm} identify $D_*$ with uniform
+$\Sigma^0_1$ reflection for $\mathsf{PA}$. Friedman's formalized
+conservation theorem \cite[Theorem~3.1]{friedman} proves that
+every arithmetic sentence provable in $\A$ is provable in
+$\mathsf{PA}$. Its base is elementary function arithmetic plus
+totality of finite exponential towers, available in $\PRA$.
+Apply this internal theorem to each numeral instance of the
+universal numerical $\Sigma^0_1$ formula. In the other direction
+$\PRA$ verifies the syntactic inclusion of $\mathsf{PA}$ proofs
+in $\A$. This proves the claimed equivalence.
+
+The separate axioms for standard $j$ give the tree comparison of
+Section~2. Closing them universally yields the single assertion
+$\WF(C_{s_2})$ and the reflection calculation above. Neither
+calculation provides a compiler for impredicative comprehension.
+
+\begin{thebibliography}{9}
+\bibitem{arai} T. Arai, \emph{Provably well-founded strict partial
+orders}, \href{https://arxiv.org/pdf/2303.14271}{Theorem 1.1};
+see also \emph{Some results on cut-elimination, provable well-orderings,
+induction and reflection}, Ann. Pure Appl. Logic 95 (1998), 93--184,
+\href{https://doi.org/10.1016/S0168-0072(98)00020-7}{published article}.
+\bibitem{parsons} J. J. Joosten, \emph{Two proofs of Parsons' theorem},
+\href{https://www.phil.uu.nl/ozsl/articles/joosten01.pdf}{proofs and statement}.
+\bibitem{walsh} J. Walsh, \emph{Reflection ranks via infinitary
+derivations}, \href{https://arxiv.org/pdf/2107.03521}{Sections 2 and 4}.
+\bibitem{friedman} H. Friedman, \emph{Conservation} (1999),
+\href{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/Conservation92499-2l5mhyx.pdf}{Theorem 3.1}.
+\bibitem{worm} \emph{A single Bashicu schedule for arithmetic
+comprehension}, companion source \texttt{z2-arithmetic-comprehension-clocks.tex}.
+\end{thebibliography}
+\end{document}

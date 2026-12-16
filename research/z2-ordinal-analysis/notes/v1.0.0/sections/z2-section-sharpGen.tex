@@ -1,0 +1,78 @@
+\subsection{A bound from the comprehension instances alone}
+The number of rows in Theorem~\ref{sharpthm} has a useful
+extension to a proof of $\Z$ in the original language.
+Put $a(A)=0$ for an arithmetic formula. For a nonarithmetic
+formula put
+\[
+                 a(\nt z(\vec B))=1+\max_i a(B_i).
+\]
+Thus the count stops at each purely arithmetic part.
+Let $n(\pi)$ be the maximum of $1$ and the numbers $a(D)$
+at comprehension inferences. Cut formulas have no independent
+contribution.
+
+\begin{corollary}\label{sharpfull}
+For an unrestricted proof of $W_e$ the conclusions of
+Theorem~\ref{sharpthm} hold with $n=n(\pi)$ and a primitive
+recursive width. The transformation and the assertions about
+the resulting paths are again verified in $\PRA$.
+\end{corollary}
+\begin{proof}
+We give the conversion because putting number quantifiers
+past real quantifiers by a choice principle would change
+the problem. Convert a formula of count $j$ to a prefix
+of $j$ blocks with arithmetic tail, carrying an equivalence
+in both directions. During the conversion, some surrounding
+number variables may be represented by sets known to be
+singletons. At an arithmetic part quantify over the unique
+elements of those sets and use those numbers in the original
+part. The equivalence under the singleton assumptions follows
+by equality replacement. A convenient assumption for the
+set $S$ representing $u$ is
+$\forall v\,(v\in S\leftrightarrow v=u)$.
+
+At a nonarithmetic negative universal with number variable
+$u$, use a fresh universally quantified set $S$ in its place.
+Include the arithmetic condition that $S$ is a singleton
+among the conjuncts being denied, and translate the children
+with $u$ represented by $S$. For the forward implication,
+a singleton supplies its unique element. For the converse,
+given $u$ use its singleton by arithmetic comprehension.
+For a set binder keep the binder, and for an absent binder
+use an empty block. Pad the child prefixes to the common
+length $j-1$, including the singleton condition if present.
+The conjunction of formulas with like prefixes on disjoint
+bound variables can use one such prefix, concatenating
+corresponding blocks. Indeed for either ordinary quantifier
+$Q$ one has
+\[
+        (QX\,A)\land(QY\,B)\ \longleftrightarrow\
+                   QX\,QY\,(A\land B)
+\]
+with the usual independence assumptions and nonempty sorts.
+Use the corresponding polarity in the arithmetic tail when
+returning to the complemented notation. This proves the
+conversion by induction. It never combines number-indexed
+set witnesses into a sequence.
+
+The only auxiliary comprehension used in the equivalences
+is for singletons. Its arithmetic matrix is padded directly
+to the required length by dummy blocks and negations.
+At each original comprehension use the padded translated
+matrix, derive the old defining implications by the two
+equivalences and cut as in Lemma~\ref{sharptranslation}.
+All other proof formulas may be kept. These operations
+are primitive recursions on the recorded subformulas and
+proof nodes. The check includes the current list of singleton
+assumptions and the polarity of the tail, with the same
+bounded inductions as in that lemma. Apply Theorem~\ref{sharpthm}
+to the resulting $\Prf_{n(\pi)}$ proof.
+\end{proof}
+
+For example a proof with only arithmetic comprehension
+uses at most two rows by this bound even if its intermediate
+cut formulas have arbitrarily many alternating set
+quantifiers. We make no optimality claim for that particular
+subsystem. For the positive levels $P_n$ we prove below that
+one cannot lower the uniform row bound even with arbitrary
+finite widths.

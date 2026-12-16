@@ -1,0 +1,434 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\KB}{\mathsf{KB}}
+\newcommand{\Z}{Z_2}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Rf}{\mathsf{RFN}_{\Pi^1_1}}
+\newcommand{\Tr}{\mathrm{Tr}_{\Pi^0_1}}
+\title[The three-row bound]{The three-row ordinal bound and reflection along Bashicu expansions}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+The finite-row compiler of hzy bounds the ordinary proof ordinal of
+second projective comprehension by the rank of the four-row seed.
+We compare its presentations with the finite-diagonal argument for
+the opposite inequality. In particular the upper bound alone rules
+out a proof of pathlessness for the four-row seed, even after adding
+true analytic sentences. If the fixed-diagonal argument is accepted,
+the resulting cut is exact on every generated matrix. At the level
+of full second-order arithmetic, reflection over one fixed base along
+separate seeds already gives the ordinary ordinal. We give the
+dependencies for this conclusion and its numerical counterpart.
+\end{abstract}
+\maketitle
+
+\section{Two different suprema}
+Write $T_n=\Pi^1_n\text{-}\mathsf{CA}_0$ with set parameters
+and set induction, $p_n=|T_n|_{\Pi^1_1}$, and use the supremum of
+order types of provably well-ordered primitive recursive presentations
+for the ordinary proof ordinal. For a normalized generated Bashicu
+matrix $A$, write $\rho(A)$ for its position in the generated order,
+starting at zero. Its strict order is nonempty finite changed
+reachability. It is also the tree rank of the empty path in the
+tree $C_A$ of finite changed-digit histories: taking transitive
+closure preserves rank, and below any position its strict
+predecessors form exactly the strict initial segment.
+Membership in $C_A$ is primitive recursive by finite replay.
+Write $\WF(A)$ for its pathlessness.
+
+Put $s_h=(0^h,1^h)$ and $d_j^h=(0^h,1^h,\ldots,j^h)$, where
+$j^h$ denotes a column filled with $j$. Retain all columns on
+trimming terminal zero rows, including at zero width in the row
+direction. The rank comparisons \cite{row} give
+\[
+ \beta_h=\operatorname{otp}(\text{generated matrices of at most $h$ rows})
+        =\rho(s_{h+1})=\sup_{j<\omega}\bigl(\rho(d_j^h)+1\bigr).
+\tag{1}
+\]
+In particular the three-row bound is $\rho(s_4)$ even though $s_4$
+itself has four rows. Its changed children are precisely the $d_j^3$.
+
+The theorem \texttt{BMSBounds.pto\_le\_next\_row} at revision
+\texttt{aecb272} states $p_n\le\beta_{n+1}$ for $n\ge1$. Its
+instance \texttt{pi12\_le\_three\_rows} has no hypotheses.
+The code uses finite Hilbert proofs of set minimum principles
+and the fragment with the specified number of set-quantifier
+blocks. Its presentations allow an arithmetical comparison that is
+externally recursive. The bound thus covers the ordinary primitive
+recursive presentation directly. For equality of the two ordinal
+conventions, the source gives the converse comparison via a
+time-certified recursive presentation and invariance under true
+arithmetical premises \cite{upper,walsh}. This is a finite-fragment
+result in addition to Goucher's theorem
+$|\Z|_{\Pi^1_1}=\operatorname{otp}(\mathrm{BM4})$ \cite{goucher}.
+Both external contributions are needed in their respective settings.
+
+\section{The lower bound and an exact test}
+\begin{proposition}\label{kb}
+Let $T$ be a sound recursively axiomatized extension of $\A$.
+If $T$ proves $\WF(A)$, then $\rho(A)<|T|_{\Pi^1_1}$.
+\end{proposition}
+\begin{proof}
+Take the Kleene--Brouwer order of $C_A$, including its root, with
+natural ordering on siblings. In $\A$, an infinite descending
+sequence in this order gives a path: after a stable common prefix
+the next coordinates eventually stabilize, using arithmetic
+comprehension in the descending sequence. Thus $T$ proves the
+order well-founded. If a domain on all numbers is required, put
+the rejected history codes in numerical order in a separate
+summand. The position of every node in the Kleene--Brouwer order
+is at least its tree rank, by induction on extensions. Thus the
+root-inclusive order has type at least $\rho(A)+1$.
+\end{proof}
+
+\begin{theorem}\label{cut}
+For $T=T_2$ the following conclusions use only the finite-row upper
+bound and (1).
+\begin{enumerate}
+\item $T$ cannot prove $\WF(A)$ for any generated $A\ge s_4$.
+This remains true after adjoining all true lightface $\Sigma^1_1$
+sentences.
+\item Suppose, in addition, that $T\vdash\WF(d_j^3)$ separately
+for each standard $j$. Then $p_2=\beta_3$, and, for every standard
+generated matrix $A$,
+\[
+                  T\vdash\WF(A)\quad\Longleftrightarrow\quad A<s_4 .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In the first assertion Proposition~\ref{kb} would contradict the
+upper bound. For the version with true analytic premises take
+the finite conjunction occurring in the proposed proof. The proof
+ordinal of the resulting recursively axiomatized theory is unchanged
+by Kreisel's theorem \cite{walsh}.
+For the second assertion apply Proposition~\ref{kb} separately at
+each diagonal and take (1) externally. A proper descendant $A$ is
+some $d_j^3$ or is reached from one by a finite path. Its numerical
+digits can be verified in arithmetic, and prepending them turns
+any putative infinite continuation into one from $d_j^3$.
+\end{proof}
+
+The specific additional hypothesis in part 2 is the theorem claimed
+in the finite-diagonal manuscript \cite{local}, with separate
+$T_2$-derivations and with no $\Sigma^1_3$ induction. That paper
+uses the latter induction only for the single assertion
+$\forall j\,\WF(d_j^3)$. Part 1 shows that this distinction is
+necessary, since this single assertion is equivalent to $\WF(s_4)$
+already in $\A$. For example, an explicit strict upper bound even
+without part 2 is $\rho(d_2^4)>p_2$: digit zero at
+$(0000,1111,2222)$ gives $s_4$.
+
+The two bounds have different verification records. The upper theorem
+is an external Lean result; the printed axiom report is
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}
+\cite{upper}. The local computations \texttt{diagonalRaw} and
+\texttt{fourthSeedRaw} verify the immediate copies. They do not
+formalize the proof that arbitrary continuations terminate. That
+proof uses a table of actions on decorated orders. A proposed table
+with counterexample families for its negative entries has a
+$\Pi^1_1$ check, so existence of the table is $\Sigma^1_2$.
+The reflecting-order construction uses strong $\Sigma^1_2$ dependent
+choice, available in $T_2$ \cite[Section I.13, Table 4]{simpson}.
+The mathematical burden lies in the restriction lemma and the
+unwinding lemma, in particular (9) of \cite{local}: the argument
+must allow any admissible final block, including blocks which do
+not come from an earlier address. The source requires validity on
+all later family members. A verification restricted to transported
+old members would not prove part 2. We retain this paper argument
+as a separate dependency.
+
+\subsection*{The substitution at the end of a failed test}
+In the notation of \cite[Section 8]{local}, let $w$ be the final
+address on the original stage, $w_0$ its truncation to layer $b$,
+and $Q$ the successful prefix of $d$ blocks. The assertion to check is
+\[
+          V\in Z^b_{m,w}\ \Longrightarrow\
+                         Q\,\mathrm{sh}^{d}V\in K_{w_0}.
+\]
+One can check the universal quantifier here without taking a
+preimage of $V$ under any address map. Fix a further path from
+$w_0$; membership in $K_{w_0}$ asks for membership in the
+endpoint anchor on each such path. Lift the path with the later
+coordinates fixed, and transport $V$ forward. Forward closure gives
+membership in the action set at the lifted endpoint. Only now
+apply (4) of \cite{local} to the transported original member $X$.
+This puts the expression with the chosen slot into the original
+target family at the endpoint.
+
+Work outwards through the recorded tests. At the first test the
+extra thresholds are at least the transported slot's head level
+$r+m$. A test increment requires strict inequality at every entry
+of the chain including this head, so each extra map leaves the
+whole slot unchanged. It can still act on $X$. The test accepts
+the resulting product by its persistent validity on all endpoint
+members. A further test around an offset family uses the same
+argument at its first head. For a change of stage the recorded
+operation is an application of (4) to a new member $L$ after a
+lifted path. The successful inner expression already belongs to
+the required action set. Thus its application after $L$ belongs
+to the new family. The altered expression has the same free slot:
+an insertion on the earlier stage precedes either the omitted
+separator or the positive terminal multiplicity, so its threshold
+is strictly below the inner head and it passes the enclosing
+prefixes. The extra maps acting on $L$ stop at the head of this
+inner expression. These are exactly the two operations used in
+the finite unwinding record. At the last test the successful
+expression belongs to the anchor at the chosen further endpoint.
+Varying that path gives the required $K$ membership.
+
+This check uses the restriction lemma's lifted paths and persistent
+tests and the recorded levels of the heads. It explains why validity
+only on old members would leave a gap already at the first test.
+Establishing all those hypotheses for the constructed families is
+part of the local manuscript proof.
+
+\subsection*{What the ordinal comparison says about numerical functions}
+Even the full cut in Theorem~\ref{cut}(2) would not determine the
+provably total functions. To see this take $T'=T_2+
+\mathsf{RFN}_{\Sigma^0_1}(T_2)$. Its added axiom is true and
+arithmetical, so $|T'|=|T_2|$. Under the fixed-diagonal hypothesis
+the two theories prove pathlessness for exactly the same standard
+matrices, since the upper exclusion still applies. Nevertheless
+$T'$ has a provably total function eventually strictly greater than
+every $T_2$-provably total function. At input $n$, take the maximum
+of zero and the outputs on $n$ of all programs whose totality is
+certified by a $T_2$ proof of code at most $n$, and add one.
+There are finitely many programs to run. From each proof one
+obtains a proof of the corresponding existential halting assertion
+on $\bar n$. Reflection and finite collection establish termination
+in $T'$. Every particular $T_2$ totality proof is included from
+its code onward. Thus a numerical characterization at three rows
+requires further information about proof computations, even after
+the ordinal and every individual position have been calibrated.
+
+\section{A uniform upper bound on the cost of choosing moves}
+The finite-row upper theorem yields more than an unspecified real
+witnessing comparison of two tree ranks. This consequence uses no
+local fixed-diagonal lower bound.
+
+\begin{theorem}\label{oracle}
+There is one hyperarithmetical oracle with the following property,
+simultaneously for all $n\ge1$. Given a primitive recursive rooted
+tree $D$ whose pathlessness is provable in $T_n$, it picks a proper
+child $d_j^{\,n+1}$ of $s_{n+2}$ and, on each edge of $D$, computes
+one changed matrix move from the current position. The answers
+respect every extension of every finite challenge history. The
+algorithm needs only the tree index and $n$; its correctness has
+the indicated provability premise.
+\end{theorem}
+\begin{proof}
+Form a single recursive target tree $K$ with a new root, a child
+for every seed height, and all finite changed histories from that
+seed below the child. This tree is well-founded: any infinite path
+would select a height and then descend infinitely in the generated
+Bashicu order. Its Kleene--Brouwer order is therefore a recursive
+well-order in the standard model. Use a uniform recursive enumeration
+of rooted primitive recursive trees (codes of finite defining
+expressions, with prefix checks and defaults). For every input tree
+$D_e$, node $t$ in it and target position $\sigma$ in $K$ below
+the new root, form the Boolean table
+\[
+ B(e,t,\sigma)\ \longleftrightarrow\
+ \forall c\bigl(tc\in D_e\ \longrightarrow\
+   \exists d\,(\sigma d\in K\ \wedge\ B(e,tc,\sigma d))\bigr).
+\]
+This is arithmetical transfinite recursion along the one recursive
+Kleene--Brouwer order. Thus its unique solution is hyperarithmetical.
+Equivalently the solution is characterized by the arithmetical
+recursion equations; existence, uniqueness, and the same test for
+the complementary bit give a lightface $\Delta^1_1$ definition.
+Use its jump as the one oracle if a total default for an unsuccessful
+opening search is desired.
+
+Induction on target positions shows that a true bit is equivalent
+to the input subtree being well-founded and of rank at most the
+target rank. In fact it supplies a response at each child; a path in
+the input could then be followed forever. For well-founded input the
+remaining equivalence is the supremum-of-successors formula for
+rank. As in Proposition~\ref{kb}, the root-inclusive Kleene--Brouwer
+order of $D_e$ gives $\operatorname{rk}(D_e)<p_n$. The upper theorem
+and (1) give a $j$ whose diagonal rank covers the input root.
+Choose the first such $j$ by querying the table, then at each edge
+choose the first $d$ whose child bit is true. Finite replay yields
+the promised assignment. A proof of the upper bound therefore has
+a uniform consequence for all finite levels even when its own
+matrix selections use minimization in a well-order. Removing the
+oracle from this construction is a different effectiveness question.
+\end{proof}
+
+\begin{proposition}\label{noselector}
+Suppose $T\supseteq\A$ proves $\WF(d_j^h)$ for each standard $j$.
+There is no total computable function on primitive recursive tree
+indices which selects a covering diagonal $d_j^h$ for every
+$T$-provably pathless tree. Even a partial computable selector
+defined on all the trees provably pathless in $T+\Tr$ is impossible.
+\end{proposition}
+\begin{proof}
+For each machine $a$ form a primitive recursive tree $D_a$ with a
+root and a possible child $\langle t\rangle$. This child exists
+if $a(a)$ first halts at time $t$, with output $y$, and its subtree
+is exactly $C_{d_y^h}$. Testing the header uses a bounded simulation.
+Appending a finite matrix history gives a primitive recursive test,
+and its ordinary primitive recursive expression code $f(a)$ is
+computable from $a$. Suppose the proposed selector is $g$.
+Let $e$ be a program which, on input $a$, returns $g(f(a))$.
+If $g$ is total, $e(e)$ halts, say with output $j$. Arithmetic
+verifies this particular first halt and its uniqueness. Consequently
+$T$ proves $\WF(D_e)$ using its fixed proof for $d_j^h$.
+But $D_e$ has rank $\rho(d_j^h)+1$ owing to its extra root.
+The diagonal returned by $g(f(e))$ has rank exactly $\rho(d_j^h)$.
+
+In the partial case, if $e(e)$ diverged, the true universal sentence
+asserting this divergence would prove in $T+\Tr$ that $D_e$ has
+only a root. The domain promise would then force $g(f(e))$ to halt.
+Thus the halting case applies again.
+\end{proof}
+
+This applies at $h=2$ using the first fragment's fixed-diagonal
+proofs, and at $h=3$ under the hypothesis in Theorem~\ref{cut}(2).
+The diagonal argument is about a procedure given \emph{only the tree
+index}. A procedure receiving the actual proof can use different
+information; the proposition gives no obstruction to such a compiler.
+
+\section{All heights over a fixed base}
+Here the starting theory is fixed at $P=\A$. For each position $A$
+let $P_A$ be the recursively presented theory consisting of $P$
+and one axiom $\Rf(P_{A[d]})$ for each changed expansion $A[d]$.
+Use the simultaneous presentation in \cite{moves}.
+The reflection formula expresses ordinary uniform $\Pi^1_1$
+reflection with numerical parameters. Put
+\[
+            M=\A+\{\Rf(P_{s_h}):h=1,2,\ldots\}.
+\]
+Height indexes separate axioms. Both the base and the operation at
+a move are identical at every height. Let $\Tr$ consist of the true
+universal numerical sentences. We use the two following results
+of the preceding manuscripts, with their hypotheses made explicit.
+\begin{enumerate}
+\item $\A$ proves $\Rf(P_A)\to\WF(A)$, uniformly in $A$. The
+opposite implication holds in a theory having a coded $\beta$-model
+of $P$ and its satisfaction set \cite{moves}.
+\item $\Z+\Tr$ proves $\WF(s_h)$ for each fixed $h$. For the
+conclusion about all $\Pi^1_1$ sentences below we also use the
+stronger native conservation theorem of \cite{native}, which gives
+the same closed $\Pi^1_1$ consequences to $\Z+\Tr$ and
+$\A+\Tr+\{\WF(s_h):h\ge1\}$.
+\end{enumerate}
+\begin{theorem}
+Under the fixed-height input in item 2,
+$|M|_{\Pi^1_1}=|\Z|_{\Pi^1_1}$. Under its stronger conservation
+input, $M+\Tr$ and $\Z+\Tr$ have the same closed $\Pi^1_1$
+consequences, and $M$ and $\Z$ have exactly the same provably total
+numerical functions, up to equality on the standard natural numbers.
+\end{theorem}
+\begin{proof}
+In $M$ each fixed seed tree is pathless by item 1. By
+Proposition~\ref{kb} its rank is below $|M|$. The seed ranks are
+cofinal in the entire generated order, so Goucher's equality gives
+$|\Z|\le|M|$. In the opposite direction $\Z+\Tr$ proves each axiom
+of $M$ by items 1 and 2 and the coded model theorem for the fixed
+base. Each proof uses only finitely many true numerical premises,
+which preserve $|\Z|$ by Kreisel's theorem. This proves the ordinal
+comparison. For closed $\Pi^1_1$ consequences use the seed axioms
+already obtained in $M$ and the stronger clause of item 2.
+Finally a finite conjunction of true $\Pi^0_1$ axioms can be removed
+extensionally in either theory: race the given machine against
+the search for a counterexample and return zero if the search wins.
+The theory proves the race total by cases, and externally it computes
+the same function.
+\end{proof}
+
+For every fixed $n\ge1$, the particular axiom $\Rf(P_{s_{n+2}})$
+of $M$ is unprovable in $T_n$, even with all true lightface
+$\Sigma^1_1$ premises. Otherwise item 1 would give a proof of
+$\WF(s_{n+2})$. Proposition~\ref{kb}, Kreisel invariance, and
+the upper bound $p_n\le\beta_{n+1}=\rho(s_{n+2})$ contradict
+such a proof. This identifies, for each comprehension level,
+a specific matrix at which the fixed-base reflection already
+exceeds that level. It uses no fixed-diagonal lower theorem.
+
+\begin{proposition}
+Write $T_n^\dagger$ for $T_n$ with all true lightface $\Sigma^1_1$
+sentences. For $h\ge3$ let $q(h)$ be the least $n\ge1$ such that
+$T_n^\dagger\vdash\WF(s_h)$. Then $q(h)$ exists, is nondecreasing,
+and $q(h)\ge h-1$.
+\end{proposition}
+\begin{proof}
+For each fixed $h$, Goucher's equality puts $\rho(s_h)$ strictly
+below the supremum of the $Z_2$-provable order types. Choose one
+such order of greater type and a finite proof of its well-ordering.
+Some finite comprehension fragment $T_m$ proves the same sentence.
+Indeed, to put a given comprehension formula into the required
+form, replace bound number variables by singleton set codes.
+Relativize their quantifiers to singletons and read numerical
+atomic formulas arithmetically on the codes. The singleton tests
+are arithmetical and can be moved past unrelated binders.
+Ordinary prenex conversion now gives a finite string of set
+quantifiers over an arithmetic matrix. This preserves the original
+quantifier dependencies. A vacuous leading universal set quantifier
+is harmless, and a single $m$ covers the finitely many instances.
+An edge-decreasing assignment from $C_{s_h}$ into that order exists,
+and its existence is a true lightface analytic sentence. Arithmetic
+comprehension transfers pathlessness, so $T_m^\dagger\vdash\WF(s_h)$.
+The smaller seed is a descendant of the taller one, hence the least
+levels are nondecreasing. For $1\le n\le h-2$, the upper theorem gives
+$p_n\le\rho(s_{n+2})\le\rho(s_h)$, and analytic-premise invariance
+with Proposition~\ref{kb} rules out a proof in $T_n^\dagger$.
+\end{proof}
+
+Thus increasing a literal two-column height forces unbounded
+comprehension complexity even with the same true analytic premises
+at every level. More precisely, the same ranking argument applied
+inside each fixed fragment gives
+\[
+                q(h)=\min\{n\ge1:\beta_{h-1}<p_n\}.
+\]
+The strict inequality is essential here because the history tree
+includes its root. If one also uses the paper lower bound
+$\beta_{n-1}\le p_n$ of \cite{upper}, then
+$p_{h+1}\ge\beta_h>\beta_{h-1}$ gives the two-sided estimate
+$h-1\le q(h)\le h+1$. Its right-hand inequality has the additional
+dependency on the general finite-row lower bound, which the cited
+source distinguishes from its kernel-checked upper theorem.
+
+If all starting positions in the definition of $M$ are replaced by
+the empty matrix, there is just the one axiom $\Rf(\A)$.
+This latter theory has strictly smaller ordinary ordinal than $\Z$.
+Indeed $\Z$ has a coded $\beta$-model of a finite comprehension
+fragment that proves $\Rf(\A)$, and hence proves uniform
+$\Pi^1_1$ reflection for $\A+\Rf(\A)$. Reflection proves
+well-ordering of the recursive sum of that theory's provably
+well-ordered presentations, so the inequality is strict.
+The height dependence in $M$ therefore has mathematical content.
+These ordinal and conservation arguments do not assign consecutive
+three-row clock runs to the reductions of arbitrary $T_2$ proofs.
+
+\begin{thebibliography}{9}
+\bibitem{upper} hzy, \emph{Finite-row Bashicu matrix bounds for
+analytical comprehension}, revision \texttt{aecb272},
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/FiniteRowUpper.lean}{FiniteRowUpper.lean};
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/PROOF.md}{proof and conventions}.
+\bibitem{row} Ibid.,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/RowLimit.lean}{RowLimit.lean}.
+\bibitem{goucher} A.~P. Goucher, \emph{The proof-theoretic ordinal
+of full second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean}{Equality.lean}.
+\bibitem{walsh} J.~Walsh, \emph{Characterizations of ordinal analysis},
+\href{https://arxiv.org/abs/2209.09765}{Proposition 2.1}.
+\bibitem{simpson} S.~G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, \href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{Chapter I}.
+\bibitem{local} \emph{Finite three-row diagonals in the Bashicu
+matrix system and second projective comprehension}, companion.
+\bibitem{moves} \emph{Uniform reflection along the moves of a
+Bashicu matrix}, companion.
+\bibitem{native} \emph{Fixed Bashicu seeds and the consequences of
+full comprehension}, companion.
+\end{thebibliography}
+\end{document}

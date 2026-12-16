@@ -1,0 +1,168 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\pack}{\operatorname{pack}}
+\newcommand{\bst}{\operatorname{boost}}
+\title{The least seed for a prescribed Bashicu schedule}
+\author{}\date{}
+\begin{document}
+\maketitle
+For a bounded arithmetic guard $g(d,z)$ put
+\[
+\pack(v,u)=(v+u)^2+v+1,\qquad
+R_g(v,u)\ \longleftrightarrow\ \exists d\,g(d,\pack(v,u)).
+\]
+The first letter of a play is free. Each subsequent letter encodes a
+vertex $v$ and a certificate $d$ and requires
+$g(d,\pack(v,u))$ with $u$ the preceding vertex. Write $S_h$ for
+the two-column seed $(0^h)(1^h)$. Each letter $a$ updates the numerical
+register by $b'=\bst(b,a)$, initially $b=0$. The prescribed
+expansion digit for that letter is $b'$. A positive height $h$ is
+\emph{adequate} when these digits give a changed expansion at each
+letter of every legal finite word. This is the packed-order convention
+of \texttt{AddressPackedOrder.admissible} and the schedule
+of \texttt{AddressOneSeed.clock}.
+
+\begin{theorem}
+There is an effective family of bounded arithmetic guards $g_e$,
+each with a uniformly obtainable proof of the minimum principle for
+$R_{g_e}$, for which the least positive adequate height is
+\[
+        1+\mathbf 1_{\{e:\,e(e)\ {\rm halts}\}}.
+\]
+Every legal word has at most fifteen letters. When $e(e)$ halts,
+the shortest legal word witnessing failure at height one has exactly
+fifteen letters.
+\end{theorem}
+\begin{proof}
+Take a fixed bounded arithmetic formula $V(e,d)$ checking a finite
+halting computation of a universal register machine on the
+diagonal input encoded by $e$. Here $d$ bounds a computation table
+and its duration. For concreteness, use the fixed finite list of
+registers and program counter at each time as a single sequence.
+Include $t,b,c\le d$ in the certificate, or search for them below $d$.
+Read entry $i$ as the remainder of $b$ modulo $1+(i+1)c$.
+Checking a remainder uses a quotient at most $b$. All entries and
+the witnesses for their readback are bounded by the certificate.
+Check the initial tuple, the final halt instruction and each of the
+$t$ successive steps. The local instruction test is a fixed finite
+disjunction of arithmetic conditions. Every halting table has such
+a code by the finite Chinese remainder theorem. Thus
+$\exists d\,V(e,d)$ holds exactly on the halting set. This construction
+uses only bounded quantifiers, addition and multiplication
+\cite[Section 9]{marks}.
+
+Set $c_0=\bst(0,0)=12$ and $L=c_0+2=14$. Use the bounded guard
+\[
+    g_e(d,z)\ \longleftrightarrow\
+    V(\bar e,d)\ \land\
+     \bigvee_{u=0}^{L-1}z=\overline{\pack(u+1,u)} .
+\]
+The pairing polynomial is injective: for a fixed sum $s=v+u$
+its values are $s^2+1$ through $s^2+s+1$, and these intervals
+are disjoint. Thus $R_{g_e}(v,u)$ implies $v=u+1\le L$.
+For a nonempty set $X$ containing a point greater than $L$,
+any such point is $R_{g_e}$-minimal. Otherwise the greatest element
+of $X\subseteq[0,L]$ is minimal. This gives a single
+arithmetical-comprehension-base proof with $e$ free. Substitution
+of the numeral gives a proof code uniformly in $e$. The proof
+uses $V$ only by taking the second conjunct of the guard. Each
+legal word, apart from its first free letter, must increase vertices
+by one up to $L$. This gives the asserted length bound.
+
+We record the numerical facts about the fixed schedule. In
+\texttt{AddressScalarKernel} its polynomial-growth value at zero
+is zero, its digit cap is six, and its length cap is two.
+Its allowance at these values is nine. The table defining
+$\operatorname{peak}$ has minimum one and value one at zero.
+Consequently $\bst(0,a)=11+\operatorname{peak}(a)\ge12$.
+At any register value $b$ the update satisfies $\bst(b,a)\ge2b+2$.
+The agreement theorem for the scalar kernel identifies these
+digits with those of \texttt{clock}.
+
+From $S_1$, first digit $k$ leaves exactly $k+1$ zero columns.
+Every later digit deletes one such column until the matrix is
+empty. Hence the first fourteen letters can always be played.
+If no certificate is accepted, the only nonempty legal words
+are singletons, so $S_1$ suffices. If $V(e,d)$ holds, start with
+the letter zero, which names vertex zero. Follow it with the
+letters encoding $(1,d),\ldots,(L,d)$. This is a legal word
+of length fifteen. Its first digit is twelve, leaving thirteen
+columns for fourteen further letters. Its last move fails.
+
+From $S_2$, the first prescribed digit $k\ge12$ gives the one-row
+ramp $(0)(1)\cdots(k)$, after discarding the all-zero row.
+The second digit $\ell\ge 2k+2$ finds the immediate predecessor of the
+last column as its bad root. Its bad block has length one. Deleting
+the last column and appending $\ell$ extra copies of this block leaves
+$k+\ell$ columns. From nonzero width $w$, digit $q\ge2$ changes
+the width to $w-1$ if the bad block is empty, and otherwise to
+$w-1+qB>w$ where $B\ge1$ is the bad block's length. Thus every
+such move changes the matrix and loses at most one column.
+This supplies every remaining
+move of every word of length at most fifteen
+\cite[Definition 1.1 and Corollary 2.4]{hunter}. The two cases give
+the claimed minimum.
+\end{proof}
+
+\begin{corollary}
+On proof-bearing guard inputs with some adequate positive seed,
+computing the least such seed has Turing degree $\mathbf 0'$ in
+the sense of promise problems. Even on the family above, testing
+adequacy of the specified seed $S_1$ is $\Pi^0_1$-complete.
+\end{corollary}
+\begin{proof}
+A finite word witnessing a stationary prescribed move is a
+computably checkable witness to nonadequacy once its legality
+has been checked. Thus the halting oracle tests adequacy of each
+fixed positive height. Search heights upward until the first
+successful test, which exists on the promise. The theorem gives
+the reverse reduction already with a fixed bound of fifteen on
+word length and a computable family of valid proof codes.
+\end{proof}
+
+\begin{corollary}
+For a consistent recursively axiomatized $U\supseteq\mathsf{PRA}$
+with the usual proof predicate, there is a guard with a supplied
+minimum-principle proof such that height one is adequate but $U$
+cannot prove its adequacy. On that input $\mathsf{PRA}$ proves the
+adequacy of height two.
+\end{corollary}
+\begin{proof}
+Use in place of $V(\bar e,d)$ a bounded verifier $V_U(d)$ for a
+certified $U$-proof of $0=1$. A certificate may contain the
+accepting computation of the proof checker. Choose the usual
+arithmetization so that $\forall d\,\neg V_U(d)$ is $\operatorname{Con}(U)$.
+The two height computations above require only finite strings,
+primitive recursive register updates and the elementary width
+formula. They apply in $\mathsf{PRA}$. More explicitly, if a
+certificate $d$ is accepted, the fixed list of fifteen letters
+constructed from $d$ witnesses failure at height one. Conversely,
+in the absence of a certificate every legal word has length at
+most one. For height two, the fifteen-letter bound follows from
+the succession of vertices, regardless of which certificates are
+accepted. Thus $\mathsf{PRA}$ proves that adequacy at one is
+equivalent to $\operatorname{Con}(U)$ and proves adequacy at two.
+The second incompleteness theorem gives the claim. If $U$ is
+$\Sigma^0_1$-sound, it also cannot prove nonadequacy at one.
+\end{proof}
+
+The unbounded quantities in this example are numerical
+certificates carried by individual letters. The legal trees
+have rank one or fifteen. If the player may choose the first digit
+independently of the prescribed schedule, the single choice
+fourteen at $S_1$ leaves fifteen columns for all remaining moves
+in either case. The halting degree here measures minimization
+for the fixed schedule.
+
+\begin{thebibliography}{2}
+\bibitem{hunter} R.~Hunter, \emph{Well-Orderedness of the Bashicu
+Matrix System}, \href{https://arxiv.org/html/2307.04606v3}{arXiv:2307.04606v3}.
+\bibitem{marks} A.~Marks, \emph{Computability Theory},
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=45}{Section 9}.
+\end{thebibliography}
+\end{document}

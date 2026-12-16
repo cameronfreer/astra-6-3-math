@@ -1,0 +1,257 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\KB}{\operatorname{KB}}
+\newcommand{\ot}{\operatorname{ot}}
+\newcommand{\WO}{\operatorname{WO}}
+\newcommand{\ZZ}{\mathsf Z_2}
+\newcommand{\PRA}{\mathsf{PRA}}
+\title{Relation tables in place of formula cutoffs for second-order arithmetic}
+\author{}\date{}
+\begin{document}
+\begin{abstract}
+We replace the formula-code filtration in the finite-matrix manuscript by two bounds
+on operations on relations, their depth and their arity. The numerical order on
+the resulting records can be specified before a syntax for second-order formulas
+has been chosen. We prove transfer of the two ordinal bounds, conditional on
+the seeded-record and bounded-interrogation lemmas of that manuscript.
+We also obtain a strict growth estimate along a computable subsequence.
+The argument retains the model-existence input to well-foundedness.
+\end{abstract}
+\maketitle
+
+\section{A block with two sorts of arguments}
+In the preceding manuscript~\cite{draft}, a cutoff on formula codes determines
+both the available comprehension instances and part of the schedule on which
+finite records are tested. We change the blocks. We make no assertion that the
+old and new blocks at equal indices have equal order types.
+
+Write $N$ for a numerical coordinate and $R$ for a row coordinate. At level
+$k\ge 4$ allow signatures $\sigma$ which are words of length at most $k$ on
+$N,R$, including the empty word. Each argument is represented by a natural
+number. For $0\le i\le k$ a table $U_{i,\sigma}(u,\vec x)$ gives the incidence
+bit of relation name $u$ on a tuple of signature $\sigma$. There is a separate
+array $A(r,n)$ of bits. The following instructions specify all mathematical
+tests on a complete table.
+\begin{enumerate}
+\item At level zero reserve names for false and true in each signature,
+for $A$ in signature $RN$, and for the graphs and predicates of the fixed
+finite numerical library of~\cite{draft}, including $0$, successor and the
+timed-tree test. Use their actual primitive recursive numerical interpretations.
+There is no graph converting a row coordinate to a numerical one. Enforce
+the seed equation $A(g,\langle j,b\rangle)=1\leftrightarrow s(j)=b$, with $g$
+a named row and $s$ the input stream.
+\item From level $i<k$ to $i+1$, tables on relation names give copy, complement,
+intersection, pullback by every sort-preserving tuple of coordinate selections,
+and projection off a final coordinate of either sort. Require the incidence
+equation for each operation. Pullback permits repetition and unused arguments.
+Replace the existential in a projection equation by two elementary tests.
+A positive output gives a named witness whose input bit must be one. An
+input bit of one at any challenged argument forces a positive output.
+No injectivity or extensionality test on relation names is needed.
+\item For every $i$ and signature $N\sigma$, a table $q$ takes a name $u$
+and an assignment $\vec a$ for $\sigma$ to a row. Require
+\[
+        A(q(i,N\sigma,u,\vec a),n)=U_{i,N\sigma}(u,n,\vec a)
+        \quad\text{for every }n.
+\]
+In particular the numerical value used internally to store $\vec a$ is
+never an argument of the relation whose section is being taken.
+\end{enumerate}
+Two sorts are essential here. With an operation coercing a number $n$ to the
+row with numerical name $n$, complement and diagonal substitution on $A$ would
+give $n\mapsto 1-A(n,n)$. The section law could then require its own diagonal
+bit to equal its complement.
+
+For precision fix the displayed order of the table families, the letter order
+$N<R$, and the library of~\cite{draft} in its stated order. Use distinct field
+and test tags in the order of the instructions (operands in the displayed order,
+and $N$ before $R$ for the two projections). Use Cantor pairing on naturals,
+and the word coding $c(\varnothing)=0$,
+$c(vb)=1+\langle c(v),b\rangle$ for variable-length lists, including signatures
+and coordinate maps. Number the finite base names in the stated order within
+each signature. Any remaining finite tie, such as the order of the two
+projection tests, can be fixed once as above. Use tags independent of $k$.
+At length $m$ perform all well-typed tests of index below $m$ for which the
+input and table reads are present. Ignore the remaining indices. Write
+$P^*_k(s,v)$ for this test on two words of length $m$. The choices of address
+and digit order are part of the construction. Recoding the formulas of a
+proof leaves all of these choices unchanged.
+
+As in~\cite{draft}, $Q^*_k$ consists of words of digits
+$\langle s(j),\langle a_j,b_j\rangle\rangle$. For each nonempty $v$ with
+$c(v)<m$ and $P^*_k(s\upharpoonright |v|,v)$, require
+$(a_{c(v)},b_{c(v)})<_{\rm lex}(a_{c(v^-)},b_{c(v^-)})$.
+Set $B_k=\KB(Q^*_k)$ and $C^*=\sum_{k\ge4}B_k$. The sibling order is the
+ordinary order on numerical digits. Validity and comparison are primitive
+recursive, since testing a fixed instruction involves a bounded list of
+table reads computable from its arguments and previously read values.
+\section{Transfer of the bounds}
+\begin{lemma}
+For each fixed $k$, the seeded-record lemma of~\cite{draft} implies in
+$\ZZ$ that every input $s$ admits a complete table for $P^*_k$.
+\end{lemma}
+\begin{proof}
+For this proof only, form a finite list of expressions for each signature
+at each level. Start with the base relations; at the next level take all
+the indicated operations on the preceding finite lists. Use a fresh variable
+of the appropriate sort for projection. The lists are nonempty because
+they contain false or its successive copies. Translate each expression to
+a formula with a fixed list of free coordinates. Include the formulas
+for pullbacks with repeated or permuted arguments, their subformulas, and
+the designated numerical sections. Only finitely many formulas occur.
+Choose an old cutoff containing them and take a complete seeded record.
+
+Use its actual rows for $A$. At level zero interpret the reserved names as
+prescribed; other names denote false. At later levels let some initial
+segment name the finite list and let surplus names denote its first entry.
+The operation tables return the index of the constructed expression on
+the decoded operands. Define $U$ by evaluation in the old countable row
+structure. Evaluation over this structure has numerical quantifiers over
+row indices and agrees with the old recorded bits on the finite list,
+by induction on the formulas. Use the least successful index at a true
+projection and a default otherwise. For $q$ use the old comprehension row
+for the decoded formula at these very parameters. Thus even a challenge at
+an arbitrary name, outside the initial segment, obeys every equation.
+Old numerical names for formulas occur only in this existence proof.
+\end{proof}
+
+\begin{lemma}
+Given a checked header in the bounded-interrogation lemma of~\cite{draft},
+one can choose $k$ and use $P^*_k$ in that lemma. The number of sequential
+prefix requests has a primitive recursive bound in the header.
+\end{lemma}
+\begin{proof}
+Compile each required formula to a circuit with its free variables as
+typed coordinates. Compile numerical terms by their graphs: introduce
+temporary numerical coordinates for subterms, intersect their graph
+conditions with the literal, then project the temporaries away. A variable
+uses equality or a coordinate selection. Build Boolean gates by complement
+and intersection, and quantifiers by projection and complement. Align
+coordinate lists by pullback and align levels by copying. Include the
+intermediate circuits, the duals, and a section with the distinguished
+number coordinate first for every comprehension query. Unused distinguished
+coordinates are introduced by pullback. Choose $k$ above all widths and
+levels in this finite construction. Both the compilation and this maximum
+are primitive recursive by finite syntax traversal.
+
+Read the operation outputs in circuit order. These names can be retained
+throughout the interrogation since they are independent of the argument
+values. A formula-bit request now reads the output incidence at the given
+tuple. A selected quantifier child reads the projection witness; a challenge
+uses the candidate test. For term graphs, the actual tuple of subterm values
+witnesses existence. Conversely any successful tuple must equal those values,
+as is seen in subterm order from the elementary graph equations. On a finite
+trial one exposes that tuple by following the finitely many projection
+witnesses. Thus a disagreement at a literal or a gate exposes a failed
+table test after at most a fixed number of further reads for that circuit.
+The same reasoning applies to a dual gate formed by complements. For
+comprehension use the above section and its table equation at the challenged
+number. The input graph and row-membership atom use $A$ directly.
+
+More explicitly, to handle a batch of assignments of variable size, group
+their reads by circuit instruction and witness-read stage. At each stage
+request one prefix through the maximum of the finitely many addresses.
+Selecting a failing assignment is a bounded scan. This keeps the count of
+successive reads independent of the size of the batch and the values of
+the witnesses. Log the actual test indices and issue the final request
+past them and their addresses as in the original lemma. All the additional
+checks are finite scans, with primitive recursive bounds in the header and
+the available prefix. Their local correctness follows by bounded induction
+over the emitted instruction list in $\PRA$.
+\end{proof}
+
+\begin{theorem}
+Subject to the two manuscript lemmas used above, $\ot(C^*)=
+|\ZZ|_{\Pi^1_1}$. Every fixed standard block and every fixed standard
+proper initial segment is provably well-ordered in $\ZZ$.
+\end{theorem}
+\begin{proof}
+A descending sequence in $B_k$ gives a path in $Q^*_k$ by arithmetic
+comprehension. Take a complete table for its input by the first lemma.
+Along its prefixes the active pairs would descend in $\mathbb N^2$
+in lexicographic order. Fixed finite sums are therefore provably
+well-ordered. Their types bound $C^*$ from above by the supremum of
+provable order types.
+
+Conversely, for a proof of $\WO(R)$ use the header for absence of paths
+in the timed tree of descending $R$-strings. The second lemma supplies
+the interrogation in one block. On a legal prefix of length $m$, assign
+the pair (remaining requests, pending request length minus $m$). A legal
+extension decreases the pair. Placing these pairs at the active slots as
+in the manuscript maps each timed history extension to a proper word
+extension in $Q^*_k$. The rank of the root of the ordinary tree of
+descending $R$-strings is $\ot(R)$. Decorating every prefix by its first
+acceptance time preserves extension. The position of the image root in
+$B_k$ is consequently at least $\ot(R)$, so $\ot(R)<\ot(B_k)$.
+\end{proof}
+
+\section{How much growth follows?}
+For a fixed input stream $s$, let $T_k(s)$ consist of all finite trial
+words $v$ passing $P^*_k(s\upharpoonright |v|,v)$. There is an exact
+description of a path through $Q^*_k$: it gives an $s$ together with a
+map from $T_k(s)$ to $\mathbb N^2$ strictly decreasing on every edge.
+Conversely, given $s$ and such a map, enter its pair at each address
+$c(v)$ for $v\in T_k(s)$ and put zero pairs elsewhere. This gives a
+path. Both directions follow by reading individual slots and hold in
+arithmetic comprehension. Thus a branch of $T_k(s)$ suffices to
+obstruct the pair assignment, as does a well-founded $T_k(s)$ whose root
+rank is at least $\omega^2$. The seeded-record proof always supplies the
+first obstruction. It gives no formula for the order type of $B_k$.
+
+Write $\alpha_k=\ot(B_k)$. The global address conventions give
+$T_{k+1}(s)\subseteq T_k(s)$: every test at level $k$ still has the
+same index and reads the same cells. The same inclusion holds on every
+finite input prefix. There are therefore fewer active constraints on
+the outer record at level $k+1$, and the identity embeds $Q^*_k$ in
+$Q^*_{k+1}$ preserving its Kleene--Brouwer order. In particular
+$\alpha_k\le\alpha_{k+1}$. Strictness at every successive level would
+require a separate argument.
+\begin{theorem}
+There is a computable strictly increasing sequence of block indices
+$k_0,k_1,\ldots$ such that
+\[
+                  \alpha_{k_{i+1}}>\omega^{\alpha_{k_i}+1}.
+\]
+\end{theorem}
+\begin{proof}
+For each fixed $k$, append a greatest element to $B_k$ and form the
+recursive presentation of Cantor polynomials on that exponent order,
+with strictly decreasing exponents and positive finite coefficients.
+Its type is $\omega^{\alpha_k+1}$. From $\WO(B_k)$, $\ZZ$ proves that
+these polynomials are well-ordered. Indeed, on a hypothetical decreasing
+sequence, the leading exponent stabilizes by well-foundedness, then its
+coefficient stabilizes. Pass to a tail and repeat on the remaining
+polynomials. An empty remainder cannot occur on that tail, since it
+would be the least one. Repeated stabilization would give infinitely
+many strictly decreasing exponents. The predicates for eventual finite
+prefixes are arithmetic in the sequence; comprehension collects the
+prefixes. This gives a proof of the well-ordering claim.
+
+Obtain such a proof effectively, for example by enumerating proofs for
+this specific sentence once $k$ is given. Use the lower-bound construction
+of the preceding theorem with this order as $R$. Its block may be taken
+larger than $k$, since every instruction used by the interrogation remains
+available. This gives the next index, starting with $k_0=4$. Proof search
+here merely selects indices for the growth estimate. It is absent from
+the definition of the orders.
+\end{proof}
+
+This is a lower estimate along selected levels. It neither evaluates a
+particular $\alpha_k$ nor gives an upper recurrence for $\alpha_{k+1}$ in
+terms of $\alpha_k$. The same amplification argument works for many
+cofinal presentations. The seeded-record lemma still supplies the
+well-foundedness of each block. To explain the ordinal effect of row
+projection and the section law intrinsically would require further
+upper bounds, for example an assignment to a separately understood
+system that respects these operations.
+
+\begin{thebibliography}{1}
+\bibitem{draft} \emph{A finite-matrix ordinal analysis of full second-order
+arithmetic}, project manuscript, sections 2--3 (seeded realizability,
+bounded interrogation and the rank of certified histories).
+\end{thebibliography}
+\end{document}

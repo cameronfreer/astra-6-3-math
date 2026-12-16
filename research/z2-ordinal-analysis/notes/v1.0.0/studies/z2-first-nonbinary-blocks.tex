@@ -1,0 +1,271 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\Tr}{\operatorname{Trans}}
+\title[Pair matrices above Bachmann--Howard]{The first nonbinary blocks in pair-matrix descent}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(H=D_0D_20\) in Buchholz's term system. We give an online
+matrix response for every strict descent below \(D_0(D_20+H)\).
+The opening matrix has six columns. Each subsequent digit is the
+number of principal symbols in the requested term plus the number
+of occurrences of \(D_2\). The response and exact paths between the
+encoded terms have finite proofs in primitive recursive arithmetic.
+In the external ordinal interpretation the segment has order type
+\(\omega^{\beta+\beta}\), where \(\beta\) is the Bachmann--Howard ordinal.
+\end{abstract}
+
+\section{The notation and its initial segment}
+Use the standard terms of Buchholz \cite[\S2]{buchholz}. A term
+is a finite, nonincreasing list of principals \(D_i a\), with \(0\)
+the empty list. The operation \(+\) below denotes list concatenation
+where the result is standard. Compare principals by subscript, then
+argument, and compare lists lexicographically. A principal \(D_i a\)
+requires \(a\) standard and each member of \(G_i(a)\) strictly
+smaller than \(a\). In computing \(G_i\), each principal \(D_j c\)
+with \(j\ge i\) contributes \(c\) and \(G_i(c)\). A smaller subscript
+contributes nothing. Set
+\[
+ H=D_0D_20,\qquad Q(c)=D_0(D_20+c),\qquad K=Q(H).
+\]
+Here \(H\), occurring inside the argument of \(K\), is a one-element
+list. Write \(F(c)\) for its forest encoding, listing the pair
+(depth, subscript) of each principal in preorder, roots at depth zero.
+For terms \(b<H\), put \(I(b)=F(b)\), except that the numeral \(n\)
+has \(n+1\) zero columns. In particular \(I(0)\) is a singleton.
+
+\begin{lemma}\label{normal}
+Every standard \(t<K\) has a unique form
+\[
+   Q(c_1)+\cdots+Q(c_j)+b,\qquad
+   H>c_1\ge\cdots\ge c_j\ge0,\quad b<H.
+\]
+All such forms are standard. For \(c<H\), its forest has binary
+subscripts and zero-labelled roots.
+\end{lemma}
+\begin{proof}
+For a top-level \(D_0a<H\), we have \(a<D_20\). Every argument
+inside \(a\) belongs to \(G_0(a)\) and hence is also below \(D_20\).
+All subscripts of \(a\) are therefore at most one. For a principal
+between \(H\) inclusive and \(K\) exclusive, the outer subscript
+is zero. Its argument is between the lists \(D_20\) and \(D_20+H\),
+so it starts with \(D_20\) and its tail \(c\) is below \(H\).
+Conversely \(D_20+c\) is standard. Its \(G_0\)-members consist of
+zero and arguments in \(c\), all strictly below \(D_20+c\).
+Thus \(Q(c)\) is standard. For the endpoint \(c=H\), the additional
+body \(D_20\) still lies strictly below \(D_20+H\). Comparing and
+sorting the top-level principals gives the claimed form and uniqueness.
+\end{proof}
+
+Put \(\Delta=((0,0),(1,1),(2,2))\). Write \(\up U\) for increasing
+all first coordinates by one, and set \(P(U)=\Delta\,\up U\).
+Concatenation of words is juxtaposition. Given the form in
+Lemma~\ref{normal}, define
+\[
+ J(t)=
+ \begin{cases}
+ I(b),&j=0,\\
+ P(F(c_1))\cdots P(F(c_j))F(b),&j>0.
+ \end{cases}
+ \qquad S=P(\Delta).
+\]
+In particular \(\Delta=J(H)\). Within a binary forest, preorder
+comparison agrees with term comparison. At a proper prefix of a
+child list, an additional child has greater depth than any vertex
+following the finished list. The same argument compares two
+\(P\)-factors. A following factor begins at depth zero, whereas any
+continuation of a payload has positive depth. Every binary forest
+is smaller than \(\Delta\), since it cannot match the third column
+after the first two. The extra zero in the codes of finite numerals
+preserves their comparison with all other terms. Thus \(J\) preserves
+and reflects order, and \(J(t)<S\) for all \(t<K\).
+
+\section{One changed move}
+A raw binary forest is any preorder depth list with binary labels
+and zero-labelled roots. Siblings need not be sorted. Call a word
+of the form \(P(U_1)\cdots P(U_j)V\) a block word, with all \(U_i,V\)
+raw binary forests, possibly empty. Every prefix of a block word is a
+block word. In particular a prefix ending inside the first two columns
+of a marker ends in a raw binary forest.
+
+We use the native expansion \(A[q]\) at digit \(q\). In row zero,
+parents are nearest earlier strictly smaller depths. In row one the
+parent is the nearest strictly smaller label on the row-zero ancestor
+chain. A terminal with no parent is deleted. Otherwise use the
+highest row having a parent \(p\), delete the terminal, then append
+\(q\) copies of the segment from \(p\) through the former penultimate
+column. A row-zero pivot leaves copied columns unchanged. With a
+row-one pivot, copy \(i\) increases the depths of descendants of
+\(p\), including \(p\), by \(i\) times the terminal-to-parent depth
+difference. Labels are unchanged. Digits zero always truncate.
+
+\begin{theorem}\label{cover}
+Let \(B=J(t)\), \(t<K\). If \(A\) is a block word or \(S\), \(B<A\),
+and \(q+1\ge |B|\), then \(B\le A[q]<A\). The result is a block word.
+\end{theorem}
+\begin{proof}
+We recall the local binary argument of \cite[\S2]{binary} so that
+its use inside a payload is explicit. A final zero-labelled nonroot
+at depth \(d+1\) has its parent at depth \(d\). Write \(A=XU(d+1,0)\),
+with \(U\) starting at that parent. Then \(A[q]=XU^{q+1}\). A target
+below \(A\) that continues past \(XU\) next has depth at most \(d\).
+At smaller depth it is below the next copy. At equal depth its next
+sibling subtree is at most the already matched pruned subtree \(U\),
+by the target's sibling order. A proper prefix of \(U\) as a subtree
+leaves that subtree before the next positive-depth internal column of
+\(U\). Thus each further equal sibling can be compared afresh.
+There are enough copies since \(q+1\ge |B|\).
+
+For a final label one in a binary forest, take its nearest
+zero-labelled ancestor \(p\), at depth \(d\), and put \(k>0\)
+for the depth difference. With \(U\) again starting at \(p\),
+the child after \(X\) consists of the first \(q+1\) blocks of
+\[
+ R=U\,(\up^kU)\,(\up^{2k}U)\cdots.
+\]
+All intervening columns are descendants of \(p\), which proves the
+formula. To exceed \(XR\) after matching \(XU\), the smaller target
+must replace the old terminal \((d+k,1)\) by \((d+k,0)\), giving a
+vertex \(v\) below \(p\). At the position of \(v\) the ray repeats
+after shifting depth by \(k\). A first upward disagreement must occur
+inside the subtree of \(v\), since leaving it returns to depth at most
+\(d+k\). Subtract root depths when comparing the subtrees at \(v,p\).
+The subtree at \(v\) first exceeds the normalized ray \(|U|\) columns
+earlier than the subtree at \(p\), hence exceeds the latter subtree.
+Their root labels agree, whereas \(G_0\) at \(p\) requires the body
+at \(v\) to be strictly smaller. This contradiction proves the bound.
+For the opening \(\Delta\) against a binary target, the same calculation
+uses \(p=(1,1)\), \(k=1\), and \(U=((1,1))\). The new equal-label
+vertex \((2,1)\) is an immediate child, so \(G_1\) gives the required
+strict inequality. These arguments allow the empty binary target and
+the raw encoding of a numeral, whose vertices still form a standard list.
+
+Apply these comparisons at the end of a block word. A disagreement
+before the pivot segment, or a target ending there, is already settled.
+The zero-depth starts of the components and the marker distinguish
+the remaining cases. In particular a binary target component cannot
+match a full marker. If a target high component were to match only
+the beginning of a terminal binary component and then exhibit its
+marker, it would exceed that binary component at or before column three,
+contrary to \(B<A\). At a matched high component the columns following
+its marker are exactly its lifted binary payload until the next root.
+An earlier exit from this payload goes to depth zero and is smaller
+than any internal continuation. These observations allow the preceding
+binary comparisons inside a matched terminal binary forest or payload:
+any ordinary siblings or support vertices used in the comparison are
+vertices of the target's standard binary argument or tail.
+
+Three boundary cases remain. A terminal zero-depth root is the least
+column and deletes for every digit. At a final lifted root \((1,0)\)
+the pivot is the root of the entire high component. The row-zero rule
+repeats that pruned high component \(q+1\) times. If the target goes on
+at depth zero after matching the pruned component, its subsequent
+high siblings have at most its value by Lemma~\ref{normal}. A binary
+tail is smaller than every high component. This proves the same
+copy comparison at the top level. Finally, an empty last payload gives
+\(A=X\Delta\) and \(A[q]=X\Delta[q]\). A target below \(X\Delta\)
+which extends \(X\) must continue with a binary tail, since another
+full marker would reach or exceed \(A\). The opening comparison for
+\(\Delta\) applies. In each case the copy formula leaves a block word.
+It strictly decreases the old word at or before the old terminal.
+
+At \(S\) the final pivot is inside its lifted diagonal, so that
+\(S[q]=\Delta\,\up(\Delta[q])\). A binary target already falls below
+the outer marker. For a high target, its first payload \(F(c)\) is
+bounded by \(\Delta[q]\) by the opening comparison. The latter has
+length \(q+2>|F(c)|\). If the entire payload matches its prefix, any
+next target column has depth zero and the new word continues at
+positive depth. Thus the whole target is covered. The formula for
+\(S[q]\) gives strict decrease and membership in the stated class.
+\end{proof}
+
+\section{Replay, translation and endpoint}
+Let \(s(t)\) count principal occurrences and \(e(t)\) count occurrences
+of \(D_2\). Each high factor adds one column to its symbol count,
+and contributes exactly one \(D_2\), so \(|J(t)|\le s(t)+e(t)+1\).
+For any finite strictly descending sequence below \(K\), start at \(S\)
+and play \(s(t)+e(t)\) at each requested \(t\). Theorem~\ref{cover}
+gives a changed step ending at or above \(J(t)\) on every turn.
+For an exact path to \(B=J(t)\) from \(S\) or any larger code, repeat
+the digit and truncate after each move to width \(W=|B|\) by zero
+digits. This preserves the comparison and the block class. After
+one round each boundary word has width at most \(W\), depths at most
+the column index (starting at zero), and labels at most two. Strict
+lexicographic decrease bounds the number of further rounds by
+\((W+1)(3W+3)^W\). The digits, truncated ray comparisons, stopping
+bound, and finite histories all use primitive recursion and induction
+on bounded tests. This gives the assertions about paths and online
+replies in PRA, without a well-foundedness assumption.
+
+For clarity the association with the pair translation \cite{pair} can
+also be read directly from its clauses. In \(P(F(c))\) every edge in
+either row has its coordinate gap one, and parentless positions in
+row zero have equal coordinates. The same holds in each nonempty
+prefix and in concatenations of these components with binary forests.
+Thus the reducedness characterization \cite[\S6.6, \texttt{RTPS\_iff\_condAB}]{pair}
+applies. The three-column diagonal has value \(H\): at its last leaf
+condition VI acts at the root mark, converting \(D_0D_10\) to \(D_0D_20\).
+After this diagonal, each new lifted binary root invokes condition I
+at the outer root mark and appends \(D_00\) to its argument. For an
+internal binary leaf the ordinary marking induction of \cite[\S4]{binary}
+now takes place in the appended tree. More explicitly, a zero leaf
+invokes I, a one leaf below one invokes III, and a one leaf below zero
+invokes V or VI according to whether the parent immediately precedes
+it. In the latter case its parent is a former final leaf with empty
+body. These give precisely the required child insertion. The parent
+is admissible: the only interior position with successive rising
+row-one edges is the middle column of the marker, never the parent
+of an appended leaf. The marked parent subtree lies on the rightmost
+branch. Replacement there updates each ancestor mark including the
+root mark, since the subexpression ends with closing parentheses only.
+This proves \(\Tr(P(F(c)))=Q(c)\). The component-sum clause appends
+each later singleton as \(D_00\). The leading singleton convention
+is exactly the offset in \(I\); hence \(\Tr(J(t))=t\).
+At \(S\) the final VI acts at the lifted root rather than at the
+nonadmissible middle column of the lifted diagonal. It replaces the
+mark \(D_0D_10\) by \(D_0D_20\) inside the outer argument. This
+gives \(\Tr(S)=K\).
+
+There is a literal opening from the three-row seed \(((0,0,0),(1,1,1))\)
+to \(S\) padded by a zero row. One certificate concatenates the digit
+lists \(7,0^{k_i}\), in order, for
+\[
+ (k_1,\ldots,k_9)=(4,6,13,20,6,13,20,13,18).
+\]
+Here the exponent counts repetitions of the digit zero. This finite
+identity can be checked using the same expansion in three rows:
+in a copy at a pivot of row \(r\), apply the depth-increment rule
+separately to every row \(i<r\), using the row-\(i\) ancestor chain.
+For example, the prefix \(\Delta(1,0)\) of \(S\) represents \(Q(D_00)\);
+its child at \(q\) is exactly \(\Delta^{q+1}\). It covers all finite
+strings of \(H\)'s followed by one smaller term, of type \(\beta\cdot\omega\).
+
+Finally let \(\beta\) denote the external order type of the segment
+below \(H\), the Bachmann--Howard ordinal in this convention
+\cite[Corollary 7.44]{garcia}. Each descending list of high factors,
+allowing repetitions, is an ordinary Cantor normal form with
+exponents \(<\beta\), where the empty list represents zero. For
+each such list there is a final tail of type \(\beta\). Lemma~\ref{normal}
+therefore gives \(\beta\cdot\omega^\beta=\omega^{\beta+\beta}\),
+using \(\omega^\beta=\beta\). This computes the order type of the
+standard terms covered by the theorem. To pass \(K\) the payloads
+must themselves admit a nonbinary marker; Theorem~\ref{cover}
+assumes binary payloads.
+
+\begin{thebibliography}{9}
+\bibitem{binary} \emph{A pair-matrix response for descent below the
+Bachmann--Howard ordinal}, companion manuscript, December 2026.
+\bibitem{buchholz} W. Buchholz, \emph{A new system of proof-theoretic
+ordinal functions}, Ann. Pure Appl. Logic \textbf{32} (1986), 195--207.
+\bibitem{garcia} P. Garc\'ia Cornejo, \emph{Investigations on the
+structural properties of Carlson's \(<_{1}\)-relation}, LMU Munich,
+Corollary 7.44.
+\bibitem{pair} Koteitan and contributors, \emph{Pair sequence system},
+revision \texttt{d1be91f}. \href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a/lean}{Source modules and proofs}.
+\end{thebibliography}
+\end{document}

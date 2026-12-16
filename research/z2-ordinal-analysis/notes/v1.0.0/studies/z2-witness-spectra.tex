@@ -1,0 +1,872 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\WO}{WO}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\KB}{KB}
+\DeclareMathOperator{\ot}{otp}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\ATR}{\mathsf{ATR}_0}
+\newcommand{\CC}{\Pi^1_1\text{-}\mathsf{CA}_0}
+\newcommand{\ck}[1]{\omega_1^{\mathrm{CK},#1}}
+\newcommand{\B}{\mathbb N^{\mathbb N}}
+\newcommand{\NN}{\mathbb N}
+\setlength{\emergencystretch}{1.4em}
+\title[Witness ranks at a depth-two edge]{Witness ranks at a depth-two edge\\ in second-order arithmetic}
+\author{}\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+First projective comprehension proves existence of a witness to a
+fixed recursive tree test for which every successful fiber at oracle
+$X$ has rank $\omega_1^{\mathrm{CK},X}$. No labeling in the generated
+Bashicu order can rank the entire witness tree at the empty oracle.
+For depth-two agreement of models we give an exact criterion in
+terms of the orders available for ranking a witness. When both
+models restrict the search to a shared list of orders, depth-one
+agreement suffices. Externally the supremum of least witness ranks
+is the lightface ordinal $\delta^1_2(X)$.
+For a finite batch of effective branch challenges we give a uniform
+witness substitution. With consumers clocked by native matrices,
+one depth-one edge proves that the computation history tree is
+well-founded exactly when the input clock terminates on every
+digit stream. The resulting history ranks at finite two-row
+diagonals are cofinal in the two-row segment, assuming its
+pair-sequence calibration.
+\end{abstract}
+\maketitle
+\section{A single test of exact rank}
+
+Write $\WF(T)$ for absence of an infinite branch in a tree of finite
+strings of natural numbers. All trees have a root. The rank of a
+leaf is zero and the rank of a node is the supremum of the ranks
+of its children plus one, with the addition taken before the
+supremum. For a well-founded tree $\rk(T)$ means the rank of its
+root. Write $\ck X$ for the supremum of the order types of all
+$X$-recursive well-orders. We work in ordinary classical set theory
+for external ordinal calculations. A claim in a subsystem of
+second-order arithmetic is identified explicitly.
+
+Define $T_e^X$ as follows. Its nodes are finite lists of pairs
+$(a_j,t_j)$. For every adjacent pair of positions $j-1,j$,
+machine $e$ with oracle $X$ must have accepted the pair
+$(a_j,a_{j-1})$ within $t_j$ steps. The root and all one-term
+nodes are present. No condition is imposed on the run time of
+the machine at other inputs. With a fixed machine convention these
+are primitive recursive tests relative to the oracle.
+
+\begin{lemma}\label{family}
+The ranks of the well-founded $T_e^X$ are cofinal in $\ck X$,
+and each such rank is strictly below $\ck X$. Their ill-founded
+indices $I_X$ have the Turing degree of the hyperjump of $X$,
+relative to $X$, uniformly in $X$.
+\end{lemma}
+\begin{proof}
+For a machine deciding a well-order on $\NN$, a node ending in $a$
+has rank equal to the order type below $a$. Indeed its possible
+successors range over all smaller elements, with as many copies
+of a successor as there are sufficiently large time bounds. These
+copies have equal rank. The root has the type of the entire order.
+Orders on $\NN$ suffice for cofinality. Conversely the
+Kleene--Brouwer order of a well-founded $X$-recursive tree is an
+$X$-recursive well-order on its field and bounds its tree rank.
+Its successor also has an $X$-recursive copy.
+
+An $X$-recursive tree $S$ is ill-founded precisely when its
+Kleene--Brouwer order is ill-founded. Compile the strict comparison
+on nodes into the machine just described, rejecting malformed codes.
+Isolated natural numbers outside the field introduce no infinite
+descent. This reduction is uniform, also for subtrees above given
+nodes. Conversely membership in $I_X$ asserts the existence of a
+branch in an $X$-recursive tree. This proves the degree claim by the
+tree definition of the hyperjump. The equivalence with
+Kleene--Brouwer well-ordering used here holds already over $\ACA$:
+from a descending sequence select recursively successive prefixes
+extended infinitely often, using arithmetic comprehension. Below a
+prefix extended infinitely often the next entries on those extensions
+are nonincreasing and eventually constant.
+\end{proof}
+
+A witness consists of an indicator $I\subseteq\NN$ and a sequence
+of functions $p_e\in\B$. For definiteness use a Baire real for $Y$:
+one row supplies membership bits modulo two and the other rows are
+the values of the $p_e$. Functions can be represented by their
+graphs in second-order arithmetic. Form a tree $G(X,Y)$ with a
+common root and two sorts of children as follows.
+\begin{itemize}
+\item For $e\notin I$, attach $T_e^X$, identifying its root with
+the child labeled $(0,e)$.
+\item For $e\in I$ and $t$ for which $p_e\upharpoonright t\notin
+T_e^X$, attach an infinite unary branch under a child labeled
+$(1,e,t)$. For all other such labels include no child.
+\end{itemize}
+Membership in this tree requires finitely many oracle queries. This
+definition fixes the tree itself, so that adding a unary stem or a
+new root would change the asserted exact rank.
+
+\begin{theorem}\label{obstruction}
+The theory $\CC$ proves $\forall X\exists Y\,\WF(G(X,Y))$. In
+the full standard model every successful $Y$ satisfies
+\[
+       I=I_X,\qquad \rk(G(X,Y))=\ck X .
+\]
+Relative to $X$ the least degree of a successful witness is that
+of the hyperjump of $X$.
+\end{theorem}
+\begin{proof}
+Success is equivalent to giving a branch in every tree marked by
+$I$ and marking all the ill-founded trees. An unmarked ill-founded
+tree remains below its child; a false branch certificate leaves an
+infinite unary branch. If the two conditions hold, an infinite
+branch in $G$ would choose one child and contradict them.
+In $\CC$, form the set of pairs $(e,s)$ from which an infinite
+extension in $T_e^X$ exists, using comprehension and complement.
+For every marked root choose the least extendible successor at
+each step. Arithmetic recursion relative to this one set collects
+all branches simultaneously. The same construction is computable
+in $X\oplus I_X$ by the uniform subtree reduction of Lemma~\ref{family}.
+Every successful witness computes $I_X$. At success the only
+children are the roots of well-founded $T_e^X$, whence
+\[
+          \rk(G(X,Y))=\sup_{e\notin I_X}(\rk(T_e^X)+1)=\ck X
+\]
+by both parts of the cofinality calculation.
+\end{proof}
+
+\begin{corollary}\label{nobm}
+At $X=\varnothing$, no successful witness tree admits a labeling
+of all its nodes in the generated BM4 order strictly decreasing
+at each child. This remains true without any effectiveness
+condition on the label assignment.
+\end{corollary}
+\begin{proof}
+Use well-ordering and totality of the order by nonempty changed
+expansion paths on generated matrices \cite{hunter,bm}. It has a
+recursive copy. Enumerate all finite paths from all finite seeds,
+list the distinct normalized outputs without repetition, and compare
+two unequal outputs by dovetailing the searches for a path in either
+direction. Totality gives termination. The published well-ordering
+argument is the substantive input to this step; no calibration with
+$\mathsf Z_2$ is required. The order type of the copy is below
+$\omega_1^{\mathrm{CK}}$. For any strict labeling in a well-order,
+induction up the tree bounds each node rank by the position of its
+label. Applying this at the root contradicts Theorem~\ref{obstruction}.
+\end{proof}
+The corollary concerns ranking every node after selecting a
+successful semantic witness. A proof reduction can interrogate
+only part of such a witness. In particular, the corollary gives
+no lower bound of $\omega_1^{\mathrm{CK}}$ on a proof-theoretic
+ordinal.
+
+\section{An internal criterion for an edge}
+
+Let $C\subseteq D$ be two second-order structures with the same
+numbers, arithmetic operations and membership on old sets. Suppose
+that both satisfy $\ACA$ and $C\prec_{\Sigma^1_1}D$, with number
+and set parameters allowed from $C$. The number domain may be
+nonstandard. A depth-two edge also requires agreement on all
+$\Sigma^1_2$ formulas over $C$. One may use a fixed tree normal
+form $\exists Y\,\WF(T_e^{X,Y})$ instead: each fixed prenex
+formula reduces to such a test by forming its arithmetic tree
+family in the parameters. Families can alternatively be given as
+a real of paired finite strings in $C$, evaluated at $Y$. We use
+these conventions interchangeably, with the same definition of
+the fiber in both structures. The coded-node application of
+\cite{diag} supplies these hypotheses for the depth-one part of
+an edge.
+
+For a tree $T$ and a presented linear order $K$, let
+$\operatorname{Dec}(f,T,K)$ say that $f$ maps nodes, including
+the root, into $K$ and decreases at every child. This is arithmetic.
+Given $X,e$, let the spectrum in $D$ consist of those $K$ that
+$D$ regards as well-orders and for which
+\[
+             D\models\exists Y,f\,\operatorname{Dec}(f,T_e^{X,Y},K).
+                                                               \tag{1}
+\]
+It is upward closed under embeddings available in $D$.
+
+\begin{theorem}\label{edge}
+The inclusion is a depth-two agreement if and only if, for every
+$X,e$ from $C$, each nonempty spectrum (1) meets the orders coded
+in $C$. For coded $C,D$ the criterion can be tested arithmetically
+in the pair of codes, with all quantifiers over their number
+indices. No assumption of external well-foundedness is required.
+\end{theorem}
+\begin{proof}
+Within either model an affirmative test has a ranking into a
+well-order: take the Kleene--Brouwer order of the witness tree
+and send each node to itself. Conversely a ranking into a
+well-order precludes an infinite path by arithmetic comprehension.
+Thus nonemptiness of the spectrum in $D$ is exactly affirmation
+of the test in $D$.
+
+If the two models agree at depth two, an affirmative test in
+$D$ has a witness $Y$ in $C$. The Kleene--Brouwer order of the
+fiber belongs to $C$ and remains a well-order in $D$ by depth-one
+agreement. This gives the required member of the spectrum.
+Conversely, suppose $K\in C$ belongs to the spectrum. With
+parameters $K,X,e$ the assertion about existence of $Y,f$ is
+$\Sigma^1_1$. It transfers to $C$, which also regards $K$ as
+well-ordered. This proves affirmation in $C$. Affirmation in $C$
+always transfers up under the depth-one hypothesis, by using its
+witness and agreement on well-foundedness. This proves the
+equivalence. Relativizing the finitely many fixed formulas in
+the criterion to indexed sections gives its last assertion.
+\end{proof}
+
+In particular, one can replace every depth-two edge in the
+finite-chain theories $B_{2,r}$ of \cite{diag} by depth-one
+agreement and this condition. All quantifiers about ranks in
+the replacement refer to particular orders and particular
+functions in the later node. This applies also to the Henkin
+countermodel construction, where an internal infinite expansion
+prevents the use of the full standard model for the number sort.
+
+\begin{theorem}\label{truncated}
+Fix a sequence of comparisons $(K_m)_{m\in\NN}$ given uniformly
+arithmetically in parameters common to $C,D$. It can also be a
+sequence presented as sections of any real in $C$. The two
+models always agree on the truncated test
+\[
+  \exists m\,\bigl(\WO(K_m)\ \land\
+       \exists Y,f\,\operatorname{Dec}(f,T_e^{X,Y},K_m)\bigr).     \tag{2a}
+\]
+This holds for every such list at once, including in models
+with nonstandard numbers. In the finite-chain theories of
+\cite{diag}, replace depth-two agreement by depth-one agreement
+and agreement on all tests (2a). The resulting length-$r$ theory
+is equivalent to $B_{1,r}$ for each standard $r$. Their union has
+ordinary ordinal $p_1=|\Pi^1_1\text{-}\mathsf{CA}_0|$, strictly
+below that of a single unrestricted depth-two edge at every seed.
+\end{theorem}
+\begin{proof}
+Take the witnessing number in the model affirming (2a).
+The other model has that same number. For this fixed index
+well-ordering agrees by $\Pi^1_1$ correctness, and existence
+of the labeling and witness agrees by $\Sigma^1_1$ correctness.
+The arithmetic interpretations of $K_m$ coincide. This transfers
+the conjunction in either direction, without any bound on $m$.
+Omitting the well-order test gives the same agreement conclusion.
+The argument applies inside the ambient theory to the relativized
+tests on two codes: tree normalization for the fixed arithmetic
+tests is uniform in the list, seed and index. Thus the replacement
+adds no requirement at a depth-one edge. Apply the conservation
+and strictness comparison in \cite[Theorem 7.1]{diag}; finite-chain
+conservation has the antecedent \cite[Corollary 2.15]{asy}.
+\end{proof}
+For example, take $m$ to code a native matrix and $K_m$ its
+recursive strict descendant order, with a default at unused
+indices. Allowing the whole list gives (2a). Theorem~\ref{edge}
+tests whether the \emph{unrestricted} spectrum in $D$ is nonempty
+before seeking a member from $C$. Replacing both sides by (2a)
+loses exactly this implication.
+
+\section{The external ordinal of the spectra}
+
+In the remainder the number domain is standard. For a real $X$
+write $\delta^1_2(X)$ for the supremum of the types of well-orders
+on subsets of $\NN$ whose domain and comparison are lightface
+$\Delta^1_2(X)$. Parameters other than $X$ are numerical.
+Let $\mathcal T(X)$ consist of total oracle-recursive families
+$Y\mapsto T^{X,Y}$ of rooted trees. For each family having a
+well-founded fiber define
+\[
+          m_X(T)=\min\{\rk(T^{X,Y}):\WF(T^{X,Y})\}.
+\]
+Both definitions are external. Relabeling the indices of the
+computable families does not change either collection.
+
+\begin{theorem}\label{delta}
+Every defined $m_X(T)$ is strictly below $\delta^1_2(X)$, and
+\[
+               \sup_{T\in\mathcal T(X),\,m_X(T)\ {\rm defined}}
+                           m_X(T)=\delta^1_2(X).                 \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+The successful witnesses form a nonempty $\Pi^1_1(X)$ set.
+The effective Novikov--Kond\^o--Addison basis theorem supplies
+a $\Delta^1_2(X)$ witness \cite{mos}. Its tree has a
+$\Delta^1_2(X)$ Kleene--Brouwer ordering, since relative
+computation uses only finite parts of that witness. More
+explicitly, correct finite oracle computations have
+$\Sigma^1_2(X)$ definitions for either output bit.
+The successor of the resulting well-order is still
+$\Delta^1_2(X)$. This gives the strict upper bound.
+
+For the converse fix a $\Delta^1_2(X)$ real coding a well-order
+$L$, including its field. For each bit $k$ choose complementary
+$\Sigma^1_2(X)$ definitions of its two possible values, using
+the same two formulas for all $k$. In tree normal form,
+value $i$ at $k$ is asserted by $\exists z\,\WF(S^{X,z}_{i,k})$.
+A witness $Y$ codes proposed bits and a witness $z_k$ for each
+proposed value. Construct a root with children for every $k$,
+beneath which sit the corresponding test trees. At one further
+child attach the tree of finite strictly descending sequences
+in the order read from the proposed bits. This is an
+$(X,Y)$-recursive family even for malformed proposals: the local
+descent checks use the proposed field and comparison directly.
+Every successful fiber decodes the true bits because each of
+its test trees is well-founded. Its descending-sequence subtree
+has root rank $\ot(L)$ by induction on positions. Conversely,
+in the external full universe choose countably many witnesses
+for the true bits. They give a successful fiber since each
+component is well-founded. The minimum is at least $\ot(L)$.
+Taking all $L$ gives the lower bound in (2).
+\end{proof}
+
+For an arithmetically closed collection of reals $C$ let
+$\lambda_C$ be the supremum of the types of its externally
+well-founded orders. Call $C$ a $\beta$-model if it is correct
+about existence of branches with its parameters, and a
+$\beta_2$-model if it is correct also at the second projective
+level, in the full standard universe \cite{ms}.
+
+\begin{corollary}\label{height}
+For a $\beta$-model $C$ one has
+\[
+              C\text{ is a }\beta_2\text{-model}
+       \quad\Longleftrightarrow\quad
+              \forall X\in C\quad\delta^1_2(X)\le\lambda_C.     \tag{3}
+\]
+\end{corollary}
+\begin{proof}
+Assume depth-two correctness. Every successful test over $X\in C$
+has a witness in $C$ whose fiber is truly well-founded by
+$\beta$-correctness. Its Kleene--Brouwer order belongs to $C$,
+as does the successor of that order. Thus the minimum tree
+rank is below $\lambda_C$. Take the supremum in (2).
+
+Conversely, for an affirmative test take a fiber of minimum rank.
+By (2) and the hypothesis, some order $K\in C$ has type
+strictly larger than that rank. In the external universe the
+node ranks yield a decreasing labeling into $K$. The existence
+of a witness and \emph{some} such labeling is analytic in
+$K,X,e$, so $\beta$-correctness supplies both inside $C$.
+Apply Theorem~\ref{edge} with the full universe as $D$.
+\end{proof}
+
+The oracle in (3) matters. Already at the empty oracle
+$\delta^1_2(\varnothing)>\omega_1^{\mathrm{CK}}$, by the strict
+part of (2) and Theorem~\ref{obstruction}. These are heights of
+semantic witness trees. The ordinary ordinal of each recursively
+axiomatized sound theory under discussion is recursive. For
+example, the sum of its provably well-ordered recursive
+presentations, in proof-certificate order and with primitive
+recursive comparisons, gives a recursive well-order cofinal in
+its ordinal. A bound for finite proof reductions must therefore
+account for how a proof uses the ranking certificate in (1).
+Equations (2) and (3) alone cannot provide a recursive matrix
+bound for $B_{2,r}$.
+
+\begin{corollary}\label{sep}
+For every real $X$ there are countable standard-number models of
+$\ATR$ with $X\in C$, the complete code of $C$ in $D$, and
+$C\prec_{\Sigma^1_1}D$, which agree on all tests (2a) but disagree
+on a depth-two tree test with sole real parameter $X$.
+\end{corollary}
+\begin{proof}
+Codes for $\beta$-models of $\ATR$ containing $X$, with satisfaction
+data, form a $\Pi^1_1(X)$ class. Require that an actual branch
+through a tree in the model implies existence of a section which is
+a branch. After moving the actual branch quantifier to the front all
+remaining tests are arithmetic in the code and branch. The converse
+is arithmetic absoluteness. A countable elementary substructure of
+the full model shows nonemptiness. The basis theorem supplies a
+$\Delta^1_2(X)$ code for such a $C$.
+
+Form the ordered sum, in section-index order, of the orders that
+$C$ judges to be well-orders, inserting a singleton at other indices.
+The comparison and field are arithmetic in the code of $C$. Each
+summand is truly well-ordered by correctness. Each finite partial
+sum has a presentation in $C$, by arithmetic comprehension there
+and external finite induction. The summands exhaust its well-order
+types. Thus the sum has type $\lambda_C$. Its successor has a
+$\Delta^1_2(X)$ presentation. Apply the lower-bound construction
+of (2) to that successor: every successful fiber has rank at least
+$\lambda_C+1$. There is a successful fiber in the full universe
+and none in $C$, where every successful fiber would be truly
+well-founded and bounded by its Kleene--Brouwer order in $C$.
+Choose $D$ elementary in the full standard structure containing
+the complete code and all sections of $C$. It affirms this test.
+Both structures are externally correct at depth one, hence agree
+on every truncated test by Theorem~\ref{truncated}.
+\end{proof}
+
+\section{Relative agreement can miss a branch at every stage}
+
+The difference between relative and external correctness persists
+for elementary chains. This gives a test of any attempt to use
+(3) directly on the nodes of a finite-chain proof.
+
+\begin{theorem}\label{low}
+For every real $X$ there is a single real $W$ coding a sequence
+$C_0,C_1,\ldots$ of countable $\omega$-models of $\mathsf Z_2$,
+with satisfaction relations, such that
+\[
+ X\in[C_0],\qquad C_i\in[C_{i+1}],\qquad
+ [C_i]\prec [C_{i+1}],\qquad
+ \ck{X\oplus W}=\ck X.
+\]
+All stages agree on the indices of the $X$-recursive trees of
+Lemma~\ref{family} having a branch. Some tree with an actual
+branch is missing from this common list. Every stage satisfies
+$\exists Y\,\WF(G(X,Y))$, and every witness to this statement in
+any stage has an externally ill-founded tree.
+\end{theorem}
+\begin{proof}
+The requirement on $W$ preceding the ordinal equality is
+arithmetic in $W,X$. Check the compositional clauses for each
+supplied satisfaction predicate, acceptance of all axioms in
+the recursive presentation, membership of the previous code,
+and agreement on all formulas with earlier parameters. To
+compare assignments one quantifies over indices for equal
+sections, which is arithmetic. All number quantifiers are
+standard here. The class is nonempty: in the full two-sorted
+standard structure take a countable elementary substructure
+containing $X$, then one containing the complete code of the
+first and its sets, and continue. Each set of numbers and
+each satisfaction predicate being requested is a real.
+Apply the relativized Gandy basis theorem to the resulting
+nonempty analytic class of codes over $X$ \cite{gandy}.
+This gives the asserted equality of recursive ordinals.
+
+A successful external witness in any stage is computable in
+$W$ (including the numerical index of its section). Its tree
+would then be recursive in $X\oplus W$. If well-founded, its
+root rank would be strictly below $\ck{X\oplus W}=\ck X$,
+contrary to Theorem~\ref{obstruction}. But $\mathsf Z_2$ in
+each stage proves existence of a witness. Each positive claim
+of a branch in a $T_e^X$ has an actual branch, by arithmetic
+absoluteness. If every genuinely ill-founded tree were so marked,
+an internal successful witness would be externally successful,
+since its positively marked branches are genuine and all
+remaining component trees would be well-founded. Thus some
+genuinely ill-founded index is omitted. Elementarity makes the
+omission common to the whole chain.
+\end{proof}
+
+Moreover the seed can carry witnesses for every true
+parameter-free $\Sigma^1_1$ sentence. Choose such an $X$ coding
+one witnessing section for each true sentence in tree normal
+form. Arithmetic comprehension and absoluteness then give
+all those sentences in every stage. The missed branch in the
+theorem is relative to this $X$. This distinguishes the role
+of the parameter-free truths in the ordinal comparison of
+\cite{diag} from correctness at the seed. These standard-number
+models cannot contain an infinite expansion of a genuinely
+well-founded matrix.
+
+\section{Finite interrogation of ordinal labels}
+
+There is a positive counterpart to Corollary~\ref{nobm}. Suppose
+a reduction uses ordinal values only by asking how new values
+compare with previously named ones, including equality. The
+values may be positions in the well-order $K$ in (1), of any
+semantic height. Copies of a name retain their values. Assume
+the reduction supplies its own decreasing query budget in a
+well-order $J$. A move from budget $\alpha$ announces its
+new budget $\beta<\alpha$ before a label for the new observation
+is required. Only comparisons between named values must be
+preserved. On introduction a name can be compared with every earlier
+name, or its insertion position is supplied. Comparisons left
+undetermined until after both labels have been frozen would require
+a different interface. In particular the simulation does not evaluate
+ordinal arithmetic on an unseen part of $K$.
+
+Let $F(J)$ consist of nonempty finite subsets of $J$, ordered by
+largest symmetric difference: the larger set contains the largest
+point at which the two sets differ. When $J$ has type $\alpha$,
+write $F(\alpha)$ also for its order type. This is the binary
+ordinal notation with its least element removed. The following
+online assignment needs only the comparisons made in the run.
+
+\begin{theorem}\label{online}
+From initial budget $\alpha$ there is an irrevocable assignment
+of labels in $F(\alpha)$ preserving and reflecting every comparison
+on every legal finite history. Repeated observations use the
+original label. For the game allowing every order-consistent
+insertion and every smaller announced budget, $F(\alpha)$ is
+the least possible ordinal target.
+\end{theorem}
+\begin{proof}
+At the first observation of $y$ with announced budget $\beta$,
+give it the set
+\[
+       S_y=\{\beta\}\ \cup\
+           \{\beta_x:x\text{ has already been named and }x<y\},
+                                                               \tag{4}
+\]
+where $\beta_x$ was the budget at the first observation of $x$.
+Along a run these budgets strictly decrease. Consider two
+different observations $x<y$. At times before the earlier of
+them, an earlier value less than $x$ is also less than $y$.
+Any differing bit there therefore favors $y$. If $y$ came
+first, its own bit is one and is absent from $S_x$. If $x$
+came first, its bit is present in both sets. The later bit
+for $y$ is present in $S_y$ and absent from $S_x$; any
+intervening difference also favors $y$. The largest difference
+therefore favors $y$ in either case. This proves strictness.
+The equality rule handles all remaining comparisons.
+
+For optimality $F(0)=0$, and partition at the element
+$\{\beta\}$ in $F(\beta+1)$. Sets below it form $F(\beta)$.
+Above it, removing $\beta$ identifies the remaining sets with
+another copy of $F(\beta)$. At limits every finite subset
+lies at an earlier stage. Hence
+\[
+        F(\alpha)=\sup_{\beta<\alpha}
+                         (F(\beta)+1+F(\beta)).
+\]
+After the first move to $\beta$ an adversary can require all
+further new values on either side of the frozen first label.
+Induction gives a required segment of type at least $F(\beta)$
+on each side. The recurrence proves optimality. Only finite
+order constraints are used by this adversary; every resulting
+play can be realized inside a well-order.
+\end{proof}
+
+\begin{corollary}\label{copy}
+Suppose an initial obligation has ordinal budget $\alpha>0$.
+Each reduction consumes one live obligation of budget $\gamma$
+and creates a finite list of obligations of budgets strictly
+below $\gamma$, retaining all other obligations. Each reduction
+may name a finite batch of values, duplicate old names, and
+subsequently compare names originating in different branches.
+Under the comparison interface above there is one consistent
+online assignment throughout the chronological run. Its labels
+embed into the ordinal
+\[
+                        \omega^{\,\omega\cdot\omega^\alpha}.
+                                                               \tag{5}
+\]
+For a generated BM4 matrix $P$ of epsilon-number position
+$\alpha$, all labels have native matrix representatives strictly
+below $P$. In particular this applies to finite diagonals
+$d_n^h=(0^h)(1^h)\cdots(n^h)$ for $n\ge1,\ h\ge2$, using the
+native Cantor normal form calculation of \cite{hardy}.
+\end{corollary}
+\begin{proof}
+Sort the current obligation budgets in decreasing order, with
+repetitions. The sum of $\omega^\gamma$ over that list strictly
+decreases at each reduction: the coefficient at the greatest
+changed exponent decreases. Its initial value is $\omega^\alpha$.
+Let $m$ denote the sum \emph{after} the current reduction. In
+a batch of size $k$ spend the distinct slots
+$\omega m+(k-1),\ldots,\omega m$. Skip all slots for an empty
+batch. The next nonempty batch starts below every slot already
+spent, regardless of its size, since its new sum is strictly
+less than $m$. All slots are below $\omega\cdot\omega^\alpha$.
+Apply (4) once in global chronological order, maintaining the
+same table for every branch. Independent tables could assign the
+same label to two different names that later meet.
+
+Represent a nonempty finite set of slots
+$\xi_0>\cdots>\xi_{\ell-1}$ by the ordinary Cantor sum
+$\omega^{\xi_0}+\cdots+\omega^{\xi_{\ell-1}}$. Comparison of
+these ordinals agrees with comparison at the largest difference,
+giving (5). If $\omega^\alpha=\alpha$, then also
+$\omega\cdot\alpha=\alpha$ and the bound in (5) equals $\alpha$.
+The operations to produce the representatives on generated
+matrices are addition and $\xi\mapsto\omega^\xi$, with natural
+numbers represented from the zero and unit. Left multiplication
+of $m$ by $\omega$ replaces each displayed summand
+$\omega^\gamma$ by $\omega^{1+\gamma}$. The companion
+\cite{hardy} constructs these operations and recognizes a
+generated epsilon position by its columns: it has width at
+least two, a unique zero column, and no column $(1,0,\ldots)$.
+The stated diagonals meet these conditions.
+\end{proof}
+
+\begin{corollary}\label{nodes}
+Suppose the rank obligations for a witness tree consist of returning
+a label for a queried node, returning the same label for a repeated
+node, and making child labels smaller than parent labels whenever
+both are queried. With the budgets of Corollary~\ref{copy}, (5)
+suffices without access to the witness's semantic ranks.
+\end{corollary}
+\begin{proof}
+Compare the queried strings by their Kleene--Brouwer order,
+using the ordinary order on entries and placing proper extensions
+below their prefixes. This is a computable total order on all finite
+strings. A copy uses the same string and the same cached label.
+Apply (4) to these comparisons. Disjoint trees can be distinguished
+by a fixed tree identifier in the first coordinate of the comparison.
+\end{proof}
+This corollary even applies to the infinite unary tree. Every play
+with decreasing budgets receives consistent answers on its finite
+domain, although a single total labeling of that tree would give
+an infinite descent. Consequently a proof which has to put a
+\emph{total} rank map into a previously specified order of $C$
+still needs the witness and order membership supplied in (1).
+
+Thus a budget already assigned to the finite interrogations can
+cover copying, equality and comparisons between surviving names
+without increasing an epsilon diagonal. The unsupplied premise for
+$B_{2,r}$ is a decreasing budget for every actual reduction that
+chooses, changes, or exposes a witness. The semantic calculation
+in Section~3 and the comparison protocol above do not establish
+that premise.
+
+\section{Eliminating a finite batch of branch challenges}
+
+For the particular comprehension application in Theorem~\ref{obstruction}
+one can eliminate its semantic witness against a class of effective
+consumers and obtain a two-row upper bound for the search itself.
+A consumer receives a number $a$, a Baire oracle $g$, and a proposed
+witness $Y$. Write $X$ for the graph of $g$, using a fixed numerical
+pairing. The consumer computes a finite batch size and, for each
+member of the batch, a proposed infinite path in $G(X,Y)$ by an
+oracle program for its coordinates. All computations may query
+$Y$ and $g$ adaptively. A coordinate can include the first tag.
+Require $\CC$ to prove that these programs are total on the
+indicated arguments. Relative primitive recursive programs meet
+this hypothesis. The batch size and its paths can depend on the
+very witness being challenged.
+
+\begin{theorem}\label{consumer}
+Given these programs there is an oracle search, uniform in their
+indices, returning a finite string $s$, its zero extension $Y_s$,
+and a finite refuting prefix for \emph{each} path in the batch
+computed at $Y_s$. It suffices to output $s$ as the index of
+$Y_s$. The theory $\CC$ proves termination for every $a,g$.
+The tree of computation histories over all $a,g$ has a recursive
+presentation provably well-founded in $\CC$.
+
+Assuming the two-row identification in \cite{pair}, for each
+such consumer one finite two-row diagonal bounds this entire
+history tree strictly from above in ordinal rank. This bounds
+the search against the whole batch, including its dependence on
+the substitution $Y_s$.
+\end{theorem}
+\begin{proof}
+Enumerate finite strings $s$, simulation times, and finite lists of
+prefix lengths by dovetailing. Simulate the size at $Y_s$; require
+the list to have precisely that size. Compute the requested
+coordinates and test each alleged prefix for membership in
+$G(X,Y_s)$. Accept only on completion of all simulations with
+all tested prefixes outside the tree. A zero batch has an empty
+list of tests. This gives an oracle machine. All successful
+certificates can be checked by bounded traces with the given $g$.
+
+Reason in $\CC$. Take a successful global witness $Y$ from
+Theorem~\ref{obstruction}. The size computation has a finite
+value at $Y$. For each member its total coordinate program gives
+a real by arithmetic comprehension; that real has a prefix
+outside $G(X,Y)$. One can obtain all the finite refutations at
+once: for a batch index the condition that a simulation and the
+failed membership test have finished is an existential number
+test relative to $Y,g$. Least successful traces can be chosen
+by arithmetic comprehension, then bounded on the finite batch.
+Include the size computation as well. Only finitely many values
+of $Y$ were queried in all those traces, including during tree
+membership testing. Choose $s$ long enough to agree with them.
+Running on its zero extension repeats the same computations
+and produces the same size, requested coordinates and failures.
+The search therefore accepts. This argument proves the asserted
+termination with $a,g$ universally quantified.
+
+Use a fixed oracle-machine interpreter. A finite history chooses
+$a$ first, then records one instruction step at a time, branching
+over the numerical answers to oracle requests to $g$. Require
+agreement on repeated requests and stop on acceptance. Dovetailed
+computations use this same oracle. Syntax, step checks and finite
+consistency give a recursive tree; one may use a primitive
+recursive small-step coding. In $\ACA$ an infinite path yields
+a consistent partial oracle. Arithmetic comprehension extends
+it to a total $g$ by filling unqueried arguments with zero.
+Induction on computation time identifies every recorded step
+with that of the search on $a,g$, contradicting the termination
+just proved. Thus $\CC$ proves well-foundedness of the tree
+and of its recursive Kleene--Brouwer order. The type of the
+latter is strictly below $p_1$, since its successor is also
+provably well-ordered. The finite two-row diagonals are cofinal
+in $p_1$ under the cited identification. Choose one strictly
+above the Kleene--Brouwer type. An order embedding gives a
+strict label for every instruction transition, uniformly over
+inputs in the sense that one order and embedding suffice.
+This last comparison is external. The argument does not compute
+the diagonal index or a primitive recursive labeling.
+\end{proof}
+
+There is a converse limitation even for computable attackers.
+At a given oracle $X$, every $X$-computable proposed witness
+$Y$ admits an $X$-computable path through $G(X,Y)$. For clarity,
+given an index for $Y$, the recursion theorem yields a machine
+index $e$ whose comparison accepts $(0,0)$ if the candidate
+leaves $e$ unmarked, and otherwise accepts no pairs. It first
+evaluates the candidate bit at its own index; this terminates.
+If unmarked, the time of acceptance supplies a constant padded
+descent in $T_e^X$. If marked, the purported branch fails by
+length two since the comparison is empty, and the fault child
+gives a constant unary tail. In both cases the path and its tag
+are computable in $X$ using the supplied index. Thus the finite
+witness in Theorem~\ref{consumer} depends essentially on the
+consumer. An arbitrary proof using a depth-two edge can demand
+a total rank in a particular order and can use its own theory
+to establish termination of its consumers. Those cases exceed
+the hypotheses of Theorem~\ref{consumer}.
+
+\subsection*{A two-sided comparison for clocked consumers}
+One can remove the proof of consumer totality from the inputs.
+For fixed $m\ge1$, start each size or coordinate computation at
+the two-row diagonal $d_m^2$. A program is a primitive recursive
+oracle transition on a numerical state. It can halt with a value,
+or return a digit and a new state. In the latter case expand the
+current matrix at that digit, returning zero on exhaustion.
+The size and coordinate programs can be given separately. Each
+coordinate starts with a fresh clock. Use the relative primitive
+recursion grammar with numerical queries to $g,Y$; malformed
+programs return zero. This specifies an effective class directly
+on finite arrays. It includes an instruction which reads the
+next $g(i)$, advances the index, and expands at that digit.
+
+Let $H_m$ be the recursive history tree of the search in
+Theorem~\ref{consumer} with the program indices included in its
+initial number input. Use instruction-by-instruction traces of
+the dovetailing interpreter, with a recorded reply at every
+oracle query, including a repeated query. In particular simulations
+of batch size need to produce a value before a candidate can
+be accepted. Use an ordinary simulation without optimizing away
+instructions in the supplied programs.
+
+\begin{theorem}\label{clocked}
+Assume the calibration of the two-row segment with $p_1$ and
+the fixed-diagonal termination proofs in $\CC$ from \cite{pair,classes}.
+For every standard $m\ge1$ there exists a standard $k$ with
+\[
+ \rho(d_m^2)\ \le\ \rk(H_m)\
+   \le\ \ot(\KB(H_m))\ <\ \rho(d_k^2).
+                                                               \tag{6}
+\]
+Consequently $\sup_m\rk(H_m)=p_1$. The upper diagonal at $m$
+works for all programs in the displayed grammar and every oracle
+input, including all finite batches and adaptive substitutions.
+\end{theorem}
+\begin{proof}
+For a fixed $m$, $\CC$ proves uniform totality of the clocked
+interpreter. Evaluation of a relative primitive recursive program
+is provably total uniformly in its finite syntax: use arithmetic
+induction on the code construction, quantifying over numerical
+arguments, and arithmetic induction on each primitive recursion
+argument, with the oracles as parameters. An infinite loop
+through completed transitions would give a real coding an
+infinite changed expansion from $d_m^2$, by arithmetic
+comprehension. Use the proof of $W(d_m^2)$ for this $m$.
+Thus a single application of Theorem~\ref{consumer} to the
+universal interpreter gives the strict upper bound for $H_m$.
+
+For the lower bound specialize the initial input to a size program
+which consumes $g(0),g(1),\ldots$ as expansion digits and returns
+zero precisely at exhaustion. It ignores $Y$. Map a nonempty
+finite changed expansion history with digits $u_0,\ldots,u_{j-1}$
+to the computation prefix ending with the first reply to the
+request for $g(j-1)$, supplying the indicated digits and giving
+consistent repeated replies. For the empty history stop just
+after the initial program selection. So long as the clock has
+not yet exhausted on the available digits, no simulation can
+already return a size. Dovetailing eventually runs a simulation
+long enough to request the next digit. No other fresh oracle
+index can be requested first, since all active size simulations
+read in the indicated order and ignore the candidate witness.
+This proves that the map exists also for a last digit giving the
+empty clock, when we stop at its reply. Each child maps to a
+proper extension. Induction on tree rank gives the first
+inequality, and the middle one holds for any well-founded tree.
+The two-row diagonals have ranks cofinal in $p_1$, proving the
+supremum formula.
+\end{proof}
+
+\begin{theorem}\label{oneedge}
+There is a uniform relative version. For any starting matrix $P$
+form $H(P)$ by the clocked interpreter above, stopping also at
+any unchanged move. Over the one-edge theory $B_{1,1}$ one has
+\[
+                 \forall P\,[\,W(P)\ \longleftrightarrow\
+                                            \WF(H(P))\,].          \tag{7}
+\]
+Here $W(P)$ says there is no infinite sequence of changed expansions.
+\end{theorem}
+\begin{proof}
+For the upper direction work in $B_{1,1}$ and assume $W(P)$.
+Given the input $a,g$, put $g$ into the first model $C$ of a
+depth-one edge $C\to D$, coding functions by graphs. The common
+number sort contains $a,P$. The later model $D$ also satisfies
+$W(P)$ by downward absoluteness. We describe a successful
+witness \emph{as evaluated in $D$}, which suffices for termination.
+
+Inside $D$, compute from the code for $C$ the indices $e$ for
+which a section of $C$ is a branch in $T_e^X$, where $X$ is
+the graph of $g$. For every marked tree choose its least such
+section index and assemble its branch. Both operations are
+arithmetic in the code and the seed. An unmarked tree has no
+branch in $D$ because the edge gives agreement on existence
+of a branch for all numerical indices and parameters in $C$.
+Thus $D$ verifies the two conditions in the proof of
+Theorem~\ref{obstruction} for the assembled witness. That proof
+uses first projective comprehension to obtain a witness in
+general; its verification from the two conditions is arithmetic
+comprehension plus the definition of a path.
+
+Now reason in $D$. Its $W(P)$ gives uniform totality of the
+clocked programs. At the assembled witness each path attempt
+fails at a finite prefix. The finite-trace argument of
+Theorem~\ref{consumer} uses only arithmetic comprehension once
+the successful witness is supplied, and yields a halting trace
+on $a,g$. This trace is numerical. Its correctness transfers to
+the ambient structure by arithmetic agreement. An infinite
+history would supply an $a,g$ for which no such trace exists,
+as in the proof of Theorem~\ref{consumer}. This proves $\WF(H(P))$.
+
+Conversely a real giving an infinite changed expansion from $P$
+can itself serve as the digit oracle to the distinguished size
+program in the proof of (6). It never returns a batch size on
+any candidate, so the dovetailing search runs forever. Recording
+its steps gives an infinite history by arithmetic comprehension.
+This direction works already over $\ACA$. Both directions are
+uniform in the starting matrix. Equation (7) is a well-foundedness
+equivalence. An effective numerical bound on $k$ in (6) does
+not follow from it alone.
+\end{proof}
+
+The lower bound uses the time taken by an admitted consumer
+which ignores its witness. Thus (6) measures closure of the
+two-row bounds under this search on clocked consumers. It does
+not assign the entire cofinal growth to the work of finding the
+substitution. Neither endpoint of (6) gives a three-row bound
+for an arbitrary $\Pi^1_2$ comprehension proof.
+
+\begin{thebibliography}{9}
+\bibitem{classes}\emph{The two-row cut in the Bashicu matrix system
+and the effect of number induction}, companion research draft,
+Theorem 1.1.
+\bibitem{asy} J.~P.~Aguilera, Y.~Suzuki and K.~Yokoyama,
+\emph{On some subtheories of strong dependent choice},
+\href{https://arxiv.org/abs/2411.17415}{arXiv:2411.17415}.
+\bibitem{pair} \emph{The two-row segment of BM4 and the first
+impredicative comprehension fragment}, companion research draft.
+\bibitem{gandy} A.~Montalb\'an, \emph{Computable Structure Theory:
+Beyond the Arithmetic}, chapter IV, Gandy basis theorem.
+\href{https://math.berkeley.edu/~antonio/CSTpart2.pdf}{Author's text}.
+\bibitem{hardy} \emph{Cantor normal forms and Hardy descent on the
+generated Bashicu matrices}, companion research draft.
+\bibitem{mos} Y.~N.~Moschovakis, \emph{Descriptive Set Theory},
+2nd ed., Mathematical Surveys and Monographs 155, AMS, 2009,
+Section 4E. \href{https://doi.org/10.1090/surv/155}{Publisher's edition}.
+\bibitem{ms} C.~Mummert and S.~G.~Simpson, \emph{An incompleteness
+theorem for $\beta_n$-models}. \href{https://sgslogic.net/t20/papers/betan.pdf}{Authors' text}.
+\bibitem{hunter} R.~Hunter, \emph{Well-Orderedness of the Bashicu Matrix
+System}. \href{https://arxiv.org/abs/2307.04606}{arXiv:2307.04606}.
+\bibitem{bm} A.~P.~Goucher, \emph{The proof-theoretic ordinal of
+$\mathsf Z_2$ and the Bashicu matrix system}.
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Source revision fd800ec}.
+\bibitem{diag} \emph{Projective comprehension, model existence, and
+finite Bashicu diagonals}, companion research draft, Sections 6--7.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,572 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{Z_2}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\Con}{\mathsf{Con}}
+\newcommand{\Prf}{\mathsf{Prf}}
+\newcommand{\rk}{\operatorname{rk}}
+\title{The height required to certify a Bashicu reduction}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+A primitive recursive tree can consist of its root alone and still
+require an arbitrarily tall Bashicu seed for a proof of correctness
+of its labeling in primitive recursive arithmetic. For the consistency
+tree of the numerical stopping theory at height $h$, the least such
+height is exactly $h+1$, using the interpreter of the companion paper.
+For full second-order arithmetic we reduce existence of certified
+labels for all provably pathless trees to one test tree per finite
+comprehension level. Its rank is exactly the ordinary proof ordinal
+of the fragment. A certificate for this one tree would work at a
+fixed height, uniformly for all the fragment's proofs. We treat
+separately the numerical test requiring a response on actual machine
+steps and the test allowing access to an entire proposed path.
+At the arithmetic comprehension level we obtain exact height two
+for numerical reflection and for the whole-path test.
+\end{abstract}
+\maketitle
+
+\section{Proof of descent as part of the output}
+Let $C_h$ be the tree of digit lists for which each expansion of the
+normalized Bashicu seed $s_h=(0^h,1^h)$ changes the matrix, including
+the empty list. Membership and replay are primitive recursive. A
+\emph{certificate at height $h$} for a primitive recursive rooted
+tree $D$ consists of a primitive recursive digit program on its nonroot
+nodes, and a $\PRA$ proof that on each legal node the list of digits
+on its successive nonempty prefixes belongs to $C_h$. A source edge
+consumes exactly one changed move. The certificate concerns the given
+membership program.
+
+Let $\N_h$ consist of $\PRA$ and, for each fixed $1\le j\le h$
+and primitive recursive schedule $d$, the axiom
+\[
+       \forall x\,\exists t\,\mathsf{Stop}_{j,d}(x,t).
+\]
+Here $t$ is the first stationary step, counting from zero, for the
+digits $d(x,0),d(x,1),\ldots$ at $s_j$. Use the presentation of
+\cite{interpreter} with checked primitive recursive syntax, its
+defining equations, and quantifier-free induction in the original
+language. Its proof predicate with explicit witnesses is primitive
+recursive. Put $\N_\omega=\bigcup_{h\ge1}\N_h$. Each fixed stopping
+axiom is true by well-foundedness of the matrix system \cite{hunter}.
+
+For $\sigma=\forall p\,R(p)$ with primitive recursive $R$, let
+$D_\sigma$ consist of the root and the words $\langle p\rangle0^t$
+for which $R(p)$ fails and $t\ge0$. Its pathlessness is equivalent
+to $\sigma$ in $\A$. It is the one-node tree externally if $\sigma$
+is true.
+
+\begin{lemma}\label{sandwich}
+For $h\ge1$ the following implications hold, the second using the
+finite trace verification of \cite{interpreter}:
+\[
+ D_\sigma\text{ has a certificate at height }\le h
+ \ \Longrightarrow\ \N_h\vdash\sigma
+ \ \Longrightarrow\ D_\sigma\text{ has a certificate at }h+1 .
+\]
+\end{lemma}
+\begin{proof}
+For the first implication apply the digit program to prefixes of
+$\langle p\rangle0^\omega$, whether or not they are legal. This
+is one primitive recursive schedule with parameter $p$. If $R(p)$
+fails then $\PRA$ verifies that every prefix is legal, so the
+certificate excludes a stationary step. Its stopping axiom in
+$\N_h$ yields $R(p)$.
+
+Conversely a fixed proof of $\sigma$ specializes at $p$ to a proof
+of $\exists y\,R(\bar p)$ with dummy witness. We use the following
+specific assertion of the interpreter proof. There is one primitive
+recursive schedule $d_h^*$ from $s_{h+1}$, taking the program as
+input. The specialization gives a primitive recursive input $I(p)$
+with
+\[
+ \PRA\vdash\forall p,t\,
+ [\mathsf{Stop}_{h+1,d_h^*}(I(p),t)\ \longrightarrow\ R(p)].
+ \tag{1}
+\]
+For clarity, Skolemize the finitely many stopping axioms in the
+proof. Formalized first-order Herbrand expansion supplies a finite
+list of terms and its propositional verification \cite{ab}.
+The interpreter accepts this list as data, including repeats and
+calls to different schedules. It evaluates all premise and target
+instances and retains subcall traces. Equal calls agree by comparison
+of their finite subtraces. A defining equation is checked on its
+subcalls, induction on the recorded array up to the argument, and a
+stopping axiom by replay up to its first stationary time. The fixed
+test $R$ has a $\PRA$ proof of correctness of its numerical evaluator.
+Every live interpreter transition incurs a nonempty path buffered
+and emitted one digit at a time. Stationarity implies a completed
+evaluation, hence a true target instance. These are the uses of
+\cite[sections on the interpreter and reflection]{interpreter} in
+(1); a mere derivation of reflection in $\N_{h+1}$ would not give
+this single-schedule assertion.
+
+Emit $d_h^*(I(p),0)$ on the header edge itself; on successive zero
+edges emit its next digits. A stationary step would yield a first
+one by bounded search, and then $R(p)$ by (1), contrary to legality.
+\end{proof}
+
+\begin{theorem}\label{sharp}
+For $h\ge1$ the tree $D_{\Con(\N_h)}$ has standard root rank zero.
+The heights admitting a certificate are exactly $h+1,h+2,\ldots$.
+\end{theorem}
+\begin{proof}
+Soundness gives the assertion about rank. By Lemma~\ref{sandwich}
+a certificate at height at most $h$ would give
+$\N_h\vdash\Con(\N_h)$, contrary to the second incompleteness theorem.
+For the upper bound run the interpreter on a candidate $\N_h$ proof
+$p$ of $0=1$. On valid syntax append existential introduction and
+evaluate its Herbrand program; otherwise use a default. A first
+stationary step on a valid proof would yield a completed verification
+of $0=1$. The bounded proof and trace checks give (1) for
+$R(p)=\neg\Prf_{\N_h}(p,\ulcorner0=1\urcorner)$. The construction
+does not use a proof of $\Con(\N_h)$ inside $\N_h$. For a taller
+seed use a fixed sequence of digit-one moves down to $s_{h+1}$,
+retaining the header and then issuing the same schedule delayed
+by the length of the prelude.
+\end{proof}
+
+The individual fixed-height termination proof of \cite{forests}
+puts each fixed axiom of $\N_{h+1}$ in $\Z$. Thus the interpreter's
+consistency theorem gives $\Z\vdash\WF(D_{\Con(\N_h)})$ for each
+standard $h$. The example bounds every possible verified labeling,
+even when its designer may choose one noncomputably.
+For the union, Lemma~\ref{sandwich} gives an exact criterion:
+$D_\sigma$ admits some certificate iff $\N_\omega\vdash\sigma$.
+In particular $D_{\Con(\N_\omega)}$ admits none. Using it as
+a counterexample for $\Z$ would require $\Z\vdash\Con(\N_\omega)$,
+which the fixed-height argument does not establish.
+
+\section{One test tree per comprehension fragment}
+Let $T_0=\A$ and $T_n=\Pi^1_n\text{-}\mathsf{CA}_0$ for $n\ge1$,
+with set parameters and set induction. Write $p_n=|T_n|_{\Pi^1_1}$.
+Use a single uniform primitive recursive tree family $P_e$. A node
+lists pairs $(x_1,t_1),\ldots,(x_k,t_k)$. At each $i$, machine $e$
+on $x_1,\ldots,x_i$ must first halt at $t_i$ with the accept bit.
+Include the root. For an ordinary primitive recursive tree $D$,
+compile its membership definition to a machine $e$. For this fixed
+definition its accepting computation traces on legal prefixes are
+primitive recursive and $\PRA$ verifies the compilation, by external
+induction over the definition. Thus each edge of $D$ maps to one
+edge of $P_e$ and removing the times projects paths back. The family
+$P_e$ itself needs only bounded replay jointly in $e$ and the node.
+
+The tree $B_n$ has a header $(e,p)$ exactly when $p$ is a $T_n$
+proof of $\WF(P_{\bar e})$. Below this header put $P_e$. There is
+one root above all headers. Membership is primitive recursive
+jointly in $n$ and the node. All proof conclusions use the same
+formula template, with numeral substitution.
+
+\begin{lemma}\label{reflect}
+For every standard $n$, $\Z\vdash\WF(B_n)$. Externally
+$\rk(B_n)=p_n$.
+\end{lemma}
+\begin{proof}
+We give the internal argument for a fixed $n$ without a
+model-existence hypothesis. Move the finitely many nonlogical
+axioms occurring in a proposed proof to its end sequent as premises.
+Use atomic equality rules; expand general equality substitution by
+induction on its formula before eliminating cuts. Set equality can
+equivalently be translated into extensional membership equivalence.
+Finitary two-sorted first-order cut elimination is formalizable in
+$\Z$ \cite{cut}. The cut-free subformula property restricts the
+truth clauses needed to subformulas of the axioms and conclusion
+and their term instances. Weakening formulas outside their ancestry
+can be discarded in the usual subformula normalization.
+
+Arbitrary arithmetic matrix syntax is evaluated with the satisfaction
+set relative to the assignment, available by recursion through
+the finite jumps in $\Z$. For a fixed bound $n$ on alternating
+set blocks iterate the satisfaction clauses externally $n$ times.
+A block uses one section-coded tuple of sets. Splitting the first
+set from a coded tuple and adjoining it back gives the single-binder
+clauses. Universal closures over parameters similarly use codes
+for numerical and set tuples. Add the fixed outer syntax of
+comprehension (a new set and its defining biconditional), set
+induction, and the fixed form $\WF(P_{\bar e})$, with their
+subformulas and duals. This gives partial truth formulas for the
+cut-free soundness proof. For a comprehension matrix with variable
+code $a$, apply comprehension to the \emph{fixed partial truth
+formula} with $a$ and the assignment as parameters. This validates
+the coded axiom, including in the induction on internal proof codes.
+The Tarski clauses and full induction in $\Z$ give the truth of
+the end sequent for each proof. In particular $\Z$ proves
+$\forall e,p\,(\Prf_{T_n}(p,\ulcorner\WF(P_{\bar e})\urcorner)
+\to\WF(P_e))$, with numerical substitution on the left. A path
+in $B_n$ contradicts this statement. The construction has used
+only a fixed number of set-block truth clauses at any given $n$.
+
+The root-inclusive Kleene--Brouwer order of each accepted $P_e$
+is $T_n$-provably well-ordered; its type is at least $\rk(P_e)+1$.
+Conversely for each $T_n$-provably well-ordered primitive recursive
+presentation of type $\gamma$, the tree of finite descents has
+root rank $\gamma$ and a trace presentation whose pathlessness
+$T_n$ proves. Hence $\sup_{e,p}(\rk(P_e)+1)=p_n$: the ordinary
+proof ordinal is a limit, and the ranks of these particular
+components are cofinal in it. This supremum is the root rank.
+\end{proof}
+
+\begin{theorem}\label{equiv}
+The following external assertions are equivalent.
+\begin{enumerate}
+\item Every $\Z$-provably pathless primitive recursive tree has a
+certificate at some finite seed.
+\item For each standard $n$ the one tree $B_n$ has a certificate.
+\item For each fixed $n$ there are one seed, one primitive recursive
+digit evaluator, and one $\PRA$ derivation verifying its replies for
+all $P_e$ supplied with a $T_n$ proof of $\WF(P_{\bar e})$.
+\end{enumerate}
+The height and the verifying proof may depend on $n$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{reflect} gives the first implication. Given a certificate
+for $B_n$, simulate its header and the source history, delayed by one
+edge: the first edge pays for the header, and each following edge
+pays for its predecessor. On a $k$-edge input take the first $k$
+digits of the header-plus-history run. The root receives none.
+This prefix calculation is uniform and verifiable in $\PRA$.
+
+Conversely, if item 3 holds at $h$, start at $s_{h+1}$, use digit
+one at the header to reach $s_h$, and apply the common evaluator.
+Thus the least heights in items 2 and 3 need not be identified.
+To recover item 1, each finite $\Z$ proof fits some finite prenex
+fragment. In each comprehension formula code bound number variables
+by singleton sets before moving quantifiers to the front. Keep
+free number variables and test coded numerical atoms arithmetically.
+This preserves quantifier dependencies; an initial vacuous universal
+set quantifier does no harm. A common finite bound covers the proof.
+Apply item 3 to the trace presentation of the given tree, producing
+the accepting times by its fixed membership program. Checking the
+fixed header proof at its numeral takes place in $\PRA$.
+\end{proof}
+
+Hzy's upper theorem gives
+$\rk(B_n)=p_n\le\rho(s_{n+2})$ for $n\ge1$ \cite{upper},
+where $\rho$ is the position in the generated order. Thus $n+2$
+covers the rank. On the other hand, a certificate at any $j$
+with $T_n\vdash\WF(C_j)$ would give $T_n\vdash\WF(B_n)$ by
+following the certified digits on a path. From a contradiction
+proof in $T_n$ one can produce a proof of pathlessness of the
+full tree, whose trace presentation has an explicit path. Thus
+$T_n$ would prove its own consistency.
+
+Adjoin a root above the $B_n$, keeping the choice of $n$ as a
+separate edge. The rank is $\sup_n(p_n+1)=|\Z|_{\Pi^1_1}$.
+No single seed covers this tree. On the target side one can adjoin
+a root above all the seeds. A single $\PRA$-verified primitive
+recursive map between these two trees would choose a seed upon
+reading $n$. Such a map would already give a consistency proof
+using one numerical stopping axiom with variable initial height.
+Given a contradiction proof, translate its finitely many comprehension
+instances as above by primitive recursive syntax templates and
+form a proof header for the full tree by explosion. Its all-zero
+path has explicitly computable accepting times for the fixed
+constant-accept program. Specializing the putative map to this path
+gives a primitive recursive digit schedule depending on the input
+proof. Its $\PRA$ verification makes all moves change; a stationary
+step for that schedule therefore rules out the proof. The
+per-fragment existence assertion in Theorem~\ref{equiv} does not
+include this joint uniformity.
+
+\section{The numerical reflection test}
+Let $H(e,x,t)$ assert that machine $e$ has halted on $x$ by its
+$t$th native transition. Machines have a fixed primitive recursive
+single-step semantics. Put
+\[
+ A_n(p,e,x,t)=
+ \neg\Prf_{T_n}(p,\ulcorner\exists s\,H(\bar e,\bar x,s)\urcorner)
+ \ \lor\ H(e,x,t).
+\]
+Equivalent bounded trace coding for the existential statement is
+understood. A numerical certificate here means a schedule with
+a $\PRA$ proof that its first $t+1$ moves change whenever
+$A_n(p,e,x,t)$ is false.
+
+\begin{theorem}\label{numbers}
+Using the numerical certificate theorem of \cite{cert}, the following
+are equivalent:
+\begin{enumerate}
+\item $\N_\omega$ proves totality for every \emph{specified machine
+index} whose totality $\Z$ proves.
+\item For each $n$, $\N_\omega$ proves
+$\forall p,e,x\,\exists t\, A_n(p,e,x,t)$.
+\item For each $n$, the search $A_n$ has a certificate at a single
+height, uniform in $p,e,x$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Fixed-fragment soundness proves the displayed reflection sentence in
+$\Z$. Take the machine searching successive $t$; the original base
+proves the equivalence with totality of this particular machine.
+Conversely a $T_n$ proof of totality specializes to a proof of
+$\exists t\,H(\bar e,\bar x,t)$ by a primitive recursive operation,
+uniformly verifiable in $\PRA$. Each $\Z$ proof fits some $n$.
+
+For the second-to-third implication let the search machine make at
+least one transition between successive tests and return only after
+a successful test. Falsity of $A_n$ at $t$ implies falsity at all
+earlier counter values. Thus $\PRA$ proves the machine still live at
+native step $t$, inserting an initial dummy transition if necessary.
+Apply the individual certificate theorem \cite[Theorem 5.1]{cert}
+to this one program. A live state pays for its outgoing transition,
+so the resulting schedule suffices through $t+1$ moves. Finally
+the stopping axiom for a schedule as in item 3 gives a stationary
+time and forces $A_n$ there.
+\end{proof}
+
+The digits in item 3 specialize to the native live steps of every
+$T_n$-proved total machine. No unit-speed assumption about a
+universal interpreter is required. Equality of functions on
+standard inputs leaves the provability condition on specific
+machine indices unsettled.
+
+\subsection*{The arithmetic base case}
+\begin{theorem}\label{pa}
+For numerical reflection of $\mathsf{PA}$ in Freund's finite proof
+presentation, the least height of a certificate is exactly two. The
+same holds for $A_0$ with the finitistic arithmetic proof translation
+of \cite{friedman} and the proof-coding conventions described below.
+\end{theorem}
+\begin{proof}
+Use the closed assertion $A=\exists w\,\mathsf{HaltTrace}
+(\bar e,\bar x,w)$ in a fixed bounded trace coding, with the number of
+machine transitions at most the trace code. Let $d$ be its finite
+proof in Freund's sequent calculus, choosing $l\ge2$ bounding the
+cut complexity and the induction instances. A single finite proof
+needs only one such $l$, read from its syntax. In the notation of
+\cite[Corollary 3.11 and proof of Theorem 3.12]{freund} compute
+\[
+  a=\operatorname{Ord}\bigl(E^{l-2}E_0[d]_{\operatorname{td}(d)}\bigr),
+  \qquad m=3^{\max(1,\operatorname{td}(d))+1}.
+\]
+These are primitive recursive operations on proof notation; $a$ is
+in Cantor normal form below $\varepsilon_0$. The part of the source
+proof needed here is local: if $F_a(m)$ returns $K$, there is a
+witness $w\le K$ for $A$. Indeed the reduced proof meets the
+cut and correctness clauses for a bad pair. Its end sequent has
+only $A$ and the inert negative number literals up to the displayed
+term depth. At this bound the latter are false. If $A$ had no witness
+through $K$, the pair would be bad, contradicting Corollary 3.11
+in $\mathsf I\Sigma_1$. The bounded matrix of $A$ is fixed; its
+truth at the translated numerals is checked by the bounded tests
+of the trace coding.
+
+Use a stack to evaluate $F_a(m)$, with current numerical argument
+$v$. At a zero entry pop and increment $v$. At a successor $\beta+1$
+replace it by $v+1$ copies of $\beta$; at a limit $\lambda$ replace
+it by $\lambda[v]$. These are the fast hierarchy equations in
+\cite{freund,stack}. For a supplied completed run its consecutive
+subcalls witness those partial graph equations. More explicitly, a
+return interval at a successor splits into the required $v+1$
+successive return intervals at $\beta$, with the value at each
+endpoint feeding the next. At a limit it has the one smaller
+subcall, and the zero case has its explicit value. Induction on
+subinterval length in $\mathsf I\Sigma_1$ verifies the partial
+graph statement (the requisite finite witnesses can be collected
+by $\Sigma_1$ induction). No totality of $F_{\varepsilon_0}$ is
+used. The conclusion for supplied runs is universal numerical:
+a valid completed run from the syntactically computed $(a,m)$
+returning $K$ implies $H(e,x,K)$. Its matrix is primitive recursive.
+Parsons' conservativity theorem yields a $\PRA$ derivation for
+this uniform assertion.
+
+While the stack is nonempty put $o=\mathop{\#}_{\beta\text{ on stack}}
+\omega^\beta$, the natural sum counting repetitions, and label the
+state by $\omega\cdot(o+1)$. Each stack update strictly lowers this
+label by comparison of the finite normal forms. After return, at
+native time $t$ use the finite countdown $\max(0,K+1-t)$.
+The switch from a nonempty stack strictly decreases. If the source
+is still live after the return then $t<K$ by the trace implication,
+and the next countdown decreases too. Invalid proof headers have
+no live obligations. All calculations through any prescribed
+number of steps are primitive recursive.
+
+Write $W(a)$ for the preorder word of depths of the normal forest
+for $a$; each power contributes an initial zero followed by the
+depth word of its exponent with entries raised by one. Proper
+prefixes compare smaller and normalized ordinal order is strict
+lexicographic order. Use the $\PRA$-verified one-row interpolation
+construction \cite{one}: from a current word above a prescribed
+smaller normal target it supplies a nonempty path to the target.
+Issue only the first digit; the result stays at or above the
+target. At time zero the first move from $s_2$ can buy a diagonal
+$0,1,\ldots,j$ strictly above the initial depth word, by taking
+$j$ greater than its length. Start the stack run after paying for
+that move. This gives one digit at each live transition, including
+time zero. The proof just given concerns arbitrary proof and input
+codes in the same $\PRA$ derivation.
+
+For the transfer, Friedman's Theorem 3.1 proves conservation of
+$\A$ over $\mathsf{PA}$ for arithmetical sentences in elementary
+arithmetic augmented with total superexponentiation, available in
+$\PRA$. On our fixed template this gives a $\PRA$ proof that every
+valid input proof has an arithmetic proof of the same instance.
+Herbrand witnessing in the universal presentation of $\PRA$ gives
+a primitive recursive choice of a proof code (test the finitely
+many candidate terms). Use the usual numerical language with
+successor, addition and multiplication. In converting the arithmetic
+proof to Freund's presentation, introduce graph variables for
+compound arithmetic terms, replace bounded subformulas by their
+named relations and include the derivations of their defining
+instances. These are finite syntactic substitutions using the
+totality and uniqueness proofs for addition and multiplication;
+their statement preservation is verifiable by induction on the
+supplied syntax. One may increase $l$ to cover every resulting cut.
+Equivalently one may use this finite sequent calculus as the target
+presentation from the beginning. This transfer presupposes these
+ordinary effective identifications of proof predicates; it does
+not apply to an arbitrary extensionally specified numbering.
+
+At height one, the first digit $q$ from $01$ leaves $q+1$ zeros;
+every further step deletes one zero until stationarity. Thus all
+its fixed stopping axioms are already $\PRA$ theorems. A height-one
+certificate would give numerical reflection for the indicated proof
+system in $\PRA$, in particular consistency of $\mathsf{PA}$,
+contradicting the second incompleteness theorem. This proves
+sharpness. The argument concerns $A_0$ and does not give a
+height-two certificate for the unrestricted tree $B_0$.
+\end{proof}
+
+\section{A separate test for pathlessness conservation}
+Put $M=\A+\{\WF(C_h):h\ge1\}$. The next test separates a logical
+conservation question from the digit-by-digit requirement. An
+arithmetic formula $\Phi(X,k)$ defines output bits from a proposed
+path $X$; path statements include the coding of a total function.
+Let $V(D,h,\Phi)$ be a primitive recursive witness tree for a
+counterexample to
+\[
+ \forall X\,(\mathsf{Path}_D(X)\ \longrightarrow\
+                  \mathsf{Path}_{C_h}(\Phi(X))).
+ \tag{2}
+\]
+This tree is computable from the displayed syntax. The failure is
+analytic: record the real and numerical Skolem functions and test
+finite ground instances when their arguments are present. In $\A$
+a path in the witness tree is equivalent to failure of (2),
+using arithmetic comprehension for the fixed formula.
+
+\begin{theorem}\label{offline}
+$M\vdash\WF(D)$ iff there exist $h$, an arithmetic decoder $\Phi$,
+and a $\PRA$-certified one-move map from $V(D,h,\Phi)$ into the
+history tree of some fixed one-row diagonal $0,1,\ldots,j$.
+\end{theorem}
+\begin{proof}
+A proof in $M$ uses finitely many height axioms. Pathlessness of
+the tallest seed implies each of the others by the fixed digit-one
+paths. Deduction over $\A$ now gives
+$\forall X(\mathsf{Path}_D(X)\to\exists Y\,\mathsf{Path}_{C_h}(Y))$.
+We justify replacing this last existential quantifier by a fixed
+arithmetical definition. Consider any model of $\mathsf{PA}(X)$,
+including induction in the predicate $X$. Its sets arithmetically
+definable in $X$ with numerical parameters give a model of $\A$,
+by closure under composition of arithmetic definitions and
+induction with parameters. If no finite list of formulas
+$\phi_i(X,z,k)$ provided path candidates with suitable $z$, first-order
+compactness would give such a model with $\mathsf{Path}_D(X)$
+and with every definable candidate failing. This contradicts the
+deduction. Thus a finite list works provably in $\mathsf{PA}(X)$
+by completeness. Choose the least coded pair $(i,z)$ satisfying
+the target path test, with a fixed default if none exists; this
+defines a single arithmetic $\Phi$. Consequently $\A$ proves
+(2) and $\WF(V(D,h,\Phi))$. Use the arithmetic tree compiler
+\cite{one}, based on Arai's ranking theorem \cite{arai}, to obtain
+the indicated $\PRA$ certificate.
+
+Conversely $\A$ proves pathlessness of each fixed one-row diagonal
+(its one-row ordinal is a fixed notation below $\varepsilon_0$).
+The certificate proves $\WF(V(D,h,\Phi))$ there, hence (2).
+In $M$ a path through $D$ would give a path through $C_h$ by
+arithmetical comprehension. This proves the converse.
+\end{proof}
+
+In particular the pure inclusion of $\Pi^1_1$ tree consequences
+from $\Z$ into $M$ is equivalent to the existence of the certificates
+in Theorem~\ref{offline} for each $B_n$: a $T_n$ proof header
+embeds its component into $B_n$ already in arithmetic. All certificate
+data (including the proof for the witness tree) have numerical,
+recursively checkable syntax. An arithmetic decoder may read the
+whole proposed path. Converting it into a verified reply after
+each finite source move is an additional conclusion.
+
+\begin{corollary}
+For $B_0$ (arithmetic comprehension) the least target height $h$
+in Theorem~\ref{offline} is two.
+\end{corollary}
+\begin{proof}
+Over $\A$, $\WF(C_2)$ implies uniform $\Pi^1_1$ reflection for
+$\A$, by the one-row representation in \cite[section 3]{one}
+and Walsh's Theorem~4.4 at the empty order \cite{walsh}. Apply
+reflection to the fixed formula $\WF(P_e)$ at each proof header.
+This proves $\WF(B_0)$ in $\A+\WF(C_2)$. The forward proof of
+Theorem~\ref{offline} then gives a decoder with this same $h=2$.
+At height one, $\A$ already proves $\WF(C_1)$ by finite descent.
+The converse proof would therefore yield $\WF(B_0)$ in $\A$,
+which implies $\Con(\A)$ by the full-tree header argument.
+\end{proof}
+The decoder acquired here may consult the entire source path.
+An online certificate for $B_0$ must choose a digit at each
+finite prefix.
+
+\section{Substitution in the typed compiler}
+The file \texttt{BM4CallbackAudit.lean} tests a distinct step in the
+proposed uniform proof compiler. Its open context contains an input
+receipt and two callable slots of the same type. Given any predicate
+$K$ on numbers, form the typed body which calls slot one if $K(n)$
+and slot two otherwise. Both calls have unit operand and no actual
+slot arguments. The existing $\mathsf{Trace}$ condition holds for
+the callback, and the existing $\mathsf{Matches}$ and instruction
+head read the chosen slot. A diagonal choice of $K$ defeats any
+given numbered family of numerical slot predicates. Thus a trace of
+the indicated type is insufficient evidence for a uniform algorithm
+to compute reentry. The example uses open typed data; it makes no
+claim that translation of a closed proof emits that predicate.
+
+The positive check concerns genuinely typed substitution: lookup
+after substitution agrees with lookup followed by substitution,
+and if two captured slots refer to one outer reference either
+selection retrieves that reference. The selection can depend on
+the supplied number. To extend this check to arbitrary reachable
+callbacks one needs a finite body site and captured environment for
+each one, a uniform operation entering that site after copying and
+renaming, and a proof that the construction covers all outputs of
+the proof translation. Neither the numerical base case nor the
+external rank of $B_n$ supplies this missing invariant.
+
+\begin{thebibliography}{12}
+\bibitem{hunter} R. Hunter, \emph{Well-orderedness of the Bashicu
+matrix system}, \href{https://arxiv.org/abs/2307.04606}{Theorem 2.7}.
+\bibitem{upper} hzy, \emph{Finite-row bounds for analytical comprehension},
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/FiniteRowUpper.lean}{finite-row upper theorem}.
+\bibitem{ab} S. Artemov and L. Beklemishev, \emph{Provability logic},
+\href{https://sartemov.ws.gc.cuny.edu/files/2012/10/Artemov-Beklemishev.-Provability-logic.pdf}{section 10.1}.
+\bibitem{cut} A. S. Troelstra and H. Schwichtenberg, \emph{Basic Proof
+Theory}, 2nd ed., chapter 4.
+\bibitem{freund} A. Freund, \emph{A uniform characterization of
+$\Sigma_1$-reflection over the fragments of Peano arithmetic},
+\href{https://arxiv.org/abs/1512.05122}{Corollary 3.11 and Theorem 3.12}.
+\bibitem{stack} A. Freund, \emph{Proof lengths for instances of the
+Paris--Harrington principle}, \href{https://arxiv.org/abs/1601.08185}{section on the fast-growing hierarchy}.
+\bibitem{friedman} H. Friedman, \emph{Conservation},
+\href{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/Conservation92499-2l5mhyx.pdf}{Theorem 3.1}.
+\bibitem{arai} T. Arai, \emph{Provably well-founded strict partial orders},
+\href{https://arxiv.org/abs/2303.14271}{Theorem 1.1}.
+\bibitem{walsh} J. Walsh, \emph{Reflection ranks via infinitary
+derivations}, \href{https://arxiv.org/abs/2107.03521}{Theorem 4.4}.
+\bibitem{interpreter} \emph{One additional Bashicu row for a universal
+numerical interpreter}, companion.
+\bibitem{cert} \emph{Shortest Bashicu paths and a finitary criterion
+for proof labels}, companion.
+\bibitem{forests} \emph{Parent forests for Bashicu expansion},
+companion, fixed-height pathlessness corollary.
+\bibitem{one} \emph{A recursive Bashicu simulation for the tree
+proofs of arithmetic comprehension}, companion, Theorem 1.1.
+\end{thebibliography}
+\end{document}

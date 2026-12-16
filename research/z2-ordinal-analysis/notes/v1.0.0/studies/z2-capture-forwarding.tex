@@ -1,0 +1,142 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\readfield}{read}
+\DeclareMathOperator{\birth}{birth}
+\DeclareMathOperator{\col}{col}
+\title{Finite capture tables for the Bashicu proof reduction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+In the reduction of a comprehension proof, a token packages an operand
+so that a later use of the witness can pass it to a continuation.
+Between these two events the reduction can make physical copies.
+We describe the finite information that determines the argument of
+the continuation, including the contents of each record it captures.
+
+A field is a triple $(b,i,a)$ of marker bit, present matrix column,
+and allocation address. A capture path is a finite list of slot
+indices. Its empty path observes the root field. Its path $j::p$
+selects child $j$ and observes $p$ there. Selection outside the
+capture list returns $\bot$. These observations do not execute a
+stored closure's body.
+
+\begin{theorem}\label{tables}
+Every stored value has a finite table giving its field at every
+capture path, including the answer $\bot$ at every missing path.
+Let $c$ be the active column and $m$ the marker at a witness opening.
+Apply the following map to the column in each table row:
+\[
+ d_{c,m}(i)=
+ \begin{cases}
+ i&i<m,\\
+ i+(c-m)&i\ge m .
+ \end{cases}
+\]
+The resulting table gives the observations of the physically
+renamed value on all paths.
+\end{theorem}
+\begin{proof}
+Give the root an entry at the empty path. For each child $j$, put
+$j$ in front of every path in its table and concatenate the resulting
+lists. This is structural recursion on the stored value: every child
+is an immediate subvalue, and each capture context is finite.
+Searching for $j::p$ can only enter block $j$. Induction on the
+value proves exactness, also when this block or $p$ is absent.
+
+Renaming maps the capture context element by element, preserving
+indices. When index $j$ exists, the child of the renamed value at
+$j$ is the renamed original child at $j$. Its marker bit and
+allocation address are unchanged. Induction on the path therefore
+commutes observation with the column map. The column action at the
+opening is $d_{c,m}$ by the copy geometry.
+\end{proof}
+
+\begin{theorem}\label{pass}
+Fix a legal unpack instruction, with payload table $P$ and current
+consumer table $C$. After the opening and the ensuing forwarding
+call, the program counter is the body of this consumer at its unit
+input. The destination environment has the following field at slot
+$s$ and path $p$:
+\[
+  \begin{cases}
+    d_{c,m}\bigl(\readfield(P,p)\bigr) &s=0,\\
+    \readfield(C,j::p) &s=j+1 .
+  \end{cases}
+\]
+Here $d_{c,m}$ acts only on the column of a returned field and sends
+$\bot$ to $\bot$. For each particular conclusion, its corresponding
+input lookup suffices. Both transitions admit traces in the native
+matrix reduction.
+\end{theorem}
+\begin{proof}
+Opening preserves the consumer and makes a relocated copy of the
+operand extracted from token slot one. The forwarding instruction
+calls the preserved consumer and supplies the copied operand as its
+sole actual argument. The call environment consists of that argument
+followed by the consumer's own captures, in order. Theorem~\ref{tables}
+computes its zeroth slot. At every later slot the call selects a
+child of the original consumer, so its nested lookup is precisely
+the second displayed expression. In the pre-opening environment the token contains its operand
+at slot one. Hence a numerical reader on that environment obtains
+$P$'s answer directly at path $1::p$ of the token, the marker column
+at the empty path of the named marker, and $C$'s answer at $j::p$
+of the named consumer. The formula includes missing slots. Take the placements for the opening and the
+call from their respective matrix exposure lemmas. Each placement
+is used for both its trace and its successor state.
+\end{proof}
+
+There is a separate identification across time. Let a pack allocate
+at its fresh address $a$, with marker and operand born at $u$ and
+$v$. Assume that all preceding live values and their captures have
+addresses less than $a$. In any subsequent legal history, a token
+whose birth is $a$ still carries the original numeral and has
+captured births $(u,v)$. At the pack this follows from its two literal
+capture indices. An old value retains these addresses, a copy
+preserves them and the numerical argument of the token tag,
+and a later allocation has fresh address greater
+than $a$. These are exactly the induction cases of the heap
+preservation lemma, applied also to saved children. Thus when this
+token is opened, slot zero of the resumed consumer receives an
+operand born at $v$, even if its present column has changed.
+The consumer itself is selected by the later instruction.
+
+The proofs distinguish a numerical operation from its soundness
+hypotheses. The pack and resume operations on lists of triples
+check indices, the reply numeral and the required fields, and
+return an option. The soundness theorem for forwarding assumes a
+well-typed machine state and the corresponding correct field
+observations. It does not supply a proof in primitive recursive
+arithmetic that every execution starting at a proof numeral
+satisfies these hypotheses. To see what the field table
+omits, take a closure of type $\forall n\,(\bot\to\bot)$ and grade
+two, saving no variables. Its body can either allocate a procedure or
+first allocate a fresh name and then deliver the same implication.
+The two choices have identical tables at the same allocation site
+and different first instructions. More generally an arbitrary
+Boolean function $b(n)$ can choose the second body. For any proposed
+total reader $R(k,n)$ of this single instruction bit, take
+$b(n)=\neg R(n,n)$. Then every key $k$ fails on input $k$. If $R$ is primitive recursive, the separating function $b$ is primitive recursive as well, by composition and Boolean negation.
+This argument uses the unrestricted function space in the typed
+machine. To extract finite control from a proof, the soundness
+invariant must characterize closures produced by the source compiler
+and preserve their code when a closure is saved or copied.
+
+One such source address can be read at universal generalization.
+If the original proof ends with generalization from an arbitrary
+premise $\pi$, its serialized node is a tagged pair containing the
+sort and the original numeral for $\pi$. On a later input $x$, two
+right projections recover that child numeral, and prepending $x$ to
+the mixed-sort parameter list gives the assignment at its entry.
+Both operations, including their iteration down a finite sequence of
+generalizations, are primitive recursive. At the actual allocation
+the closure with these fields dispatches to the compiled premise
+with continuation slot zero. If $\pi$ is universal specialization
+at a term $v$, its next stored procedure passes the value of the
+original $v$ in that extended assignment to slot zero. Here the source
+rule and term supply the information missing in the unrestricted
+example above. These statements cover the displayed rules; the
+arbitrary-premise dispatch still refers to the compiler for $\pi$.
+\end{document}

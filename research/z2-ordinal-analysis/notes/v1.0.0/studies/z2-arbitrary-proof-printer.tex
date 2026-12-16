@@ -1,0 +1,135 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\enc}[1]{\ulcorner #1\urcorner}
+\newcommand{\cost}{\operatorname{cost}}
+\title{An exact instruction printer for ordinary proofs of second-order arithmetic}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The cost of eliminating an instance of set-equality substitution can be
+read from the original predicate and the length of its free context.
+This holds for arbitrary predicates, including nested set equalities.
+An explicit primitive recursive function prints the instruction tape of
+an ordinary proof without first expanding its equality inferences.
+\end{abstract}
+
+Let $F$ be a finite context of variables of the number and set sorts.
+A local proof has cost $(g,u,v)$, where $g$ is its grade and $(u,v)$
+are the two coefficients of its compressed depth profile in the height
+calculation. Write $E(x,y;p)$ for the actual proof emitted by the
+pointwise equality translation at the set-substitution axiom with
+guard $x=y$ and predicate $p$. Here $x,y$ are set terms in $F$, and
+$p$ has one additional bound set variable. Syntax codes below are the
+original postfix codes, with de Bruijn indices. Each child of a fork has
+strictly smaller code than the fork.
+
+\begin{theorem}\label{leaf}
+There is a primitive recursive function $R$ such that
+\[
+  R(|F|,\enc p)=\cost(E(x,y;p))
+\]
+for every $F,x,y,p$. In particular, varying either substituted set
+term in the same context preserves all three components of the cost.
+\end{theorem}
+\begin{proof}
+Translate set equality pointwise. For each subformula of the translation
+carry its row and one cost in a traversal at binder depth $d$. We prove
+simultaneously that this cost agrees with the proof in each direction of
+transport. Numerical substitutions preserve formula rows. At truth,
+falsity, and numerical equality, use the identity proof at that row
+lifted across the guard, whose row is $8$.
+
+For membership, the environment contains a register for every bound
+set slot and one for the free sets. Opening a binder pushes a new
+register and updates the old registers at the current context length.
+The membership lemma identifies the selected register and the number
+term's profile with the cost of the membership proof in either direction.
+At a propositional connective, insert the two child costs into the
+corresponding holes of the source proof template. Reversing directions
+permutes the two costs belonging to each child; the induction hypothesis
+identifies them. At either quantifier, apply the induction hypothesis in
+the extended environment. Opening and closing the variable casts the
+child and parent proofs along equalities of their end formulas. Cost
+respects these casts. The quantifier cost identity then gives the
+parent cost in each direction. This proves the assertion at the root
+of the source proof.
+
+There is a numerical evaluation on the \emph{original} syntax. At a set
+equality insert the cost of a universal binder around the biconditional
+of two memberships. The extra number variable has bound index $0$;
+each original bound set index increases by one, whereas a free set
+keeps its register. This computes the translated value even when the
+equality occurs below other binders.
+
+For a root with code $c$, fill rows in order of code $j=0,\ldots,c$.
+Row $j$ has columns for depths $0,\ldots,c$. Its entry at $d$ consults
+previous rows at $d$ for propositional children and at $d+1$ for a
+quantified child. Evaluation begins at $(c,0)$. Throughout the
+traversal $j+d\le c$, since a proper subcode decreases by at least
+one. Induction on the original formula identifies each reachable
+entry with the translated value. The fixed local templates have
+primitive recursive numerical costs, as do the register updates and
+the postfix selectors. A bounded list recursion builds the rows and
+returns their entries. Arbitrary inputs receive the defaults in the
+specified evaluator. The agreement assertion concerns codes of formulas.
+\end{proof}
+
+\begin{theorem}\label{proof}
+There is a primitive recursive numerical printer $P$ with
+\[
+ P(|F|,\enc\pi)=\operatorname{tape}(\pi)
+\]
+for every ordinary proof tree $\pi$ in context $F$. Here
+$\operatorname{tape}$ is the original typed instruction sequence used
+by the matrix height calculation.
+\end{theorem}
+\begin{proof}
+Read the shape of the proof and its inference operands. Visit the leaves
+while carrying the ambient context length. Modus ponens passes the
+length unchanged to both children. Generalization and strengthening
+increase it by one. At simultaneous substitution the child has the
+source context recorded at the node, so use its recorded length.
+Read the ordinary logical and theory leaves by their existing numerical
+rules and apply Theorem~\ref{leaf} at every set-substitution leaf.
+Induction over the six proof constructors identifies the resulting leaf
+sequence with the typed one, including its order at modus ponens.
+The instruction assembler with those leaves returns the typed tape.
+The visit is bounded by the length of the instruction skeleton; the
+remaining operations are list recursions.
+\end{proof}
+
+\section*{Relation to the ordinal analysis}
+Theorem~\ref{proof} applies separately to an input proof of a minimum
+principle and to its specialized transfer proof. Feeding their tapes
+and the comparison operands to the original height evaluator gives
+its original height. The transfer code itself can also be recovered from
+the guard. Use the fixed marked transfer template. In each marked
+formula replace its distinguished binary predicate by the guard
+with the two displayed number terms substituted simultaneously.
+When a guard binder is crossed, shift their bound indices. The
+substitution lemma identifies the result with the formula in the typed
+specialization. Induction on the marked proof now identifies the
+serialized output with the original transfer proof code. The logical
+axioms, including those carrying a formula below a binder, use the
+same substitution lemma.
+
+Thus one can also feed only the accepted guard and proof numerals to
+a height program: parse the bounded guard, form the comparison operands,
+specialize the fixed template, and apply the two-tape height
+calculation. For each fixed bounded guard, this height is primitive
+recursive as a function of the input proof number. Indeed the transfer
+code and comparison operands are then constants; specialize the
+primitive recursive two-tape height computation at those constants.
+The primitive-recursion certificate for the printer in
+Theorem~\ref{proof} concerns its two inputs, context length and proof
+code. A primitive-recursion certificate for the entire guard
+specialization and comparison calculation is a further obligation.
+The internal adequacy assertion would prove in primitive recursive
+arithmetic that, uniformly in the guard, proof, and finite history,
+acceptance implies that the history passes the descent test at the
+computed height.
+\end{document}

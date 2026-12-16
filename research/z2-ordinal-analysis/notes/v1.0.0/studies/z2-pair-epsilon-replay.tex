@@ -1,0 +1,338 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Trans}}
+\newcommand{\Mark}{\operatorname{Mark}}
+\title{A symbol count for Bashicu descent up to
+  \(\omega^{\varepsilon_0\cdot2}\)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On an initial segment of the standard Buchholz terms the number of
+principal symbols in a requested smaller term is a sufficient Bashicu
+digit. We compute the actual pair translation on this segment
+and verify the response by finite word comparisons in primitive
+recursive arithmetic. Finite targets show that the bound is sharp.
+\end{abstract}
+
+Write \(1=D_00\), \(E=D_0(D_10)\), and \(K=D_0(D_10+1)\); addition
+inside these expressions concatenates principal lists. Use the
+syntactic comparison \(<_{B}\), and let \(s(t)\) count all principal
+symbols in \(t\). Put \(P=((0,0),(1,1))\) and \(S=P(1,0)\).
+The ordinary ordinal values of \(E\) and \(K\) are respectively
+\(\varepsilon_0\) and \(\varepsilon_0\cdot\omega\).
+The numerical verification below uses only syntax.
+
+\begin{theorem}\label{main}
+There is a primitive recursive word \(I(t)\) for each standard
+\(t<_B K\), with \(\Tr(I(t))=t\). It is reachable from \(S\).
+The map preserves and reflects strict order for the padded
+lexicographic comparison of words. Every proper nonempty descendant
+of \(S\) is of this form. For \(A=S\) or \(A=I(a)\) and standard
+\(b<_B\Tr(A)\), the native child \(A[s(b)]\) is nonempty and satisfies
+\[
+                 b\le_B\Tr(A[s(b)])<_B\Tr(A).
+\]
+PRA proves these assertions on codes. The digit rule therefore
+works at each step of a supplied finite descending history.
+\end{theorem}
+
+\section{Terms and words}
+A pure term has only subscript zero. Draw each principal in a
+pure term as a tree whose children form its argument. A list of
+principals becomes a forest, normal when each sibling list, including
+the roots, is nonincreasing in the recursive comparison.
+Write \(F(b)\) for its preorder depths, pairing each depth with a zero
+second entry when necessary. The empty forest represents zero. A forest
+of \(n\) leaves represents \(n\). Comparing normal forests syntactically
+is the same as comparing their depth words lexicographically, with
+shorter prefixes smaller. Indeed, at the first differing subtree,
+if one child list ends first, the next entry on that side, if present,
+has smaller depth than an additional child on the other side.
+Equal subtrees can be removed on both sides.
+Every normal forest is a standard pure term: the additional formation
+test at \(D_0a\) asks that the bodies of all principal occurrences in
+\(a\) be smaller than \(a\). A principal \(D_0c\) exceeds its own
+body: for nonempty \(c\) compare the first principal of \(c\) with
+\(D_0c\), using the induction hypothesis for that first principal
+and the fact that its singleton list is at most \(c\).
+All remaining principals of \(c\) are at most its first. Iterating
+the strict body inequality proves the test.
+
+The standard terms below \(K\) are exactly
+\[
+                      E^k+b,\qquad k\ge0,\quad b\text{ pure and normal},
+\]
+where \(E^k\) denotes a list of \(k\) copies. No term lies strictly
+between a principal list \(a\) and \(a+1\): a strict extension
+starts with a principal at least \(1\).
+Thus any principal below \(K\) has shape \(D_0a\) with \(a\le_B D_10\).
+Equality gives \(E\). Otherwise the principal list of \(a\) has
+only heads with subscript zero, since it is nonincreasing and below
+\(D_10\). The formation test for \(D_0a\) also puts every body in
+\(G_0(a)\) below \(a\). This set includes the argument of every
+principal occurrence in \(a\), by the defining recursion for
+\(G_0\). The same head test on these bodies excludes a positive
+subscript at any depth. Conversely a pure normal principal is
+below \(E\). Comparing the first principal and using the order of
+the remaining roots proves the assertion for lists.
+
+For \(k>0\), set \(I(E^k+b)=P^k F(b)\). For \(k=0\), use \(F(b)\)
+if its first root has a child and use \(n+1\) zero columns if \(b=n\).
+The extra column in the finite case represents the zero of the pair
+translation. At a disagreement between a further \(P\) and a pure
+suffix, the first entry of either nonempty block is zero. Their next
+entries, when present, distinguish \((1,1)\) from a column with
+second entry zero and first entry at most one. Together with the
+forest comparison and the order of the finite words, this shows that
+\(I\) preserves and reflects order. Also \(1\le |I(t)|\le s(t)+1\).
+
+\section{Computing the pair translation}
+The pair rules are defined in the modules
+\texttt{Mono}, \texttt{Red}, and \texttt{Trans} at the
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a/lean/PSS}
+{pinned revision}. In any nonempty preorder forest the row-zero
+parent is the nearest previous smaller depth, the ordinary tree
+parent. Row one has no parents on a pure forest. The cut
+\texttt{Pcut} at a multiple forest is the position of its last
+root, since that root is its final vertex's earliest ancestor.
+Thus \texttt{P} splits at the roots. This description of
+\texttt{P} holds also for concatenations with whole \(P\) blocks,
+since the split uses only row zero.
+
+First check the reduction test on normalized pure forests. For forest
+width \(n\), fuel at least \(2n+1\) returns the input in
+\texttt{RedAux}. At a multiple forest it processes the shorter
+components. A singleton returns the zero column. At a single
+nontrivial tree the trunk index is zero, since there is no row-one
+parent. The branches are precisely the child trees written one depth
+higher, and their joint positions and the parameters \texttt{np}
+are zero. For each such branch the code passes that branch itself to
+\texttt{RedAux}, then raises its answer by one. A singleton branch
+reduces to zero. For a longer branch \texttt{coreReduce} subtracts
+one from all depths before the next call. Thus two fuel units
+suffice to reduce to the induction hypothesis at a shorter normalized
+tree. Here \(\nu=2n\) for a rooted normalized tree and
+\(\nu=1+2n\) for a multiple normalized pure forest, so the actual
+initial fuel \(\nu+1\) suffices. The block \(P\) is reduced by
+the diagonal clause. For a mixture \(P^kF(b)\) the multiple-forest
+clause treats its components separately. In \(\nu=1+\sum\mu\) each
+pure component of width \(m\) contributes \(2m\), while \(P\)
+contributes two, enough for its diagonal clause.
+
+For a rooted pure tree of width at least two, the translation is its
+principal tree syntax, and \(\Mark(M,j)\) for a vertex \(j\) on its
+rightmost branch is the principal subtree rooted at \(j\). Induct on
+width, keeping both assertions. At width two the zero-predecessor
+clause produces \(D_0(D_00)\) and the two indicated marks. For
+greater width remove the last vertex, and let \(p\) be its parent.
+The shortened tree is still rooted and \(p\) lies on its rightmost
+branch. Every position used is admissible, since there are no row-one
+edges; hence \(\operatorname{Adm}(p)=p\) and condition I applies.
+If its old mark is \(D_0u\), the replacement in
+\texttt{transC2Core} is \(D_0(u+D_00)\). This appends a leaf to
+precisely that parent. A parsed occurrence in the flattened tree
+whose suffix consists solely of closing parentheses lies on the
+rightmost branch. Two such occurrences of the same principal would
+be nested, contradicting the strict difference in their sizes.
+The occurrence selected by \texttt{scbContexts} is therefore the
+desired one. The same replacement updates the marks at all ancestors
+of \(p\), including \(p\); the new leaf has mark \(D_00\). All
+predecessor and component calls here have smaller width, so
+\texttt{transFuel} exceeds the required depth.
+
+In the multiple case the translation concatenates the translated
+final component to the prefix translation, appending \(1\) when
+that component is a single leaf. A singleton input by itself
+translates to zero. An initial \(P\) translates to \(E\) by its
+two-column clause, and the remaining \(P\)'s concatenate unchanged.
+These computations prove \(\Tr(I(t))=t\), including the finite
+offset. Finally \(S\) is reduced: its trunk is \(P\), its remaining
+branch is one column with row-zero parent at position zero, and the
+reduced branch is raised by one. Its last column meets condition I
+at this parent. The mark there in \(P\) is \(E\), so the replacement
+gives \(\Tr(S)=K\).
+
+\section{The responding digit}
+If a pure word ends at depth zero, the native move deletes its last
+leaf at every digit. Among depth words there is no intermediate
+word between a prefix and that prefix followed by zero. If the last
+depth is \(r>0\), write the word \(XU(r)\) where \(U\) starts at
+the leaf's parent of depth \(r-1\) and stops just before the leaf.
+The native child at digit \(q\) is \(XU^{q+1}\).
+The copies replace the parent subtree by copies of that subtree
+with its final leaf removed. The shortened subtree is smaller
+than the old parent. This preserves nonincrease among siblings there
+and at every ancestor on the final branch. A leading string of \(P\)'s
+is unchanged when there is a pure suffix: a positive depth finds
+its parent in the suffix; for a positive row-one parent it would
+need a second entry below zero. A last zero column has no parent.
+
+Consider a desired smaller word \(B=I(b)\) of width at most \(q+1\).
+For the positive-depth move one need only consider the case where
+\(B\) extends \(XU\); a disagreement earlier already decides the
+comparison, and a prefix of \(XU\) is covered. The next depth of
+\(B\) is at most \(r-1\), since \(B\) is smaller than the word
+ending in \(r\). If it equals \(r-1\), it starts a sibling subtree
+at most \(U\) in the forest comparison. Successive siblings at that
+depth are also at most \(U\). Any next shallower entry is smaller
+than the start of another copy. The copies in \(XU^{q+1}\) suffice:
+\(XU\) already has at least one column, and each further complete
+copy consumes at least one. If the target has fewer leading \(P\)'s
+than the current word, its comparison was already decided there;
+if the counts agree the preceding argument takes place in their
+common pure suffix. Hence \(B\le XU^{q+1}\). In the zero-depth case
+the immediate-predecessor observation applies after a fixed prefix.
+Whenever the comparison against \(b\) was strict the current word
+has at least two columns, so the child is nonempty.
+
+At \(P^k\) (\(k\ge1\)) the active \(P\) at digit \(q\) becomes
+the one-row diagonal \((0,1,\ldots,q)\). A smaller target has
+at most \(k-1\) leading \(P\)'s. In the case of equality the
+pure suffix of the target is dominated by this diagonal, because
+its \(i\)-th entry is at most \(i\) (indices start at zero) and
+it has at most \(q+1\) columns. If it has fewer leading blocks
+the comparison has already been decided. At \(S\) the last
+column has row-zero parent at the initial zero and no row-one
+parent; hence \(S[q]=P^{q+1}\). For \(q=s(b)\) this has strictly
+more blocks than \(b\). Every changed child described here lies
+strictly below the old word and has the indicated block form
+or is empty. This proves the digit assertion of Theorem~\ref{main}.
+Sharpness occurs at the one-row word \(A=(0,1)\):
+\(A[q]\) consists of \(q+1\) zeros and translates to \(q\), so
+hitting or exceeding a finite target \(n\) requires \(q\ge s(n)=n\).
+
+For reachability of \(I(t)\), repeatedly take digit \(s(t)\) and
+truncate by zero digits to at most \(W=|I(t)|\) columns. Start with
+this operation at \(S\). The comparison just proved prevents a move
+from passing below the target. Truncation retains any decisive
+comparison with a word of width \(W\). The boundary words are strictly
+decreasing until the first hit. Every column of a boundary word has
+first entry at most its index and second entry at most one. Thus
+there are at most \((W+1)(2W+2)^W\) boundary words. This supplies
+a primitive recursive path bound in boundary steps; each intermediate
+truncation has width bounded by the computed child width. The
+fixed path from \(s_3\) to \(S\) has digits \(2,1,1,0,1,1,0\).
+Indeed the successive tails after the initial \(P\) are
+\((2,2)\), \((2,1)\), \((2,0)(3,1)\), \((2,0)\), \((1,1)\),
+\((1,0)(2,1)\), and \((1,0)\), with an unused third row suppressed.
+
+All comparisons, traversals, marked occurrences, and component
+lists in the proof are finite primitive recursive computations.
+For the size inductions tabulate the claimed identities for
+the substrings, marks, and remaining fuels of the particular input,
+including depth-normalized child trees for reduction. Their codes,
+their numbers, and the prescribed computations have primitive recursive
+bounds. Each table invariant is a bounded test, so its verification
+uses quantifier-free induction in PRA. The path bound uses the same
+induction on finite words, without transfinite induction or any appeal
+to surjectivity of the translation.
+\section{A variable tail following the first uncountable symbol}
+For pure \(c\) put \(Q(c)=D_0(D_10+c)\), with the same formula also
+used at \(c=E\). Write \(K^*=Q(E)\) and \(S^*=P\,{\uparrow}P\),
+where \({\uparrow}\) adds one to the first coordinate at every column.
+Thus \(K=Q(1)\) and \(E=Q(0)\).
+
+\begin{theorem}\label{larger}
+The conclusions of Theorem~\ref{main} hold with \(S^*,K^*\) in
+place of \(S,K\), using the extension of \(I\) below. The initial
+segment below \(K^*\) has ordinal value \(\omega^{\varepsilon_0\cdot2}\).
+\end{theorem}
+\begin{proof}
+Compare arguments with the principal list \(D_10+E\).
+An argument strictly below it either lies below \(D_10\), or consists
+of \(D_10+c\) with \(c<_B E\). Indeed \(D_10\) is a singleton,
+so a list agreeing with its head starts with that very principal.
+In the first case the \(G_0\) argument in Section~1 gives a pure
+principal. In the second case the standard suffix \(c\) is pure,
+again by Section~1. Conversely each \(Q(c)\) for pure normal \(c\)
+passes the formation test: the collected bodies are zero or pure
+and hence smaller than the argument starting with \(D_10\).
+Thus a term below \(K^*\) is a nonincreasing list of the \(Q(c)\)'s,
+followed by a pure normal tail. The list of \(Q(c)\)'s may be empty,
+and a further such factor always exceeds every pure principal.
+
+Encode a factor \(Q(c)\) by the rooted block \(P\,{\uparrow}F(c)\).
+Follow the last such block with the ordinary depth word of the pure
+tail. Use the finite offset from Section~1 when the whole term is
+finite. The column \((1,1)\) is a distinguished first child of the
+root of such a block and has no children. All other second entries
+vanish. Inside two such blocks the comparison after \(P\) compares
+the two pure arguments, including the case where one is a proper
+prefix. At a block boundary a following root has depth zero, smaller
+than any additional entry of the preceding block. These observations
+and the comparison with pure roots in Section~1 verify order preservation
+and reflection. There is one column per principal symbol except for the
+single extra column in a finite input.
+
+For \(\texttt{RedAux}\) on a block of width \(n\) the trunk index is
+one, and the remaining branches are exactly the raised pure trees
+of \(c\). Each has joint zero and \(\texttt{np}=0\). A branch of
+width \(m\le n-2\) consumes at most two fuel units before reduction
+on the normalized pure tree; \(2n-1-2\ge2m+1\). Thus actual fuel
+\(\nu+1=2n-1\) suffices. For a multiple forest its fuel exceeds
+each individual component's required fuel by at least one.
+The two-column mark at the root of \(P\) is \(E\), and that at its
+last vertex is \(D_10\). Each subsequent leaf of the block has second
+entry zero. The only row-one edge in the block ends at the distinguished
+child. Hence every relevant position is admissible. Condition I and
+the rightmost-branch marked replacement of Section~2 apply verbatim
+to each added leaf. This gives precisely \(D_0(D_10+c)\); the
+multiple-forest clause concatenates the resulting terms.
+For \(S^*\) itself the last two columns form a raised \(P\), which
+the branch reduction normalizes to \(P\) and raises back. Its last
+column in row zero has the immediately preceding \((1,0)\) as
+parent. That parent's mark in \(S\) is \(D_00\). Condition VI
+replaces this mark by \(D_0(D_10)\), so \(\Tr(S^*)=K^*\).
+
+For the digit proof, consider a final pure leaf of positive depth.
+Its parent is an ordinary vertex, since the distinguished child has
+no descendants. In the notation \(XU(r)\) of Section~3 the move is
+again \(XU^{q+1}\). If \(U\) retains the distinguished child it is
+a whole block with a shortened pure argument. Otherwise it is a
+pure subtree. The new forest remains normal. In either case the
+siblings of \(U\) in a smaller target extending \(XU\) must be at
+most \(U\). In particular when \(U\) occurs at depth one a
+distinguished child cannot occur as its following sibling: that child
+is always first. Thus the copy-count argument of Section~3 applies
+to these words, including a parent at depth zero. A final zero
+column again gives immediate truncation.
+
+A word ending in a distinguished child has the form \(XP\), with
+\(X\) a concatenation of whole blocks. It changes to
+\(X(0,1,\ldots,q)\), with the diagonal written in one row. For a
+smaller target strictly extending \(X\), its next column must be
+a root, since the next column in \(XP\) is a root. Its next block
+cannot contain a distinguished child: every such block either
+equals \(P\) or extends \(P\), whereas the target is strictly smaller
+than \(XP\). Thus its entire remaining word is pure. It is covered
+by the diagonal at \(q=s(b)\) by the depth and width bounds.
+At the opening word \(S^*\) the pivot of the last column is in
+row one at the preceding \((1,0)\), and
+\[
+                   S^*[q]=P\,{\uparrow}(0,1,\ldots,q).
+\]
+If the target \(b\) begins with \(Q(c)\), the diagonal of width
+\(q+1\) strictly exceeds \(F(c)\): its entries dominate the respective
+depths and \(q=s(b)\ge2+s(c)\). This decides the comparison before
+any subsequent block of \(b\). Pure targets are smaller already at the
+distinguished child. These cases give the asserted response. They also
+show closure under arbitrary changed digits. The bounded traversal
+in Section~3 proves reachability of every target, since the depth
+and second-coordinate bounds still hold. Omitting the last digit of
+the seven-step path to \(S\) reaches \(S^*\) from \(s_3\).
+The same bounded tables verify all these identities in PRA.
+
+For the external order type, the pure terms have the hereditary Cantor
+order below \(\varepsilon_0\). The factors \(Q(c)\) are ordered like
+their pure arguments, above every pure factor. Identify \(Q(c)\) with
+the principal Cantor summand \(\omega^{\varepsilon_0+\alpha}\) where
+\(\alpha\) is the value of \(c\). All exponents in
+\([\varepsilon_0,\varepsilon_0\cdot2)\) arise uniquely this way.
+Appending the pure tail gives precisely the Cantor normal forms below
+\(\omega^{\varepsilon_0\cdot2}\), in their natural order.
+\end{proof}
+\end{document}

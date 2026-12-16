@@ -1,0 +1,525 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[left=1in,right=1in,top=.92in,bottom=.92in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf{Z}_2}
+\newcommand{\R}{\mathsf{RCA}_0}
+\newcommand{\A}{\mathsf{ACA}_0}
+\DeclareMathOperator{\Anc}{Anc}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\KB}{KB}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\otp}{otp}
+\newcommand{\expandat}[2]{#1[#2]}
+\title{Choosing a pivot in the Bashicu matrix system}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+The Bashicu expansion chooses the nearest ancestor in the highest
+eligible row. We prove that any prescribed ancestor in any eligible
+row can be exposed by a bounded sequence of ordinary expansions.
+This gives a same-height comparison with a game on finite ordered
+graphs whose player may choose any edge into the last vertex. The
+generated graph positions, ordered by reachability, are isomorphic
+to the generated Bashicu matrices. On arbitrary forward graphs we
+construct a primitive recursive decreasing label depending only on
+the present graph. The tree of all two-color starts has rank
+$\psi_0(\Omega_\omega)$ by the pair-sequence comparison. This yields
+a finite-graph presentation of the ordinary ordinal of
+$\Pi^1_1$ comprehension, with an exact distinction between termination
+at each fixed graph and uniform termination throughout the two colors.
+\end{abstract}
+\maketitle
+
+\section{The two operations}
+Fix a finite height $h$. A graph on ordered vertices $0,\ldots,b$
+has one arbitrary forward binary relation $R_k$ for each $k<h$.
+Delete the last vertex, or choose $aR_rb$ and a digit $v$. Keep
+$G=[0,a)$ and replace the rest by $v+1$ copies of $U=[a,b)$.
+Retain the relations in $G$ and within each copy, and copy each
+edge from $G$ to $U$ to every corresponding endpoint. For
+$x,y\in U$ in different copies $i<j$ put
+\[
+ x_iR'_ky_j\quad\Longleftrightarrow\quad
+ k<r\ \land\ xR_kb\ \land\ (y=a\ \lor\ aR_ky).
+ \tag{1}
+\]
+There are no other edges. The empty graph stops. Write $K_n^h$ for
+the complete graph in all $h$ colors on $n$ vertices. Let $G_h$ be
+the tree with one opening digit per finite graph, then a digit for
+each legal action. Let $\Theta_h$ be its root rank when it is
+well founded. Ranks give leaves zero and take the supremum of
+child ranks plus one. Distinct actions may have the same result.
+
+Pad native BM4 arrays to $h$ rows. In row zero find the parent
+of a column by scanning earlier columns from right to left for the
+first strictly smaller entry. In row $k>0$ scan just its strict
+row-$(k-1)$ ancestors, nearest first. Write $\Anc(A)$ for the
+graph of all strict row ancestries. The native pivot $(t,p)$ uses
+the highest parent row $t$ at $b$ and its direct parent $p$.
+Without a pivot delete $b$. Otherwise the standard digit $v$ uses
+the same interval and copies as above, with $a=p$. At row $k<t$,
+the $i$th copy of each column $x$ with $x=p$ or $pR_kx$ receives
+the increment $i(A_{b,k}-A_{p,k})$. Other entries remain as before.
+The zero digit always deletes the last column. Write $C_A$ for the
+tree of changed expansions from $A$.
+
+We use the parent calculation in \cite[\S1]{forests}, equivalently
+its strict-ancestry consequence \cite[Lemma 2.2]{graphs}:
+\emph{at the native pivot}, (1) and the two inheritance clauses
+give exactly $\Anc(\expandat{A}{v})$. In particular an ancestor
+chain crosses between copies only below the pivot row, via the
+first vertex of a copy and the old chain of the last vertex in
+the preceding copy. Row ancestry is nested downwards. We use
+these concrete identities in the opposite direction.
+
+\section{Exposing a prescribed pivot}
+\begin{lemma}\label{reset}
+Suppose a nonempty array of width $b+1$ has native pivot $(t,p)$.
+Perform a digit-one expansion, then $b-p-1$ deletions. The result
+has the same width and the same first $b$ columns. Writing $c$
+for its original last column, its new last column is
+\[
+                c'=(c_{<t},\, A_{p,\ge t}).
+ \tag{2}
+\]
+It is strictly smaller in row-zero-first lexicographic order.
+For $k<t$, the strict $k$-ancestors of $b$ are unchanged. In
+row $t$ the new strict ancestor chain is the old strict chain
+with its first member $p$ removed.
+\end{lemma}
+\begin{proof}
+The first new column after the unchanged block is the copy of
+$p$ with copy number one. This column receives the increment
+$c_k-A_{p,k}$ at every $k<t$ and none at or above $t$. Delete
+the remaining columns of its block. Since $A_{p,t}<c_t$,
+(2) gives the strict lexicographic decrease. Equality of all
+lower entries and of the entire old prefix preserves the
+candidate list in row $t$. For $t=0$ this list is simply all
+earlier vertices in reverse order.
+
+The old scan found $p$ first. Every candidate before $p$ has
+entry at least $c_t$, and $p$ now has exactly the threshold
+$c'_t$. None of these passes the strict test. The remaining
+candidate list coincides with the lower-row ancestor list of $p$,
+or the earlier vertices of $p$ if $t=0$. Starting at threshold
+$A_{p,t}$ therefore gives precisely the chain from $p$ with $p$
+itself omitted.
+\end{proof}
+
+The accompanying standalone Lean file \texttt{GraphPivotCore.lean}
+defines the successive record-minimum scans. Its theorem
+\texttt{retarget\_row} checks the chain identity for a row whose
+prefix stays fixed and whose last value resets to the nearest
+eligible pivot's value. It handles ties in the skipped prefix.
+\texttt{cross\_mono} checks positivity of (1). The interface
+between an actual BM4 expansion and (2), and the loop below,
+are proved here on paper.
+
+\begin{theorem}\label{macro}
+Let a graph $D$ on the columns of $A$ satisfy
+$D\subseteq\Anc(A)$ row by row. For each legal action $D\to E$
+one can compute a nonempty path of native expansions $A\leadsto B$
+at the same height such that $E\subseteq\Anc(B)$ on the same
+columns. If $D=\Anc(A)$ then $E=\Anc(B)$.
+For a copy with pivot color $r$, the path length is at most
+\[
+                  1+b\big((b+1)^{h-r}-1\big).
+ \tag{3}
+\]
+The path is primitive recursive in the array, graph and action.
+\end{theorem}
+\begin{proof}
+For deletion use native digit zero. In the copy case let $(r,a)$
+be the desired pivot. Column $a$ is a strict row-$r$ ancestor of
+$b$. Inspect the current native pivot $(t,p)$. It has $t\ge r$.
+If it is the desired pivot, play $v$ and finish. Otherwise take
+the path of Lemma~\ref{reset} and repeat. When $t>r$ the entire
+row-$r$ chain at $b$ is unchanged. When $t=r$ the removed head
+$p$ differs from $a$, so $a$ remains on that chain. Thus a
+next pivot always exists until the requested one is reached.
+
+Throughout preparation the first $b$ columns stay fixed, as do
+the last-column entries below $r$. For each coordinate at or
+above $r$, (2) uses only its original last value or one of the
+$b$ old prefix values in that coordinate. The possible suffix
+tuples number at most $(b+1)^{h-r}$. They strictly decrease in
+lexicographic order. Each reset uses $b-p\le b$ native moves.
+This proves termination and (3), including for arrays whose
+numerical entries are much larger than their width. All
+expansions are changed moves. A positive native expansion differs
+at old column $b$ in the pivot row, and all prescribed deletions
+remove a column.
+
+At the exposed pivot all retained prefix masks equal the original
+ones. For $k<r$ the entire old $k$-ancestor chain into the last
+column also survives unchanged. These are exactly the inputs to
+(1) at that pivot; the other inheritance tests only inspect
+vertices $<b$. Hence the final native expansion has the prescribed
+output on the full masks. For a submask every positive input to
+the graph action stays positive in the corresponding full mask,
+so each required edge is present. The graph inclusion need hold
+at the two endpoints of the path; the preparation can remove an
+old edge into $b$ in a higher row. Bound (3) and finite replay
+give the asserted primitive recursion.
+\end{proof}
+
+For example, in the one-row native word $(0,1,2)$ the graph
+may choose $0$ as pivot into the last column. Its native pivot
+is initially $1$. Digit one produces $(0,1,1)$; the new last
+column now has parent $0$. Playing the requested digit repeats
+$(0,1)$ as many times as specified. Treating the original
+requested pivot as an immediate native pivot would have given
+the wrong first expansion.
+
+\begin{corollary}\label{point}
+From any native start $A$, the graph game on its full mask and
+the native game have the same rank. Their pathlessness assertions
+are equivalent over $\R$. A subgraph of that mask has rank at
+most that of the native start when the latter is well founded.
+\end{corollary}
+\begin{proof}
+Send a native move to the indicated graph action and a graph
+move to Theorem~\ref{macro}'s native path. Relative primitive
+recursion constructs each branch translation. Read the first
+$m$ native moves after at most $m$ source moves since every
+output segment is nonempty. Externally, induction up either
+well-founded tree bounds the rank of a node by the rank of its
+image under a proper-extension map. The two inequalities give
+equality for full masks.
+\end{proof}
+
+\section{A finite test and a label attached to a graph}
+The diagonal $d_{m-1}^h$ has columns $0^h,1^h,\ldots,(m-1)^h$
+for $m>0$. Its full mask is $K_m^h$. Call a graph standard at
+$h$ if it is reachable from some $K_m^h$ by the graph rule,
+including zero moves. A standard array at that height is
+reachable from some such diagonal by native expansions. The
+standard arrays are exactly the generated words of at most $h$
+rows \cite[\S1]{finite}; use padding throughout. For height zero
+only widths matter.
+
+\begin{lemma}\label{depth}
+Full masks and their rowwise depth arrays are inverse bijections
+on the two standard classes. They identify nonempty reachability
+in the two games. The numerical entry at column $y$ in row $k$
+is the number of its strict ancestors in that row.
+\end{lemma}
+\begin{proof}
+The entry formula holds on the diagonals. In a native copy an
+ascending vertex $y_i$ acquires, from each earlier block, exactly
+the old strict ancestors of $b$ belonging to $[p,b)$ in that row.
+Their number is the old depth of $b$ minus that of $p$. All its
+old ancestors in the prefix and in its own block remain.
+For nonascending vertices the cross-block contribution is zero.
+This gives exactly the native increment; deletion preserves depths.
+Thus depth recovers every generated array from its mask, including
+the width at height zero. Theorem~\ref{macro} with equality at
+both ends sends any path from $K_m^h$ to a native path from its
+diagonal. The native-to-graph rule supplies the converse, also
+for paths between individual positions.
+\end{proof}
+
+\begin{lemma}\label{finite}
+For a graph of width $n$, standardness at $h$ is decided by a
+bounded computation using only finite graphs. For $n>0$ start
+at $K_n^h$. At each legal move retain only the first $n$ vertices,
+and allow copy digits up to $n$. Search for the given graph in
+this finite directed graph of states. The number of states is
+bounded by
+\[
+                     \sum_{m=0}^n 2^{h\binom{m}{2}} .
+\]
+\end{lemma}
+\begin{proof}
+Each clipped step is an actual graph move followed by a finite
+number of deletions. For the other direction take any original
+play and clip each position at width $n$. A move from width
+greater than $n$ preserves the induced graph on the first $n$
+vertices: the first copy is identical to the old interval, and
+all changes begin at the old last vertex. At width at most $n$
+the clipped result at a digit $v>n$ already occurs at digit $n$,
+since each copied block is nonempty and (1) restricted to the
+earlier blocks is independent of their total number. An oversized
+initial complete graph clips to $K_n^h$; a shorter one is reached
+from it by deletion. Removing repetitions from a reachable-state
+path bounds its length by the stated state count. Empty graphs are
+standard, and the argument also works when $h=0$.
+\end{proof}
+
+One can therefore specify an ordinal notation directly by graph
+membership and comparison. Trim colors with no marks above the
+highest occupied color, retaining the vertex count. Use
+Lemma~\ref{finite} at this height. Compare accepted graphs
+lexicographically, first by vertices and then within each vertex
+by the counts of incoming edges in increasing color order,
+padding by zero colors. A proper prefix comes first.
+Lemma~\ref{depth} and Hunter's lexicographic order theorem
+\cite{hunter} identify this order with the native one, including
+its individual positions. The graph test uses neither native
+arrays nor generation witnesses as part of a term. Width-based
+recognition of Bashicu arrays predates this construction
+\cite{fish,hardy}.
+
+\begin{theorem}\label{label}
+For any $h$-color graph $D$ there is a primitive recursive
+standard label $\lambda_h(D)$ at the same width and height
+(allowing empty top colors). It depends only on $D$, decreases
+strictly in the notation order on each graph move, and satisfies
+\[
+             \lambda_h(\Anc(A))=\Anc(A)
+                 \qquad(A\text{ standard}).
+\]
+It is monotone for edge inclusion on each fixed ordered vertex
+set, and is the greatest such monotone assignment in the notation
+order among assignments fixing every standard mask.
+\end{theorem}
+\begin{proof}
+Among standard masks containing $D$ on its own vertices take the
+least in the notation order. $K_n^h$ is a witness and
+Lemma~\ref{finite} computes all candidates in a bounded search.
+If $D=\Anc(A)$ is standard, any covering standard graph has at
+least as many incoming edges at each vertex and color, so its
+depth word is lexicographically at least that of $D$. Thus the
+least cover equals $D$. Enlarging $D$ narrows the candidate set.
+If another monotone assignment fixes standard masks, its value
+on $D$ is at most every standard cover of $D$, hence at most
+$\lambda_h(D)$.
+
+Given $D\to E$, take the depth array of $\lambda_h(D)$. By
+Theorem~\ref{macro} it has a nonempty descending native path
+ending in a standard array $B$ whose mask contains $E$. Therefore
+\[
+       \lambda_h(E)\ \le\ \Anc(B)\ <\ \lambda_h(D).
+\]
+The strict inequality also follows by lexicographic comparison
+at every actual native move. These finite descent checks use
+bounded loops and ordinary induction on a coded finite replay.
+Their paper proof makes no use of transfinite induction or of
+the soundness of a comprehension theory.
+\end{proof}
+
+Padding $D$ by empty top colors gives the same least cover after
+trimming. Indeed all generated words of height at most $h$ form the
+initial segment below $s_{h+1}$. A cover at the old height is
+available at the larger height as well. A cover using a genuine
+higher color lies outside that initial segment and cannot beat it.
+Thus the label can also be computed using just the highest color
+present at the current graph, even when a move erases that color.
+
+The incoming counts of a raw graph themselves need not descend.
+For example, in one color take just $0\to2$, $1\to2$, $2\to3$.
+Copy at $2\to3$ with digit one. The count word changes from
+$(0,0,2,1)$ to the larger $(0,0,2,2)$. The least-cover step in
+Theorem~\ref{label} supplies an ordinal label in this case.
+The least cover can still overestimate the exact rank. In one
+color the width-three graph with
+sole edge $0\to2$ has rank $\omega$: a copy produces arbitrarily
+many isolated pairs. Its least standard cover has depth word
+$(0,1,1)$. The middle vertex must lie below the last vertex in
+the column order. If its depth were zero the row-zero scan from
+the last vertex could never reach vertex $0$ as a strict ancestor:
+it would reach the middle zero first or stop. The word $(0,1,1)$ is standard,
+by one expansion of $(0,1,2)$. Its tree consists of a root and
+two leaf children and has rank $\omega^2$ by
+\cite[Theorem 4.1]{graphs}.
+
+\section{The finite-height ordinals}
+Put $s_{h+1}=(0^{h+1},1^{h+1})$ and let $\rho(A)$ be the
+position of a generated matrix in native order. The first children
+of $s_{h+1}$ are precisely the $d_q^h$, for $q\ge0$.
+
+\begin{theorem}\label{levels}
+For $h\ge0$ and $n>0$,
+\[
+ \max_{|D|=n} r_h(D)=r_h(K_n^h)=\rho(d_{n-1}^h),\qquad
+ \Theta_h=\rho(s_{h+1}),\qquad \otp(\KB(G_h))=\Theta_h+1.
+\]
+Over $\R$, $\WF(G_h)$ is equivalent to $\WF(C_{s_{h+1}})$.
+In particular $\Theta_1=\varepsilon_0$ and
+$\Theta_2=\psi_0(\Omega_\omega)=|\Pi^1_1\text{-}\mathsf{CA}_0|_{\Pi^1_1}$.
+\end{theorem}
+\begin{proof}
+Condition (1) is positive in the edge relations, so adding marks
+preserves legal actions and inclusion of the target masks. Thus
+$K_n^h$ maximizes rank, and Corollary~\ref{point} calculates it.
+Take suprema of the fixed-width maxima plus one and use the
+first children of $s_{h+1}$. For branch translations use digit
+$n-1$ to initialize a native path for a graph of width $n>0$.
+In the reverse direction choose as graph header the full mask of
+the first native child, then simulate the rest of the branch.
+An empty opening graph cannot start an infinite play.
+
+For $h\ge1$, $\Theta_h$ is an epsilon number
+\cite[Theorem 3.3]{graphs}. A section of $G_h$ at an individual
+header has rank $\xi<\Theta_h$ and Kleene--Brouwer type at most
+$\omega^{\xi+1}+1$. Indeed induct on $\xi$, taking an at most
+countable sum of child types followed by one root; the finite
+partial sums at a nonleaf are below $\omega^{\xi+1}$. The sum of
+all header sections is therefore at most $\Theta_h$ and, by
+cofinality of their ranks, at least $\Theta_h$. Its greatest
+point is the additional tree root. At $h=0$ each header section
+is finite and the widths are unbounded. The numerical identification
+at one color follows also by the forest calculation in \cite{graphs}.
+At two colors use the pair-sequence translation and the Buchholz
+calibration in \cite{pair,buch}. For $n\ge2$ these inputs moreover
+give the individual maxima $r_2(K_n^2)=\psi_0(\Omega_{n-1})$.
+\end{proof}
+
+In fact the ranks of individual $h$-color graphs exhaust the
+entire interval $[0,\Theta_h)$. For each ordinal in that interval
+take the native matrix at that position below $s_{h+1}$, then use
+its full mask and Corollary~\ref{point}. No graph at height $h$
+has rank $\Theta_h$, by the definition with an opening move.
+
+Thus the graph-only notation above has order type
+$|\Z|_{\Pi^1_1}$ upon using Goucher's equality for the generated
+Bashicu system \cite{goucher}. This use of the full-system theorem
+is separate from the first projective calculation. Both directions
+of the finite graph comparison are explicit. Their proofs use only
+the previously stated native ancestry identity.
+
+There is also a comparison through finite fragments. A proof in
+$\Z$ uses finitely many comprehension instances, each expressible
+in some finite projective fragment by prenex normalization.
+Consequently $|\Z|=\sup_n |P_n|$ for the fragments defined below.
+The indexed upper bound of \cite{finite} gives
+$\sup_n |P_n|\le\sup_h\Theta_h$. Conversely each fixed $G_h$
+is provably pathless in $\Z$ by the certificate construction in
+\cite[Theorem 2.3]{graphs}. Its recursive Kleene--Brouwer order
+then gives $\Theta_h<|\Z|$. Taking suprema yields the other
+inequality. This proof of the equality uses the finite-row
+compiler and the fixed-height certificate soundness theorem; it
+does not use an equality $|P_n|=\Theta_{n+1}$ at every level.
+
+\section{Comprehension and computation}
+Write $P=\Pi^1_1\text{-}\mathsf{CA}_0$, with set induction.
+By the fixed-diagonal theorem \cite{diagonal}, for every externally
+fixed $n>0$, $P$ proves pathlessness from $d_{n-1}^2$.
+Corollary~\ref{point} consequently gives a $P$ proof of
+termination from \emph{every} two-color graph of that width, with
+a variable graph code. The single assertion $\WF(G_2)$ is
+unprovable in $P$: if it were provable, the recursive root-inclusive
+order $\KB(G_2)$ would be a provable well-order of type $|P|+1$.
+For the two-vertex complete graphs the least number of colors at
+which $P$ cannot prove termination is exactly three. Indeed,
+termination from $K_2^3$ is equivalent over $\R$ to $\WF(G_2)$
+\cite[Theorem 3.3]{graphs}; $P$ proves the lower cases. This
+separates the finite-width statements from the assertion uniform
+in width using only a finite graph rule in the object language.
+
+Let $U_h$ extend $\A$ by pathlessness at $K_m^h$ separately for
+each standard $m$. Corollary~\ref{point} identifies these axioms,
+one by one, with the native finite-diagonal axioms. The
+diagonal-stage theorem of \cite{stages} therefore gives for $h\ge2$
+\[
+        |U_h|_{\Pi^1_1}=\Theta_h,\qquad
+        U_{h+1}\vdash\WF(G_h),\qquad
+        U_h+\mathrm{Th}_{\Sigma^1_1}(\mathbb N)\nvdash\WF(G_h),
+\]
+where the last summand means all true lightface $\Sigma^1_1$
+sentences of second-order arithmetic. This hierarchy has graph
+axioms. For $P_n=\Pi^1_n\text{-}\mathsf{CA}_0$, the indexed upper
+bound of \cite{finite} gives $|P_n|\le\Theta_{n+1}$ for $n\ge1$.
+It follows that $P_n$ fails to prove termination from
+$K_2^{n+2}$, since its rank is $\Theta_{n+1}$ and its own
+root-inclusive history order has type at least $\Theta_{n+1}+1$.
+Equality $\Theta_3=|P_2|$ would also require the reverse ordinal
+bound. The local three-row argument in \cite{stages} proposes
+that bound. The finite simulations in this paper do not verify
+its comprehension argument; the public finite-row source
+\cite{finite} treats that equality as open.
+
+\begin{corollary}\label{num}
+Subject to the fixed-diagonal and numerical function theorems in
+\cite{diagonal,functions}, the functions with a $P$-provably total
+index are exactly the numerical functions computed by the graph
+programs of \cite[\S5]{graphs} from a fixed finite two-color
+graph. One may use $K_n^2$ as the starting graph, with $n$
+depending on the function.
+\end{corollary}
+\begin{proof}
+Every such graph program has its own $P$ proof of totality, using
+the fixed-width result. In the other direction the numerical
+characterization \cite[Theorem 1.1]{functions} expresses each
+function by a finite term of primitive recursive operations and
+native stopping-time functions. Each occurrence runs a fixed
+primitive recursive digit schedule from a fixed two-row diagonal,
+possibly on arguments computed by preceding occurrences.
+
+Evaluate the finite term from its arguments upwards. Reserve one
+complete two-color component for each stopping-time occurrence,
+in reverse evaluation order, with no edges between components.
+To run the rightmost component, simulate its native pivots on
+its full mask; store its numerical state, current array and step
+count. At the first empty state the count is the index of the
+first stationary step. All components to the left are retained.
+Primitive recursive operations between calls are fixed by the
+finite term and can be folded into the numerical initialization
+or the next state update. Thus one graph move pays for every
+nonterminal native step, also for successive calls whose inputs
+depend on earlier outputs. Finally dominate the initial disjoint
+graph by $K_n^2$ of the same total width. Keep the disjoint
+simulation in the numerical state and play its actions on the
+actual graph. Positivity preserves every required edge on the
+actual columns. Purely primitive recursive terms return directly.
+\end{proof}
+
+More generally, graph protocols on $\Anc(A)$ and native protocols
+on $A$ compute the same numerical-output functionals on Baire
+oracles, preserving the ordered oracle queries and replies.
+For native to graph use the direct pivot. For graph to native
+compute the nonempty finite path of Theorem~\ref{macro} on the
+actual answer, issue its first digit and store the remaining digits.
+Issue those in internal rounds before resuming the graph protocol.
+Every nonreturning round uses one changed native move. At a terminal
+endpoint test for a stored output before taking a fallback.
+These assertions refer to the primitive-recursive-round program
+model of \cite{graphs}. Corollary~\ref{num} uses numerical
+stopping-time extraction; it does not give the corresponding
+arbitrary-oracle extraction for proofs in $P$.
+
+The current graph alone thus supplies a decreasing native ordinal
+label, and on generated diagrams the label gives the exact
+position. Its local verification is a finite combinatorial
+argument. A uniform PRA proof of correctness for the translation
+from \emph{arbitrary original $\Z$ derivations} into such runs
+remains a separate requirement.
+
+\begin{thebibliography}{99}
+\bibitem{graphs} \emph{Ordinal ranks of colored interval copies},
+companion manuscript, especially Sections 2--5.
+\bibitem{forests} \emph{Parent forests for Bashicu expansion},
+companion manuscript, Theorem 1.1.
+\bibitem{hunter} R. Hunter, \emph{Well-Orderedness of the Bashicu
+Matrix System}, \href{https://arxiv.org/html/2307.04606v3}{Sections 1--2}.
+\bibitem{finite} hzy, \emph{Finite-row bounds for the proof-theoretic
+ordinals of analytical comprehension}, revision
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/PROOF.md}{\texttt{aecb272}}.
+\bibitem{goucher} A. P. Goucher, \emph{The proof-theoretic ordinal of
+full second-order arithmetic}, source revision
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{\texttt{fd800ecc}}.
+\bibitem{pair} \emph{The two-row segment of BM4 and the first
+impredicative comprehension fragment}, companion comparison with the
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{pair-sequence formalization}.
+\bibitem{buch} W. Buchholz, \emph{A new system of proof-theoretic
+ordinal functions}, Ann. Pure Appl. Logic 32 (1986), 195--207.
+\bibitem{diagonal} \emph{The two-row cut in the Bashicu matrix system
+and the effect of number induction}, companion, Theorem 1.1.
+\bibitem{stages} \emph{Finite three-row diagonals in the Bashicu
+matrix system and second projective comprehension}, companion,
+section on the ordinal of the finite-diagonal theories.
+\bibitem{functions} \emph{Two-row Bashicu computations and the
+provably total functions of first projective comprehension},
+companion manuscript.
+\bibitem{fish} Fish, \emph{basmat}, width-controlled standardness
+test \href{https://github.com/kyodaisuu/basmat/blob/master/basmat.c}{\texttt{chkStd}}.
+\bibitem{hardy} \emph{Cantor normal forms and Hardy descent on the
+generated Bashicu matrices}, companion, Section 2.
+\end{thebibliography}
+\end{document}

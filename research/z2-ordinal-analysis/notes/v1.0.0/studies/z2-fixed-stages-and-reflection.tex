@@ -1,0 +1,441 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\R}{\mathsf{RCA}_0}
+\newcommand{\PR}{\mathsf{PRA}}
+\newcommand{\ID}{\mathsf{ID}}
+\DeclareMathOperator{\WO}{WO}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\RFN}{RFN}
+\DeclareMathOperator{\Tot}{Tot}
+\title{Fixed Buchholz stages and reflection for the union of Bashicu seeds}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+The theory obtained by adding the well-ordering of each fixed
+Buchholz segment below \(D_0D_k0\) to arithmetic comprehension has
+the same numerical \(\Pi^0_2\) consequences as \(\Pi^1_1\)-comprehension.
+We deduce this from results of Buchholz, Arai, and Freund and Rathjen.
+The equivalence preserves individual machine indices. Separately, the
+well-ordering of the union of generated Bashicu words expresses tree
+reflection for the theory of all fixed seed termination axioms, by
+the one-column reflection theorem of the companion paper. We describe
+the reductions between the three trees involved. The two results have
+different domains of application.
+\end{abstract}
+\maketitle
+
+\section{A numerical equivalence at the first comprehension fragment}
+Put \(P=\Pi^1_1\text{-}\mathsf{CA}_0\). Use Buchholz's order of
+standard terms \(\mathrm{OT}\) from \cite[\S2]{b}. A term is zero or a
+weakly decreasing list of principals \(D_i b\). Principals compare by
+index and then body, and lists compare lexicographically, proper
+prefixes first. For the formation test, \(G_i\) takes unions on
+lists and
+\[
+ G_i(D_jc)=
+ \begin{cases}
+ \{c\}\cup G_i(c)&i\le j,\\
+ \varnothing&i>j.
+ \end{cases}
+\]
+A principal \(D_i b\) requires a standard body \(b\) with every
+member of \(G_i(b)\) smaller than \(b\). Write
+\[
+ L_k=\mathrm{OT}\upharpoonright D_0D_k0,\qquad
+ S=\A+\{\WO(L_k):1\le k<\omega\}.
+\]
+Each displayed axiom has a fixed numeral for \(k\). The assertion
+\(\WO\) excludes arbitrary set-coded infinite descending sequences.
+
+\begin{lemma}\label{fixed}
+For each externally fixed \(k\ge1\), \(P\vdash\WO(L_k)\).
+\end{lemma}
+\begin{proof}
+Let \(J_k\) be all standard principal terms whose indices, at every
+depth, are \(<k\). Write \(\omega(X)\) for decreasing finite lists
+in \(X\), allowing repetitions. The map
+\[
+          D_i b\longmapsto(i,b)\in k\times\omega(J_k)
+\]
+is the \(k\)-fixed point map for the dilator \(X\mapsto\omega(X)\)
+in the sense of Freund and Rathjen. To check the restriction of
+their Example 1.5, the support of a list is the set of its entries.
+On descending through a principal at an index at least \(i\),
+the fixed-point test collects its body and continues into that
+body. It stops at any smaller index. These are precisely the two
+clauses defining \(G_i\). Thus the range condition on \((i,b)\)
+is the guard for forming \(D_i b\). The relation of a support
+element to its containing term decreases term size. All these
+checks restrict to indices \(<k\), in both directions.
+The list functor preserves well-ordering in \(\A\).
+Corollary 4.4 and Theorem 3.12 of \cite{fr} now give \(\WO(J_k)\)
+in \(P\). This application uses only an externally fixed number of
+iterations of comprehension.
+
+Let \(J_{k,0}\) be the initial block of \(J_k\) at outer index zero.
+Then \(L_k=\omega(J_{k,0})\) as a list order. Indeed, below the
+singleton \(D_0D_k0\) every outer principal is \(D_0 b\) with
+\(b<D_k0\). Its outer indices are \(<k\). Every deeper body in
+\(b\) is in \(G_0(b)\) and hence below \(b\), so its outer indices
+also satisfy the bound. Conversely, a principal with outer index
+zero and all indices \(<k\) has body below \(D_k0\). The empty
+list belongs to both sides. A second use of preservation by
+\(\omega(\cdot)\) finishes the proof.
+\end{proof}
+
+For fixed \(q\ge0\), put \(v=q+1\), and use Arai's Definition 1
+and successor convention from \cite{a}. Define
+\[
+ b_q(n)=D_0D_v^{\,n}\bigl((D_v0)\cdot n\bigr),\qquad
+ H_q(n)=\min\{m:b_q(n)[1]^m=0\},\qquad A_q=\Tot(H_q).
+\]
+Here powers of \(D_v\) are iterations and right multiplication of a
+term by \(n\) repeats its list. The least-zero test in \(n,m\) is
+primitive recursive. In particular the collapsing clause at the
+fixed digit one uses two evaluations of the body substitution.
+A body with domain \(T_u\) is a one-hole context on this argument,
+built from the inherited-domain and last-summand clauses, ending
+in the projection \(D_{u+1}0[z]=z\). These contexts permit a
+bottom-up primitive recursive computation followed by iteration on \(m\).
+
+\begin{theorem}\label{numerical}
+For every numerical \(\Pi^0_2\) sentence \(\theta\),
+\[
+ P\vdash\theta\quad\Longleftrightarrow\quad S\vdash\theta
+ \quad\Longleftrightarrow\quad
+ (\exists q<\omega)\ \PR+A_q\vdash\theta.
+\]
+In particular the same machine index may be used throughout.
+\end{theorem}
+\begin{proof}
+The arithmetic conservation of \(P\) over the union of the finite
+\(\ID_q\) is recalled after Theorem 3.1 of \cite{b}. Choose a fixed
+\(\ID_q\)-proof of \(\theta=\forall n\,\exists t\,R(n,t)\), with
+primitive recursive \(R\) in computation normal form. Arai's
+Theorem 1(2) gives \(\RFN_{\Sigma^0_1}(\ID_q)\) from \(A_q\)
+already over elementary recursive arithmetic. Specializing the
+fixed proof at each numeral is a primitive recursive proof operation
+whose correctness is provable in \(\PR\). Reflection applied to
+these existential sentences gives \(\theta\). In particular take
+\(R\) to check a trace of the designated machine. We import
+Arai's fixed-\(q\) implication; the article states part (2)
+and refers to the argument for part (1) for the proof.
+
+Conversely \(\A+\WO(L_{q+2})\vdash A_q\).
+The start term belongs to \(L_{q+2}\). For \(n>0\) the initial
+body \((D_v0)\cdot n\) and its successive \(D_v\)-wrappings strictly
+increase. Their generator arguments are zero or earlier bodies,
+which verifies each guard including the final outer guard. For
+\(n=0\) the term is \(D_00\). Membership is preserved at a live
+step by the standardness lemma for the indicated substitution
+\cite[Proposition 1]{a}. Strict decrease follows by induction on the
+host: replacing the last principal reduces lexicographic comparison
+to that principal; a successor-body expansion begins with a smaller
+principal; in the inherited-domain and collapsing clauses the
+comparison reduces to \(b[z]<b\) for an admissible argument of the
+proper body. The projection case compares an outer index at most
+\(u\) with \(u+1\). The collapsing argument has outer indices in its
+prescribed domain by its defining clause. These finite syntactic
+inductions, including the generator test for standardness, take
+place in arithmetic; cf.\ \cite[Lemmas 3.2--3.3]{b}.
+Use Arai's digit convention throughout. A run missing zero would
+therefore give, by arithmetic comprehension, an infinite descent
+in \(L_{q+2}\). Finally every finite \(S\)-proof is a \(P\)-proof
+after replacing its extra axioms by Lemma~\ref{fixed}.
+\end{proof}
+
+\begin{corollary}
+The \(P\)-provably total recursive functions are exactly the functions
+given by finite composition terms in ordinary primitive recursive
+functions and one \(H_q\), for some fixed \(q\).
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{numerical}, \(\PR+A_q\) proves totality of each
+designated \(P\)-provably total program at a suitable \(q\).
+Adjoin a function \(h\) with the universal axiom that \(h(n)\)
+passes the primitive recursive first-zero test. This Skolemizes
+\(A_q\). Use a universal presentation of the original \(\PR\):
+for a quantifier-free induction formula, bounded search for the
+first failure up to \(n\) supplies a zero failure or a failed
+successor step whenever the conclusion fails at \(n\). These
+auxiliary search functions are ordinary primitive recursive, in
+the old language. No induction with \(h\) is added. Herbrand's
+theorem gives a finite list of witness terms one of which is a
+valid trace. Bounded verification selects a valid one and reads
+its output. Conversely \(P\) proves each \(A_q\) and totality of
+every such finite composition.
+\end{proof}
+
+\section{What the limit of the Buchholz stages reflects}
+Write \(D=\mathrm{OT}\upharpoonright D_0D_\omega0\).
+For any of the theories \(T\) considered here, let \(B(T)\) have a
+root and one child \((e,p)\) for each proof \(p\) in \(T\) of
+pathlessness of the primitive recursive bounded-acceptance tree
+\(P_e\). Below that child one plays \(P_e\). Use the accepting-time
+presentation and annotated proof predicate of \cite{col}.
+Write \(\RFN_{\rm tree}(T)=\WF(B(T))\).
+
+\begin{theorem}\label{rawreflection}
+Using the uniform relative tower theorem of \cite{tower} and the
+finite-stage epsilon embeddings of \cite{eps}, one has over \(\A\)
+\[
+             \WO(D)\quad\longleftrightarrow\quad\RFN_{\rm tree}(S).
+\]
+\end{theorem}
+\begin{proof}
+The guard argument in Lemma~\ref{fixed} with \(k=\omega\) shows that
+all indices of any \(a\in D\) are finite. The first term of a
+descent therefore selects a positive \(k\) greater than all its indices.
+It belongs to \(L_k\), an initial segment, so the entire descent
+belongs to \(L_k\). Use the \(S\)-axiom for \(k\) to supply the
+proof header for the descending-sequence tree of \(L_k\) in its
+timed presentation. Copy subsequent terms, adding their bounded
+verification times. This maps any infinite descent to a path in
+\(B(S)\).
+
+In the other direction, a header proof uses stages at most some
+\(k\ge1\), read from its annotations. Replace each smaller stage
+axiom by its proof from \(\WO(L_k)\) using initial-segment
+inclusion. The relative tower theorem applied to this proof supplies
+a rank on \(P_e\) in \(\omega^j(2+L_k+1)\), where the superscript
+denotes \(j\) iterations of the list functor. Embed the base order
+in epsilon normal forms \(E(L_k+1)\) by the markers \(0,1\),
+the constants \(\varepsilon_a\) for \(a\in L_k\), and the constant
+for the added greatest index. At each list level send a list
+\((x_1,\ldots,x_r)\) to the Cantor sum of the powers of \(\omega\)
+whose exponents are the images of the \(x_i\). Replace a power of
+an epsilon constant by that constant. Weak decrease of the list
+ensures normal form; first difference and proper prefix give strict
+order preservation. This iteration is uniform on finite syntax.
+The embedding \(E(L_k+1)\to L_{k+1}\) of \cite{eps} now turns the
+rank into a term of \(D\). At the header use the rank of the root
+of \(P_e\), and at each further node use the rank of that node.
+Every infinite path gives an infinite strict descent. This argument
+uses the proof-code uniformity of the tower theorem, since the
+header may contain a nonstandard proof in a model of \(\A\).
+\end{proof}
+
+\begin{corollary}
+Over \(\A\), \(\RFN_{\rm tree}(P)\) implies \(\WO(D)\).
+\end{corollary}
+\begin{proof}
+One needs the proof codes for Lemma~\ref{fixed} uniformly. To see
+the required uniformity, fix the finite proof of the forward
+well-foundedness theorem in \cite[Theorem 3.12]{fr}. Its use of
+recursion to form the stages \(W_i\) is given there in Definition
+3.3. For each recursion instance in this fixed proof, use a
+formula saying that a real codes the required first \(i\) slices.
+The empty code gives the zero prefix. Relative to a prefix and
+its parameters, one application of \(\Pi^1_1\)-comprehension gives
+the next slice, and arithmetic comprehension pairs it with the
+old prefix. Existential elimination gives a derivation from
+existence of a prefix of length \(i\) to existence at \(i+1\).
+This is a fixed proof template with numeral substitutions.
+Concatenating \(k\) copies gives a \(P\)-proof for length \(\bar k\).
+Substitute the finite index order, the list dilator, and the
+fixed-point map of Lemma~\ref{fixed} into the residual derivation.
+Its formation and range checks were uniform arithmetic arguments.
+Thus primitive recursion on \(k\) constructs a code for a proof of
+\(\WO(L_{\bar k})\); induction on the construction verifies the
+proof predicate in arithmetic. This induction asserts existence
+of proof codes, with no satisfaction predicate for their formulas.
+An alleged descent in \(D\) selects its first term's stage \(k\).
+The constructed proof, in the equivalent timed-tree presentation,
+then supplies the header of a path through \(B(P)\).
+\end{proof}
+
+There is already a transfer from the literal matrix
+\(\Delta=((0,0),(1,1),(2,2))\) to one of these stages. The
+two-colour replay lemma of \cite{bin} assigns to any supplied
+strictly descending stream \(a_i\in L_2\) the single digit equal
+to the number of occurrences of \(D_j\) in \(a_i\), including
+at its first term. Every response changes the matrix. Consequently
+\(\A+\WF(C_\Delta)\) proves \(\WO(L_2)\), and hence
+\(\RFN_{\Sigma^0_1}(\mathsf{PA})\) by the \(q=0\) case of the
+proof of Theorem~\ref{numerical}. This use of \(\Delta\) does not
+require a global isomorphism between terms and pair matrices.
+
+\section{The union of matrix seeds}
+Let \(s_h=(0^h,1^h)\) for \(h\ge1\). Use the normalized BM4 rule.
+Write \(C_W\) for the prefix tree of changed moves from \(W\), and
+put \(M=\A+\{\WF(C_{s_h}):h\ge1\}\). Let \(G\) have a root, one
+edge choosing \(h\), and below it \(C_{s_h}\). Write \(L\) for
+the lexicographic order of the generated words, after trimming zero
+rows and preserving width. A concrete recursive field uses pairs
+\((W,c)\) where \(c\) is the least code witnessing a start height and
+a finite path to \(W\). Checking minimality is bounded by \(c\).
+Given any witness, bounded minimization supplies the canonical one.
+The order compares words. Let \(\operatorname{Desc}(L)\) be its tree
+of finite strictly decreasing sequences, including the empty one.
+
+\begin{theorem}\label{matrix}
+Subject to the uniform one-column translation of \cite[Theorem
+1.1]{col}, over \(\R\)
+\[
+           \WO(L)\ \longleftrightarrow\ \WF(G)\
+                 \longleftrightarrow\ \RFN_{\rm tree}(M).
+\]
+Each implication is witnessed in the appropriate direction by a
+primitive recursive map of finite histories that emits one target
+edge per source edge.
+\end{theorem}
+\begin{proof}
+Map a seed choice to \(s_h\), and each move to its endpoint with
+canonical evidence obtained from the moves so far. A changed move
+strictly decreases the endpoint. This maps \(G\) into
+\(\operatorname{Desc}(L)\).
+
+Conversely, on the first word \(W\) use its certificate to choose
+the seed height and store its path to \(W\) in a queue. Suppose the
+next word is \(V<W\). Raise the two exhibited starting seeds to their
+maximum height by prepending unit moves from the common higher seed.
+Apply the finite interpolation algorithm of \cite[Theorem 1.2]{int}
+to get a nonempty path from \(W\) to \(V\). Append this path to the
+queue and emit its first pending digit. The physical endpoint of the
+output, followed by the remaining queue, now reaches \(V\). The
+initial queue may be empty; strict inequality supplies at least one
+digit at every later step. This gives the reverse map.
+
+To send \(G\) into \(B(M)\), at height \(h\) choose the machine
+checking \(C_{s_h}\) and the axiom proof converted to its timed
+tree presentation. Attach its primitive recursive verification
+times to the subsequent moves. For the reverse map take \(h\) to
+be the maximum of \(2\) and the heights in the header proof.
+Any lower seed is reachable from \(s_h\) by unit moves. Prepending
+that path converts its termination axiom into a consequence of
+\(\WF(C_{s_h})\). Proof substitution yields a header for
+\(B(\A+\WF(C_{s_h}))\) with unchanged tree index.
+
+On the source header edge, the physical target chooses \(h+1\).
+Begin a virtual play of the one-column theorem from \(s_ht\),
+where \(t=(1,1,0,\ldots)\), and feed it the translated header.
+Store the exhibited approach from \(s_{h+1}\) to \(s_ht\)
+\cite[Corollary 3.1 and its proof]{col} followed by the virtual
+output digit. On each later edge append the next virtual digit
+and emit the oldest pending digit. The same queue invariant gives
+an actual changed move. Finite scans, substitution in proof codes
+and bounded replay suffice for these new maps. Their verification
+uses the prefix interpolation and relative proof compiler cited
+in \cite{col}. Infinite source paths now produce infinite target
+paths by recursive comprehension.
+\end{proof}
+
+There is a distinction between the two quantifiers over seed heights.
+Each finite collection of axioms of \(M\) is covered by a single
+seed, and its tree reflection by the next seed. A proof in \(M\) of
+termination of the whole generated order would, by
+Theorem~\ref{matrix}, prove \(\mathrm{Con}(M)\): a contradiction
+would give a header for the full tree with its explicit computable
+path. Hence a consistent \(M\) cannot prove \(\WO(L)\).
+
+Theorem~\ref{numerical} identifies an original-index numerical
+consequence class of the first impredicative comprehension theory
+in collapsing syntax. Theorem~\ref{matrix} identifies which
+reflection sentence the global matrix presentation supports.
+To substitute full \(Z_2\) for \(M\) one still needs a transfer of
+arbitrary impredicative proofs to this fixed presentation over the
+chosen weak base. External agreement of ordinal types gives no
+such proof transfer.
+
+\section{A test for eliminating a true numerical premise}
+One can ask whether proving the correctness of a tree translation on
+all standard finite histories already suffices for this transfer.
+The following example applies even to a translation that copies the
+input digits. Let \(S_0\) be a sound recursively axiomatized extension
+of \(\A\), let \(Q=S_0+\RFN_{\rm tree}(S_0)\), and express
+\(\pi=\mathrm{Con}(Q)\) as \(\forall i\,R(i)\) with \(R\) primitive
+recursive. Put \(T=S_0+\pi\).
+
+\begin{theorem}
+From a \(T\)-proof of pathlessness of a recursive tree \(Y\), one
+can effectively construct an \(S_0\)-proof of pathlessness of a
+tree having exactly the same standard nodes. Nevertheless
+\(Q\nvdash\RFN_{\rm tree}(T)\).
+\end{theorem}
+\begin{proof}
+Use \(Y'=\{u\in Y:(\forall i<|u|)\,R(i)\}\).
+The theory \(S_0\) reasons by cases. Under \(\pi\), discharge the
+additional assumption of the given proof and use \(Y'=Y\). If
+\(\neg R(i)\), all nodes of \(Y'\) have length at most \(i\).
+These deductions are fixed proof templates. Soundness gives
+consistency of \(Q\), so externally \(Y'=Y\).
+
+For the last assertion consider the tree whose nonempty nodes
+have first digit \(i\) with \(\neg R(i)\), followed entirely
+by zeros. Over \(\A\) its pathlessness is equivalent to \(\pi\);
+any offending digit extends to an explicitly computable path.
+There is a fixed \(T\)-proof of pathlessness. Reflecting it gives
+\(\pi=\mathrm{Con}(Q)\), contrary to second incompleteness for \(Q\).
+In the same example, if \(\neg R(i)\), a node on that branch of
+length \(i+1\) fails the cutoff in \(Y'\). Thus proving even this
+particular copy translation correct for all nodes would prove
+\(\pi\) in the verifying theory.
+\end{proof}
+
+For a concrete translation with a known true numerical premise
+\(U\), this gives a precise audit question. Suppose already that
+\(T_1+U\) is conservative over \(S_1+U\) for closed \(\Pi^1_1\)
+sentences, where \(U\) is arithmetical. Then bare conservation in
+the same direction is equivalent to conservation from
+\(T_1+\neg U\) to \(S_1+\neg U\) for that class. To see necessity,
+apply bare conservation to \(\neg U\to\varphi\), still equivalent
+to a \(\Pi^1_1\) sentence. For sufficiency discharge \(U\) and
+\(\neg U\) in the two transferred derivations of \(\varphi\), then
+reason by cases. For \(U=\forall i\,R(i)\), verifying the
+\(\neg U\) case requires a derivation covering an arbitrary
+first failed check. Separate verifications of each standard
+numeral cannot supply that derivation.
+
+There is also a parameter test for the missing increase in logical
+complexity. For a theory \(V\) extending \(\A\), write \(V[F]\)
+for the result of naming an arbitrary total function on the natural
+numbers by its graph. All original axiom schemes allow this additional
+set parameter. For theories \(V,W\) of this kind the following are
+equivalent:
+\begin{enumerate}
+\item Every closed \(\Pi^1_1\) consequence of \(V\) is provable in \(W\).
+\item For every fixed oracle program \(e\), a proof of \(\Tot(e^F)\)
+in \(V[F]\) implies a proof of that same assertion in \(W[F]\).
+\end{enumerate}
+Indeed, universally closing the free graph in (2) gives a
+\(\Pi^1_1\) sentence. Conversely, put a closed \(\Pi^1_1\) sentence
+in recursive-tree normal form \(\WF(Y)\). Over \(\A\) the normal
+form follows by Skolemizing the arithmetic matrix of its negation
+and coding the set and numerical witnesses in one path. Given the
+tree test, take the program ignoring its numerical input and
+searching for the first \(n\) with \(F\upharpoonright n\notin Y\).
+Its totality for arbitrary \(F\) is exactly pathlessness. This
+proves the equivalence at the level of theorem sets. A uniform
+translation on proof codes, as needed to transfer reflection in
+a weak base, is a further assertion. In particular the additional
+quantifier required above Theorem~\ref{numerical} has an explicit
+computational interpretation: the same proof transfer must work
+with an arbitrary real oracle.
+\begin{thebibliography}{9}
+\bibitem{a} T. Arai, \emph{Consistency proof via pointwise induction},
+RIMS K\^oky\^uroku 976 (1997), 125--134.
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0976-11.pdf}{Paper}.
+\bibitem{b} W. Buchholz, \emph{A new system of proof-theoretic ordinal
+functions}, Ann. Pure Appl. Logic 32 (1986), 195--207.
+\href{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}{Paper}.
+\bibitem{fr} A. Freund and M. Rathjen, \emph{Well ordering principles for
+iterated \(\Pi^1_1\)-comprehension}, Selecta Math. (N.S.) 29 (2023).
+\href{https://doi.org/10.1007/s00029-023-00879-2}{Paper}.
+\bibitem{col} \emph{One appended Bashicu column for a step of tree
+reflection}, companion manuscript, December 2026.
+\bibitem{int} \emph{Shortest Bashicu paths and a finitary criterion
+for proof labels}, companion manuscript, December 2026.
+\bibitem{eps} \emph{Epsilon closure of a Buchholz term order and
+iterated reflection}, companion manuscript, December 2026.
+\bibitem{tower} \emph{Finite towers for tree proofs relative to a
+well-order}, companion manuscript, Theorem 1.1, December 2026.
+\bibitem{bin} \emph{A pair-matrix response for descent below the
+Bachmann--Howard ordinal}, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}

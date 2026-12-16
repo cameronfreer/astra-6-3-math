@@ -1,0 +1,211 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\arr}[2]{\operatorname{ar}(#1,#2)}
+\newcommand{\op}[1]{\mathsf{#1}}
+\title{A finite program for an impredicative comprehension instance}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We extract the control instructions for a comprehension instance in the
+Bashicu reduction of second-order arithmetic. The program has seventeen
+instruction occurrences and two scalar registers, apart from heap
+references and a declaration of the predicate family. Its largest
+requested row is $\max(r,1)+12$ for a defining formula of rank $r$.
+Every formula has an arithmetic formula with exactly the same program,
+including row numbers. Thus a restriction on the local control of
+comprehension alone cannot separate its projective levels.
+\end{abstract}
+\maketitle
+
+\section{Instructions}
+We use the numerical address interpretation in which both sorts have
+carrier $\mathbb N$. The input is a formula $\varphi(n,\vec u)$, an
+assignment $\eta$ to its parameters, and a continuation in heap slot
+$k$. Its declaration is the pair $(\varphi,\eta)$. This finite pair
+represents the entire family $D(n)=\operatorname{readTy}(\varphi,\eta[n])$,
+including set binders in the body. The formula rank $r$ is the
+structural rank of the source compiler \cite{g}. Number and set names
+occupy separate registers, written $n$ and $Y$. The saved scalar
+registers belong to a closure instance. The instructions refer to heap
+slots by local indices, with the newest slot numbered zero.
+
+Write $[k;p;\vec x]$ for a call to slot $k$ with scalar operand $p$
+and actual slots $\vec x$. The operand $*$ is the unit parameter.
+A save gives the interface kind, its row, the saved grade and a list of
+captures. It also gives two successor labels, the stored body and the
+immediate continuation. On entry to the stored body the caller's formal
+arguments precede the captures. A fresh instruction sets $Y$, installs
+the declaration and prepends its marker. A universal numerical call
+supplies $n$. Pack and unpack use both registers and the same declaration.
+
+Put $\arr a b=\max(a,b+1)+1$. Define
+\[
+\begin{gathered}
+ A=\arr0r,\quad C=\arr r0,\quad C'=\arr C0,\quad H=\arr A{C'},\\
+ J=\arr H0,\quad T=J+2,\quad T'=\arr T0,\quad U=T'+2,\quad E=\arr U0 .
+\end{gathered}
+\]
+Here $A,C$ are the rows of the two implications of the biconditional,
+$J$ is its row, $T$ is the row of its universal numerical closure,
+and $E$ is the existential witness row. In the table \(\to\) denotes
+a procedure interface, \(K\) a continuation, and \(N,S\) universals
+of the indicated sorts. The leftmost column is an instruction address.
+The destinations of a save are given in the order body, continuation.
+
+\begin{center}\small
+\begin{tabular}{r@{\quad}l@{\quad}l}
+address&instruction&destinations\\\hline
+0&fresh at rank $r$&1\\
+1&save $N,T,5,[0]$&2,12\\
+2&save $\to,A,0,[1]$&3,4\\
+3&unpack at $r$, marker 2, token 0, continuation 1&\\
+4&save $\to,C,1,[2]$&5,7\\
+5&pack at $r$, marker 2, payload 0&6\\
+6&$[2;*;0]$ at $K,1$&\\
+7&save $\to,J,1,[1,0]$&8,11\\
+8&save $K,C'+1,0,[3,1]$&9,10\\
+9&$[0;*;1,2]$ at $\to,C'$&\\
+10&$[1;*;3,0]$ at $\to,H$&\\
+11&$[3;*;0]$ at $K,J+1$&\\
+12&save $\to,E,1,[0]$&13,16\\
+13&save $K,T'+1,0,[2,1]$&14,15\\
+14&$[0;*;1,2]$ at $\to,T'$&\\
+15&$[1;Y;0]$ at $S,U$&\\
+16&$[k+3;*;0]$ at $K,E+1$&
+\end{tabular}
+\end{center}
+
+\section{Comparison with the source}
+\begin{theorem}\label{main}
+For every defining formula, numerical assignment, admissible source
+grade and cap, the typed command emitted by the open comprehension
+instance matches the table. The comparison preserves constructor,
+interface kind, requested row, local slot indices, scalar operands and
+saved grades. It holds at every legal argument of every stored body.
+At fresh, pack and unpack the typed family is the interpretation of
+the original declaration.
+\end{theorem}
+\begin{proof}
+Compare commands recursively at each instruction address. In a save
+compare its capture vector and immediate continuation, then compare
+the stored body for all parameter values with the updated registers.
+In a fresh compare the family and continue for every issued name.
+In a pack compare the marker and payload slots and continue with the
+prepended token. Unpack and call terminate this local comparison.
+
+In the source the fresh branch installs the universal procedure with
+its marker as sole capture. Its numerical body begins with a
+continuation and that marker in slots 0 and 1. The two saves at 2
+and 4 consequently capture marker slots 1 and 2. Their bodies
+use the marker at slot 2 following the formal arguments. Slot 1 at
+address 7 is the earlier conversion and slot 0 the later one.
+The continuation at address 11 has shifted from slot 2 to slot 3.
+On the witness side, the three prepends at 0, 1 and 12 explain the
+shift at 16. In particular the scalar in the set specialization
+at 15 is the issued name. Reading the constructor fields of the
+remaining calls gives the table.
+The source equality identifying the instance with the existential
+witness type transports the caller's variable; equality induction
+preserves its slot index. The predicate family occurs before the
+fresh name enters scope, so it retains the old assignment.
+\end{proof}
+
+\begin{theorem}\label{cost}
+The table contains seven saves, seven calls, and one occurrence each
+of fresh, pack and unpack. The exact maximum of the requested rows
+is $\max(r,1)+12$.
+\end{theorem}
+\begin{proof}
+Fresh, pack and unpack request row $r+2$. Inspection of the table
+bounds all rows by $E+1$; address 16 attains it and is reached on
+the immediate continuation after issuing any name. For $r=0$ the
+value is $13$. For $r\ge1$ one has $A=r+2$, $C=r+1$, $H=r+4$,
+$T=r+7$, $U=r+10$, and $E+1=r+12$.
+\end{proof}
+The maximum concerns instructions after the parameters have been supplied.
+The grade allowed by the compiler, the rows of parameter wrappers and
+the height needed to run an enclosing proof are separate quantities.
+
+\section{Copying and projective complexity}
+On a physical copy, the heap executor transports names by a permutation
+$f$. In a local frame change $Y$ to $f(Y)$ and transport set names
+in the declaration. Numerals and local slot indices stay fixed.
+In particular, an incoming set parameter for a transported body is
+read as $f^{-1}(Y)$ by the old body before its result is transported.
+The scalar given by a transported numerical universal is unchanged.
+
+\begin{theorem}\label{physical}
+If a typed command matches a program with declaration $s$ and registers
+$(Y,n)$, its physical copy matches the identical program with the copied
+declaration and registers $(f(Y),n)$. For a native block of length $w$
+beginning at the parent column $p$, $f$ interchanges the adjacent
+intervals of names $[p+1,p+1+w)$ and $[p+1+w,p+1+2w)$.
+\end{theorem}
+\begin{proof}
+Induct on the typed command. At a call the transport of a variable
+preserves its index, and transport of a capture list preserves its list
+of indices. At an allocation apply the body induction hypothesis to
+the inverse image of the new parameter. Encoding this input and then
+renaming it agrees with encoding the new input. At fresh use the old
+branch at $f^{-1}(y)$ and the identity $f(f^{-1}(y))=y$. The same
+identity identifies the two marker contexts. At pack and unpack the
+numeral and the local indices are unchanged, and transport applies
+$f$ to the marker name. The copied recipe interprets as the transported
+family at every numeral. This proves preservation for the actual
+command-renaming operation, including the equalities used to transport
+commands between dependent slot contexts. Substituting the block
+transposition gives the stated native case. Iterating the theorem
+allows copies of previously copied bodies.
+\end{proof}
+
+\begin{theorem}
+At the level of the finite table, following any finite sequence of
+body entries, immediate continuations and issued names commutes with
+renaming its set inputs. This holds for arbitrary functions on names.
+\end{theorem}
+\begin{proof}
+Induct on the sequence. Renaming preserves each operand kind, so a
+rejected transition is still rejected. Fresh updates the name register;
+a numerical entry updates the number register. A unit input and an
+immediate continuation preserve both registers. The output head then
+commutes with the same renaming, including the set call at address 15.
+\end{proof}
+
+\begin{corollary}
+For every open defining formula $\varphi$ there is an arithmetic
+formula $\varphi^\circ$ with the same scalar and slot instructions,
+the same rows at all seventeen addresses, and the same answers to
+every sequence of local control queries, for fixed starting registers
+and continuation slot.
+\end{corollary}
+\begin{proof}
+Retain the connective tree, falsum and truth. Replace equality and
+membership atoms by falsum. At every quantifier retain its polarity
+and give it number sort. This defines a formula in any required
+free context. Atomic ranks are zero; the rank clauses for universal
+and existential quantification are separately independent of the
+bound sort. Structural induction gives $r(\varphi^\circ)=r(\varphi)$.
+The finite program depends only on $r$ and $k$.
+\end{proof}
+
+Thus one can replace even the matrix of a comprehension instance
+with alternating set quantifiers by an arithmetic shadow for this
+particular observation. The declaration attached at address 0 can
+then differ. Unpack returns control to a continuation at the type
+$D(n)$, and external proofs may use that payload. The corollary
+locates a necessary distinction for a fragment analysis: measuring
+the control at the comprehension site alone loses the use made of its
+payload by the rest of the proof. A comparison of the ordinals of
+fragments still requires a theorem about those uses.
+
+\begin{thebibliography}{1}
+\bibitem{g} A.~P.~Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Source/IntrinsicComprehensionLeaf.lean}{pinned source of the comprehension clause}.
+\end{thebibliography}
+\end{document}

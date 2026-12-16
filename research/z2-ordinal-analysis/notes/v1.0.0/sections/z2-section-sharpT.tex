@@ -1,0 +1,207 @@
+\section{A uniform reduction at the fragment height}\label{sharpreduce}
+
+The reduction of Section~\ref{invariant} pays for the entire
+logical depth of a proof. Here we remove that dependence from
+the number of rows. We use the arithmetic gates, focused use of
+a definition, and sharing of the last row from the upper bound
+of \cite{hzy,hzyexact}. We replace the search for a finite
+program by a transformation of the given proof. In particular
+we use only numerical initial sequents with fixed arithmetic
+justifications. This will give a bound on the computation of
+a specified program in the original language.
+
+\subsection{The fragment proof predicate}
+Use the calculus of Section~\ref{sources}, allowing the harmless
+abbreviation
+\[
+ \nt{\vec z}(B_1,\ldots,B_l)=
+              \forall\vec z\,\neg\bigwedge_{i=1}^l B_i
+              \qquad(l\ge1).
+\]
+Use the two logical rules of \eqref{logic} with simultaneous
+eigenvariables or simultaneous terms. A tuple may be empty.
+Each rule expands by the ordinary rules for a conjunction,
+negation and a string of universals. Conversely these particular
+conjunctions, negations and quantifications are expressible in
+the original basis. At comprehension require the matrix to have
+the form
+\begin{equation}\label{sharpsource}
+ D(x)=\nt{\vec X_1}\bigl(\nt{\vec X_2}(\cdots
+                   \nt{\vec X_n}(\theta)\cdots)\bigr).
+\end{equation}
+Here $\theta$ is arithmetic, possibly with free number and set
+parameters. We use the original unary and binary constructors
+in its arithmetic part. The indicated tuples of set variables
+are disjoint. Negate the final matrix for odd $n$ to express
+the usual alternating prefix with its prescribed matrix.
+An empty block with a compensating negation permits padding.
+Write $\Prf_n$ for this proof predicate, with the block divisions
+given at the rules. Formulas in cuts are unrestricted. The
+comprehension instances are precisely those for $P_n$ up to
+the indicated elementary logical conversions.
+
+\begin{theorem}[Fixed rows]\label{sharpthm}
+There are primitive recursive functions $m,X,J$ such that
+$\PRA$ proves the following uniformly in $n,\pi,e$ and
+the finite words in question. Suppose $n\ge1$ and
+$\Prf_n(\pi,W_e)$. Put $w=m(n,\pi,e)\ge1$ and $h=n+1$.
+Suppress the first three arguments of $X,J$.
+\begin{enumerate}
+\item $X_\empt=K_w^h$. For every legal extension $u\app i$
+in $\Tree_e$ there is a specified nonempty native path from
+$X_u$ to $X_{u\app i}$.
+\item $J$ embeds $\KB(\Tree_e)$ into $\Ord$ with greatest
+image $K_{w+2}^h$. At extensions the decrease again has a
+specified nonempty native path.
+\end{enumerate}
+All these images are strictly below $S_{n+2}$. The paths are
+primitive recursive functions of the same data.
+\end{theorem}
+
+\subsection{An auxiliary calculus}
+We use signed formulas, writing $-A$ on the left and $+A$
+on the right. Side formulas are retained in all premises.
+Contexts are finite sets. A logical rule retains even the
+principal occurrence. Its addition to the premises is
+admissible by weakening. We use cut, \eqref{ind}, the atomic
+initial sequents and atomic replacement of numerical equals.
+For the moment there is no rule \eqref{comp}.
+
+For each arithmetic matrix make a finite list of gates.
+The defining family of a gate is
+\[
+             G_i(p)=\nt v(P_i(p,v),Q_i(p,v)),
+\]
+where each input is an equation or membership in a parameter
+or an earlier gate. The only free numerical variable is $p$.
+Use a fixed primitive recursive pairing and its projections,
+including the two projection identities among the arithmetic
+initial sequents. These are fixed theorems of $\PRA$. For
+example $(x+y)^2+x$ has projections by bounded search because
+the intervals $[d^2,d^2+d]$ are disjoint and both arguments
+are bounded by the code. This proof uses bounded induction.
+One may paste in fixed proofs of the two identities instead.
+
+Use the code of a numerical assignment, formed by successive
+pairing starting at zero. An atom read with the projections
+is represented by two gates, the first negating that atom
+and the second negating the first output. Repeat an input
+for a unary operation. At a number binder read the two child
+outputs at the pairing of $p$ and $v$. With no binder read
+them at $p$ and leave $v$ unused. This is a construction in
+order of subformulas. At the root let $I$ be membership of
+the code of the free numerical assignment in the last gate.
+
+A gate has a new atomic formula
+$\mu_i(U_i;\vec A,\vec U_{<i})$, called its mark. It includes
+the gate template and the earlier set parameters. All
+numerical arguments of the represented formula go into
+addresses, never into this mark. A principal family $Q(x)$
+is obtained from \eqref{sharpsource} by replacing just
+$\nt{\vec X_n}(\theta)$ by
+\begin{equation}\label{sharpterminal}
+       \nt{\vec X_n,\vec U}(\mu_1,\ldots,\mu_l,I).
+\end{equation}
+The parameters of each mark are the indicated set variables
+of this instance. A principal declaration $[Y:Q]$ is a side
+condition in the context. It binds no variable and cannot
+occur in a formula or serve as a cut formula. It can have
+numerical and set parameters. At the introduction of either kind of definition the
+newly declared name is fresh for its parameters. This
+condition applies to the introduction. The syntax of a
+mark in an arbitrary formula permits its set arguments to
+coincide. In particular a substitution for free variables
+never requires a new distinctness hypothesis. Compare marks
+by the template and the entire ordered tuple of parameters,
+including repetitions.
+
+There are the following additional rules. One may adjoin a
+fresh set variable with a left gate mark, or a fresh set
+variable with a principal declaration, in passing to a premise.
+In the presence of the corresponding left mark or declaration
+one may use
+\begin{equation}\label{sharpread}
+ \frac{\Gamma,-M(t),-R(t)\qquad
+       \Gamma,+M(t),-B_1(t,\vec z),\ldots,-B_k(t,\vec z)}
+      {\Gamma}.
+\end{equation}
+Here $M$ is membership in the declared set,
+$R(t)=\nt{\vec z}(B_1,\ldots,B_k)$ is its specialized
+family, and $\vec z$ are fresh. This applies both to a gate
+and to a principal family. Side conditions pass unchanged
+through the other rules, with the usual renaming and
+substitution for their parameters. A gate mark used in
+\eqref{sharpread} can have been received as a left argument
+of a logical rule. It need not be the most recent declaration.
+A term in the sequent is read with its actual set arguments.
+During execution a mark whose first name also occurs among
+its parameter names cannot have a valid value. Indeed the
+parameters stored at a declaration precede its own position
+or are external.
+
+\begin{lemma}[Translation]\label{sharptranslation}
+From $\Prf_n(\pi,W_e)$ one obtains a proof in this calculus of
+\[
+                    -(\empt\in *),\quad -H(*)
+\]
+with a distinguished free set parameter $*$ and no initial
+declarations. The operation is primitive recursive, with
+proof check verified in $\PRA$.
+\end{lemma}
+\begin{proof}
+First note that compound identities and equality
+replacements are derived operations. For identity introduce
+the right negative universal at fresh variables and use the
+left one at those variables, closing on the child identities.
+For $s=t,A(s)\seq A(t)$ at a negative universal do the same,
+transporting each child in the reverse direction. Symmetry
+uses atomic replacement from reflexivity. At atoms use the
+given rule. Cut the resulting implication into the desired
+context for replacement on either side. The same construction
+transports logical equivalences, reversing directions at
+each negative universal. It uses no replacement of sets.
+
+Under its mark or declaration the two implications
+$M(t)\leftrightarrow R(t)$ follow from \eqref{sharpread}.
+For $M(t)\seq R(t)$ close the first premise on $R(t)$
+and the second on $M(t)$. For $R(t)\seq M(t)$ close the
+first on $M(t)$ and use the left $R(t)$ in the second,
+instantiating it at the fresh tuple and closing by identities.
+Consequently, under all the marks, $I\leftrightarrow\theta$
+has a derivation. Work up the gate list at the displayed
+tuple of numerical variables in each subformula. At atoms
+use the projection identities and double negation. At a
+binder use the two implications for its gate, specialize
+the previously derived child equivalences at the extended
+tuple and transport them through the binder. An unused
+numerical variable can be eliminated by instantiation at zero
+in one direction and introduced fresh in the other.
+
+To derive the unmarked last block from \eqref{sharpterminal},
+introduce its right side at fresh $\vec X_n$, with $\theta$
+on the left. Adjoin all gate declarations in order. Use
+\eqref{sharpterminal} on the left at exactly these sets.
+The mark premises are identities and the root premise follows
+from $\theta\seq I$ under the marks. In the other direction
+introduce \eqref{sharpterminal} on the right. The supplied
+marks and $I$ now give $\theta$ for the left instantiation of
+the unmarked block. Transport the equivalence through the
+earlier blocks. This proves $Q(t)\leftrightarrow D(t)$
+without any gate assumptions.
+
+At \eqref{comp} adjoin $[Y:Q]$, derive $M(t)\leftrightarrow D(t)$
+by these operations, and introduce the two implications $F,G$
+of that rule at a fresh number. Cut them into the translated
+premise and discharge the declaration. This translates the
+proof in order of its inferences. Finally cut $W_e$ against
+its instantiation at $*$ with the two given left assumptions.
+All contexts can be made cumulative by adding the retained
+formulas throughout the designated subproofs, freshening
+eigenvariables first. Each construction is a scan of a finite
+list of proof or formula nodes. At a node the stored child
+proofs are copied, specialized and combined by the indicated
+rules. The induction check on the list asserts correctness
+and the two specified end sequents of the implications
+constructed so far. It is a bounded test on the computed
+list as in Section~\ref{invariant}.
+\end{proof}

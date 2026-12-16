@@ -1,0 +1,218 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Min}{Min}
+\newcommand{\PRA}{\mathsf{PRA}}
+\title{Numerical proof inputs and delayed witnesses in Bashicu descent}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a numerical interface to the proof-dependent Bashicu descent for
+certified comparisons. The transfer proof can be selected once by a search
+independent of both input numbers. Its termination uses completeness.
+We also determine the effect of one additional seed row on a delayed
+halting-time challenge. Both of the trees compared at one row have rank
+$\omega$, yet any online simulation between them computes the halting set.
+Two rows admit a primitive recursive simulation with one move per edge.
+\end{abstract}
+\maketitle
+
+\section{The proof input}
+Use the two-sorted Hilbert presentation of $Z_2$ in the Lean development
+\cite{goucher}. We distinguish a derivation in that presentation from
+a finite record carrying a tag for the schema used at each theory leaf.
+Bound and free variables have separate de Bruijn indices. A substitution
+stores its source context and the tuple of target terms in source order.
+The tuple may mix numbers and sets.
+
+A raw record is either a natural-number atom or an ordered pair of records.
+We write it in postfix order using four instructions. They push zero,
+double the top atom, double it and add one, or pair the top two entries.
+The four instructions are the digits of bijective base four.
+The reader checks the final stack and re-encodes the result to check
+canonicality. Consequently a successful parse specifies an actual code
+for the syntax it returns.
+
+\begin{theorem}
+For a fixed free context $F$, let $C_F(n)$ be the numerical proof
+checker. For every tagged proof $p$ of $A$ in $F$,
+\[
+ C_F(n)=\mathrm{some}(A,p)\quad\Longleftrightarrow\quad n=\ulcorner p\urcorner .
+\]
+Every ordinary Hilbert derivation has a representative with the same erasure.
+\end{theorem}
+
+\begin{proof}
+Reading a variable checks its sort and scope. Mutual induction on terms
+and argument tuples gives the term round trip, and induction under both
+quantifiers gives the formula round trip. At an equality-substitution
+leaf the reader checks both terms against the displayed sort and reads
+the body in its extended context. At a comprehension leaf it reads the
+parameter context and the arbitrary formula defining the set. These are
+two of the 27 logical and ten theory tags. At modus ponens the checker
+compares the implication with the actual antecedent and the proposed
+conclusion. At strengthening it checks weakening of the proposed
+conclusion. Checking substitutions componentwise recovers their action
+on every variable. Induction on the six proof constructors proves the
+forward serialization law. The final canonicality check gives its converse.
+Annotating the theory leaves of an ordinary derivation gives the last
+assertion. The Lean declaration is \texttt{AddressNumericRanks.check\_exact}.
+\end{proof}
+
+\section{Numerical matrix bounds}
+Put $J(v,u)=(v+u)^2+v+1$. A bounded arithmetic guard $g$ presents
+$R_g(v,u)\leftrightarrow\exists d\,g(d,J(v,u))$. Write $\Min(R_g)$ for
+the assertion that every nonempty set has an $R_g$-minimal member.
+A history consists of vertices paired with their comparison certificates.
+Its first vertex is unconstrained. Each subsequent certificate must pass
+the bounded check for the edge to the preceding vertex. Write $S_h$ for
+the two-column seed of height $h$.
+
+\begin{theorem}
+There is a closed algorithm with inputs the codes of $g$ and a proof of
+$\Min(R_g)$. On valid inputs it outputs a code for a natural number $v$
+and a polynomial expression $p$ with natural coefficients. The previously
+defined label $L(v,p,w)$ is a generated matrix strictly below $S_{v+4}$.
+For every legal one-letter extension $wi$, the label $L(v,p,wi)$ is a
+single changed native expansion of $L(v,p,w)$.
+\end{theorem}
+
+\begin{proof}
+Adjoin one binary numerical predicate to the language. Let $\tau$ be the
+fixed implication taking the minimum principle for the existentially
+presented comparison to the minimum principle for its bounded comparison
+on certified vertices. In the extended calculus the old theory leaves
+still carry ordinary $Z_2$ formulas. In particular an application of
+comprehension cannot introduce the new predicate through a theory leaf.
+
+Enumerate the natural numbers in increasing order and use the marked proof
+checker to recognize a closed proof of $\tau$. The existing model-theoretic
+transfer argument and Hilbert completeness give a finite such proof, so
+this search terminates. Its first accepted code depends on neither input.
+Substitute $g$ for the predicate in that proof and apply modus ponens to
+the checked input derivation. The row and cost recursions of the existing
+typed descent theorem now give the asserted $v,p$.
+The search uses only the decidable proof check while running. Its
+termination proof uses completeness. The numerical value of the first
+successful code has not been calculated. See
+\texttt{AddressMarkedInput.candidate\_exact} and
+\texttt{AddressClosedRanks.on\_proof}.
+\end{proof}
+
+The proof checker and the native comparison serve different purposes.
+Renumbering formulas changes input codes. The two seeds, the matrices below
+them, and the native rule for expanding a matrix at digit $i$ have the
+same definitions for every such numbering.
+
+\section{When a move must precede its witness}
+For any decidable test $H(e,t)$ form a tree with first move $e$.
+A disclosure $t$ is legal precisely when $H(e,t)$ holds. It is followed
+by $t$ forced countdown moves. A strict online simulation chooses each
+native reply on the basis of the source history up to that move.
+Suppose the first native reply at $S_1$ is the digit $q(e)$.
+
+\begin{theorem}
+Such a one-row simulation can finish all legal challenges if and only if
+\[
+             \forall e,t\ \bigl(H(e,t)\ \Longrightarrow\ t\leq q(e)\bigr).
+\]
+For the two-row seed there is one primitive recursive strategy for every
+$H$, using one native expansion per source move.
+\end{theorem}
+
+\begin{proof}
+At $S_1$, digit $q$ gives $q+1$ empty columns. Their row height is zero.
+Every subsequent expansion deletes one column while a column remains.
+The disclosure and its countdown therefore fit exactly when $t+1\le q+1$.
+The reverse implication is realized online by repeated zero digits.
+At $S_2$ answer $e$ by digit $1$, obtaining $S_1$. Answer the newly
+visible $t$ by digit $t+2$ and make $t$ successive zero moves. Every
+move changes the matrix. The two Lean declarations are
+\texttt{BM4DelayedWitness.one\_row\_iff} and
+\texttt{BM4DelayedWitness.two\_row\_strategy}.
+\end{proof}
+
+\begin{corollary}
+There is a primitive recursive tree of rank $\omega$ for which the minimum
+oracle degree of a strict online simulation into $S_1$ is $\mathbf 0'$.
+The least seed height allowing a computable simulation of this tree is two.
+\end{corollary}
+
+\begin{proof}
+Take $H(e,t)$ to mean that program $e$ on input $e$ first halts at time $t$,
+in a machine model with primitive recursive bounded simulation and
+arbitrarily long halting runs. For each $e$ the subtree after the first
+move is finite, and these finite ranks are unbounded. The root rank is
+$\omega$. The same is true of $S_1$ by the explicit column calculation.
+Given any simulation, test $H(e,t)$ for $t\le q(e)$ to decide the halting
+set. Conversely, a halting oracle chooses $q(e)=0$ on divergent inputs and
+computes a halting time by simulation on the remaining inputs. The
+zero-row seed allows only a bounded number of deletions. The two-row
+strategy proves the upper bound. The finite reduction to bounded testing
+is checked as \texttt{BM4DelayedWitness.decides\_domain}. The computability
+corollary uses the ordinary halting theorem.
+\end{proof}
+
+\section{Scope of the verification}
+There is also a search-free formulation with five numerical arguments.
+Supply a putative marked template code $k$, the guard and proof codes
+$g,d$, a history code $w$, and a child $i$. The checker accepts vacuously
+on a failed parse or an illegal extension. Otherwise it tests whether the
+parent matrix has positive width. In Lean, every instance of this test
+passes. Conversely, universal success of the test implies every finite-box
+condition for the typed compiler, by the native width criterion.
+These are \texttt{AddressNumericWidth.universal\_test} and
+\texttt{universal\_iff\_boxes}. Checking a proposed template does not require
+running the search for the first one.
+
+For a proposed numerical refutation of $Z_2$, the direct contradiction
+compiler produces a seed and a schedule without a transfer proof. Its
+finite test compares one expansion with the current matrix. The Lean
+verification gives a changed expansion at every stage of a checked
+refutation. Conversely, scheduled termination and universal success of
+this finite test imply Hilbert consistency. The declarations are
+\texttt{AddressNumericConsistency.universal\_test} and
+\texttt{test\_implies\_consistency} in the same namespace.
+
+One cost can already be calculated directly on arbitrary comprehension
+instances. Let $n$ be the length of the parameter context and let $r$
+be the row assigned to the defining formula after translating set equality
+pointwise. The normalized comprehension leaf has grade
+\[
+             r+20+n\bigl(\max(r,1)+15\bigr)+n^2
+\]
+and control polynomial $x$. Numerical equality substitution through an
+arbitrary formula of translated row $r$ has grade $r+16$ and polynomial
+$x$. These equalities concern the implemented normalization, so they
+also cover formulas with set quantifiers. See
+\texttt{AddressRawProofBudgets.comprehension\_leaf} and
+\texttt{num\_equality\_substitution}. They measure individual leaves.
+Deriving the ordinal of a projective fragment from the native matrix
+operations is a different question.
+
+At a fresh comprehension instruction, the numerical leaf and its
+parameter vector determine the declaration to install. A subsequent
+copy renames the set parameters and recomputes the bound on their support.
+At a request for a successor of an earlier reply, a finite table of
+issued receipts selects a prior legal edge even if a vertex occurs more
+than once. The fresh-step verification assumes that the program counter
+is at the indicated instruction. The successor-step verification assumes
+that the program's comparison agrees with the source comparison.
+
+A finitistic verification still has to represent the uniform computations
+in $\PRA$ and prove that a legal continuation finds a nonempty parent
+matrix. The current proof of that assertion transports typed commands,
+environments and bounds along a linked execution. The numerical proof
+reader removes an input assumption. The two-row example explains one
+reason a proof-dependent height matters. Neither supplies the missing
+induction on arbitrary execution histories in $\PRA$.
+
+\begin{thebibliography}{1}
+\bibitem{goucher} A.~P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Lean sources, revision \texttt{fd800ec}}.
+\end{thebibliography}
+\end{document}

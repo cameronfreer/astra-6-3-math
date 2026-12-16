@@ -1,0 +1,653 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ot}{otp}
+\DeclareMathOperator{\KB}{KB}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\ind}{\text{-}\mathsf{IND}}
+\newcommand{\AC}{\text{-}\mathsf{AC}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bh}{\mathbf h}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf s}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hit}{\mathsf{Hit}}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\Gen}{\mathcal G}
+\newcommand{\Ord}{\mathcal D}
+\newcommand{\cov}{\sqsubseteq}
+\newcommand{\fF}{\mathcal F}
+\title[Two arrows and projective comprehension]{Two arrows and projective comprehension\\
+Finite patterns and embeddings of entire lower orders}
+\author{}\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+A word of natural numbers carries two arrows, from a position to its
+successor and from a position to its entry when that entry is itself
+a position. We order words avoiding finite rooted subgraphs.
+A finite growth rule generates the forbidden families independently
+of the word. For each fragment we characterize its provably
+unavoidable families by ordinary subgraph containment at one finite
+round. This captures all its $\Pi^1_1$ sentences. At a strict increase
+of strength, a single block of the new order contains a copy of the
+entire preceding order, with extension and first differences preserved.
+In particular one block at the next comprehension level contains all
+finite induction levels at the preceding comprehension level together.
+We obtain the exact ordinal and function bounds, the latter with
+the digit bound $u+j$. The construction depends on a fixed system of
+relation operations in the generation of the forbidden families.
+\end{abstract}
+\maketitle
+
+\section{Two arrows}
+
+A pattern is a nonempty finite set with a root and two directed edge
+relations $s,b$. An embedding preserves the root and both relations
+and is injective. It need not reflect edges. For a nonempty word
+$\sigma$ of length $l$ on $\N$ use vertices $0,\ldots,l-1$, root zero,
+and arrows
+\[
+        i\xrightarrow{s} i+1\quad(i+1<l),\qquad
+        i\xrightarrow{b}\sigma(i)\quad(\sigma(i)<l).
+\]
+For a total function use the same graph on $\N$ without the cutoffs.
+The empty word contains no pattern. Let $\Av(F)$ be the tree of words
+containing no member of a finite family $F$. Write $\Hit(F)$ for the
+sentence that every total function contains a member, using a set to
+code the graph of the function. Over $\A$ this is equivalent to
+well-foundedness of $\Av(F)$, since a finite embedding occurs in a
+finite prefix. For families write
+\[
+ F\cov H\quad\Longleftrightarrow\quad
+      (\forall Q\in H)(\exists P\in F)\ P\hookrightarrow Q.
+\]
+Thus $F\cov H$ implies $\Av(F)\subseteq\Av(H)$. The test on the left
+is finite. It does not quantify over words.
+
+For example let $F$ consist of a loop of colour $b$ at the root and
+a second pattern with one $b$-arrow from the root to a distinct
+vertex. Then $\Hit(F)$ holds. A nonempty word avoids $F$ exactly
+while its first digit is at least its length. The missing arrow to
+a vertex outside a word must not be replaced by an arrow to zero.
+
+Let $T_0=\A$ and $T_n=\Pi^1_n\CA$ for $n>0$, with set induction.
+For $n\le m<\omega$ put $T_{n,m}=T_n+\Sigma^1_m\ind$, with parameters
+and prenex formulas, and use arithmetic induction at zero. Write
+$T_{n,\omega}$ for $T_n$ with all number induction. For a word $w$
+on $\bs,\bp,\bh$ number positions from one. Let $n$ be the last
+$\bh$ and $m$ the last letter other than $\bs$, with zero for a
+missing position. Put $T(w)=T_{n,m}$. Set $w_{n,m}=\bh^n\bp^{m-n}$.
+
+\begin{theorem}\label{hit}
+The finite graph families $\Gen(w,k)$ of Section~\ref{growth} satisfy
+\[
+       T(w)\vdash\Hit(F)
+       \quad\Longleftrightarrow\quad
+       (\exists k\ge1)\ F\cov\Gen(w,k).
+\]
+Each family refines the preceding family in the sense of $\cov$.
+Every $\Pi^1_1$ sentence is effectively equivalent over $\A$ to some
+$\Hit(F)$.
+\end{theorem}
+
+In particular, two sequences of families obtained by this construction
+are cofinal in one another for $\cov$ exactly when their theories
+have the same $\Pi^1_1$ consequences. The comparison of individual
+families involves neither a translation of proofs nor a comparison of
+ordinals. For the last assertion of the theorem see Section~\ref{run}.
+
+Use the Kleene--Brouwer order, with descendants first and siblings
+in increasing order. Define
+\[
+ \Ord(w)=\sum_{k\ge1}\KB(\Av(\Gen(w,k))),\qquad
+ D_{n,m}=\Ord(w_{n,m}),\qquad D_{n,\omega}=\sum_{m\ge n}D_{n,m}.
+\]
+In the last sum $m$ ranges over finite levels. Put
+$D=\sum_{n<\omega} D_{n,\omega}$. Define $L_{w,k}(u)$ to be the
+first empty length of the corresponding tree subject to
+$\sigma(j)\le u+j$ at every position.
+
+\begin{theorem}\label{main}
+$\Ord(w)$ has type $|T(w)|_{\Pi^1_1}$, and
+\[
+  \PT(T(w))=
+   \{u\mapsto f(u,L_{w,k}(u+c)): f\text{ primitive recursive},
+                                       \ k\ge1,\ c\in\N\}.
+\]
+The order $D$ has type $|\Z|_{\Pi^1_1}$, and its individual blocks
+give the analogous characterization for $\Z$ by allowing all finite
+$n,m,k$. Each fixed proper initial segment is provably well-ordered
+in the indicated theory.
+\end{theorem}
+
+\begin{theorem}\label{jump}
+For each finite $n\le m$ the following orders embed into a single
+block of the order on their right:
+\[
+          D_{n,m}\longrightarrow D_{n,m+1},\qquad
+          D_{n,\omega}\longrightarrow D_{n+1,n+1}.
+\]
+The embeddings preserve prefix and the order at a first difference
+on each tree. They are primitive recursive for the chosen block,
+and suitable blocks can be found by search over finite graphs.
+For each arrow some finite family is refined at the target and
+at no stage of the source, even allowing all finite induction levels
+in the second source.
+\end{theorem}
+
+\section{Growing the finite families}\label{growth}
+
+We specify a finite set of instructions for each $w$. Only the
+additional levels depend on $w$. The same growth is used for every
+input word $\sigma$. The two kinds of vertices during growth are
+points and rows. A port of arity $d$ has $d$ incoming places and
+one output of prescribed kind. A sign at a tuple has value $+$ or $-$.
+The following conventions give explicit finite graph operations.
+
+\begin{enumerate}
+\item Begin with the point $0$ and constant rows. In each round attach
+one copy of every port to every appropriately typed tuple of old
+vertices. Also attach every stencil below at each tuple of its old
+arguments. A nested expression draws the indicated ports in succession.
+Each stencil is a Boolean combination of signs and identities of
+points. Expand it into alternatives by union for disjunction and
+joint attachment for conjunction, pushing negations to the atoms.
+An identity joins vertices, a negated identity keeps them apart.
+A sign requires its displayed value. Thus a stencil need only
+contribute the atoms of one successful alternative.
+\item A repeated port with the same inputs uses the same output.
+Row outputs are fresh on a new port and are reused on repetitions.
+For a new point output allow any old point or a fresh point, including
+sharing with earlier additions in this round. Distinct existing
+points remain distinct. Reject violated identities, separations,
+opposite signs at one tuple, and disagreements of ports. Equivalently
+partition all new point places jointly with old points, fixing the
+old distinctions, and identify row places generated by like ports
+from like inputs. There are no tests of row identity. With the
+sequential convention, freshness refers to the first use of a port.
+\item Retain all surviving diagrams for the next round. On taking
+the output at round $k$ erase every row and all decorations except
+the root $0$, the points and the two ports $S,b$, now viewed as
+arrows. These projections form $\Gen(w,k)$. One may remove
+isomorphic copies and graphs strictly containing another output
+graph, \emph{after} projection and only for reporting that round.
+\end{enumerate}
+
+Every diagram has finitely many children. An upper bound on the
+number of new vertices is the sum over templates of the number of
+places times the number of old tuples. Iterating gives a primitive
+recursive bound, uniformly in $w,k$. The old graph embeds in each
+new one, which proves refinement. Purging redundant output graphs
+preserves every test $F\cov\Gen(w,k)$ and every avoidance tree.
+Port attachment order is immaterial up to isomorphism by the joint
+partition description. In particular the order of formula codes
+cannot affect a round. The growth still involves auxiliary colours
+and coordinated choices. Erasure applies to the output, not to the
+work needed to generate it.
+
+\subsection*{Fixed stencils}
+Here are the ports and requirements, using the relation calculus of
+\cite[Section 2]{bits} with a unary input. The point ports are
+$S$, predecessor, addition, product, pairing $p$, projections $l,r$,
+difference witness $d$ and input $b$, together with the witnesses
+specified below. Use a sign $<$, incidence $M(P,x)$ and abbreviate
+$M(P,p(x,y))$ by $P(x,y)$.
+\begin{enumerate}
+\item Require $Sx\ne0$, $Sx=Sy\Rightarrow x=y$,
+$\operatorname{pred}(0)=0$, $\operatorname{pred}(Sx)=x$,
+$x\ne0\Rightarrow S(\operatorname{pred}(x))=x$,
+$x+0=x$, $x+Sy=S(x+y)$, $x\cdot0=0$,
+$x\cdot Sy=x\cdot y+x$. Use
+$2p(x,y)=(x+y)(x+y+1)+2y$ and the two-sided inverse laws
+for $p$ and $(l,r)$. Require $x\nless x$, $x<x+Sy$ and
+$x<z\Rightarrow z=x+S(d(x,z))$.
+For the constant row $G$ require $G(x,y)\leftrightarrow b(x)=y$.
+Use the point port $h(P,x)$ and require
+\[
+ M(P,0)\land\neg M(P,x)\ \Rightarrow\
+ M(P,h(P,x))\land\neg M(P,S(h(P,x))).
+\]
+\item Use graph rows for identity, $S,l,r$, constants with point
+parameter, and $z\mapsto l(z)+r(z),l(z)r(z)$, by equivalence
+of a cell to the output equation. Use complement, intersection,
+converse, formation of the diagonal $x=y\land M(P,x)$, and reading
+$P(x,x)$ as a unary row, all by cellwise equivalence. For $R=P;Q$
+use $P(x,y)\land Q(y,z)\Rightarrow R(x,z)$ and
+$R(x,z)\Rightarrow P(x,c)\land Q(c,z)$ where $c=c(P,Q,x,z)$
+is a point port.
+\item Use point ports $f(F,i),t(F,i)$ and their graph rows, writing
+$f_F(i)=f(F,i)$. Require
+\[
+ F(i,y)\Rightarrow 0<f_F(i)\le Sy,\qquad
+ 0<f_F(i)\Rightarrow F(i,\operatorname{pred}(f_F(i))),
+\]
+where $\le$ abbreviates less or equal. Use $f_O(i)=0$ for a
+constant row $O$, $t(F,0)=0$ and $t(F,Sj)=S p(t(F,j),f_F(j))$.
+The row ports $F\otimes H$ and $P[F]$ obey
+\[
+ f_{F\otimes H}(i)=p(f_F(i),f_H(i)),\qquad
+ P[F](x,t(H,j))\leftrightarrow P(x,t(F\otimes H,j)).
+\]
+\end{enumerate}
+
+\subsection*{Repeated stencils}
+A sign $a_0(P,x)$ requires $\neg P(x,t(O,e(P,x)))$ when positive,
+using the point port $e$. Require also
+$\neg P(x,t(O,j))\Rightarrow a_0(P,x)$. At each position $i>0$
+introduce one sign $a_i$ and two row ports $W_i,U_i$. Use
+\begin{align*}
+ a_i(P,x)&\Rightarrow \neg a_{i-1}(P[W_i(P,x)],x),\\
+ \neg a_{i-1}(P[F],x)&\Rightarrow a_i(P,x),\\
+ x\in V_{w_i}(t)&\Rightarrow
+      (M(U_i(P,t),x)\leftrightarrow a_i(P,x)).
+\end{align*}
+The guards for $\bs,\bp,\bh$ are $x=t$, $x\le t$, and true.
+For instance the first line has two alternatives, the negative
+sign at $(i,P,x)$ or the lower negative sign at the indicated
+section. No truth value is requested from a model when growing a
+diagram. Each alternative is tried.
+
+\section{Finite containment and unavoidability}
+
+We give the logical inputs to the growth argument explicitly. A
+total interpretation has a point and a row domain, with each port a
+function and each sign a relation satisfying its stencils everywhere.
+
+\begin{lemma}\label{reduct}
+A total interpretation gives a model of $T(w)$ with a set coding $b$.
+Conversely, given a set coding a total function, $T(w)$ proves
+$\Hit(\Gen(w,k))$ for each fixed standard $k$.
+\end{lemma}
+\begin{proof}
+For the first assertion identify rows agreeing at every point
+when passing to the reduct. Keep the ports on names during the
+argument. The boundary port gives induction for rows. To see
+arithmetic comprehension, pair functional graphs $A,B$ by intersecting
+$A;l^\smile$ and $B;r^\smile$, where the projections denote their
+graphs. Obtain term graphs by composition. Read equality from the
+diagonal of $A;B^\smile$ and membership from the diagonal of
+$A;\operatorname{diag}(P);A^\smile$. On diagonal relations use
+Booleans restricted to identity and project the last coordinate
+by taking the diagonal of $l^\smile;R;l$. This gives the rows for
+each arithmetic formula by induction on its construction. Thus
+the reduct satisfies $\A$, and $G$ is the required graph.
+
+Now $f_F$ reads zero from an empty fibre and the least element plus
+one otherwise. Every function coded in the reduct has a representing
+row, and the graph rows allow induction on prefix coding. Every
+number is a prefix code, by unpairing its predecessor down to zero
+and extending the resulting list by zeros. Hence the section rule
+fixes all cells. The signs are forced successively to mean
+\[
+ A_0(P,x)\equiv\exists j\,\neg P(x,t(O,j)),\qquad
+ A_i(P,x)\equiv\exists F\,\neg A_{i-1}(P[F],x).
+\]
+The positive stencil gives a witness and the other direction tests
+every row. Only these meanings need to be extensional.
+
+We recall the two normalizations from \cite[Sections 2--3]{bits}.
+For $i>0$ the predicates $A_i(P,x)$ represent all prenex
+$\Sigma^1_i$ tests with parameters. Pair each real block into a
+function, and in the last existential test in its current polarity
+include numerical Skolem functions for the arithmetic matrix.
+Least witnesses to its fixed subformulas exist by arithmetic
+comprehension. An arithmetic row on prefixes checks the first $j$
+instances for $j$ steps at length $j$, postponing missing reads.
+Any failed full instance eventually fails such a check. The nested
+sections insert the successive functions, with the last zero
+component discarded. The innermost $\neg A_0$ requires all checks
+to pass. This proves the normal form in both directions without
+choosing witnesses simultaneously over $x$.
+
+For $\exists F\,B(x,F)$ at level $i$ consider the lengths of lists
+of distinct $x\le t$ with a single array of witnesses for their
+$B$'s. Attainability is $\Sigma^1_i$ since the bounded universal
+index can enter the first universal block of $B$, or stay arithmetic.
+By $\Sigma^1_i$ induction there is a greatest attainable length,
+since otherwise existence of a list of length at least $j$ would
+propagate through $t+2$. Any missing true position would extend
+the list. This gives truth bits through $t$ and conversely these
+bits give induction by set induction up to any counterexample.
+The last whole row and last bounded or whole row therefore give
+exactly the required comprehension and induction instances.
+
+For the converse realize one finite growth in the theory. Interpret
+numbers by actual values, using the given input, and name each
+new row port by a fresh vertex even if its set has occurred before.
+Numerical choices in the arithmetic part use least witnesses when
+applicable and defaults otherwise. At level $i$ choose a witness
+at one positive cell and a dummy otherwise. Whole rows exist by
+comprehension, bounded rows by the maximizing argument, and point
+rows by cases. Use actual equality on numbers in each attachment
+and a true alternative of each stencil. For fixed $k,w$ there is
+a standard finite bound on the number of choices. Finite existential
+elimination suffices, even when the highest sign is above the last
+nonsingleton guard. The projection embeds by its distinct numerical
+values into the given function. This proves the asserted sentence.
+\end{proof}
+
+\begin{lemma}\label{compact}
+If no round satisfies $F\cov\Gen(w,k)$, some total interpretation
+has an $s,b$ graph omitting $F$.
+\end{lemma}
+\begin{proof}
+Use the unpruned growth tree and give each new point its birth
+index, with zero first. At arbitrarily large depths a projection
+avoids $F$. Its ancestors also avoid $F$. By finite branching choose
+successive children with such descendants arbitrarily far away.
+On the union of this path all ports are total, since any finite
+tuple occurs at a finite stage. No two outputs disagree and opposite
+signs never meet. Fill in unset signs arbitrarily. Each stencil
+already has a successful alternative on each tuple, so filling in
+other signs cannot invalidate it. Any embedding of a member of $F$
+uses only finitely many vertices and arrows and would have appeared
+at a finite stage. This proves omission.
+\end{proof}
+
+The points of the union may form a nonstandard arithmetic structure.
+Birth indices only name the points. Successor need not follow birth
+order. This is why the converse in Theorem~\ref{hit} starts with
+\emph{provable} unavoidability. The assertion that a particular finite
+pattern embeds is existential in the root and arrow language, with
+pairwise disequalities. Its interpretation in the reduct is exactly
+the external finite embedding in Lemma~\ref{compact}. The two lemmas
+now give both directions of the equivalence in Theorem~\ref{hit}.
+
+\section{Local computations on one sequence}\label{run}
+
+Here we use programs to prove universality of the fixed graph
+construction. No program is a parameter of $\Gen$.
+
+\begin{lemma}\label{compile}
+For a nonempty primitive recursive prefix tree $R$ on $\N$ containing
+the empty word one can construct a finite family $F_R$ such that
+\[
+   \A\vdash \Hit(F_R)\longleftrightarrow
+                       \text{$R$ has no infinite path}.
+\]
+There is a primitive recursive embedding $E_R:R\to\Av(F_R)$ preserving
+proper extension and first-difference order, with nonempty image
+of the empty word. The construction also works for a numerical
+family $R_u$ by including $u$ as a free choice in the initial record,
+in which case unavoidability expresses absence of paths for every $u$.
+\end{lemma}
+\begin{proof}
+Use a finite counter program with unit increments, zero tests and
+decrements, and an instruction assigning an arbitrary natural number
+to one specified register. At a ready state it guesses the next
+digit and tests the enlarged prefix for membership in $R$. On
+success it returns to a ready state storing the enlarged prefix.
+On failure it halts. The test is a fixed primitive recursive
+computation, so arithmetic proves it terminates on every input.
+For specificity, composition can keep copies in spare registers and
+primitive recursion can use a loop with a decreasing counter and
+an accumulator. Copying a register uses an auxiliary register and
+restoration by unit steps. This also gives a primitive recursive
+bound on the length of the trace of each fixed test.
+
+Represent a configuration by a frame of length $q$ consisting of
+zero followed by the state and all registers, each increased by
+one. Impose the following requirements on a total sequence.
+\begin{enumerate}
+\item The first frame is the specified initial ready configuration.
+\item At every zero the next $q-1$ entries are positive, the state
+is legal and nonhalting, and the entry at offset $q$ is zero.
+\item At every zero the two successive frames form an allowed
+transition. At a guess only the designated register is unrestricted
+among positive fields, and the next state is fixed.
+\end{enumerate}
+These are finitely many local requirements on $0,S,b,=$.
+For example unchanged registers use equality of their shifted
+fields, a zero test compares with $S0$, and an increment uses one
+successor edge. There is no division or congruence test on frame
+positions. Induction from the first zero forces exactly the frame
+markers.
+
+For each possible violation draw all positions of the required
+frame or frames, including all their read arrows. Use the root
+for the initial position of the first-frame check and an arbitrary
+point for a general frame start. Draw successor chains for offsets,
+numerals and successor comparisons. Enumerate all partitions of
+these vertices for which the displayed equality tests make the check
+fail, taking the quotient graph in each case. Distinct classes must
+have distinct images. This gives $F_R$. Each failure on a total
+sequence realizes one partition, and each embedding witnesses the
+indicated failure. Requiring all fields of the relevant frames to
+be drawn also ensures that a transition into an unwritten frame is
+never checked on a finite string.
+
+An infinite legal computation returns to the ready state unboundedly
+often by termination of the intervening tests. The sequence of
+guesses is then a path. Conversely a path gives a total legal run
+by arithmetic recursion relative to that path. For a finite node
+write the initial ready frame and all frames through the ready
+state after its last digit. All completed checks succeed. If two
+nodes first differ at a guess, the next frames differ first at the
+shifted field of that register, in the same order. Every further
+guess appends at least one frame. Initializing a free parameter in
+a designated field gives the stated variant.
+\end{proof}
+
+For completeness, the negation of a $\Pi^1_1$ sentence is existence
+of a path through a primitive recursive tree over $\A$. Use functions
+for its leading real and the numerical Skolem functions of its fixed
+arithmetic matrix. Check the first $j$ instances for $j$ steps on
+prefixes of length $j$, postponing unavailable values, and retain
+all previous checks. The least-witness and eventual-failure arguments
+from Lemma~\ref{reduct} apply. One may always admit the empty prefix.
+Lemma~\ref{compile} completes Theorem~\ref{hit}.
+
+\begin{corollary}\label{univ}
+Whenever $T(w)$ proves a primitive recursive tree well-founded,
+that tree has an extension and first-difference preserving embedding
+into a single $\Av(\Gen(w,k))$. The same $k$ works for a uniformly
+provably well-founded numerical family.
+\end{corollary}
+\begin{proof}
+Find $k$ by testing $F_R\cov\Gen(w,k)$ successively. Theorem~\ref{hit}
+guarantees termination. Use transitivity of embeddings and
+Lemma~\ref{compile}. The search is external. No primitive recursive
+bound on the search as a function of a proof is asserted.
+\end{proof}
+
+\section{Ordinal bounds and controlled lengths}
+
+\begin{proof}[Proof of Theorem~\ref{main} for a word]
+For fixed $k$ Lemma~\ref{reduct} rules out a path. Arithmetic
+comprehension converts a descending Kleene--Brouwer sequence to a
+path by stabilizing successive coordinates. An exact prefix can
+occur only once and the next digits on the remaining tail are
+nonincreasing. The eventual values are definable arithmetically
+from the sequence. Thus every fixed finite sum, even with a last
+point, is provably well-ordered. This bounds the order from above
+and proves the proper segment assertion.
+
+For a primitive recursive presentation provably well-ordered, apply
+Corollary~\ref{univ} to its tree of finite strictly decreasing lists.
+The rank at the empty list is the type of the presentation, by
+induction on the last element. Proper-extension preservation bounds
+this rank by the position of the image in its block. If the
+presentation uses an arithmetic definition of the comparison,
+apply the path construction instead to the assertion that a descending
+sequence exists. Put the successive elements in one component and
+the Skolem data in the other, synchronized by pairing. To guarantee
+a simultaneous lift of \emph{all} finite descents use the following
+choice of data. Skolemize the fixed comparison separately on each
+pair of consecutive elements. In a word of length $j$ place the
+witness with index $(i,a)$ only at a position at least $i+1$, where
+$i$ indexes the pair and $a$ the Skolem query. For example use
+$1+p(i,a)$ and a dummy at zero. Use least correct witnesses
+externally for the actual pair, with dummy values on unused queries.
+All data written persist under extension. Check only available
+instances by bounded simulation. This yields a primitive recursive
+tree provably pathless by arithmetic comprehension and the given
+well-ordering. It contains an extension-preserving copy of the
+original descent tree. This proves the reverse bound without an
+internal totality assumption on an externally recursive comparison.
+
+The digit bound $u+j$ makes each controlled level searchable by
+primitive recursion. If they were all inhabited, the finitely
+branching tree would have a path by arithmetic comprehension.
+Thus $T(w)$ proves totality of each clock. Conversely, use a
+deterministic counter program for a provably total function, with
+input $u$ in one register, using only unit instructions. The usual
+counter simulation can be verified in arithmetic by coding the
+two finite tape stacks in a fixed base and implementing push and
+pop by unit loops. Impose the frame requirements from
+Lemma~\ref{compile}, allowing any initial input. Totality proves
+unavoidability of the resulting family. All consecutive nonhalting
+frames of the run are therefore in one avoidance block, uniformly
+in $u$. At time $t$ each register is at most $u+t+c_0$ for a fixed
+$c_0$. Every position $j$ of that frame satisfies $j\ge t$,
+so a single additive shift covers the state and all shifted fields.
+If there were at least $L_{w,k}(u+c)$ nonhalting steps, their frames
+would supply a word at the first empty length. Bounded simulation
+therefore gives the required primitive recursive postprocessing.
+\end{proof}
+
+\section{Putting an entire lower order in one block}\label{sep}
+
+We isolate the additional input to the separation calculation:
+\begin{align}
+ T_{n,m+1}&\vdash\forall k\ge1\ \Hit(\Gen(w_{n,m},k)),\label{next}\\
+ T_{n+1}&\vdash\forall m\ge n\ \forall k\ge1\
+                              \Hit(\Gen(w_{n,m},k)).\label{lim}
+\end{align}
+Here $\Hit$ is the uniform arithmetic embedding condition after a
+universal function quantifier. These assertions follow from the
+variable-length realization arguments of \cite[Sections 5--6]{bits}.
+We detail the transfer, since separate proofs at each standard $k$
+would not suffice.
+
+In \eqref{next} build a named record of the actual values of ports
+and signs in a partial schedule. The schedule can first request all
+the terms and signs in a stencil and then choose a true alternative.
+Extra unused terms may remain in a private list and supply a value
+if later requested. Arithmetic indexing distinguishes the public
+diagram from this list. On repeated inputs use the stored value.
+Point outputs are actual numbers and their equality decides every
+identification. The public output therefore embeds into the given
+sequence. A primitive recursive bound in $k$ suffices for the
+schedule, including the extra terms, by the same fixed finite
+template count.
+
+For $m>n$ correctness of a record with the sets and witness data
+supplied is $\Pi^1_m$. Whole rows need at most $\Pi^1_{i+1}$ at
+$i\le n$, since a universal number may precede a positive
+$\Sigma^1_i$ bit. For bounded rows store one array of first-block
+witnesses on the true entries by Lemma~\ref{reduct}. The remaining
+negative checks are $\Pi^1_i$. For a witness port require success
+if a witness exists, again a $\Pi^1_i$ condition. Arithmetic
+conditions suffice at $m=n=0$. Existence of the record is
+$\Sigma^1_{m+1}$, so induction extends it through the schedule.
+For $m=n>0$ temporarily use $\Sigma^1_n$ choice to store a witness
+array also for the positive bits of each top whole row. This reduces
+the check to $\Pi^1_n$. Transfer \eqref{next} back by the
+$\Pi^1_2$ conservation argument of \cite[Lemma 5.2]{bits}.
+That argument uses the constructible inner model results of
+\cite[Sections VII.3--6]{simpson}, including preservation of the
+added induction by relativization. Thus the first step relies on
+this separate result.
+
+For \eqref{lim} take a countably coded $\beta$-model of $T_n$
+in $T_{n+1}$, using a $\beta$-model of $\mathsf{ATR}_0$ at zero
+\cite[Sections VII.2 and VII.7]{simpson}. Form arithmetic truth
+relative to its code. For streams in the model evaluate signs by
+satisfaction there, uniformly in the level. Only the first $n$
+levels require whole rows. At every higher level a bounded row is
+a finite bit string coded by a number and realized in the model
+by one arithmetic comprehension instance. Witnesses use least
+satisfying names. Thus the public diagram can be built uniformly
+in $m,k$ for every internal stream. For each $m,k$ the avoidance
+tree belongs to the model by arithmetic comprehension. Absence
+of an internal path therefore transfers by $\beta$-correctness.
+This proves \eqref{lim}.
+
+\begin{proof}[Proof of Theorem~\ref{jump}]
+For the first source make a single prefix tree $R$ with initial
+digit $k\ge1$ followed by a word in its $k$th tree. For the second
+use the two initial digits $m,k$, in that order, with all their
+prefixes. These are primitive recursive trees. By \eqref{next} or
+\eqref{lim} the corresponding target proves the tree well-founded.
+Apply Corollary~\ref{univ}. Removing the extra header prefixes leaves
+copies in precisely the order of the displayed sums.
+
+Take $F_R$ from Lemma~\ref{compile}. It is refined at the target.
+If it were refined by a source block, the map of that lemma
+restricted to that very block with its header would give a
+proper-extension preserving map from the block tree to itself
+sending the empty word to a proper descendant. Iterating from the
+empty word gives an infinite path, contradicting well-foundedness.
+In particular the finite containment failure does not require
+comparing two unknown ordinal values.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+A single target block has type strictly below the target ordinal
+by the finite sum argument. The embeddings give strictness for
+both arrows. The deductive union over finite $m$ at fixed $n$ is
+$T_{n,\omega}$, since bound numbers can be represented by functions
+read at zero before prenexing. Its ordinal is the supremum by
+finiteness of proofs. Each theory ordinal is additively indecomposable
+by closure under finite sums of certified orders and adjoining a
+last point. Thus the increasing sum $D_{n,\omega}$ has exactly that
+supremum as type. Likewise the union over $n$ gives $\Z$, and $D$
+has the stated type. Equation~\eqref{lim} proves well-ordering of
+each whole fixed row in the next fragment by stabilization of its
+indices. This covers every standard proper initial segment of $D$.
+Finiteness of proofs gives the assertion for functions.
+\end{proof}
+
+\section{What the graph comparison measures}
+
+One can now read a strict change of strength in two ways. A single
+new block accommodates the entire old sum, and one finite family
+separates the two sequences under ordinary subgraph containment.
+More generally for any two words $v,w$,
+\[
+ (\forall j\ge1)(\exists k\ge1)\ \Gen(v,j)\cov\Gen(w,k)
+ \quad\Longleftrightarrow\quad
+ \operatorname{Th}_{\Pi^1_1}(T(v))\subseteq
+ \operatorname{Th}_{\Pi^1_1}(T(w)).
+\]
+Indeed apply Theorem~\ref{hit} to the families on the left and use
+transitivity for the converse transfer of arbitrary consequences.
+This also proves invariance up to mutual refinement for any two
+growth rules satisfying that theorem for the same theory.
+
+The two arrows alone cannot distinguish a canonical notation system.
+Lemma~\ref{compile} shows exactly how flexible they are. The content
+of the presentation lies in the uniform generation rule, the
+calculation of its refinement relation and the embeddings. The rule
+still uses auxiliary diagrams for relation operations. No
+identification with the native Bashicu expansion relation, or
+independent ordinal assignment to each individual attachment,
+follows from these results. The block search in Corollary~\ref{univ}
+does not supply a new primitive recursive proof reduction in
+primitive recursive arithmetic.
+
+The accompanying file \texttt{PatternLimit.lean} checks finite
+detection of embeddings in an increasing union and equivalence
+between a uniform covering round and coverage of every infinite
+growth path. Its hypotheses are persistence of facts and finite
+branching. The construction of the interpretations, the logical
+calibration and the ordinal arguments are paper proofs.
+
+\begin{thebibliography}{9}
+\bibitem{bits} \emph{Collecting bits in finite relations and the
+ordinals of induction and comprehension}, companion manuscript.
+\bibitem{simpson} S.~G.~Simpson, \emph{Subsystems of Second Order
+Arithmetic}, 2nd ed., Chapters I and VII, with
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{overview in I.13}.
+\end{thebibliography}
+\end{document}

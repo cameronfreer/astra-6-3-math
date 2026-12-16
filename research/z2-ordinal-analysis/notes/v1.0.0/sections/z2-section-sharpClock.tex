@@ -1,0 +1,289 @@
+\subsection{The exact functions at a fixed level}\label{widthclock}
+Let $E_{h,m}(x,t)$ mean that the greedy play on $K_m^h$ with
+initial budget $x$ is empty after $t$ steps, keeping it empty
+thereafter. Write
+\[
+ A_{h,m}=W(K_m^h),\qquad
+ B_{h,m}=\forall x\,\exists t\,E_{h,m}(x,t),\qquad
+ T_{h,m}(x)=\min\{t:E_{h,m}(x,t)\}.
+\]
+Here $A_{h,m}$ uses the canonical rule. Thus $T_{h,2}=T_h$
+and Lemma~\ref{maximum} gives $T_{h,m}(x)=M(h,m,x)$.
+
+\begin{theorem}[Fragment clocks]\label{widththm}
+For each $n\ge1$ put $h=n+1$. We have
+\begin{align*}
+ P_n&\equiv_{\Pi^1_1}\A+\{A_{h,m}:m\ge1\},\\
+ P_n&\equiv_{\Pi^0_2}\PRA+\{B_{h,m}:m\ge1\},\\
+ \PT(P_n)&=\{x\mapsto v(x,T_{h,m}(x+c)):
+             m\ge1,\ c\in\Nat,\ v\text{ primitive recursive}\}\\
+          &=\bigcup_{m\ge1}\RelPR(T_{h,m}).
+\end{align*}
+A single width suffices for each consequence. For any specified
+index $a$ we have $P_n\vdash\Tot(a)$ if and only if for some
+$m,c$ with $m\ge1$,
+\[
+       \PRA\vdash\forall x,t\,
+       \big(E_{h,m}(x+c,t)\to\neg\live_a(x,t)\big).
+\]
+There are primitive recursive choices of $m,c$ from $n,a$ and
+a proof of $\Tot(a)$, with the forward numerical implication
+verified in $\PRA$ uniformly under the proof check.
+\end{theorem}
+\begin{proof}
+For the first comparison use the tree conversion in
+Section~\ref{logicend}. Theorem~\ref{sharpthm} maps a path
+to an infinite native play from one $K_w^h$, by concatenating
+nonempty paths. Conversely every separate $A_{h,m}$ is
+available by Theorem~\ref{t-lower}. A fortiori each $B_{h,m}$
+is available.
+
+For the numerical direction take the proof of $W_{\tau(a)}$
+as in Section~\ref{sources}. The fixed auxiliary argument
+there uses only arithmetic comprehension and its instances
+can be padded to $n$ blocks. Suppose $\live_a(x,t)$.
+Then $\langle x\rangle\app0^{t+1}$ is legal.
+The first part of Theorem~\ref{sharpthm} supplies a play
+of length at least $t+2$ from $K_w^h$. There is a fixed
+primitive recursive digit bound with arguments $n,\pi,a,x,j$
+at step $j$. As for \eqref{num}, compute through the first
+$j+1$ letters of the indicated formal sequence, using
+defaults after a failed check. Take the largest digit seen.
+Every processed letter of a valid run costs at least one
+move, so this covers the digit at step $j$ whenever that
+step is required.
+
+Apply the proof of Lemma~\ref{padding} with this bound and
+the corresponding constants $k,c_*$ from \eqref{major}.
+This time begin \emph{directly} at $K_{(k+2)w}^h$.
+The first seed expansion in that proof was used only to
+obtain this layout. Set
+\[
+               m=(k+2)w,\qquad c=2+c_*+m+n+\pi+a .
+\]
+The private $J_k$ at each current vertex pays the next
+digit from initial budget $x+c$. The same simulations and
+greedy comparison give a contradiction to $E_{h,m}(x+c,t)$.
+All loops in this implication use the fixed interpreter and
+the supplied finite data, as in Theorem~\ref{numerical}.
+This proves the uniform assertion.
+
+The rest follows by the arguments for
+Corollary~\ref{functions} and Proposition~\ref{hier}.
+Explicitly, use a search index for a given primitive
+recursive witness predicate to obtain the numerical
+conservation result. Read off the output of a bounded
+simulation for the displayed representation of a function.
+In the converse direction $P_n$ proves totality of the
+search for the first empty time at each fixed width.
+It proves totality after any fixed number of applications
+of composition and primitive recursion, by number induction
+on completed computations. This proves both equalities
+and the converse for the prescribed index.
+\end{proof}
+
+\subsection{A strict increase at every width}
+Here one needs at least two rows. The following estimate
+does not involve a theory. Write $D_{h,m}(x)=x+T_{h,m}(x)$,
+and put
+\[
+ I_0(x)=D_{h,m}(x),\qquad
+ I_{k+1}(x)=I_k^{\,x+1}(x+1)
+\]
+with $h,m$ held fixed.
+
+\begin{proposition}\label{widthjump}
+If $h\ge2$, $m\ge1$ and $x\ge1$, then
+\[
+                  I_{mx}(x+1)\le D_{h,m+1}(x).
+\]
+In particular $T_{h,m+1}$ eventually strictly dominates every
+unary member of $\RelPR(T_{h,m})$.
+\end{proposition}
+\begin{proof}
+Form a block consisting of $K_m^h$ followed by $k$ vertices
+with an edge of color zero from the first vertex of the clique
+to each of them. Other edges may be ignored. In a terminal
+interval this block can be consumed, preserving the prefix,
+with final budget $I_k(y)$ from initial budget $y\ge1$.
+For $k=0$ follow the greedy clique play. For $k+1$ use the
+first vertex as pivot in color zero at digit $y$. The
+$y+1$ copies of the preceding block can be consumed in
+reverse order from budget $y+1$. This proves the assertion
+by induction.
+
+At $K_{m+1}^h$ use the first vertex as pivot in
+\emph{color one} at digit $x$. This produces $x+1$ copies
+of $K_m^h$. By \eqref{cross} the first vertex of the
+first copy reaches every vertex in the other copies in
+color zero. The result contains the block for $k=mx$,
+occupying the entire width. The preceding calculation
+and Lemma~\ref{maximum} give the inequality.
+
+By that lemma $T_{h,m}$ is nondecreasing, so $D_{h,m}$
+is strictly increasing and exceeds its argument. For
+$f\in\RelPR(T_{h,m})$ the majorization argument of
+Proposition~\ref{hier} gives a fixed $j$ with
+$x+f(x)\le I_j(x)$ for all sufficiently large $x$.
+Then $I_j(x)< I_{mx}(x+1)$ for $mx\ge j$. Subtract $x$.
+\end{proof}
+
+It follows that the union in Theorem~\ref{widththm} is
+strictly increasing. Inclusion itself follows by bounded
+simulation, since larger cliques contain the smaller ones.
+Also $T_{n+2}$ eventually strictly dominates every member
+of $\PT(P_n)$, by
+$T_{n+2}(x)=1+T_{n+1,x+1}(x+1)$.
+This function belongs to $\PT(P_{n+1})$. The extra row
+permits diagonalization over the widths. Neither the
+height in Theorem~\ref{sharpthm} nor the unbounded choice
+of a finite width at that height can be dispensed with.
+Indeed all starts of smaller height lie in the range of
+widths at the preceding height, whose diagonal clock is
+$T_{n+1}=T_{n+1,2}$. The same obstruction to a smaller
+height for order embeddings follows from Theorem~\ref{levels}
+and the strictness of the rank intervals.
+
+\subsection{Reflection at the first excluded row}\label{fragreflect}
+
+The universal closures in width have a proof-theoretic
+description. For the reverse implications a separate
+issue arises. From the existence of a proof at each
+standard width one cannot infer that a weak base can
+construct those proofs. We show how to obtain them from
+three fixed derivations per fragment.
+
+\begin{lemma}[A single extension formula]\label{fragstep}
+Fix $n\ge1$, and let $h=n+1$. There is a formula $J(m)$
+such that $P_n$ proves each of
+\begin{equation}\label{fragthree}
+   J(0),\qquad
+   \forall m\,(J(m)\to J(m+1)),\qquad
+   \forall m\,(J(m)\to A_{h,m}).
+\end{equation}
+No bound of $n$ blocks on the complexity of $J$ is asserted.
+\end{lemma}
+\begin{proof}
+For $n=1$ let $J(m)$ assert existence of the set $\W$ with
+its defining property and of the two tables $C,\Ob$ on the
+ordered labels $0,\ldots,m-1$ satisfying the equations of
+Sections~\ref{t-actions} and~\ref{t-frames}. Empty tables
+work at zero. At a successor retain the old entries and
+make the entries ending at the new label by the two
+comprehensions of the first paragraph of Section~\ref{t-trees}.
+Old entries are unchanged by locality in Lemma~\ref{t-tables}.
+These are fixed formulas with the old tables and $m$ as
+parameters. Proposition~\ref{t-chain} works with variable
+$m$ once the tables are supplied.
+
+For $n\ge2$ first use $\SDC{n}$. Let $J_*(m)$ assert
+existence of $\W$ with its defining property and of one
+real coding a sequence of $m$ certified trees, strictly
+increasing for $\mo$, each with all comparisons to
+$\infty$. The last requirement is the conjunction over
+the fixed indices $2,\ldots,n$, with a numerical quantifier
+over the positions in the sequence. At zero take the empty
+sequence. For a successor use Lemma~\ref{t-closure} once,
+with the last tree as input, using a leaf when $m=0$.
+Append the new tree with its certificate. All old comparisons
+to $\infty$ depend only on the old trees, their tables and
+the unchanged $\W$. From the sequence, Lemmas~\ref{t-cert}
+and~\ref{t-down} give the data of Proposition~\ref{t-chain}.
+For $m>0$ express the earlier trees by least addresses in
+the last tree, by arithmetic comprehension in the supplied
+sequence. The empty graph requires no labels. Thus all
+three assertions with $J_*$ hold with $m$ variable in
+$\SDC{n}$.
+
+For every $n\ge2$ use Theorem~\ref{domainthm}. Let
+$J(m)$ be $\forall Z\,J_*(m)^{D_Z}$, restricting the set
+quantifiers in the fixed formula. The first two assertions
+of \eqref{fragthree} follow by relativizing their proofs
+to $D_Z$ in $P_n$. For the third, any real coding an
+infinite play is in the domain obtained by taking that
+very real for $Z$. Being a play is arithmetic, so it would
+give the same counterexample there. This contradicts the
+relativized third assertion for $J_*$. Thus we have three
+fixed derivations in $P_n$. Mere $\Pi^1_1$ conservation
+would not justify passage of the first two assertions.
+No uniform truth definition in $P_n$ is required.
+\end{proof}
+
+\begin{lemma}[Width as input]\label{fragprint}
+For every fixed $n\ge1$ there are primitive recursive
+proof functions $p_n^*,q_n^*$ such that $\PRA$ proves
+\[
+ \begin{aligned}
+     &\Prf_n(p_n^*(m),W_{\sigma_n(m)}),\\
+     &\Prf_n(q_n^*(m),\Tot(\iota_n(m))).
+ \end{aligned}
+\]
+Here $\sigma_n(m)$ is the tree index for changed native
+plays from $K_m^{n+1}$ and $\iota_n(m)$ searches for the
+first empty time there on a numerical input.
+\end{lemma}
+\begin{proof}
+Fix the three finite proofs in Lemma~\ref{fragstep}.
+Starting with the first, at step $j$ paste in the
+specialization at $\bar j$ of the second and apply
+modus ponens by cut. This constructs the proof of
+$J(\bar m)$ by primitive recursion. Insert the third
+specialization. The check by induction in $\PRA$ is
+on a proof code with the computed conclusion obtained
+by numeral substitution in the \emph{fixed} $J$.
+In particular one never performs induction on $J$.
+The fixed proofs may be taken as numerical constants.
+Their checks are closed true computations. If the proof
+texts are wanted from $n$, one may first search for this
+finite list of derivations. The assertion of primitive
+recursiveness here concerns the subsequent dependence on
+$m$, with $n$ fixed.
+
+For the final codes use the fixed tree and program
+conversions of Section~\ref{printer} with initial graph
+$K_m^{n+1}$ and numerical parameter $m$. The empty start
+is handled by the root-only tree and time zero.
+The conversions use arithmetic comprehension and fixed
+primitive recursive checks of individual moves and their
+finite traces. The proof instances can be padded to $n$
+blocks. Specializing them, adjoining the computed index
+equations and cutting gives the two stated proof checks.
+\end{proof}
+
+\begin{theorem}[One more row]\label{fragreflection}
+For each fixed $n\ge1$,
+\begin{align*}
+ \A&\vdash
+ A_{n+2}\ \longleftrightarrow\
+ \forall\pi,e\,(\Prf_n(\pi,W_e)\to W_e),\\
+ \PRA&\vdash
+ B_{n+2}\ \longleftrightarrow\
+ \forall\pi,a\,(\Prf_n(\pi,\Tot(a))\to\Tot(a)).
+\end{align*}
+These are reflection in tree and machine normal forms.
+\end{theorem}
+\begin{proof}
+Over $\A$, the first move gives
+$A_{n+2}\leftrightarrow\forall m\,A_{n+1,m}$.
+Apply Theorem~\ref{sharpthm} in one direction and
+Lemma~\ref{fragprint} in the other. Over $\PRA$ the
+corresponding equivalence is
+$B_{n+2}\leftrightarrow\forall m\,B_{n+1,m}$.
+For the forward direction start the seed at $y=x+m+1$.
+Its first step gives $K_{y+1}^{n+1}$ at budget $y+1$.
+The requested clique is a prefix and $x\le y+1$.
+Use the finite greedy comparison of Section~\ref{digits},
+including the prefix as the initial comparison. For the
+reverse implication take width $x+1$ and budget $x+1$.
+The uniform numerical bound in Theorem~\ref{widththm}
+and the second printed proof now give the two implications,
+using the fixed finite trace verification of the search.
+\end{proof}
+
+Consequently $P_{n+1}$ proves both reflection assertions.
+Even the numerical assertion is unprovable in $P_n$,
+since it implies totality of the specified diagonal clock
+$T_{n+2}$, excluded by Proposition~\ref{widthjump} and
+Theorem~\ref{widththm}. The passage from each fixed width
+to the universal statement thus has both an order and a
+computation interpretation.

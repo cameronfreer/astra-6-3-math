@@ -1,0 +1,346 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Mat}{\mathsf{Matches}}
+\newcommand{\Prs}{\mathsf{Presents}}
+\newcommand{\call}{\mathsf{call}}
+\newcommand{\save}{\mathsf{save}}
+\title{Stored witness programs in the Bashicu reduction}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+In the numerical-address interpretation of second-order proofs, the
+first callable record allocated by the comprehension axiom has a
+finite program for every numeral. We follow such programs through
+packing, copying, unpacking and the forwarding call of the typed
+machine. Unpacking and forwarding each admit a bounded, nonempty
+sequence of changed Bashicu matrices. Throughout any later execution
+history, the witness's current descriptor and name can be recovered
+from its first capture. For the seven elementary
+arithmetic axioms we also determine the operand of every outgoing call.
+\end{abstract}
+\maketitle
+\section{Presentation of a saved body}
+The numerical-address machine has two sorts with carrier $\mathbb N$.
+A numeral and a predicate name occupy different sorts even when their
+underlying natural numbers coincide. The machine of
+Goucher~\cite{g} stores a typed record $z$ with a column, an allocation
+address, an ordered list of captures, a grade, and a body $B_z$.
+Applying $B_z$ to an admissible parameter gives a grade and a command.
+The body may have infinitely many specializations. Giving its type or
+the formula defining a set does not specify the command at a numeral.
+
+Write $F=(r,D)$ for a descriptor family, with $D(n)$ a type of rank $r$.
+A register pair $v=(Y,n)$ holds a predicate name and a numeral.
+Write $v[p]$ for updating the register of the sort of the encoded
+parameter $p$. At the unit parameter both registers retain their values.
+A program $b$ is a finite tree with constructors for a call, a save, a
+fresh name, packing and unpacking. A call includes the target kind, row,
+slot, parameter operand and list of argument slots. A save gives the
+kind, row, grade, capture list, body and continuation.
+
+The relation $\Mat(F,v,b,c)$ checks $b$ against the typed command $c$.
+At a save it checks the body at every admissible parameter. At a
+fresh-name instruction it checks the continuation at every new input
+name. At the three instructions using a descriptor it also checks
+equality of the descriptor families. Define
+\[
+ \Prs(F,v,b,z)\ \longleftrightarrow\
+  \forall p\in\mathsf{Param}(z)\quad
+        \Mat(F,v[p],b,B_z(p)_2).
+\]
+This is a correctness relation for a supplied finite program. Execution
+of its head reads the two registers and the finite fields. If
+$\Mat(F,v,b,c)$ holds, this read gives exactly the observable head
+of $c$, including the encoded call parameter and the order of its slots.
+The statement follows by inspecting the five program constructors.
+The semantic family $F$ is an auxiliary parameter of the relation.
+An empty parameter type makes the body condition vacuous and gives no
+valid execution at that type.
+
+\begin{theorem}[The record created by comprehension]\label{origin}
+Let $\varphi$ have one distinguished free number variable, fix its
+assignment, and write $D(n)$ for its read type at $n$, of rank $r$.
+Use a row bound $V\ge r+20$. After the producer introduces the name
+$Y$, its first ordinary save captures just the marker for $Y$. At
+any valid site for this save, its allocated record satisfies
+$\Prs((r,D),v[Y],b_r,z)$ for a finite program $b_r$ computed from $r$.
+The same statement holds for any family $D$ of the required type.
+\end{theorem}
+\begin{proof}
+The finite comprehension program begins with a fresh-name instruction
+followed by a save of grade $5$ and capture list $[0]$. Let $b_r$ be
+the body of this save. The existing correspondence for the comprehension
+producer holds at every $Y$. Its save clause then gives the required
+body correspondence at every $n$. In the actual allocator, the new
+record stores the pair consisting of grade $5$ and the producer's
+biconditional command at $(Y,n)$. The capture is the value of the
+marker slot in the allocation environment. Thus the save clause applies
+to the record placed in the heap. The Lean argument specializes the
+outer schema to fuel $20$ to read this common body. Its code has grade
+$5$ independently of the remaining fuel of the outer continuation.
+\end{proof}
+
+\section{Returning a packed witness}
+For a permutation $\sigma$ of predicate names, $\sigma F$ applies the
+induced type renaming to $D(n)$ at every numeral. Let $\sigma v$ act
+on the name register. The copy operation on a record also relocates
+its column and recursively moves its captures.
+
+\begin{lemma}\label{copy}
+If $\Prs(F,v,b,z)$ then $\Prs(\sigma F,\sigma v,b,\sigma z)$.
+The column relocation can be any function in this algebraic identity.
+\end{lemma}
+\begin{proof}
+At a parameter $p$ of the new type, copying the record specializes
+its old body at $\sigma^{-1}p$ and then renames the resulting
+command. For number arguments the inverse action is the identity.
+For name arguments the register identity is
+$\sigma(v[\sigma^{-1}p])=(\sigma v)[p]$.
+For a proof of inequality the encoded operand is unit. The copy
+correspondence for commands now applies to the old specialization.
+Transport along the equality of argument contexts supplies the two
+casts in the typed record. No test for equality of functions appears
+in the finite program.
+\end{proof}
+
+\begin{theorem}[Unpack and forward]\label{return}
+In a valid state, let a marker and a token have the same declared name.
+Suppose the private payload $z$ of the token has presentation $(F,v,b)$
+and the consumer $k$ has presentation $(G,u,a)$. There are placements
+of the unpack and its issued forwarding call with the following
+properties.
+\begin{enumerate}
+\item The unpack leaves the consumer and the physically copied payload
+in its two slots. The resulting command calls slot $0$ at unit with
+argument list $[1]$.
+\item The call enters a command matching $(G,u,a)$. Its first argument
+slot contains a record with presentation $(\sigma F,\sigma v,b)$, where
+$\sigma$ is the permutation of the unpack expansion.
+\item Each transfer has a nonempty word of changed native matrix
+expansions returned by the bounded scheduler. The last digits are $3$
+and $g+2$, respectively, where $g$ is the grade of $k$.
+\end{enumerate}
+Neither placement requires global well-foundedness of the matrix order.
+\end{theorem}
+\begin{proof}
+Packing writes the supplied record itself into field $1$ of the token.
+More generally, the lookup theorem for a valid token identifies this
+field from its marker and declaration. The marker edge, the edge from
+the marker to the token, and the position of the token before the
+active column satisfy the hypotheses of the bounded unpack search.
+At the resulting placement the transfer retains $k$, copies the
+payload, and transports its tag using the fixed-family lemma. Lemma
+\ref{copy} gives the presentation after transport. The unpack's program
+counter is the displayed forwarding call by definition.
+
+Use the bounded call search on the consumer edge in this same
+intermediate world. Its program counter becomes $B_k(())$ and its
+first slot receives the supplied argument. After that slot come the
+captures of $k$ in their original order. This proves the claims about
+both presentations. The two search certificates give the required
+matrix words. For an active column $c$ in an array of width $w$ and
+height $h$, the route length is bounded by
+$(c+1)^h(\max(w,3c)+1)$, with the parameters evaluated at the start
+of the respective transfer.
+\end{proof}
+
+The theorem also applies if the consumer and payload belong to
+different families. It identifies the program at the passed argument
+even when the consumer ignores that argument. To apply an ordinary
+call at an arbitrary later state one must identify the record at its
+actual target slot. Given a presentation for that record, the
+costed call theorem gives the matching successor command, a bounded
+matrix segment and the preserved state and history invariants at one
+and the same placement.
+
+\section{The lifetime of a comprehension witness}
+Distinguish the logical allocation address from the matrix column.
+Each newly allocated record takes the next logical address; a batch
+of size $m$ uses $m$ consecutive addresses. Copying a record keeps its
+logical address and can change its column. A heap predicate is called
+hereditary here when it is required of every record in a slot and of
+every record reachable through its captures.
+
+\begin{lemma}[Transfer of hereditary assertions]\label{life}
+Let $q\to q'$ be any of the eight actions of the linked address
+machine, and let $a,a'$ be its two next-address counters. Suppose
+every retained record satisfying $P$ satisfies $Q$.
+At an unpack, suppose also that copying a $P$-record by the physical
+name and column maps gives a $Q$-record. Suppose that records with
+addresses in $[a,a')$ satisfy $Q$. Then hereditary $P$ in $q$
+implies hereditary $Q$ in $q'$.
+\end{lemma}
+\begin{proof}
+In an ordinary allocation, the old slots retain their values and the
+new record captures values of old slots. A pack captures its marker
+and payload by the same operation. A fresh marker or external reply
+has no children. This proves the clause for both external reply rules.
+For batch allocation induct on the sequential batch trace. The next
+record may capture an earlier member of the very same batch; apply
+the invariant already established for that member. The capture
+pointers of a called record supply the saved half of its callee's
+environment. An unpack retains its consumer and physically copies
+the private payload. Induction through the payload's captured
+records applies the copy hypothesis at every node. Transporting its
+type leaves the hereditary assertion valid. This exhausts the actions.
+The counter is nondecreasing in all cases. Consequently records
+reachable at any depth from an initially empty environment have
+addresses below the current counter.
+\end{proof}
+
+For a record $z$ let $c(z)$ be the current physical column of its
+first capture, when it has one. The following lookup uses that column
+twice: as a table index and to construct the numerical predicate
+name. It can be used after any number of calls or copies.
+
+\begin{theorem}[Lookup throughout the history]\label{lookup}
+Give the ordinary witness save of Theorem~\ref{origin} allocation
+address $a$. Assume every older record reachable at the time of
+allocation has address below $a$. After any finite history of
+linked actions, let a call target a record $z$ of address $a$.
+Then $c(z)$ exists, the directory at $c(z)$ contains a recipe $s$,
+and
+\[
+            \Prs(s.\mathsf{family},(c(z)+1,0),b_r,z).
+\]
+At the issued argument $p$ the observed next command is the head of
+$b_r$ with the register update $(c(z)+1,0)[p]$. There is a nonempty
+bounded matrix trace to that same command. The history can include
+allocations whose bodies have no known finite program.
+\end{theorem}
+\begin{proof}
+Mark address $a$ with the assertion that there exist $Y,D$ such that
+the record has exactly one capture, of type $\mathsf{marker}(Y,r,D)$,
+and is presented by $((r,D),(Y,0),b_r)$. At birth the capture is the
+marker operand of the producer, and the body correspondence was proved
+in Theorem~\ref{origin}. No older reachable record can carry $a$.
+
+Under copying, the capture type becomes
+$\mathsf{marker}(\sigma Y,r,\sigma D)$. Lemma~\ref{copy} proves the
+corresponding assertion for the body with registers $(\sigma Y,0)$.
+Every subsequent allocation uses a greater address. Apply
+Lemma~\ref{life} at each step to the implication from address equality
+to the marked assertion. When the called address is $a$, validity of
+the captured marker gives $Y=c(z)+1$ in the address world and a
+declaration of $(r,D)$ in the directory at $c(z)$. This supplies the
+actual recipe from the table entry. Apply the body correspondence at
+$p$ and the bounded call search. The Lean statements are
+\texttt{History.lookup} and \texttt{comprehension\_lifetime} in
+\texttt{AddressBirthHistory}.
+\end{proof}
+
+For a saved program whose register need not agree with a marker,
+the same argument gives a weaker representation. Record its recipe,
+registers and program once at birth. At any later occurrence with
+the same address the program still applies after some word of
+adjacent-block transpositions on its recipe and name register. The
+word length is bounded by the number of unpack actions in the
+history, including when later batch allocations capture earlier
+copies. This general statement gives existence of a word. The
+marker equation in Theorem~\ref{lookup} gives a direct lookup
+without searching over words.
+
+\section{Arithmetic calls and the remaining uniformity question}
+For each of the seven elementary arithmetic axioms the finite script
+has two outgoing call forms. The ordinary call uses the unit operand.
+The other sends the predecessor of the current number. For the latter
+form, if a choice supplies $m$ with $\neg(n\ne m+1)$, arithmetic
+forces $m=n-1$. The script also records the target and ordered actual
+slots. Rechecking the seven scripts with equality of the encoded
+operand in the ordinary call clause verifies this assertion at all
+legal arguments, including after a copy. In particular, the numeric
+predecessor is visible in the script independently of the source's
+choice of an inhabitant. The executable head interpreter distinguishes a
+call, an ordinary save with its capture list, and an empty-domain save
+with no captures. Its Boolean test for a nonempty parameter type only
+needs to inspect the tag and, at equality, compare two addresses or two
+numerals. The theorem \texttt{BM4ArithmeticHead.run\_correct} identifies
+the returned head for every matching script. The arithmetic scripts
+leave the target row and allocation grade to the typed command.
+
+For the induction axiom the separate module
+\texttt{BM4InductionInitializer} identifies the initializer at
+$j<n$ with the token continuation at $i=n-1-j$. It captures the
+step procedure and the continuation for $i+1$ and has grade one.
+Its body is the compiler's actual forwarding instruction at $i$.
+The batch lookup theorem gives address $\mathrm{base}+j$ to the
+$j$th initializer. It captures the current step and either the old
+continuation at $j=0$ or the preceding birth address at $j>0$.
+For all twenty propositional axiom constructors the finite program
+is now obtained by structural recursion on the source emitter.
+The proof transports it through slot renaming and address lowering.
+Each call records its tag kind, row, slot, unit operand and ordered
+actual arguments. Each save records its grade and captures.
+The numerical program can be relocated from continuation slot zero
+to the required caller slot.
+
+Universal specialization supplies another family of leaves. A number
+term gives a finite arithmetic expression in the free coordinates;
+a set term designates a single free-variable slot. Modus ponens,
+number and set generalization, simultaneous free substitution and
+strengthening preserve the finite interpretation for the fragment
+generated jointly from all twenty propositional templates and the
+two sorts of specialization leaves. In particular substitution
+rewrites the operand expressions under further binders. The
+recognizer takes an ordinary annotated tree. Whenever it accepts,
+its computed grade and its program agree with the corresponding
+producer in the declaration compiler.
+
+\paragraph{Physical positions.}
+Let $a$ be the active column and $b$ its direct parent on the
+funding row. The closest chain of length $d$ is found by following
+$d$ direct parents. If any chain of that length exists, this walk
+succeeds: after the first parent step, the first $d-1$ marks of
+any witness chain are still ancestors of the new endpoint.
+For a reservation of $n$ slots with offset $o$ the compiler can use
+the physical columns $a+(o+i)(a-b)$, $0\le i<n$, with final
+active column $a+(o+n)(a-b)$. A single traced fork realizes all
+these equations together. In a batch the fresh addresses occur
+in order, starting at the incoming next address, and the reservation
+trace is followed by $n$ zero digits. At a fresh marker instruction
+the numerical plan gives the directory slot, the final active column
+and a sequence of changed matrices to the linked successor.
+
+For the literal comprehension leaf the marker installation and the
+following biconditional save can be composed. The second fork uses
+funding retained by the first. The combined trace identifies the
+handler's allocation address and its captured marker column in the
+actual saved record. For every numeral the saved body yields the
+literal biconditional code at the new name, and the actual next
+instruction uses that same name. The first plan reads the recipe
+floor from the supplied formula and assignment. The initial state
+still supplies the funding chain and the width and fuel conditions. At
+unpack the caller occupies slot zero and the copied payload slot one.
+If $m$ is the marker column, old columns at least $m$ shift by $a-m$,
+while the name permutation swaps two adjacent blocks of this width.
+These equations apply to the whole stored record. The source proofs
+are \texttt{AddressComprehensionEntry}, \texttt{AddressNumberedBatch}
+and \texttt{AddressNumberedUnpack}.
+
+For an arbitrary input derivation
+the unresolved assertion is uniform: construct from its syntax a
+numerical state and prove in PRA that each reachable nonterminal
+state supplies the necessary presentations and permits the scheduled
+step. Theorem~\ref{lookup} now establishes persistence through the
+whole history for the marked witness. It assumes a history of legal
+actions. Uniform production and verification of these actions in
+PRA, and presentations for all other reachable callees, remain
+open.
+
+\begin{thebibliography}{9}
+\bibitem{g} A. P. Goucher, \emph{Bashicu matrix comparison with
+second-order arithmetic}, \href{https://github.com/apgoucher/z2_eq_bm4}{source
+repository}, revision \texttt{fd800ec}, modules
+\texttt{IntrinsicComprehensionLeaf}, \texttt{IntrinsicStoredAllocation}
+and \texttt{IntrinsicStoredTransfers}.
+\bibitem{local} Companion source files \texttt{AddressStoredPrograms},
+\texttt{BM4NumberCallback}, \texttt{BM4ComprehensionCopy} and
+\texttt{BM4RouteBounds}. The first file contains the formal statements
+\texttt{comprehension\_install}, \texttt{copied}, \texttt{pack\_payload},
+\texttt{issued} and \texttt{unpack\_forward}.
+\end{thebibliography}
+\end{document}

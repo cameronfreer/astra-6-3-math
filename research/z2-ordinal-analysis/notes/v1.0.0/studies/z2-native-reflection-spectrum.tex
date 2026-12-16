@@ -1,0 +1,550 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\KB}{KB}
+\DeclareMathOperator{\RFN}{RFN}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\Tr}{\mathsf{Tr}_2}
+\newcommand{\base}{\mathsf U}
+\newcommand{\Nterm}{\mathsf N}
+\setlength{\emergencystretch}{1em}
+\title{Reflection measured by Bashicu expansions}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Fix a nonnegative integer $r$. The statement that no total program
+in the $r$th jump gives infinitely many consecutive changed BM4
+expansions from a seed is equivalent to uniform numerical
+$\Pi^0_{r+3}$ reflection for full second-order arithmetic over
+arithmetical comprehension with the true $\Pi^0_2$ sentences.
+Allowing arbitrary sequences instead gives reflection for proofs
+of well-foundedness of recursive trees. We derive the fixed-height
+direction from the finite certificate calculus in Goucher's source.
+For cofinally many pairs of projective comprehension fragments,
+the stronger fragment proves recursive termination from a
+particular seed and the weaker one cannot, even when both receive
+all true $\Pi^0_2$ sentences. The calculation for finite difference-game tables
+gives a numerical $\Pi^0_3$ sentence separating successive
+determinacy levels even after the lower one receives all true
+$\Pi^0_2$ sentences.
+\end{abstract}
+\maketitle
+
+\section{Termination and path simulations}
+Let $\base=\A+\Tr$, where $\Tr$ consists of the true numerical
+$\Pi^0_2$ sentences. A \emph{family} is a uniformly primitive
+recursive sequence $(L_k)$ of rooted trees on natural numbers.
+Words are coded by finite sequences; for a matrix use the tree of
+digits giving changed expansions, including the empty history.
+Define $\Nterm_r(L)$ to say that no $L_k$ has a path computed
+by a total program with oracle $J_r=0^{(r)}$. Take $J_0$ to be
+the computable empty oracle. This is a single numerical $\Pi^0_{r+3}$
+sentence for fixed $r$. Indeed failure means that for some $k,e$
+every length has a convergent legal prefix. Halting with such
+a prefix is $\Sigma^0_{r+1}$, uniformly in the length.
+In $\A$ the fixed jump and its arithmetic definition agree.
+Write $\Nterm_{\rm all}(L)$ for $\forall k\,\WF(L_k)$.
+
+Use uniform reflection with number parameters. Equivalently, at
+each fixed numerical complexity take proofs of closed instances
+and use the partial truth definition at that complexity. Use
+standard prenex computation normal forms with a fixed primitive
+recursive terminal test, allowing the program index and numerical
+parameters to be coded in the input. This avoids postulating a
+truth set for all arithmetic in the base. For tree reflection
+$\RFN_{\rm tree}(T)$ take the single assertion that every
+$T$-verified tree in the effective family of finite computation
+trees is pathless. One may equivalently use coded primitive
+recursive trees with an evaluation procedure whose totality is
+proved in $\A$. A universal evaluator for definitions by
+primitive recursion is total in $\A$ by induction on the definitions;
+it need not itself be primitive recursive. In both formulations
+a particular tree can alternatively be given by a fixed bounded
+computation checker with numerical parameters.
+
+Two uniformity requirements on a family make the reflection
+calculation possible.
+\begin{enumerate}
+\item For each standard $k$ the theory $T$ proves $\WF(L_k)$.
+\item Given a $T$ proof of well-foundedness of a presented tree
+$S$, a total recursive preparation returns a budget and a program
+mapping each finite $S$-history to a legal $L_k$-history.
+Its outputs on consecutive histories extend properly. It may
+append an initial header. Evaluation and these finite correctness
+conditions are uniformly true $\Pi^0_2$ statements with the source
+proof and finite histories as inputs.
+\end{enumerate}
+Only effective preparation is required in (2). An existential
+bound with no procedure for choosing the finite data does not
+give this uniformity. One can restrict (2) in the numerical result
+to the particular counterexample trees used below.
+
+\begin{theorem}\label{general}
+For a recursively axiomatized extension $T$ of $\A$ and a family
+satisfying (1)--(2), $\base$ proves, for each fixed $r\ge0$,
+\[
+     \Nterm_r(L)\ \longleftrightarrow\ \RFN_{\Pi^0_{r+3}}(T).
+                                                               \tag{1}
+\]
+It also proves $\Nterm_{\rm all}(L)\leftrightarrow\RFN_{\rm tree}(T)$.
+\end{theorem}
+\begin{proof}
+Use proof codes carrying enumeration witnesses for the axioms.
+The sentence saying that every budget has a $T$ proof of its
+tree's well-foundedness is true $\Pi^0_2$ by (1) of the preceding
+list. The base therefore has it, also at nonstandard budgets.
+For each $k$ a fixed proof template converts that proof to one
+of the numerical assertion that $L_k$ has no $J_r$-recursive
+path: given a total index, arithmetic comprehension collects the
+path and contradicts well-foundedness. Numeral substitution and
+the use of the fixed partial truth definition are available in
+$\A$. Uniform reflection yields $\Nterm_r(L)$. For tree reflection
+use the well-foundedness proofs directly.
+
+For the reverse direction consider a numerical theorem with code
+$a$ of complexity $\Pi^0_{r+3}$. Its negation has the form
+$\exists c\,\psi(a,c)$, where $\psi$ is $\Pi^0_{r+2}$.
+Construct a primitive recursive tree $S_a$. Its first coordinate
+chooses $c$. Its subsequent coordinates give numerical Skolem
+witnesses for the existential quantifiers in $\psi$, as functions
+of the preceding universal arguments. At length $l$ check the
+first $l$ universal tuples, deferring tests with missing entries.
+Include the earlier length checks, so failure persists. The fixed
+normal form gives bounded simulation if the terminal predicate
+is presented by a machine. On a path every tuple is tested.
+Arithmetic comprehension proves that a path refutes the sentence.
+
+The converse has an effective bound \emph{inside} $\A$. If
+$\psi(a,c)$, then a $J_r$ program, using $a,c$ as numbers,
+chooses the least first existential witness satisfying the
+remaining $\Pi^0_r$ suffix. Later choices have shorter tests.
+Agreement of the jump test with those fixed arithmetic formulas
+is provable in $\A$. On the authentic earlier choices the searches
+terminate; for any tuple of universal moves reconstruct its earlier
+choices in order. Code irrelevant coordinates by zero. This gives
+a total $J_r$-recursive path. For $r=0$ this is just search for
+numerical witnesses in a true $\forall x\exists y$ sentence.
+
+From a proof of the numerical sentence obtain a proof of $\WF(S_a)$.
+One may search for the latter proof for valid inputs: the fixed
+path implication and the partial truth biconditionals for each
+standard formula guarantee success. Such uniform syntactic
+preparations have true $\Pi^0_2$ totality assertions. Apply
+requirement (2). Proper prefix growth allows a $J_r$ program
+to compute the union of the simulated histories on a $J_r$ path:
+to read position $i$, simulate until the length exceeds $i$.
+Correctness for all input proofs and finite histories holds in
+the base by (2). A false proved numerical sentence would thus
+violate $\Nterm_r(L)$. For an arbitrary actual path in a proved
+tree, arithmetic comprehension relative to that path forms the
+union by the same calculation, giving the reverse tree implication.
+\end{proof}
+
+There is a useful asymmetric version. To prove reflection implies
+termination for a family $L$, it suffices to find a second family
+$(K_k)$ satisfying (1) of the list and a uniform computable
+proper-extension map $L_k\to K_k$ verified on finite inputs by
+true $\Pi^0_2$ assertions. Apply the first half of the theorem
+to $K_k$ and transfer a purported path. No reverse simulation
+of $K_k$ by $L_k$ is needed.
+
+\section{Positive certificates at fixed native height}
+We give the source details for this asymmetric version. The
+generated BM4 order of \cite{bm} uses normalized arrays and the
+digit expansion $A[q]$. Take $L_h$ to be the changed histories
+from $s_h=(0^h,1^h)$. The declaration
+\texttt{Z2BM4.fixedHeightCovers} in \texttt{Equality.lean}
+supplies an embedding
+in a proved arithmetic presentation. An external agreement of
+that presentation with a recursive comparison would alone be
+insufficient for our assertion inside $\base$. We use instead three
+declarations in the \texttt{Z2BM4/Converse} sources of \cite{src}.
+
+\begin{lemma}\label{cert}
+There is a uniformly primitive recursive family $K_h$ of trees of
+finite numerical certificates, with $\Z\vdash\WF(K_h)$ for each
+fixed standard $h$. Native histories from $s_h$ map properly
+by extension into $K_h$, uniformly computably in $h$, by a map
+whose finite correctness and totality are true $\Pi^0_2$.
+\end{lemma}
+\begin{proof}
+A nonempty word in $K_h$ starts with a width $w$ and incidence mask
+$b$. Require that every marked row-$k$ pair below width $w$, for
+$k<h$, has increasing column indices. Each subsequent digit
+supplies $w',b'$ and a certificate for
+$\mathrm{Accepted}(h,w,b,w',b')$ of \texttt{CertificateSyntax.lean}.
+It becomes the new current pair on acceptance. We specify how to
+make checking primitive recursive, including for malformed codes.
+
+The numerical entry predicate in \texttt{DiagramFormula.EntryValue}
+decodes $z$ as a pair $(b,c)$ and reads the remainder of $b$
+modulo $1+(i+1)c$. Put $k=\lfloor\sqrt z\rfloor$ and $v=z-k^2$.
+For $v<k$ the pair is $(v,k)$, and otherwise it is $(k,v-k)$.
+These are bounded operations. The unique value at each index is
+at most $b$, so tests over indices and their possible values are
+bounded. Symbolic addresses use a different injection,
+$(i,j)\mapsto(i+j)^2+i$.
+
+Supply the four outer witnesses $n,p,\mathrm{labels},d$ of
+$\mathrm{Accepted}$. For each existing entry of the proof table
+$p$ at an index $i<n$, supply a rule tag and its numerical
+arguments, including all fields of a reflection request when the
+tag requires one. Test the displayed conclusion against that
+entry. The premises \texttt{Seen} search only earlier lines.
+\texttt{Lower}, \texttt{Upper}, \texttt{Smaller} and
+\texttt{ValidRequest} range over indicated widths and the
+entries of the two numerical tuple codes. A \texttt{Mark} is
+an entry test. The output conditions in \texttt{Conclusion} range
+over the new width, tuple values and $k<h$. These are finite
+loops and arithmetic operations. Extra arguments are supplied
+for the intermediate label in transitivity and the row and
+indices of the copy rules. Reject missing rule arguments or an
+unknown tag. In $\A$ a successfully checked line supplies the
+corresponding disjunct of \texttt{Rule}. The tuple and output checks
+then give the source formula $\mathrm{Accepted}$. Conversely, in
+the standard structure a true $\mathrm{Accepted}$ has a finite
+witness of this form: after choosing its four numbers, choose the
+constructor and its arguments at each of the finitely many
+required lines. This last direction requires no uniform bound on
+the size of a successful certificate.
+
+For internal soundness fix a two-sorted model $M$ of $\Z$ and the
+standard height $h$. The theorem \texttt{CertificateRank.initial}
+supplies one internal well-order $W$, its chart data and an initial
+bound. Every forward first pair has a representation at that bound.
+By the \texttt{transfer} theorem in \texttt{CertificateTraceSound}, from any current
+representation at $d$ and an accepted next pair there is a
+representation of the new pair at a strictly smaller member of
+$W$. This applies to internal widths and certificates. To exclude
+a branch in $M$, use arithmetic comprehension relative to its
+code and the fixed chart. The representation predicate with its
+numerical label tuple and bound is arithmetic in these parameters
+(see \texttt{CertificateRank.Rep} and \texttt{rankGraph}).
+Choose the least coded pair of numerical witnesses at the start
+and at each successor, using a default on unused states.
+Arithmetic recursion gives an internal descent in $W$. This
+contradicts its internal minimum principle. Completeness for the
+two-sorted first-order presentation gives $\Z\vdash\WF(K_h)$
+for this $h$.
+
+Externally, for each actual matrix store its width and the
+canonical mask of strict ancestors in rows below $h$, obtained
+by a finite calculation and numerical tuple coding. It is forward.
+Height does not increase under expansion. The theorem
+\texttt{expansionAcceptedForMasks} in \texttt{StandardCertificateTrace}
+in \texttt{StandardCertificate.lean} gives $\mathrm{Accepted}$ for
+every changed step between these standard masks. Its hypotheses
+concern a valid input, the height bound, a changed digit and the
+two masks' agreement with actual ancestry. They hold at every
+step of a legal history from the seed. Search in numerical order
+for a verified line certificate. On a longer input repeat the
+identical search for each earlier move, so answers extend by
+one digit. The root maps to the initial mask word. On an invalid
+history return a default after finite replay. This is a single
+total recursive program. For each input and each adjacent pair
+of valid inputs, the assertion that halting traces exhibit the
+claimed membership and extension is true $\Pi^0_2$ after universal
+closure. This is the bridge used by the asymmetric version of
+Theorem~\ref{general}.
+\end{proof}
+
+\subsection*{A small-order test for the first arithmetic level}
+For $r=0$ the numerical argument can use exclusively orders of
+the following form. Given $\sigma_a=\forall i\exists j\forall t
+\,D(a,i,j,t)$ with primitive recursive $D$, form $V_a$ with a
+root child for each $i$. At depth $j$ below that child, the next
+digit must be the \emph{least} $t$ for which $D(a,i,j,t)$ is false.
+All prefixes are allowed when legal; testing a supplied digit
+uses bounded search. One may add a second tag of dummy chains
+of all finite lengths. Every nonroot node has at most one child.
+
+Over $\A$ the following are equivalent: $\sigma_a$; absence of a
+recursive path in $V_a$; absence of any path in $V_a$; and
+existence of an isomorphism of $\KB(V_a)$ with $\omega+1$.
+If $\sigma_a$ fails, fix a bad $i$. Ordinary least search computes
+the whole path, without an oracle for selecting $i$. If it holds,
+for every $i$ a witness $j$ bounds its component length. In $\A$
+collect the existing lengths and their finite maxima. Each component
+in Kleene--Brouwer order is a finite chain. Count earlier numerical
+components and positions within the present chain to obtain the
+isomorphism, sending the solitary root to the last point.
+An infinite path would descend in $\KB(V_a)$ and obstruct any such
+isomorphism. Externally, $0'$ suffices for that isomorphism:
+ask at each node whether a child exists and, on a positive answer,
+search for it.
+
+Consequently at $r=0$ in (2) below one may equally take uniform
+soundness just for $T=\Z$ proofs that these particular orders are
+copies of $\omega+1$. Use the fixed proof of the equivalence
+with $\sigma_a$ to convert proofs in both directions by numerical
+substitution. This is a restriction on the \emph{presentation};
+the complexity of computing a response is not bounded by the
+order type $\omega+1$ alone.
+
+\section{The native reflection calculation}
+\begin{theorem}\label{native}
+For each fixed $r\ge0$, over $\base$,
+\[
+\begin{aligned}
+ \forall h\,[s_h\text{ has no }J_r\text{-computable infinite expansion}]
+  &\ \longleftrightarrow\ \RFN_{\Pi^0_{r+3}}(\Z),\\
+ \forall h\,[s_h\text{ has no infinite expansion}]
+  &\ \longleftrightarrow\ \RFN_{\rm tree}(\Z).
+\end{aligned}                                                   \tag{2}
+\]
+Here every expansion in the brackets must change the matrix.
+Quantifying over all generated starting matrices gives the same
+statements: prepend a finite generation path in one direction,
+and take the empty generation certificate in the other.
+\end{theorem}
+\begin{proof}
+The right-to-left implications follow from Lemma~\ref{cert} by the
+asymmetric version of Theorem~\ref{general}. For the other
+implications we explain the effective preparation. Given a proof
+of $\WF(S)$, form the bounded numerical relation for moving from
+a tree node to a one-entry extension. Use a fresh root if
+necessary. A new vertex encodes the child word and an accepting
+register computation for the test of membership and extension
+against the parent word. Check the local transitions of the
+supplied computation by bounded number quantifiers, as in
+\cite[Sections 5--6]{hist}. Both coding of the trace and its
+scanned indices are part of the numerical vertex. Possible
+malformed predecessor codes cause no infinite descent: after
+the first edge every child has a checked underlying word and
+the projections extend one entry at each step. One may instead
+test both endpoints in the supplied computation. An infinite
+descent would therefore produce a branch in $S$. Arithmetic
+comprehension proves the minimum principle of this bounded
+relation from $\WF(S)$ by choosing successive predecessors in
+a hypothetical set without a minimal element.
+
+An annotated $\Z$ Hilbert proof of this particular bounded minimum
+principle can be obtained by recursive search; on valid input a
+proof exists by the preceding interpretation. The proof-budget
+compiler of \cite[Theorem 1.1]{seed} gives a seed height and
+prescribed digits from the annotated proof. It uses the finite
+history theorem of \cite{hist} and Goucher's source simulation.
+A genuine source history supplies the successive vertex codes by
+running the fixed membership and extension check and recording its
+accepting computations. The prescribed digit on each further edge
+produces one changed expansion. Earlier digits are unaffected.
+Choose a common root code for the empty source history, for example
+the empty word with a default incoming transcript; subsequent edge
+checks concern its underlying word. Correctness for finite inputs
+and adjacent histories of the resulting uniform recursive algorithm
+has the true $\Pi^0_2$ form specified above. Applying the second
+half of Theorem~\ref{general} proves (2).
+\end{proof}
+
+For each fixed equivalence the numerical bridge uses a finite
+conjunction of true $\Pi^0_2$ sentences. It asserts existence of
+fixed-height certificate-tree proofs, successful search for a checked
+step on valid native inputs, successful preparation of a bounded
+minimum proof on valid source inputs, and finite correctness and
+termination of the history translations. Standard truth of these
+assertions uses the source theorems and the annotated compiler in
+\cite{seed,hist}. This identifies the external assumptions in (2).
+A derivation of the whole translation in primitive recursive
+arithmetic would require internal proofs of these uniform assertions.
+
+This proof supplies a fixed-height consequence with useful attention
+to the base. For each standard $h$, $\Z+\Tr$ proves absence of
+\emph{arbitrary} infinite changed expansions from $s_h$: use the
+$\Z$ proof of $\WF(K_h)$ and the true numerical bridge from
+Lemma~\ref{cert}. Hence in any model of $\Z+\Tr$ with an internal
+recursive infinite native expansion, every seed certificate from
+which that expansion starts has nonstandard height. The earlier
+argument in \cite{effective} only excluded a standard pair of
+certificate and program. The proof here does not require that
+the uniform search for successful step certificates have a runtime
+bound proved in $\Z$.
+
+\begin{corollary}\label{strict}
+Even over $\Z+\Tr$, the successive native assertions in the first
+line of (2) strictly increase in deductive strength as $r$ increases.
+Their union does not prove uniform absence of arbitrary infinite
+native expansions.
+\end{corollary}
+\begin{proof}
+Increasing the oracle allows every previous program to be simulated.
+Write $R_j=\RFN_{\Pi^0_j}(\Z)$ for $j\ge3$. It is a single
+$\Pi^0_j$ sentence in the fixed normal form: use a universal block
+over proofs and the partial $\Pi^0_j$ truth test. Suppose
+$\Z+\Tr+R_j$ proved $R_{j+1}$. Take a finite conjunction $\pi$
+of the added true $\Pi^0_2$ facts used in the proof.
+A contradiction proof from $\Z+\pi+R_j$ would give a $\Z$ proof
+of $\neg(\pi\land R_j)$, a $\Sigma^0_j$ sentence which can be
+put in $\Pi^0_{j+1}$ form. By $R_{j+1}$ it would be true.
+Consequently the consistent recursively axiomatizable theory
+$\Z+\pi+R_j$ would prove its own consistency, contrary to
+G\"odel's theorem. Apply (2). Uniform absence of paths implies
+every jump restriction in $\base$; if their union proved it then
+some finite level would imply the next.
+\end{proof}
+
+\section{Comprehension fragments, finite games and the three-row question}
+Put $P_n=\Pi^1_n\text{-}\mathsf{CA}_0$ for $n\ge1$.
+Let $E(h)$ say that no total recursive digit sequence produces
+infinitely many consecutive changed expansions from $s_h$.
+
+\begin{theorem}\label{fragmentbarrier}
+There are total recursive strictly increasing sequences of positive
+integers $(a_i)$ and $(b_i)$ such that for every standard $i$
+\[
+  P_{a_i}+\Tr\nvdash E(b_i),
+  \qquad P_{a_{i+1}}+\Tr\vdash E(b_i).
+\]
+More generally, given $n$ one can compute a positive height $h$ at
+which $\base$ proves $E(h)\to\RFN_{\Pi^0_3}(P_n)$. Any larger
+height works as well.
+\end{theorem}
+\begin{proof}
+Make one primitive recursive tree $V(n)$ with a header choosing a
+$P_n$ proof of a closed sentence in the fixed $\Pi^0_3$ normal
+form. Check the proof, including axiom witnesses. Below a valid
+header attach the corresponding least-failure tree of Section~2.
+Use the same fixed primitive recursive terminal test throughout;
+the formula index and its number parameters belong to the header.
+In $\A$, a false proved instance gives a computable path with that
+header: hard-code the proof and the bad first universal argument,
+then run the least searches. Conversely any path refutes its
+header sentence.
+
+For each standard $n$, $\Z$ proves $\WF(V(n))$. Use the coded
+$\beta$-model of $P_n$ from the fragment theorem of \cite[Section
+6]{hist}. Soundness of coded finite proofs in that model, followed
+by arithmetic absoluteness for the fixed normal form, gives
+$\Pi^0_3$ reflection for $P_n$. This argument is formalized in
+$\Z$: satisfaction for the coded structure is available there,
+and its number domain is the ambient one. The path implication
+now gives the required tree proof. Search for such a proof and
+apply the preparation of Theorem~\ref{native}. We obtain one
+height $h$ and a total recursive proper-extension map from $V(n)$
+to the histories from $s_h$. Its finite correctness is available
+in $\base$. A false proved instance would compute an infinite
+expansion there. Prefixing the fixed native path from any higher
+positive seed to this seed gives the same implication above $h$
+\cite[Section 4]{seed}.
+
+If $P_n+\Tr$ proved $E(h)$, some finite true $\Pi^0_2$
+conjunction $\pi$ would suffice for $P_n+\pi$ to prove
+$\RFN_{\Pi^0_3}(P_n)$. A $P_n$ proof of $\neg\pi$ can be put
+in $\Pi^0_3$ form, so $P_n+\pi$ would prove its own consistency.
+On the other hand Lemma~\ref{cert} gives a $\Z$ proof of
+$\WF(K_h)$. Enumerate pairs $(m,D)$ until $m>n$ and $D$ is a
+$P_m$ proof of this sentence. The search terminates because a
+finite $\Z$ proof uses only finitely many comprehension instances,
+each equivalent to one at a sufficiently high projective level.
+Then $P_m+\Tr$ proves $E(h)$ by the computable certificate map.
+Start with $a_0=1$, choose each $b_i$ at least the computed
+threshold for $a_i$ and above the preceding height, and take
+the resulting $m$ for $a_{i+1}$. These searches give both sequences.
+\end{proof}
+
+Thus one explicit numerical test of the native expansion rule
+separates cofinally many comprehension fragments. The indices
+found by proof search supply neither the least separating heights
+nor a separation for each pair of adjacent projective levels.
+
+Let $G_m=\A+m\text{-}\Pi^0_3\text{-}\mathsf{Det}$, $m\ge1$, for
+binary games with real payoff codes. Use the finite table trees
+$B_{m,k}$ of \cite[Sections 2--3]{games}. A history fails when
+no finite strategy-and-arithmetic table passes the $k$ rounds of
+tests. A move appends one numerical row. Write $F_m$ for the tree
+whose first move chooses $k$ and whose subsequent moves stay in
+$B_{m,k}$. The opening digit fixes a budget, so absence of
+$J_r$-recursive paths in $F_m$ is equivalent in $\A$ to
+$\Nterm_r((B_{m,k})_k)$, also for an internally given budget.
+The same convention applies to the section tables for $P_n$ in \cite{section}.
+
+\begin{theorem}
+For $T=G_m$ or $T=P_n$ and its respective table family, (1)
+holds over $\base$, as does the tree reflection equivalence.
+Moreover $G_{m+1}$ proves absence of recursive paths in $F_m$,
+and $G_m+\Tr$ cannot prove that same arithmetic $\Pi^0_3$ sentence.
+\end{theorem}
+\begin{proof}
+The fixed-budget well-foundedness proofs give hypothesis (1)
+of the list. For uniform preparation in (2), use the verified
+order $\KB(S)$ and its table construction. A finite list of
+descending names is recorded with its positive comparison traces.
+The lower-bound proof gives a finite contradictory list of ground
+instances of the universal table clauses and the local conditions
+for such records \cite[Section 3]{games}, \cite[Sections 2--3]{section}.
+At fixed level the clauses used here are effective. Finite ground
+refutations, with the equality instances and a propositional
+certificate included, can be enumerated and checked. Search until
+one is found and take a budget exceeding the depths of its terms
+and the required fixed cutoffs. This is uniform recursive
+preparation, since each valid source proof yields such a list.
+For the simulation take the nonempty successive prefixes of the
+input node in $\KB(S)$, in order of length; on appending one
+digit, append the new prefix with its comparison computation
+as a row. The root list is empty and every extension adds one
+row. Thus the correctness and termination tests on finite inputs
+have the required complexity. Theorem~\ref{general} applies.
+
+For strictness, $P_{m+2}$ proves $\WF(F_m)$ uniformly in the
+budget by the seeded-model argument of \cite[Corollary 3.2]{games}.
+The seeded reflection bounds of Montalb\'an and Shore \cite[Theorem
+1.10]{ms} give a coded $\beta$-model of $P_{m+2}$ in $G_{m+1}$
+(or obtain an inner one from the intermediate $\Delta$ theory).
+With a proposed branch as seed, the fixed $P_{m+2}$ proof
+rules it out. In particular $G_{m+1}$ proves the arithmetic
+assertion. If $G_m+\Tr$ proved it, (1) would give
+$\RFN_{\Pi^0_3}(G_m)$ there. For some true $\Pi^0_2$ conjunction
+$\pi$, $G_m+\pi$ would prove this reflection. Reflecting a
+$G_m$ proof of $\neg\pi$ in $\Pi^0_3$ form would establish
+$\mathrm{Con}(G_m+\pi)$ there, a contradiction.
+\end{proof}
+
+For the particular seed $s_4$, the finite-diagonal theorem of
+\cite{finite} gives $P_2\vdash\WF(d_j)$ for each standard first
+child $d_j=s_4[j]$. Its true $\Pi^0_2$ proof-existence statement
+and the forward reflection argument give in $\base$
+\[
+   \RFN_{\Pi^0_{r+3}}(P_2)\ \longrightarrow\
+       s_4\text{ admits no infinite }J_r\text{-recursive expansion}.
+\]
+If, in addition, a uniform total recursive preparation translated
+every depth-two budget into a one-step responder at $s_4$ with
+uniform finite correctness as above, the opposite implication
+would follow from the table theorem. The budget can be read from
+the first digit of a proposed table path before starting the
+native responder. This yields an arithmetic consequence of a
+putative uniform translation at every jump level. The argument
+establishes only the displayed direction at $s_4$; (2) quantifies
+over all heights. None of these equivalences identifies the exact
+three-row ordinal with $|P_2|$.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A. P. Goucher, answer on the order type of the Bashicu
+matrix system, \href{https://mathoverflow.net/questions/518288/518402}
+{MathOverflow 518402}.
+\bibitem{src} A. P. Goucher, \emph{z2\_eq\_bm4}, revision
+\texttt{fd800ecc}. \href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Converse}{Fixed-height sources}.
+\bibitem{ms} A. Montalb\'an and R. A. Shore, The limits of determinacy
+in second order arithmetic: consistency and complexity strength,
+\emph{Israel J. Math.} 204 (2014), 477--508.
+\href{https://richardashore.github.io/papers/pdf/DetPi3ConRev6.pdf}{Authors' text}.
+\bibitem{hist} \emph{Compiling ordered descent histories into single
+Bashicu matrices}, companion manuscript.
+\bibitem{seed} \emph{Uniform seed selection for proofs in
+second-order arithmetic}, companion manuscript.
+\bibitem{games} \emph{Finite difference games and two ordinal
+invariants of analysis}, companion manuscript.
+\bibitem{section} \emph{Section depth in finite tables and the
+ordinals of projective comprehension}, companion manuscript.
+\bibitem{effective} \emph{Effective comparison of well-founded
+presentations}, companion manuscript.
+\bibitem{finite} \emph{Finite three-row diagonals in the Bashicu
+matrix system and second projective comprehension}, companion manuscript.
+\end{thebibliography}
+\end{document}

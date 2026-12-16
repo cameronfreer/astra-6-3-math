@@ -1,0 +1,1097 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.98in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Pone}{\Pi^1_1\text{-}\mathsf{CA}_0}
+\newcommand{\Ptwo}{\Pi^1_2\text{-}\mathsf{CA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\I}{\mathsf{IND}}
+\newcommand{\wo}{\mathrm{WO}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\htm}{\operatorname{ht}}
+\newcommand{\Ra}{\mathcal R}
+\newcommand{\Ca}{\mathcal C}
+\newcommand{\Ka}{\mathcal K}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\Gr}{\mathrm{Graft}}
+\newcommand{\Pa}{\mathrm{Par}}
+\newcommand{\Wi}{\mathcal W}
+\newcommand{\ac}{\mathbin{*}}
+\title[Relative termination and diagonal cuts]{Relative termination and diagonal cuts\\
+in the Bashicu matrix order}
+\author{}
+\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+Delete the initial zero of a finite matrix and append what remains
+to a rooted matrix. We ask when this operation provably preserves
+termination for every input. Among generated matrices the answer
+for arithmetic comprehension is exactly those with at most one
+row. For $\Pi^1_1$ comprehension the answer is exactly those with at
+most two rows. Both characterizations survive a generalization in
+which every column may carry a weight from an arbitrary well-order.
+A weight can split into any finite list of smaller weights.
+A two-column suffix test, defined at every height, gives intervals
+on which the resulting proofs identify termination with termination
+of a shorter prefix. We separate the assertions for each fixed matrix
+from the uniform assertion and distinguish the roles of comprehension
+and number induction.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+Let $P_0=\A$ and $P_n=\Pi^1_n\text{-}\mathsf{CA}_0$ for $n\ge1$.
+Use set parameters and the set induction axiom. Write $W(A)$ for
+the absence of an infinite sequence of changed BM4 expansions of
+$A$. A word is \emph{ordinary} if it is empty or begins with a zero
+column and every column starting with zero is zero. A rooted word
+is a nonempty ordinary word in which only the first column starts
+with zero. Entries are read starting at row zero. Trailing zero
+rows are immaterial. Put
+\[
+ I=(0),\quad S_j=(0^j)(1^j),\qquad
+ T_h(m)=(1^h)(2^h)\cdots(m^h),\quad D_h(m)=I T_h(m).
+\]
+An exponent inside a column denotes repetition of the entry. A
+generated matrix is a seed $S_j$ or an endpoint of finite expansions
+of a seed. Its height is measured after removing all zero rows at
+the end. Let $B=I B'$ be a nonempty generated matrix. Define
+\[
+ A\odot B= A B',\qquad
+ \Gr(B)\ \equiv\
+ \forall A\ \bigl(A\text{ rooted}\ \land W(A)\ \longrightarrow\
+                                      W(A\odot B)\bigr).
+\]
+The quantifier over $A$ permits arbitrary finite heights and
+arbitrary rooted arrays. Generation of $A$ is unnecessary.
+
+There is a stronger test. Given a linear order $X$, use weights in
+$1+X$, writing $\bot$ for the new least element. A last column of
+weight $\bot$ expands by the original rule, carrying weights along
+when copying. A last column of weight $x>\bot$ is replaced by
+any finite list of copies of that column, each of weight strictly
+below $x$. The list may be empty and its weights need not be equal.
+No entry of a column changes in this replacement. Write $W_X$ for
+termination of this rule. Let $\Pa(B)$ assert that for every
+well-order $X$, every weighted rooted $A$ with $W_X(A)$ and every
+choice of weights on $B'$,
+\[
+                              W_X(A B').
+\]
+This is a well-ordering principle with a single finite parameter
+$B$. A set coding a branch may be arbitrary. The first weight is
+supplied by $A$. Taking all weights bottom gives $\Gr(B)$, and
+then taking $A=I$ gives $W(B)$.
+
+\begin{theorem}\label{main}
+For $i=0,1$ and every fixed nonempty generated matrix $B$,
+\[
+ P_i\vdash\Pa(B)\quad\Longleftrightarrow\quad
+ P_i\vdash\Gr(B)\quad\Longleftrightarrow\quad
+ P_i\vdash W(B)\quad\Longleftrightarrow\quad
+                       \htm(B)\le i+1.
+\]
+The three exclusions for $\htm(B)>i+1$ persist on adjoining
+all true closed $\Sigma^1_1$ sentences to $P_i$.
+\end{theorem}
+
+For example, $B=(00)(11)(22)$ allows the appendage
+$(11)(22)$ after every terminating rooted input with arbitrary
+weights. Moving to the two-column seed $S_3=(000)(111)$ already
+defeats the unweighted assertion in $P_1$.
+
+\begin{theorem}\label{uniform}
+Neither $P_i$ nor its extension by true closed $\Sigma^1_1$ sentences
+proves that every generated $B$ of height at most $i+1$ satisfies
+$\Gr(B)$. But $P_i+\Sigma^1_{i+1}\text{-}\I$ proves the corresponding
+universal assertion with $\Pa$ in place of $\Gr$. In fact the
+positive proof permits every ordinary $B$ of the indicated height
+whose second column, if present, has first entry at most one.
+\end{theorem}
+
+Generation can be expressed by giving a finite expansion certificate.
+A fixed suffix may be attached to inputs of nonstandard width in
+a model of the base theory. There is no bound on the number of
+weight splittings in either assertion.
+
+The proofs use the parent rule, an interval copying calculation,
+the prefix classes of \cite{pairs} and two external ordinal upper
+bounds. We include the positive proofs. The diagonal method of
+\cite{pairs} needs a new clause for repeated weighted heads. The
+transfer to all finite suffixes requires a uniform simulation with
+the same prefix. Section~\ref{cuts} locates the resulting intervals
+in the unweighted order at every height. No proof for three-row
+diagonals in $P_2$ is assumed.
+
+\section{From a diagonal to a prescribed suffix}\label{mask}
+In row zero the parent of a column is the nearest earlier column
+of strictly smaller entry. In row $j>0$ look for the nearest such
+column on the strict ancestor chain in row $j-1$. Let $R_j$ be
+strict ancestry, with the ancestor on the left. These relations
+are nested. For a bottom-weight last column $b$, choose the highest
+row $r$ with a parent and that row's direct parent $a$. If none
+exists, delete $b$. Otherwise keep $[0,a)$ and put $q+1$ copies of
+$[a,b)$ after it. In copy $i=0,\ldots,q$, at row $j<r$ add
+\[
+                     i\bigl(b_j-a_j\bigr)
+\]
+at $a$ and at every $y$ with $aR_j y$. Here $b_j$ denotes the
+entry of the column at position $b$. This is the BM4 convention
+of \cite{hunter,goucher}. A nonempty word always changes. Digit
+zero deletes the last column. At a positive digit the first new
+column at the old last position has a strictly smaller entry in
+row $r$ and identical earlier entries. The weight rule also changes
+every nonempty word to which it applies.
+
+\begin{lemma}[Ancestry under copying]\label{copy}
+In a copy, the internal edges and the incoming edges from $[0,a)$
+are exactly their old counterparts. Between copies $i<l$ one has
+\[
+ x_i R'_j y_l\quad\Longleftrightarrow\quad
+ j<r\ \land\ xR_j b\ \land\ (y=a\text{ or }aR_j y).             \tag{1}
+\]
+The subscripts on $x_i,y_l$ here are copy indices. A weight split
+duplicates the incoming edges of the last vertex, with no edges
+between the new siblings.
+\end{lemma}
+\begin{proof}
+We give the parent calculation for arbitrary rectangles. Include
+a fictitious row $-1$ of immediate predecessor pointers.
+At row $j$ the only change of direct parent beyond translating
+indices within the block is this one. The parent of $a_l$ for
+$l>0$ and $j<r$ is the copy in block $l-1$ of the old row-$j$
+parent of $b$. Otherwise a parent before $a$ or a missing parent
+is retained as such.
+
+Induct up the rows. If the lower chain through $x$ misses $a$,
+there is no crossing in that chain and no shift on it in row $j$.
+When it hits $a$ and $j\le r$, the new scan goes through $a_l$,
+then through copies $l-1,\ldots,0$ of the lower chain from the
+lower parent of $b$ down to $a$, then through the original tail
+strictly before $a$. For $j=0$ read the lower chain as consecutive
+positions. If $j<r$, on a piece ending at $a$ the shifted part is
+the final run of values strictly above $a_j$ together with $a$.
+This follows by scanning for strict record minima. In each
+interposed piece the entire run qualifies since $aR_j b$.
+A scan starting in the shifted part before reaching $a_l$ finds
+its original translated parent by $a_l$. Starting at $a_l$ with
+$l>0$ gives threshold $b_j+(l-1)(b_j-a_j)$ and hence the
+specified parent in the preceding copy. For a scan starting
+outside the shifted part, either a parent is found before that
+part or the starting threshold is at most $a_j$. In the latter
+case all interposed pieces can be skipped. At $j=r$ the
+interposed values preceding $a$ are at least $b_j$, by direct
+parenthood. They cannot alter a search which passed $a_l$.
+For $j>r$ there is no crossing on the lower chain. This proves the
+pointer calculation. Following those pointers yields (1).
+In a weight split equal first entries skip all earlier siblings.
+The original candidate chain therefore applies in every row.
+\end{proof}
+
+\begin{lemma}[Subgraphs]\label{mono}
+Suppose $U,V$ have equal widths and identical weight lists and
+$R_j(U)\subseteq R_j(V)$ in every row. Then
+$W_X(V)\Rightarrow W_X(U)$ over $\A$. More precisely, each step
+of $U$ can be simulated by a nonempty finite sequence of steps
+from $V$ preserving all the inclusions and the equality of weight
+lists at the two endpoints.
+\end{lemma}
+\begin{proof}
+Split weights identically and simulate a deletion by deletion.
+Suppose $U$ copies at $(r,a)$ into the last vertex $b$. The
+required edge exists in $V$. If the current pivot of $V$ is
+$(t,p)$ and differs from $(r,a)$, expand at digit one, then
+delete back to the previous width. The prefix before $b$ is
+unchanged. The last column is now $(b_{<t},p_{\ge t})$.
+If it acquired a nonbottom weight, replace it by one copy of
+weight $\bot$. This reset is essential for iterating the procedure.
+
+In row $t$ the old direct parent is removed from the ancestor
+list into $b$ and the rest of that list survives. Indeed the
+candidates preceding $p$ in the scan had value at least $b_t$,
+and the candidates after $p$ form exactly its own lower chain.
+All rows below $t$ are unchanged at $b$. Thus the requested
+edge is still present. The final column decreases lexicographically
+and every entry is bounded by the old maximum $M$. In $H$ rows
+at most $(M+1)^H$ such corrections suffice. Once the pivot is
+$(r,a)$, use the original digit. Formula (1) is positive in the
+old edges. Its only references to $b$ are in rows strictly below
+$r$, which none of the corrections disturbed.
+
+These bounded scans and list operations are primitive recursive
+relative to the weight order. Concatenating output segments gives
+the claimed translation of an infinite path, since each segment
+has positive length. This proof is the weighted version of the
+pivot procedure in \cite{pivot}.
+\end{proof}
+
+\begin{proposition}[Graft domination]\label{dom}
+For a rooted weighted $A$ and an ordinary $B=IB'$ of height at
+most $h$, suppose $B'$ has length $m$ and if nonempty starts in
+first entry at most one. For identical weights on the two tails,
+\[
+                  W_X(A T_h(m))\ \Longrightarrow\ W_X(AB').
+\]
+\end{proposition}
+\begin{proof}
+A row-zero ancestor chain starting in $B'$ can encounter only the
+initial column of $A$ among columns of $A$. Indeed the first tail
+entry is zero or one. Scanning back to it, a chain must stop
+inside the tail, reach a zero, or pass from a one to the initial
+zero of $A$. All higher chains are subchains. On $A T_h(m)$
+the initial column and the $m$ tail columns are completely
+connected from left to right in every row below $h$.
+All edges internal to $A$ agree, and in rows $j\ge h$ no edge
+of $AB'$ ends in the tail. Apply Lemma~\ref{mono}.
+\end{proof}
+
+The hypothesis on the first tail entry holds for generated
+matrices. For example, the depth calculation in Section~\ref{cuts}
+gives it by counting ancestors of the second column. The hypothesis
+cannot simply be suppressed for raw words. In $A=(0)(1)$ the
+appendage $(2)$ has a new edge from the second column of $A$
+which is absent for the appendage $(1)$.
+
+\section{One row of new vertices}
+For a linear order $Y$, write $\Omega(Y)$ for the order of
+finite weakly decreasing lists in $Y$, compared lexicographically
+with proper prefixes smaller. Arithmetical comprehension proves
+that this takes well-orders to well-orders \cite{simpson}. Thus a
+finite multiset of labels from a well-order decreases when a single
+label is replaced by any finite list of smaller labels. Use the
+sorted list as its code.
+
+\begin{lemma}\label{one}
+For each fixed $m$, $\A$ proves $W_X(A T_1(m))$ from
+$\wo(X)$ and $W_X(A)$ for every rooted $A$ and every weighting
+of the tail. The same assertion for variable $m$ follows in
+$\A+\Sigma^1_1\text{-}\I$.
+\end{lemma}
+\begin{proof}
+Write $A$ followed by a forest of depth at most $m$, listing its
+vertices in preorder, first entries their depths starting at one,
+all other entries zero. Initially take one chain. A last vertex
+of nonbottom weight splits into finitely many siblings of smaller
+weights. At a bottom-weight leaf of depth greater than one the
+pivot is its parent. The move replaces the parent's subtree by
+finitely many copies of that subtree less its final leaf. At
+depth one the pivot is the initial column of $A$. The whole job,
+consisting of $A$ and its forest, is replaced by finitely many
+copies of the job less the last tree, which was a single leaf.
+These statements use the fact that all other first entries of
+$A$ are positive.
+
+Take $Y_0$ empty and $Y_{j+1}$ to consist of pairs of a weight
+and an element of $\Omega(Y_j)$, compared first by weight.
+A tree of remaining height at most $j+1$ gets its root weight
+and the sorted list of the codes of its immediate subtrees.
+Use padding by the remaining height bound, so at fixed depth
+all siblings are in the same order. A forest is coded in
+$\Omega(Y_m)$. Deleting its final leaf strictly lowers its
+code, by induction up the chain of parents. Splitting the
+leaf or duplicating the shortened parent strictly lowers it
+as well. This last assertion follows by the multiset comparison
+at the first list containing the copies, then at each enclosing
+list.
+
+Several jobs may await processing. A job whose forest is empty
+runs the original $A$ with a recorded history. Use the
+Kleene--Brouwer order $K_X(A)$ of the tree of changed weighted
+histories from $A$, with extensions first. It is a well-order
+in $\A$ by $W_X(A)$. For a nonempty forest use its forest code
+in the second summand of
+\[
+                           K_X(A)+\Omega(Y_m).
+\]
+On reaching an empty forest switch to the root of the first
+summand. Remove a job on reaching the empty array. Operations
+within the rightmost ordinary job agree with those on the
+concatenation. For a positive terminal first entry the chain
+inside the job reaches a zero. In a higher row it either has
+a smaller entry already, or a zero threshold prevents any new
+parent. To see the latter assertion precisely, whenever a
+candidate chain extends outside the job, it has gone through
+the all-zero root in the preceding row. That candidate in the
+job suffices for every positive threshold. A terminal zero
+deletes or splits internally. Ordinary words are preserved
+by these operations. Applying $\Omega$ once more to the sum
+therefore ranks the full list of jobs.
+
+For fixed $m$ this uses finitely many applications of the
+well-ordering theorem for $\Omega$. For the uniform assertion
+use the arithmetic family of codes for the $Y_j$ and induction
+on the $\Pi^1_1$ formula $\wo(Y_j)$, with $X$ as parameter.
+Induction for the dual class follows by reversal on a finite
+interval.
+\end{proof}
+
+\section{Two rows of new vertices}
+We work in $P_1$ with a given well-order $X$. Let $\Wi$ be
+the set of ordinary weighted words satisfying $W_X$. Comprehension
+at level $\Pi^1_1$ supplies this set. Child induction over
+$L\in\Wi$ for an arithmetic property with set parameters is
+legitimate. Otherwise recursive selection of a failing child
+would give a path. Likewise we can use induction on $X$ for
+arithmetic properties with these parameters.
+
+Write $\up^j$ for raising first entries by $j$ and leaving
+weights and higher entries fixed. Put $U\ac V=U\,\up V$,
+where $\up=\up^1$. Use right association so a list of factors
+has shifts $0,1,\ldots$. Let $\Ra_b$ consist of words whose
+first column is $(0,b,0,\ldots)$, of any weight, and whose
+other first entries are positive. Call a class $F\subseteq\Ra_b$
+stable if
+\[
+                U\in F,\ L\in\Wi\ \Longrightarrow\ U\ac L\in F.
+\]
+
+\begin{lemma}\label{base}
+Members of $\Wi$ concatenate, and $S_0=\Wi\cap\Ra_0$ is stable.
+\end{lemma}
+\begin{proof}
+Concatenation follows by child induction on the final ordinary
+factor, using the internal scan calculation of Lemma~\ref{one}.
+For $U\ac L$ induct on $L\in\Wi$. If the last first entry of
+$L$ is positive, the lower chain through a zero root of $L$
+still protects the higher scans after translation. More explicitly,
+the relative zero has second entry zero. A positive second
+threshold finds a parent by then and threshold zero has none.
+The row-one chain cannot go beyond this zero if it reaches it.
+Consequently higher scans are unchanged as well. First differences
+within a copy are unchanged. A terminal weight split lifts exactly,
+including at a zero. At an unweighted terminal zero, say
+$L=L_0\,\mathbf{0}$, the parent in row zero is the initial column of
+$U$, with no higher parent. The children are
+$(U\ac L_0)^{q+1}$ under ordinary concatenation. Apply induction
+and the first assertion. The empty case is immediate.
+\end{proof}
+
+For clarity we define the classes used for the finite diagonal.
+Given $S_b\subseteq\Ra_b$, a test of a word $R\in\Ra_c$ for
+$c>b$ asks whether
+\[
+       U_0\,(\up U_1)\cdots(\up^{d-1}U_{d-1})\,(\up^d R)
+                         \in S_b,\qquad d\ge1.                     \tag{2}
+\]
+Use $U_0\in\Ra_b$ and $U_i$ at levels strictly above $b$ for
+$0<i<d$. For $c=b$ use only the identity test. Let $\Ca_b$
+consist of stable classes $F$ of levels $c\ge b$, with
+$F=S_b$ at equality, and otherwise such that every word of
+the indicated shape outside $F$ fails some test valid on all of
+$F$. Being such a class is arithmetic in $F,S_b,\Wi$.
+
+\begin{definition}\label{defaction}
+For $F\in\Ca_b$ put
+\[
+ \begin{split}
+ D_{b+1}(F)&=\{R\in\Ra_{b+1}:\ \forall U\in F\ (U\ac R\in F)\},\\
+ S_{b+1}&=\{R\in\Ra_{b+1}:\ \forall F\in\Ca_b\ (R\in D_{b+1}(F))\}.
+ \end{split}
+\]
+The fixed shape of a class is included in its code. Forming
+$S_{b+1}$ is one instance of $\Pi^1_1$ comprehension relative to
+the available sets.
+\end{definition}
+
+\begin{lemma}\label{action}
+In every constructed list through $S_{b+1}$ one has
+$S_{b+1}\in\Ca_b$ and $\Ca_{b+1}\subseteq\Ca_b$.
+All members of these families have tests down to $\Wi$.
+\end{lemma}
+\begin{proof}
+Substitution into a final slot concatenates the prefix lists
+and adds the shifts. Thus once $S_{b+1}\in\Ca_b$ is known,
+a failed test into $S_{b+1}$ can be followed by a failed test
+into $S_b$, with both valid on the desired class. Every added
+head is strictly above $b$. This gives the inclusion. Repeating
+the operation gives tests down to $\Wi$, meaning that every
+failure is witnessed by a failed such test valid on all members.
+Tests may include the identity.
+
+Suppose the construction has reached $S_b$. We justify stability
+of $D_{b+1}(F)$ for $F\in\Ca_b$. Given $R$ there, induct on
+$L\in\Wi$ to prove $R\ac L\in D_{b+1}(F)$. For $U\in F$
+complete any test of $U\ac(R\ac L)$ down to $\Wi$.
+The last two blocks are $\up^k R,\up^{k+1}L$ for some $k\ge1$.
+Positive terminal entries of $L$ lift as in Lemma~\ref{base},
+and a weight split simply replaces $L$ by a child, also at a
+zero. When $L=L_0\,\mathbf{0}$ ends in a bottom-weight zero, the
+pivot parent is the head of the displayed $R$. The ground
+children are the tests with $q+1$ successive applications of
+$R\ac L_0$ to $U$. These pass by the induction hypothesis.
+For empty $L$ use $R\in D_{b+1}(F)$. Since the completed tests
+detect every failure, this proves stability. Here the induction
+assertion is arithmetic, with $F,\Wi$ and the word $R$ fixed.
+
+Intersection gives stability of $S_{b+1}$. A failure at level
+$b+1$ supplies $F,U$ with $U\ac R\notin F$. Choose a separating
+test of $F$ into $S_b$ and append $U$ to its prefix. When
+$F=S_b$ use just $U$. This is a test into $S_b$ valid on all of
+$S_{b+1}$ and failing on $R$. The preceding composition argument
+completes the induction.
+\end{proof}
+
+\begin{lemma}[Weighted heads]\label{head}
+Every $S_b$ in the list contains the singleton $H_b(x)$
+consisting of the column $(0,b,0,\ldots)$ with any weight
+$x\in 1+X$.
+\end{lemma}
+\begin{proof}
+For $b=0$ use induction on weights. The bottom head deletes
+and the other heads have children which are concatenations of
+smaller heads. Use Lemma~\ref{base}.
+
+First take $H_{b+1}(\bot)$. Given $F\in\Ca_b$, $U\in F$,
+consider a test valid on $F$ in $S_b$, including the identity
+when appropriate. Its output on $U$ is
+$Q=C\,(\up^{d-1}U)\in S_b$ with $d\ge1$ blocks. Appending
+the head under test gives $Q\,(d,b+1,0,\ldots)$.
+After any further completion to $\Wi$, the row-zero chain
+from this last column passes in reverse order through the $d$
+heads of $Q$. Their tails always have strictly larger first
+entries than their own heads. The first head of $Q$ is the
+nearest second entry below $b+1$, since all intervening head
+levels are strictly above $b$. There is no higher parent.
+Every column of $Q$ lies over that initial head in row zero.
+Thus the ground children are the completed tests of
+\[
+                  Y_1=Q,\qquad Y_{i+1}=Q\,\up^dY_i
+\]
+at $i=q+1$. If $Y_i\in S_b$, then $U\ac Y_i\in F$, by stability
+when $b=0$ and otherwise by $F\in\Ca_{b-1}$ and
+Definition~\ref{defaction}. Testing this gives $Y_{i+1}\in S_b$.
+All the ground children pass. This proves the bottom case.
+
+For a positive weight $x$ use induction on $1+X$ with $S_{b+1}$
+already formed. A split into weights $x_1,\ldots,x_j<x$ has
+ground child the test on the result of successively applying
+$H_{b+1}(x_1),\ldots,H_{b+1}(x_j)$ to $U$ in $F$. These
+applications have the same first offset, exactly as required
+by the split rule. They succeed by induction and the defining
+action, including the unchanged $U$ for $j=0$. This verifies
+all ground tests and proves the claim.
+\end{proof}
+
+\begin{proposition}\label{pair}
+For each fixed $m$, $P_1$ proves $W_X(A T_2(m))$ from
+$\wo(X)$ and $W_X(A)$ for all rooted $A$ and all tail weights.
+For variable $m$ the implication holds in
+$P_1+\Sigma^1_2\text{-}\I$.
+\end{proposition}
+\begin{proof}
+The word is the right-associated product of $A$ and the
+heads $H_1(x_1),\ldots,H_m(x_m)$. At stage $b$ use $S_b$
+itself in $\Ca_b$. The product belongs to $S_0$ by successive
+applications, starting on the right. This uses only the
+finite list through $m$.
+
+For the uniform version, existence of such a list with its
+certificates is $\Sigma^1_2$ relative to $\Wi,X$. Indeed, require
+all positive entries to pass the universal class test. At negative
+entries of the specified shape supply the failing classes and
+the witnessing words in a single array. The remaining check is
+$\Pi^1_1$. The witnesses can be collected in $P_1$. For each
+arithmetical witness condition on a real use a tree projection
+relative to the given parameters. Mark the nodes with well-founded
+subtree by $\Pi^1_1$ comprehension and choose the least unmarked
+successor whenever one is needed. This produces the witnesses
+simultaneously. A correct list can be extended by one instance
+of comprehension and this collection. Induct on certified existence.
+
+For a supplied list, stability of its entries and the assertions
+that they have separating tests at the preceding level are
+arithmetic in that list. The inclusion step of Lemma~\ref{action}
+for an arbitrary given family requires only these earlier
+assertions. Composing finitely many tests uses numerical choices.
+The assertion of head membership at all weights is also arithmetic
+in the list. Thus the remaining inductions work uniformly on a
+supplied list.
+\end{proof}
+
+\section{The upper bounds and the separation}
+For a sound theory $T$ extending $\A$ use the ordinary
+$\Pi^1_1$ ordinal $|T|$, the supremum of the types of
+primitive recursively presented well-orders provably well-ordered
+in $T$. Let $T^+$ adjoin the true closed $\Sigma^1_1$ sentences.
+We use Kreisel's invariance theorem in the form
+$|T^+|=|T|$ \cite{walsh}. A single proof needs only a finite
+conjunction of these additional sentences.
+
+We take as external inputs the generated BM4 order comparison
+\cite{hunter,goucher} and
+\[
+               |P_0|\le \rho(S_2),\qquad
+               |P_1|\le \rho(S_3),                               \tag{3}
+\]
+where $\rho$ is position in that order, starting at zero.
+The first is the classical $\varepsilon_0$ calculation
+\cite{simpson,hunter}. For the second the indexed upper bound at
+$n=1$ in \cite{hzy} suffices. Every primitive recursive order
+on the numbers has an arithmetic comparison formula whose
+minimum principle follows from its well-ordering in $\A$.
+For a primitive recursive subdomain, place unused numbers at
+the end in natural order. Thus the upper bound in the arithmetic
+formula convention applies in the required direction. We have
+no need of a converse transfer for this step.
+
+The order is lexicographic on generated words, proper prefixes
+first, and agrees with strict reachability by changed expansions.
+Every expansion weakly lowers height, and the children of $S_{h+1}$
+are precisely $D_h(m)$, $m\ge0$. Consequently
+\[
+              B<S_{h+1}\quad\Longleftrightarrow\quad\htm(B)\le h
+                                                               \tag{4}
+\]
+on the generated domain. Indeed, a word of that height cannot
+expand to $S_{h+1}$, and totality decides the other direction.
+The tree of changed digit histories from $B$ has root rank
+$\rho(B)$, by induction in the generated order. Every strict
+predecessor lies at or below some immediate child.
+
+\begin{lemma}\label{sharp}
+For each fixed generated $B$,
+\[
+                T^+\vdash W(B)\quad\Longleftrightarrow\quad
+                       \rho(B)<|T|.
+\]
+\end{lemma}
+\begin{proof}
+If $W(B)$ is proved, the primitive recursive Kleene--Brouwer
+order of the history tree is provably well-ordered by arithmetic
+comprehension. Its root is a last element whose position bounds
+the root rank from above. Its type strictly exceeds $\rho(B)$.
+Use invariance. Conversely, choose a $T$-provable well-order
+of greater type. The existence of a map of the history tree
+strictly decreasing on edges into this order is a true closed
+$\Sigma^1_1$ assertion. It suffices in $T^+$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{uniform}]
+The two positive implications are Proposition~\ref{dom} with
+Lemma~\ref{one} or Proposition~\ref{pair}. The height exclusion
+follows from (3), (4) and Lemma~\ref{sharp}, since even the
+unweighted assertion at $I$ implies $W(B)$. A proof of the
+uniform graft assertion would give $\forall m\, W(D_{i+1}(m))$
+by the explicit one-step generation certificates from $S_{i+2}$.
+Over $\A$ this is equivalent to $W(S_{i+2})$, by adding or
+removing the first step of a path. The exclusion applies at
+that endpoint as well.
+\end{proof}
+
+\begin{corollary}\label{ord}
+For $i=0,1$ the positions of the suffixes for which
+$P_i\vdash\Pa(B)$ are cofinal below $|P_i|=\rho(S_{i+2})$.
+For every fixed $m$ the same positive result holds simultaneously
+for all permitted suffixes of length at most $m$.
+\end{corollary}
+\begin{proof}
+Use $D_{i+1}(m)$ for cofinality. Their pathlessness gives the
+reverse inequalities to (3) by the history tree argument.
+For a fixed width bound use the finite list of diagonal proofs
+and Proposition~\ref{dom}.
+\end{proof}
+
+There is also a uniform ordinal invariant for the weighted
+version. Fix any $X$ provably well-ordered in $P_i$, with
+primitive recursive presentation. Form the recursive tree
+$L_{i,X}$ branching first on a width $m$ and a list of weights
+in $1+X$ for all $m+1$ columns of $D_{i+1}(m)$, followed by
+arbitrary legal weighted histories. The first weight is allowed
+to be nonbottom.
+
+\begin{theorem}\label{rankX}
+The root rank of $L_{i,X}$ is exactly $|P_i|$. The same rank
+is obtained if the first choice ranges over all weighted
+nonempty ordinary words of height at most $i+1$ with the
+first-tail restriction of Proposition~\ref{dom}.
+\end{theorem}
+\begin{proof}
+The all-bottom diagonals give the lower bound. For the other
+direction fix one standard first choice. In $P_i$ the weighted
+singleton zero terminates by induction in $1+X$ in $P_1$,
+or by the sorted-list order $\Omega(1+X)$ already in $P_0$.
+The positive proofs give termination at the chosen start,
+including when it is an arbitrary permitted raw word.
+Its Kleene--Brouwer order is provably well-ordered, so the
+child rank plus one is bounded by $|P_i|$. Take the supremum
+over the first choices. This is a tree-rank equality. No equality
+between the rank and the Kleene--Brouwer order type of the
+entire tree is required.
+\end{proof}
+
+\section{The diagonal cuts at arbitrary height}\label{cuts}
+Fix $h\ge1$. Pad by zero rows whenever necessary and set
+\[
+ c_h=(1^h,0),\qquad d_h=(2^h,1),\qquad J_h=c_h d_h.
+\]
+For example $J_2=(110)(221)$. Let $\Ka_h$ consist of the
+nonempty generated words $A$ for which every nonempty suffix
+starting \emph{after} the initial column is lexicographically
+at least $J_h$. The unit $I$ passes vacuously. Define
+$f_h(A)$ by cutting immediately before the first failing suffix,
+or keeping the entire word if none fails. This uses just
+comparisons of adjacent columns and the test at the end.
+
+\begin{theorem}\label{cutsT}
+The positions of $\Ka_h$ are closed under suprema below the
+order type and unbounded there. The greatest member at most $A$
+is $f_h(A)$. The next member above $P\in\Ka_h$ is
+\[
+      N_h(P)=
+      \begin{cases}
+       S_{h+1}, & P=I,\\
+       P J_h, & P\ne I .
+      \end{cases}                                                \tag{5}
+\]
+In particular every word on the right is generated. The
+strict interval from $P$ to $N_h(P)$ has cofinal sequence
+$P T_h(m)$, $m\ge1$, and
+\[
+       \rho(N_h(P))=\sup_{m\ge1}\rho(P T_h(m)).
+                                                                    \tag{6}
+\]
+For nonempty generated $A$ one also has
+\[
+ A\in\Ka_h
+ \quad\Longleftrightarrow\quad
+ \text{every nonempty suffix after the initial column is
+ at least $T_h(m)$ for every $m\ge1$}.                            \tag{7}
+\]
+\end{theorem}
+
+We first give two details about the generated domain.
+The entry of a column in row $j$ equals the number of its
+strict row-$j$ ancestors. This holds in a seed. In the setting
+of (1), a column shifted in row $j$ acquires from each earlier
+block precisely the row-$j$ ancestors of $b$ in $[a,b)$.
+Their number is $b_j-a_j$, since $aR_j b$. All other ancestor
+counts are unchanged. Induction gives the formula. Thus a
+column starting with zero is zero and a column starting with one
+is a string of ones followed by zeros. More generally, for
+consecutive columns $x,y$ one has $y_0\le x_0+1$ and
+\[
+    y_0=x_0+1,\ldots,y_{j-1}=x_{j-1}+1
+          \quad\Longrightarrow\quad y_j\le x_j+1.              \tag{8}
+\]
+Indeed consecutive strict increases through the preceding
+rows make $x$ the first candidate in row $j$. For possibly
+equal or decreasing entries the ancestor count cannot give
+a larger value. Also the initial column remains zero.
+
+Every passing word other than $I$ starts with $S_{h+1}$
+or has a larger second column. In fact its second column starts
+with one. If it equalled $c_h$, the next one would have to
+be at least $d_h$. By (8) that would force height at least
+$h+1$ in a word strictly below $S_{h+1}$, contrary to (4).
+
+\begin{lemma}\label{child}
+If $A\in\Ka_h$ differs from $I$ and $S_{h+1}$, then either
+$A=QJ_h$ for $Q\in\Ka_h$, or every positive-digit child of
+$A$ belongs to $\Ka_h$.
+\end{lemma}
+\begin{proof}
+If a comparison ends in a full match at the last column,
+truncate the matched pair. No previous successful test can
+need its first column as a second column, since $c_h<d_h$.
+This gives $Q$ in the first case. Otherwise write $b$ for
+the last column. Its first entry is positive.
+
+An old comparison from the penultimate column can still need
+$b$ only if that column is $c_h$ and $b>d_h$. By (8) the
+first $h$ entries of $b$ are two and the next entry is one.
+Any excess is in later rows. Thus the pivot is above row $h$
+and the first replacement column still dominates $d_h$.
+
+Consider new suffixes. At a row-zero pivot the copied block
+cannot start at the initial zero. That would give $b_0=1$,
+and $b$ would have no positive second entry, violating the
+test. Any occurrence of $c_h$ in the block already has its
+required next column there, except possibly at its end.
+The latter possibility was just ruled out for this pivot.
+At a positive pivot $r$, every interior first entry of the
+block exceeds its starting first entry. Indeed the pivot
+parent is a row-zero ancestor of $b$, hence of every
+intervening column. The first entry at the start of each
+extra copy is at least $b_0$. A new test can therefore matter
+only when $b_0=1$, at the first extra copy. In that case
+$b>c_h$, its parent is the initial zero at each eligible
+row, and $r\ge h$. The first new column is $(1^r)$.
+In case of equality $r=h$, the next column is the translated
+old second column. It becomes at least $d_h$, since the old
+second column dominates $(1^{h+1})$ and receives all $h$
+increments. It is inside the block unless the word was
+$S_{h+1}$, the excluded exception. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cutsT}]
+Sufficiently high seeds pass. For fixed $P$ take the least
+passing word $A>P$. Children at positive digits are cofinal
+below any word with a pivot. In fact they strictly increase
+by prefix deletion and every strict predecessor is reached
+through a child. Thus Lemma~\ref{child} forces the exceptional
+seed or $A=QJ_h$. In the latter case $Q<P$ would imply
+$QJ_h\le P$, by the first difference or the suffix test on
+$P$ when $Q$ is its prefix. Minimality excludes $Q>P$.
+The observation preceding Lemma~\ref{child} settles the unit.
+
+At a first failure the starting column is at most $c_h$.
+It cannot be required for an earlier success. The truncation
+$P$ passes, and $A<N_h(P)$ if there was a failure. This gives
+the floor formula and closure under nonempty suprema within
+the generated order. At the exceptional seed the digit $q$
+child is $D_h(q)$. Otherwise the last column of $P J_h$
+has its row-$h$ parent immediately to the left, and the
+digit $q$ child is exactly $P T_h(q+1)$. This proves (6).
+Each $J_h$ exceeds each $T_h(m)$. Conversely if there is a
+first failing suffix, the word is strictly below $N_h(P)$.
+It is then strictly below some $P T_h(m)$ by cofinality, so
+that suffix fails the indicated finite test. This proves (7).
+\end{proof}
+
+The exception at $I$ matters. For instance $(000)(110)(221)$
+has three rows but precedes $S_3$ lexicographically. It is
+not generated. Its expansion rule on raw arrays still makes
+sense. The generated successor of $S_3$ in $\Ka_2$ is
+$S_3 J_2=(000)(111)(110)(221)$. Its first three children are
+\[
+ (000)(111)(110),\quad
+ (000)(111)(110)(220),\quad
+ (000)(111)(110)(220)(330).
+\]
+
+\section{Transport inside an interval}
+Write $\mathrm{All}(B)$ for the assertion that for every well-order
+$X$, every weighting of $B$ gives a terminating word. Define a
+relative graft statement
+\[
+ \mathrm{AllGr}(B):\quad
+ \forall A\ \bigl(A\ \text{rooted}\ \land \mathrm{All}(A)
+                         \ \longrightarrow\ \mathrm{All}(A\odot B)\bigr).
+\]
+This differs from $\Pa(B)$, where just one weighting of $A$ needs
+to be known terminating.
+
+\begin{lemma}\label{transport}
+If a given nonempty generated $C$ is reached from $B$, then over
+$\A$ the implication from $B$ to $C$ holds for each of
+$W,\Gr,\mathrm{All},\mathrm{AllGr}$.
+\end{lemma}
+\begin{proof}
+A useful extension of Lemma~\ref{mono} allows an increasing
+injection of positions preserving the indicated edges, with
+larger or equal weights at their images. Erase any trailing extra
+vertices before acting, using an empty split when necessary.
+For a split, the desired weights are all below the current one.
+For a bottom move first reduce the image weight to bottom by
+a single-copy split if necessary. With an arbitrary pivot simulate
+at the image of the pivot parent. In the retained prefix keep
+the injection, and in each copy use the old injection with that
+same copy index. Equation (1) gives the required edges even
+when the image block has extra positions. In particular the
+first vertex of a copied block maps to the first vertex of the
+image block. The correction procedure takes place after the
+trailing erasures. Each source step still gives a nonempty
+segment.
+
+For a graft onto $A$, identify the old zero of $B$ with the
+initial zero of $A$. The ancestry relations of $A\odot B$ are
+exactly the union of the two sets of relations with that
+identification. This follows by the chain argument of
+Proposition~\ref{dom}. Simulate the indicated path in $B$,
+keeping all original vertices of $A$ in the injection. The
+active position never has to be the initial zero since the
+path ends nonempty. When a pivot at the initial zero copies
+some or all of $A$, keep the original $A$ and omit its
+noninitial vertices from the extra copies in the injection.
+All required edges of $A$ survive, and (1) supplies the edges
+of the changing suffix. The next source array again satisfies
+the first-tail restriction by the depth formula. The final
+subgraph simulation proves the assertion for $\Gr$.
+
+For the two assertions quantifying over all weightings, take
+a proposed final weighting and give every initial column its
+largest weight. When an unweighted path calls for a pivot
+at a last column of positive weight, lower that one column
+to bottom just before expanding. It is discarded. Freshly
+copied vertices still have the largest weight, since they are
+copied from strictly earlier columns. The preliminary corrections
+of Lemma~\ref{mono} likewise only require bottom at the active
+position. At the end use the extended simulation with the desired
+smaller weights. The proof for $W$ is immediate by prefixing
+the given path.
+\end{proof}
+
+\begin{theorem}\label{floor}
+Let $h=1,2$. For every fixed nonempty generated $A$ put
+$P=f_h(A)$. For any $F$ among
+$W,\Gr,\mathrm{All},\mathrm{AllGr}$,
+\[
+                        P_{h-1}\vdash F(A)\longleftrightarrow F(P).
+\]
+For the single weighting hypothesis in $\Pa$ we claim only
+the relative diagonal result of Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+There is a fixed path from $A$ to $P$ by deletions and from
+some $P T_h(m)$ to $A$ by (6) and comparison. The first
+and last implications use Lemma~\ref{transport}.
+For the intermediate step apply the relevant fixed-width
+theorem to $P$ or to $Q\odot P$ for an arbitrary rooted
+input $Q$. Both words are rooted since $P$ passes. For
+$\mathrm{All}$ and $\mathrm{AllGr}$ restrict the given
+weighting to the prefix, then use $\Pa(D_h(m))$ on that
+one weighting.
+\end{proof}
+
+The argument is for each standard instance. It uses only
+the indicated finite paths inside the theory. In particular it
+does not use a uniform reflection principle for $P_{h-1}$.
+For any sound $T$ extending $P_{h-1}$, the first generated
+nonempty matrix at which one of these four properties fails
+to be provable, if there is one, belongs to $\Ka_h$. The
+same holds for the matrix at position $|T|$ whenever that
+position exists, by applying the result to $W$ in $T^+$
+and using Lemma~\ref{sharp}.
+
+\section{A third column and fixed points}\label{derivative}
+For $h\ge2$ let $g_h$ enumerate the positions of
+$\Ka_h\setminus\{I\}$ in increasing order, starting at index zero.
+It is a normal function on its ordinal domain. In particular
+$g_h(0)=\rho(S_{h+1})$. Use
+\[
+        u=(2,1,0,\ldots),\qquad V_h=J_h u
+\]
+and let $\mathcal F_h$ be the class defined by requiring all
+nonempty suffixes after the initial column to be at least $V_h$.
+We use a derivative calculation in the spirit of \cite{thresholds}.
+Here the underlying class comes from all finite diagonals at a
+given height. The exceptional first successor has to be treated
+separately.
+
+\begin{theorem}\label{deriv}
+For $h\ge2$ the positions of $\mathcal F_h$ are exactly $1$,
+$\rho(S_{h+1})$ and the fixed points of $g_h$. In particular
+for $P\in\mathcal F_h\setminus\{I\}$,
+\[
+              \rho(P V_h)=\min\{\xi>\rho(P):g_h(\xi)=\xi\}.
+\]
+\end{theorem}
+
+\begin{proof}
+We first check generation and adjacency. The proof of
+Lemma~\ref{child} works for $V_h$ with $q\ge2$, subject to the
+following additional checks. If an old comparison matched $c_h$
+and the old last column strictly exceeded $d_h$, a replacement
+equal to $d_h$ is followed by first entry greater than two, either
+inside that copy or at the next copy. If an old comparison has
+matched $J_h$ and the last column $b>u$, a positive pivot keeps
+the first entry. At first entry two, a pivot above row one keeps
+the second entry as well, and a row-one pivot has parent $c_h$
+with second entry one. Indeed the row-zero chain skips $d_h$
+and visits $c_h$ next. At a row-zero pivot the last first
+entry must be three by (8) and the parent is $d_h$.
+All replacements in this case are at least $u$.
+
+For a new $c_h$ from the initial zero in a positive pivot,
+suppose the next column is exactly $d_h$. The third column,
+if from within the same block, starts at least at two.
+If it starts at two it was formerly a column beginning with
+one. Its old second entry was positive by the suffix condition,
+and its row-one parent was the root. It receives the second
+increment. If the third column begins the next copy it starts
+with $(2,2)$ since $h\ge2$. The exceptional seed was already
+set aside. In a row-zero copy a possible comparison needing
+the final column in third place was handled above. Its parent
+there is $d_h$, so the copied block does not introduce a
+truncated occurrence of $J_h$. In all other row-zero cases
+the prefix already passes. Finally if the last three columns
+match exactly, truncating before them preserves earlier tests
+since neither the second nor the third threshold can be met
+by $c_h$. This proves the required child assertion. The
+least-successor and floor arguments of Theorem~\ref{cutsT}
+now show that $\mathcal F_h$ is closed and unbounded with
+successor $S_{h+1}$ at $I$ and $P V_h$ elsewhere.
+
+Every nonunit member of $\Ka_h$ has epsilon position. Here are
+details of the elementary calculation. The weaker test requiring
+every suffix after the initial column to start at least at
+$(1,1)$ has successor given by appending $(1,1)$. For this
+test the only exact match at the end is the one-column appendage.
+Otherwise a positive pivot at first entry one replaces a strictly
+higher column by one still starting at least at $(1,1)$.
+A row-zero copy starts strictly after the initial zero. This
+proves the child assertion and the same least-successor argument
+applies, including at $I$. For rooted $C$ and ordinary $B$ of
+well-founded ranks, concatenation of ordinary words adds ranks and
+\[
+                       \rho(C\,\up B)=\rho(C)\omega^{\rho(B)}.
+\]
+The first assertion follows by induction on the right factor.
+For the second use the child calculation of Lemma~\ref{base}
+with bottom weights. At a final zero take the supremum of the
+finite repetitions, and at a positive last first entry use
+continuity on the child ranks. Thus the children at the appended
+$(1,1)$ iterate $x\mapsto \rho(C)\omega^x$ from zero. Their
+supremum is the least epsilon number greater than $\rho(C)$.
+Indeed the limit $\delta$ satisfies $\delta\ge\omega^\delta$,
+and every larger-than-$\rho(C)$ epsilon number bounds the
+iteration. Closure at limits gives the assertion for all nonunit
+words passing the weaker test.
+
+Write $g=g_h$. For $P\in\Ka_h\setminus\{I\}$ with
+$a=\rho(P)=g(\kappa)$ and any ordinary $B$ for which the
+left side is generated, we have
+\[
+             \rho(P J_h\,\up^2 B)=g(\kappa+\omega^{\rho(B)}).      \tag{9}
+\]
+A path in $B$ lifts by the same digits at positive terminal
+first entries and by deletion at a terminal zero. Thus $B$
+is well-founded here. Induct simultaneously for all eligible
+prefixes. For empty $B$ use (5). A positive last first entry
+lifts the children, so use continuity. At $B=B_0\,\mathbf 0$
+the pivot parent is $c_h$ in $J_h$. The children are
+$P(J_h\,\up^2 B_0)^{q+1}$. At each repetition the completed
+prefix belongs to $\Ka_h$ since the translated tail starts
+every column at two or higher. Apply the induction hypothesis
+successively, adding $\omega^{\rho(B_0)}$ to the index per
+block, and take the supremum. All indices used at limits lie
+in the domain since the corresponding values have a supremum
+at the generated position on the left and the range is closed.
+
+Now take $P\in\mathcal F_h\setminus\{I\}$. At the final
+column of $P V_h$ the pivot is row one at the initial zero.
+Its children are $Y_{q+1}$, where
+\[
+               Y_0=\varnothing,\qquad Y_{n+1}=P J_h\,\up^2Y_n .
+\]
+Thus their ranks iterate $x\mapsto g(\kappa+\omega^x)$ from
+zero. For $b=\rho(P V_h)$, continuity gives
+$b=g(\kappa+\omega^b)\ge g(b)\ge b$. Conversely any fixed
+point $\xi>a$ is an epsilon number and $\kappa<\xi$, so
+$\kappa+\omega^\xi=\xi$. It bounds the iteration, proving
+minimality. No fixed point is at or below $g(0)>0$.
+Closure at increasing limits now gives the asserted class.
+\end{proof}
+
+\section{Consequences for the fragments}
+Let $Q=P_1+\Sigma^1_2\text{-}\I$. We first record a general
+implication, with $h$ fixed and $h\ge2$.
+
+\begin{proposition}\label{uniformder}
+Suppose $T\supseteq P_1$ proves, for all rooted $P$,
+\[
+             W(P)\ \longrightarrow\ \forall m\,W(P T_h(m)).
+                                                                  \tag{10}
+\]
+Then $T$ proves $W(P)\longleftrightarrow W(P V_h)$ for
+all rooted $P$. If $\rho(S_{h+1})<|T|$ and $|T|$ is represented
+in the generated order, that position is a limit of fixed points
+of $g_h$. Its word has every nonempty suffix after the initial
+column strictly above $V_h$.
+\end{proposition}
+\begin{proof}
+By the child formula for $P J_h$, valid also for raw rooted $P$,
+(10) gives $W(P J_h)$. In $T$ take the unweighted set $\Wi$.
+Induct on $B\in\Wi$ simultaneously for all rooted $P\in\Wi$
+to obtain $P J_h\,\up^2 B\in\Wi$. At a positive last first
+entry the children lift exactly. At a terminal zero use the
+repeated blocks from the proof of (9), applying the induction
+hypothesis at the newly extended rooted prefix each time.
+The induction is arithmetic relative to $\Wi$. Number induction
+on the $Y_n$ now gives $W(P V_h)$. Deletions give the converse.
+
+For any $P\in\mathcal F_h\setminus\{I\}$ below $|T|$ use
+Lemma~\ref{sharp} in $T^+$. Then $W(P V_h)$ is provable there,
+so the next fixed point is still strictly below $|T|$.
+Closedness, the floor argument and the hypothesis on
+$\rho(S_{h+1})$ give the limit assertion. An exact match at
+the end would give a successor in $\mathcal F_h$, as proved
+above.
+\end{proof}
+
+\begin{corollary}\label{growth}
+The first nonunit position in $\Ka_2$ is $|P_1|$.
+Both $|Q|$ and $|P_2|$ are limits of fixed points of $g_2$.
+In native columns the first fixed point strictly above
+$|P_1|$ is the position of
+\[
+                       (000)(111)(110)(221)(210).
+\]
+It and all finite iterations of the three-column appendage
+$(110)(221)(210)$ starting there lie strictly below $|Q|$.
+\end{corollary}
+\begin{proof}
+Use Corollary~\ref{ord} and (5). Proposition~\ref{pair}
+gives (10) in $Q$ at $h=2$. The uniform diagonal gives
+$W(S_3)$, hence $\rho(S_3)<|Q|$. Comprehension in $P_2$
+supplies induction for the indicated formulas, so $Q\subseteq P_2$.
+The indexed upper bound $|P_2|\le\rho(S_4)$ in \cite{hzy}
+puts both positions inside the full generated order.
+Apply Theorem~\ref{deriv} and Proposition~\ref{uniformder}.
+\end{proof}
+
+This last result distinguishes two effects. Going from
+arithmetic to first projective comprehension changes the
+exact set of finite operations admitted even for well-ordered
+weights. The jump past the first nonunit two-row boundary to
+a limit of fixed points already follows by admitting extra
+number induction. In particular this lower bound alone cannot
+distinguish $P_2$ from $Q$. At a higher level the analogous
+implication from (10) remains valid. Termination of every
+fixed diagonal alone does not give (10), which has both a
+prefix parameter and a universal number quantifier.
+
+\section*{Verification}
+The positive statements above are paper proofs.
+The finite tests in \path{bm4_relative_cut_check.py}
+checked 2,520 subgraph inclusions for grafts, 17,544 copied
+submasks, 43,667 floors on 12,226 generated inputs and 990
+successor certificates by direct expansion. The script
+\path{bm4_relative_derivative_check.py} tested the third-column
+comparison on 20,494 inputs, including a related test with
+$(2,0)$ in the last place. It checked four child identities
+at each of 3,147 successors.
+These tests are for finite falsification.
+They do not verify a comprehension argument. The scripts use
+the companion native expansion and graph routines.
+
+\begin{thebibliography}{9}
+\bibitem{hunter} R.~Hunter,
+\href{https://arxiv.org/abs/2307.04606}{\emph{Well-Orderedness
+of the Bashicu Matrix System}}, especially Definition 1.1
+and Section 2.
+\bibitem{goucher} A.~P.~Goucher,
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}
+{\emph{The proof-theoretic ordinal of full second-order arithmetic
+and the Bashicu matrix system}}, Lean sources, revision
+\texttt{fd800ec}.
+\bibitem{hzy} hzy,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/tree/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds}
+{\emph{Finite-row bounds for the proof-theoretic ordinals of
+analytical comprehension}}, Lean sources, revision
+\texttt{aecb272}. See \texttt{FiniteRowUpper.lean}.
+\bibitem{walsh} J.~Walsh,
+\href{https://arxiv.org/abs/2209.09765}{\emph{Characterizations
+of ordinal analysis}}, Theorem 1.2 and Proposition 2.1.
+\bibitem{simpson} S.~G.~Simpson, \emph{Subsystems of Second Order
+Arithmetic}, second edition, 2009. For ordinal exponentiation
+see also A.~Marcone and A.~Montalb\'an,
+\href{https://arxiv.org/abs/0910.5442}{\emph{The Veblen functions
+for computability theorists}}, Section 1.
+\bibitem{pairs} \emph{The two-row cut in the Bashicu matrix system
+and the effect of number induction}, companion manuscript.
+\bibitem{pivot} \emph{Choosing a pivot in the Bashicu matrix system},
+companion manuscript.
+\bibitem{thresholds} \emph{Suffix tests at comprehension ordinals
+in the Bashicu matrix system}, companion manuscript.
+\end{thebibliography}
+\end{document}

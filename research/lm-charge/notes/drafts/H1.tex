@@ -1,0 +1,1393 @@
+% Compile twice with pdflatex. No separate bibliography or figure files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,textwidth=6.08in,textheight=9.04in,centering,headsep=16pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Lebesgue measurability and a charge on the integers},
+ pdfsubject={A relative consistency proof by symmetric forcing}}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\LM}{\mathsf{LM}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\B}{\mathbb B}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\VV}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\C}{\mathcal C}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\mesh}{\operatorname{mesh}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\sS}{\overline S}
+\newcommand{\Hs}{\mathrm{HS}}
+\newcommand{\hst}{\operatorname{ht}}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\cut}{\mathbin{\upharpoonright}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Histo}{\operatorname{hist}}
+\title[Lebesgue measurability and a charge]{Lebesgue measurability and a charge\\ on the integers}
+\date{Research draft, December 16, 2026}
+\begin{document}
+\begin{abstract}
+We construct a symmetric extension satisfying ZF in which every set of
+reals is Lebesgue measurable and there is a finitely additive probability
+on all subsets of the integers which vanishes on singletons.
+We first arrange compatible ultrafilters on auxiliary spaces for forcing
+diagrams of any bounded finite height. A substitution of dyadic step
+functions restores convergence for Hilbert-valued tests while preserving
+a specified finitely additive probability exactly. Consequently the
+probabilities agree through all finite heights, even though the
+ultrafilters used to obtain them can change. The construction uses a
+ground model of ZFC and gives simultaneous Borel approximations for
+sequences of sets of reals.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $\LM$ for the assertion that every subset of the real line is
+Lebesgue measurable. A \emph{charge} in this paper is a function
+$m\colon\mathcal P(\omega)\to[0,1]$ with
+\[
+  m(\omega)=1,\qquad m(\{i\})=0,\qquad
+  m(A\cup B)=m(A)+m(B)\quad\text{if }A\cap B=\varnothing.
+\]
+We use the usual Lebesgue outer measure defined by countable interval
+covers.
+
+\begin{theorem}\label{main}
+Over a ground model of $\ZFC$ there is a symmetric extension satisfying
+$\ZF+\LM$ in which a charge exists. In particular,
+\[
+ \Con(\ZF)\quad\Longleftrightarrow\quad
+ \Con\bigl(\ZF+\LM+\text{there is a charge}\bigr).
+\]
+In the extension every sequence of sets of reals has a sequence of
+Borel representatives with all the errors contained in a single
+Borel null set.
+\end{theorem}
+
+A two-valued charge would give a nonmeasurable set of reals. Indeed,
+the family of subsets of $\omega$ of value one is invariant under finite
+changes, whereas complementation exchanges it with its complement.
+The zero-one law and invariance of fair coin measure under
+complementation give a contradiction. For a real-valued charge these
+same symmetries are compatible with the value $1/2$ almost everywhere.
+The construction will also give the integral identity for bounded
+Borel sequences on the fair coin space in Section~\ref{endproof}.
+For background on medial limits see Larson~\cite{Larson}.
+Our comparison of random reals is in the tradition of
+Solovay~\cite{Solovay}. We make no assumption of dependent choice
+in the symmetric model. For the relation between $\LM$ and countable
+additivity in $\ZF$ see Glazer~\cite[Corollary~23]{Glazer}.
+
+\subsection*{Plan of the proof}
+A finite forcing diagram with a greatest vertex will be called a chart.
+We can join two charts over a common subchart, or identify a random
+real over that subchart before taking the product of the remaining
+forcings. The latter operation is needed only on a particular conull
+set. It allows us to compare membership decisions for the same random
+real made with very different additional information. In this way all
+sets of reals in a finite support symmetric extension become measurable.
+
+The task is to assign a charge name to each chart, coherently under the
+embeddings. Merely extending two earlier charges at each product would
+leave us with no control over the next identification of random reals.
+We retain more information in ultrafilters on dyadic step functions.
+The key analytic problem is to have norm limits for Hilbert-valued
+observations. Those limits yield simultaneous estimates on compact sets
+of random parameters, which in turn allow the two earlier ultrafilters
+to be combined.
+
+Here is the reason that a finite-height argument can suffice. For an
+ultrafilter $r$ on integer-valued words $w$ on $[0,1)$, set
+\[
+ m_r(A)=\lim_{w\to r}\bigl|\{s:w(s)\in A\}\bigr|,
+\]
+where bars mean length. Given a second ultrafilter $p$ on such words,
+draw $y$ by $p$, and on each level interval $J$ of $y$ use the
+restriction to $J$ of a separate $r$-word. This defines a new
+ultrafilter $r^+$. If the level intervals of $y$ become arbitrarily
+short and $p$ has the required norm limits, then $r^+$ has them too.
+Yet $m_{r^+}=m_r$, since at each fixed $y$ the separate contributions
+add to the same integral. Thus when passing to the next height we
+can replace all the ultrafilters already chosen while leaving every
+charge already chosen unchanged.
+
+Most of the work is to find the auxiliary $p$ simultaneously for
+\emph{all} charts up to any given finite height. We use a semigroup of
+substitutions with a variance bound. Its algebraic structure will
+come from extending towers through ordinals of arbitrary cofinality.
+We then use the same operation $r\mapsto r^+$ inside a finite-height
+induction to obtain a minimal left ideal whose scalar readings are
+independent of the input.
+
+Throughout the construction the ground model and the individual
+forcing extensions used in the charts satisfy $\ZFC$. We indicate
+explicitly the passage to $\ZF$.
+
+\section{Finite forcing diagrams}\label{charts}
+
+Let $T=2^\omega$ carry fair coin measure $\nu$. In a model of choice
+write $\mathbb D$ for its measure algebra. We use the standard
+factorization of forcing by a complete subalgebra. If $i\colon B\to D$
+is a complete embedding of complete Boolean algebras, put
+\[
+   \pi_i(b)=\bigwedge\{a\in B:b\le i(a)\}\qquad (b\in D).
+\]
+In the extension by $B$ a condition $b$ is available in the quotient
+exactly on $\pi_i(b)$. Given two such embeddings of a common algebra,
+we can force with that algebra and then with the ordinary product of
+the two quotient posets. The Boolean completion contains complete
+copies of the two algebras agreeing on the common one. Two conditions
+from the respective sides have compatible images if their projections
+to the common algebra have nonzero meet. We use the product of
+\emph{posets} here, also when the common algebra involves random forcing.
+
+\subsection{The charts and their names}
+A chart records the construction of a complete Boolean algebra $\B_v$
+at its top vertex $v$. Each vertex $c$ comes with its entire earlier
+chart, and we write $c\preceq v$ for ancestry, allowing equality.
+Every ancestry comes with a specified complete embedding into the top
+algebra, with compositions agreeing along different paths. We use
+$W_v$ for the extension by $\B_v$ and $W_c$ for the induced subextension
+in a given occurrence. Statements about this notation are statements
+forced by the indicated algebra. In particular, different occurrences
+of a chart of the same type can induce different generic filters.
+
+Start with the trivial algebra at the root $0$. Use the following
+constructors. At the \emph{end of each constructor}, collapse the
+set of reals of the extension so far to be countable, for instance
+by finite partial maps from $\omega$ into that set, and take the
+Boolean completion. In particular $W_v$ counts the reals of each
+strict predecessor.
+
+\begin{enumerate}
+\item Give $c$ a distinguished kind of successor $d$, using just the
+collapse. At $d$ fix a name for nonempty compact sets
+$K_{c,d,j}\subseteq T$ for $j\in\omega$, with conull union
+$G_{c,d}$. We specify their properties below.
+\item Over a chart add an independent fair bit and a fresh random real
+before the collapse.
+\item Given two charts with intersection precisely a common earlier
+chart $c$ (including its whole ancestry), join them by the product of
+quotients over $\B_c$. The two input charts are ordered as part of
+the new chart. They can also be two copies of the same type.
+\item There is a second kind of join with the same intersection.
+In each input $a_i$, $i=0,1$, require an occurrence $d_i\preceq a_i$
+of the distinguished successor of $c$. Give complete embeddings
+\begin{equation}\label{relative}
+        e_i\colon \B_c*\dot{\mathbb D}_c\longrightarrow\B_{a_i}
+\end{equation}
+over $\B_c$, where the domain denotes the completed iteration and
+$\dot{\mathbb D}_c$ names the measure algebra in $W_c$. The induced
+random real in $W_{a_i}$ must be forced to belong to $G_{c,d_i}$.
+Use the product of quotients over the domain of~\eqref{relative}, identifying
+the two random reals. Include the embeddings and the indicated
+occurrences in the construction data.
+\end{enumerate}
+
+The new top has height one plus the maximum of the heights of its
+inputs, starting at zero. An input to an ordinary join may be the
+common chart itself. The inherited diagrams give commuting embeddings
+since they only overlap in the specified earlier chart.
+
+The collection of types up to any finite height is a set. Inductively
+there are only set many choices of inputs, identifications and complete
+embeddings, and one can fix the completion and auxiliary names once
+for each construction. We include all allowed choices in~\eqref{relative}.
+Types ignore vertex labels. For example, one can order the vertices
+by the first paths to them from the top in length-lexicographic order,
+using the order of the inputs at each join. This gives canonical
+identifications. All names assigned to a type will be carried along
+these identifications. We do not identify different constructions of
+isomorphic Boolean algebras.
+
+\subsection{Compact sets of parameters}\label{panels}
+At a distinguished successor require the following for each $K=K_{c,d,j}$.
+\begin{enumerate}
+\item Every point of $K$ avoids every $W_c$-coded Borel null set.
+\item Every $W_c$-coded real Borel function on $T$ is continuous
+on $K$.
+\item Every $W_c$-coded sequence of real Borel functions converging
+to zero almost everywhere in $W_c$ converges uniformly to zero
+on $K$.
+\end{enumerate}
+All codes are reinterpreted. There are only countably many old real
+codes in $W_d$. For any positive loss budget we can therefore meet
+all the requirements on a compact set of measure greater than one
+minus the budget. Use a summable allocation of losses, regularity,
+Lusin's theorem and Egorov's theorem. Almost everywhere convergence of
+an old sequence is preserved since it is a measure assertion about a
+Borel code. This gives the required sequence.
+
+A continuous restriction to $K$ can be coded in $W_d$, and the
+equality to the given Borel function there persists in later forcing
+extensions. Indeed, failure of this equality would be nonemptiness of
+a coded Borel set. We will use the same absoluteness for inclusions and
+for bounds on suprema. These observations apply one code at a time,
+even to a family indexed by an uncountable ground set.
+
+\subsection{The assignment problem}
+We seek a single family of names $m_v$, one per chart type, forced to
+be charges, with
+\begin{equation}\label{agreement}
+   m_v(A)=m_c(A)\qquad(c\preceq v,\quad A\in\mathcal P(\omega)^{W_c}).
+\end{equation}
+Every occurrence is included in~\eqref{agreement}. We first verify
+the forcing reduction, so that the rest of the proof can be conducted
+entirely with the individual choice models $W_v$.
+
+\section{The symmetric extension}\label{symmetry}
+
+Use a countably infinite set of labels with distinguished label $0$.
+A condition of $\PP$ is a labelled chart $v$, with distinct labels
+and root $0$, together with a nonzero $b\in\B_v$. Put $(w,a)\le(v,b)$
+when $v$ occurs as a labelled ancestor of $w$ with all its data
+unchanged, and $a$ lies below the image of $b$. The permutation group
+of the labels fixing $0$ acts by relabelling. Use the normal filter of
+subgroups generated by pointwise stabilizers of finite sets of labels.
+For a generic filter $H$ let $N=\Hs^H$. By the symmetric extension
+theorem (for instance \cite[Theorem~2.2]{Karagila}), $N$ satisfies
+$\ZF$.
+
+Call $v$ present when $(v,1)\in H$. Its induced filter
+$H_v=\{b:(v,b)\in H\}$ is generic on $\B_v$. In fact, below $(v,1)$
+a complete embedding to any later stage permits refinement into the
+image of any ground dense subset of $\B_v$. The induced filters agree
+on ancestry embeddings. All present charts are directed under
+ancestry, by directedness of $H$. Every finite set of labels is
+included in a present chart, by successively adding any missing
+labels as new vertices.
+
+\begin{lemma}\label{local}
+For every present $c$ we have $W_c=V[H_c]\subseteq N$.
+If an $\Hs$ name for a subset of $\omega$ has support contained
+in the labels of $c$, its interpretation belongs to $W_c$.
+\end{lemma}
+\begin{proof}
+Translate a $\B_c$-name into a $\PP$-name recursively, replacing
+each positive Boolean coefficient $b$ by the condition $(c,b)$.
+All names in the recursion are supported by the labels of $c$. On
+the cone of $(c,1)$ this gives the desired interpretation.
+
+In the other direction, for a fixed bit take in $\B_c$ the join of
+the projections of $b$ from all conditions $(v,b)\le(c,1)$ forcing
+the bit to be one. Use ordinary forcing for statements of membership
+in the given name. The analogous join for zero is disjoint from
+this one. Otherwise two opposite decisions have projections with
+positive meet. Relabel one chart fixing the labels of $c$ so that
+the charts are disjoint outside $c$. The name is unchanged. An
+ordinary join over $c$ now gives a common extension of the decisions,
+a contradiction. Since a condition deciding the bit occurs in $H$
+below $(c,1)$, the join for one reads the bit in $H_c$. These joins
+form a $\B_c$-name for the required real.
+\end{proof}
+
+In particular, all reals of $N$ occur in chart extensions. This
+includes a whole sequence of reals coded by one real. Also, if
+\eqref{agreement} holds, the union of the graphs of the $m_v$ for
+present charts belongs to $N$. Take the union of the recursively
+translated graph names over all labelled charts. The coefficients
+at the outermost level of each such name require the presence of the
+chart. The union is invariant under relabelling and its constituent
+names are hereditarily symmetric. By the lemma and directedness,
+the union defines a charge on all subsets of $\omega$ in $N$.
+
+\begin{proposition}\label{LMproof}
+In $N$, for every sequence of subsets of $T$ there is a sequence of
+Borel codes representing them off one Borel null set. In particular
+$N\models\LM$.
+\end{proposition}
+\begin{proof}
+Take a hereditarily symmetric name for the sequence and a present $c$
+whose labels contain a support of that name. Denote membership of
+$x$ in its $n$th term by $\Phi_n(x)$. In the full forcing we may
+equivalently use the assertion that some value paired with $n$ in
+the name contains $x$. This formulation is absolute for the
+interpretation of the name in the transitive models in question.
+
+There is a present distinguished successor $d$ of $c$. Indeed, below
+any extension of $(c,1)$ join the current chart in the ordinary way
+with a fresh copy of the successor over $c$.
+For the moment keep only $c$ fixed. In $\B_c*\dot{\mathbb D}_c$
+form $D_n^+$ as the join of the projections $\pi_e(b)$ for all data
+as follows.
+\begin{itemize}
+\item The condition $(v,b)$ extends $(c,1)$ and $v$ contains some
+distinguished successor of $c$.
+\item The embedding $e$ is allowed on this side of a join
+as in~\eqref{relative}, with respect to such a successor. Write
+$x_e$ for its induced random real.
+\item The condition $(v,b)$ forces $\Phi_n(x_e)$, using the
+translated name of $x_e$.
+\end{itemize}
+Use the negative decision to form $D_n^-$. These elements are
+disjoint. As in Lemma~\ref{local}, overlap would give two individual
+decisions with overlapping projections. Relabel one over $c$ and
+use the second kind of join, now over the common random extension.
+The two names for the random real agree in this join and the
+opposite decisions would have a common extension.
+
+In $W_c$ take Borel representatives $D_n$ for the positive elements
+after evaluating the first coordinate of the iteration (using the
+empty set for zero). We claim that for every $x\in T$ in $N$ which
+is random over $W_c$ and belongs to $G_{c,d}$,
+\begin{equation}\label{Phi}
+                     \Phi_n(x)\quad\Longleftrightarrow\quad x\in D_n.
+\end{equation}
+Here and below membership in a coded set always refers to evaluation
+of the code at the real in question.
+
+By Lemma~\ref{local} and directedness, read $x$ by a stage name above
+$d$. Take a condition $(v,b)$ in the generic, above that stage in
+ancestry, deciding $\Phi_n(x)$ and forcing the two premises on $x$.
+Randomness is expressed by avoiding the null codes from $W_c$.
+Already $b$ in $\B_v$ forces the two premises. A failure in a
+stage extension would persist below the corresponding condition
+of $\PP$ by absoluteness of Borel evaluation.
+
+Extend $v$ by the constructor adding a fair bit $i$ and a fresh
+random $z$. In this extension, before or after the final collapse,
+use the name
+\[
+                 x'=\begin{cases}
+                      x&\text{on }b\wedge [i=1],\\
+                      z&\text{otherwise}.
+                     \end{cases}
+\]
+It is everywhere random over $W_c$ and belongs to $G_{c,d}$, since
+the latter has a conull code in $W_v$. It induces a complete
+embedding over $\B_c$ of the required kind. Indeed, in $W_c$
+evaluation at $x'$ respects null equivalence and maximal antichains
+of the random algebra, which are countable. It gives a positive
+Boolean value to every positive set by the branch $i=0$.
+
+The condition with coefficient $b\wedge[i=1]$ therefore contributes
+to the join for the appropriate sign. On that coefficient $x'$
+belongs to the representative of the sign in question, and avoids
+the representative of the other sign by disjointness and randomness.
+Consequently already $b$ forces the corresponding assertion about
+$x$ in $\B_v$, since every nonzero piece of $b$ remains nonzero
+with $i=1$. This proves~\eqref{Phi}. The auxiliary chart used in this
+argument need not be present.
+
+All exceptions are in $T\setminus G_{c,d}$, since this set also
+contains every real which is not random over $W_c$. Its null code
+and a sequence of open covers of arbitrarily small cost are in
+$W_d$. They work simultaneously for all $n$. The argument applies
+unchanged to a single set.
+
+For clarity, the transfer to the real line and the interpretation of
+outer measure can be done without any choice of sequences in $N$.
+Pull back all the given sets on all integer translates of $[0,1)$ by
+binary expansion, using one enumeration of the pairs of indices.
+Away from dyadic endpoints the inverse coding is Borel. The images
+of the common null error have null covers coded in $W_d$ by replacing
+a prefix-free cylinder cover by the corresponding dyadic intervals,
+with arbitrarily small summable enlargements. Include the countably
+many endpoints and divide the loss budget geometrically among the
+translates. This yields simultaneous Borel representatives on $\RR$
+with a common coded null error.
+
+The interval-cover outer measure of a coded Borel set in $N$ equals
+its ordinary Borel measure. For the lower bound, localize the code
+together with any proposed cover to one chart by Lemma~\ref{local}.
+The inclusion holds there by testing on its own reals. For the upper
+bound use covers in such a chart, whose coded inclusions persist.
+Adding covers of the null error now gives the outer measure of each
+arbitrary set as the measure of its representative. For a disjoint
+sequence remove the common null error from all representatives. The
+resulting Borel sets are disjoint and their union represents the
+union of the original sets modulo the same null error. Applying
+countable additivity to the codes in one chart proves countable
+additivity of outer measure on all sets in $N$, hence also the
+Carath\'eodory criterion.
+\end{proof}
+
+It remains to construct the names in~\eqref{agreement}. The charts
+and compact sets used in that construction are now fixed.
+
+\section{Auxiliary ultrafilters}\label{auxiliary}
+
+\subsection{Words and observations}
+Let $I=[0,1)$ with length measure. A dyadic word is a function on $I$
+constant on the intervals of some finite standard dyadic grid. For
+a nonzero limit ordinal $\theta$ write $\sS(\theta)$ for the words
+with values in $\theta$, and $S(\theta)$ for the nonincreasing ones.
+Use $S,\sS$ without arguments when $\theta=\omega$. We put
+\[
+ d(x,y)=|\{s:x(s)\ne y(s)\}|,\qquad
+ \mesh(x)=\max_{\xi}|\{s:x(s)=\xi\}|.
+\]
+The metric on a finite product is the sum metric. All the actual
+words in a fixed alphabet and all their finite tuples are the
+same in every forcing extension.
+
+We use ultrafilters as laws. The expectation $\E_p f$ of a bounded
+real function is its ultrafilter limit. For a bounded Hilbert-valued
+function it is the weak limit, equivalently the vector given by taking
+ultrafilter limits of all scalar projections. It suffices throughout
+to use separable real Hilbert spaces. If
+\[
+           \VV_p F=\E_p\norm{F}^2-\norm{\E_p F}^2,
+\]
+then $\VV_p F=\E_p\norm{F-\E_p F}^2$. For iterated draws the
+conditional variance identity
+\begin{equation}\label{variance}
+ \VV F=\E_p\bigl(\VV(F\mid x)\bigr)+\VV_p\bigl(\E(F\mid x)\bigr)
+\end{equation}
+follows by expanding the two terms, with $x$ the first draw.
+All successive expectations are taken in the specified order,
+the first draw outermost. We use \emph{independent} for successive
+draws with fixed laws, without any interchange of ultrafilter limits.
+Iterated draws, also with inner laws depending on earlier outcomes,
+give ultrafilters. A property holds \emph{on a full set} if its
+indicator has expectation one.
+
+A unary law on $S(\theta)$ is required to satisfy
+\[
+ \min x>\xi\ \text{on a full set for each }\xi<\theta,\qquad
+                      \E_p\mesh(x)=0 .
+\]
+Such laws exist by the finite intersection property. We say $p$ has
+\emph{Hilbert norm limits} if $\VV_p F=0$ for every bounded Lipschitz
+map $F$ from $\sS(\theta)$ to a separable real Hilbert space. Thus the
+weak ultrafilter limit is also the norm limit.
+
+For a space $X=\sS(\theta)^n$ we will consider ultrafilters on $X$
+supported on various specified subsets, and take tests on the full
+space. A real-valued Lipschitz test on a subset has a bounded
+Lipschitz extension when bounded, by the infimum extension formula
+and truncation. An \emph{observation field} is a bounded function
+$F(x,t)$ on $X\times T$ which is uniformly Lipschitz in $x$ and
+Borel in $t$ for each $x$. For an ultrafilter $p$ denote by $g_{p,F}$
+a bounded Borel version of the weak reading
+\begin{equation}\label{weak}
+  \int b(t)g_{p,F}(t)\,d\nu(t)
+         =\E_{x\sim p}\int b(t)F(x,t)\,d\nu(t)
+                 \qquad (b\in L^2(\nu)).
+\end{equation}
+The left side is given by the weak mean in $L^2(\nu)$, which has
+the same essential bound as $F$.
+
+\begin{lemma}\label{versions}
+A family of bounded Borel functions indexed by actual points of a
+metric space, satisfying a common Lipschitz bound in $L^\infty(\nu)$,
+has versions with the same bound pointwise, with no separability
+assumption on the index space.
+\end{lemma}
+\begin{proof}
+Take for each function the limsup of its averages on successive
+basic cylinders at $t$. The differentiation theorem gives a version
+of that function. Each cylinder average satisfies every required
+inequality, so the limsups satisfy them pointwise.
+\end{proof}
+
+Throughout, when taking weak means of observation fields with
+parameters still free, we use such versions. A pointwise inequality
+on the integrands survives as an almost everywhere inequality on
+the weak means by testing against nonnegative functions in~\eqref{weak}.
+We can apply this to a different coupling for every pair of
+parameter values.
+
+\subsection{Compatibility}
+Fix $h<\omega$. Work simultaneously with all chart types of height at
+most $h$, including each embedding arising from any occurrence of
+one in another. A family $p=(p^v)_v$ consists of a $\B_v$-name at
+each type, with requirements interpreted in the corresponding
+extensions. When convenient we suppress the index $v$. Families
+are identified up to forced equality in each coordinate. They can
+be taken from a set, since names for subsets of a given ground set
+are given by Boolean values, and the same bound on ranks of names
+can be iterated for ultrafilters and sequences of them.
+
+\begin{definition}\label{compatible}
+A family of ultrafilters on $X=\sS(\theta)^n$ is \emph{compatible}
+if it satisfies the following two requirements.
+\begin{enumerate}
+\item For $c\preceq v$, every bounded real Lipschitz test $f$ in
+$W_c$ has
+$\E_{p^v} f=\E_{p^c} f$ in $W_v$.
+\item At each distinguished successor $d$ of $c$, for every
+observation field $F$ in $W_c$ and each $K=K_{c,d,j}$,
+\begin{equation}\label{uniform}
+ \E_{x\sim p^d}\max_{t\in K}|F(x,t)-g_{p^c,F}(t)|=0 .
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+The maximum in~\eqref{uniform} is a bounded Lipschitz function of $x$
+in $W_d$. It is independent of the old choice of version. Its value
+at any actual input persists to all later extensions by
+Section~\ref{panels}. Thus the scalar requirement propagates it
+to all descendants of $d$, including for points of $K$ first
+appearing there.
+
+\begin{lemma}[One more height]\label{extend}
+Suppose $p$ is a compatible family of unary laws through height
+$h$, with Hilbert norm limits at every vertex. It extends to a
+compatible family of unary laws through height $h+1$.
+There is no norm limit assertion at the new height.
+\end{lemma}
+\begin{proof}
+Each new top can be handled separately. At an ordinary one-input
+extension take any ultrafilter extending the old one. At a
+distinguished successor $d$ impose also~\eqref{uniform}. For a
+finite list of old fields choose, in $W_c$, a sequence of actual
+words meeting a prescribed finite list of old full sets and with
+$L^2$ errors at most $2^{-k}$ at step $k$ on all the listed fields.
+This uses Hilbert norm limits for the maps $x\mapsto F(x,\cdot)$.
+The resulting sequences of differences converge almost everywhere
+to zero by summability. They converge uniformly on each specified
+$K$ by construction of the compact sets. This proves the finite
+intersection property at all positive tolerances.
+
+In a two-input extension let $M$ be the common model of the two
+quotient forcings. It is $W_c$ for an ordinary join and $W_c[t]$
+in~\eqref{relative}. The two input ultrafilters agree on all bounded
+real Lipschitz tests of $M$. For the random case, a test in $W_c[t]$
+is obtained from an observation field of $W_c$ at $t$. To see this,
+fix a name and restrict to a random condition forcing integer bounds
+on the sup norm and the Lipschitz constant, using zero outside the
+condition. For every actual input choose in $W_c$ a Borel representative
+of the corresponding random name. The pairwise bounds hold in
+$L^\infty$ and Lemma~\ref{versions} gives an observation field.
+The random real avoids each old exceptional set. The test therefore
+has exactly these values on all actual inputs. Membership of $t$ in
+the indicated compact sets on both sides, together with the propagated
+estimate~\eqref{uniform}, gives the same reading $g_{p^c,F}(t)$.
+
+In the product extension of $M$ we can now extend both sets of
+Lipschitz readings. Here are the details of the rectangle argument.
+Combine any finite demands on side $i$ into one bounded nonnegative
+Lipschitz function $f_i$ with reading zero, by taking the maximum
+of the absolute discrepancies. If simultaneous approximation with
+the minimum tending to $\theta$ fails, a rectangle $(q_0,q_1)$
+forces, for some $\xi<\theta$ and rational $\delta>0$,
+\[
+             f_0(x)+f_1(x)\ge\delta
+             \quad (x\in S(\theta),\ \min x>\xi).
+\]
+We may fix the two private names, bounds and Lipschitz constants,
+strengthening the rectangle as needed. In $M$ let $b_i(x)$ be the
+infimum of the possible values of $f_i(x)$ below $q_i$, equivalently
+the greatest forced lower bound. These functions are bounded
+Lipschitz with the given constants. Since the coordinates can be
+strengthened independently, $b_0+b_1\ge\delta$ on the same tail.
+Each $b_i$ has reading zero on its own side below $q_i$, hence on
+both sides by the agreement just proved. This contradicts the lower
+bound. The mesh test is Lipschitz and can be included in the list.
+An ultrafilter on the resulting filter of constraints gives the
+desired readings and tails. It can be extended through the final
+collapse. All choices can be made as names by the maximum principle.
+\end{proof}
+
+\section{Substitution and preservation of the charge}\label{subst}
+
+\subsection{Ordered tuples}
+Write $x>y$ when $\min x>\max y$. A \emph{projective law} $P$
+on $S(\theta)$ consists of ultrafilters $P_n$ on ordered tuples
+$x_1>\cdots>x_n$ of nonincreasing words, for all $n\ge1$, with
+$P_1$ a unary law. Deleting any slots gives precisely the law for
+the remaining number of slots in their original order. Compatibility
+of a family of projective laws means Definition~\ref{compatible} at
+every arity.
+
+For a unary law $r$ write $V(r)$ for independent successive draws
+in reverse slot order. The first draw fills slot $n$ and the last
+draw fills slot $1$. Escape of the minimum gives the required order
+on a full set. This is projective, since one can omit unused draws.
+
+For an ordered tuple $x$ let $k$ be the number of distinct occupied
+levels in all its slots. Given an ordered $k$-tuple $u$, replace the
+levels in decreasing order by the words $u_1,\ldots,u_k$. At $s$ in
+the part assigned to the $j$th level the output is $u_j(s)$. Write
+$x[u]$ for the result. In particular the time argument is never
+rescaled. The result is again ordered and nonincreasing. The level
+names of $x$ enter only through their order and equalities.
+The \emph{shape} of a nonincreasing word is the ordered partition of
+$I$ into its level intervals, forgetting the names.
+
+Define $P\star Q$ by first drawing $x$ from $P_n$, then drawing $u$
+from $Q_k$ for that $x$, and returning $x[u]$. We allow different
+input and replacement alphabets, with the result on the latter.
+Deleting a slot deletes its list of replacements. Furthermore
+\begin{equation}\label{assoc}
+                         (P\star Q)\star D=P\star(Q\star D).
+\end{equation}
+To see this, fix the first two tuples. In the last draw, replacing
+all levels of the second tuple and then restricting to the parts
+used by the first gives the same law as restricting first. Unused
+levels can be deleted from the draw by projectivity, and every
+retained level uses just one replacement. The actual values in both
+computations are given by the same successive lookups.
+This argument works also for restriction to prescribed parts of
+slots. Minimum escape and vanishing mesh follow by conditioning
+on the first tuple.
+
+\subsection{Comparison of two substitutions}\label{coupling}
+We give details also for the full spaces used in the Lipschitz
+estimates. For an arbitrary tuple in $\sS(\theta)^n$, keep a
+separate list of distinct levels for each slot, in decreasing order
+within that slot, and concatenate the lists in slot order.
+A level may now occupy a disconnected set. This convention extends
+the rule for ordered tuples. For fixed input $x$, the output is
+defined also on arbitrary replacement tuples, simply by lookup.
+It need then only belong to the full space.
+
+To compare the substitutions of $Q$ into $x$ and $x'$, use in
+each slot the ordered union of their two level lists. Draw once at
+the resulting total arity, using the same replacement at every level
+common to the two lists of a slot. Each tuple has the required law
+by deletion. The outputs in a slot agree wherever its two original
+words agree. In particular conditional means of Lipschitz tests are
+Lipschitz in the input, with the same constant. This applies to weak
+Hilbert means by taking scalar projections.
+
+For a fixed input, a change in a replacement word affects the result
+only where that replacement is used. For a nonnegative dyadic step
+function $w$ write
+\[
+          d_w(x,y)=\int_I w(s)\1_{x(s)\ne y(s)}\,ds,\qquad
+          M(w)=\int_I w(s)\,ds .
+\]
+If a test has oscillation at most $d_{w_i}$ in slot $i$, its
+conditional mean has the same bound by the union comparison.
+At fixed input the test of the replacement for level $\xi$ in slot
+$i$ has weight $w_i\1_{\{x_i=\xi\}}$. We will also use this calculation
+on partially occupied slots, giving zero weight to the vacant part.
+
+\begin{lemma}\label{telescope}
+Compatibility passes to $V(r)$ and to $P\star Q$ for compatible
+families of the respective factors.
+\end{lemma}
+\begin{proof}
+For a scalar test of a substitution, fix an actual first tuple.
+The test on the replacements is an old Lipschitz test, since all
+actual tuples are old. Scalar agreement for $Q$ computes its
+conditional mean. That mean is an old Lipschitz function of the first
+tuple by Section~\ref{coupling}, so agreement for $P$ completes
+the calculation.
+
+For~\eqref{uniform} take an observation field $F$ in $W_c$.
+For each $x$ take the weak reading
+\[
+          G(x,\cdot)=\E_{u\sim Q^c_k} F(x[u],\cdot)
+                         \quad\text{in }L^2(\nu).
+\]
+The union comparison gives a bound in $L^\infty$ for each
+difference of sections, so take the versions of Lemma~\ref{versions}.
+Then $G$ is an old observation field. Its weak reading under $P^c$
+is that of $F$ under $(P\star Q)^c$, as follows by testing against
+$b$ in~\eqref{weak} in the given order. In $W_d$ bound the maximum
+error on $K$ by
+\[
+ \max_K|F(x[u],\cdot)-G(x,\cdot)|
+       +\max_K|G(x,\cdot)-g_{P^c,G}|.
+\]
+For every fixed $x$ the first term has inner reading zero by
+compatibility of $Q$, and the second has outer reading zero by
+compatibility of $P$. Old changes of versions have no effect on $K$.
+This proves the assertion for substitution.
+
+The same proof for successive independent slots conditions on a
+fixed earlier tuple, with the remaining variables simply appended.
+The continuation functions retain their Lipschitz bounds in the
+earlier tuple. Repeating this calculation gives the assertion for
+$V(r)$.
+\end{proof}
+
+\subsection{Smoothing a unary law}
+For a unary law $p$ on $S$ and a unary law $r$ on $S(\theta)$ put
+\[
+        L(p,r)=\text{the law of }y[u],\qquad
+           y\sim p,\qquad u\sim V(r)_{\#y},
+\]
+where $\#y$ counts the distinct levels. This is the unary part of
+$V(p)\star V(r)$. For a unary law on $S$ put
+\[
+     \Histo_r(a)=\E_{x\sim r}\int_I a(x(s))\,ds
+                  \quad(a\in\ell^\infty(\omega)).
+\]
+This positive unital functional vanishes on finite supports by
+minimum escape. Its values on indicators give the charge $m_r$.
+
+\begin{lemma}\label{smooth}
+If $p$ has Hilbert norm limits, so does $L(p,r)$ for every $r$.
+For compatible families the resulting family is compatible.
+For $\theta=\omega$ one has, with no norm-limit hypothesis,
+\begin{equation}\label{hist}
+                         \Histo_{L(p,r)}=\Histo_r.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $F$ be a bounded $D$-Lipschitz Hilbert map on the full word
+space. For fixed $y$, replacing one independent draw on its level
+interval $J$ changes the value by at most $D|J|$. Its contribution
+to variance is at most $D^2|J|^2$. Indeed the conditional mean over
+subsequent draws has this diameter bound, so one can expand the
+variance about any of its values. Iterating~\eqref{variance}, the
+conditional variance at $y$ is at most
+\[
+                D^2\sum_J |J|^2\le D^2\mesh(y).
+\]
+This has $p$-reading zero. The conditional weak mean is Lipschitz
+in $y$ by Section~\ref{coupling}, so its variance is zero too.
+Compatibility follows from Lemma~\ref{telescope}. Finally, for
+each fixed $y$ the conditional histogram reading is
+\[
+      \sum_J \E_{w\sim r}\int_J a(w(s))\,ds
+                   =\E_{w\sim r}\int_I a(w(s))\,ds .
+\]
+This uses only the common marginal on the finitely many intervals
+and proves~\eqref{hist}.
+\end{proof}
+
+The following is the central finite-height claim.
+
+\begin{theorem}\label{height}
+For every $h<\omega$ there exists a compatible family of unary laws
+on $S$ with Hilbert norm limits, simultaneously for every chart
+through height $h$.
+\end{theorem}
+
+\begin{corollary}\label{scalar}
+Assuming Theorem~\ref{height}, the names in~\eqref{agreement} exist.
+\end{corollary}
+\begin{proof}
+Start with any unary law at the root. Given compatible unary laws $r$
+through height $j$, take $p$ from Theorem~\ref{height} at $j$,
+replace the entire current family by $L(p,r)$, and extend by
+Lemma~\ref{extend} to height $j+1$. Record the charge of each
+vertex at its first appearance. The record remains correct at
+every subsequent step by~\eqref{hist}. At any fixed height these
+charges satisfy~\eqref{agreement}, since the test of a word obtained
+from an indicator in the histogram is Lipschitz. Every occurrence
+of an embedding appears at a finite height. This recursion on names
+in the ground model supplies a single family for all the charts.
+\end{proof}
+
+\section{A semigroup at fixed height}\label{semigroup}
+
+We prove Theorem~\ref{height} by strong induction on $h$. For the
+rest of the proof of that theorem fix $h$ and assume the result
+at every smaller height. All the chart types through $h$ are used
+at once.
+
+\begin{lemma}\label{rough}
+For every nonzero limit ordinal $\theta$ there is a compatible
+family of unary laws on $S(\theta)$ through height $h$.
+\end{lemma}
+\begin{proof}
+Take an arbitrary unary law at the root. At each $j<h$ take the
+compatible family on $S$ with Hilbert norm limits given by the
+induction hypothesis at $j$. Apply Lemma~\ref{smooth} with this
+family as $p$ and the current family on $S(\theta)$ as $r$. Then
+use Lemma~\ref{extend} at the new height. This includes the case
+$h=0$, in which no step is needed.
+\end{proof}
+
+We now work on the alphabet $S$ except for the activation variables
+in the tower construction below. Let $\C$ consist of the compatible
+families of projective laws on $S$ for which every component has the
+following variance bound in its own extension. If $w_1,\ldots,w_n$
+are nonnegative dyadic step functions, $M_i=M(w_i)$, and a bounded
+Hilbert map $F$ on $\sS^n$ satisfies
+\[
+    \norm{F(x)-F(x')}\le d_{w_i}(x_i,x'_i)
+        \quad\text{when only slot }i\text{ changes},
+\]
+we require
+\begin{equation}\label{bound}
+                 \VV_{P_n} F\ \le\ 8\sum_{i=1}^n M_i^2.
+\end{equation}
+The numerical constant will be immaterial. The operations on
+families are interpreted componentwise as operations on names.
+
+\begin{lemma}\label{semigrouplemma}
+The set $\C$ is nonempty and is a semigroup under $\star$.
+It contains $V(r)$ for every compatible family of unary laws $r$ on $S$.
+\end{lemma}
+\begin{proof}
+For $V(r)$ a draw in slot $i$ contributes at most $M_i^2$ to the
+variance by the successive-draw calculation of Lemma~\ref{smooth}.
+Use Lemmas~\ref{rough} and~\ref{telescope} for existence and
+compatibility.
+
+For $P\star Q$ the conditional weak mean at $x$ obeys the original
+bounds by Section~\ref{coupling}. The conditional variance at $x$
+is at most
+\[
+       8\sum_{i,\xi}
+          \left(\int_{\{x_i=\xi\}} w_i(s)\,ds\right)^2
+       \le 8\sum_i\norm{w_i}_\infty M_i\mesh(x_i).
+\]
+Its $P$-reading is zero. Thus~\eqref{variance} gives~\eqref{bound}
+with the same constant. Use~\eqref{assoc} and
+Lemma~\ref{telescope} for the remaining assertions.
+\end{proof}
+
+\subsection{Extending towers}\label{towersec}
+We need a lower bound for coherent systems of left multiples of
+arbitrary set length. We give the construction since taking limits of
+ultrafilters on their scalar tests alone need not preserve a Hilbert
+variance bound.
+
+\begin{lemma}\label{tower}
+Let $\delta$ be a nonzero limit ordinal. Suppose we have
+$P_\alpha$ and $R_{\beta,\alpha}$ in $\C$ for $\alpha<\delta$
+and $\alpha<\beta<\delta$, respectively, with
+\begin{equation}\label{towerid}
+  P_\beta=R_{\beta,\alpha}\star P_\alpha,\qquad
+  R_{\gamma,\alpha}=R_{\gamma,\beta}\star R_{\beta,\alpha}
+        \quad(\alpha<\beta<\gamma<\delta).
+\end{equation}
+The system extends through $\delta$.
+\end{lemma}
+\begin{proof}
+Use one compatible family of unary laws on $S(\delta)$ given by
+Lemma~\ref{rough}. In each component use this same law for all the
+following endpoints $\alpha$. We construct $B_\alpha=R_{\delta,\alpha}$.
+
+\smallskip\noindent
+\emph{Activating levels.}
+For $n$ slots take independent successive words $h_1,\ldots,h_n$
+from the specified law on $S(\delta)$, in slot order.
+On a full set all their levels are strictly above $\alpha$.
+Fix these words. List all the distinct heights in decreasing order,
+followed by $\alpha$. At height $\xi$ introduce a new level on
+$\{s:h_i(s)=\xi\}$ in every slot $i$ where this part is nonempty.
+Previously introduced levels remain active through their descendants.
+For the jump from $\xi$ to the next height $\eta$ use one joint
+draw of $R_{\xi,\eta}$ at the arity of all active levels. Make the
+substitution on their occupied parts, always at the original time.
+Keep the names from this draw at the final endpoint $\alpha$.
+At intermediate steps only the order of the levels matters.
+They may be renamed in order to insert the newly activated levels.
+Within a slot, activation proceeds from left to right. Descendants
+of distinct levels never merge, and the result is an ordered tuple
+of nonincreasing words.
+
+\smallskip\noindent
+\emph{Coherence.}
+Deleting a slot deletes its descendants at each jump by
+projectivity. A height with no remaining introduction can be omitted.
+Indeed, two successive substitutions on partially occupied slots
+compose by the restriction argument of~\eqref{assoc}, and then
+\eqref{towerid} applies. Initial heights with no active level do
+nothing. This proves projectivity, including deletion of the
+corresponding independent activation draws. For $\alpha<\beta<\delta$
+all heights exceed $\beta$ on a full set. Insert $\beta$ before
+the endpoint $\alpha$ to obtain the exact identity of laws
+\begin{equation}\label{topid}
+                     B_\alpha=B_\beta\star R_{\beta,\alpha}.
+\end{equation}
+The minimum and mesh requirements follow from the final jump
+at each fixed activation tuple.
+
+\smallskip\noindent
+\emph{Lipschitz estimates.}
+For a continuation after any one jump, use separate lists of
+descendants within each level of the input to that jump. For
+two replacement tuples, take the union of the two descendant lists
+within each level, using identical further introductions. Continue
+with the same draw on the union at each later jump. After restricting
+to one run this has its prescribed law, since unused descendants
+can be deleted. The outputs agree wherever the replacements on the
+occupied parts agreed. This also defines continuation tests on the
+full product of replacement spaces, using ordered lists for the
+distinct names within each replacement, even if their time sets are
+disconnected. Thus the weight of a replacement in slot $i$ is the
+restriction of $w_i$ to the part where it was used.
+
+To compare two activation tuples, use the union of their height
+lists. In each slot order by decreasing activation height, and
+then by order of descendants within the height. At a height used
+in both runs in that slot, identify the newly introduced levels,
+even if they are used on different parts of $I$. Draw the jumps
+on the combined lists, restricting to the respective occupied parts.
+The preceding deletion and coherence argument recovers both
+marginals. At a time where the two heights in a slot agree, the
+two outputs there agree. It follows that the conditional mean as
+a function of the activations obeys the original weighted bounds.
+For activations in $\sS(\delta)^n$ use the same rule ordered by
+height per slot, allowing disconnected parts. Replace heights
+$\le\alpha$ by $\alpha+1$ to define this function off the required
+tail. This only decreases disagreement. The number of jumps is
+finite at every actual activation tuple.
+
+\smallskip\noindent
+\emph{Variance.}
+At fixed activations, apply~\eqref{variance} backwards through
+the jumps. Each jump contributes at most eight times the sum of
+squared weight integrals of its active levels, by the continuation
+estimate. For a level that has already undergone a jump the sum
+for its descendants has previous reading zero. In fact, after
+its first replacement by $z$, each descendant occupies length at
+most $\mesh(z)$, a bound preserved by further subdivisions.
+Its total weight never increases, and $\mesh(z)$ has reading
+zero at that first jump. The sum of the contributions from newly
+introduced levels is at most
+\[
+              8\sum_i\norm{w_i}_\infty M_i\mesh(h_i).
+\]
+This has outer reading zero. The conditional mean as a function
+of the independent activations has variance at most $\sum_i M_i^2$,
+since a change in one slot costs at most $M_i$. This proves
+\eqref{bound}.
+
+\smallskip\noindent
+\emph{Compatibility.}
+At a fixed actual activation tuple, the old and new calculations
+use the same list of jumps. By backward conditional expectation,
+agreement on old scalar Lipschitz tests at the jumps gives agreement
+for the final test at that tuple. The resulting old scalar function
+of the activations is Lipschitz by the preceding comparison.
+Agreement for the independent activation draws finishes the scalar
+calculation.
+
+For a field of $W_c$ use the same backward calculation there with
+values in $L^2(\nu)$. At every fixed history the continuation
+mean has the required pointwise Lipschitz versions by
+Lemma~\ref{versions}. Conditional on an actual activation tuple,
+the maximum on $K_{c,d,j}$ of the error from its old conditional
+mean has reading zero in $W_d$ by the finite telescoping argument
+of Lemma~\ref{telescope}. Here one can split any error tolerance
+among the finitely many jumps determined by that tuple. The old
+conditional mean as a function of the activation tuple again admits
+pointwise Lipschitz versions. Apply~\eqref{uniform} to it for the
+independent activation draws and add the two errors. This handles
+unbounded finite numbers of jumps. At no step do we take a union of
+the exceptional null sets over all heights. For each actual tuple
+its exceptional sets have old codes, all avoided by the specified
+compact set.
+
+We have proved $B_\alpha\in\C$. By~\eqref{topid} the expressions
+$B_\alpha\star P_\alpha$ agree for all $\alpha$ and give $P_\delta$.
+\end{proof}
+
+\subsection{An idempotent}
+We record the algebraic consequence of Lemma~\ref{tower}. The
+argument will use equality of the full projective laws in each
+component.
+
+\begin{lemma}\label{ideal}
+The semigroup $\C$ has a minimal nonempty left ideal $L$ containing
+an idempotent $e$. For every $a\in L$ we have $\C a=L$.
+\end{lemma}
+\begin{proof}
+Write the product by juxtaposition. If there were no minimal
+principal left ideal, at every successor we could strictly decrease
+$\C a$ by replacing $a$ by some $ba$. Indeed, if $\C d$ is
+properly contained in $\C a$, take $ba\in\C d$. At a successor use
+$b$ as the new multiplier and obtain the longer multipliers by
+composition. At limits use Lemma~\ref{tower}. This would give more
+than $|\C|$ strict drops in a decreasing chain of subsets of $\C$.
+Thus there is a minimal principal left ideal $L$, and $\C a=L$
+for every $a\in L$. This also gives minimality among all nonempty
+left ideals.
+
+For $a\in L$, right multiplication $r_a$ on $L$ is onto since
+$La$ is a nonempty left ideal contained in $L$. To prove injectivity,
+form a tower through a limit $\lambda$ of cardinality greater than
+$|L\times L|$, always using the successor multiplier $a$.
+All the multipliers $R_{\beta,\alpha}$ belong to $L$, since
+they equal $a$ or end in $a$ by~\eqref{towerid}. More explicitly,
+$R_{\beta,\alpha}=R_{\beta,\alpha+1}a$ if $\beta>\alpha+1$.
+The surjections
+\[
+     p_\alpha=r_{R_{\lambda,\alpha}}\quad(\alpha<\lambda),
+                   \qquad p_\lambda=\mathrm{id}_L
+\]
+satisfy $p_\alpha=r_{R_{\beta,\alpha}}\circ p_\beta$ for
+$\alpha<\beta\le\lambda$. Their kernel equivalence relations are
+decreasing. Each successor gives a strict drop if $r_a$ fails to
+be injective, by surjectivity of $p_{\alpha+1}$. This is impossible.
+Choose $e\in L$ with $ea=a$. Then $e^2a=ea$ and injectivity yield
+$e^2=e$.
+\end{proof}
+
+\section{The scalar readings in a minimal left ideal}\label{spectrum}
+
+\subsection{Inserting the slots one at a time}
+Fix $L,e$ from Lemma~\ref{ideal}. Construct a projective law $R$
+in each component as follows. To produce $n$ slots, start with
+one level on $I$ in the first slot and apply $e$. Introduce one
+level on $I$ in the second slot and apply $e$ to the ordered list
+of all active levels, including the new one. Continue with the
+remaining slots, from left to right. Intermediate names are
+immaterial and the last substitution supplies the output names.
+
+\begin{lemma}\label{serial}
+The family $R$ belongs to $L$ and $R\star e=R$.
+\end{lemma}
+\begin{proof}
+Deleting a slot removes its descendants and leaves, if there were
+earlier slots, two consecutive applications of $e$ to the same
+evolving list without any intervening introduction. Idempotence
+and~\eqref{assoc} cancel the extra application. With no earlier slots
+the extra step is empty. This proves projectivity. Appending one
+more application at the end likewise gives $R\star e=R$.
+The finite sequence of jumps gives compatibility exactly as in
+Lemma~\ref{tower}, with deterministic activation. In the variance
+calculation only the first jump of each slot contributes, at most
+$8M_i^2$ for slot $i$, and escape and mesh follow from the last
+jump. Hence $R\in\C$ and $R=R\star e\in L$.
+\end{proof}
+
+Temporarily work in one $W_v$, suppressing its superscript. For
+$P\in L$ and $x\in S$ define a point $b_P(x)$ with coordinates
+indexed by bounded real Lipschitz functions $f$ on $\sS$,
+\[
+           b_P(x)_f=\E_{u\sim P_{\#x}} f(x[u]).
+\]
+Its coordinates depend only on the shape of $x$. Let $X_P$ be the
+closure of these points in the compact product of the intervals
+$[-\norm f_\infty,\norm f_\infty]$.
+
+For $P'=A\star P$, the point $b_{P'}(x)$ is an ultrafilter limit
+of $b_P(x[u])$ by~\eqref{assoc}. Thus $X_{P'}\subseteq X_P$.
+The two left factorizations given by Lemma~\ref{ideal} show that
+all members of $L$ have the same compact space here. Write it
+as $X_v$ or simply $X$. These factorizations hold as identities
+of names, so the assertion applies to all tests of $W_v$.
+
+\begin{lemma}\label{density}
+For $P\in L$ the points $b_P(x)$ are dense in $X$ even when the
+mesh of $x$ is required to be arbitrarily small and the level
+boundaries of $x$ must include any prescribed finite dyadic grid.
+\end{lemma}
+\begin{proof}
+Use $A\star P\in L$ with any $A\in\C$. Realize the first draw
+in the preceding limit inside a given open patch with arbitrarily
+small mesh, as substitution cannot increase the maximum of the
+replacement meshes. To impose a grid, first work inside a smaller
+basic patch with positive slack on the finitely many coordinates
+in question. Split all crossing intervals at the required points
+and rename in order. Compare the two substitutions using one
+draw on a list matching every unchanged interval and giving
+separate positions to the old and new parts in each region of
+change. Deletion gives the correct marginals. The error in a
+coordinate $f$ is bounded by $\Lip(f)$ times the number of
+interior grid points times the initial mesh, which can be made
+arbitrarily small.
+\end{proof}
+
+\begin{lemma}[Appending a fixed suffix]\label{suffix}
+Fix a dyadic $0<a<1$ and a fixed shape on $[a,1)$. Let $J(x)$
+keep the level intervals of $x$ on $[0,a)$, truncated as needed,
+and append the fixed intervals on $[a,1)$ with distinct fresh
+levels. Names may be assigned anew in order. The operation
+\[
+                       b_R(x)\longmapsto b_R(J(x))
+\]
+is well defined and extends continuously to $X$.
+\end{lemma}
+\begin{proof}
+For a coordinate $f$, define a test $H_f$ of a word $z$. Start with
+$z$ restricted to $[0,a)$. Append the successive suffix intervals,
+each time introducing one level on the indicated interval and
+applying $e$ to the entire active list. Take the iterated reading
+of $f$ on the result. Comparing the two initial lists by their
+union and then making identical introductions shows that $H_f$
+is Lipschitz with constant at most $\Lip(f)$, as in
+Section~\ref{coupling}.
+
+We have $b_R(J(x))_f=b_R(x)_{H_f}$. Indeed, the levels of $x$
+used in the prefix have their own joint $R$-law by projectivity.
+This is exactly the law obtained immediately before the suffix
+is introduced in the construction for $J(x)$. Parts unused by
+the prefix can be dropped by the restriction argument of
+\eqref{assoc}. The remaining steps are those defining $H_f$.
+This coordinate identity defines a continuous map on the closure
+with values in $X$.
+\end{proof}
+
+\subsection{A list of shapes}\label{shapes}
+We will prove by increasing chart height that $X_v$ is a singleton.
+Suppose this has been proved at all heights below $k\le h$ and
+fix $v$ of height $k$. In $W_v$ take a nonempty basic open subset
+$U$ of $X_v$. For the time being work in this extension.
+
+For the earlier heights take the unary laws $R^c_1$.
+We want a unary law at $v$ compatible with these. List the following
+nonnegative bounded Lipschitz functions on $\sS$ as requirements of
+reading zero.
+\begin{enumerate}
+\item For every proper ancestor occurrence $c$ and old bounded
+Lipschitz $f$, use $|f-\E_{R^c_1} f|$.
+\item If $v$ is a distinguished successor of $c$, include the
+maximum in~\eqref{uniform} for $R^c_1$, for every old unary
+observation field and every one of the specified compact sets.
+\end{enumerate}
+This is a countable list in $W_v$. Indeed $\sS$ is countable,
+so the earlier functions and fields have real codes in their own
+models. There are only finitely many predecessor occurrences,
+and their reals are countable here. The list may be empty.
+
+\begin{lemma}\label{simdensity}
+For any nonempty open $O\subseteq X_v$ there is a word $w\in S$
+with $b_R(w)\in O$, satisfying any finite part of the list to
+any positive tolerance, with any prescribed lower bound on its
+minimum and with any prescribed dyadic grid among its boundaries.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{density} for $R\star R\in L$ to choose an actual
+$x$ containing the grid with $b_{R\star R}(x)\in O$. Draw
+$w=x[u]$ with $u\sim R^v_{\#x}$. Then $b_R(w)\in O$ on a full
+set. The grid is retained since adjacent input levels have disjoint
+replacement ranges, and the minimum escapes.
+
+For an old scalar test from $c$,
+\[
+                 b_{R^v}(x)_f=b_{R^c}(x)_f=\E_{R^c_1}f.
+\]
+The first equality uses compatibility at the arity $\#x$. The
+second uses singleton at $c$, comparing $x$ to a constant input.
+Thus the absolute discrepancy has reading zero. In the distinguished
+case apply compatibility at arity $\#x$ to the old field
+$(u,t)\mapsto F(x[u],t)$. Its weak reading in $W_c$ is exactly
+$g_{R^c_1,F}$ in $L^2(\nu)$, by the same singleton calculation
+on each scalar test
+$w\mapsto\int b(t)F(w,t)\,d\nu(t)$ from~\eqref{weak}.
+Every relevant $K$ avoids the old exceptional sets. Hence each
+maximum required in the list has reading zero as well. Intersect
+the finitely many full sets and choose an actual realization.
+\end{proof}
+
+Call a tiling of $I$ a finite partition into standard dyadic cells,
+possibly of different depths, in their left-to-right order. The
+standard cells of depth $b$ are the intervals
+$[i2^{-b},(i+1)2^{-b})$.
+
+\begin{lemma}\label{tiling}
+There are words $w^1,w^2,\ldots$ of strictly increasing disjoint
+ranges, with $w^j$ containing the depth-$j$ grid, tending to zero
+on each listed discrepancy, such that the following holds. On any
+tiling $(I_i)_{i=1}^l$, choose indices
+\begin{equation}\label{legal}
+       j_1\ge\cdots\ge j_l\ge1,\qquad
+                    j_i\ge\operatorname{depth}(I_i).
+\end{equation}
+Then the word $x$ given by $x\cut I_i=w^{j_i}\cut I_i$ satisfies
+$b_R(x)\in U$.
+\end{lemma}
+\begin{proof}
+At step $j$ require the first $j$ discrepancies (or all if fewer)
+to be below $1/j$. Start with Lemma~\ref{simdensity} for $U$.
+Suppose the assertion holds through index $j$. There are only
+finitely many new tilings and index assignments with maximum $j+1$.
+In each, the new index occupies a prefix $[0,a)$. If $a<1$, it is
+a depth-$j$ grid point since the first cell of the remaining suffix
+has depth at most $j$. The rest of the tiling already specifies
+a fixed suffix. Consequently the new requirements on the prefix
+word are open conditions on its $b_R$ point by Lemma~\ref{suffix},
+using the identity when $a=1$.
+
+These conditions hold simultaneously at $b_R(w^j)$. Retile the
+prefix using the depth-$j$ cells with index $j$ and apply the
+induction hypothesis. If the adjacent suffix also starts with index
+$j$, the boundary at $a$ is already a level boundary of $w^j$.
+This gives exactly the shape with the specified suffix. Use
+Lemma~\ref{simdensity} on the resulting nonempty open set, with
+the new grid and lower bound above the preceding range. This
+produces $w^{j+1}$ and proves the lemma.
+\end{proof}
+
+\section{The height induction}\label{finishheight}
+
+There are two uses of the smoothing operation. In
+Corollary~\ref{scalar} it preserves a charge. Here we need it to
+preserve the particular restrictions obtained in Lemma~\ref{tiling}.
+
+Fix the list of that lemma. For $b\ge1$ let $C_b$ be the set of
+actual words obtained by a tiling as in~\eqref{legal} with all
+indices at least $b$. If $r$ is a unary law at this vertex, consider
+the condition
+\begin{equation}\label{late}
+                        C_b\in r\quad(b\ge1).
+\end{equation}
+
+\begin{lemma}\label{preservetiling}
+If $r$ satisfies~\eqref{late} and $y\in S$ is fixed, then
+$y[u]$ belongs to $C_b$ on a full set of $u\sim V(r)_{\#y}$,
+for each $b$. In particular $L(p,r)$ satisfies~\eqref{late} for
+every unary law $p$ on $S$.
+\end{lemma}
+\begin{proof}
+Let $D$ be a grid depth for $y$. Draw the words for its successive
+level intervals from right to left. Demand a witnessing tiling for
+the first draw with indices at least $\max(b,D)$. At each further
+draw demand such a witness with indices also strictly above all
+indices in the preceding witnesses. These demands are full after
+any fixed earlier history by~\eqref{late}. We can choose the
+finite witnesses by any fixed enumeration. Also take the full
+set where the drawn words are strictly ordered.
+
+Restrict each witnessing tiling to the level interval where its
+draw is used. A cell of depth $a$ that needs subdivision can be
+subdivided to depth $\max(a,D)$ before taking this restriction.
+Its index is still at least that depth. Concatenating the retained
+pieces gives a tiling with the required order of indices. In
+particular no index on the right has to dominate the depths of
+later draws on the left. This proves the first assertion, and
+taking the outer draw proves the second.
+\end{proof}
+
+\begin{proposition}\label{singleton}
+For every chart $v$ through height $h$, the space $X_v$ is a
+singleton in $W_v$.
+\end{proposition}
+\begin{proof}
+Proceed by induction on $k=\hst(v)$ as in Section~\ref{shapes}.
+If the assertion fails, some nonzero condition in $\B_v$ forces
+the existence of a nonempty basic open $U$ whose closure is proper
+in $X_v$. Choose a name for it there. On this condition take the
+words of Lemma~\ref{tiling} and let $r^v$ be an ultrafilter limit
+of these words along any free ultrafilter on the positive integers
+in $W_v$. The ranges escape, the grids give vanishing mesh, and
+the discrepancies tend to zero. Thus $r^v$ meets both requirements
+of Definition~\ref{compatible} with the earlier choices. It also
+satisfies~\eqref{late}, by using the whole interval with a single
+index.
+
+On the complementary condition use $R_1^v$. At all other types
+through height $k$ use their components of $R_1$. By the maximum
+principle and mixing this gives a compatible family $r$ through
+height $k$. There is no ancestry between distinct types of height
+$k$. The same name is used in every occurrence of the chosen type.
+
+Now, for $j=k,\ldots,h-1$ in succession, take a compatible family
+$p$ through height $j$ with Hilbert norm limits, using the
+\emph{outer} induction hypothesis of Theorem~\ref{height}.
+At every type through $j$ replace $r$ by $L(p,r)$.
+By Lemma~\ref{smooth} these laws are compatible and have Hilbert
+norm limits, so Lemma~\ref{extend} extends them to height $j+1$.
+By Lemma~\ref{preservetiling} condition~\eqref{late} at $v$ survives
+each replacement on the specified Boolean condition. No value of
+$r$ at a shorter height needs to stay fixed in this recursion.
+
+The resulting $V(r)$ belongs to $\C$, so $V(r)\star R\in L$.
+At $v$, for every actual word $x$, its first substitution by $V(r)$
+belongs to $C_1$ on a full set by Lemma~\ref{preservetiling}.
+Hence $b_{V(r)\star R}(x)$ belongs to the closure of $U$, by
+Lemma~\ref{tiling} and the iterated limit formula. The closure
+of all these points is $X_v$. This contradicts the choice of $U$
+and proves the inner induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{height}]
+In each component take a bounded $D$-Lipschitz Hilbert map $F$ on
+$\sS$. For any actual $x$ the weak mean and the second moment of
+$F(x[u])$ under $u\sim R_{\#x}$ are independent of $x$. Indeed,
+apply Proposition~\ref{singleton} to the scalar projections and
+to the squared norm function. The variance is therefore independent
+of $x$ as well. But~\eqref{bound} with weights $D$ times the
+indicators of the level intervals of $x$ gives
+\[
+            \VV_{R_{\#x}}\bigl(F(x[u])\bigr)
+                  \le 8D^2\sum_\xi|\{s:x(s)=\xi\}|^2 .
+\]
+The right side can be made arbitrarily small by using finer grids
+with distinct levels. Thus the variance is zero. Taking $x$ constant
+gives Hilbert norm limits for $R_1$. It is already compatible,
+which completes the outer induction, including its initial case.
+\end{proof}
+
+\section{Conclusion and an integral identity}\label{endproof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{height} and Corollary~\ref{scalar} give the single
+family of names satisfying~\eqref{agreement}. Section~\ref{symmetry}
+places its union in the symmetric extension and proves the stated
+measurability conclusion. All chart types and all assignments used
+are sets in the choice ground. The relative consistency implication
+now follows by the symmetric extension theorem and the relative
+consistency of $\ZFC$ over $\ZF$ via the constructible universe.
+The converse is immediate.
+\end{proof}
+
+The construction gives the following additional information about
+the charge. For a charge $m$ let $L_m$ be its positive unital
+functional on bounded sequences, defined first on finite-range
+sequences and then by uniform dyadic approximation. This definition
+works in $\ZF$.
+
+\begin{corollary}\label{medial}
+In the symmetric model the charge constructed above satisfies
+\[
+   \int_T L_m\bigl((a_i(t))_{i\in\omega}\bigr)\,d\nu(t)
+      = L_m\left(\left(\int_T a_i(t)\,d\nu(t)\right)_{i\in\omega}\right)
+\]
+for every uniformly bounded sequence of Borel functions given by
+a sequence of codes.
+\end{corollary}
+\begin{proof}
+Localize the codes to a present chart $c$. In $W_c$ use the field
+\[
+               F(x,t)=\int_I a_{x(s)}(t)\,ds
+                         \qquad (x\in\sS).
+\]
+It is uniformly Lipschitz with constant twice a common bound.
+The weak reading in~\eqref{weak} for any unary law whose histogram
+is $L_{m_c}$ has a common version $g$ determined by
+\[
+             \int_T b g\,d\nu
+                 = L_{m_c}\left(\left(\int_T b a_i\,d\nu
+                                           \right)_{i\in\omega}\right).
+\]
+This uses the finite sum over each actual word, followed by the
+histogram identity.
+
+Take a present distinguished successor $d$ of $c$. For any
+$t\in G_{c,d}$ in $N$, choose a present $v$ containing $d$ in
+its ancestry with $t\in W_v$. Consider the iteration in
+Corollary~\ref{scalar} at height $\hst(v)$. At that step the
+maximum discrepancy from $g$ on each $K_{c,d,j}$ has reading
+zero at $d$, hence also at $v$ by scalar agreement. The maxima
+computed in $W_d$ persist to $W_v$. Evaluating at $t$ in one of
+these compact sets gives
+\[
+                  L_m((a_i(t))_i)=g(t).
+\]
+Indeed on bounded sequences in $W_v$ the functional of the final
+charge agrees with the current histogram there, by uniform
+approximation from indicators. This proves the identity off a
+coded null set, and taking $b=1$ gives the asserted formula.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Glazer}
+E.~Glazer, \emph{Interactions Among Principles of Choice, Forcing,
+and Measure Theory}, doctoral dissertation, Harvard University,
+2023, \href{https://nrs.harvard.edu/URN-3:HUL.INSTREPOS:37378151}{Harvard DASH}.
+\bibitem{Karagila}
+A.~Karagila, \emph{Fodor's lemma can fail everywhere},
+\href{https://arxiv.org/abs/1610.03985}{arXiv:1610.03985}.
+\bibitem{Larson}
+P.~B.~Larson, \emph{The Filter Dichotomy and medial limits},
+\href{https://arxiv.org/abs/1009.0065}{arXiv:1009.0065}.
+\bibitem{Solovay}
+R.~M.~Solovay, A model of set-theory in which every set of reals is
+Lebesgue measurable, \emph{Ann. of Math.} (2) \textbf{92} (1970),
+1--56.
+\end{thebibliography}
+\end{document}

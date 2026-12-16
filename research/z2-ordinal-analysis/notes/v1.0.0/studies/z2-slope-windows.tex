@@ -1,0 +1,696 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ot}{otp}
+\DeclareMathOperator{\KB}{KB}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\ind}{\text{-}\mathsf{IND}}
+\newcommand{\AC}{\text{-}\mathsf{AC}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bh}{\mathbf h}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf s}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hit}{\mathsf{Hit}}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\Gen}{\mathcal G}
+\newcommand{\Ord}{\mathcal D}
+\newcommand{\cov}{\sqsubseteq}
+\newcommand{\fF}{\mathcal F}
+\newcommand{\M}{\mathsf M}
+\newcommand{\R}{\mathsf R}
+\newcommand{\D}{\mathsf D}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\zz}{\mathbf 0}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\out}{\operatorname{out}}
+\title[Slopes and comprehension]{Slopes of finite walks and the ordinals of comprehension}
+\author{}\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+We assign a recursive order to a list of finite directed graphs
+whose edges carry a cost and an output. The last level with a
+productive zero-cost cycle determines comprehension. The last level
+with such a cycle or two compatible cycles of different slopes
+determines number induction. A single block after a strict increase
+can contain the entire preceding order. The construction uses
+numerical readings of unary expressions. Its only unspecified
+numbers are values of two kinds of selections. Arithmetic is evaluated
+directly, and the payoff of an alternating selection uses only two
+adjacent positions. We give the ordinal and function calculations,
+including their dependence on the earlier uniform realization results.
+\end{abstract}
+\maketitle
+
+\section{The graph invariant}
+
+An edge of a finite directed graph has weight $(a,b)\in\N^2$.
+Weights add along a walk. Fix sets of initial and final vertices
+and allow walks of length zero. Put
+\[
+        V(t)=\{x:\text{some accepting walk has weight }(t,x)\}.
+\]
+Discard vertices on no accepting walk. A cycle below means a simple
+directed cycle. A pair is compatible if one accepting walk can visit
+a vertex of each, in either order. Give the graph one of three types,
+in order of precedence.
+\begin{enumerate}
+\item[$\bh$] Some cycle has weight $(0,b)$ with $b>0$.
+\item[$\bp$] Two compatible cycles of positive cost have distinct
+ratios of output to cost.
+\item[$\bs$] Neither condition holds.
+\end{enumerate}
+All tests are finite. A loop of weight $(1,1)$ alone at an initial
+and final vertex gives $\bs$. Adding a loop of weight $(1,0)$
+gives $\bp$. Adding a loop of weight $(0,1)$ gives $\bh$.
+Two loops on mutually exclusive branches need not give $\bp$,
+even when their slopes differ.
+
+For a finite list $G=(G_1,\dots,G_r)$ let $n$ be the last $\bh$
+position and $m$ the last position of type $\bh$ or $\bp$.
+Count from one and use zero for an absent position. Set $T_0=\A$,
+$T_n=\Pi^1_n\CA$ for $n>0$, with set induction, and
+$T_{n,m}=T_n+\Sigma^1_m\ind$ with parameters and prenex formulas.
+At zero use arithmetic induction. Write $\lambda_{n,m}$ for the
+supremum of the types of recursive orders provably well-ordered in
+$T_{n,m}$.
+
+\begin{theorem}\label{class}
+The order $\C(G)$ of Section~\ref{reads} satisfies
+\[
+   \ot\C(G)=\lambda_{n,m},\qquad
+   \PT(T_{n,m})=\{u\mapsto f(u,L_{G,k}(u+c)):
+         f\text{ primitive recursive},\ k\ge1,\ c\in\N\}.
+\]
+Every fixed proper initial segment is provably well-ordered in
+$T_{n,m}$. Thus one may decide equality and strict comparison of
+the types of these entire orders by the two finite graph tests,
+using lexicographic comparison of $(n,m)$.
+\end{theorem}
+
+We use the strict inequalities from \cite[Sections 5--6]{bits},
+\[
+ \lambda_{n,n}<\lambda_{n,n+1}<\cdots,\qquad
+ \sup_{m\ge n}\lambda_{n,m}<\lambda_{n+1,n+1}.
+\]
+The calculation of each individual order below is independent of
+that strictness input. Section~\ref{jump} gives the additional
+embedding result and the order for $\Z$.
+
+\begin{lemma}\label{slope}
+At type $\bh$ some fixed $t$ has $x_0+jD\in V(t)$ for all $j$,
+with $D>0$. In the absence of $\bh$ there is a constant $K$ with
+$x\le K(t+1)$ for $x\in V(t)$. At type $\bp$ there are constants
+$t_0,x_0,A,B,D$, $D>0$, such that
+\[
+     x_0+NB+jD\in V(t_0+NA)\qquad(0\le j\le N).
+\]
+At type $\bs$ the cardinalities of the $V(t)$ are uniformly bounded
+by a fixed standard integer. All these estimates have arithmetic
+proofs for each fixed graph.
+\end{lemma}
+\begin{proof}
+Insert a vertical cycle repeatedly at a visit on an accepting walk.
+Otherwise delete cycles to leave a simple path. Zero-cost deleted
+cycles have output zero and each positive-cost cycle contributes
+at most a fixed constant times its cost. The simple path has bounded
+output. For the second case take an accepting walk of weight
+$(t_0,x_0)$ visiting both cycles. Write their weights as $(a,b)$
+and $(c,d)$, ordered so that $cb<ad$. Insert $(N-j)c$ copies of
+the first and $ja$ of the second at their visits. The extra weight is
+\[
+                (Nac,\ Ncb+j(ad-cb)).
+\]
+In the remaining case all positive-cost cycles deleted from one
+walk have the same slope. Indeed their vertices were visited on
+the original walk. For fixed total cost, the remaining simple path
+and that one slope determine the output. Include a further case for
+no positive-cost cycle. There are only finitely many possibilities.
+Cycle deletion, insertion and counting use ordinary finite induction.
+Membership $x\in V(t)$ is primitive recursive uniformly in the
+graph. In the graph of states with two accumulated values bounded
+by $t,x$, a reachable state has a simple witnessing path.
+\end{proof}
+
+\section{A numerical test on a word}\label{reads}
+
+We give the finite recipe before its interpretation. A point is a
+closed expression and a stream is an expression with one input
+place $v$, which may be repeated or unused. Write $A[u]$ for
+substitution at every free place. Use the operations
+\[
+  0,\quad S,\quad\operatorname{pred},\quad +,\quad\cdot,\quad\dot-,\quad
+  p,\quad l,\quad r,\quad [x=y],\quad b.
+\]
+Use Cantor pairing $p$ and its projections $l,r$, truncated
+predecessor and subtraction, and $1$ for equality, $0$ otherwise. On the finite
+word $\sigma$ the expression $b(u)$ reads the entry at $u$.
+In addition to composition with these operations, allow the
+following unary symbols with \emph{closed labels}:
+\[
+         \M_A,\qquad \R_{i,P,z,H},\qquad \D_{i,P,t}.
+\]
+Here $A,P,H$ are previously formed streams, $z,t$ are previously
+formed points and $1\le i\le r$. Each displayed symbol can be
+applied to any expression. Substitution never enters a label.
+The place in a stored stream is local to that stream. Thus one
+cannot vary $z$ in a stored reply label by substituting for $v$.
+Expressions are finite trees. In particular stream equality in a
+label is literal equality, without any enumeration of formulas.
+
+For streams put $(H\otimes F)[v]=p(H[v],F[v])$ and let $\zz$ be
+the constant zero stream. Write $P[x,j,y,z]$ for application to
+the fixed right-nested pair of the four arguments. The following
+instructions return bits. For the terminal instruction form
+\begin{align*}
+ A[v]&=P[x,r(v),H[r(v)],H[S r(v)]],\qquad q=\M_A(0),\\
+ E_0(P,x,H)&=[A[p(0,q)]=0].
+\end{align*}
+For the higher instructions use the abbreviation
+\[
+ E_i(P,x,H)=1-E_{i-1}(P,x,H\otimes \R_{i,P,x,H}).
+\]
+Here a symbol used as a stream is applied to $v$. Bit complement
+can be written as equality with zero. The last kind of symbol has
+a prescribed value at each use:
+\[
+ \D_{i,P,t}(u)=
+ \begin{cases}
+     E_i(P,u,\zz)&\text{if the value of $u$ belongs to
+                     $V_i(\val(t))$},\\
+     0&\text{otherwise}.
+ \end{cases}                                                     \tag{1}
+\]
+In forming the label inside $E_i$, use the closed expression $u$
+itself. Evaluate the bit even when the guard is false. No bit
+is guessed.
+
+\subsection*{Filling a finite list}
+For $k\ge1$ take all the following tests on all arguments of
+tree size at most $k$ of the indicated sorts, at all available
+levels. Include the values of all points of size at most $k$.
+Sizes count all written nodes including the contents of labels,
+with each level index an atomic colour among the $r$ colours.
+Use ordinary integer arithmetic in the tests.
+\begin{enumerate}
+\item For each stream $A$ and points $u,v'$ require
+\[
+             u=v'\quad\Longrightarrow\quad A[u]=A[v'].
+                                                               \tag{2}
+\]
+Equalities in tests concern the calculated numbers.
+\item For streams $A$ and points $x,j$ put $q=\M_A(x)$.
+Require
+\begin{align*}
+ A[p(x,j)]=0&\ \Longrightarrow\ A[p(x,q)]=0,\\
+ A[p(x,q)]=0,\ q\ne0&\ \Longrightarrow\
+                    A[p(x,\operatorname{pred}(q))]\ne0.
+                                                               \tag{3}
+\end{align*}
+\item For streams $P,H,F$ and a point $x$ require
+\[
+       E_{i-1}(P,x,H\otimes F)=0
+                  \quad\Longrightarrow\quad E_i(P,x,H)=1.
+                                                               \tag{4}
+\]
+\end{enumerate}
+
+Calculate all displayed expressions, including the parts of
+implications with false premise. On a word of length $l$, require
+every numerical value encountered to be below $l$, including every
+input address and value. This bound concerns expression values,
+not the work space of arithmetic or graph algorithms. The only
+blank places to be filled are the readings $\M_A(u)$ and
+$\R_{i,P,z,H}(u)$. Use an integer below $l$ for each, with the
+same answer for a repeated label at equal numerical inputs.
+Always evaluate the input of a reading. Stored labels themselves
+are inert. Calls of (1) are computed, with (2) testing their
+compatibility even when distinct expressions for equal points
+produce different reply labels.
+
+For clarity, to expand a call (1), retain its input as an opaque
+argument with its already calculated value and its original spelling.
+The $i$ successive attachments introduce reply readings whose labels
+are inert. At the bottom, evaluating $A[p(0,q)]$ uses the old $P$,
+the zero stream, and those replies. Any further evaluated $\D$ in
+$P$ is a proper syntactic subexpression of the original symbol
+including its label. No expansion takes place in the new search
+label. The same convention applies to the initial tests, whose
+$H$ can be arbitrary. This gives a primitive recursive expansion:
+process ordinary expressions from their children upwards, and for a
+copy call recurse on the stored $P$ with the argument passed by
+value and spelling. Substituted occurrences of that argument reuse
+its calculated value. One can first draw this finite computation
+with formal inputs and then try the finitely many fillings. For
+example, at most $r$ replies are adjoined per copy expansion, and
+each ordinary occurrence introduces at most a fixed polynomial in
+$r+1$ many immediate calls apart from substitution of already
+calculated arguments. The depth of nested copy expansion is bounded
+by the initial syntax depth plus the initial test. The sizes of
+retained spellings are bounded by iterating finite substitution
+bounds. All bounds are independent of the entries of $\sigma$.
+
+Let $\T(G,k)$ consist of words with no successful filling. A filling
+persists on extension, and the lists of tests increase with $k$.
+Define
+\[
+ \C(G)=\sum_{k\ge1}\KB(\T(G,k)),\qquad
+ L_{G,k}(u)=\min\{l:\nexists \sigma\in\T(G,k)\
+   (|\sigma|=l\ \land\ (\forall j<l)\ \sigma(j)\le u+j)\}.
+\]
+Use descendants first and increasing sibling order. The construction
+has no choices of partial arithmetic operations, no relation
+vertices or incidence signs, and no choice of an equivalence relation
+on vertices. The search over the two kinds of numerical readings
+remains. In particular the terminal test is a check on two adjacent
+positions, even at high levels.
+
+
+\section{What the selection tests force}
+
+We describe the limiting argument carefully, since replacing
+actual arithmetic by guessed finite tables would change the test.
+Call a finite set $F$ of patterns as in \cite[Section 1]{arrows}
+unavoidable if every total function on the numbers has one of the
+patterns in its graph with the two arrows $S,b$ and root $0$.
+Embeddings are injective and preserve the root and both arrows.
+In a finite word use its positions as vertices and draw only arrows
+with both endpoints present. Write $\Av(F)$ for the words with no
+such embedding and $\Hit(F)$ for the unavoidability sentence.
+
+\begin{lemma}\label{limit}
+If for arbitrarily large $k$ some word in $\Av(F)$ has a successful
+filling, there is a model of $T_{n,m}$ with a function coded by a
+set whose two-arrow graph omits $F$.
+\end{lemma}
+\begin{proof}
+Choose fillings along strictly increasing $k$. For each pair of
+closed point expressions stabilize equality of their values along a
+diagonal subsequence. All point expressions are eventually read,
+and each fixed finite list of equalities and inequalities has its
+eventual pattern simultaneously. Use equivalence classes of points
+under eventual equality as numbers. The ordinary numerical
+operations respect this relation since they are evaluated literally.
+So does $b$. Every universal quantifier-free law of these ordinary
+arithmetic operations true on $\N$ persists, including the successor,
+predecessor, pairing and recursion laws. In fact any universal
+quantifier-free law in the ordinary arithmetic and input language that holds for all
+the chosen inputs on all available instances persists. The classes
+need not be standard numbers.
+
+Every stream defines a unary map on this domain by substitution
+and (2). Its values are compatible with the operations on its
+outermost expression. In particular a fixed selection symbol is a
+function of its final argument. We have no need to identify two
+labels containing different names of the same parameter. If a
+finite pattern embedded into the resulting graph, choose closed
+representatives of its vertices. Each required successor and read
+equation, the root identity and all distinctness conditions would
+hold simultaneously in some filling with all these values below
+the length. This contradicts omission.
+
+As sets take the zero sets of streams, identifying sets by their
+elements. Each stream has its graph in this domain, by comparing
+its value at the first projection with the second. Conversely every
+total function whose graph is a set has a representing stream:
+apply $\M$ to the stream whose zero set is that graph. The first
+line of (3) and uniqueness give the function. The same line gives
+existential number projection for any zero set by substitution
+of the selected argument. Equality tests and composition give all
+Booleans and arithmetic terms, and projections handle tuples.
+Thus the domain is closed under arithmetic comprehension.
+
+For set induction let $B$ vanish at zero and suppose its zero set
+is closed under successor. If $B$ is nonzero somewhere, apply (3)
+to $A[v]=[B[r(v)]=0]$ at $x=0$. The selected $q$ has $B[q]\ne0$,
+so $q\ne0$. Then $B[\operatorname{pred}(q)]=0$, a contradiction.
+This proves $\A$, including the arithmetic needed below. In
+particular $b$ has a graph set. These arguments use (3) even at
+nonstandard points and never infer the leastness of its choice.
+
+For functions in this domain define
+\begin{align*}
+ B_0(P,x,H)&\ \longleftrightarrow\
+       \exists j\ P[x,j,H[j],H[j+1]]=0,\\
+ B_i(P,x,H)&\ \longleftrightarrow\
+       \exists F'\ \neg B_{i-1}(P,x,H\otimes F').
+\end{align*}
+Here function quantification runs through coded total functions.
+The terminal bit is correct by (3). At the next level a positive bit
+already exhibits a reply, by its definition as the complement of
+the lower bit. Conversely every possible challenger has a stream
+name, so (4) forces the positive bit whenever such a reply exists.
+Induction on $i$ gives
+\[
+              E_i(P,x,H)=1\quad\Longleftrightarrow\quad B_i(P,x,H).
+                                                               \tag{5}
+\]
+This proves independence of the answer from the spellings used in
+reply labels. It imposes no such independence on the replies.
+
+We require (1) in the limit only at the progressions in
+Lemma~\ref{slope}. For a vertical progression take $t=t_0$ and
+$u=x_0+jD$. For a sloping pair take $t=t_0+NA$ and
+$u=x_0+NB+jD$ with $j\le N$. These ordinary integer identities
+and inequalities suffice to force the guard on every sufficiently
+late filling. For the inequality one can use $j+d=N$ with a point
+representing $d$. Thus (1) and (5) give the right bits on the
+entire internal progression. This does not assume that a pointwise
+limit preserves the reachability algorithm on arbitrary nonstandard
+arguments.
+
+By Lemma~\ref{normal} below, every prenex $\Sigma^1_i$ predicate
+of $j$ is $B_i(P,j,\zz)$ for an arithmetically obtained $P$.
+Precompose its coordinate by decoding the progression, with arbitrary
+default off it, using arithmetic comprehension and the function
+representation above. A vertical progression gives a set of its
+answers at all $j$. The triangular progression gives the set through
+each $N$, with $N$ a parameter throughout. Bounded truth sets give
+the corresponding induction by ordinary set induction up to a
+counterexample. Taking the last positions and padding lower
+quantifier prefixes proves $T_{n,m}$.
+\end{proof}
+
+\begin{lemma}\label{normal}
+Over $\A$ the predicates $B_i(P,x,\zz)$ for $i\ge1$ represent all
+prenex $\Sigma^1_i$ predicates with set and number parameters.
+The terminal check needs only the two consecutive entries displayed
+above.
+\end{lemma}
+\begin{proof}
+Code each block by one function, with arithmetic decoding and a
+right inverse. In the innermost existential test in its current
+polarity incorporate into its function the numerical Skolem
+functions of the arithmetic matrix. Correct choices follow by
+least witnesses to the fixed arithmetic subformulas, proceeding
+outwards with earlier universal numbers as arguments. Hence the
+last test is passage of all finite checks on the joint sequence
+of moves. On a prefix of length $j$ simulate the first $j$ numerical
+instances for $j$ steps, postponing missing reads. Each failed full
+instance is eventually detected. Interleaving finitely many functions
+in a single tape is arithmetic. These are fixed-formula arguments
+in $\A$.
+
+It remains to implement the prefix test without a prefix operation
+in the construction. Enlarge the last existential tape by pairing
+its ordinary entry at $j$ with a number $q_j$. Decode the nested
+pair at $j$ by the fixed number of projections, omitting the leading
+zero and removing the extra number. Call the resulting joint
+ordinary digit $d_j$. The arithmetic payoff $P$ returns zero for a
+violation of any of the following requirements:
+\[
+    j=0\ \Longrightarrow\ q_j=0,\qquad
+    q_{j+1}=S p(q_j,d_j),\qquad
+    \text{the finite checks pass on the prefix coded by }q_j.
+\]
+Use a failing check for an invalid length and return one otherwise
+when all requirements hold. The two adjacent entries suffice.
+By arithmetic induction every passing run has exactly the genuine
+prefixes. Conversely, for any ordinary tapes the correct prefix
+sequence exists by arithmetic comprehension. Its dependence on
+all the earlier tapes is permissible because it belongs to the last
+existential test. At that test $\neg B_0$ says there is no violation.
+Each preceding operation adds an existential function and changes
+polarity. This proves both directions, including even numbers of
+alternations where the last existential test occurs negatively.
+\end{proof}
+
+\section{Realizing the calls}
+
+\begin{lemma}\label{upper}
+For every fixed $G,k$, $T_{n,m}$ proves that $\T(G,k)$ has no
+infinite branch.
+\end{lemma}
+\begin{proof}
+Given a proposed total input, interpret the streams by coded functions.
+Use least zeros, with default zero, for $\M$. For each individual
+$\R_{i,P,z,H}$ choose a function witnessing $B_i(P,z,H)$ if
+true, and the constant zero function otherwise. For $\D$ use the
+characteristic function of $B_i(P,-,\zz)$ on the specified fibre
+and zero elsewhere.
+
+We justify this last function internally. At type $\bh$ use
+comprehension. At type $\bp$ the linear ceiling of
+Lemma~\ref{slope} reduces the request to a bounded truth set.
+For a formula $\exists Y\,Q(j,Y)$ with $Q$ in $\Pi^1_{i-1}$ or
+arithmetic, consider attainable lengths of lists of distinct
+positions through the bound with one array of witnesses. This is
+$\Sigma^1_i$ by putting the bounded universal check into the first
+universal block of $Q$ or keeping it arithmetic. Induction yields
+a greatest length, since otherwise attainability of a length at
+least $a$ propagates past the bound plus one. Appending a witness
+at any missing true position contradicts maximality. At type $\bs$
+the fibre is contained in a list of fixed standard length by
+Lemma~\ref{slope}. Arithmetic produces such a list by the ceiling
+and bounded search, with padding and a validity flag. Finitely
+many cases of excluded middle give the required answers at any
+projective level.
+
+Only finitely many labels occur, counting the labels created by
+expansion and all their subexpressions. Interpret these in order of
+syntactic dependency. The semantic definition of $\D$ just given
+uses $B_i$ directly and thus does not require prior interpretation
+of any replies newly introduced by expansion of that call. In
+particular a closed label inside a repeated stream can be interpreted
+once. All uses of its final argument then use the same function.
+Induction on $i$ proves that the calculated bits agree with $B_i$
+for the finitely many expanded calls, since each selected reply
+is optimal. This gives (1)--(4), including equality for different
+spellings of the arguments of $\D$. The number of choices has a
+standard finite bound before the input is seen. Thus no choice
+scheme or induction on an unbounded number of set choices is being
+used. A prefix longer than all calculated values realizes the
+finite list.
+\end{proof}
+
+\begin{corollary}\label{cofinal}
+For every finite two-arrow family $F$ we have
+\[
+ T_{n,m}\vdash\Hit(F)\quad\Longleftrightarrow\quad
+ (\exists k\ge1)\ \A\vdash\Av(F)\subseteq\T(G,k).
+\]
+\end{corollary}
+\begin{proof}
+Lemma~\ref{limit} immediately gives the actual inclusion in the
+forward direction. For its verification in arithmetic use the
+following finite version. Take the tree whose nodes through stage
+$h$ record the equality patterns on the closed expressions of size
+at most $h$. Require compatibility under restriction. Check all
+the following laws whenever all terms involved are present.
+\begin{enumerate}
+\item Check congruence in numerical arguments, the recursion laws
+for arithmetic, successor separation and injectivity, predecessor
+laws, both pairing inverses and the pairing equation, and the two
+cases of the equality indicator. Use $x\le y$ for
+$x\mathbin{\dot-}y=0$. Include the discrete linear order laws,
+$x\le y\Rightarrow x+(y\mathbin{\dot-}x)=y$ and $x\le x+y$.
+\item Check (2)--(4) and the progression instances of (1).
+Expand the bit abbreviations as written. At a triangular progression
+use $j+d=N$ as the premise. Other values of a copy symbol may
+remain unconstrained apart from congruence. No truth predicate or
+evaluation of reachability in the limit is required.
+\item Forbid all realizations of a member of $F$ by the available
+terms, using the equations for the two arrows and the pairwise
+disequalities.
+\end{enumerate}
+Take at stage $h$ the instances with parameter expressions of size
+at most $h$ for which all displayed expressions are also of size
+at most $h$. A branch gives the model in Lemma~\ref{limit}, by the
+same proof. The listed arithmetic laws suffice there since the
+zero-set argument gives induction, after which primitive arithmetic
+coding is available. In particular truncated subtraction provides
+a named witness to a numerical difference. By finite branching
+some standard height is empty. This finite fact is verifiable in
+arithmetic.
+
+For a sufficiently large fixed $k$ all finitely many tests through
+that height are present in a filling or follow from actual
+arithmetic. The progression instances hold by Lemma~\ref{slope}.
+The equality pattern of a successful filling on a word omitting
+$F$ would therefore survive through that height. This proves the
+verified inclusion. Conversely the inclusion and Lemma~\ref{upper}
+exclude any avoiding infinite sequence.
+\end{proof}
+
+\section{The orders and the jumps}\label{jump}
+
+\begin{proof}[Proof of Theorem~\ref{class}]
+By Lemma~\ref{upper} each fixed tree is provably well-founded in
+$T_{n,m}$. Arithmetic comprehension turns a descending
+Kleene--Brouwer sequence into a branch by the eventual stabilization
+of successive digits. Thus every fixed finite sum with a last point
+is provably well-ordered, giving the upper bound and the claim for
+proper segments.
+
+Recall the finite-frame construction of \cite[Lemma 4.1]{arrows}.
+For any primitive recursive tree $R$, a counter machine starts
+ready, guesses the next digit into one register and tests whether
+the longer sequence belongs to $R$. It returns to the ready state
+on success and stops on failure. Its test terminates provably in
+arithmetic. Write each state and its registers increased by one
+after a zero marker. Require a fixed initial frame, correct frame
+spacing and positive fields, nonhalting states and a valid transition
+at each pair of frames. All failures are finite two-arrow patterns:
+draw the offset chains, reads and successor comparisons, and take
+all partitions of their vertices giving the failed check. Include
+all fields needed for each check. A finite node maps to the trace
+through its last ready state. This preserves proper extension and
+the order of the first difference. Infinite legal traces correspond
+to paths over $\A$. Hence Corollary~\ref{cofinal} embeds each
+provably well-founded primitive recursive tree into one block.
+
+Apply this to the decreasing lists of a certified primitive recursive
+order. The rank of the empty list is the input type and is bounded
+by the position of its image in the block. For an arithmetical
+definition of a provably well-ordered recursive comparison, use
+the primitive recursive tree guessing the sequence and checking
+arithmetic witnesses on its consecutive pairs
+\cite[Section 5]{arrows}. Specifically assign the witness of
+query $a$ for pair $i,i+1$ to the auxiliary field at position
+$1+p(i,a)$, simulating available tests for bounded time. Least
+true witnesses for each pair give compatible lifts of all finite
+descents, since neither endpoint can change after that position.
+A branch would be an internal descent. This gives the lower bound
+also for this convention on presentations.
+
+The controlled levels are primitive recursively searchable and
+finite branching proves totality of each clock in the theory.
+Conversely apply the frame test to a provably total deterministic
+counter program allowing arbitrary initial input $u$. Use unit
+steps and no further guesses. All its live frames avoid the finite
+violation family uniformly in $u$. Corollary~\ref{cofinal} puts
+them in one tree. Register values after $t$ steps are at most
+$u+t+c_0$ and their positions $j$ satisfy $j\ge t$. A single
+shift covers the positive coding and all state values. The first
+empty length therefore bounds the number of live steps, so bounded
+simulation gives the stated postprocessing. The lexicographic
+comparison now follows from the strictness results cited above.
+\end{proof}
+
+Write $G_{n,m}$ for $n$ copies of the one-vertex graph with loops
+$(1,0),(0,1)$ followed by $m-n$ copies with loops $(1,0),(1,1)$.
+Use $\C_{n,m}=\C(G_{n,m})$ and $\C_{n,\omega}=\sum_{m\ge n}\C_{n,m}$
+over finite $m$.
+
+\begin{theorem}\label{embed}
+A single block of $\C_{n,m+1}$ contains an extension and
+first-difference preserving copy, on the constituent trees, of
+$\C_{n,m}$. A single block of $\C_{n+1,n+1}$ likewise contains
+$\C_{n,\omega}$. Moreover
+\[
+                  \ot\sum_{n<\omega}\C_{n,\omega}=|\Z|_{\Pi^1_1}.
+\]
+The sum has provably well-ordered standard proper initial segments
+in $\Z$. Its separate block clocks give exactly $\PT(\Z)$ with the
+shifts and postprocessings of Theorem~\ref{class}.
+\end{theorem}
+\begin{proof}
+We need uniform realization for the source, including variable
+$k$. We specify the additional logical dependencies rather than
+inferring this from individual block proofs. For the first assertion
+use $\Sigma^1_{m+1}$ induction to build the semantic record in
+Lemma~\ref{upper}. The expanded finite schedule and its subexpression
+lists are primitive recursive. Process them in dependency order.
+A single real records the functions and all numerical values.
+Ordinary operations, composition and least numerical selections
+have arithmetic checks. A reply has to succeed if a successful
+reply exists. This has complexity at most $\Pi^1_i$ at level $i$.
+A bounded copy stores the array of witnesses for its positive
+positions obtained in Lemma~\ref{upper}. Verification including
+negative bits is then $\Pi^1_i$. A whole copy has correctness
+$\Pi^1_{i+1}$ since a universal number precedes the positive
+test. For $n<m$ this is at most $\Pi^1_m$. The tests are uniform
+for fixed $m$ since $P,H$ in each $B_i$ are already recorded
+functions. Thus existence of a partial record is $\Sigma^1_{m+1}$
+and one more entry is available as in Lemma~\ref{upper}.
+
+At $m=n=0$ use arithmetic checks. At $m=n>0$ temporarily use
+$\Sigma^1_n$ choice to attach an array of witnesses for the
+positive entries of each whole top copy. This reduces its check
+to $\Pi^1_n$. Transfer the resulting well-foundedness assertion
+by the conservation argument of \cite[Lemma 5.2]{bits}. This step
+depends on the constructible inner model argument there, including
+preservation of the additional induction.
+
+For the second assertion use in $T_{n+1}$ a coded $\beta$-model of
+$T_n$ as in \cite[Section 6]{bits}, using a $\beta$-model of
+$\mathsf{ATR}_0$ at zero. Arithmetic truth relative to its code
+gives satisfaction uniformly for the $B_i$ with variable $i$.
+For a stream in the model use model names as functions and choose
+least successful names for replies. Only the first $n$ levels
+need whole copies. Higher copies have bounded support, so the
+ambient finite bit string yields a numerical parameter for one
+fixed arithmetic comprehension in the model. Each individual
+arithmetic operation on coded functions also uses a fixed
+comprehension instance, by evaluating one constructor at a time.
+The recurrence for the satisfaction values verifies the selected
+bits through the whole schedule. Each tree has a code in the model
+by its uniform arithmetic definition. Absence of model paths thus
+transfers by $\beta$-correctness for all $m,k$.
+
+For the first source put a digit $k\ge1$ before its block words,
+and for the second put digits $m,k$ before them. Include all
+prefixes. The target proves the combined primitive recursive tree
+pathless by the preceding uniform arguments. Apply the frame
+construction and Corollary~\ref{cofinal}. Restricting to the words
+with complete headers gives the two embeddings.
+
+The ordinal of a theory here is additively indecomposable by
+closure under sums and successors of certified orders. Consequently
+each increasing row sum has type the supremum of its summands,
+and likewise for the outer sum. The finite comprehension theories
+have deductive union $\Z$ by prenexing, representing bound numbers
+by functions read at zero when necessary. This gives the type
+and the function claim by finiteness of proofs. The uniform
+second assertion covers each complete fixed row in the next
+theory, hence every fixed proper segment of the sum in $\Z$.
+\end{proof}
+
+\section{Scope}
+
+The graph test gives an effective invariant for whole orders. A
+change in a single edge can alter a slope, producing an unbounded
+finite family of simultaneous tests, or it can produce an infinite
+family at fixed cost. The distinction persists after summing over
+all round bounds. Unbounded costs alone predict neither jump.
+The geometry of compatible walks supplies the lower progressions
+as well as the upper bounds.
+
+The construction retains unary expressions, numerical fillings and
+a search for the absence of a filling. The proof of the upper bound
+still interprets the selections by functions. We have not derived
+a native Bashicu expansion rule, assigned autonomous ordinal
+operations to individual expression constructors, or extracted a
+primitive recursive proof compiler from the compactness argument.
+
+The file \texttt{AdjacentSelections.lean} checks the boundary
+argument without induction on points, the passage from (4) to
+(5) given terminal correctness, and the equivalence of the two
+adjacent checks with the full running record.
+The file \texttt{SlopeWindows.lean} proves the trichotomy for
+arbitrary sums of a fixed finite list of weights. It checks the
+equal-cost rectangle, the linear bound in the absence of vertical
+generators and uniqueness at fixed cost for equal slopes. The
+reduction from graph walks to compatible cycles, the model
+constructions and the ordinal theorems are mathematical proofs in this
+draft.
+
+\begin{thebibliography}{9}
+\bibitem{bits} \emph{Collecting bits in finite relations and the
+ordinals of induction and comprehension}, companion manuscript.
+\bibitem{arrows} \emph{Two arrows and projective comprehension},
+companion manuscript.
+\end{thebibliography}
+\end{document}

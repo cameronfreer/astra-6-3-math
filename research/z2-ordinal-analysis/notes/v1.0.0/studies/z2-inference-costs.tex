@@ -1,0 +1,526 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rk}{\operatorname{row}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\WF}{\operatorname{WF}}
+\title{Axiom costs and equality transport in a Bashicu reduction of second-order arithmetic}
+\date{}
+\begin{document}
+\maketitle
+
+A single-seed reduction takes an ordinary Hilbert proof of a minimum
+principle to a height $h$ of the two-column Bashicu seed $S_h=(0^h)(1^h)$.
+Its height calculation uses a list of instructions for the input proof
+and another for a fixed transfer derivation specialized to the input
+relation. We determine precisely when a primitive recursive function
+on the original proof number prints the first list. We then bound
+two parts of the remaining equality computation for unrestricted inputs.
+
+\section{The domain of the numerical printer}
+Proofs and formulas are finite trees with atom and ordered-fork
+constructors. The original serialization writes them in postfix order,
+with binary instructions for atom values. A proof has logical and
+theory axioms, modus ponens, universal generalization, free
+strengthening and simultaneous free substitution. A leaf is a proof
+node whose rule is an axiom. Let $S(p)$ assert that each use in $p$ of
+substitution of equal \emph{sets} into a formula has predicate
+$t\in X$, with $X$ the distinguished variable being replaced and $t$
+any well-typed number term. There is no condition on comprehension,
+on number-equality substitution, or on the operands of a propositional
+or quantified axiom.
+
+\begin{theorem}
+There is a unary primitive recursive function $P$ such that, for every
+well-typed proof $p$ in the original encoding and every instruction
+list $u$,
+\[
+ P(\ulcorner p\urcorner)=1+\ulcorner u\urcorner
+ \quad\Longleftrightarrow\quad S(p)\ \land\ u=\operatorname{tape}(p).
+\]
+The failure value is zero. Here the list code is the arithmetic
+library's encoding. The proof argument retains the project's original
+syntax encoding. The same equivalence holds at every proof number
+accepted by the original guard/proof parser.
+\end{theorem}
+
+\begin{proof}
+A fold on the digits recovers each fork's two original child codes.
+A first scan emits one event per inference, including the result
+formula row at modus ponens and both coefficients of the substitution
+tuple. A depth-first visit then follows only proof-premise positions.
+Induction on $p$, with an arbitrary pending stack and an arbitrary
+output suffix, shows that exactly the number of scanned events suffices
+to recover all the original axiom payloads in premise order.
+
+The theory-axiom fold returns the conclusion row, the normalized grade
+and the two depth coefficients. For comprehension with $m$ parameters
+and body row $r$ the four entries are
+\[
+ \bigl(\max(r,1)+11+2m,\quad
+       r+20+m(\max(r,1)+15)+m^2,\quad 1,\quad 0\bigr).
+\]
+This holds for arbitrary formulas with set quantifiers. Each of the
+twenty propositional axioms has grade $\rk(a)+1$ for conclusion $a$
+and profile $(1,0)$. For the five quantified axioms, the grade uses
+one or two operand rows and the fixed addition $16$. Specialization
+and existential introduction also read the witness term profile.
+The logical reader handles both sorts of reflexivity and every
+number-equality substitution. In the set-substitution case it tests
+the membership constructor and the original code of the distinguished
+variable. Canonical decoding makes this test equivalent to the stated
+predicate shape. The raw proof reader returns the same cost as
+normalization on every successful leaf.
+
+A fold through the visits propagates failure and otherwise gives the
+leaf annotations. The inference scan and these annotations reconstruct
+the original tape, by induction with an arbitrary prior row stack.
+All numerical passes use composition, finite lists and primitive
+recursion. Encoding the option gives zero for failure and a successor
+for success. The stable correctness root and the arithmetic root
+use the same definition of the reader.
+\end{proof}
+
+\newpage
+\section{A sufficient ceiling for the entire proof}
+Write $(g,P)$ for the normalized grade and profile of a subproof,
+$\|P\|=\max(P_1,P_2)$, and $M(r,g,P)=r+g+\|P\|$. The two profile
+coordinates record maximal variable and constant leaf depths with a
+unit offset for presence. Joining two profiles raises their occupied
+maxima by one. Under substitution they compose by addition of depths
+along a substituted branch. In particular,
+\[
+ \|P\sqcup Q\|\le \|P\|+\|Q\|+1,\qquad
+ \|P\circ Q\|\le\|P\|+\|Q\|.
+\]
+
+\begin{lemma}
+Let $p$ have $n\le N$ inference nodes. Suppose $k$ bounds the mass
+of each normalized leaf, the conclusion row of each modus ponens
+and the profile norm of each simultaneous substitution tuple. Then
+\[
+ \rk(\operatorname{concl}p)\le k+2n,\qquad
+ M(\rk(\operatorname{concl}p),\cost(p))\le n(k+2N+7).
+\]
+\end{lemma}
+\begin{proof}
+Free substitution and strengthening preserve the conclusion row.
+Generalization raises it by two. The hypothesis bounds the row at
+modus ponens. These facts prove the first inequality by induction.
+At modus ponens with premises $a$ and $a\to b$, the increase of grade
+over the two premise grades is $\rk(a)+\rk(a\to b)+4$. Both premise
+rows already occur in their masses. Passing to the conclusion adds at
+most $\rk(b)+5$ to the sum of the masses. At generalization the
+increase is the old row plus seven, hence at most $k+2N+7$.
+Strengthening preserves mass, and substitution adds at most its tuple
+norm. Summing these inequalities over the proof gives the bound.
+\end{proof}
+
+For the actual input proof $p$ and specialized transfer $q$, take $N$
+to be the larger node count and enlarge the common leaf ceiling $k$
+to cover the internal operands. All these internal operands and both
+counts are numerical functions of the two original proof numbers.
+Let $e$ be the two final transfer formula rows plus four, $a$ the row
+of the final comparison, and $s$ its guard profile norm. Set
+\[
+ \begin{split}
+ b&=\max\{N(k+2N+7),e,a,s\},\qquad v=7b+66,\quad r=v+2,\\
+ U(b)&=v+3+\max\{2,\ 2r+1+r\lfloor r(r+1)/2\rfloor,\ b+5\}.
+ \end{split}
+\]
+\begin{theorem}
+For every accepted input, $U(b)$ is an adequate height for the
+original single-seed schedule. At this height every legal finite word
+has the required sequence of strict matrix moves.
+\end{theorem}
+\begin{proof}
+The lemma bounds each proof grade and both profile norms by $b$.
+Substitution into the final height formula bounds its row parameter
+by $7b+66$. The four final profile joins give the bound $b+5$.
+The displayed cubic term bounds the initial reserve. Thus $U(b)$ is
+at least the emitted height. Adequacy of the emitted height and
+upward closure along the plain seeds give the assertion.
+\end{proof}
+This theorem accepts upper bounds on the exceptional logical axiom
+costs. It applies to an unrestricted input once such bounds are
+supplied for both proofs. For proofs in the printer's domain, exact
+tapes also give the emitted height itself when supplied with the
+three final guard operands.
+
+\newpage
+\section{Scope and work of arbitrary equality transport}
+Let $V$ be the number of atom and fork occurrences in the original
+proof tree, including its formula and tuple payloads. A primitive
+recursive digit fold computes $V$. Substitution of equal sets into
+$b(X)$ invokes transport on the pointwise translation $\bar b$.
+Translation replaces $u=v$ at set sort by
+$\forall n\,(n\in u\leftrightarrow n\in v)$.
+The recursive result at a subformula consists of proofs in both
+directions. A parent can use each direction more than once.
+
+\begin{theorem}
+For any closed, well-typed proof in the original serialization,
+the following bounds hold jointly over
+\emph{all} its set-equality substitution leaves.
+\begin{enumerate}
+\item A traversal storing both child results visits at most $V$
+translated formula occurrences altogether.
+\item If a binder eagerly extends the assignment tables, the total
+number of entries written by these extensions is at most $V(V+1)$.
+\item At each reachable binder position, the grade and each profile
+coordinate of every stored proof of a set relation are at most
+$185+V^2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Measure a formula by one per formula occurrence, excluding terms.
+The four occurrences in the translation of set equality fit in its
+raw atom-and-fork encoding. Induction on $b$ gives
+$|\bar b|\le\vol(\ulcorner b\urcorner)$ and
+$d(\bar b)\le d(b)+1$ for maximal binder depth $d$. In the proof
+tree each such axiom leaf has its own formula occurrences.
+The maximum of ambient context length plus $d(\bar b)$ at all
+these leaves is bounded by the outer context length plus the raw
+proof volume. For generalization and strengthening the premise
+gains one context slot. A free substitution can reset the context
+to a longer one, but the source context is explicitly serialized
+beside the premise and its length is bounded by its own volume.
+The outer context of a closed proof has length zero. The structural
+lemmas \texttt{width\_le}, \texttt{total} and \texttt{tree\_bound}
+apply equally to the specialized transfer, whose conclusion is an
+implication. Only the corollary for an accepted pair requires the
+original minimum-principle conclusion.
+
+A leaf with ambient context length $n$ starts with $n+1$ entries,
+including the distinguished variable. At a quantifier one new slot
+is inserted. If the current table has $j$ slots, rebuilding it
+writes $j+1$ entries. Throughout the traversal this is at most
+$V+1$. Charging the write to the visited quantifier proves (2).
+
+For (3), the distinguished initial relation has cost $(104,3,0)$.
+A fixed set variable has cost $(185,6,0)$ at the initial guard row
+$8$. Under a binder the old grade and constant coordinate persist.
+A positive variable coordinate increases by the previous ambient
+context length; zero remains zero. This is the actual proof constructor
+for renaming, whose variable substitution tuple in a context of length
+$m$ has profile $(m+1,0)$. A new head entry uses fixed reflexivity
+at the weakened guard, which has the same row. After $d$ binders
+the increment of an inherited coordinate is at most
+$nd+d(d-1)/2$. The bound $n+d\le V$ implies (3).
+\end{proof}
+
+The count in (2) measures entries, including those with large proofs.
+It charges neither their bit lengths nor the costs of combining
+transport proofs for connectives. For example, at a biconditional
+the parent uses both implications from each child. Such uses must
+still enter the parent's grade even if the child results are shared.
+
+\newpage
+\section{Where the transport proof duplicates a child}
+Consider the output of the fixed equality compiler as a pair of
+ordinary proof trees, with one node per Hilbert axiom or inference
+and with a repeated subtree counted at each occurrence. This measure
+differs from the number of visits in Theorem~4. For a translated
+predicate $b$ let $L(b)$ be the sum of the sizes of its forward and
+backward proofs in the current environment.
+
+\begin{theorem}
+For an occurrence $u$ of a subformula of $b$, let $j(u)$ be the
+number of its proper ancestors labelled $\leftrightarrow$. At an
+atom, including a truth constant, put $c(u)$ equal to the sum of its
+two actual terminal proof sizes. At internal occurrences set $c(u)$
+according to the table. Then
+\[
+                   L(b)=\sum_{u\in b}2^{j(u)}c(u).
+\]
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+constructor & $\neg$ & $\to$ & $\wedge$ & $\vee$ & $\leftrightarrow$ & $\forall$ & $\exists$\\
+\hline
+added nodes per direction & 140 & 139 & 95 & 81 & 373 & 25 & 61\\
+$c(u)$ & 280 & 278 & 190 & 162 & 746 & 50 & 122
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Lifting a proof across $k$ discharged assumptions adds $2k$ nodes.
+Applying a discharged implication to its argument uses each input
+once and adds $A(k)$ nodes, where $A(0)=1$ and
+$A(k+1)=2A(k)+2k+1$. Indeed the recursion applies the rule twice
+under $k$ assumptions and lifts one distribution axiom. Substituting
+these counts into the individual congruence derivations gives the
+first row. For example the two branches for an implication use the
+backward proof of its antecedent with the forward proof of its
+consequent, and conversely. Each of the four child proofs occurs
+once in the pair of output trees. For a biconditional \emph{each}
+output proof calls on all four child proofs. Thus the sum of child
+sizes acquires a factor of two exactly at a biconditional. Expanding
+this recurrence gives the formula. At binders the environment used
+for the child is the pushed environment. Casts identifying opened and
+instantiated formulas preserve the proof-node count.
+\end{proof}
+In particular the two directions for a predicate with no translated
+biconditionals have total size equal to the terminal sum plus a
+linear overhead of at most $280$ nodes per internal occurrence.
+If all terminal sums are at most $K$ and a path has at most $d$
+biconditionals, the total size is at most
+$2^d\max(K,746)|b|$. These are counts of nodes. A node's formula
+row and its witness-term profile still enter its numerical grade.
+
+For membership terminals another calculation measures the grade
+itself. If the selected relation entry has grade $k$, the forward
+and backward membership proofs both have grade $k+235$. Throughout
+the environments reached from the root the possible entry grades
+are $104$ and $185$. Thus the two membership grades are exactly
+equal and belong to $\{339,420\}$ at every binder depth. The raw
+membership reader extends the first theorem from $t\in X$ to
+$t\in Y$ for any well-typed set variable $Y$ at the root of the
+substitution predicate.
+
+\newpage
+\section{A uniform majorant for the exceptional axiom}
+The following paper argument gives an existence bound without
+computing the exact grade at every connective. Write $V$ for the
+volume of the entire closed input proof; in particular $V\ge1$.
+Fix the source equality compiler throughout.
+
+\begin{theorem}
+There is a constant $T$ depending only on the compiler for which every
+set-substitution leaf in the input, with arbitrary predicate, has
+normalized grade at most $(2R+16)M$ and profile norm at most $(V+4)M$,
+where
+\[
+ R=8(V+T+1),\qquad M=2^V V(746+2V+56).
+\]
+Consequently the normalized leaf ceilings required in Theorem~3 have
+a primitive recursive majorant from the two closed proof numbers.
+\end{theorem}
+\begin{proof}
+First count proof constructors. At the root the distinguished
+environment proof is a five-node proof of identity. A fixed set
+entry is a point-reflexivity proof lifted across one assumption.
+Its two identity proofs have five nodes each. Biconditional
+introduction adds three nodes, the number generalization adds one,
+and lifting adds two, giving sixteen. A binder inserts a fixed entry
+or renames an old one by one substitution inference. Thus any such
+stored proof has at most $16+V$ nodes. A membership terminal uses
+one specialized point-equivalence and one projection. Each uses a
+one-node axiom lifted across one assumption and an application under
+one assumption. Together they add twelve nodes per direction to
+the selected proof. The remaining terminals (truth, falsity and
+number equality) each use one lifted identity per direction.
+The terminal sums are therefore at most $2(28+V)$. Theorems~4 and~5
+give the bound $M$ for either output tree.
+
+For the row estimate, take formula holes for the translated immediate
+subformulas on both sides of the assignment and for the guard.
+A set-equality atom translates to a formula of row eight. Each of the
+other constructors increases the maximum child row by at most eight:
+the arrow operation is $\max(r,s+1)+1$, and at most four nested
+arrow operations occur in the row of a biconditional. Thus every
+translated subformula has row at most $8V$. Term substitution,
+opening by a variable, weakening and renaming preserve the intrinsic
+row of a formula. The guard has row eight.
+
+Here is a finite specification of $T$. Expand each connective
+case of the source function \texttt{transport} once, treating each
+recursive proof pair as two holes with its displayed type. Include
+the terminal cases, the initial and fresh entries, renaming an
+entry, and \texttt{pointAt}. Expand the called proof constructors
+and record the formula patterns at every inference and at every
+axiom operand. Discharge is iterated implication. The outer
+assumption list for a transport result is the singleton guard.
+Within a case each list is obtained from that list or the empty
+list by a fixed number of cons operations. The helper calls between
+connective templates are acyclic. The only remaining discharge
+recursions, \texttt{app} and \texttt{liftP}, pass to the tail each
+time. Thus this expansion is finite even for \texttt{iffMap}.
+The separate free-variable context in a renaming is handled by the
+substitution tuple below. In the recorded patterns retain explicit
+formula constructors, treat row-preserving term maps as identities,
+and take $T$ to be the greatest constructor depth above a hole or
+a constant. This gives the claimed bound $R$ on every local formula
+row, including inside derivations reused from an earlier environment.
+
+A propositional leaf has grade its conclusion row plus one. The other
+logical leaves use at most two operand rows plus sixteen. Modus
+ponens adds at most $2R+4$ to the sum of premise grades;
+generalization adds at most $R+5$; renaming preserves grade.
+There are no theory axioms in this translation of equality. This
+proves the grade estimate by induction on the normalized tree.
+
+The witnesses at the terminal specializing a point-equivalence are
+number terms in the source predicate, or the variable introduced by
+pointwise translation. In the initial assignment and at every lift,
+a number variable is mapped to a variable, so numerical term shapes
+are preserved. The existential introduction in \texttt{quantMap}
+uses its new variable. Hence every witness profile norm is at most
+$V+2$ by induction on the term constructors. The only proof
+substitutions in these templates are renamings of environment
+entries. Their tuple norms are the source context lengths plus one,
+at most $V+1$. A binary join increases the larger norm by at most
+one, and composing with a renaming increases the norm by at most
+the tuple norm. These inequalities give the asserted profile bound.
+Finally use the numerical reader for all conclusion rows and for the
+other axiom costs. Taking maxima with the displayed bounds in each
+of the two proofs yields the claimed primitive recursive majorant.
+\end{proof}
+
+\section{Removing the transfer code as a free input}
+\begin{theorem}
+In the external metatheory there exists a binary primitive recursive
+function $H$ on the original number codes such that
+\[
+ \operatorname{Accept}(g,p)\ \Longrightarrow\
+       \forall w\ \operatorname{check}(g,H(g,p),w)=1.
+\]
+Here acceptance requires a proof of the specified minimum principle
+for the guard. The height is a sufficient height for its existing digit
+schedule. The assertion concerns all standard inputs.
+\end{theorem}
+\begin{proof}
+Fix the finite marked derivation $K$ used by the compiler. Its
+existence is a dependency of the earlier transfer theorem. Its
+selection by first successful search occurs once, before either
+argument of $H$ is given. A program may contain the numeral for
+this fixed finite object. This use of a constant gives an existence
+statement even without having evaluated the search.
+
+For completeness, consider the numerical operation needed at a marked
+relation occurrence with arguments $d,n$. The relevant proof formula
+is the input guard formula with $d,n$ substituted for its two free
+variables. Traverse the guard syntax with a stack carrying binder
+depth. Copy a bound variable unchanged, replace either distinguished
+free variable by its prescribed term, shifted to the current binder
+depth, and reassemble the formula at the return visits. Traverse an
+inserted term separately to perform its shift; the formula traversal
+never re-enters the term it just inserted. Reads and writes of finite
+lists of natural numbers, shifts of indices, and the postfix
+constructors of the raw encoding are primitive recursive. The
+number of visits to an input syntax tree is bounded by twice its
+number of vertices. This proves primitive recursiveness for the
+substitution with parameters, including arbitrary binder depth.
+On malformed codes one can use a fixed default for an absent child
+or stack entry and stop after the same digit-length bound.
+
+Now expand the finite proof $K$. Its six proof constructors and its
+logical axiom tags are preserved by specialization. At a theory leaf
+the original theory instance is used. At a marked formula occurrence
+use the preceding operation; the other constructors copy their tag
+and process the displayed operands. All changes of type in
+\texttt{Marked.fill} and the final cast in \texttt{specialize}
+identify equal conclusion formulas, so they leave the serialized
+proof constructors intact. Induction on the fixed marked proof
+shows that the resulting number codes its actual specialization.
+This gives a primitive recursive function of the guard number for
+the transfer code $q$. First read the bounded guard encoding and
+expand its order atoms and bounded quantifiers to the ordinary syntax
+of $g.\texttt{form}$. This is a structural traversal. The two free
+slots receive $d$ and $n$, respectively. The outer construction of the original and
+packed minimum principles and the bounded comparison uses fixed
+formula contexts, substitutions and the syntax of the bounded
+guard. Its formula rows are computed by the row fold. Its last
+profile is computed by structural recursion, composing and joining
+two-coordinate profiles at bounded quantifiers. These operations
+supply the three final guard operands in Theorem~3.
+
+Apply the leaf bounds of Theorem~6 to $p,q$, and take their maxima
+with the scanned internal operands. Read the two node counts and
+apply the displayed function $U$. All these operations are primitive
+recursive. On an accepted input Theorem~3 gives every asserted
+finite verdict. No test for truth of the guard or for well-foundedness
+of the matrices enters the definition of $H$.
+\end{proof}
+
+\newpage
+\section{An exact recursion on the translated predicate}
+The following paper algorithm uses the full grade and profile of the
+local proof templates. Its global correctness argument uses structural
+induction. The local identities used in that induction are Lean
+theorems about the original compiler.
+
+\begin{theorem}
+At a set-substitution leaf with ambient free context length $n$,
+a primitive recursive function of $n$ and the original code for its
+predicate gives the exact grade and profile of its normalized proof.
+The two directions of transport have identical costs at every
+subformula reached from the initial environment.
+\end{theorem}
+\begin{proof}
+Construct the pointwise translation. At a set equality insert the
+number quantifier and the biconditional of memberships, shifting
+the two set terms across the new binder. Traverse the translated
+tree carrying the number $d$ of intervening quantifiers. Return the
+intrinsic row and one cost per subformula. Write $i(r,s)$ for the
+arrow row and put $g=8$ for the guard row. The two term assignments
+preserve the formula constructors and hence give the same row.
+
+At truth, falsity and numerical equality use the cost of identity at
+the returned row $r$, lifted across the guard. With the development's
+numerical functions this is
+$\texttt{liftRows}([g],i(r,r),\texttt{identityCost}(r))$.
+Both directions use this proof up to term identification. For a
+membership atom $t\in Y$ use the deep-terminal reader on
+$(n,d,\ulcorner t\urcorner,\ulcorner Y\urcorner)$. Its agreement
+theorem covers the actual environments reached under binders of
+either sort. A bound index equal to $d$ selects the distinguished
+set; a smaller index selects a newly opened variable. A free index
+selects an original free set. Both directions return the same cost.
+
+For a binary connective with child rows $a,b$ and costs $x,y$, use
+the corresponding component of
+\[
+              \texttt{five}([g],a,a,b,b,x,x,y,y).
+\]
+The components are negation, implication, conjunction, disjunction
+and biconditional, in that order. For negation duplicate the first
+operand and its proofs in the second-child slots. The first component
+reads only the backward proof of the first child. At a quantifier visit its
+child with depth $d+1$. For child row $a$ and cost $x$, use
+$\texttt{forallCost}(g,a,a,x)$ or $\texttt{existsCost}(g,a,a,x)$.
+The source identities for these operations are
+\texttt{five\_exact} and \texttt{quantifier\_costs}.
+Apply the appropriate constructor identity once per direction.
+Reversing direction exchanges the two rows and the two child costs
+at each operand. They agree by induction. The source cases of
+\texttt{transport} thus prove both the claimed value and symmetry.
+The original substitution uses the forward direction at the root.
+
+For primitive recursiveness, store one visit and at most one return
+per node, retaining child results by value. The seven arithmetic
+templates are fixed. The assumption lists of the calls to their
+discharge helpers have fixed lengths when the initial list is $[g]$,
+so these calls can be unrolled. The deep-terminal operation is
+primitive recursive uniformly in $n,d$. The preliminary translation
+is another such traversal, using separate bounded traversals for
+index shifts. Default values on invalid syntax make the computation
+total.
+\end{proof}
+For a closed original proof, the ambient length starts at zero.
+Modus ponens passes it to both premises. Generalization and
+strengthening increase it by one. Simultaneous substitution resets
+it to the length of the source context recorded at that node.
+Thus the extra argument can be supplied while visiting the original
+proof. Theorem~8 gives a paper alternative to the ceiling at an
+exceptional leaf. The complete numerical implementation and its
+uniform agreement theorem are outstanding.
+
+\section*{Verification and scope}
+The replay scripts build the stable correctness theorems and
+the primitive-recursion certificates, respectively. The cost and
+work bounds concern the compilation of ordinary proofs into a
+height. The stronger internal claim would exhibit a numerical
+height function $H$ with a proof in primitive recursive arithmetic
+that every accepted proof and every legal word pass the serialized
+test at $H$. The constructor counts in the table were checked on
+the source builders. The summation in Theorem~5 and the finite-template
+majorization in Theorem~6 are paper proofs. The constant $T$ has not
+been evaluated or certified in arithmetic. Theorem~7 uses the
+existence of the fixed template and gives a paper construction of
+its specialization. A checked numerical implementation of that
+specialization and the uniform adequacy proof in primitive recursive
+arithmetic remain open.
+\end{document}

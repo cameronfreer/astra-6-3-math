@@ -1,0 +1,229 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\WF}{WF}
+\newcommand{\BM}{\mathrm{BM4}}
+\title{The rank of a Bashicu play with a restriction on consecutive digits}
+\date{}
+\begin{document}
+\begin{abstract}
+Color a positive expansion digit by its $2$-adic valuation and give zero
+color zero. Require the colors of successive changed expansions to descend
+in a fixed recursive well-order. From a matrix of rank $\alpha$, the tree
+of permitted plays has rank exactly the smaller of $\alpha$ and the type
+of the color order. This holds at every generated matrix. It gives a game
+separating any two subtheories of second-order arithmetic with different
+ordinary proof ordinals, provided the smaller ordinal is below the
+supremum of the seed ranks. Finite control with cofinal digit classes
+has a different limitation: at an infinite-rank matrix it gives either
+finite rank or the full rank of the matrix.
+\end{abstract}
+\maketitle
+
+\section{Cofinal choices of one color}
+Let $A[d]$ be expansion of a generated Bashicu matrix at digit $d$.
+A move is legal when $A[d]\ne A$. Let $\rho(A)$ denote the foundation
+rank for these single moves, with a terminal matrix of rank zero. Taking
+the transitive closure leaves foundation ranks unchanged. Thus $\rho(A)$
+is also the position of $A$ in the generated strict descent order when
+that order is a well-order. Define $c(0)=0$ and $c(d)=\nu_2(d)$ for
+$d>0$. For any $v,m\in\mathbb N$ the digit $2^v(2m+1)$ has color $v$
+and is at least $m$.
+
+\begin{lemma}\label{cofinal}
+If $B=A[d]\ne A$, then for every $v$ there is a legal digit $e$ of
+color $v$ with $\rho(B)\le\rho(A[e])$. One can take
+$e=2^v(2\max(d,2)+1)$.
+\end{lemma}
+\begin{proof}
+An empty matrix has no changed expansion, so $A$ is nonempty.
+Expansion of a nonempty matrix changes it at every digit at least two.
+For $d\le e$ the native expansion comparison gives equality or a finite
+descent from $A[e]$ to $A[d]$. In the prefix description this descent
+removes surplus columns by exactly
+$\operatorname{width}(A[e])-\operatorname{width}(A[d])$ zero expansions.
+Both matrices are generated.
+These facts give the asserted inequality.
+\end{proof}
+
+\section{The rank formula}
+Let $R$ be a binary relation on natural numbers. At a state $(A,u)$
+choose a digit $d$ with $A[d]\ne A$ and $c(d)\,R\,u$. The new state
+is $(A[d],c(d))$. Initially the previous color is absent, so any first
+color is allowed. Write $G(A,R)$ for the tree of finite plays, including
+the empty play. With recursive $R$ its finite-node predicate is recursive;
+with primitive recursive $R$ it is primitive recursive.
+
+\begin{theorem}\label{rank}
+For well-founded $R$, put $r(u)=\sup_{v\,R\,u}(r(v)+1)$ and
+$r(*)=\sup_v(r(v)+1)$. At a state with preceding color $u$, including
+the initial state $u=*$, the rank of the remaining game is
+\[
+                         \min\{\rho(A),r(u)\}.
+\]
+In particular $\rk G(A,R)=\min\{\rho(A),\otp(R)\}$ for a well-order of
+$\mathbb N$. No proof of well-ordering in a formal theory is needed.
+\end{theorem}
+\begin{proof}
+Projection of a play onto matrices, or onto colors, preserves each
+edge. These projections give the two upper bounds. For the reverse
+inequality induct on $\rho(A)$, simultaneously for every previous color.
+Given $\gamma<\min\{\rho(A),r(u)\}$, choose a legal $d$ with
+$\rho(A[d])\ge\gamma$, and an allowed $v$ with $r(v)\ge\gamma$.
+Lemma~\ref{cofinal} gives one legal digit $e$ meeting both requests.
+Its child has rank at least $\gamma$ by induction, since
+$\rho(A[e])<\rho(A)$. Taking the supremum of the successor ranks proves
+the formula, including the case where the minimum is a limit.
+\end{proof}
+
+If an infinite $R$-descent starts at $u$, assign $r(u)=\infty$.
+All other $u$ have well-founded predecessor trees and their ordinary
+foundation ranks. The same formula holds with
+$\min(\rho(A),\infty)=\rho(A)$: follow an infinite branch for the next
+requested color in the lower-bound proof. In particular a single
+infinite allowed color sequence suffices to retain the entire native
+rank. Equality of ranks does not assert the existence of an infinite
+matrix play.
+
+\begin{corollary}
+Suppose a finite directed graph controls the colors. Each allowed edge
+can be realized by a cofinal class of digits and the controller makes
+no additional tests on digits or matrix states. From a given control
+state, a reachable directed cycle gives rank $\rho(A)$. Otherwise the
+rank is $\min(\rho(A),m)$, where $m$ is the greatest remaining path
+length in the controller.
+\end{corollary}
+\begin{proof}
+Use control states in place of preceding colors in the preceding
+induction. A cycle supplies an infinite control path. In a finite
+acyclic reachable graph the foundation rank is the longest path length.
+\end{proof}
+
+\section{A separation between theories}
+Use the ordinary ordinal $\lambda_T=|T|_{\Pi^1_1}$, the supremum of
+the types of recursive well-orders whose displayed presentations $T$
+proves well-ordered. Work with sound subtheories of $Z_2$ containing
+$\mathsf{ACA}_0$ and the standard effective presentations of recursive
+orders. Let $S_h$ be the native seed of height $h$.
+
+\begin{theorem}\label{gap}
+Suppose $\lambda_U<\lambda_V$ and
+$\lambda_U<\sup_h\rho(S_h)$. There is one recursive color order $R$
+such that
+\[
+ V\vdash\forall h\,\WF(G(S_h,R)),
+ \qquad
+ U\nvdash\WF(G(S_h,R))\quad
+ \text{for every standard }h\text{ with }\rho(S_h)\ge\lambda_U .
+\]
+One may use any $V$-provably well-ordered presentation of type
+at least $\lambda_U$. Its comparison must be the one used in the game.
+\end{theorem}
+\begin{proof}
+Such a presentation exists by the strict gap. One can even arrange a
+primitive recursive comparison: form the tree of descending sequences
+carrying finite accepting computations for adjacent comparisons, then
+use its Kleene--Brouwer order. Its membership and comparison tests are
+primitive recursive, its type bounds the original type, and $V$ proves
+its well-foundedness by projection followed by arithmetical comprehension.
+In $V$, an infinite play
+would project by the fixed numerical map $c$ to an infinite $R$-descent,
+at every seed height. This argument does not use matrix well-foundedness.
+For the converse, the rank formula gives a tree of rank at least
+$\lambda_U$. If $U$ proved its well-foundedness, $\mathsf{ACA}_0$
+would turn this proof into one for its Kleene--Brouwer well-ordering.
+Indeed a descending sequence there yields a branch by successively
+stabilizing its coordinates, using arithmetical comprehension. The
+order type bounds the tree rank. Any recursive domain can be included in
+a recursive presentation on $\mathbb N$ by ordering unused codes
+separately. Appending a last point then gives a $U$-provable recursive
+well-order of type greater than $\lambda_U$, a contradiction.
+\end{proof}
+
+For example take the canonical Cantor-normal-form term order below
+$\varepsilon_0$, transported to a recursive enumeration of its terms,
+and compare only the two most recent colors. Since
+$|\mathsf{ACA}_0|_{\Pi^1_1}=\varepsilon_0$ \cite[Table 1]{mm} and $\mathsf{ATR}_0$
+proves this term order well-founded, Theorem~\ref{gap} separates
+arithmetical comprehension from $\mathsf{ATR}_0$, and hence also from
+$\Pi^1_1\text{-}\mathsf{CA}_0$. The coloring and expansion are the
+same in both theories. The stronger theory verifies the comparison
+on colors. In general the theorem does not identify the first seed
+above a fragment's ordinal or give its ordinal in independent terms.
+
+\begin{corollary}
+Let $P_0=\mathsf{ACA}_0$ and $P_n=\Pi^1_n\text{-}\mathsf{CA}_0$
+for $n\ge1$, with number and set parameters and the set induction axiom.
+For each standard $n$ there is a primitive recursive color comparison
+$R_n$ such that, at every height with $\rho(S_h)\ge\lambda_{P_n}$,
+\[
+ \rk G(S_h,R_n)=\lambda_{P_n},\qquad
+ P_{n+1}\vdash\forall k\,\WF(G(S_k,R_n)),\qquad
+ P_n\nvdash\WF(G(S_h,R_n)).
+\]
+\end{corollary}
+\begin{proof}
+For $n=0$ use the preceding Cantor order. For $n\ge1$, fix a universal
+primitive recursive family of trees $U_e$ with accepting computations
+carried at each prefix. Form the sum, in natural-number order, of blocks
+indexed by pairs $(e,p)$. If $p$ is a $P_n$ proof of $\WF(U_e)$, take
+the Kleene--Brouwer order of $U_e$ in that block; otherwise take a
+trivial block. To use every natural-number code, put unused codes
+in their usual order at the beginning of each block. Take the sum
+with no greatest point. This is a primitive recursive presentation.
+Each fixed finite sum of its blocks is provably well-ordered in $P_n$:
+the proof checks the finitely many proof codes and uses the valid
+derivations. Hence every such sum has type below $\lambda_{P_n}$.
+Conversely the certified descent tree of each $P_n$-provably well-ordered
+presentation occurs at some block, whose type bounds that presentation.
+The type of the full sum is therefore exactly $\lambda_{P_n}$.
+
+Simpson's coded $\beta$-model theorem gives $P_{n+1}$ a coded
+$\beta$-model of $\Delta^1_{n+1}\text{-}\mathsf{CA}_0$, hence of
+$P_n$ by padding the quantifier blocks
+\cite[Corollary VII.7.9]{simpson}. In $P_{n+1}$ the satisfaction
+relation of this countable model verifies finite $P_n$ derivations.
+Correctness for $\Pi^1_1$ sentences gives uniform soundness for the
+tree conclusions. Thus $P_{n+1}$ proves the whole sum well-ordered:
+an infinite descent would eventually stay in one block. Theorem
+\ref{rank} gives its asserted game rank, and the argument of
+Theorem~\ref{gap} gives the two proof claims. The sum here supplies a
+uniform comparison for the separation; its proof-indexed blocks do
+not identify a native constructor for projective comprehension.
+\end{proof}
+
+There are seed heights as in the corollary for every $n$. Indeed
+$P_{n+1}$ proves the indicated order and its extension by a greatest
+point well-ordered. These primitive recursive presentations admit
+arithmetic comparisons and are among the inputs to Goucher's upper
+bound \cite{bm}. That bound and cofinality of the seeds suffice.
+The converse inequality in the ordinal comparison is unnecessary here.
+The rank formula itself uses only native expansion comparison and
+well-foundedness. Its proof neither constructs nor verifies the uniform
+primitive recursive compiler for arbitrary $Z_2$ proofs in
+$\mathsf{PRA}$. The Lean modules \texttt{BM4CofinalColors} and
+\texttt{BM4ColorRanks} formalize the geometric lemma and the joint
+branching property for arbitrary well-founded probes.
+\texttt{BM4ColorRankRecursion.minimum\_rank} checks that the minimum
+of the component ranks satisfies the foundation-rank recursion of the
+joint game. The ordinal interpretation uses uniqueness by well-founded
+induction. The separation uses the cited model and ordinal results.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A.~P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Lean sources, revision \texttt{fd800ec}}.
+\bibitem{simpson} S.~G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, 2nd ed., Cambridge University Press, 2009,
+\href{https://doi.org/10.1017/CBO9780511581007.008}{Chapter VII}.
+\bibitem{mm} A. Marcone and A. Montalb\'an,
+\emph{The Veblen functions for computability theorists},
+\href{https://math.berkeley.edu/~antonio/papers/veblen.pdf}{Table 1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,296 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Rf}{\operatorname{RFN}_{\Sigma^0_1}}
+\newcommand{\true}{\operatorname{Th}_{\Pi^0_1}(\mathbb N)}
+\newcommand{\arith}{\operatorname{Thm}_{\Pi^0_2}}
+\newcommand{\proofpred}{\operatorname{Proof}}
+\setlength{\emergencystretch}{1.4em}
+\title{Finite matrix heights and numerical reflection for second-order arithmetic}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+Over primitive recursive arithmetic with all true $\Pi^0_1$ sentences,
+termination of the linear Bashicu clock at each standard height
+axiomatizes the numerical $\Pi^0_2$ theorems of full second-order
+arithmetic over that base. The fixed-height termination axioms and
+numerical reflection for finite projective comprehension fragments
+are cofinal by strict deductive inclusion. Quantifying over the heights
+in one termination axiom proves numerical reflection for the full theory,
+which the fixed-height axioms together cannot prove. The proof assigns
+a height by primitive recursion to each proof of an accepting
+computation. We identify the universal arithmetic sentence used to
+verify the assignment.
+\end{abstract}
+\maketitle
+
+\section{A fixed height for a proof of totality}
+
+Let $s_h$ be the two-column BM4 seed with $h$ zeros and $h$ ones
+in its respective columns. From $s_h$ expand at successive indices
+$x,x+1,\ldots$, leaving the empty array fixed. Write $E_h(x,t)$ if
+the array after $t$ expansions is empty. This predicate is primitive
+recursive. The partial recursive function $T_h(x)$ is the first such
+$t$. Put $\Delta(k)=T_k(2)$. All termination sentences refer to these
+literal programs. Set $U=\PRA+\true$. Use annotated Hilbert proofs of
+$\Z$ with comprehension and primitive set equality as in \cite{seed}.
+
+We use three results from the companion papers. (i) Given an annotated
+proof of the set minimum principle for a bounded comparison, the
+compiler computes a seed, an initial resource and a polynomial by
+primitive recursion. Each finite descending chain gives a changed
+expansion for each edge, with a prescribed digit controlled by these
+parameters and the names in the chain \cite{seed}. The verification
+uses model semantics. (ii) The finite ramp simulation converts
+histories with a fixed primitive recursive digit control into linear
+histories at a larger height. The greedy run lasts at least as long
+as every linear history at its starting budget \cite{greedy}.
+(iii) For each standard $h$, a specified program provably total in
+$\Z$ has numerical output on $x$ bounding $T_h(x)$. This uses
+the fixed-height diagram rank and the native-to-diagram simulation
+\cite{bounded,diagonal}, including Goucher's fixed-height representation
+theorem \cite{bm}. The results below depend on (i)--(iii).
+
+For a bounded arithmetic predicate $a(w,n)$ let
+$\pi(n,i)=(n+i)^2+n$. The bounded comparison $\rho_a(y,x)$
+holds if there are $n,i\le x$ such that
+\[
+ x=\pi(n,i),\quad y=\pi(n,i+1),\qquad
+                    \forall w\le i\ \neg a(w,n).
+\]
+Write $\mathrm{Min}(\rho)$ for the set minimum principle. A proof of
+$\forall n\,\exists w\,a(w,n)$ yields a proof of $\mathrm{Min}(\rho_a)$.
+Indeed, in an inhabited set $X$ without a minimal member, each
+member has a successor in $X$ in the displayed direction. The first
+edge identifies a pair $\pi(n,i)$ in $X$. Injectivity of $\pi$ and
+induction on $j$ give $\pi(n,i+j)\in X$ for all $j$. Given $a(w,n)$,
+the edge from $\pi(n,i+w)$ contradicts $w\le i+w$. This proof uses
+induction with the parameter $X$ and applies to nonstandard witnesses.
+
+\begin{lemma}\label{fixed}
+For each $\Z$ proof of $\forall n\,\exists w\,a(w,n)$ with bounded
+$a$, there are fixed $h,c$ such that for all $n,t$,
+\[
+ E_h(n+c,t)\ \longrightarrow\ \exists w\le t\ a(w,n).
+\]
+\end{lemma}
+\begin{proof}
+For $t+1$ failed trials use the $t+1$ consecutive edges starting at
+$\pi(n,0)$. The names at stage $j$ are bounded by
+$(n+j)^2+(n+j)$. Input (i) gives a history for the failed interval
+with digits bounded by a fixed increasing primitive recursive
+function of $n+j$ \cite{bounded}. By (ii) this forces a linear play
+of length at least $t+1$ from $(s_h,n+c)$. The finite greedy prefix
+comparison contradicts $E_h(n+c,t)$.
+\end{proof}
+
+\section{Heights for proofs of individual halting assertions}
+
+Fix a universal bounded predicate $B(w,e)$ for an accepting tableau
+of a deterministic program instance coded by $e$. One can bound
+the local checks of a supplied register tableau by its code, storing
+the register columns by remainder sequences \cite{bounded}.
+Write $\sigma_e=\exists w\,B(w,\bar e)$ and use the single sentence
+$\forall e,d\,(\proofpred_S(d,\sigma_e)\to\exists w\,B(w,e))$ for
+$\Rf(S)$. To apply it to a fixed bounded search, compile the search
+to a program, specialize its input by numerals, and translate the
+supplied proof using the proof of the computation equivalence.
+The proof predicate checks supplied rule tags, premises and syntax
+by primitive recursion.
+
+\begin{theorem}\label{bounded}
+There is a primitive recursive $K(e,d)$ such that the following is one
+true $\Pi^0_1$ sentence:
+\begin{equation}\label{local}
+ \forall e,d,t\
+ [\,\proofpred_{\Z}(d,\sigma_e)\land E_{K(e,d)}(2,t)
+                      \ \longrightarrow\ \exists w\le t\,B(w,e)\,].
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $a_e(w,n)=B(w,\bar e)$, with unused input $n$.
+Fix once a finite proof of
+$\forall e\,[(\exists w\,B(w,e))\to\mathrm{Min}(\rho_{a_e})]$,
+where $e$ in the body is a variable. The induction in Section~1
+proves this single formula with $e$ as parameter. Specializing at
+$\bar e$ and appending modus ponens with $d$ produces a minimum
+proof $d'$ by primitive recursion. Choose the target comparison as
+the literal specialization of the template, with indices shifted
+under binders. Substitution of a closed numeral commutes with the
+renamings in the definition of $\rho$ by induction on the
+fixed formula $B$. Use a default height on malformed inputs.
+
+Given a minimum proof for $\rho_a$, denote the seed from (i) by
+$s_{v+3}$, its initial resource by $I$ and its inspection polynomial
+by $b$. On a polynomial expression put $\ell(X)=0$, $\ell(k)=k$,
+and set $\ell(u+v)=\ell(uv)=1+\max(\ell(u),\ell(v))$. Write
+\[
+ c=n+\max(I,\ell(X+b)),\quad H=v+3+c,\qquad
+ p(s)=\mathrm{cutoff}(s)+2+(s+1)^2+(s+1).
+\]
+Here $\mathrm{cutoff}$ is the single resource recurrence in
+\cite[Sec.~2]{diagonal} and \texttt{BM4UniformCutoff.lean}.
+At stage $j$ all names seen so far are at most $(n+j)^2+(n+j)$.
+The resource at stage $j$ is at most the universal resource at
+$c+j$. Initially this follows from $I\le c$. For the induction
+step, evaluation of $X+b$ on an argument bounded by
+$u\ge\ell(X+b)$ is bounded by $u$ iterations of $z\mapsto(z+1)^2$
+from $u$. Apply monotonicity of the update in the resource,
+polynomial bound and largest name. The next name is at most
+$(c+j+1)^2+(c+j+1)$. Thus the prescribed digit is at most $p(c+j)$.
+
+Prefix the history by $c$ index-one expansions from $s_H$.
+The prefix comparison with the fixed nondecreasing digits
+$p(0),p(1),\ldots$ gives a changed $p$-run of length $t+1$
+whenever all trials through $t$ fail. At equality advance both
+runs, and at a proper prefix advance the larger run alone.
+Lean checks the calculation for all $a,d',n,t$ in
+\texttt{BM4ReflectionClock.failedTrials} and its bounded-witness
+consequence in \texttt{witness}. The file also checks the
+existence of the fixed-matrix implication used in Section~1.
+
+The linear transfer in \cite[Sec.~2]{diagonal} applies with the
+same twelve extra rows. In its notation, for $s\ge32$ the cutoff
+resource is at most $F_5(s)$. Starting at that bound, the previous
+final calculation and the extra operations forming $(s+1)^2+(s+1)$
+and adding it to the digit take fewer than $32$ applications of
+$F_3$. Thus $p(s)+2\le F_4(F_5(s))\le F_6(s)$. Seven ramp rows
+and one initialization row simulate the controlled play with starting
+budget $32$. Four more rows supply that budget from two. Apply this
+with $n=0$ to $d'$ and set $K(e,d)=H+12$. From $t+1$ failed trials
+we would obtain a linear play of length at least $t+1$ from
+$(s_K,2)$, which excludes emptiness at time $t$. The specialization
+with variable $e$ and the linear transfer are paper arguments.
+The proof check, iteration $E$, height and bounded search in
+\eqref{local} are primitive recursive.
+\end{proof}
+
+\begin{corollary}\label{uniform}
+$\PRA+\eqref{local}$ proves $\Tot(\Delta)\to\Rf(\Z)$.
+For a certified instance the least witness can be computed by one
+call to $\Delta(K(e,d))$ and bounded search.
+\end{corollary}
+\begin{proof}
+Instantiate termination at $K(e,d)$ and apply \eqref{local} at the
+resulting time. Primitive recursion suffices for the search.
+\end{proof}
+
+\section{What the fixed heights axiomatize}
+
+Write $C_h$ for $\forall x\,\exists t\,E_h(x,t)$.
+Let $S_0=\mathsf{ACA}_0$, $S_n=\Pi^1_n\text{-}\mathsf{CA}_0$
+for $n>0$. Use set parameters and set induction. Each $\Z$ proof
+fits into some such fragment after prenex conversion of its finitely
+many comprehension instances. We use the fixed-fragment reflection
+input of \cite{diagonal}: for each standard $n$, $\Z$ proves
+$\Rf(S_n)$ by the coded $\omega$-model theorem for that fragment.
+
+\begin{theorem}\label{axioms}
+The following theories have the same consequences in arithmetic:
+\begin{align*}
+ &U+\{C_h:h\in\mathbb N\},\\
+ &U+\arith(\Z),\\
+ &U+\{\Rf(S_n):n\in\mathbb N\}.
+\end{align*}
+Here $\arith(\Z)$ is the collection of numerical $\Pi^0_2$
+sentences proved by $\Z$. Each fixed-height axiom follows from one
+fragment reflection axiom over $U$, and conversely.
+\end{theorem}
+\begin{proof}
+Take a proved $\Pi^0_2$ sentence in bounded matrix normal form.
+Lemma~\ref{fixed} supplies $h,c$. Its displayed implication,
+universally closed in $n,t$, belongs to $\true$ because bounded
+search is primitive recursive. Applying $C_h$ at $n+c$ proves the
+sentence over $U$. Multiple inputs can be paired. A computation
+in a recursive presentation of a $\Pi^0_2$ sentence may be included
+in its existential tableau, with bounded checks of the supplied data.
+
+Conversely fix $h$. By (iii) choose a provably total program $p$
+whose output on $x$ bounds $T_h(x)$, incorporating the fixed input
+shift. Let $D_p(x,u,z)$ check a terminating tableau $u$ with output
+$z$. The sentence $\forall x,u,z\,[D_p(x,u,z)\to E_h(x,z)]$
+belongs to $\true$. The ordinary $\Pi^0_2$ totality theorem for $p$
+therefore proves $C_h$ over $U$.
+
+Each $\Rf(S_n)$ itself is a proved $\Pi^0_2$ sentence of $\Z$,
+which proves one direction of the fragment assertion. For the other
+take a fixed proof in $S_m$ of totality of $p$. On input $x$
+specialize this proof to assert halting of the corresponding closed
+instance. The primitive recursive proof transformation is verified
+in $\PRA$ by inspection of the fixed proof and numeral substitution.
+$\Rf(S_m)$ therefore proves totality of $p$ over $\PRA$.
+Apply the same true universal bound.
+\end{proof}
+
+\begin{corollary}\label{strict}
+The theories $U+C_h$ and $U+\Rf(S_n)$ are cofinal among one another
+by strict deductive inclusion. Their common union of consequences
+does not prove $\Rf(\Z)$. Consequently $U+\Tot(\Delta)$ strictly
+extends this union.
+\end{corollary}
+\begin{proof}
+For every $S$ among the fragments or $\Z$, $S+\true$ cannot prove
+$\Rf(S)$. Otherwise one conjunction $\pi$ of true $\Pi^0_1$ axioms
+would suffice. In $S+\pi$, a contradiction proof in $S+\pi$ yields
+an $S$ proof of the false $\Sigma^0_1$ sentence $\neg\pi$ by the
+formalized deduction theorem. Compile the search for a counterexample
+to $\pi$ to use our tableau convention for reflection. Thus $S+\pi$
+would prove its own consistency, contradicting the second
+incompleteness theorem. Consistency here follows from the standard model.
+
+For given $n$, choose $m>n$ with a proof of $\Rf(S_n)$ in $S_m$.
+Then $U+\Rf(S_n)$ cannot prove $\Rf(S_m)$ by the preceding argument
+applied to $S_m$. By Theorem~\ref{axioms} some $U+C_h$ proves
+$\Rf(S_m)$. The primitive recursive proof translation from $S_n$ to
+$S_m$ makes $\Rf(S_m)$ imply $\Rf(S_n)$ over $\PRA$. This gives
+strict inclusion in the first direction. Starting with $h$, choose
+$S_n$ whose reflection yields $C_h$, then pass to $S_m$ in the same
+way to make the inclusion strict. The height theories are increasing:
+a move of index one takes $s_{h+1}$ to $s_h$, and greedy prefix
+comparison starting at $x+2$ bounds the duration at height $h$ and
+input $x$. The finite bound is universal arithmetic. The fragment
+reflection theories are increasing by proof translation.
+
+The common theory is contained in the arithmetic consequences of
+$\Z+\true$, which cannot prove $\Rf(\Z)$ by the first paragraph.
+The row-doubling calculation of \cite[Thm.~1.1]{diagonal} proves in
+$\PRA$ that $\Tot(\Delta)$ implies every $C_h$. By
+Corollary~\ref{uniform}, $U+\Tot(\Delta)$ also proves $\Rf(\Z)$.
+\end{proof}
+
+The matrix axioms in Theorem~\ref{axioms} mention only the expansion
+rule, the height and the starting index. This gives an arithmetic
+comparison of increasing comprehension strength by matrix computations.
+It leaves open the least height for a specified fragment and the
+ordinal operation realized by one additional projective alternation.
+The shared base $U$ contains unprovable universal sentences, including
+arithmetic consistency assertions. A proof of \eqref{local} in $\PRA$
+would remove that extra assumption from Corollary~\ref{uniform}.
+The fixed-height proofs obtained by Henkin completeness at
+\texttt{fd800ec} also leave open the construction of a primitive
+recursive selector, verified in $\PRA$, of proofs of the literal
+diagonal halting instances. Such a selector would suffice for the
+converse implication from full reflection.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A.~P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision \texttt{fd800ec}}.
+\bibitem{bounded} \emph{Bounded native matrix histories from numerical
+totality proofs}, companion manuscript.
+\bibitem{seed} \emph{Uniform seed selection for proofs in second-order
+arithmetic}, companion manuscript.
+\bibitem{greedy} \emph{Greedy lengths in the Bashicu matrix system},
+companion manuscript.
+\bibitem{diagonal} \emph{A diagonal Bashicu clock and the functions of
+comprehension fragments}, companion manuscript.
+\end{thebibliography}
+\end{document}

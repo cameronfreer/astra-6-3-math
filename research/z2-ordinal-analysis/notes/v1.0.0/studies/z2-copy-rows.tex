@@ -1,0 +1,367 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\KB}{\operatorname{KB}}
+\newcommand{\ot}{\operatorname{ot}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\sm}{\mathrel{\lhd}}
+\title{An adjacent-row lower bound for finite copy diagrams}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+We study a relation on finite forward diagrams obtained from the numerical
+copy certificates in Goucher's BM4 comparison. Write $\theta_h$ for the
+rank of the tree starting with an arbitrary diagram on $h$ rows. We show
+that $\theta_0=\omega$ and $\theta_{h+1}\geq\theta_h\cdot\omega^\omega$.
+The estimate comes from simulating a whole $h$-row computation to the
+right of reserved columns. Its proof uses the rule for copying a row below
+a pivot. Subject to the cited BM4 theorems, the Kleene--Brouwer sum of the
+diagram trees has order type $|\Z|_{\Pi^1_1}$. We distinguish this equality
+from effective proof labeling and from a calibration of individual projective
+comprehension schemes.
+\end{abstract}
+\maketitle
+
+\section{The copy relation}
+A diagram of height $h$ is a finite ordered list of columns with $h$ binary
+relations $E_0,\ldots,E_{h-1}$. Each marked pair goes strictly from left to
+right. Width zero is allowed. A move $D\longrightarrow D'$ has a finite
+certificate. Its labels initially consist of the columns and a symbol $*$.
+Write $u<v$ for a recorded order fact and $u\,R_j\,v$ for a recorded row fact.
+These judgments concern labels. They do not compare the integers used to
+store labels. Start with all column comparisons, all $u<*$ for columns
+$u$, and all marks of $D$. Close each of the $h+1$ relations under
+transitivity, and allow $u\,R_j\,v$ to give $u<v$. A certificate may
+record any finite number of the following operations.
+
+Given $a\,R_r\,b$, choose finite lists $L,U$ of existing labels. For each
+$x\in L$ require $x<a$. For each $y\in U$ require $a\le y<b$,
+where the non-strict test allows literal equality. Introduce one fresh
+label $y'_j$ per position $j$ of $U$. The following facts may be recorded
+using that request, including later when the required premises have
+become available. Here $y_j$ denotes the old label at position $j$.
+\begin{align*}
+ x<y'_j<a &\quad(x\in L),\qquad y'_j<a\quad\text{also when }L=\varnothing,\\
+ x\,R_k\,y_j&\ \Longrightarrow\ x\,R_k\,y'_j\quad(x\in L),\\
+ y_i\,S\,y_j&\ \Longrightarrow\ y'_i\,S\,y'_j\quad(S={<}\ \text{or }R_k),\\
+ y_j\,R_k\,b&\ \Longrightarrow\ y'_j\,R_k\,a\quad(k<r).
+\end{align*}
+To finish, give a label $d$ with $d<*$ and a list of labels for the columns
+of $D'$. Prove that they are all below $d$, respect all strict column
+comparisons, and satisfy every mark of $D'$. Extra facts may be discarded.
+The next move starts at $D'$. It inherits none of the private labels.
+
+Let $T_h$ have a root with one child per initial diagram and then all
+finite sequences of witnessed moves. Order siblings by natural numbers
+under a fixed finite-list and tuple encoding. Use positions in the
+certificate as fresh names; record earlier premises by position. Checking
+a digit and checking a word are uniformly primitive recursive finite
+scans. All local rules concern finite lists, order and copying. No formula,
+proof of arithmetic, or trial model occurs in a term. Multiple certificates
+for the same move affect the sibling order but leave tree rank unchanged.
+For a well-founded $T_h$ let $r_h(D)$ denote the rank at $D$ and put
+$\theta_h=\sup_D(r_h(D)+1)$. The argument below separates tree rank
+from the generally larger order type of $\KB(T_h)$.
+
+\section{Why the fixed-height trees are well-founded}
+We specify the external inputs. At the pinned revision of~\cite{goucher},
+\texttt{CertificateRank.initial} constructs in every Henkin model of $\Z$,
+for each externally fixed $h$, one internal well-order $W$ and a common
+bound in $W$ representing every forward $h$-diagram.
+\texttt{CertificateTraceSound.transfer} takes a representation at $b$
+and a numerically accepted step and produces a representation of the target
+at a point strictly below $b$ in the same $W$.
+\texttt{CertificateRank.rankGraph} collects the relation between a diagram
+and its possible bounds into one internal real.
+
+\begin{lemma}
+The named copy rules simulate the numerical certificate rules in both
+directions. The direction from named certificates to numerical ones is
+verifiable in arithmetic.
+\end{lemma}
+\begin{proof}
+Use the predicates and address constructors of
+\texttt{Converse/CertificateSyntax.lean}. Map $*$ to zero, columns to
+\texttt{col}, $<$ to fact kind zero, and $R_j$ to kind $j+1$.
+The first two lines of a copy use \texttt{prefixOrder},
+\texttt{imageBound}, and \texttt{prefixRow}; the last two use
+\texttt{inside} and \texttt{boundary}. Each has the premises displayed
+above. The numerical \texttt{prepare} additionally requires each new
+image address to exceed both pivots and every old list entry numerically.
+Encode $L,U$ by G\"odel remainder words. Increase the code for the
+upper word until it exceeds all previously used addresses and request
+keys, keeping its indicated residues fixed. Explicitly, for a fixed
+modulus parameter add a sufficiently large multiple of the product of
+the finitely many moduli to the dividend. For an empty list the dividend
+is free. The nested pairing $(x+y)^2+x$ in the key and the successor in
+\texttt{image} give the required strict inequalities and fresh names.
+The usual remainder-word construction chooses $c$ divisible by the
+factorial of the length and above every entry; the moduli $1+(i+1)c$
+are then pairwise coprime. Search below their product for the required
+residues. This construction, the padding, and the finite line-by-line
+conversion are primitive recursive, with their correctness provable in PA.
+At the end encode the list of derived facts and the terminal list by
+remainder words. Thus the extra address condition is met even after
+changing or enlarging the lower list.
+
+Conversely decode a standard accepted trace, retain the first preparation
+of each distinct key, and use its fresh labels whenever an image for that
+key is referenced. Distinct positions and distinct keys have distinct
+addresses, disjoint from columns and zero. Every endpoint of a derived
+fact is already named: this follows for starting facts by their form,
+for order and row consequences by their premises, and for images from
+their prepared request. A lower or upper operand needed by a request is
+named by its order premises, allowing equality with the pivot. Trace
+lines without an entry supply no facts. The finite derivation of each
+listed line has exactly the cases in the numerical rule predicate.
+The conclusion supplies the new bound and every required column fact.
+\end{proof}
+
+\begin{theorem}\label{global}
+Conditional on the fixed-height representation and BM4 ordinal theorems
+of~\cite{goucher}, $\Z\vdash\mathrm{WO}(\KB(T_h))$ for each standard
+$h$ and
+\[
+   \sup_h\theta_h=\ot\!\left(\sum_{h<\omega}\KB(T_h)\right)
+   =|\Z|_{\Pi^1_1}.
+\]
+\end{theorem}
+\begin{proof}
+Work in a Henkin model and fix $h$. The first direction of the lemma
+applies internally, including at nonstandard widths. For each forward
+diagram select its least possible bound in $W$ using the rank graph.
+Transfer from the least bound at the source proves strict decrease of
+these least bounds. An internal infinite branch would yield an internal
+descending sequence in $W$ by arithmetic comprehension. Stabilization
+of successive prefix digits in a Kleene--Brouwer descent then proves
+$\mathrm{WO}(\KB(T_h))$. Henkin completeness gives the stated derivation.
+Finite sums are likewise provably well-ordered, so the type of the
+infinite sum is at most the ordinary ordinal.
+
+For the other inequality put the canonical $h$-row ancestry diagram of
+the native height-$h$ seed at the first move. Every subsequent nontrivial
+native expansion has a numerical certificate between the corresponding
+ancestry masks, by \texttt{StandardCertificate.expansionAcceptedForMasks};
+height does not increase. Decode its certificate by the lemma. Thus each
+finite native expansion history lifts to a history in $T_h$, retaining
+previous moves. Only existence is needed here; least numerical witnesses
+also make consistent choices. The rank of the native expansion tree at
+any generated matrix $M$ is its position in the native well-order:
+the strict order is the transitive closure of one-step expansion.
+Induction gives rank at most that position; every smaller matrix occurs
+at the end of a nonempty finite history, giving the reverse inequality.
+Consequently $\theta_h$ bounds the position of the native seed.
+The seeds are cofinal in the generated BM4 order (each generated array
+has a seed ancestor). Apply the pinned theorem
+\texttt{Z2BM4.z2\_eq\_bm4} in \texttt{Equality.lean}.
+Finally each tree rank is bounded by its Kleene--Brouwer type.
+\end{proof}
+
+\section{What an extra row can copy}
+Write $P\oplus D$ for ordered concatenation retaining internal marks and
+adding no cross marks. Embed a diagram of smaller height by adding unmarked
+rows. Let $K_j$ be a $j$-column diagram with every forward pair marked
+in every available row.
+
+\begin{lemma}[Preservation of a prefix]\label{prefix}
+Any move $D\to E$ lifts to $P\oplus D\to P\oplus E$, also when working
+at a larger height. Extra columns on the right of the source may be
+ignored if the target omits them.
+\end{lemma}
+\begin{proof}
+Keep the old bound symbol $*$ and translate the suffix columns to their
+new positions. For each new request insert all the protected columns of
+$P$ in its lower list. Maintain, for every translated old label $v$,
+all inequalities $p<v$ with $p$ protected. They hold for the suffix
+columns and $*$ at the start. They justify the extra lower entries at
+each preparation, and the prefix order rule establishes them for each
+new image. All old premises and inside, boundary and prefix conclusions
+replay on the translated labels. At the terminal line the invariant
+places $P$ below the translated terminal bound and below every target
+suffix column. Its own marks remain available. Ignored columns are
+never read. This is a construction on finite certificates.
+\end{proof}
+
+\begin{lemma}[Repeated copying]\label{copy}
+At height $h+1$, $K_2$ moves in one certificate to any height-$h$
+forward diagram, lifted with an empty top row. For $j\ge3$, $K_j$
+moves in one certificate to any finite ordered sum of copies of $K_{j-1}$
+at the full height $h+1$.
+\end{lemma}
+\begin{proof}
+Write $a,b$ for the first and last source columns. Use the pivot
+$a\,R_h\,b$ at every request. For $K_2$ put $U=[a]$ and put all previous
+images in $L$. Each image is below $a$. Since $a\,R_k\,b$ for $k<h$,
+the boundary rule gives $y'\,R_k\,a$ for the new image. For an older
+image $x$, the same previously established fact $x\,R_k\,a$ and the
+prefix row rule give $x\,R_k\,y'$. The prefix order rule gives $x<y'$.
+After $w$ requests all desired forward marks on $w$ columns are
+available. Use $a$ as the new bound, including for $w=0$.
+
+For $K_j$ put all columns except $b$ in $U$, in order; they all belong
+to $[a,b)$. The inside rule copies every internal order fact and every
+row, including the top row. Include all earlier images in $L$ to order
+successive copies. The image bound rule places every copy below $a$.
+There is no requirement for a top-row mark between copies. Finish at $a$.
+\end{proof}
+
+\begin{theorem}\label{adj}
+The adjacent-height estimates are
+\[
+           \theta_0=\omega,\qquad
+           \theta_{h+1}\ \geq\ \theta_h\cdot\omega^\omega .
+\]
+\end{theorem}
+\begin{proof}
+At height zero no pivot can be prepared. Only column order and the old
+bound are available. A move must choose a column as its new bound and
+can retain only strictly earlier columns. Every strictly smaller width
+can be obtained, so a diagram of width $w$ has rank $w$.
+
+In height $h+1$ keep a list $P=K_{j_1}\oplus\cdots\oplus K_{j_m}$ with
+all $j_i\ge2$. Put
+$v(P)=\omega^{j_1-2}+\cdots+\omega^{j_m-2}$ in the given order,
+and $v(\varnothing)=0$. For every old diagram $E$ we prove
+\[
+        r_{h+1}(P\oplus E)\ \geq\ \theta_h v(P)+r_h(E).
+\]
+Use outer induction on $v(P)$, and inner induction on $r_h(E)$.
+First obtain the bound $\theta_h v(P)$. It is zero for the empty
+prefix. Write $P=P'\oplus K_j$. If $j=2$, discard the suffix $E$
+and replace $K_2$ by any old $D$, preserving $P'$ by
+Lemmas~\ref{prefix} and~\ref{copy}. The outer induction bounds the
+successor rank below by $\theta_h v(P')+r_h(D)$; taking successors
+and the supremum over $D$ gives $\theta_h(v(P')+1)$.
+If $j>2$, replace $K_j$ by $q$ copies of $K_{j-1}$, for arbitrary
+$q<\omega$, ending with an empty old suffix. The new prefix weights
+$v(P')+\omega^{j-3}q$ are smaller and cofinal in $v(P)$. Continuity of
+ordinal multiplication in its right argument gives the asserted bound.
+Finally every old $E\to E'$ lifts with $P$ preserved. Inner induction
+and the rank recursion add $r_h(E)$ on the right. Taking initial
+single cliques of arbitrarily large finite width proves the estimate.
+\end{proof}
+
+The strict ordinal increase in Theorem~\ref{adj} concerns successive
+rows of this copy calculus. Its source is the restriction $k<r$ in the
+boundary rule, together with the preservation of internal top-row marks
+by the inside rule. A request can therefore retain a lower-row computation
+and a finite supply of ordered blocks for later computations.
+
+\section{A comprehension-fragment consequence}
+Let $S_n$ have the usual arithmetic axioms, set induction, and comprehension
+for matrices of set-quantifier nesting depth at most $n$. Number quantifiers
+and free set parameters are unrestricted. This syntactic convention does
+not identify $n$ with projective alternation. The union is full $\Z$.
+\begin{corollary}
+For each standard $n$ some copy height $h$ satisfies
+$|S_n|_{\Pi^1_1}<\theta_h$, and $S_n$ cannot prove that all plays at
+that height terminate. A fragment $S_m$, $m>n$, does prove this same
+termination assertion.
+\end{corollary}
+\begin{proof}
+For fixed $n$, $\Z$ proves the existence of a coded $\omega$-model of
+$S_n$ containing any prescribed real. Here are the uniformity details.
+Truth for arithmetic syntax relative to real predicates is definable
+in $\Z$ by a coded satisfaction set (arithmetical transfinite recursion
+along $\omega$ suffices). Induct externally on the allowed nesting of
+set quantifiers. In an outer arithmetic formula treat each maximal
+subformula beginning with a set quantifier as a new predicate on the
+number assignments. For fixed free real parameters their joint truth
+table is obtained by comprehension from the preceding truth formula
+with one more real quantifier. Use arithmetic satisfaction relative
+to that table. This gives one ambient truth formula at each fixed depth.
+
+Build the seeded model by finite conditions of signed formulas on named
+rows and numeric assignments. Ground the free parameters of schema
+instances at the row names; their universal closures need not be posted.
+The comprehension assertion adds a fixed number of set binders beyond
+$n$. Feasibility says that one finite tuple of actual reals, including
+the prescribed seed, satisfies a condition. The bounded-depth truth
+definition makes its set of codes available by comprehension. Fairly
+post schema instances on every assignment (each is true under every
+ambient assignment), decide every bounded-depth subformula instance in
+a feasible sign, and witness positive existentials with a feasible number
+or fresh row. Numeric recursion using the feasibility set suffices.
+Membership decisions give the coded rows. The truth lemma follows by
+induction on formula size using coded-model satisfaction, whose two sorts
+are now numerical. This uses no uniform truth assertion over all $n$.
+
+For clarity, consider the recursive tree which branches first to a
+checked $S_n$ proof of pathlessness of a timed recursive tree and then
+follows that tree. Use primitive recursive bounded machine simulations
+on the edges and put invalid headers at leaves. Any alleged path can
+be supplied as the seed just constructed. Its proof is sound in the
+coded model, whereas the path witnesses failure of the certified
+formula there. Thus $\Z$ proves this single tree well-founded and its
+Kleene--Brouwer order well-ordered. Every $S_n$-provably well-ordered
+recursive presentation, in the computation-predicate convention, gives
+a header for its descending-string tree. The rank of that component
+root is at least the type of the presented order. Hence $|S_n|_{\Pi^1_1}$
+is bounded by the type of one $\Z$-provable order. Appending a greatest
+element shows $|S_n|_{\Pi^1_1}<|\Z|_{\Pi^1_1}$. Theorem~\ref{global}
+now gives $h$. If $S_n$ proved pathlessness of $T_h$, arithmetic
+comprehension would yield its Kleene--Brouwer well-order, of type
+at least $\theta_h$. This is impossible by the choice of $h$. The
+fixed-height $\Z$ proof uses only finitely many comprehension axioms;
+choose $m>n$ above their matrix depths.
+\end{proof}
+
+The corollary witnesses a change in comprehension strength by a game
+whose moves mention only finite diagrams. It does not determine the
+first such $h$ for $S_n$. Theorem~\ref{adj} is an intrinsic lower
+bound; matching upper bounds and an effective rank for arbitrary
+proof reductions in these particular diagrams are separate problems.
+The original record-block function theorem does not transfer by
+equality of global order types alone.
+
+\section{Controlled computations}
+Fix any increasing function $A$ with a specified $\Z$-provably total
+program. One may take the Ackermann diagonal to dominate each fixed
+primitive recursive function after an input shift. For numerical input
+$n$, restrict the $j$th digit of a play in $T_h$ to be at most $A(n+j)$,
+including the complete certificate in the digit. Enumerate this tree by
+layers. Let $L_h(n)$ denote the first empty layer and $Q_h(n)$ the
+number of nonroot nodes.
+\begin{corollary}
+Each fixed $L_h$ and $Q_h$ has a $\Z$-provably total index. In
+particular every primitive recursive postprocessing of one such clock
+on shifted input is a $\Z$-provably total function.
+\end{corollary}
+\begin{proof}
+Every layer is finite and computable by a provably total program. If
+all layers were nonempty, the subtree of nodes with arbitrarily long
+extensions would have a least-child path, by arithmetic comprehension.
+This contradicts Theorem~\ref{global}. Bounded simulation and composition
+give the assertion on postprocessing.
+\end{proof}
+The reverse inclusion would follow from a fixed-height primitive recursive
+assignment of certificate plays to the live histories of each provably
+total machine, extending the play strictly on each machine step. The
+digit bound for such an assignment could then be absorbed by the
+Ackermann diagonal for an appropriate input shift. The order-type
+theorem used above gives no bound on the sizes of certificates in
+the lift of an arbitrary program.
+
+\paragraph{Finite checks.}
+The accompanying file \texttt{copy-row-check.mjs} computes closure of
+order and row facts after each request. It verifies 72 certificates for
+the two clique replacements, including lifts with protected columns,
+and rejects examples with a missing pivot, a missing prefix comparison,
+and an illicit transmission of the top row. The tests exercise the
+finite moves; the rank induction and the comprehension corollary are
+paper proofs. The cited Lean theorems were read at the pinned source
+revision; this note does not supply a fresh kernel build.
+\begin{thebibliography}{1}
+\bibitem{goucher} A.~P. Goucher, \emph{The proof-theoretic ordinal of
+full second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Lean sources,
+revision \texttt{fd800ec}}, in particular \texttt{CertificateSyntax},
+\texttt{CertificateRank}, \texttt{CertificateTraceSound},
+\texttt{StandardCertificate}, and \texttt{Equality}.
+\end{thebibliography}
+\end{document}

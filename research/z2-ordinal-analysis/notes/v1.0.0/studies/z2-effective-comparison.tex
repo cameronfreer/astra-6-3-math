@@ -1,0 +1,454 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\KB}{KB}
+\DeclareMathOperator{\RT}{RecTerm}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\Prs}{\mathsf P_2}
+\newcommand{\Tr}{\mathsf{Tr}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\rec}{\mathrm{rec}}
+\title{Effective comparison of well-founded presentations}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We characterize simulation in the finite tables for projective
+comprehension by the numerical assumptions needed in a proof.
+Primitive recursive simulation corresponds to true universal arithmetic,
+recursive simulation to true $\Pi^0_2$ arithmetic, and simulation in
+the $r$th jump to true $\Pi^0_{r+2}$ arithmetic. Applied to BM4 this
+gives a necessary arithmetic independence condition for three-row
+compilation. It also gives two recursively axiomatizable theories
+extending full second-order arithmetic with the same ordinary ordinal
+and the same numerical $\Pi^0_2$ theorems. Every proved primitive
+recursive well-order of the first theory embeds computably in BM4.
+The second proves well-ordering of a copy of $\omega+1$ admitting no
+such embedding. One jump suffices for every proved presentation of
+the second theory.
+\end{abstract}
+\maketitle
+
+\section{A product of trees}
+Throughout, trees are primitive recursive trees of finite sequences
+of natural numbers with a root. A row or a tuple can occupy one
+coordinate under primitive recursive coding. Write $S\preceq_f Q$
+if $f$ sends the root to the root and sends each legal one-coordinate
+extension in $S$ to a legal one-coordinate extension in $Q$. No
+injectivity or order on siblings is required. This is the strategy
+needed to answer each source move immediately. We take $f$ total on
+word codes; a procedure defined just on the decidable domain $S$
+can be extended by a default. Write $\Tr_j$ for the true parameter-free
+$\Pi^0_j$ sentences. Numerical predicates at the bottom level may be
+primitive recursive, using the usual computation coding. All metatheory
+statements about truth and computability refer to the standard universe.
+
+\begin{lemma}\label{product}
+Suppose $T\supseteq\A$ and $T+\sigma\vdash\WF(S)$. Suppose also that
+there is a primitive recursive tree $V$ for which $\A$ proves that
+every path implies $\sigma$. Put
+\[
+    Q=\{(s,v):s\in S,\ v\in V,\ |s|=|v|\},
+\]
+where the two coordinates are paired entry by entry. Then $T$ proves
+$\WF(Q)$. Every path $a$ in $V$ gives a simulation
+$s\mapsto(s,a\upharpoonright |s|)$ of $S$ in $Q$.
+\end{lemma}
+\begin{proof}
+A path in $Q$ gives both a path in $S$ and the hypothesis $\sigma$
+by projection, contradicting the $T$-proof of $\sigma\to\WF(S)$.
+Pairing with a fixed path appends exactly one pair for each new entry.
+\end{proof}
+
+For a fixed true $\Pi^0_{r+2}$ sentence in prenex form, its existential
+number witnesses can be chosen computably in $0^{(r)}$, with
+$0^{(0)}$ the computable oracle. Indeed after the first universal
+block choose the least first existential witness for which the
+remaining $\Pi^0_r$ suffix holds; the $r$th jump decides that test.
+Repeat for later existential blocks, where the suffix is shorter.
+These functions, on the preceding universal arguments, form one
+sequence. A primitive recursive tree checks a proposed finite segment
+of this sequence by testing the first length-many universal tuples;
+defer each test that requests a missing witness. On a path every
+tuple is eventually checked, which proves the original sentence in
+$\A$. The chosen sequence is a path of the claimed degree bound.
+For a true $\Pi^0_1$ sentence one instead uses the zero path with
+its length-$l$ segment admitted exactly when the first $l$ instances
+hold. Its witnessing path is primitive recursive. Conjunctions in
+one truth class can first be put in the same normal form.
+
+\begin{theorem}\label{equiv}
+For any $T\supseteq\A$ and primitive recursive tree $S$, the
+following equivalences hold, with assertions about proofs read externally.
+\[
+\begin{array}{rcl}
+ T+\Tr_1\vdash\WF(S)&\Longleftrightarrow&
+   \exists Q,f\ [T\vdash\WF(Q),\ S\preceq_f Q,\ f\text{ primitive recursive}],\\
+ T+\Tr_{r+2}\vdash\WF(S)&\Longleftrightarrow&
+   \exists Q,f\ [T\vdash\WF(Q),\ S\preceq_f Q,\ f\le_T0^{(r)}].
+\end{array}                                                     \tag{1}
+\]
+Here $Q$ ranges over primitive recursive trees. In particular the
+second line for $r=0$ speaks about ordinary computable simulations.
+\end{theorem}
+\begin{proof}
+Only a finite conjunction of extra axioms occurs in a proof.
+Apply Lemma~\ref{product} with the preceding witness tree. Conversely,
+for a primitive recursive $f$, root preservation, membership and
+the one-step property together form a true $\Pi^0_1$ assertion.
+For an oracle machine computing $f$, totality and those checks
+are $\Pi^0_2$ relative to $0^{(r)}$: for every finite input or
+adjacent pair demand bounded halting computations with the correct
+output relation. Replacing oracle use by its arithmetic definition
+gives a $\Pi^0_{r+2}$ formula. More explicitly, halting with a given
+output relative to $0^{(r)}$ is $\Sigma^0_{r+1}$, so the leading
+universal input block gives the stated bound. $\A$ constructs any
+fixed finite jump, and hence the graph of the total function in the
+presence of this sentence. A path in $S$ would give a path in $Q$.
+\end{proof}
+
+The construction also respects pointwise embeddings of linear
+orders. Let $R$ be a primitive recursive linear order with
+primitive recursive field. Apply the forward construction to the
+tree of finite strict $R$-descents. In $\A$, well-foundedness of
+$Q$ gives well-ordering of $\KB(Q)$. There is an embedding of $R$
+into $\KB(Q)$ with the same resource bound as the chosen witnessing
+path. To see this, start above $R$. For target $x$, scan names
+from zero through $x$, keeping those in $R$ which are at least $x$
+in $R$ and strictly below the last record. The scan ends at $x$.
+Pair its list with the witnessing path. If $x<_R y$, the lists
+agree until the $y$ list is exhausted or the $x$ list takes an
+earlier numerical name from $[x,y)_R$. Before that first difference
+any eligible name for $y$ is also eligible for $x$. After one list
+stops at $x$ it cannot be a proper prefix of the $y$ list, since
+$x$ is ineligible there. Thus the paired lists are strictly ordered
+in the desired direction in $\KB(Q)$, using pairing increasing in
+the source name at each fixed witness digit. The bounded scan and
+pairing are primitive recursive in the path. Conversely totality
+and correctness of a proposed embedding have the same arithmetic
+complexities as in (1). This conclusion concerns verified primitive
+recursive presentations throughout.
+
+\section{Finite tables and the four-row seed}
+Write $\mathsf P_n=\Pi^1_n\text{-}\mathsf{CA}_0$, $n\ge1$. Let
+$B_{n,k}$ be the failed finite section tables of \cite[Sections
+2--3]{section}. A legal move appends a numerical row. We use two
+specific inputs. $\mathsf P_n$ proves $\WF(B_{n,k})$ for each fixed
+budget. For each primitive recursive order $R$ which $\mathsf P_n$
+proves well-ordered, one budget admits a one-row extension map
+from finite $R$-descents. The new row stores the source name and
+an accepting comparison trace. It is primitive recursive for a
+fixed primitive recursive decider implemented by its recursion
+clauses; the runtime and the recorded configurations then have
+primitive recursive bounds. These are the same two inputs for the
+game tables of \cite[Section 3]{games}.
+
+\begin{corollary}\label{tables}
+In (1) for $T=\mathsf P_n$ one can replace the right side's arbitrary
+$T$-provably well-founded tree by a single $B_{n,k}$. The same
+replacement works for a fixed finite difference-determinacy theory
+with its game tables.
+\end{corollary}
+\begin{proof}
+Apply the table result to the provably well-ordered $\KB(Q)$.
+At a node $u$ of $Q$ use the list of its nonempty successive
+prefixes, in increasing order of length. This is a strict descending
+list in $\KB(Q)$, empty at the root. Each move appends one prefix
+and the table map appends one row. Postcomposition incurs only
+primitive recursive work. The reverse implication uses the proof
+of well-foundedness at the selected budget.
+\end{proof}
+
+Let $B$ be a generated BM4 word and $\RT(B)$ the arithmetic sentence
+asserting absence of a total recursive infinite changed-digit sequence
+from $B$. Let $D_{\le B}$ be the unary-component tree of
+\cite[Sections 4--5]{diagonal}. At the opening move it may select
+a finite path from $B$ to $C$ and a machine $e$. A subsequent
+challenge must name the exact time at which $e$ on the challenge
+history gives a changed expansion from the current matrix. Both
+sides then track its result. The alternative opening tag gives
+finite delay chains. We use the equivalence over $\A$
+\[
+       \RT(B)\longleftrightarrow \WF(D_{\le B}).                 \tag{2}
+\]
+No computable respondent from $B$ can answer this tree: select its
+own machine index with the empty opening path, then challenge it
+with the exact time of each successful response. Winning would
+give an infinite changed expansion from the actual $B$.
+
+\begin{theorem}\label{obstruction}
+If every fixed depth-two table has a computable one-step respondent
+starting at $s_4$, then
+\[
+                  \Prs+\Tr_2\nvdash \RT(s_4).                    \tag{3}
+\]
+If the respondents are primitive recursive, then also
+$\Prs+\Tr_1\nvdash\RT(s_4)$. In fact (3) follows already from the
+computability of the respondents, without a uniform budget selector.
+\end{theorem}
+\begin{proof}
+A proof forbidden by (3) would by (2) and Corollary~\ref{tables}
+give a computable one-row simulation of $D_{\le s_4}$ in a single
+fixed depth-two budget. Compose it with that budget's proposed
+respondent. The result is the impossible computable respondent to
+the diagonal tree. The primitive recursive version uses the first
+line of (1). The composition argument in fact needs only a computable
+respondent at the selected budget.
+\end{proof}
+
+The condition has an upper limit: $\RT(s_4)$ itself is true
+$\Pi^0_3$. It says that for each index $e$ there is a length $n$
+such that no time bound suffices for the first $n$ computations to
+return a legal history. Hence the version of (3) with $\Tr_3$
+is false. By Corollary~\ref{tables} one jump already simulates
+$D_{\le s_4}$ in a fixed depth-two budget unconditionally. A proof
+of the arithmetic sentence from $\Prs+\Tr_2$, or a model of those
+axioms with a recursive infinite expansion from $s_4$, would decide
+the obstruction (3). The model criterion for the ordinary ordinal
+in \cite[model criterion]{finite} uses all true
+$\Sigma^1_1$ sentences and an arbitrary internal infinite path.
+Such a model satisfies the true arithmetic sentence $\RT(s_4)$;
+its path cannot be an internal recursive one.
+
+\subsection*{Two native cuts}
+For each $n$ let $I_{n,\pr}$ contain the generated matrices $A$
+whose tree of changed expansions admits a primitive recursive
+simulation into some $B_{n,k}$. Define $I_{n,r}$ using a simulation
+computable in $0^{(r)}$, and $I_{n,\mathrm{hyp}}$ using a
+hyperarithmetical one. The direction here is from matrices into
+tables. Each of these classes is an initial segment. For the
+finite truth levels, a specified path from $A$ to $C$ proves
+$\WF(A)\to\WF(C)$ in $\A$, with well-foundedness referring to the
+expansion trees; apply Corollary~\ref{tables}. For the last class
+one has the exact external calculation
+\[
+       I_{n,\mathrm{hyp}}=\{A:\rho(A)<|\mathsf P_n|_{\Pi^1_1}\}.
+                                                               \tag{3a}
+\]
+Indeed the ranks of the individual budget trees are strictly below
+that ordinal and cofinal in it. For matrices below the ordinal choose
+a budget of at least their rank. Well-founded comparison of the two
+trees gives a hyperarithmetical one-step response by the explicit
+recursion in \cite[Theorem 1.1]{diagonal}, with the matrix moving
+first. Conversely any simulation bounds the source rank by the rank
+of that budget. Equality in (3a) follows. We use the generated-order
+rank and the table rank estimates in that argument.
+
+Under the two-row calibration and the finite-diagonal termination
+theorems of \cite{two,finite}, these facts give
+\[
+\begin{aligned}
+ \left[0,s_3\right)&=I_{1,\pr}=I_{1,0}=I_{1,r}=I_{1,\mathrm{hyp}},\\
+ \left[0,s_4\right)&\subseteq I_{2,\pr}\subseteq I_{2,0}
+                  \subseteq I_{2,r}\subseteq I_{2,\mathrm{hyp}}
+                  \qquad(r\ge0).
+\end{aligned}                                                  \tag{3b}
+\]
+Every word strictly below $s_3$ or $s_4$ lies at or below some first
+child. These children are the finite diagonals at respectively two
+and three rows. For a fixed child, the respective comprehension
+fragment proves its termination. A finite path certificate gives
+termination of the chosen word, and (1) gives a primitive recursive
+response. At $n=1$ the upper endpoint follows from
+$|\mathsf P_1|=\rho(s_3)$ under the cited calibration.
+At $n=2$, if all depth-two budgets admit computable responses from
+$s_4$ in the opposite direction, then
+$I_{2,\pr}=I_{2,0}=[0,s_4)$. Otherwise stated, membership of $s_4$
+in $I_{2,0}$ would prove $\WF(s_4)$ and hence $\RT(s_4)$ over
+$\Prs+\Tr_2$, contradicting (3). Initiality excludes every larger
+word as well. These results do not assert uniform recursive
+selection of a budget for all words in an initial segment.
+
+\subsection*{What a countermodel at the fourth seed must contain}
+There is a syntactic consequence of (3) which uses even the
+nonstandard budgets in a prospective model. Let $d_j=s_4[j]$.
+Write $\mathrm{Stop}(A,e)$ for existence of a finite convergent
+prefix of the digits computed by $e$ containing a stationary move
+from $A$. This is $\Sigma^0_1$; bounded halting tableaux witness
+all the computations. In $\A$,
+\[
+ \RT(A)\ \longleftrightarrow\
+ \forall e\,(\mathrm{Tot}(e)\longrightarrow\mathrm{Stop}(A,e)).
+\]
+Prepending a digit or dropping the first digit of a recursive
+sequence preserves recursiveness, uniformly in an index for the
+sequence. Thus $\RT(s_4)\leftrightarrow\forall j\,\RT(d_j)$.
+
+Let $U=\Prs+\Tr_2$. The finite-diagonal theorem implies
+\[
+   U\vdash\forall j\,\exists p\;
+             \mathrm{Prf}_{\Prs}(p,\ulcorner\WF(d_{\dot j})\urcorner).
+                                                               \tag{3c}
+\]
+Indeed this is a true $\Pi^0_2$ sentence; the numeral-substitution
+operation is primitive recursive. No soundness assertion for that
+proof predicate follows by instantiation of (3c).
+For fixed $j,e$, arithmetic transforms such a proof into a
+$\Prs+\mathrm{Tot}(\bar e)$ proof of
+$\mathrm{Stop}(d_{\bar j},\bar e)$. Use the stipulated totality
+to form the digit sequence, and specialize termination to it.
+Turning a stationary move into its bounded computation witness
+uses only finitely many halting computations. This is one proof
+template with numeral substitution and is formalizable in $\A$.
+Consequently over $U$, $\RT(s_4)$ is equivalent to the following
+restricted soundness assertion:
+\[
+\begin{split}
+ \forall j,e\ \bigl[\,\mathrm{Tot}(e)\ \land\
+   \mathrm{Pr}_{\Prs+\mathrm{Tot}(\bar e)}
+       (\ulcorner\mathrm{Stop}(d_{\dot j},\dot e)\urcorner)
+       \ \longrightarrow\ \mathrm{Stop}(d_j,e)\,\bigr].
+\end{split}
+\]
+Right-to-left uses the proofs supplied by (3c); left-to-right uses
+termination at each child. The extra totality axiom in the varying
+proof predicate matters. Reflection for $\Sigma^0_1$ conclusions
+of a \emph{fixed} sound recursively axiomatized theory is already
+true $\Pi^0_2$.
+
+In particular, in any model of $U+\neg\RT(s_4)$ the first digit of
+a recursive infinite expansion is nonstandard, by the separate
+$\Prs$ proofs for the standard $d_j$. Its program index is also
+nonstandard: failure of any fixed standard index to produce this
+path is a true $\Sigma^0_2$ sentence. More strongly, its totality
+cannot have an internal proof in \emph{any fixed standard sound
+recursively axiomatized theory} $S$ in the same language. To see
+this last assertion use the true $\Pi^0_2$ sentence saying that
+for every $S$ proof of totality of index $e$, a bounded computation
+witnesses $\mathrm{Stop}(s_4,e)$. True instances follow from the
+actual totality certified by $S$ and external native termination.
+The universal assertion is in $U$ and excludes even nonstandard
+proof codes for the bad index. These are necessary properties of
+a countermodel; (3c) alone does not produce one.
+
+\section{Two theories with identical numerical totality theorems}
+Let $\Theta$ assert $\RT(B)$ for every generated matrix $B$. Quantify
+over the finite generation certificate and the program index in the
+first universal block. Then $\Theta$ is a single true $\Pi^0_3$
+sentence, by the generated BM4 well-ordering. Define
+\[
+     T^+=\Z+\Theta,\qquad
+     T^-=\Z+\{\varphi:\varphi\text{ a numerical }\Pi^0_2
+                                 \text{ theorem of }T^+\}.
+                                                               \tag{4}
+\]
+Use a fixed prenex coding, allowing recursive predicates through
+computation normal form. Both theories are sound and recursively
+axiomatizable. To enumerate the extra axioms of $T^-$, enumerate
+finite $T^+$ proofs and test their final formula's form.
+
+\begin{theorem}\label{pair}
+The theories in (4) have ordinary proof-theoretic ordinal
+$|\Z|_{\Pi^1_1}$ and identical numerical $\Pi^0_2$ consequences.
+Every $T^-$-provably well-ordered primitive recursive presentation
+has a computable pointwise embedding in a single native BM4 segment.
+The corresponding assertion fails for $T^+$, already for a
+presentation of $\omega+1$. With embeddings computable in $0'$
+it holds for $T^+$.
+\end{theorem}
+\begin{proof}
+The inclusion $T^-\subseteq T^+$ gives one numerical implication;
+every numerical $\Pi^0_2$ conclusion of $T^+$ is by definition
+available in $T^-$. In particular they prove totality of precisely
+the same machine indices. Ordinary ordinal equality follows by
+inclusion and Kreisel invariance under a true arithmetic sentence
+\cite{walsh}. Alternatively apply the order-embedding construction
+after (1) with $r=1$ to every $T^+$-verified recursive well-order.
+The resulting $\Z$-provable types bound the original types, while
+$\Z$ is contained in both theories. Here one can use the usual
+cofinal verified presentations for the ordinary ordinal as in
+\cite[Section 3]{section}.
+
+Each $T^-$ proof uses at most a finite conjunction of true
+$\Pi^0_2$ axioms beyond $\Z$. The construction after (1) embeds its
+verified order computably into a $\Z$-verified well-order. The
+effective native embedding theorem of \cite[Section 6]{hist} gives
+a computable embedding of that order into a single seed segment.
+For a $T^+$ proof the same argument uses a $0'$-computable witness
+path for $\Theta$ and postcomposes with the computable native
+embedding. This proof uses the effective embedding conclusion of
+the companion theorem, not just Goucher's ordinal equality \cite{bm}.
+
+For failure without the jump, use the global diagonal $D$ of
+\cite[Theorem 4.1]{diagonal}. There its opening path may start
+at any seed. The proof of (2) gives
+$\A\vdash\Theta\leftrightarrow\WF(D)$. Thus $T^+$ proves
+well-ordering of $\KB(D)$. Externally it is an $\omega$-sequence
+of finite nonempty blocks followed by its root, hence has type
+$\omega+1$.
+If it had a computable embedding $f$ into BM4, start at $f(o)$.
+For each challenge $u$ extending $t$ by one move, search a native
+path from the current matrix to $f(u)$ and take its first step.
+The invariant that the current matrix is at or above $f(t)$
+ensures success. This contradicts the diagonal at the very
+certificate generating $f(o)$. The two theories are therefore
+distinct.
+\end{proof}
+
+The common numerical theory in (4) is that of $T^+$ at level
+$\Pi^0_2$. No equality with the numerical theory of $\Z$ is used.
+The example separates two measured invariants taken together from
+an algorithmic property of the actual presentations appearing in
+proofs. At the level of concrete notation, the remaining question
+for $\Prs$ is whether native moves at $s_4$ answer its table
+histories effectively.
+
+\begin{corollary}
+There is a countable two-sorted model of $\Z$ satisfying every true
+numerical $\Pi^0_2$ sentence in which a generated native matrix
+has an internal total recursive infinite changed-digit sequence.
+No standard pair of a certificate and a program index witnesses
+this failure.
+\end{corollary}
+\begin{proof}
+The pointwise argument for $T^-$ applies to every proof from
+$\Z+\Tr_2$, so $\Z+\Tr_2$ cannot prove $\Theta$ by the same
+diagonal tree. First-order completeness in the two-sorted language
+gives the model. For a fixed standard generation certificate and
+program index, failure to compute an infinite legal history is a
+true $\Sigma^0_2$ sentence: for some standard length all bounded
+computation attempts fail. That instance holds in the model, as it
+satisfies all true $\Pi^0_1$ sentences. The model satisfies all
+true $\Sigma^0_3$ sentences as well, since any true existential
+instance of a $\Pi^0_2$ condition has a standard numerical witness.
+\end{proof}
+
+There is also a distinction at the first two truth levels for
+functions. A proof of totality from $T+\Tr_1$ uses one true
+universal sentence $\pi$. Modify the proved machine by running it
+in parallel with a search for a counterexample to $\pi$, returning
+zero if the latter search wins. $T$ proves this machine total by
+cases on $\pi$; in the standard model it computes the original
+function. Thus adjoining $\Tr_1$ preserves the \emph{extensional}
+provably total functions. Adjoining $\Tr_2$ makes every true
+numerical machine totality axiom available. Even this enlarged
+theory has the same computable simulation coverage as $T$ in (1).
+
+\begin{thebibliography}{9}
+\bibitem{walsh} J. Walsh, Characterizations of ordinal analysis,
+\href{https://arxiv.org/abs/2209.09765}{arXiv:2209.09765}.
+\bibitem{bm} A. P. Goucher, answer on the order type of the Bashicu
+matrix system, \href{https://mathoverflow.net/questions/518288/518402}
+{MathOverflow 518402}.
+\bibitem{section} \emph{Section depth in finite tables and the
+ordinals of projective comprehension}, companion manuscript.
+\bibitem{games} \emph{Finite difference games and two ordinal
+invariants of analysis}, companion manuscript.
+\bibitem{diagonal} \emph{Matrix comparison games at comprehension
+ordinals}, companion manuscript.
+\bibitem{hist} \emph{Compiling ordered descent histories into single
+Bashicu matrices}, companion manuscript.
+\bibitem{finite} \emph{Finite three-row diagonals in the Bashicu
+matrix system and second projective comprehension}, companion
+manuscript.
+\bibitem{two} \emph{The two-row cut in the Bashicu matrix system
+and the effect of number induction}, companion manuscript,
+Theorems 1.1--1.2.
+\end{thebibliography}
+\end{document}

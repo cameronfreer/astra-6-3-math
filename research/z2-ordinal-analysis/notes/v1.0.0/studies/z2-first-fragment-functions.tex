@@ -1,0 +1,292 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Stop}{Stop}
+\DeclareMathOperator{\Tr}{Trans}
+\DeclareMathOperator{\RFN}{RFN}
+\newcommand{\pr}{\mathsf{PRA}}
+\newcommand{\PT}{\mathcal F}
+\newcommand{\ca}{\Pi^1_1\text{-}\mathsf{CA}_0}
+\newcommand{\id}{\mathsf{ID}}
+\newcommand{\trueu}{\mathrm{Tr}_{\Pi^0_1}}
+\setlength{\emergencystretch}{2em}
+\title[Two-row clocks for first projective comprehension]{Two-row Bashicu computations and the provably total functions of first projective comprehension}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+The numerical functions provably total in first projective
+comprehension are exactly the functions given by finite terms in
+primitive recursive functions and first-stopping-time functions
+for primitive recursive Bashicu schedules on fixed two-row diagonals.
+We use Arai's fixed-level reflection theorem, Buchholz's arithmetic
+comparison with finitely iterated inductive definitions, and a
+quantitative translation of decreasing Buchholz terms into matrix
+digits. One schedule per diagonal suffices. Allowing the starting
+diagonal to vary in this particular family gives a single recursive
+function outside the fragment's class. We distinguish the external
+function characterization from the internal verification of a
+prescribed machine index.
+\end{abstract}
+\maketitle
+
+\section{The numerical class}
+Write $P=\ca$ with set induction, and $\PT(T)$ for the standard
+numerical functions with at least one machine index whose totality $T$
+proves. We use primitive recursive tuple coding throughout. A Bashicu
+digit is a natural number. Expand the current finite matrix at this
+digit; the empty matrix stays empty and every step from a nonempty
+matrix changes it. The two-row diagonal $B_j$ has columns $(i,i)$
+for $0\le i\le j$. With rows of final zeros suppressed,
+$s_3=((0,0,0),(1,1,1))$ has $s_3[j]=B_j$.
+
+Fix $j$ and a primitive recursive digit function $d(x,i)$.
+Write $H_{j,d}(x)$ for the index, from zero, of the first stationary
+step starting at $B_j$. Its graph is a primitive recursive test for
+these fixed parameters. Let $\mathcal B$ be the unary functions
+computed by finite terms built from the input, primitive recursive
+functions of finite arity and the functions $H_{j,d}$. Stopping
+functions can be nested in such terms. They do not enter the
+recursion defining a digit function. This class refers only to the
+two-row expansion, numerical primitive recursion and finite composition.
+No choice of numbering for comprehension formulas enters its definition.
+
+\begin{theorem}\label{functions}
+Under the source results specified below, $\PT(P)=\mathcal B$.
+There is a primitive recursive family of schedules such that even
+the one stopping function at $B_{q+2}$ from this family, for some
+fixed $q$ depending on the function, suffices in each term.
+\end{theorem}
+
+The upper inclusion $\mathcal B\subseteq\PT(P)$ uses the companion
+fixed-diagonal theorem $P\vdash\mathrm{WF}(B_j)$ for each standard
+$j$ \cite[Theorem 1.1]{diagonal}. A specified schedule then stops
+on all inputs, by forming its digit stream in arithmetic comprehension.
+The finite composition also has a provably total index. This argument
+is separate for each standard term.
+
+\section{A uniform schedule below the three-row seed}
+Use Buchholz's syntactic order on standard terms \cite{buch}. A principal
+term has form $D_i a$. Sums are written out as finite lists. For
+finite-index terms let $w(a)$ be the sum of $i+1$ over all occurrences
+of $D_i$, including those inside arguments; $w(0)=0$. To interpret
+two-row words use the pinned pair-sequence translation $\Tr$,
+with the normalization and the extra empty least word of \cite{pair}.
+
+\begin{lemma}[Digit for a smaller term]\label{digit}
+Let $M$ be a nonempty generated pair word below $s_3$ and $b$ a
+standard term strictly below $\Tr(M)$. Then $M[w(b)]$ is nonempty
+and $\Tr(M[w(b)])\ge b$.
+\end{lemma}
+\begin{proof}
+The pinned order isomorphism gives a unique nonempty word $N$ at $b$.
+The width estimate of \cite{width} is $|N|\le1+w(b)$. For generated
+words $N<M$ the child of $M$ at digit $\max(0,|N|-1)$ is at least
+$N$ \cite{digits}. At larger digits children extend the smaller child
+as a prefix or coincide with it. Thus $M[w(b)]\ge N$, and it is
+nonempty since $N$ is. Apply order preservation. At $b=0$, the
+singleton zero word represents zero; the empty word has no translation.
+This distinction is why the conclusion includes nonemptiness.
+\end{proof}
+
+Here and below only the correctness proof uses the inverse word.
+Computing the digit requires a single traversal of $b$. The alternative
+bound $2s(b)+1$ in \cite{exchange}, where $s$ counts principal symbols,
+uses the fundamental-sequence exchange inequalities. Either bound
+suffices for the following construction.
+
+Fix $q\ge0$, put $k=q+1$, and use the sequence of \cite[Theorem 1(2)]{arai}:
+\[
+ a(q,n,0)=D_0D_k^{\,n}\bigl((D_k0)\cdot n\bigr),\qquad
+ a(q,n,i+1)=a(q,n,i)[1].
+\]
+Use Arai's own operation $[1]$ with zero fixed. We need its decrease
+in the common syntactic order; equality between two authors'
+fundamental-sequence algorithms is unnecessary. The start term is
+standard. For $n>0$, the uncollapsed bodies beginning at $(D_k0)\cdot n$
+strictly increase under the indicated successive $D_k$ applications.
+Their proper generator arguments are earlier bodies or zero, as
+required by Buchholz's formation test. For $n=0$ the term is $D_00$.
+The inner leading index, if present, is $k$. Thus the start is
+strictly below $D_0D_{k+1}0=\Tr(B_{q+2})$ by syntactic comparison.
+Arai's Proposition 1 supplies preservation of standardness; a live
+step strictly decreases the term. For the latter fact, induction on
+the host term shows that substitution in a last summand decreases
+it, that a successor-body expansion starts with a smaller principal
+term, and that in the collapsing case the argument supplied to the
+proper body lies in its domain. In that case comparison again reduces
+to the proper body. These are statements about the source syntax.
+
+The map $(q,n,i)\mapsto a(q,n,i)$ is primitive recursive. For
+clarity, in Arai's definition a body with domain $T_u$ acts on
+its argument by a one-hole context: a terminal $D_{u+1}0$ returns
+the argument, and the inherited-domain and last-summand cases wrap
+the same hole. Compute such contexts bottom up. The collapsing clause
+at digit one computes $b_0=1$, $b_1=D_u(b[b_0])$ and then
+$D_v(b[b_1])$. It uses the previously computed context twice.
+The successor-body case repeats a fixed number of copies. This
+gives a structural algorithm on finite syntax with total primitive
+recursive defaults. Iteration for $i$ steps is ordinary primitive
+recursion. The resulting schedule at the fixed root $B_{q+2}$ is
+\[
+       d_q(n,i)= w\bigl(a(q,n,i+1)\bigr).
+\]
+Write $M(q,n,0)=B_{q+2}$ and
+$M(q,n,i+1)=M(q,n,i)[d_q(n,i)]$. Induction in the standard
+model using Lemma~\ref{digit} shows that whenever $a(q,n,i)$
+is live, $M(q,n,i)$ is nonempty and its translation is at least
+the term. The initial inequality is strict. In the step case the
+new source term is strictly smaller than the previous one even
+when the two previous labels were equal.
+
+Record exactly the arithmetic input needed to use this calculation
+inside a numerical theory:
+\[
+ U:\quad \forall q,n,i\
+          (M(q,n,i)=\varnothing\ \longrightarrow\ a(q,n,i)=0).
+\]
+This is one true numerical $\Pi^0_1$ sentence in primitive recursive
+notation. It involves no ranking real, proof predicate or universal
+evaluator. For a fixed $q$ let $S_q$ assert total stopping of $d_q$
+at $B_{q+2}$. In $\pr+U$ this assertion is equivalent to
+$\forall n\,\exists i\,(a(q,n,i)=0)$. A stationary step supplies
+the forward direction. Conversely after the source reaches zero,
+all later digits are zero; deleting the remaining columns takes
+their current width many steps. This latter implication uses no $U$.
+Here we have a paper proof of truth of $U$; a proof of $U$ in $\pr$
+is a stronger requirement.
+
+\section{Reflection, functions, and a strict numerical separation}
+Arai's Theorem 1(2) gives, over elementary recursive arithmetic
+for each fixed $q$, the implication from this canonical hydra
+termination assertion to uniform numerical $\Sigma^0_1$ reflection
+for $\id_q$. The paper states the equivalence and describes part
+(2) as following similarly to part (1). We import the implication;
+we do not infer a formalized theorem quantified over all $q$.
+Buchholz recalls the arithmetic conservativity of $P$ over the
+union of the finite inductive-definition theories immediately
+following his Theorem 3.1 \cite{buch}.
+
+We use the usual presentations by positive arithmetical operators.
+If one presentation gives separate constants for the finitely
+many operators needed in a proof, one may group them at each
+level in a positive operator using numerical tags. A component
+clause uses the tagged section of the current variable for its
+own positive occurrences and the tagged earlier levels for its
+parameters. For leastness, extend a prefixed point on that
+component by the full set on unrelated components, and apply the
+induction axiom. The same finite definition, with tags for the
+levels, fits Arai's notation for the lower-level predicates. Only
+the particular finite derivation is used. Alternatively fix a
+universal positive operator in the standard presentation.
+
+\begin{proof}[Proof of Theorem~\ref{functions}]
+Suppose $P$ proves totality of index $e$. Arithmetic conservation
+gives a fixed finite $\id_q$ proof of this very sentence. By Arai's
+theorem and the replay implication, $\pr+S_q+U$ proves its
+totality: specialize the fixed proof on each numerical input and
+use reflection on the corresponding existential machine-trace
+sentence. This preserves the index $e$.
+
+To remove $U$ extensionally, race $e$ against search for an exception
+to $U$, returning zero if a counterexample is found first.
+The theory $\pr+S_q$ proves the race total by cases on $U$.
+Externally $U$ is true and the race computes precisely the
+original function. Finally apply Herbrand's theorem to this fixed
+totality proof. Use the universal presentation of $\pr$ by bounded
+first-failure witnesses for its original quantifier-free induction
+axioms. Skolemize $S_q$ by its unique first-stopping-time function.
+The finitely many witness terms supply a maximum candidate halting
+time; bounded simulation recovers the output. This gives a finite
+term in ordinary primitive recursive functions and $H_{q+2,d_q}$
+\cite{herbrand}. The reverse inclusion was proved in Section 1.
+\end{proof}
+
+The result also describes prescribed indices after adjoining $U$.
+Indeed $P+U$ and $\pr+U+\{S_q:q\in\mathbb N\}$ have the same
+numerical $\Pi^0_2$ consequences. For the nontrivial direction write
+such a consequence as a halting assertion. Race its search against
+a counterexample to $U$ to obtain a $P$-provably total index. Transfer
+that particular index by the first paragraph of the proof and use $U$
+to recover the original assertion. In the opposite direction $P$
+proves each fixed $S_q$. Removing $U$ for the original program is
+left open.
+
+Define a single schedule at $s_3$ on input $(q,n)$ by first playing
+$q+2$, then playing the digits of $d_q(n,\cdot)$. Let $S_*$ assert
+totality of its first-stopping-time function $H_*$. Checking the
+first move gives $\pr\vdash S_*\leftrightarrow\forall q\,S_q$,
+with the obvious uniform primitive recursive test.
+
+\begin{theorem}\label{strict}
+For each standard $q$, $P$ proves the corresponding specialization
+of $S_*$. Nevertheless $P+\trueu$ does not prove $S_*$, and $H_*$
+has no provably total representative in that theory. The theory
+$\Pi^1_2\text{-}\mathsf{CA}_0$ proves totality of the displayed
+index for $H_*$.
+\end{theorem}
+\begin{proof}
+The two positive assertions use the fixed two-row diagonal proofs
+and the stronger theory's proof of $\mathrm{WF}(s_3)$, respectively
+\cite{diagonal}. For the lower bound suppose a finite conjunction
+$\sigma$ of true universal sentences sufficed. Then
+$P\vdash\sigma\to S_*$. Transfer this single arithmetic theorem
+to a suitable $\id_k$. Put $\delta=\sigma\wedge U$. The consistent
+recursively axiomatized theory $\id_k+\delta$ proves $S_*$ and its
+specialization $S_k$. Using $U$ and the fixed instance of Arai's
+theorem it proves $\RFN_{\Sigma^0_1}(\id_k)$. But a proof of
+contradiction in $\id_k+\delta$ gives an $\id_k$ proof of the
+$\Sigma^0_1$ sentence $\neg\delta$ by a primitive recursive
+deduction transformation. Reflection and $\delta$ therefore prove
+the consistency of $\id_k+\delta$ in that very theory, contrary
+to the second incompleteness theorem. All assertions about primitive
+recursive tests can equivalently be expressed by finite computation
+traces in the ordinary arithmetical language.
+
+If a provably total machine returned the same values as $H_*$,
+the assertion that each of its completed outputs passes the
+primitive recursive first-stationary-time test is a true $\Pi^0_1$
+sentence. Adding this sentence would give $S_*$, already excluded.
+\end{proof}
+
+The same argument at a fixed $q$ shows that $H_{q+2,d_q}$ has no
+provably total representative in $\id_q+\trueu$. If it had one,
+a further true universal graph check would supply $S_q$ there.
+Adjoining $U$ would then give the same contradiction by reflection
+for $\id_q$. Thus a proper two-row diagonal already computes a
+function beyond the corresponding fixed iteration, while $P$ proves
+the totality of that very clock.
+
+The terms in Theorem~\ref{functions} are specified directly by
+finite matrices and their expansion rule. The proof uses the
+classical analysis of finitely iterated inductive definitions.
+It does not assign verified primitive recursive ordinal labels to
+arbitrary impredicative proof histories over $\pr$, nor determine
+the second projective fragment's ordinal.
+
+\begin{thebibliography}{9}
+\bibitem{arai} T. Arai, \emph{Consistency proof via pointwise
+induction}, RIMS K\^oky\^uroku 976 (1997), 125--134,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0976-11.pdf}{Proposition 1 and Theorem 1(2)}.
+\bibitem{buch} W. Buchholz, \emph{A new system of proof-theoretic
+ordinal functions}, Ann. Pure Appl. Logic 32 (1986), 195--207,
+\href{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}{Sections 2--3}.
+\bibitem{diagonal} \emph{Finite diagonal classes}, companion source
+\texttt{z2-diagonal-classes.tex}, December 2026.
+\bibitem{pair} \emph{Pair-sequence comparison}, companion source
+\texttt{z2-pair-segment.tex}; pinned
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{pair formalization}.
+\bibitem{width} \emph{A width bound for the inverse pair translation},
+companion source \texttt{z2-pair-width-bound.tex}.
+\bibitem{digits} \emph{A single Bashicu digit test for the first
+comprehension fragment}, companion source \texttt{z2-universal-digit-test.tex}.
+\bibitem{exchange} Companion source \texttt{z2-exchange-bound.tex},
+quantitative exchange and cofinality estimates.
+\bibitem{herbrand} J. Avigad, \emph{Saturated models of universal
+theories}, \href{https://www.andrew.cmu.edu/user/avigad/Papers/herbrand.pdf}{Theorem 2.1};
+see also \texttt{z2-certified-matrix-descent.tex}, Section 5.
+\end{thebibliography}
+\end{document}

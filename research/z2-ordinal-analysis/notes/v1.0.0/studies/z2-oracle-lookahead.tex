@@ -1,0 +1,267 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\pr}{\mathsf{PR}}
+\newcommand{\rca}{\mathsf{RCA}_0}
+\newcommand{\up}{\mathord{\uparrow}}
+\title{From an oracle exit computation to a Bashicu tree ranking}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+A procedure witnessing pathlessness can request a value of its
+oracle beyond the supplied finite prefix. We convert a decreasing
+rank for such a procedure into a decreasing rank on individual edges
+of the tree. For primitive recursive oracle terms this gives a
+recursive one-digit simulation from the one-row word $(0,1,2)$,
+uniformly for proof headers supplied by program extraction. With
+an arbitrary native computation clock of height $h$ we obtain an
+explicit simulation at height $h+1$. We calculate the optimal
+external rank bound for a fixed virtual clock and unbounded finite
+lookahead.
+\end{abstract}
+\maketitle
+
+\section{Waiting for a missing oracle value}
+Let $T\subseteq\mathbb N^{<\omega}$ be a recursive rooted tree. An
+exit procedure is a deterministic oracle machine such that on every
+total $f:\mathbb N\to\mathbb N$ it returns a number $n$ with
+$f\restriction n\notin T$. The number may exceed every position
+queried by the machine. For an input $\sigma\in T$, run the machine
+answering each request $i<|\sigma|$ by $\sigma(i)$. Stop at return,
+or just before answering the first request $j\ge|\sigma|$. This
+prefix computation terminates: its steps up to that point agree
+with those on the computable extension $\sigma\,0^\omega$.
+
+\begin{lemma}\label{wait}
+Suppose each waiting state has a positive ordinal label $\alpha$.
+After a pending request is answered, the next waiting state's label
+is smaller, also if several intermediate requests are answered at
+once by the longer prefix. At all nodes of $T$ the following labels
+strictly decrease along each immediate extension:
+\[
+ \begin{cases}
+   \omega\cdot\alpha+(j-|\sigma|),&\text{waiting for }f(j),\\
+   n-|\sigma|,&\text{returned } n .
+ \end{cases}
+\]
+It suffices that the rank decrease hold between successive machine
+requests on each ordinary run.
+\end{lemma}
+\begin{proof}
+In the return case we have $n>|\sigma|$. Otherwise the run on
+$\sigma\,0^\omega$ certifies failure of membership for a prefix of
+$\sigma$ in $T$, contradicting closure under prefixes. On a longer
+node the same trace returns the same $n$. The finite remainder
+decreases. In the wait case write $\ell=|\sigma|$. If $j>\ell$,
+one extra input symbol leaves the suspended state unchanged and
+reduces its remaining distance by one. If $j=\ell$, the symbol
+answers this request. A further waiting state has $\beta<\alpha$,
+so $\omega\cdot\beta+d<\omega\cdot\alpha$ for every finite $d$.
+A return gives a finite label below $\omega\cdot\alpha$.
+\end{proof}
+
+For a recursive assignment of hereditary Cantor normal forms
+$\alpha<\varepsilon_0$ the labels in Lemma~\ref{wait} are effective.
+Encode a normal form by the preorder word of depths in its ordered
+forest. The path algorithm of \cite[Lemma 1.1]{worm} takes a larger
+one-row word with upward increments at most one to any smaller
+normal-form word, using a primitive recursive list of changed
+digits. Every normal form is reachable from $s_2=(00,11)$.
+To turn paths into a simulation mapping one input edge to one
+output edge use the width rule of \cite[Theorem 3.1]{cert}. If a
+node has word $B$ and its child has word $A<B$, the physical
+clock, currently at or above $B$ and generated from the common
+seed, can play $\max(0,|A|-1)$ and stay at or above $A$.
+Starting from the common seed gives compatible histories as the
+input prefix grows. On an individual tree one can map its root to
+the empty digit history and apply this rule at each child. For a
+tree of proof headers add a first edge from the common root,
+using the label of the certified tree's root.
+
+\section{Primitive recursive oracle programs}
+Fix a program obtained by composition and primitive recursion on
+numbers from the initial functions and $f$. Use result cells and
+a stack of instructions. At a composition queue the inner calls
+and then the outer call on the result cells. A recursion instruction
+at the known argument $k$ queues the base and $k$ step calls; each
+reads the preceding result when executed. Give the initial frame a
+finite budget at least its syntax depth, and give all newly created
+frames a budget one smaller than their parent's. Leaf instructions,
+including oracle reads, put their answer in a result cell and pop.
+Store the next frame at the right end. The budgets
+$a_1,\ldots,a_r$ are weakly decreasing from left to right.
+The ordinal $\sum_{i=1}^r\omega^{a_i}$ strictly decreases at every
+instruction, including the retirement of an oracle request. This
+gives the rank for Lemma~\ref{wait}; waiting implies $r>0$.
+
+\begin{theorem}\label{pr}
+For primitive recursive oracle exit programs, there is a single
+recursive transformation of program and prefix to a one-digit-per-edge
+simulation in the expansion tree rooted at $(0,1,2)$. For a fixed
+program the transformation on finite prefixes is primitive recursive.
+\end{theorem}
+\begin{proof}
+The ranks of Lemma~\ref{wait} lie below $\omega^\omega$. Left
+multiplication by $\omega$ increments each finite exponent in the
+sum for the stack, and the finite countdown appends its coefficient
+at exponent zero. Their normal-form words consist only of blocks
+$(0,1^k)$, where the displayed exponent here denotes repetition.
+Every such canonical word is lexicographically below $(0,1,2)$;
+use the finite path construction and width rule above. The joint
+prefix algorithm runs the supplied program up to its first unknown
+request or return. Even on a tree without the exit guarantee this
+phase terminates, since each well-formed fixed primitive recursive
+oracle program terminates on the zero-tail extension. On rejected
+codes return a default. The descent assertion uses the exit
+guarantee. For fixed syntax, relative primitive recursion on the
+zero-tail extension can also record the entire evaluation trace.
+Its code is primitive recursive in the supplied prefix: compose
+the fixed defining schemes with the bounded finite oracle and
+record all subcalls by the same primitive recursions. Inspecting
+this trace yields the first unknown request and its stack.
+\end{proof}
+
+For a uniformly primitive recursive family of trees, pathlessness
+at index $e$ is expressed in the finite-type language by
+\[
+                  \forall f\,\exists n\,A_e(f,n).
+\]
+The quantifier-free test checks the prefix of length $n$. Kreuzer's extraction
+theorem supplies a primitive recursive term in $f$ from a proof in
+the indicated finite-type extension of weak K\"onig's lemma
+\cite[Theorem 1]{kreuzer}. In particular this applies to
+$\rca$ proofs, by the usual functional coding of sets and Baire
+graphs. In the type-zero recursion calculus the fixed term can be
+put in long normal form for its typed lambda expressions, keeping
+the recursor as a constant. With only a unary numerical function
+$f$ free, each numerical subterm is an initial operation, an
+application of $f$, a composition, or a numerical recursion whose
+step and base have extra numerical parameters. Thus it has the
+program form used in Theorem~\ref{pr}. The theorem gives a recursive
+edge map for the tree with proof headers $(p,e)$ and these
+certified trees below the headers. Put the header at the root of
+the attached tree and the new shared root at $(0,1,2)$, which has
+rank $\omega^\omega$. The uniformity here is that of an actual
+recursive transformation on codes. No PRA proof of the joint
+termination of unrestricted program evaluation is used.
+
+\section{A native computation clock}
+Write $s_h=(0^h,1^h)$ and $C_W$ for the tree of changed-digit
+histories from $W$. Suppose the exit machine has a computably
+tracked virtual clock initially $S=s_h$. Its internal execution
+has certificates for changed virtual digits, with each virtual
+state obtained along its indicated finite history from $S$. No
+virtual step is stationary during a live computation. Every waiting
+state has a nonempty clock. Between answering one pending query
+and reaching another pending query at least one changed virtual
+digit is taken. The machine may return immediately after an
+answer; finite computation between clock changes is permitted.
+Termination on every total oracle and the exit property are hypotheses.
+
+\begin{theorem}\label{lift}
+Each such exit procedure admits a recursive one-digit-per-edge
+simulation from $s_{h+1}$, uniformly in a presented machine and
+its effective clock certificates on their promised domain.
+\end{theorem}
+\begin{proof}
+For a rooted word $K$ let $D_K(A)=K\,\up A$, where $\up$ adds
+one to each first entry. Use the copying lemma of \cite[Lemma
+3.1]{height}: a true changed step $A\to A[q]$ lifts to a
+primitive recursive nonempty path
+$D_K(A)\leadsto D_K(A[q])K$. Initialize a physical word
+$D_K(S)K$ from $s_{h+1}$. For $h\ge2$ use $K=S$ and the
+initialization in \cite[Theorem 3.2]{height} with zero pending
+queries ($2\cdot0+1$ outer copies). For $h=1$ take the one-row
+$K=(0,1,2,3)$ and $P=(0,1,2)$. The digits $4,1,1,0,2$ at
+$s_2$ give $K(1,2,3)^2$. The protected-copy construction of
+\cite[Lemma 3.1]{height} reaches $D_K(P)K$. Delete the last
+$K$ and lift the one-digit deletion $P\to s_1$ by that lemma.
+In both cases $K$ reaches $s_1$, by unit digits for $K=s_h$
+and by deletions for $K=(0,1,2,3)$.
+
+At a node of length $\ell$ whose partial execution waits for $j$,
+assign $D_K(A)\mathbf{0}^{\,j-\ell}$. On return $n$ assign just
+$\mathbf{0}^{\,n-\ell}$, where $\mathbf{0}$ is a zero column.
+From a fresh $K$ at the end of a prefix one can obtain any finite
+string of zero columns: lower to $s_1$, whose digit $q$ yields
+$q+1$ zero columns, or delete all of $K$ for length zero. The
+original prefix is preserved because the suffix starts at zero.
+Initially simulate every indicated virtual step using the lifted
+path, discarding the restored $K$ between successive steps.
+The initial or last restored $K$ is available for the first wait.
+If there is an immediate return, truncate to $K$ and generate
+the finite return label.
+
+A wait that persists for one input edge uses one deletion. On
+answer, the old countdown is empty. For a new wait, lift the
+intervening nonempty list of virtual changes and use the last
+restored $K$ for its countdown. If instead the computation returns,
+truncate the current label to its initial $K$ and obtain the
+finite return label as above. This path is nonempty because an
+old waiting state has a nonempty virtual clock. Below a return
+one deletion suffices per genuine edge by Lemma~\ref{wait}.
+All resulting labels have finite histories from the common seed.
+The width rule now gives a simulation with exactly one physical
+digit at every input edge. Computing the label can require running
+the partial oracle execution until its next request or return;
+no primitive recursive bound on that preparation has been assumed.
+\end{proof}
+
+\begin{theorem}\label{sharp}
+Let the initial clock $S$ have positive well-founded rank
+$\lambda=\rk(C_S)$. Under the preceding waiting-state convention,
+the supremum of the ranks of trees with such exit machines is
+$\omega\cdot\lambda+\omega$. In particular, for $S=s_h$ the
+same seed cannot serve as the rooted simulation target for every
+one of these machines.
+\end{theorem}
+\begin{proof}
+At a waiting state use $\rk(C_A)$ as the positive ordinal in
+Lemma~\ref{wait}. At the empty input it is at most $\lambda$,
+while the first unresolved coordinate is a fixed finite number
+for that machine. An immediate return also has finite rank bound.
+Induction up the input tree shows its actual rank is at most its
+root label, hence strictly below $\omega\cdot\lambda+\omega$.
+
+For each $k$ put $k$ unconstrained input symbols first. On the
+remaining stream start the clock at $S$. With a nonempty clock
+$W$, read one symbol coding $(q,r)$, move to $W[q]$, and allow
+$r$ arbitrary input symbols before the next active position. An
+active position at the empty clock is a leaf. Finite prefixes
+of this protocol form a recursive tree; partial runs in a block
+of dummy symbols are included. Write $b(W)$ for the rank at an
+active position. We have $b(\varnothing)=0$ and
+\[
+ b(W)=\sup_{q,r<\omega}\bigl(b(W[q])+r+1\bigr)
+     =\omega\cdot\rk(C_W)
+\]
+by induction, continuity of left multiplication in its right
+argument, and the successor formula. Thus the rank with its initial
+dummy positions is $\omega\cdot\lambda+k$. There is an exit
+machine with exactly the virtual clock $S$. It first queries $k$.
+After reading $(q,r)$ at coordinate $j$, take the virtual step
+and set the next coordinate to $j+1+r$. If the virtual clock is
+now empty, return that next coordinate plus one: the corresponding
+input prefix is longer than the leaf. Otherwise continue at the
+new coordinate. An infinite run would give an infinite changed
+history from $S$. This proves attainability for each $k$ and the
+supremum claim. Since $\lambda\le\omega\cdot\lambda$, already
+$k=1$ rules out a rooted edge map to $C_S$ by tree ranks.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{kreuzer} A. P. Kreuzer, \emph{Program extraction for
+2-random reals}, \href{https://www.aleph.one/matkaps/files/ran.rev.pdf}{Theorem 1}.
+\bibitem{worm} \emph{A single Bashicu schedule for arithmetic
+comprehension}, companion, December 2026.
+\bibitem{cert} \emph{Shortest Bashicu paths and a finitary criterion
+for proof labels}, companion, December 2026.
+\bibitem{height} \emph{One additional Bashicu row for a universal
+numerical interpreter}, companion, December 2026.
+\end{thebibliography}
+\end{document}

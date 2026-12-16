@@ -1,0 +1,399 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\WO}{WO}
+\DeclareMathOperator{\otp}{otp}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\title{A relative Veblen hierarchy between comprehension fragments}
+\author{}\date{Research note, December 2026}
+\begin{document}
+\begin{abstract}
+We realize the Veblen progression above the substitution operation
+of each finite projective comprehension fragment by finite terms.
+A round has one stage for each natural number. Its only choice is
+which earlier operation to apply to the preceding stages.
+The order type of a round is the next common fixed point and is
+independent of the enumeration used in scheduling. One coded
+$\beta$-model suffices to bound the whole progression on each
+provably well-ordered index of the next fragment. In particular,
+cofinally many ordinals below the next fragment are fixed points of
+the diagonal of this hierarchy. At the bottom fragment its first
+diagonal fixed point is $\Gamma_0$. The sum of the least positive
+diagonal fixed points has the ordinary ordinal of full second-order
+arithmetic. Lengths of bounded descents in its summands characterize
+the provably total recursive functions of that theory.
+\end{abstract}
+\maketitle
+
+\section{The operations to be iterated}
+Put $T_0=\A$, $T_n=\Pi^1_n\CA$ for $0<n<\omega$, with parameters,
+prenex comprehension and set induction, and put
+$\lambda_n=|T_n|_{\Pi^1_1}$. We use the finite-row construction
+$V=V_n$ and its level substitution $Y=Y_n$ from \cite[Sections 3--4]{rows}.
+These are constructions on coded orders. A $Y(X)$ term has level $x\in X$
+and a $V$-body with arguments from earlier levels. Write $y(\alpha)$
+for its order type. The inputs from that paper are as follows.
+\begin{enumerate}
+\item The finite trace and comparison operations on these terms are
+recursive. The normal function $y$ satisfies $y(0)=0$, $y(1)=\lambda_n$,
+and $y(\alpha+1)=y(\alpha)+\otp V(y(\alpha))$. There is an embedding
+of the dilator $X\mapsto\omega^X$ into $V$, since $T_n$ certifies it.
+\item In $T_{n+1}$ there is a countably coded $\beta$-model $M$ of $T_n$.
+Uniformly on the well-orders $X$ coded in this one $M$, the proof of
+the fixed-point theorem of \cite[Section 4]{rows} gives $\WO(Y(X))$.
+That proof evaluates each finite list of row requests in the coded
+structure and transfers well-foundedness of its blocks by
+$\beta$-correctness. The model-existence input is
+\cite[Sections VII.2 and VII.7, summarized in I.13]{simpson}.
+\end{enumerate}
+We take these two results as hypotheses on the companion construction.
+The argument below uses neither a model containing an arbitrary given
+real nor induction along an order on the class of all reals.
+
+Define normal functions $f_\xi$ on countable ordinals by setting
+$f_\xi(0)=0$, taking suprema at nonzero limit arguments, and putting
+\[
+ f_\xi(\alpha+1)=\min\{\delta>f_\xi(\alpha):
+ y(\delta)=\delta\ \text{and}\
+ (\forall\eta<\xi)\ f_\eta(\delta)=\delta\}.
+ \tag{1}\label{eq:enum}
+\]
+Thus the first positive common fixed point is at argument $1$.
+Closed unboundedness of the common fixed points of countably many
+normal functions follows by taking the supremum of a strictly increasing
+$\omega$-sequence closed in turn under each function. Write
+$d_n(\xi)=f_\xi(1)$, suppressing $n$ on the $f$'s.
+
+\begin{theorem}\label{main}
+There is one effective finite-term construction which, given orders
+$I,X$ and $i\in I$, represents $f_{\otp(I_{<i})}(\otp X)$ on
+well-orders. It uses only the comparison on $I,X$, arithmetic on
+stage numbers, and the fixed finite trace operations of $Y_n$.
+If $I$ and $X$ have verified recursive presentations provably
+well-ordered in $T_{n+1}$, the latter theory proves that this term
+order is well-ordered. The function $d_n$ is normal, and
+\[
+ \lambda_n < d_n(0) <
+ \min\{\delta>0:d_n(\delta)=\delta\}<\lambda_{n+1}.
+\]
+The positive fixed points of $d_n$ below $\lambda_{n+1}$ are cofinal
+in $\lambda_{n+1}$.
+\end{theorem}
+
+\section{Finite terms for one round}
+Use natural numbers as names in $I$. At name $i$ and time $m$ select
+an operation $H_{i,m}$. At even times select $Y$. At odd times write
+$m=2p+1$ and read $j$, the exponent of $2$ in $p+1$.
+If $j\in I$ and $j<_I i$, select $F_j$; otherwise select $Y$.
+Each earlier index occurs at unboundedly many times. The notation
+$F_i(X)$ below uses this scheduler. No index for a comparison machine
+is a symbol of a term.
+
+Order the pairs $(x,m)$ by $x$ first, then by $m$. At each such stage
+put a point followed by the terms of $H_{i,m}(P)$, where $P$ consists
+of all $F_i(X)$ terms at strictly earlier stages. Concatenate stages.
+Here are the finite formation and comparison rules implementing that
+description, including when the selected operation is another $F$.
+\begin{enumerate}
+\item Write a term as $(u,m,*)$ or $(u,m,h)$. Here $u$ is an
+atom of the parameter order. In the second case $h$ is a finite
+expression in the selected operation. Its external parameter
+occurrences are earlier terms of the current $F_i$, each with stage
+strictly less than $(u,m)$. An expression for $F_j$ has this same
+syntax with index $j$ and these earlier terms as its parameter
+atoms. The occurrences are explicitly delimited. For $Y$, equivalently
+use its finite trace on a strictly increasing list of parameter
+atoms. The trace must have full support.
+\item To check earlier-stage membership, validate the parameter term
+and compare its outer stage with the current one. A nested call
+checks all of its own stage inequalities as well. A direct way to
+implement the scoping is to store each atom as a tagged leaf in the
+callee with its value (a caller term) written beneath the tag.
+At the outermost level the values are elements of $X$. Following
+the tags recovers all occurrences that must satisfy a given bound,
+including occurrences in parameters inside nested calls.
+\item Compare stages lexicographically. At an equal stage the point
+comes first. Compare two bodies in the one operation selected there.
+For $F_j$ repeat the stage rule. For a $Y$ trace compare the two
+instances on the ordered union of the finite lists of their atoms.
+Comparing two atoms that are terms returns to their recorded type.
+During comparison the two parameter expressions used in such a call
+are proper subexpressions. During validation, a bound test compares
+the lower stage with the enclosing stage's atom and time, never
+with the enclosing term itself.
+\end{enumerate}
+These are computations on finite syntax. More explicitly one can
+parse the constructor and parameter tags first, compare parsed
+subexpressions by induction on the sum of the sizes of the pair,
+and then validate from the leaves up, using these comparisons in
+the bound and trace checks. Contexts carry types and bounds, not
+instructions to generate any earlier order. This gives arithmetic
+order codes uniformly relative to $I,X$. On well-orders the proof
+below also proves linearity. Relabeling the carrier of $I$ can
+change the finite schedule. Formula \eqref{eq:enum} will prove
+invariance of the resulting order type.
+
+\section{Ordinal calculation}
+\begin{lemma}\label{principal}
+Every positive fixed point $\delta$ of $y$ is an infinite limit closed
+under addition of two smaller ordinals.
+\end{lemma}
+\begin{proof}
+For every well-order $Z$, $V(Z)$ is a sum over numerical levels
+with cofinally many nonempty summands (increase the level of a
+nonempty constant term). Thus $y(\alpha+1)$ is a limit, and a
+positive fixed point is a limit. For $\gamma<\delta$, choose
+$\beta<\delta$ with $\gamma\le y(\beta)$ by continuity and
+$y(\delta)=\delta$. The exponential embedding gives
+$\omega^\gamma\le y(\beta+1)<\delta$. Cantor normal form now
+gives closure under addition, since each finite sum of smaller
+ordinals is bounded by a power of $\omega$ below $\delta$.
+\end{proof}
+
+\begin{lemma}\label{round}
+For well-ordered $I,X$, the term order at $i$ has the value
+in \eqref{eq:enum} with $\xi=\otp I_{<i}$.
+\end{lemma}
+\begin{proof}
+Induct on $i$. Within $F_i(X)$ induct on the stages. At a stage the
+bound checks identify the parameter order of the body with exactly
+the sum $P$ of all previous stages. Every term formed over $P$ can
+be written there by inserting its actual parameter terms at the
+tagged leaves. The comparison gives the sum of the point and the
+selected well-order. This proves the assertion about the stage
+order, in particular its linearity. At limits take the ordered
+union of the preceding stages.
+
+Fix one $x$ and let $p_0$ be the type accumulated before its round.
+Use lower-case $h_m$ for the ordinal function selected at time $m$.
+Then $p_{m+1}=p_m+1+h_m(p_m)$. The sequence strictly increases.
+At $\delta=\sup_m p_m$, each scheduled function $h$ satisfies
+$h(\delta)\le\delta$ by continuity and its unboundedly many turns.
+Normality implies the reverse inequality. Conversely take any common
+fixed point $\gamma>p_0$. If $p_m<\gamma$, then
+$h_m(p_m)<\gamma$ by strict increase, and Lemma~\ref{principal}
+gives $p_{m+1}<\gamma$. Hence $\delta\le\gamma$. This proves the
+successor equation, including the first round. At a limit of
+rounds there are no extra terms. The calculation gives normality
+at the current index, closing the outer induction.
+\end{proof}
+
+\section{Bounding the diagonal inside the next fragment}
+Work in $T_{n+1}$ with the single $M$ of Section 1. For indices of
+codes in $M$ use $\mathrm{Good}_M(q)$ for the assertion in $M$
+that its $q$th real codes a linear well-order. This is arithmetic
+in the model code: the only set quantifier in the well-order test
+ranges over its numbered reals. For its members this assertion
+agrees with actual linear well-ordering by $\beta$-correctness.
+Every code recursive in parameters of $M$ belongs to $M$.
+The index of a suitably computed output can be specified by
+arithmetical equality with a column of $M$, choosing the first
+such column. No uniform jump hierarchy in the ambient universe
+is required for these tests.
+
+\begin{lemma}\label{inside}
+If $I\in M$ is a well-order, then uniformly for $i\in I$ and
+every well-order $X\in M$, $F_i(X)$ is well-ordered.
+\end{lemma}
+\begin{proof}
+Induct along $I$ on the assertion for all column numbers coding
+$X$. With $\mathrm{Good}_M$ this is arithmetic in the fixed codes.
+For a given such $X$, induct along $X$ times $\omega$ in the
+specified stage order. Its initial segments of terms and its
+individual blocks all have codes in $M$ by the finite formation
+rules. A sum over well-ordered earlier stages with well-ordered
+blocks is well-ordered: in a descent the nonincreasing stage is
+eventually constant. Thus the earlier order $P$ is good. If $Y$
+is scheduled, apply the uniform input from Section 1 to $P\in M$.
+If $F_j$ is scheduled, the outer induction applies to this very
+$P$. The point and the body give a good block. A final sum gives
+the result for $X$. All inductions here have arithmetic predicates
+relative to $M$ after writing well-ordering of its columns as
+$\mathrm{Good}_M$. This argument also applies to recursively
+computed indices and inputs that vary during an iteration.
+\end{proof}
+
+Externally $d_n$ is strictly increasing: $f_\eta(1)>1$ and the
+first positive fixed point of $f_\eta$ is strictly above
+$f_\eta(1)$ by strict increase. For a nonzero limit $\xi$,
+$s=\sup_{\eta<\xi}f_\eta(1)$ is fixed by $y$ and by every earlier
+$f_\eta$, since the later first values are already fixed by it.
+Continuity gives these equalities; every positive common fixed point
+bounds all these first values. Hence $d_n(\xi)=s$.
+
+On a coded order $A$, compute the single order $D(A)=F_{\top}(1)$
+using $I=A+1$ with a fresh greatest element $\top$. Its ordinal
+function is $d_n$. Lemma~\ref{inside} applies to all well-orders
+$A$ in $M$. Start at $A+1$ for any verified recursive
+$T_{n+1}$-provably well-ordered $A$, or at $1$. Form the sequence
+of finite iterates of $D$ and their ordinary sum. It has a recursive
+presentation: in the code for the $(k+1)$st comparison, calls to
+the index-order oracle are comparisons in the $k$th code, so
+evaluation terminates by induction on $k$ and finite syntax size.
+This uniform totality proof is arithmetic and available in the
+ambient theory (equivalently, use finite computation trees and
+arithmetic induction on $k$). All iterates therefore have codes in
+$M$. Induct on $k$ using $\mathrm{Good}_M$ to prove that they
+are well-ordered, and take the sum. Its successor is again a
+provably well-ordered recursive presentation. Consequently the
+supremum of the iterate types is strictly below $\lambda_{n+1}$.
+It is fixed by $d_n$ and exceeds $\otp A$ when started at $A+1$.
+Starting at $1$ gives the least positive fixed point. Since
+$d_n(0)$ is a positive fixed point of $y$ and $y(1)=\lambda_n>1$,
+strict increase gives $d_n(0)>\lambda_n$; the same argument for
+$d_n$ puts its first positive fixed point above $d_n(0)$.
+The verified recursive orders are cofinal by the comparison-tree
+lemma cited in \cite[Section 4]{rows}. This proves Theorem~\ref{main}.
+
+\section{A single order for full comprehension}
+Use the recursive orders
+\[
+       G_n=\sum_{h<\omega}D_n^h(1),\qquad
+       G=\sum_{n<\omega}G_n ,
+\]
+where $D_n$ is the operation $D$ constructed for $T_n$. Write
+$\gamma_n$ for the least positive fixed point of $d_n$.
+Every iterate type is strictly below $\gamma_n$, which is fixed by
+$y_n$ (it equals $d_n(\gamma_n)$).
+Lemma~\ref{principal} bounds every finite partial sum strictly
+below $\gamma_n$, and the summands have supremum $\gamma_n$.
+Thus $\otp G_n=\gamma_n$. Since
+$\lambda_n<\gamma_n<\lambda_{n+1}<\gamma_{n+1}$, the same
+argument with $\gamma_{n+1}$ bounding each finite sum through $n$
+gives
+\[
+             \otp G=\sup_n\gamma_n=\sup_n\lambda_n
+                   =|\mathsf Z_2|_{\Pi^1_1}.
+\]
+For the last equality, each proof requires only finitely many
+comprehension axioms. Number quantifiers interleaved with real
+quantifiers can be promoted to real quantifiers coding numbers
+(use singletons and total least-member decoding), and the resulting
+finite prefixes can be brought to prenex form. No choice of a
+sequence of set witnesses is involved. Conversely every $T_n$ is
+contained in full comprehension. For each fixed $n$ the proof of
+Lemma~\ref{inside} gives $T_{n+1}\vdash\WO(G_n)$. It also gives a
+proof in full comprehension for every standard proper initial
+segment of $G$, by taking the finitely many block proofs.
+
+Here is one control for descents in these same orders. Fix a
+primitive recursive tagged-list coding for the raw finite terms,
+using the original level-and-body syntax for $Y$. Let
+$K_{n,k}=\mathrm{KB}(B_{n,k})$ be the scalar coefficient in
+\cite[Section 1]{rows}. There is a fixed syntactic insertion
+$e_{n,k}:K_{n,k}\to G_n$. Use the component $h=1$, namely
+$D_n(1)=F_{\top}(1)$ for $I=1+1$. At time zero of its unique
+round take the point $t$. At time two the operation is $Y$.
+Place a $Y$-term at level $t$ whose $V_n$-body is in block $k$.
+Use the single terminal pair with coefficient $s\in K_{n,k}$,
+stop flag and empty numerical row. It requires no slots and its
+guard is the empty continuing word. The latter admits no table
+since a numerical constant would need a value below zero.
+Comparison of these images reduces literally to comparison of the
+coefficients. In particular appending a legal row strictly decreases
+the image. Inserting the tags is primitive recursive on all raw
+words, before testing membership.
+
+For $v,j\in\mathbb N$ let $b(v,j)$ be the maximum of zero and of
+the \emph{numerical codes} of all such tagged words for $n,k\le
+v+j+4$, with $k\ge4$, at most $j+1$ rows, and row weight at most
+$(v+j+2)^2$. Include raw words irrespective of validity. Weight is
+length plus sum of entries. All the lists and this maximum are
+primitive recursive. Let $H_n(v)$ be the first length at which
+there is no strictly descending word in $G_n$ whose term at
+position $j$ has code at most $b(v,j)$ (positions start at zero).
+This one control is shared by every fragment and every computation.
+
+\begin{corollary}\label{functions}
+For extensional provably total recursive numerical functions one has
+\[
+ \operatorname{PT}(\mathsf Z_2)
+  =\{\,u\mapsto g(u,H_n(u+c)):\
+          g\text{ primitive recursive},\ n,c\in\mathbb N\,\}.
+\]
+\end{corollary}
+\begin{proof}
+For fixed $n$, validity and comparison in $G_n$ are provably
+recursive in $T_{n+1}$ by finite syntax and the iteration argument
+above. Bounded layers can thus be searched there. If every layer
+were nonempty, arithmetic comprehension could select at each step
+the first child admitting arbitrarily long extensions. The code
+bound gives finite branching, so this would produce a descent in
+$G_n$. Hence $H_n$, and every indicated postprocessing, has
+provable totality in full comprehension.
+
+Conversely choose a deterministic counter machine for a function
+whose totality is proved in $\mathsf Z_2$. A proof of its totality
+works in some $T_n$, using the finite prenex conversion above and
+the provable simulation of the original machine. By the ground
+refutation argument of \cite[Section 5, controlled paths]{section},
+one $k$ works for all inputs: every prefix of its live run belongs
+to $B_{n,k}$. A fixed shift $c$ bounds the weight of its $j$th
+configuration row by $(u+c+j+2)^2$, since the registers of a
+unit-step counter machine grow at most linearly in the input and
+elapsed time. Enlarge $c$ to cover $n,k$. After live row $j$,
+insert the prefix through that row by $e_{n,k}$. Successive
+images strictly descend, and their codes satisfy the one bound
+$b(u+c,j)$, also for the first prefix. Thus the number of live
+rows is smaller than $H_n(u+c)$. Simulation for that many steps
+with a fixed extra step for the halt convention is primitive
+recursive in the input and the bound. This gives the required $g$.
+\end{proof}
+The control depends on a fixed coding of finite arrays. Its use is
+confined to numerical descent lengths. The comparison in $G$ uses
+the displayed stage and row comparisons. The function theorem for
+$G$ is for full comprehension; a block $G_n$ itself crosses the
+ordinal of $T_n$.
+
+\section{Calibration and scope}
+At $n=0$ the priority-row calculation gives $y(m+1)=\varepsilon_m$
+and $y(\alpha)=\varepsilon_\alpha$ for infinite $\alpha$.
+With the usual Veblen convention $\varphi_0(\alpha)=\omega^\alpha$,
+equation \eqref{eq:enum} now yields
+\[
+ f_\xi(m+1)=\varphi_{2+\xi}(m),\qquad
+ f_\xi(\alpha)=\varphi_{2+\xi}(\alpha)\quad(\alpha\ge\omega).
+\]
+Indeed every positive fixed point under consideration is infinite,
+where shifting the finite enumeration has no effect. At zero index
+one enumerates the fixed points of $\varphi_1$; at successors one
+takes the next derivative, and at a nonzero limit one intersects
+the preceding fixed-point classes. Reindexing the first value at
+$1$ gives exactly the two formulas. In particular $d_0(0)=\zeta_0$
+and the least fixed point of $d_0$ is $\Gamma_0$: any fixed point
+is a limit $\xi\ge\omega$ where $2+\xi=\xi$. See \cite{mm} for
+the standard Veblen term systems.
+
+For every finite $n$, the construction locates an entire relative
+hierarchy strictly inside the transition from $T_n$ to $T_{n+1}$.
+It gives a necessary closure property of the latter ordinal.
+An upper characterization identifying which diagonal fixed point it
+is would require another theorem. Even assuming the external BM4
+order-type identification, the existence of the corresponding cuts
+in that order supplies no algorithm on native matrix expansions.
+The result concerns ordinal values. The comparison of arbitrary
+joint supports at ptyx type remains a distinct question.
+The accompanying Lean file verifies the round calculation against
+mathlib's least common fixed point above the successor of the starting
+ordinal, assuming normality, fairness and the addition bound from
+Lemma~\ref{principal}. The finite syntax, model argument, and
+function characterization have paper proofs.
+\begin{thebibliography}{9}
+\bibitem{rows} \emph{Priority rows for provable dilators and fixed points
+between comprehension fragments}, companion manuscript, December 2026.
+\bibitem{section} \emph{Section depth in finite tables and the ordinals of
+projective comprehension}, companion manuscript, December 2026.
+\bibitem{simpson} S.~G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, second ed., Cambridge University Press, 2009.
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{Author's introduction.}
+\bibitem{mm} A. Marcone and A. Montalb\'an, \emph{The Veblen functions
+for computability theorists}, J. Symbolic Logic 76 (2011), 575--602.
+\href{https://arxiv.org/abs/0910.5442}{Author version.}
+\end{thebibliography}
+\end{document}

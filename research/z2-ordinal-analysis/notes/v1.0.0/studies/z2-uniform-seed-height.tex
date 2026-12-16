@@ -1,0 +1,146 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newcommand{\enc}[1]{\ulcorner #1\urcorner}
+\DeclareMathOperator{\htseed}{height}
+\title{A uniform primitive recursive seed height for the Bashicu reduction}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give one primitive recursive function of a bounded guard code and a
+Hilbert proof code which returns the seed height of the original
+Bashicu reduction on every accepted pair. The proof includes a numerical
+specialization of an arbitrary marked proof. Agreement holds for
+the original proof serialization, including equality substitution.
+\end{abstract}
+
+Write $\operatorname{Accept}(g,p)$ for successful parsing of the bounded
+binary guard $g$ and a closed ordinary proof $p$ with the required
+minimum principle as its conclusion. Let $i_0$ be the code of the fixed
+marked transfer proof selected by the existing reduction. Let $V(g,h,w)$
+be its numerical finite-history test. This test accepts an inadmissible
+history, and on an admissible history checks the scheduled matrix play.
+
+\begin{theorem}
+There is a primitive recursive $J:\mathbb N^3\to\mathbb N$ such that,
+with $H(g,p)=J(i_0,g,p)$, every accepted pair satisfies
+\[
+ \operatorname{height}_{\rm original}(g,p)=\operatorname{some}(H(g,p)),
+ \qquad \forall w\; V(g,H(g,p),w)=1 .
+\]
+Here $w$ ranges over all finite digit lists. The number $i_0$ is
+independent of both $g$ and $p$.
+\end{theorem}
+
+\begin{proof}
+Let $E(g)$ be the code of the ordinary open formula denoted by the
+original bounded guard code. Expand each bounded constructor into its
+defining formula and each order comparison into its witness formula.
+In a bounded quantifier the comparison introduces a further witness
+binder, so its bound term may cross two binders. The operation shifting
+a term increments each bound index and leaves the free indices fixed.
+Induction on terms, followed by induction on the bounded guard, proves
+that the numerical expansion gives precisely the ordinary formula code.
+
+For an ordinary guard formula $G$ with two free number variables, write
+$I(G,x,y)$ for its simultaneous instantiation. At depth $d$ retain
+the indices of variables bound within $G$; for a free slot of $G$ insert
+the selected argument shifted by $d$. Compute the substituted terms,
+argument lists and formulas in one table. Its rows are indexed by
+original syntax codes and its columns by binder depths. If the root
+code is $c$, every reachable cell $(j,d)$ satisfies $j+d\le c$.
+At a recursive call the code decreases strictly and the depth increases
+by at most one. Reading earlier rows thus gives primitive recursion even
+when the computed expression is much larger than its input. Induction
+on the typed syntax proves exact agreement with simultaneous substitution.
+
+Now traverse a marked formula. Its distinguished binary atom with terms
+$x,y$ is replaced by $I(G,x,y)$; ordinary atoms are retained. Rebuild
+connectives and quantifiers from their specialized children. Next
+traverse the marked proof. In each logical axiom specialize exactly
+the fields holding formulas. Leave its term, sort, and context fields
+intact. Theory axioms retain their original codes. At modus ponens
+specialize both premises and the stored formula. Generalization,
+strengthening, and simultaneous substitution retain their recorded
+binder or substitution data and specialize the indicated premise
+and formula fields. These two traversals use tables of depth zero.
+The inductive correctness statement ranges over every marked proof,
+so it applies in particular to the proof with code $i_0$.
+
+Write $T(E(g),m)$ for the resulting ordinary proof number. Write $P$
+for the exact closed-proof instruction printer, $D(g)$ for the three
+comparison operands, and $A$ for the arithmetic height evaluator.
+Then
+\[
+ J(m,g,p)=A\bigl(P(p),P(T(E(g),m)),D(g)\bigr).
+\]
+The first two entries of $D$ are obtained from the formula row.
+For the third, fold the two depth coefficients through the bounded
+guard, tracking the term profile introduced by the pairing substitution
+for its second free variable. The comparison-operand identities identify
+all three entries with their typed values. Each operation in this
+display is primitive recursive on its full numerical domain.
+For an accepted pair, the parser identifies the guard code with its
+canonical serialization. The specialization identity at $i_0$ and the
+two printer identities therefore give the very two tapes and the
+operands of the original compiler. Its height and finite-history
+theorems give the displayed conclusions.
+\end{proof}
+
+\section*{A single play for each admissible history}
+Let $(v,P)$ be the two parameters obtained from the normalized source
+proof, and let $w=(w_0,\ldots,w_{t-1})$ be an admissible history.
+For $j<t$ let $c_j$ be the compiler's cost of the prefix ending in $w_j$,
+computed from $P$, the initial bound for $v$, and the vertices of the
+packed order. This gives a finite rectangle $\prod_{j<t}[0,c_j]$.
+\begin{theorem}
+The word $(c_0,\ldots,c_{t-1})$ makes $t$ strict expansion steps from
+the Bashicu seed of height $v+3$. Moreover, the existence of any word
+in this rectangle making $t$ strict steps suffices for the serialized
+finite-history verdict at the compiler's scheduled height.
+\end{theorem}
+\begin{proof}
+Extend $w$ by zero to a stream. At step $j$ of its typed execution
+use the vertex of its length-$j$ prefix. Admissibility gives the
+required edges between successive vertices. The finite execution
+theorem for the normalized proof supplies a strict play with the
+digits prescribed by its move function. The recurrence defining the
+prefix cost agrees with that move function on every prefix, so its
+first $t$ digits are precisely the $c_j$. For the second assertion
+take any accepted word bounded coordinatewise by the $c_j$. The
+scheduling lemma for the compiler covers this word from the reserved
+seed at the output height. Its scheduled digits are the digits tested
+in the serialized verdict.
+\end{proof}
+
+\section*{The weak-base question}
+The primitive-recursion theorem concerns the function computing the
+height. The correctness theorem above is proved in the external
+metatheory. For the stronger Gentzen-style claim under investigation,
+one still needs an internal proof, for example in primitive recursive
+arithmetic, that acceptance implies the finite verdict at $H$ uniformly
+in both inputs and the history. The inherited proof that the original
+height passes all the tests is a substantive premise of this last
+identification. No evaluation of the numeral $i_0$ is needed for
+closure under specializing a primitive recursive function at a constant.
+
+For a family presented by a particular stored recipe $s$, the compiler's
+allocation invariant has a finite test. Let $F(s)$ be the largest set
+name read in the support calculation on its body, with bound variables
+instantiated at zero, using zero for empty support. The minimum-floor
+lemma for recipes gives
+\[
+  \operatorname{RecipeFits}(\operatorname{family}(s),k)
+       \quad\longleftrightarrow\quad F(s)\leq k .
+\]
+Indeed the name supply at index $i$ is $i$, so the condition on each
+set parameter of a representative recipe says exactly that its value
+is at most $k$. Applying the minimum-floor lemma gives the inequality.
+Finite comparison of two recipe descriptions also gives agreement
+of the resulting typed observations at any specified reply. These facts
+cover a supplied recipe. The outstanding internal simulation must
+produce the recipes and continuations for the steps taken by an
+arbitrary accepted proof.
+\end{document}

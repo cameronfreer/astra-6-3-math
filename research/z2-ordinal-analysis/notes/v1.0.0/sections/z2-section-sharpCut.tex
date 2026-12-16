@@ -1,0 +1,117 @@
+\subsection{Removal of compound cuts}
+The template in a rule is fixed under substitution. Its parameters
+are specialized, including the terms used to form an address.
+We do not recompile the arithmetic syntax after substituting a
+term. Thus all rules are stable under simultaneous numerical
+substitution and replacement of free set variables by set
+variables, allowing identifications. To see this, first choose
+the eigenvariables disjoint from the substitution. In a read,
+both the displayed family and the declaration use the same
+specialization of the template. At a declaration the declared
+variable remains fresh. These are the only new cases.
+
+\begin{lemma}\label{sharpcut}
+The proof of Lemma~\ref{sharptranslation} can be transformed
+primitive recursively, provably in $\PRA$, to one with only
+atomic cuts. Marks count as atoms here.
+\end{lemma}
+\begin{proof}
+Measure cut formulas for this paragraph by ordinary logical
+depth, counting a simultaneous negative universal as one.
+Suppose proofs of $\Gamma,+C$ and $\Gamma,-C$ have cuts
+only of depth less than $a$, with $C$ of depth $a>0$.
+We describe their combination into a proof of $\Gamma$
+with the same bound on cuts. Use the sum of the two proof
+heights. If $\Gamma$ already has one of the signed occurrences,
+use the corresponding proof. At an initial sequent the extra
+occurrence can be discarded since the initial test is atomic.
+
+If the last inference on either side does not act on the
+designated occurrence, combine its premises with the other
+proof and repeat the inference. Fresh variables are first
+taken outside the other proof. More explicitly, at each
+premise add its extra assumptions to the other proof by
+weakening. After removal of the cut pair this gives the
+premise with just its required context. A retained occurrence
+also needed there is kept by the first case. This operation
+works for the introduction of a declaration, induction,
+\eqref{sharpread}, a lower cut and an atomic replacement.
+In particular the side test enabling a read uses only a
+mark or a declaration and cannot be lost. Weakening and
+freshening do not increase height. Here weakening means
+adding formulas to every context of the proof, with the
+bound variables chosen afresh. The rule parameters still
+select the same signed occurrences. If substitution merges
+two occurrences, the context contains their single common
+image. If removing a cut occurrence would also remove a
+required side formula, it is already in the common context
+and the first case applies. An atomic equality replacement
+can be taken cumulative by this same weakening.
+
+It remains to combine two principal rules on
+$C=\nt{\vec z}(B_1,\ldots,B_k)$. Specialize the right
+premise at the left tuple $\vec t$. Combine it with the
+whole left proof, retaining the added $-B_i(\vec t)$.
+Combine the whole right proof in turn with each left
+premise, retaining its $+B_i(\vec t)$. In these $k+1$
+combinations the sum of heights is smaller. The outputs
+are proofs of
+\[
+       \Gamma,-B_1(\vec t),\ldots,-B_k(\vec t)
+         \quad\text{and}\quad
+       \Gamma,+B_i(\vec t)\quad(1\le i\le k).
+\]
+Cut successively on the displayed instances, of depth
+less than $a$. Remove duplicates or weaken as needed.
+This finishes the combination. A bottom-up pass replaces
+every cut of maximum depth $a$ by this operation on its
+already processed premises. Iterate down to depth one.
+
+For the arithmetic verification, no recursive call in the
+combination needs the output of another such call to form
+its \emph{input}. Expand a list of requests one level at a
+time for at most the initial sum of heights plus one levels.
+A request contains its two concrete proof trees and the
+current occurrences. Generate its child requests by the
+specified scans, stopping at terminal cases. Check the
+premise sequents, cut bounds and strict decrease of the
+height sum by induction on the computed levels. Fill the
+outputs in reverse order using only lower-depth cuts or
+the stored inference. The induction assertion is the
+conjunction of proof checks and end-sequent comparisons
+on the entries already filled. Substitution, freshening
+and weakening themselves have these checks by a scan of
+the input proof. Finally the successive passes are primitive
+recursions on the node list and the initial cut depth.
+All the conjunctions have primitive recursive characteristic
+functions. This proves the asserted uniformity.
+\end{proof}
+
+\subsection{The rank of each interface}
+For execution give equations and memberships rank zero,
+marks rank one, and a negative universal rank one more
+than the largest input rank. A gate definition has rank
+one, \eqref{sharpterminal} has rank two, and a principal
+family has rank $V=n+1$. A declaration reference has the
+rank of its family.
+
+\begin{lemma}\label{sharpheight}
+In the resulting proof every left formula has rank at most
+$V$, and every right formula has rank strictly less than $V$.
+\end{lemma}
+\begin{proof}
+Read from the conclusion towards the leaves. The two initial
+left ranks are zero and two. A left logical rule adds right
+arguments of strictly smaller rank and a right rule adds
+left arguments of smaller rank. The left family of a read
+can have full rank. Its other new formulas are arguments
+and memberships. Mark introduction adds rank one, and
+induction adds memberships. Atomic cuts can add marks on
+the right since $V\ge2$. Atomic replacements preserve rank.
+These checks exhaust the rules.
+\end{proof}
+
+In particular the continuation of a right formula still
+fits rank $V$. Introducing the whole right side of a
+principal definition before exposing its arguments would
+lose this bound.

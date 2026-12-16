@@ -1,0 +1,451 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\KB}{\mathrm{KB}}
+\newcommand{\ot}{\operatorname{otp}}
+\title[Priority rows and fixed points]{Priority rows for provable dilators and fixed points between comprehension fragments}
+\date{Research draft, December 2026}
+\author{}
+\begin{document}
+\begin{abstract}
+We construct an operation on linear orders by interleaving numerical rows
+with finitely many distinct points of the input. Every provable recursive
+dilator embeds naturally in one block. Comparison of two terms uses the
+same lexicographic rule for every block. The construction uses Girard's
+trace comparison and the finite section tables of the companion paper.
+We apply substitution at decreasing input levels to obtain a normal
+ordinal function. Between the ordinals of two consecutive comprehension
+fragments lie cofinally many fixed points of the function for the lower
+fragment. The upper bound uses a single coded $\beta$-model. The fixed
+point condition gives a lower bound on the increase in strength.
+\end{abstract}
+\maketitle
+\section{Finite tests}
+Use $T_0=\mathsf{ACA}_0$, $T_n=\Pi^1_n\text{-}\mathsf{CA}_0$ for
+$0<n<\omega$, and $T_\infty=\mathsf Z_2$. Write $\lambda_n$ for
+the ordinary $\Pi^1_1$ proof-theoretic ordinal. Let
+$K_{n,k}=\KB(B_{n,k})$ be the individual orders of \cite[Secs.~2--3]{section}.
+We recall their construction because two features of the test matter here.
+A word $s$ lists finite rows of numbers, extended by zero in the column
+direction, with lookup $b(i,j)$. At a fixed standard $k$ take every
+two-sorted relation circuit of depth and width at most $k$, built from
+number arithmetic, row incidence $M$, coordinate selection, Boolean
+operations and projection. Supply witness functions for projections.
+Sections name rows for the permitted circuits: arithmetic at level
+zero, prenex $\Pi^1_n$ at level $n$, and all circuits at infinity.
+A table assigns values below $|s|$ to the ground terms of depth at most
+$k$ and Boolean values to predicate cells. It respects congruence,
+arithmetic, reads, the graph row for $b$, all fitting gate and section
+equations, and the row boundary rule for set induction. A word belongs
+to $B_{n,k}$ if it admits no table. Rows are ordered by weight
+(length plus sum), then length and then lexicographically. In $\KB$,
+proper extensions precede their prefixes.
+
+We use two conclusions of the companion proof. Each fixed $K_{n,k}$
+is provably well-ordered in $T_n$. If $T_n$ rules out a total graph
+satisfying specified universal quantifier-free numerical read conditions
+$L$, then for some $k$ every locally correct word for $L$ lies in
+$B_{n,k}$. Local correctness means that each check holds whenever its
+input rows are available. The second conclusion follows by taking the
+ground instances of a refutation in the universal gate language.
+
+For our new test put $i\triangleleft j$, for $i<j$ numerically, if
+$b(j,2i+2)=1$, and put $j\triangleleft i$ otherwise. No index precedes
+itself. This is a fixed quantifier-free arithmetic read test if the
+number order is taken as primitive, with its usual elementary axioms.
+Equivalently use its arithmetic gate. Add a single number function
+$m(r,j)$ and the following two clauses to the table signature and rules:
+\[
+ M(r,j)\ \longrightarrow\ M(r,m(r,j)),\qquad
+ M(r,j)\land M(r,i)\ \longrightarrow\ \neg(i\triangleleft m(r,j)).
+\]
+Expand the test for $\triangleleft$ before imposing ground instances.
+Let $A_{n,k}$ consist of the words admitting no augmented table.
+Restriction of a table shows prefix closure. Every test is primitive
+recursive. The new rule asks for a least slot of each nonempty row.
+
+\begin{lemma}\label{guard}
+(i) In $T_n$, for fixed $k$, there is no infinite branch in $A_{n,k}$
+whose slots in the order $\triangleleft$ form a well-order.
+(ii) If $T_n$ proves that no total read graph satisfies $L$ and has
+well-ordered slots, for a list $L$ which ensures that the slots are
+linearly ordered, every locally correct word for $L$ lies in some
+common $A_{n,k}$.
+\end{lemma}
+\begin{proof}
+For (i) interpret the finitely many ground terms of the augmented test
+in the ambient structure with the proposed branch as input. At each
+new minimum call choose the least member of the actual row in the slot
+order if $j$ belongs, and use zero otherwise. Reuse results at equal
+argument names. All other calls use the same finite witness and
+section choices as in the original table. A prefix longer than every
+chosen numerical value and name admits that table.
+For (ii) adjoin $L$ to the universal clauses for the finitely many
+axioms of the proof, including any arithmetic comprehension needed for
+the slot relation. In a model the graph row codes the lookup function
+internally. The new clauses give the set minimum principle for the
+slot order on the reduct. This contradicts the proof. A finite
+Herbrand refutation now fits one $k$, as in the companion argument.
+\end{proof}
+
+\section{An operation on linear orders}
+For a linear order $X$ let $V_{n,k}(X)$ consist of the strings
+\[
+ (\ell_0,w_0),a_0,(\ell_1,w_1),a_1,\ldots,a_{r-1},(\ell_r,w_r).
+\]
+Here $\ell_j\in K_{n,k}$. Each $w_j$ consists of a numerical row
+and a flag. Only the last flag says stop. The $a_j$ are distinct
+points of $X$. The word of the $r$ continuing numerical rows belongs
+to $A_{n,k}$. Its incidence bits at $(j,2i+2)$, $i<j<r$, are zero
+or one and equal $[a_i<_X a_j]$. The terminal row carries no slot.
+Order these strings lexicographically, comparing each row position
+first by $\ell$, then by flag, then by the numerical row order.
+Terminal flags preclude a proper prefix tie. Define
+$V_n=\sum_{k\ge4}V_{n,k}$ in increasing block order. An input embedding
+acts just on the $a_j$.
+
+\begin{lemma}\label{upper}
+Each $V_{n,k}$ is a recursive predilator, and for each fixed standard
+$k$ the theory $T_n$ proves it is a dilator.
+\end{lemma}
+\begin{proof}
+Membership on a finite support and comparison depend only on its
+induced order. The support of a term is precisely the set of its slots:
+it comes from any suborder containing them and from no smaller one.
+This verifies the support condition, directed unions and pullbacks.
+Pointwise increasing an embedding weakly increases each term by
+lexicographic comparison. Work now in $T_n$ with a descent at a
+well-order $X$. Its first row position stabilizes since the coefficient
+and the remaining row keys form a well-order. A stabilized terminal
+would end a tail of equal terms. The next slot stabilizes in $X$, and
+the argument repeats. Formally the set of prefixes occurring infinitely
+often is arithmetic in the descent. On the tail with any such prefix
+the next coordinate eventually stabilizes since a nonincreasing sequence
+in a well-order stabilizes. Recursively taking the recurrent successor
+uses arithmetical comprehension. The result is an infinite sequence
+of distinct slots in $X$ whose continuing rows form a branch. Its slot
+order embeds into $X$, contrary to Lemma~\ref{guard}(i).
+\end{proof}
+
+\section{The lower embedding}
+Fix a recursive dilator $F$ whose presentation and dilatorhood are
+provable in $T_n$. Use finite-support traces, namely shapes $s$ of
+arity $r_s$ using all their input positions. One can test whether
+position $i$ is used by applying the two increasing maps to $r_s+1$
+which agree except at $i$ and split that position into two adjacent
+points. Equality of the images means that the support lies in their
+intersection, by pullback preservation. Positivity also follows for
+a certified well-order-preserving functor: a reversed comparison
+on increasing just one used coordinate would repeat infinitely in
+a single infinite gap, giving a descent on a well-order. A
+coordinatewise increase factors into single increases, working
+from the right. This recovers Girard's convention from the finite-map
+presentation. Write $\sigma_s$ for
+the priority permutation. For distinct traces Girard supplies the
+integer $p(s,t)$ and an orientation $s<_{\rm tr}t$ or its reverse
+\cite[8.4.20--23]{girard}. Compare the first $p(s,t)$ coordinates in
+priority order. A difference decides by the input order. A tie decides
+by the orientation. For one trace compare all its coordinates.
+The priority orders on the first $p$ slots agree. The trace orientation
+is linear and $p(s,u)=\min(p(s,t),p(t,u))$ on increasing triples.
+Put $p(s,s)=r_s$. The data are effective in the finite comparisons:
+test candidate priority slots on interleaved finite placements, and
+test the comparison rule on every union placement of a pair. For
+precision, for distinct traces take the first feasible tied priority
+prefix length for which only one sign occurs on all joint placements.
+At every smaller length both signs occur, since the next priority
+points may be varied in a common gap. At the separation length
+Girard's comparison theorem gives one sign.
+These finite tests and Girard's three-trace argument use bounded
+placements and arithmetic induction, available in $\mathsf{ACA}_0$.
+
+After $j$ slots have been read, group continuing traces into classes
+by $p(s,t)>j$, and give every trace ending at $j$ its own singleton.
+Work inside the previously chosen class, with an artificial common
+parent at $j=0$. These children partition the parent into convex
+subsets of the trace order. Indeed the minimum identity on ordered
+triples gives convexity and transitivity of the threshold relation.
+Continuing children have a common relative order on their first
+$j+1$ slots. Each class has a canonical name, the least numerical
+trace code in it. To find this name from a member one only tests
+codes up to that member. A continuing name also determines its
+ancestor names. These facts do not assert that the whole trace order
+is well-founded.
+
+\begin{lemma}\label{coeff}
+One scalar block suffices for all sibling coefficients of $F$.
+For verified recursive presentations the coefficient embeddings can be
+taken recursive.
+\end{lemma}
+\begin{proof}
+In each sibling list place the common first $j$ slots, in their
+prescribed relative order, at $\omega\cdot1,\ldots,\omega\cdot j$
+in $\omega^2$. Extend the support of the canonical representative of
+each child by filling its finitely many remaining positions in the
+gaps. There is room below, between, and above the anchors. Two
+distinct children tie for $j$ slots and have separation exactly $j$.
+Their representatives in $F(\omega^2)$ thus compare by their sibling
+order. This works independently in every parent, using a single
+recursive order $R=F(\omega^2)$ with a $T_n$ well-order proof.
+
+Here are explicit coefficients in $K_{n,k'}$. Decorate each finite
+$R$-decreasing list with an accepting comparison run in each row after
+the first, as in \cite[Sec.~3]{section}. For siblings of a given prefix,
+in increasing numerical order of the new element's code, pad their
+rows by trailing zeroes to strictly increasing weights. This preserves
+every read. To produce the row for code $x$, only codes up to $x$
+need checking. All lists are then mapped to a single $B_{n,k'}$,
+preserving extension and the numerical sibling order. For $x\in R$
+scan domain codes $i\le x$ in numerical order. Retain those
+$i\ge_R x$ which are strict new $R$-minima among the eligible codes.
+The last retained code is $x$. If $x<_R y$, at the first divergence
+the search for $x$ takes a smaller numerical code: after any common
+record its eligible candidates include those for $y$, up to the first
+new candidate or the earlier numerical stopping point. More explicitly,
+the next record is the least numerical code in the interval
+$[x,u)_R$ after the previous record $u$ (initially no upper bound).
+The corresponding interval for $y$ is contained in it. If the search
+for $y$ ends on the common prefix, the search for $x$ extends it.
+The search for $x$ cannot end on a common prefix before reaching $y$.
+Thus the decorated record list embeds $R$ in the Kleene--Brouwer
+order. Increasing $k'$ retains every coefficient and comparison.
+\end{proof}
+
+\begin{lemma}\label{branch}
+$T_n$ rules out a stream of continuing child names, each extending the
+previous child, for which the induced priority-slot order $I$ is a
+well-order.
+\end{lemma}
+\begin{proof}
+Given the stream, form the well-order
+$X=\sum_{i\in I}(\omega+1+\omega)+\omega$.
+Use the middle point of block $i$ as its anchor. At stage $j$ take the
+representative of the continuing child at depth $j$. Place its first
+$j$ priority coordinates at their anchors, and its next coordinate
+just above the anchor for slot $j$, inside the same block. Complete
+the remaining support in increasing order in the free gaps. Distinct
+pinned slots belong to distinct blocks, so each needed gap contains
+arbitrarily many points. These are arithmetical choices. The stage
+$j+1$ representative belongs to the same depth-$j$ class. Its first
+$j$ points agree, and its slot $j$ now uses the anchor itself.
+Whether the two representatives coincide or differ, Girard's rule
+gives a strict descent in $F(X)$. This contradicts dilatorhood.
+\end{proof}
+
+\begin{theorem}\label{dilator}
+Every $T_n$-provable recursive dilator $F$ embeds naturally into a
+single $V_{n,k}$. The sum $V_n$ is naturally bi-embeddable with the
+proof-theoretic dilator $|T_n|_{\Pi^1_2}$.
+\end{theorem}
+\begin{proof}
+Put the canonical continuing child name in field zero of each raw
+row and its order bits in fields $2i+2$ for $i<j$. The other even
+fields are zero. Use odd fields for the accepting run of the following
+fixed checker for $F$, including its time and successive register
+configurations. At depth $j$ check that the given trace is a canonical
+continuing representative, that its priority order has the displayed
+bits against the previous slots, and, for $j>0$, that its depth-$(j-1)$
+name equals the name in the previous row. The checker reads only the
+even fields of the current row and the preceding name. It has access
+to its row number. Thus its own recorded run does not affect its
+execution. Universal numerical clauses verify the initial configuration,
+each step and acceptance, with an oracle read instruction for the
+specified even fields. Use separate clauses for row zero and rows
+$j+1$. A conditional time bound $t<h$ is expressed as
+$t+d+1=h$ under universal closure. The graph row for $b$ makes this
+an internally coded finite run in any arithmetic model. Consequently
+the resulting finite list $L_F$ forces exactly the compatibility and
+slot bits needed by Lemma~\ref{branch}. In particular the slots form
+a linear order, since every finite priority prefix does. Each actual
+finite continuing path with its genuine runs passes every available
+check. Lemma~\ref{guard}(ii) puts all such words in one $A_{n,k}$.
+
+Increase $k$ to include the coefficients of Lemma~\ref{coeff}. Map an
+instance to its path, with these row keys and its priority arguments.
+At the terminal position use its canonical singleton coefficient,
+stop flag and a row containing its trace name. An identical child
+has identical raw data, since its parent and entire path are fixed.
+For distinct shapes the first $p$ continuing keys agree; a difference
+in those arguments decides in the same direction on both sides. After
+a tie the next child coefficients decide by trace orientation. For
+identical shapes all slots are compared in priority order. This also
+covers shared support points and zero arity. Transport along an input
+embedding leaves all numerical keys fixed and transports precisely the
+displayed slots, proving naturality.
+
+Use the sum presentation of Aguilera and Pakhomov
+\cite[Theorem 4]{ap} with repeated provable summands. Each block of
+$V_n$ goes into a successively later certified summand by
+Lemma~\ref{upper}. Conversely put each certified summand in a
+successively later $V_{n,k}$ by the first assertion and monotonicity
+in $k$. Both inclusions of sums are natural.
+\end{proof}
+
+\section{Fixed points at the next comprehension level}
+For a linear order $A$ form the order $Y_n(A)$ of finite terms
+$(a,v)$ where $a\in A$ and $v$ is a $V_n$-term whose slots are
+terms at levels strictly below $a$. Compare the outer levels first;
+at equal levels compare the bodies by the rules for $V_n$. All
+recursive calls in the comparison are on proper subterms. The same
+recursion checks formation. Its initial segment of levels $<a$ is
+exactly $Y_n(A\mathbin{\upharpoonright}a)$. For ordinal arguments
+write $y_n(\alpha)=\ot Y_n(\alpha)$ and $v_n(\alpha)=\ot V_n(\alpha)$,
+using well-orders of the indicated types. Then
+\[
+ y_n(0)=0,\qquad y_n(\alpha+1)=y_n(\alpha)+v_n(y_n(\alpha)),
+ \qquad y_n(\delta)=\sup_{\alpha<\delta}y_n(\alpha)\quad(\delta\text{ limit}).
+\]
+Transfinite induction using dilatorhood proves these equations and
+well-ordering externally. The nonempty constant dilator embeds in
+$V_n$, so $y_n$ is strictly increasing and continuous. At the empty
+input each fixed block is a provable recursive well-order. Conversely
+every provable recursive order occurs via its constant dilator (or via
+the scalar result for the arithmetically presented convention).
+Hence $y_n(1)=v_n(0)=\lambda_n$.
+
+\begin{theorem}\label{fixed}
+For every finite $n$, $T_{n+1}$ proves $\WO(Y_n(A))$ for each
+provably well-ordered recursive presentation $A$ of $T_{n+1}$ with
+verified comparison. The ordinal $\lambda_{n+1}$ is a limit of
+positive fixed points of $y_n$ strictly above $\lambda_n$. In
+particular if $\eta_n$ is the least positive fixed point, then
+\[
+      \lambda_n < \eta_n
+       = \sup_{j<\omega}y_n^{\,j}(1) < \lambda_{n+1}.
+\]
+\end{theorem}
+\begin{proof}
+Work in $T_{n+1}$ with one countably coded $\beta$-model $M$ of
+$T_n$. For $n\ge1$ use Simpson's account of VII.7
+\cite[Sec.~I.13]{simpson}; already $\Delta^1_{n+1}$ comprehension
+suffices for this model existence. At $n=0$ the hyperjump gives a
+coded $\beta$-model of $\mathsf{ATR}_0$, hence of $\mathsf{ACA}_0$
+\cite[Sec.~VII.2, summarized in I.13]{simpson}. Satisfaction for the
+coded structure can be formed by the arithmetic truth hierarchy
+relative to its code in $T_{n+1}$.
+
+For a well-order $X$ coded in $M$, the ambient theory proves
+$\WO(V_n(X))$ uniformly for such $X$. Indeed $M$ regards $X$ as
+well-ordered by downward absoluteness. For all numerical $k$ it
+regards $V_{n,k}(X)$ as well-ordered. To see the uniformity,
+evaluate the argument of Lemmas~\ref{guard}(i) and \ref{upper} over
+the coded model: on each internal proposed branch the finite list
+of terms is evaluated by recursion on its numerical code, using
+coded satisfaction to select the least witness name whenever a
+projection or section requires a witness. Minima follow from the
+internal well-order. Congruence is enforced by reusing previous
+choices. The finite maximum gives the contradicting table.
+The stabilization construction relative to an internal descent
+uses arithmetical comprehension in $M$. This proves the assertion
+uniformly without a truth predicate for the ambient set universe.
+Each block order has a code in $M$, so $\beta$-correctness transfers
+its well-ordering upwards. The numerical sum of the blocks is
+well-ordered. No assumption that $M$ contains all ambient inputs
+has been used.
+
+Every order $Y_n(A\mathbin{\upharpoonright}a)$ has a code in $M$,
+uniformly in $a$, whenever $A$ is coded there. Induct along $A$.
+If all earlier level blocks are well-ordered, their ordered sum is
+well-ordered: a descent's outer levels stabilize. Apply the preceding
+paragraph to this initial segment for the block at $a$. The induction
+uses $\Pi^1_1$ comprehension for the set of failures (by complement,
+or directly for the set of successes). A final ordered sum proves
+$\WO(Y_n(A))$. Verified recursive orders belong to $M$.
+
+To get cofinally many fixed points, start with any such $A$ of
+nonzero type $\alpha$ and a provable well-order proof. Apply $Y_n$
+repeatedly starting at $A$. There is one recursive presentation of
+the sequence of iterates: an element in the $(j+1)$st is a finite
+$Y_n$-term with outer levels coded in the $j$th. Recursion on
+iteration depth and term size decides all finite checks, uniformly,
+also relative to $A$. All iterates belong to $M$. Induction on $j$
+with $\Pi^1_1$ comprehension and the preceding argument proves their
+well-ordering in $T_{n+1}$. Start this construction at the positive
+successor $\gamma=\alpha+1$ and let $S$ be the ordinary sum of its
+iterates. Its presentation
+is provably well-ordered by the induction just given. Put
+$\xi=\sup_j y_n^{\,j}(\gamma)$. Normality gives $y_n(\xi)=\xi$
+(also if the sequence stabilizes). We have $\alpha<\xi\le\ot S$.
+Since $S+1$ is again provably well-ordered, $\xi<\lambda_{n+1}$.
+The verified recursive presentations are cofinal in the ordinary
+proof ordinal, by the comparison-tree argument of \cite[Sec.~3]{section}.
+Taking $\alpha$ cofinally proves the claim. The iteration starting
+at $1$ is strictly increasing since $y_n(1)=\lambda_n>1$ and $y_n$
+is strictly increasing. Its supremum is the first positive fixed
+point by induction against any such fixed point. The same sum
+argument bounds it strictly below $\lambda_{n+1}$.
+\end{proof}
+
+\begin{corollary}\label{zeta}
+At $n=0$ one has $y_0(m+1)=\varepsilon_m$ for finite $m$, and
+$y_0(\alpha)=\varepsilon_\alpha$ for infinite countable $\alpha$.
+In particular $\eta_0=\zeta_0=\varphi_2(0)$.
+\end{corollary}
+\begin{proof}
+Use the Aguilera--Pakhomov calculation of the $\mathsf{ACA}_0$
+dilator as the next-epsilon operation \cite{ap,jeon}.
+Thus $v_0(\xi)$ is the least epsilon number strictly above $\xi$.
+Since this ordinal is additively indecomposable and exceeds $\xi$,
+$\xi+v_0(\xi)=v_0(\xi)$. The successor equation therefore moves
+to the next epsilon number. Starting at zero gives
+$y_0(m+1)=\varepsilon_m$ and continuity gives
+$y_0(\omega)=\varepsilon_\omega$. Transfinite induction now gives
+the infinite case, by the successor rule and continuity of both
+functions at limits. Their first positive fixed point is consequently
+the first fixed point of the epsilon enumeration. This calibrates
+the substitution rule at its first fragment; the ordinal
+$\zeta_0$ and its usual Veblen notation are classical.
+\end{proof}
+
+\begin{corollary}
+Assume Goucher's identification of the generated BM4 order with
+$\lambda_\infty$, in the convention of \cite[Sec.~8]{section}.
+Let $a_n$ be the unique matrix at position $\lambda_n$.
+Cofinally many matrices $b$ strictly between $a_n$ and $a_{n+1}$
+satisfy
+\[
+ \ot Y_n(\mathrm{BM4}\mathbin{\upharpoonright} b)
+      =\ot(\mathrm{BM4}\mathbin{\upharpoonright} b).
+\]
+\end{corollary}
+\begin{proof}
+Represent each fixed point of Theorem~\ref{fixed} in the indicated
+interval by its unique position in the matrix order. An order
+isomorphism induces an isomorphism on finite $Y_n$-terms by
+transporting their levels throughout the term.
+\end{proof}
+
+The level recursion describes the passage from one fragment to the
+next by a closure condition on finite terms. It leaves open which
+fixed point is the next fragment's ordinal. Its proof uses the
+coded-model theorem once at each fragment transition. The scalar
+coefficients and the word guard still use incidence, projection,
+and section tests. A translation respecting elementary Bashicu
+expansions, or a calculation of these fixed points by those
+expansions, requires another argument. The functor here takes
+linear orders as inputs. Jeon's proof-theoretic $2$-ptyx takes
+dilators as inputs; its general comparison on finite tree
+supports is a separate problem.
+
+\begin{thebibliography}{9}
+\bibitem{ap} J. P. Aguilera and F. Pakhomov, \emph{The $\Pi^1_2$
+consequences of a theory}, J. Lond. Math. Soc. 107 (2023),
+\href{https://arxiv.org/abs/2109.11652}{author version}.
+\bibitem{girard} J.-Y. Girard, \emph{Proof Theory and Logical Complexity},
+Part III, Chapter 8, \href{https://girard.perso.math.cnrs.fr/ptlc2.pdf}{author's text}.
+\bibitem{jeon} H. Jeon, \emph{On proof-theoretic dilator and Pohlers'
+characteristic ordinals}, \href{https://hanuljeon95.github.io/files/PohlersOrdinalandPTD2025KoreaLogicDay.pdf}{Korea Logic Day slides}, 2025.
+\bibitem{section} \emph{Section depth in finite tables and the
+ordinals of projective comprehension}, companion research draft,
+December 2026, Sections 2--3.
+\bibitem{simpson} S. G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, 2nd ed., Cambridge University Press, 2009,
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{Chapter I}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,318 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\KB}{\operatorname{KB}}
+\newcommand{\WF}{\operatorname{WF}}
+\newcommand{\rk}{\operatorname{rk}}
+\title{Uniform seed selection for proofs in second-order arithmetic}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+A Hilbert proof in full second-order arithmetic of the minimum
+principle for a bounded comparison determines a two-column Bashicu
+matrix and a rule for expanding it. Each further edge of a finite
+descending input prescribes one changed expansion. We give the
+seed and the rule by primitive recursion on annotated syntax,
+including proofs that use extensionality and substitution at set
+sort. A Lean implementation checks the dependence on the proof.
+Combining this construction with the fragment theorem for certified
+histories gives a recursive increasing sequence of seed heights.
+The $n$th comprehension fragment cannot prove termination from the
+$n$th seed. The latter assertion concerns ordinary matrix expansion
+and contains no reference to a model or a proof code.
+\end{abstract}
+\maketitle
+
+\section{Proofs and expansions}
+Use the two-sorted language of second-order arithmetic with zero,
+successor, addition, multiplication and membership. Write
+$\Min(a)$ for the sentence that each inhabited set of numbers has an
+$a$-minimal member. The input comparison $a(y,x)$ is built from
+numerical equations, inequalities, Boolean operations and bounded
+number quantifiers with term bounds. Inequality abbreviates
+$\exists k\,(t+k=u)$. Formulas in the proof of $\Min(a)$ may have
+unrestricted quantifiers of either sort. A theory line identifies
+its axiom. A comprehension line carries its matrix and the sorts
+of its parameters. A free substitution is a finite table of terms.
+
+Write $s_h=(0^h,1^h)$ for the BM4 seed, and $B[v]$ for the
+normalized expansion at index $v$. A word is a \emph{history}
+from $s_h$ if every indicated expansion changes the matrix. Let
+$S_h$ be the tree of such words, with the empty word included.
+These definitions use only finite arrays and numbers. The tree
+admits distinct children with the same resulting array when the
+expansion rule gives the same answer at different indices.
+Order its words by proper extension first and by increasing digit
+at the first disagreement. This is $\KB(S_h)$.
+
+\begin{theorem}\label{main}
+There are primitive recursive functions $h$ and $v$ on finite syntax
+with the following property. Given a proof $D$ in $\Z$ of $\Min(a)$,
+start at $s_{h(D,a)}$. For each finite chain $x_0,\dots,x_t$ with
+$a(x_{j+1},x_j)$, the word
+\[
+  v(D,a,x_0,x_1),\ \ldots,\ v(D,a,x_0,\ldots,x_t)
+\]
+belongs to $S_{h(D,a)}$. At fixed $D,a,x_0,\ldots,x_j$ the next
+digit is strictly increasing in $x_{j+1}$. The same functions work
+for any subrelation of $a$.
+\end{theorem}
+
+The formal statement is \texttt{BM4EqualityCompiler.uniformRanks}.
+The source is the annotated Hilbert calculus. Its six derivation
+constructors are the logical and theory leaves, modus ponens,
+universal generalization, free strengthening and free substitution.
+The theorem \texttt{annotate} states that \emph{each given derivation}
+in the original calculus is the erasure of an annotated one. It
+preserves the inference tree. The primitive recursive claim uses
+ordinary codes of trees with all rule arguments recorded, as above.
+The code-complexity argument is given here. The Lean theorem is over
+typed syntax and uses the existing semantic simulation \cite{history,bm}.
+
+\section{Eliminating primitive set equality}
+Let $A^\circ$ replace $X=Y$ by
+$\forall m\,(m\in X\leftrightarrow m\in Y)$, commuting with the
+remaining constructors. Number equality is retained. The
+translation commutes with substitution and renaming and fixes
+$\Min(a)$. Goucher's pointwise translation proves existence of a
+restricted derivation, then selects one by choice \cite{bm}.
+Here normalization returns a tree. The following details specify
+where potentially large duplications occur.
+
+\begin{lemma}
+There is a primitive recursive operation taking a proof of $A$ to
+a proof of $A^\circ$ with no theory leaf for extensionality and no
+logical leaf for substitution at set sort.
+\end{lemma}
+\begin{proof}
+Represent a derivation under a finite context $\Gamma$ by a
+derivation of the result of discharging $\Gamma$ with implications.
+At empty context application is ordinary modus ponens. To apply
+under $H::\Gamma$, use the distribution axiom
+$(H\to(A\to B))\to((H\to A)\to(H\to B))$ and two applications
+under $\Gamma$. Weakening under a discharged context uses
+$A\to(H\to A)$. The instances required below have bounded context
+length: the congruence routines start with one guard and add only
+the finitely many hypotheses of a fixed logical template. Passing
+under a source quantifier weakens the guard and extends the variable
+assignments; it does not stack another undischarged guard.
+
+For the set substitution axiom set $g$ equal to the pointwise
+equality of the two argument terms. For two assignments $u,w$,
+store equality of their number terms and, for each set variable,
+a derivation under $g$ of pointwise equality of its two images.
+An additional binder maps the new variable to itself and weakens
+the old certificates. For each translated subformula $C$ construct
+\emph{both} implications between $C[u]$ and $C[w]$ under $g$.
+Number atoms agree since numerical function symbols have only
+number arguments. At a membership atom specialize the stored
+pointwise equality at the common number term. At an implication
+use the backward map on its antecedent and the forward map on its
+consequent; interchange the maps for the converse. Conjunction,
+disjunction, negation and biconditional use their fixed Hilbert
+congruence derivations. At a universal binder, generalize under
+the weakened guard and use universal distribution. At an existential
+binder, introduce the target existential at the fresh variable
+and eliminate the source existential. Discharging $g$ gives the
+translated substitution axiom. The extensionality axiom becomes a
+universally closed identity implication. A comprehension leaf for
+$C$ becomes a comprehension leaf for $C^\circ$. The other theory
+leaves are unchanged and the four interior proof rules commute
+with translation.
+
+For a code-level bound, descend the formula tree first to label
+each node with its two finite assignments and guard. The operations
+on the way down weaken finite syntax and append or rename variable
+certificates. On the way up, each node applies a fixed finite
+collection of templates to its children. All operations at a node
+are primitive recursive on strings, including any copying of a
+child derivation. More explicitly, bound each of these finitely
+many local transformations on inputs of code at most $b$ by
+bounded maximization and take their maximum, increased above $b$.
+Iterating this primitive recursive majorant for the number of
+nodes in each traversal bounds all intermediate codes. An array
+of completed children implements the traversal by primitive
+recursion. The outer proof traversal applies this now fixed
+formula algorithm at its leaves and pastes the results at its
+interior nodes. Formula translation, binder renaming and the
+bounded-context applications above admit the same finite-string
+implementation. This also describes how to expand proof
+sharing when the output is required to be a tree.
+\end{proof}
+
+\section{The numerical calculation}
+For the normalized proof compute a pair $(g,p)$, where $g$ is a
+natural number and $p$ is a polynomial expression with natural
+coefficients. Let $r(A)$ be the syntactic continuation rank of
+\cite{bm}. In the following table the minor premise of modus ponens
+proves $A$ and the major premise proves $A\to B$. The argument
+$X$ of a polynomial bounds the numerical variables and the indices
+of named sets.
+\[
+\begin{array}{l|l|l}
+\text{rule}&\text{grade}&\text{polynomial}\\ \hline
+\text{modus ponens}&g_1+g_2+r(A)+r(A\to B)+4&p_1+p_2\\
+\text{generalization on } A&g+r(A)+5&p\\
+\text{free substitution }\sigma&g&p\circ q_\sigma\\
+\text{free strengthening}&g&p
+\end{array}
+\]
+Here $q_\sigma=X+\sum_i t_i^*(X)$, where $t_i^*$ majorizes the
+$i$th term by replacing each variable by $X$. For strengthening
+use the number zero or the set with name zero. The injectivity of
+the name supply shows that both fit every $X$. Thus the last rule
+introduces no numerical constant chosen from a semantic structure.
+
+For the seven arithmetic leaves use $(3r(A)+2,X)$; for induction
+use $(20,X)$. For comprehension with open matrix $C$, start at
+$r(C)+20$ and add $r(E)+5$ at each universal closure of the current
+comprehension formula $E$. Its polynomial is $X$. Each logical
+leaf uses the maximum of command depth and the rows of its typed
+propositional template when it has such a template. The quantifier
+and equality cases have explicit ranks in
+\texttt{BM4ProofBudgets.logicalGrade}. Their polynomials are $X$
+except that specialization and existential introduction use the
+majorant of their term. All these operations on rank expressions
+are primitive recursive. For example, running the code on the
+extensionality leaf gives grade $136$ and polynomial value $9$ at
+$X=3$. Substitution of set equals into the formula
+$\forall n\,(n\in X)$ gives grade $899$ for its translated proof.
+
+The certificate for $(g,p)$ is a producer of \emph{exactly} grade
+$g$ whose commands satisfy the inspection bound $p(X)$ for
+environments fitting $X$. Induction on the proof using the four
+rows of the table proves this invariant. The certificate can use
+the full model; none of its semantic values is an argument to the
+grade or polynomial calculation. The Lean proof is
+\texttt{BM4ProofBudgets.budget\_ok}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the normalized proof budget $(g,p)$ put
+\[
+ V=g+(3r(a)+2)+r(a)+64,\qquad h=V+3,\qquad
+ I=\max\{V+2,\,\|s_h[V+2]\|\}.
+\]
+The norm sums width, trimmed height and all entries. Use the
+bounded-comparison cost polynomial $c_a$ of \cite{bounded} and
+$q(X)=X+p(X)+c_a(X)$. The linked proof and comparison command
+has grade $V+1$ and inspection bound $q$ as in
+\texttt{BM4BudgetRanks.linked}. Its start matrix is
+$s_h[V+2]$. The controlled-history argument
+\cite{bounded,history} therefore applies with the displayed $I$,
+including the initial expansion from $s_h$. For a chain use the
+running maximum of its names as numerical schedule. At time $j$
+the greedy rule of \cite{history} takes the maximum of $I$ and the
+scheduled digit bound, adds two, and adds $x_{j+1}$. The scheduled
+bound up to this point depends only on $x_0,\ldots,x_j$.
+The scheduling lemma turns the bounded path of length $t$
+into precisely the prescribed $t$ changed expansions. This proves
+the history and sibling claims. Polynomial evaluation, the finite
+resource recurrence and the local matrix expansions are primitive
+recursive jointly in their finite arguments. This calculation
+requires neither a search for a successful seed nor a test of
+well-foundedness.
+\end{proof}
+
+\section{A termination sentence beyond each fragment}
+Put $\T_0=\mathsf{ACA}_0$ and
+$\T_n=\Pi^1_n\text{-}\mathsf{CA}_0$ for $n>0$, with parameters
+and set induction. Let $\mathrm{Term}(h)$ assert that every infinite
+sequence of indices starting at $s_h$ has a stationary expansion.
+It is the sentence $\WF(S_h)$, with tree membership checked by
+finite replay. The companion fragment theorem \cite[Sec.~6]{history}
+uses a bounded comparison $U_n$ with a fresh greatest vertex.
+A header specifies a $\T_n$ minimum proof and a verified comparison
+program. An edge carries an accepting computation. We use two
+conclusions of its proof:
+\begin{enumerate}
+\item $\Z$ proves $\Min(U_n)$ for each $n$. The formulas $U_n$
+are effective in $n$. The proof uses a coded $\beta$-model of
+$\T_n$ in the next fragment.
+\item For any verified recursive linear order $L$ with a $\T_n$
+minimum proof, the padded scans from the fresh vertex give an
+embedding of $L$ in the Kleene--Brouwer order of the finite
+$U_n$-chains from that vertex. The padding places complete finite
+comparison transcripts in the header component's vertex names
+while preserving the numerical order of successive scan records.
+\end{enumerate}
+These are inputs from the earlier paper. Their combination with
+Theorem~\ref{main} gives a statement about the native matrix test.
+
+\begin{theorem}\label{barrier}
+There is a total recursive strictly increasing function $H$ such
+that, for every $n$ and every $k\ge H(n)$,
+\[
+                      \T_n\nvdash\mathrm{Term}(k).
+\]
+More precisely, whenever a header proof $D_n$ of $\Min(U_n)$ is
+supplied, $h(D_n,U_n)$ itself suffices as the threshold for $\T_n$.
+\end{theorem}
+\begin{proof}
+Set $h=h(D_n,U_n)$. Every order $L$ in item 2 embeds in
+$\KB(S_h)$. Indeed, map each scan to its prescribed word by
+Theorem~\ref{main}. An extension stays an extension and the order
+of differing children is preserved. The fresh initial vertex is
+common to all scans of one order.
+
+Suppose $\T_n$ proved $\mathrm{Term}(h)$. Already in $\mathsf{ACA}_0$
+a well-founded tree on the naturals has well-ordered
+Kleene--Brouwer order. To recall the argument, in a descending
+sequence below a fixed common prefix, discard an occurrence of the
+prefix itself. The next coordinates then form a nonincreasing
+sequence of naturals on the remaining tail. Its eventual value
+extends the common prefix. Arithmetic comprehension forms the
+leftmost prefix with infinitely many occurrences at each successive
+length, yielding a branch. Thus $\T_n$ proves the minimum principle
+for $L=\KB(S_h)+1$. Its comparison is primitive recursive, with a
+decider verifiable in arithmetic by replay and lexicographic
+comparison. A decidable carrier can be used in the scan or coded
+on all naturals by putting unused names in a separate ordered tail.
+Consequently $\KB(S_h)+1$ embeds in $\KB(S_h)$. This is impossible:
+native well-foundedness makes the latter a well-order, and no
+ordinal contains a copy of its successor.
+
+For $k>h$ the successive index-one expansions from $s_k$ to $s_h$
+all change the matrix (for the positive heights in this proof).
+Their prefix takes any infinite branch from $s_h$ to one from
+$s_k$. The seed identity is verified by a finite calculation,
+provable in arithmetic. The same unprovability follows for $k$.
+Finally enumerate annotated Hilbert proofs until one ends in
+$\Min(U_n)$. Item 1 guarantees termination. Compute its height,
+then increase each successive height above the previous one if
+necessary. This gives $H$ by ordinary recursion with terminating
+search. The primitive recursive bound in the theorem is relative
+to the supplied header proof; this search has no asserted
+primitive recursive time bound.
+\end{proof}
+
+Theorem~\ref{barrier} identifies a concrete family of true
+matrix-termination statements escaping successive fragments. It gives
+no least escaping height or exact ordinal for an individual
+comprehension alternation. For the effective sequence of relative
+Veblen intervals in \cite[Sec.~6]{history}, the same proof search
+and seed selection replace the earlier halting-oracle upper bound
+on their simultaneous embedding by a recursive upper bound.
+The typed correctness theorem uses \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. A derivation
+of uniform descent in primitive recursive arithmetic, and a
+reduction of arbitrary proof steps including all empty-sequent
+cases in that base, require further arguments.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A.~P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic}, source revision
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{\texttt{fd800ec}},
+especially \texttt{SetTransportTranslation.lean} and \texttt{Equality.lean}.
+\bibitem{history} \emph{Compiling ordered descent histories into single
+Bashicu matrices}, companion manuscript, December 2026.
+\bibitem{bounded} \emph{Bounded native matrix histories from numerical
+totality proofs}, companion manuscript and Lean sources, December 2026.
+\end{thebibliography}
+\end{document}

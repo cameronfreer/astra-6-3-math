@@ -1,0 +1,529 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ot}{\operatorname{otp}}
+\newcommand{\KB}{\operatorname{KB}}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\Dil}{\mathrm{Dil}}
+\title{Trace matching and the ordinals of comprehension fragments}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+We give an order-valued functor on predilators whose terms consist of
+finite relation tables, pairs of counters and finite trace matches.
+A finite Herbrand argument shows that its value on every recursive
+dilator $A$ has order type
+$|\mathsf Z_2+\Dil(A)|_{\Pi^1_1}$. Its table levels and the finite
+comprehension depths bound each other uniformly in $A$. Nevertheless
+evaluation at the one-element order does not embed naturally into this
+functor. The obstruction is witnessed by the two ordinal sums of a
+nullary and a unary trace symbol. It persists in a stronger form
+after adjoining every finite power of evaluation at $\omega$.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+Write $S_n$ for arithmetic with set induction and comprehension for
+matrices of set-quantifier nesting depth at most $n$, in the two-sorted
+first-order presentation of full second-order arithmetic. Number
+quantifiers and free set parameters are unrestricted. We count nested
+set binders directly, including those separated by number quantifiers.
+The depth is a syntactic filtration of comprehension.
+For a theory $T$ write $|T|$ for its ordinary $\Pi^1_1$ ordinal, using
+primitive recursive presentations or timed computation trees. Write
+$\J_T$ for the order-valued proof-theoretic $2$-ptyx in the sum
+presentation of Jeon \cite{jeon,eval}. A preptyx acts on predilators and
+their natural embeddings, preserving pullbacks and directed colimits.
+It is a ptyx if it takes dilators to well-orders.
+
+\begin{theorem}\label{main}
+There is a recursive sum $\Q=\sum_{k\ge k_0} H_k$ of relation-table
+and trace orders with the following properties.
+\begin{enumerate}
+\item Each fixed $H_k$ is provably a ptyx in $\Z$.
+For every $n$ there is a $k$, and for every $k$ there is an $m$,
+with the respective strict bounds
+\[
+ |S_n+\Dil(A)|<\ot H_k(A),\qquad
+ \ot H_k(A)<|S_m+\Dil(A)|.
+\]
+The levels can be found effectively and are independent of $A$.
+Each inequality holds for every recursive dilator with base-verifiable
+predilator presentation.
+\item For every such input $A$,
+\[
+             \ot\Q(A)=|\Z+\Dil(A)|=\ot\J_{\Z}(A).
+\]
+There is a natural embedding $\Q\to\J_{\Z}$.
+\item There is no natural embedding $D\mapsto D(1)$ into $\Q$,
+hence none from $\J_{\Z}$ to $\Q$.
+\end{enumerate}
+\end{theorem}
+
+The counter labels and relation tables come from \cite{matrix,relations}.
+We add positive entries for comprehension closures and give a Herbrand
+proof of the interrogation bound for these tables. The negative
+result only uses the target comparison. No identification of the
+order type of Bashicu matrices is used here.
+
+\section{A guarded table and a finite match}
+Use a numerical program $e$ for a trace presentation. Its table on
+symbols numbered below $j$ reports absences, arities and comparisons
+on each jointly covering pair of increasing argument lists in a finite
+order. For arities $a,b$ only orders of size at most $a+b$ need be
+tested. Include the self-comparisons. Use one machine returning the
+finite table on input $j$. Valid tables restrict to the preceding tables.
+Terms in the resulting denotation on $X$ are a symbol and an increasing
+tuple from $X$ of its arity. A fixed arithmetic condition asks for
+total tables and their coherence, including linear order on finite
+instantiations, functoriality, and the usual monotonicity if imposed
+in the predilator convention. Use the finite tests on unions of
+supports for these laws. Full support is part of the symbol convention.
+Write $G(e)$ for this condition together with preservation of
+well-ordering. This is one fixed formula with a free number parameter.
+On a base-verifiable presentation $e$ of $A$ it expresses $\Dil(A)$.
+An index of an arbitrary partial program is allowed in a term.
+
+Here are the numerical trees $C_{e,k}$. We recall the table construction
+of \cite{relations} to make the extra test precise. Finite prefixes of
+an input $x$ and a numerical record $v$ supply entries of a two-sorted
+array (number and row). There is a row for the graph of $x$, an incidence
+bit for a row at a number, and finite-signature tables of relations of
+width and level at most $k$. The base tables give the fixed arithmetic
+library, truth constants and incidence. Each further level permits copy,
+complement, intersection, coordinate selection with repetition, and
+projection of either sort. A positive projection names a witness.
+Each successful input to the projection forces the corresponding output
+bit. A numerical section of a relation has a row name and agrees with
+that row at every numerical argument. All tests are on finitely many
+addresses. At length $s$ check available tests of index below $s$,
+retaining earlier tests. The tags, field enumeration and list coding
+are as in \cite[\S1]{relations}.
+
+Fix once a circuit for $G(z)$ in this library (replace arithmetic terms
+by their graphs). Increase $k_0$ to fit it. Add one test: follow the
+operation tables from the designated base names to the output relation
+of that circuit and require its incidence at $e$ to be one. These reads
+are finite even when the intermediate names are large. Delay the test
+until its reads are present. Also require positive output bits for the
+finite basic arithmetic axioms and set induction, using their closed
+circuits. For each circuit expression for a numerical relation
+$B(t,\vec z)$ include the same positive-bit test for its closure
+\[
+    \forall\vec z\,\exists Y\,\forall t\,[t\in Y\leftrightarrow
+                    B(t,\vec z)]
+\]
+whenever this circuit and all its intermediates fit level and width
+$k$. Here $\vec z$ may have either sort in each position. Copying,
+coordinate selection, complement and projection implement the displayed
+gates, with parameters bound in signature order. At fixed $k$ there
+are finitely many expressions, since the base and operations at each
+bounded signature are finite and depth is bounded. Increase $k_0$
+to fit the fixed closed axioms. Use in the finite numerical library
+a universal timed-tree test $H(c,e,w)$ and finite-word operations:
+each digit of $w$ consists of a number and a computation certifying
+that machine $c$, on parameter $e$ and the numerical prefix through
+that digit, accepts. The empty word passes. Check all listed
+computations by bounded verification. This fixed primitive recursive
+predicate depends only on machine instructions. Use canonical word codes. The
+library functions are definitional extensions of arithmetic; for
+fragment depth use their arithmetic expansions. Give each test its
+fixed tag and operands as index, independent of the level at which it
+first fits. Write $P_{e,k}(s,v)$ for this prefix
+test, with $s,v$ words of equal length. With
+$c(\varnothing)=0$, $c(vb)=1+\langle c(v),b\rangle$ for Cantor
+pairing, a node of $C_{e,k}$ of length $l$ consists of input digits
+$s_j$ and labels $p_j\in\omega^2$ for $j<l$. For every nonempty $v$
+with $c(v)<l$ and $P_{e,k}(s\upharpoonright |v|,v)$ require
+$p_{c(v)}<p_{c(v^-)}$. Compare the numerical digits
+$(s_j,p_j)$ by their natural number codes in sibling comparisons.
+The ordinal comparison of labels occurs only in the parent test.
+
+\begin{lemma}\label{guard}
+For each fixed $k$, $\Z$ proves uniformly in $e$ that
+$G(e)$ implies $\WO(\KB(C_{e,k}))$.
+If $\Z$ proves, with $e$ free, that $G(e)$ implies pathlessness of
+a tree $U_e$ tested by a fixed primitive recursive library predicate
+(fixed numerical parameters are allowed), one $k$ works for all $e$:
+the tree of $U_e$ histories maps extension-preservingly to $C_{e,k}$.
+The second assertion also applies with $e$ fixed and a fixed proof.
+\end{lemma}
+\begin{proof}
+For the first assertion work under $G(e)$ with arbitrary $x$. At fixed
+$k$ there are finitely many circuit expressions up to the indicated
+width and construction depth. For each, use full ambient evaluation
+on finite assignments of named reals. A finite partial record is
+realizable when its finitely assigned cells agree with some tuple of
+reals, the input row being the graph of $x$. For names of relations
+one can use the finite expression lists, decoding surplus names as
+the first expression at that signature. Choose the operation outputs
+accordingly. Record comprehension rows and witnesses with the usual
+fresh-column convention: in extending a prefix, change no column
+already named in any constraint or free assignment. True projections
+of row sort have an ambient witness, and suitable sections exist by
+comprehension. The distinguished circuit evaluates to true at $e$ in
+every realization because $G(e)$ holds in the ambient universe. The
+additional positive bits hold there by induction and comprehension.
+Comprehension forms the set of feasible prefixes using this finite
+list of truth definitions. Iterating the least feasible next digit
+gives a record that passes all tests, including the new one. This
+argument uses no sequence of choices of realizing reals. An infinite
+branch of $C_{e,k}$ would give labels decreasing along the prefixes
+of this record. An infinite Kleene--Brouwer descent yields a branch
+by stabilization of successive digits, available in arithmetic
+comprehension.
+
+For the second assertion take the finitely many axioms of $\Z$ used
+in the proof, including just the comprehension closures it uses.
+Compile their circuits by translating terms to graphs, aligning
+coordinates by selection, and replacing quantification with projection
+and complement. Take $k$ large enough for these circuits, their
+closures and $G(z)$. Work with set equality expanded as extensional
+equality. Duplicate row names are permissible.
+
+Consider a finite universal first-order theory with predicates for the
+circuit gates of the chosen axioms. Give the gates their local equations,
+using a Skolem function at each positive projection. For example the
+projection $V(\vec u)$ of $W(\vec u,y)$ has clauses
+\[
+ W(\vec u,y)\longrightarrow V(\vec u),\qquad
+ V(\vec u)\longrightarrow W(\vec u,f(\vec u)).
+\]
+Assert the chosen closed output bits and the output for $G(z)$ at a
+new numerical constant $z$. Include the primitive recursive defining
+equations of the numerical library functions and their finitely many
+auxiliaries. At base gates identify graph predicates with the
+corresponding function graphs. Add a row constant $g$ and numerical
+function symbols $b,p$. Include universal axioms saying
+\[
+  g(\langle j,t\rangle)\leftrightarrow t=b(j),\quad
+  |p(j)|=j,\quad i<j\longrightarrow p(j)_i=b(i),\quad U_z(p(j)).
+\]
+Here $g(t)$ abbreviates membership. Require $p(j)$ to be a valid word
+code. This universal theory has no model. Gate induction recovers the
+chosen axioms and $G(z)$. The row $g$ would be a total graph whose
+prefixes all belong to the tree, contradicting the given proof. In
+making this finite theory include whatever finite arithmetic
+induction instances are used in the definitional extension and the
+coding identities. They follow from their comprehension instances and
+set induction. Include these closures in choosing $k$. This justifies
+the contradiction also on nonstandard numbers. No induction involving
+the new functions $b,p$ is needed: the length and entry requirements
+already identify each prefix of $g$.
+
+By the ground-instance form of Herbrand's theorem \cite[chapter II]{herbrand},
+finitely many ground instances of the universal
+clauses are inconsistent. Add a constant of each sort if needed, and
+include the requisite equality and congruence instances in the
+propositional contradiction. On trial streams interpret $z$ by $e$,
+extra constants by default names, $g$ by the seed row, $b(j)$ by $s_j$
+and $p(j)$ by the first $j$ digits. Interpret gate predicates and
+projection Skolem functions by their incidence and witness cells,
+following operation tables to compute relation names. Evaluate ground
+terms bottom up, using the standard numerical library on numerical
+arguments. Check each projection at the actual arguments and each seed
+instance by the graph-row test. For $U_z(p(j))$ request at least $j$
+digits; prefix closure of $s\in U_e$ then gives its truth. Equality
+and the numerical equations hold on the numbers and names used in this
+evaluation. The remaining clauses are the gate tests and designated
+outputs. A final request goes past all the indices and addresses used.
+If the requests succeed on a legal pair, these values give a satisfying
+assignment to the inconsistent ground list.
+
+The list is fixed before $e$ is assigned. Reading $p(j)$ uses a single
+prefix request regardless of $j$. Every ground term and gate call
+uses a number of sequential reads bounded by its syntax. Repeat reads
+at one address return the same value. This gives a finite bound on
+successive requests; enumerating ground instances and propositional
+contradictions finds a list effectively. For a legal history prefix of
+length $l$ and an active record prefix of that length the pair
+\[
+   (\text{request bound minus supplied requests},\
+                 \text{first unmet length minus }l)
+\]
+decreases at the next digit. Store these pairs at the slots for their
+respective prefixes, using zero at inactive slots. Earlier slots are
+unchanged. This gives the stated tree map, and works after enlarging
+$k$ to fit all circuits. In the timed presentation every original
+descent lifts by adjoining the finite computation witnesses.
+\end{proof}
+
+For $D$ a predilator let $V_{e,k}(D)$ be the synchronous product of
+$C_{e,k}$ with the following finite matching tree. At step $j$ give a
+halting computation for table $j+1$ and match its newly introduced
+symbol, when present, to a full-support symbol in $D$ of the reported
+arity. At an absence use a dummy. Check restrictions and all comparisons
+on the finite matched portion in $D$, requiring distinct full-support
+symbols to remain distinct. Require the finite numerical tables to
+satisfy the trace laws as they become testable. For example, the
+three-symbol tests use the triple union of argument supports.
+With a real input $D$ these are effective oracle checks. The existence
+of an infinite match implies that $e$ is total and presents a
+subpredilator of $D$: extend a symbol match along its argument
+injection, and compare two extended terms on the union of their
+supports. Thus if $D$ is a dilator an infinite match implies $G(e)$.
+All these implications on codes are formalizable in $\Z$.
+
+Compare siblings first by a natural code for all numerical data in
+the digit, including the computation witness and the $C_{e,k}$ digit.
+On a tie the arity and presence bit agree. Compare matched symbols in
+$D(r)$ for that arity $r$, or use the unique dummy. Set
+\[
+ H_k(D)=\sum_{e<\omega}\KB(V_{e,k}(D)),\qquad
+ \Q(D)=\sum_{k\ge k_0}H_k(D).
+\]
+Postcompose matches under a morphism of predilators. A node is in the
+range exactly when its finitely many matched symbols lift. Comparison
+is reflected by the morphism, and numerical data are unchanged.
+This proves preservation of orders, pullbacks and directed colimits.
+If $D$ is a dilator, sibling orders are well-founded: each is a
+suborder of a numerical sum of orders $D(r)$ and singletons.
+Stabilizing prefixes in a descending sequence therefore gives a
+branch (choose successive least digits attained on the stabilized
+tail). Its match gives $G(e)$, contradicting Lemma~\ref{guard} on
+the other projection. This proof is uniform in $e$ and includes the
+outer numerical sum, so $\Z$ proves ptyxhood of the whole $H_k$ for
+each fixed $k$. If $A$ has recursive index $e$, matching each symbol
+to itself and supplying its computation gives a compatible lift of
+every $C_{e,k}$ branch segment into $V_{e,k}(A)$.
+
+\section{Uniform bounds for comprehension depth}
+For fixed $n$ we need one proof with a free $e$, even though proofs
+in the fragment have unbounded logical depth. Let $U_{n,e}$ first
+choose a numerically certified $S_n+G(\bar e)$ proof of pathlessness
+of a timed recursive tree, and then follow that tree.
+Use primitive recursive verification (with computation certificates
+as necessary); bad headers can be leaves. A timed tree can test an
+arbitrary finite descending sequence with accepting computations for
+its edges. Each $S_n+G(\bar e)$-provable primitive recursive well-order
+$L$ therefore supplies a subtree of rank at least $\ot L$ below a
+header. The root rank is at least $|S_n+G(\bar e)|$.
+
+\begin{lemma}\label{model}
+For fixed $n$, $\Z$ proves
+$\forall e\,(G(e)\to U_{n,e}\text{ has no path})$.
+\end{lemma}
+\begin{proof}
+Work with a seed real coding a proposed path, under $G(e)$.
+Construct a coded $\omega$-model of $S_n+G(\bar e)$ containing that
+seed. For clarity about the truth definition, arithmetic satisfaction
+with fixed real parameters is expressed by a satisfaction set along
+finite syntax. For each fixed extra set-quantifier depth, treat maximal
+set-quantified constituents of an arithmetic skeleton as predicates
+on number assignments. Their joint table for a given finite list of
+constituents and real parameters exists by comprehension from the
+preceding satisfaction formula and one more set quantifier. Evaluate
+the skeleton by arithmetic satisfaction relative to this table.
+This gives a uniform formula on codes at each fixed depth. Allow a
+fixed number of additional binders for a comprehension axiom with its
+parameters assigned, for set induction, and for the fixed $G(z)$.
+Use $z$ assigned $e$ to avoid any variable bound on syntax.
+
+Form finite conditions of signed bounded-depth formulas at named
+rows and number assignments. Feasibility means simultaneous truth
+under some finite tuple of ambient reals extending the seed assignment.
+It is one formula by the preceding truth definition. Start with
+$G(e)$ positive. Fairly post every comprehension instance with its
+free parameters assigned to rows and numbers, decide every eligible
+formula instance, and provide witnesses at true existentials and
+false universals. A feasible condition permits each extension:
+choose a feasible sign or number, or reserve a fresh row for an
+ambient witness. The posted comprehension instances with specified
+parameters are true under every ambient assignment. Arithmetic
+recursion using the set of feasible conditions yields the sequence
+of numerical choices. Membership decisions determine the rows.
+Induction on syntax verifies the posted signs against truth in the
+resulting coded structure, using the witness and all-instance tasks.
+Standard arithmetic and set induction hold there. A satisfaction set
+for the entire resulting coded structure exists by arithmetic truth
+relative to its real code, also for formulas deeper than the fragment's
+axioms. Ordinary soundness for its finite two-sorted proofs now applies
+to the header. The supplied path through the selected tree is
+arithmetical in the seed and belongs to the model by arithmetic
+comprehension. This contradicts the header's conclusion.
+\end{proof}
+
+To apply Lemma~\ref{guard}, fix a machine $c_n$ which decides
+$s\in U_{n,e}$ on arguments $e,s$. Its correctness is provable in
+arithmetic by the bounded proof and computation checks. A path in
+$H(c_n,e,\cdot)$ projects to a path in $U_{n,e}$. Conversely each
+finite node of $U_{n,e}$ lifts, compatibly with its prefixes, by
+appending the accepting computations. Thus Lemma~\ref{model} gives
+the pathlessness proof in the fixed library required by
+Lemma~\ref{guard}, with the same rank lower bound. Only this proof
+uses $c_n$; the library test permits arbitrary machines.
+Use the identity match at any presented dilator $A$. The position of the lifted root
+in its Kleene--Brouwer order bounds its tree rank, and the root itself
+adds a point. This proves the first strict inequality in
+Theorem~\ref{main}. For the second take the proof of ptyxhood of $H_k$.
+It uses finitely many comprehension matrices, hence belongs to some
+$S_m$. With $G(e)$ this theory proves well-ordering of $H_k(A)+1$.
+Recursive output orders can be replaced by the usual timed descent
+trees if a primitive recursive presentation is desired. Both level
+selections are effective. For the first, construct the fixed-depth
+proof or search the recursive proof system for the displayed sentence
+and compile it with the free parameter. For the second, find the
+ptyxhood proof and inspect its finitely many axioms. Neither procedure
+computes a least level.
+
+Every proof in $\Z+\Dil(A)$ belongs to some $S_n+\Dil(A)$.
+Thus the first strict inequality gives the lower bound for $\Q(A)$.
+In the other direction every finite initial sum of the $H_k(A)$ is
+provably well-ordered in $\Z+\Dil(A)$, giving the upper bound. Each
+$H_k$ also occurs arbitrarily late in the padded sum for $\J_{\Z}$;
+choose occurrences in increasing order for the natural embedding.
+The evaluation of $\J_{\Z}$ on recursive inputs is Theorem 1.1 of
+\cite{eval}, using the implication preptyx of \cite{ap}.
+
+\begin{corollary}
+There is an effective strictly increasing sequence of levels $k_i$ and
+comprehension depths $n_i$ such that, simultaneously on every recursive
+dilator $A$ in Theorem~\ref{main},
+\[
+ \ot H_{k_i}(A)< |S_{n_i}+\Dil(A)|<\ot H_{k_{i+1}}(A).
+\]
+The embeddings $H_{k_i}\to H_{k_{i+1}}$ send terms to themselves.
+\end{corollary}
+\begin{proof}
+Increasing $k$ retains every earlier table test with its old address.
+Thus a record active at the larger level is active at the smaller one.
+The counter-label requirements are imposed on fewer records at the
+larger level. Every old labeled word remains valid, with the same
+matches, computation witnesses and comparison. This is a natural
+inclusion. Starting with $k_0$, choose $n_i$ by the upper bound,
+increasing it past earlier values if necessary, and then choose
+$k_{i+1}>k_i$ by the lower bound and inclusion. In particular the
+assertion at the empty dilator interleaves single recursive orders
+and the ordinary fragment ordinals without any extra axiom.
+\end{proof}
+
+\section{Comparisons between different arities}
+Let $R_0$ have one nullary trace symbol and $R_1$ one unary symbol
+(the constant singleton and the identity dilator). Both $R_i(1)$
+are singletons, say with elements $a_i$. Form the two amalgams
+$W^+=R_0+R_1$ and $W^-=R_1+R_0$, with their respective summand
+inclusions $u_i^\pm$. In $W^+(1)$ the image of $a_0$ precedes that of
+$a_1$; in $W^-(1)$ the comparison reverses.
+
+\begin{lemma}\label{invisible}
+For any $x_i\in\Q(R_i)$ the comparison between the two images of
+$x_i$ in $\Q(W^+)$ is the same as in $\Q(W^-)$.
+\end{lemma}
+\begin{proof}
+Different outer indices decide comparison numerically. Within one
+block the two strings retain their lengths and numerical data under
+either pair of inclusions. At a common digit with equal numerical
+data, both must match the same arity or both must be dummy. A real
+match at that same digit on both sides is impossible, since the two
+source traces have disjoint arities. Thus a first difference or a
+proper extension decides the same way in either amalgam. This also
+covers equality when the common string contains only dummies.
+\end{proof}
+Naturality of an embedding from evaluation at $1$ would give the
+opposite conclusion for the images of $a_i$. Evaluation at $1$ is
+a certified summand of $\J_{\Z}$. This completes Theorem~\ref{main}.
+
+\begin{corollary}\label{onearity}
+Even on the subcategory of dilators whose trace symbols all have
+arity two, evaluation $D\mapsto D(2)$ has no natural embedding
+into $\Q$.
+\end{corollary}
+\begin{proof}
+Let $K(X)$ and $L(X)$ both have the strictly increasing pairs of $X$
+as elements. Give $K$ first-coordinate-first lexicographic order
+and $L$ last-coordinate-first lexicographic order. Both are
+dilators with a single binary trace symbol. In the four-element order
+compare $(0,3)$ and $(1,2)$. The first pair precedes the second in
+$K(4)$ and follows it in $L(4)$. Hence a table digit matching the
+binary symbol of $K$ cannot have the same numerical data as a digit
+matching that of $L$: the table must report this self-comparison
+before the match is admitted. The proof of Lemma~\ref{invisible}
+applies word for word with this difference in numerical data in place
+of the differing arities. But $K(2)$ and $L(2)$ are singletons, and
+their order reverses between the two sums $K+L$ and $L+K$.
+\end{proof}
+
+One might adjoin tuple constructors so that a comparison can inspect
+elements of different arities in a common $D(\omega)$. Let
+\[
+    E(D)=\sum_{d<\omega}D(\omega)^d,\qquad Q^+(D)=E(D)+\Q(D),
+\]
+with lexicographic finite powers including the empty power. The entire
+$E$ is a $\Z$-provable ptyx. Thus $Q^+$ still embeds into $\J_{\Z}$
+and still has every pointwise equality of Theorem~\ref{main}. Evaluation
+at $1$ embeds via the degree-one component.
+
+\begin{proposition}\label{powers}
+The certified ptyx $F(D)=\omega^{D(1)}$ has no natural embedding into
+$Q^+$. Here exponentiation uses finite nonincreasing words, in
+lexicographic order with a proper prefix smaller.
+\end{proposition}
+\begin{proof}
+Suppose $\eta$ is such an embedding. For each $i=0,1$ the one-letter
+word $(a_i)$ must map to the $\Q$ summand. Otherwise it maps into some
+degree $d$ of $E(R_i)$. Take $d+2$ ordinal-summed copies of $R_i$,
+with the distinguished copy last. Below its one-letter word take the
+decreasing word consisting of the $d+1$ lower symbols evaluated at
+$1$. By naturality and order preservation its image has degree at
+most $d$. Such a tuple uses at most $d$ trace symbols, because each
+entry of $D(\omega)$ is one symbol on numerical arguments. Choose a
+lower symbol used in the word and omitted by the tuple. Into the
+sum with one extra copy take the two embeddings that duplicate that
+symbol's position, sending it to either copy and agreeing elsewhere.
+Their actions on the word differ and their actions on the tuple agree.
+Naturality contradicts injectivity. This proves the claim for both
+one-letter words (including the case $d=0$).
+
+Now compare these words in $W^+$ and $W^-$. Their source comparison
+reverses, whereas their images in the $\Q$ summand have the same
+comparison by Lemma~\ref{invisible}. The certification of $F$ follows
+from well-ordering of finite Cantor sums over a well-order in $\Z$.
+\end{proof}
+
+The same argument with $K,L$ from Corollary~\ref{onearity} and
+$\omega^{D(2)}$ gives the finite-power obstruction entirely at arity
+two. Duplicating a symbol in a sum of copies preserves the internal
+order on its argument pairs. Thus the defect persists even when the
+input signature has only one arity and any finite number of joint
+evaluations is available.
+
+The results give three distinct natural embedding classes
+$\Q<Q^+<\J_{\Z}$ with identical ordinal values on every recursive
+dilator in the stated convention. The first strictness uses evaluation
+at $1$, the second Proposition~\ref{powers}. The uniform bounds in
+Theorem~\ref{main} compare entire comprehension fragments with single
+levels of an order defined without reference to proofs. Their lower
+bound still uses finite interrogation, and their upper bound uses
+realizability of relation tables. The terms contain indices for
+candidate input programs. Although no order of formula codes occurs
+in the filtration, these terms are more elaborate than native matrix
+expansions. A full combinatorial ptyx would also have to implement
+comparisons on joint supports, including the two amalgams above.
+
+\begin{thebibliography}{9}
+\bibitem{herbrand} S. Cook and P. Nguyen, \emph{Logical Foundations of
+Proof Complexity}, Cambridge University Press, 2010,
+\href{https://www.karlin.mff.cuni.cz/~krajicek/cook-nguyen.pdf}{chapter II}.
+\bibitem{ap} J.~P. Aguilera and F. Pakhomov,
+\emph{The spectrum of $\Pi^1_3$-soundness},
+\href{https://doi.org/10.1098/rsta.2022.0013}{Phil. Trans. R. Soc. A 381 (2023)}.
+\bibitem{jeon} H. Jeon, \emph{Proof theory for higher pointclasses},
+\href{https://doi.org/10.7298/yzf2-a604}{Cornell dissertation, 2026}.
+\bibitem{matrix} \emph{A finite-tree order for $\mathsf Z_2$ and a
+relative consistency proof}, companion source \texttt{finite-tree-order-z2.tex},
+lemma \texttt{lem:rounds} and theorem \texttt{thm:counterrank}.
+\bibitem{relations} \emph{Relation tables in place of formula cutoffs
+for second-order arithmetic}, companion manuscript.
+\bibitem{eval} \emph{Evaluating the proof-theoretic ptyx on a matrix
+order}, companion manuscript, Theorem 1.1.
+\end{thebibliography}
+\end{document}

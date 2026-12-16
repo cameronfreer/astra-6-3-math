@@ -1,0 +1,928 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\NN}{\mathbb N}
+\title{Bounded native matrix histories from numerical totality proofs}
+\author{}\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+A proof in full second-order arithmetic of the set minimum principle
+for a bounded arithmetic relation determines a single two-column
+Bashicu seed. Every finite descending chain of length $t$ for the
+relation gives $t$ changed elementary expansions from that seed.
+For chains under an increasing primitive recursive control, a second
+primitive recursive function bounds the expansion index at each
+position. We verify this theorem in Lean using Goucher's typed proof
+compiler at revision \texttt{fd800ec}. The construction of the finite
+history requires no well-foundedness assumption on matrix expansion.
+For any bounded $A(w,n)$, a proof of $\forall n\,\exists w\,A(w,n)$
+gives a height and an input shift for a deterministic greedy matrix
+run. One primitive recursive index rule works for all formulas and
+proofs. A primitive recursive function of the input and the length
+of this run returns the least witness. We verify the reduction also
+for nonstandard models of the source theory. The converse for total
+functions uses fixed-height provable totality. Its fragment consequence
+is a matrix clock eventually dominating all provably total functions
+at any specified finite comprehension depth.
+\end{abstract}
+\maketitle
+
+\section{Statement and dependencies}
+Use a deterministic counter machine, a fixed standard program index $e$,
+and the usual first-halt totality sentence. Let $B(s)=F_s(s+2)$ where
+$F_0(x)=x+1$ and $F_{i+1}(x)=F_i^{\,x+1}(x+1)$. This numerical control
+is provably total in $\mathsf{PA}$ and eventually exceeds every fixed
+primitive recursive function. At a fixed height $h$, start with the
+two-column BM4 seed $(0^h,1^h)$, with the entries in each column
+read from row zero upwards. A digit $v$ at position $j$ takes a changed expansion
+of index $v\le B(n+j)$. Put $L_h^*(n)$ for the first empty layer of
+this tree and $Q_h^*(n)$ for its number of nonroot nodes. The root
+has depth zero. These are definitions on finite numerical arrays.
+
+\begin{theorem}\label{main}
+For a fixed $\Z$ proof of totality of $e$, there exist a fixed seed height
+$h$ and a primitive recursive $p$ such that, if $e$ on $n$ is live at
+time $t$, there is a history of $t$ changed elementary expansions from
+that seed with index $v_j\le p(n+j)$ for every $j<t$. Consequently,
+for either $C^*=L^*,Q^*$,
+\[
+ \PT(\Z)=\{\,n\mapsto f(n,C_h^*(n+c)):
+                  f\in\PR,\ h,c\in\NN\,\}.
+\]
+The same equality holds for the corresponding free-start diagram
+clocks of~\cite{clocks}. Here $\PT$ uses equality of standard numerical
+functions and the existence of a provably total index.
+\end{theorem}
+
+We use the Hilbert proof system, extensionality elimination for
+arithmetic minimum conclusions, typed command constructors, and
+local allocation, fuel and token invariants of~\cite{bm}. For the
+inclusion into $\PT(\Z)$ we use the fixed-height diagram theorem
+of~\cite{rows} and the bounded native-to-diagram comparison of~\cite{clocks}.
+For the other inclusion we construct finite histories. The minimum
+over all compatible executions in \texttt{rankFromEntry} plays no
+role. The argument below modifies data selections in the evaluator;
+the theorem is not a statement that the revision's particular uses
+of \texttt{Classical.choice} compute bounded witnesses. We specify
+the modifications wherever witnesses are used to choose numerical
+matrix operations.
+
+\section{A bounded comparison for witness search}
+Let $A(w,n)$ be a bounded formula of the number language with two
+free variables. We write $\operatorname{Tot}(A)$ for the sentence
+$\forall n\,\exists w\,A(w,n)$ and $\pi(n,i)=(n+i)^2+n$.
+Define a bounded comparison $\rho_A(y,x)$ by
+\[
+ \exists n,i\le x\,\bigl[
+ x=\pi(n,i)\ \wedge\ y=\pi(n,i+1)\
+ \wedge\ \forall w\le i\,\neg A(w,n)\bigr].
+\]
+The pairing polynomial is injective in each model of $\Z$
+(\texttt{DiagramPairing.injective} in~\cite{bm}). Over the
+ordinary natural numbers each component is at most the code.
+
+\begin{lemma}\label{tr}
+From a Hilbert derivation in $\Z$ of $\operatorname{Tot}(A)$ one
+obtains a Hilbert derivation in the same theory of the set minimum
+principle for $\rho_A$. If $A(w,n)$ fails for every $w<t$, there is
+a chain of $t$ edges with nodes $x_j=\pi(n,j)$ for $0\le j\le t$.
+\end{lemma}
+\begin{proof}
+Work in an arbitrary two-sorted Henkin model of $\Z$. Suppose an
+inhabited represented set $X$ has no $\rho_A$-minimal element.
+Every member then has a predecessor in $X$, so any chosen member
+has the form $\pi(n,i)$. By injectivity, for every $s$ such that
+$\pi(n,s)\in X$ we have $\pi(n,s+1)\in X$ and
+$\forall w\le s\,\neg A(w,n)$. Apply the model's own induction to
+the formula $\pi(n,i+j)\in X$, with $X,n,i$ as parameters. It
+holds at every internal $j$. Choose a witness $w$ for the fixed
+input $n$. At $j=w$ we have $\pi(n,i+w)\in X$ and $w\le i+w$,
+contradicting the failed-trial condition. This proof works for
+nonstandard $i$ and $w$. Native Hilbert soundness for the totality
+proof and two-sorted first-order completeness give the stated
+derivation. In the standard model the displayed nodes satisfy the
+comparison directly and $x_j\le(n+j)^2+(n+j)$.
+\end{proof}
+
+For the machine application use a bounded verifier $A_e(w,n)$ for
+a complete first-halting certificate, with halting time at most $w$
+and a primitive recursive output readout. For example, a certificate
+can package the time and the two parameters of a G\"odel $\beta$-table.
+The checks concern the initial state, consecutive instructions,
+nonhalting before the final entry, and halting there. Each component,
+table remainder, and quotient witness has a numerical bound given
+by the certificate and the displayed modulus. A computation live
+at $t$ therefore has no valid certificate $w<t$. The Lean result
+accepts a literal $\operatorname{Tot}(A)$ proof for any bounded $A$.
+Identifying a separately specified machine numbering and proof
+convention with such a verifier is an additional coding claim.
+
+The language has no primitive order predicate; write $x\le y$ as
+$\exists k\,(x+k=y)$. In the bounded formula above choose the usual
+guarded spelling of bounded quantifiers. Whenever an existential is
+true and a witness is needed, or a universal is false and a
+counterexample is needed, the outer bound supplies a search limit.
+For the auxiliary order predicate $k\le y$ suffices. This applies to
+each subformula, with its current free numerical arguments. Bounded
+truth for a \emph{fixed} such formula is primitive recursive.
+
+\section{Finite-depth inspection before a call}
+The descriptor commands of~\cite{bm} have eight constructors. To
+inspect a command, one can examine its current instruction and follow
+any of its \emph{syntactic} children. At an allocation, choose the
+continuation or an initializer body at a formal argument. At a batch
+one may select any initializer including its index. At a fresh
+declaration one supplies a formal set to the continuation. At a reply
+instruction supply an admissible numerical reply; at a pack follow
+its continuation. Call and unpack are leaves of this inspection.
+An inspection does not follow a call to a heap record. Each descent
+through a constructor reduces the local grade. Thus this inspection
+has bounded depth even when actual machine executions are very long.
+
+Use the full model and its singleton supply $s_i=\{i\}$ with $s_0$
+external. Define a semantic size on set arguments by
+$\nu(s_i)=i$ and $\nu(Y)=0$ for all other $Y$. A number has its usual
+size. Unit and proof parameters have size zero. These exhaust the
+possible call parameters: membership tokens and private markers have
+empty parameter types, an equality token takes a proof of disequality,
+and a universal takes an element of its indicated sort. The size on
+arbitrary real arguments is used only in existence proofs.
+
+A recipe is a comprehension formula together with its parameter
+assignment. Its family is the typed body as a function of the new
+numerical argument. For a family $D$ occurring at a fresh instruction
+let $\mu(D)$ be the least possible maximum size of the \emph{set}
+parameters of a recipe for $D$ (empty maximum zero). The source
+provenance invariant guarantees existence. The condition $\mu(D)\le L$
+means that some recipe has all its set parameters of size at most $L$.
+Any such recipe suffices. Its numerical parameters need no bound: the
+evaluator installs the recipe in the directory, and reads the two
+operands on unpack from the actual stored token. It uses the recipe's
+family equation to justify that read. There is no instruction that
+executes the chosen recipe on its numerical parameters.
+
+Fix an increasing, inflationary primitive recursive $P$. Say that
+a command has bound $u$ if for every $x$ every syntactic inspection
+with supplied parameters of size at most $x$ has observations at most
+$P(\max(u,x))$. Observations include sizes of outgoing call parameters,
+numbers at pack, unpack and next, sizes of explicit set names at
+external requests, batch widths, local and saved grades, and $\mu(D)$
+at a fresh declaration. A batch index is bounded by the observed
+width; it is allowed to range through the \emph{whole} batch even
+when $x$ is small. Types and proof objects need no numerical code
+length bound. Enlarging $u$ or $P$ preserves the property.
+
+\begin{lemma}\label{root}
+From a proof as in Lemma~\ref{tr} one can select a closed linked
+command for the comparison, of fixed cap and grade, with a bound
+$u_0$ for some such $P$.
+\end{lemma}
+\begin{proof}
+Use \texttt{PeirceSetEquality.prepareRestricted} on the minimum
+proof. Fix the resulting finite safe derivation. At each theory leaf
+select its exhibited constructor from the \texttt{theory} declaration
+in \texttt{IntrinsicZ2Compiler}. An arbitrary inhabitant of the
+producer type would not suffice. We verify the following stronger
+bound before linking. For each fixed subderivation its open producer,
+in an assignment of maximum size $z$, has inspection observations
+bounded by a fixed primitive recursive function of $\max(z,x,d,V,1)$,
+where $d,V$ are its supplied grade and cap. Captured variable indices
+only select records and the inspections stop at a call.
+
+\smallskip
+\noindent\emph{Logical inferences.}
+In \texttt{IntrinsicSevenCompiler.mp} the callbacks pass saved references
+and enter the argument or the function producer at the original
+assignment. The additional calls carry unit. A generalization pushes
+its supplied argument into the assignment, of new size at most
+$\max(z,x)$. A substitution evaluates the finitely many specified
+source terms; number terms use $0,S,+,\cdot$, and a set term selects
+a variable. Thus the new bound on assignments is primitive recursive
+in $z$, with the substitution fixed. A strengthening may use the
+two defaults chosen by the imported compiler, one per sort. A single
+constant $K$ bounds both: the number has a fixed value, and the set
+can equal at most one singleton. Strengthening thus replaces $x$ by
+$x+K$ in the premise polynomial. These rules give the claimed
+bound by composition and maxima using the induction hypotheses.
+The hypothesis and reference adapters do not change call parameters.
+
+\smallskip
+\noindent\emph{Logical leaves.}
+The propositional templates in \texttt{IntrinsicQuantifiedProof.emitChecked}
+contain only the fixed command tree, references and unit applications.
+In \texttt{IntrinsicLogical}, universal specialization and existential
+introduction supply the evaluated source term. Quantifier distribution,
+vacuous quantification and existential elimination use unit or the
+formal argument of the selected handler. Reflexivity and equality
+substitution issue only unit or a proof parameter, apart from arguments
+already supplied to a handler. Testing equality of two set parameters
+selects one of two fixed branches and creates no numerical witness.
+The \texttt{lower} operation in \texttt{IntrinsicSevenLeaves} replaces
+reference indices and forwards the same call or formal parameter.
+These constructors give the bound even when the instantiated
+propositions contain arbitrary set quantifiers.
+
+\smallskip
+\noindent\emph{Arithmetic leaves and comparison evidence.}
+Use \texttt{signedRegular} in \texttt{IntrinsicArithmeticLeaves},
+selecting bounded witnesses in their false-universal clause. The atom
+and falsum cases issue only proof parameters or unit. The procedure
+and negation cases choose between signed programs for proper parts,
+using unit at their procedure calls. A positive universal receives
+the supplied formal argument. A negative universal issues its chosen
+counterexample. For the guarded comparison of Lemma~\ref{tr}, every
+universal type in the translation arises from an actual universal
+or the negated predicate under an actual existential. False universals
+therefore have the witness bounds given after that lemma, including
+the auxiliary order tests. The additional procedure nodes in the
+translations of Booleans and existentials introduce no universal types.
+Induction on the fixed formula builds a primitive recursive bound:
+in the counterexample case compose the smaller-formula bound with
+the bounded search limit, and in the positive case adjoin $x$ to
+the bound on assignments. This constructs an emitter meeting
+\texttt{IntrinsicSevenChallenger.Comparison.emit} for true edges.
+Of the seven Peano sentences only predecessor needs a numerical
+existential witness, and $n-1$ suffices when $n>0$; their universal
+closures are true on all assignments. The others have quantifier-free
+matrices. The same signed construction gives the arithmetic leaves.
+All the local grades in these programs are bounded in terms of the
+fixed formula rank and the supplied grade.
+
+\smallskip
+\noindent\emph{Induction and comprehension.}
+\texttt{IntrinsicSevenInduction.emit} creates precisely the $n$
+initializers of \texttt{plan} when its formal numeral is $n$.
+Induction in the displayed recursion for \texttt{plan} shows that
+each saved handler is a \texttt{forward} at an index $i<n$ and that
+delivery ultimately uses the given base. Its only number specialization
+is such an $i$; its saved grades are one, independently of $n$.
+Quantifier closures pass their formal parameters. For comprehension
+the source of the fresh family is the literal body with the present
+assignment $\eta$, as witnessed by
+\texttt{IntrinsicStoredSource.recipe} and \texttt{sourced}. Therefore
+$\mu(D)\le\max\{\nu(Y):Y\text{ in }\eta\}$. The remainder of
+\texttt{IntrinsicComprehensionLeaf.schema} takes the supplied new name,
+accepts the formal numeral, and uses that numeral at pack and unpack.
+It evaluates no truth predicate for the comprehension body. Repeated
+generalization for the fixed list of parameters uses the bound for
+generalization above.
+
+\smallskip
+\noindent\emph{Linking.}
+In \texttt{IntrinsicSevenChallenger.link} the consumer specializes to
+$s_0$. Its first and next replies are formal arguments in an inspection.
+It passes the chosen numerals to the witness and minimality handlers;
+\texttt{comparisonBranch} calls the comparison emitter just analyzed.
+All other consumer calls pass unit or forward a supplied numeral.
+The opposite branch runs the proof producer in the empty assignment.
+The cap and initial grade are fixed by this producer and the chosen
+comparison emitter. Taking a monotone primitive recursive majorant
+of these finitely many bounds proves the lemma.
+\end{proof}
+
+\smallskip
+\noindent\emph{Size of this majorant.}
+For a fixed derivation the inspection majorant may be taken polynomial.
+Each numerical term in a substitution or specialization is a fixed
+polynomial. In a guarded universal, every falsifying argument satisfies
+the guard, hence is bounded by its bounding term; in the translation
+of a guarded existential, every falsifier of the inner universal is
+a guarded witness. The auxiliary equation $z+k=t$ forces $k\le t$.
+These bounds apply even when the signed procedure selects an arbitrary
+falsifier. The predecessor witness, when required, is unique.
+The number of tests made in locating such an argument is irrelevant
+to its value. The only variable-width syntactic family, the induction
+batch, sends a number below its supplied width. All other operations
+in the inspection proof take maxima or compose a fixed finite number
+of these bounds. The polynomial can depend on the normalized
+derivation; selecting such a derivation precedes the estimate.
+
+\begin{theorem}\label{guarded-root}
+Let $A(y,x)$ be built from numerical equality and order by Boolean
+connectives and number quantifiers bounded by terms in $0,S,+,\cdot$.
+Expand $t\leq u$ as $\exists k\,(t+k=u)$ and use the usual implication
+and conjunction guards. Given any Hilbert $\Z$-proof of the minimum
+principle for $A$, and any external reply relation $R$ with
+$R(y,x)\Rightarrow A(y,x)$ in the standard model, one can select a
+proof producer $p$ and a natural-coefficient polynomial $q$ as follows.
+Let $d$ be the initial grade of the command linking $p$ to the
+arithmetic comparison for $R$. Inspection with formal arguments
+bounded by $z$ has observations bounded by $q(\max(d,z))$, and this
+number also bounds $d$.
+\end{theorem}
+\begin{proof}
+Apply the imported extensionality elimination to the given proof.
+In the resulting derivation choose each theory producer together with
+its inspection bound. Modus ponens adds the premise polynomials.
+Generalization leaves the polynomial unchanged. For a simultaneous
+substitution, add to the input the polynomials of all substituted
+terms and apply the premise polynomial at that sum. The strengthening
+estimate above completes the induction. This gives a polynomial $a$
+for the closed producer.
+
+For the comparison, assign the guard $v\leq t$ its literal formula,
+including the additional quantified variable $k$. If a refutation
+of the universal inside this order test selects $k$, then $v+k=t$
+and $k\leq t$. In a false guarded universal every falsifier satisfies
+the guard. In a true guarded existential every witness satisfies it.
+At an incoming argument the compiler must also inspect the branch for
+every permissible $v$, including those outside the guard. For an
+assignment and formal inputs bounded by $z$, put
+$m=z+\widehat t(z)$, where $\widehat t$ replaces each variable by $z$.
+Both sources of arguments are bounded by $m$. If $b$ bounds the
+body, $m+b(m)$ bounds the entire quantifier. Boolean constructors
+require only addition of the subformula bounds. Induction gives a
+polynomial $b_A$ computed from $A$. Inspection of the link now gives
+$q(z)=z+a(z)+b_A(z)$.
+\end{proof}
+The Lean declaration \texttt{BM4GuardedBounds.guardedRoot} proves
+Theorem~\ref{guarded-root} with the imported \texttt{link} operation.
+The proof applies to arbitrary uses of comprehension and extensionality
+in the input derivation. It assumes an actual proof of the minimum
+principle. The conversion from machine totality to that input is the
+separate trace construction in Lemma~\ref{tr}.
+
+\section{Reentry and predicate unpacking}
+If a command has bound $u$, its continuation after supplying $p$
+has bound $\max(u,\nu(p))$. A continuation without a new parameter
+retains $u$. This follows by prefixing any inspection of the child by
+the indicated constructor choice. Record bodies inherit the analogous
+property for every future parameter. More precisely, call a record
+bounded at $u$ when its grade is at most $P(u)$, all its captured
+records are bounded at $u$, and its body at $p$ has command bound
+$\max(u,\nu(p))$. The definition recurses on the finite record of
+children. It estimates future bodies without evaluating them at
+unbounded inputs.
+
+\begin{lemma}\label{rename}
+Let $\sigma$ permute the singleton names at indices at most $m$ and
+fix all other sets. A renamed command or record bounded at $u$ is
+bounded at $\max(u,m)$ for the same $P$.
+\end{lemma}
+\begin{proof}
+Both $\sigma$ and its inverse send a set of size $v$ to one of size
+at most $\max(v,m)$. Numbers stay fixed. In the source operation
+\texttt{Renaming.code}, a new call sends its parameter forwards;
+at an allocated body its incoming parameter is first sent backwards.
+The same inverse is used for each batch body and the fresh-set
+continuation. Thus an inspection of the new syntax with parameters
+bounded by $x$ traces an old inspection bounded by $\max(x,m)$.
+Widths and grades are unchanged. Rename a minimizing recipe for
+a fresh family by applying $\sigma$ to its assignment.
+\texttt{Recipe.family\_rename} gives the required family equation,
+so $\mu(\sigma D)\le\max(m,\mu(D))$. Inflationarity of $P$ absorbs
+$m$. For records, \texttt{Value.rename} conjugates the stored body
+and renames every child. Apply the command argument and induction
+on those children. The move in physical column numbers affects
+placement but does not enter the command bound.
+\end{proof}
+In an actual unpack, $\sigma$ swaps the two address intervals starting
+at $a+1$ and $a+1+\ell$, each of length $\ell$, for pivot column $a$
+and block length $\ell$. Thus one may use $m=a+2\ell+1$. This argument
+covers arbitrary compositions of unpackings. Reinstantiating a renamed
+stored universal at a later time uses the inverse permutation on the
+\emph{new} argument; renaming only its captured list would miss this case.
+
+\section{Finding a binder by finite descent}
+Work with rectangular arrays padded by zero rows as necessary. The
+active column has zero-based index $c$. Given a row-$r$ ancestor
+$b$ of $c$, the exposure procedure trims the suffix after $c$ by
+index-zero expansions. It finds the highest row $H$ with a parent
+of $c$, and its direct parent $a$. If $(H,a)=(r,b)$ it can invoke
+the desired binder. Otherwise it prepares another exposure by
+expanding the trimmed prefix with index two and choosing the first
+column of the first positive copy as the new active column.
+\begin{lemma}\label{route}
+Let $h,W$ be the initial height and width, and let $s$ be the terminal
+expansion index. The procedure reaches its binder after fewer than
+$(c+1)^h$ preparations. Its full expansion list has positive length
+at most $E=(c+1)^h(\max(W,3c)+1)$ and all its indices are at most
+$K=\max(2,s)$. If the initial width, height and entries are at most
+$m$, those of every intermediate array are at most $(K+2)^E m$.
+\end{lemma}
+\begin{proof}
+The first column of positive copy one is again at position $c$:
+the copied block is $[a,c)$ of length $c-a$. Columns before $c$
+retain their entries. Write $v_k$ for the old active entry in row $k$.
+The new active column has entries
+\[
+                 v'_k=\begin{cases}
+                   v_k,&k<H,\\
+                   A[a,k],&k\ge H.
+                 \end{cases}
+\]
+Indeed the first position of the block is ascending at every lower
+row. There $a$ is a lower-row ancestor of $c$ and the copied increment
+is $v_k-A[a,k]$. At row $H$ the parent entry is strictly smaller.
+Padding by zero restores exactly the values deleted by trimming.
+For each row $k<h$, let $d_k$ count the columns $j<c$ with
+$A[j,k]<v_k$. A preparation preserves $d_k$ for $k<H$ and strictly
+decreases $d_H$. Indeed, the old parent $a$ was counted in $d_H$,
+and is now equal to the active entry. Every column counted after the
+step was counted before it. Thus the integer with digits
+$d_0,\ldots,d_{h-1}$ in base $c+1$, most significant digit first,
+decreases. Each digit is at most $c$, so the initial rank is
+strictly below $(c+1)^h$. The
+requested edge survives each miss: at a higher pivot the incoming
+lower-row edge survives to copy one; at the same row the requested
+older ancestor of the direct parent is inherited as a saved edge.
+These are the two cases of \texttt{IntrinsicExpose.existsEntry},
+using \texttt{operandAtEntry} and \texttt{savedBinder}. Thus failure to
+reach the requested pivot before exhausting the finite set is impossible.
+
+This gives a bounded loop on arrays, including zero expansions to
+delete the suffix. The last expansion is of index grade plus two
+for an ordinary invocation, grade plus padding plus two for the
+reserved call, or grade plus three for the token-opening construction.
+In the latter two cases the final designated active position may
+differ from $c$; only the preliminary iterations keep it fixed.
+Native expansion, prefix restriction, parent scans, and the final
+selection of a copy position are primitive recursive. After a
+preparation the width is at most $3c$. Each search iteration uses
+at most $\max(W,3c)$ suffix deletions and one positive expansion,
+including the last iteration. This gives $E$.
+An expansion of index $i$ increases a common bound on width, height
+and entries by a factor of at most $i+2$. For entries, a copied entry
+is increased by at most $i$ times an old entry. The width bound follows
+by counting copies and the height cannot increase. Iteration gives
+the stated estimate at every prefix.
+\end{proof}
+At the final pivot use \texttt{enter} in \texttt{IntrinsicGeometry}
+or the appropriate \texttt{atPivot} declaration in
+\texttt{IntrinsicCallReserve} or \texttt{IntrinsicUnpackGeometry}. At each
+preceding preparation compose with the prefix and edge transports
+in the prepare case of the corresponding \texttt{fromRoute} proof.
+This selects the concrete data with the call, reserve or open
+postconditions. Mere selection of an arbitrary inhabitant of their
+existence types would not identify the elementary history.
+
+\section{The resource estimate for a linked execution}
+We give the preservation argument for the selections used here.
+Use the same descriptor instructions and proof of funded placement as
+in~\cite{bm}, with the explicit routes of Lemma~\ref{route}. On a fresh
+instruction request the floor $P(u)$. Inspection at argument bound zero
+gives a recipe for $D$ whose set parameters have size at most $P(u)$.
+Suppose a parameter equals $s_{j+1}$ and the reserve supplies binder
+$i$. Then $j+1\le P(u)\le i$, so $j<i$, as required by
+\texttt{Earlier}. The reserve also supplies vacancy. Thus the
+evaluator fixes the floor before choosing a recipe. The Lean theorems
+\texttt{sourceAtBound} and \texttt{freshStep} verify this choice
+for the typed instruction and its linked successor.
+
+\begin{lemma}\label{macro}
+Fix the initial command and $P$ of Lemma~\ref{root}. Suppose the
+current command and all live records are bounded at $u$, and the
+codes of the current matrix, active position, directory limit, fuel
+and next address are bounded by $u$. Given an authorized reply of
+size $\le z$ if requested, the next command, records and numerical
+state have a common bound $G(\max(u,z))$ for a fixed increasing
+primitive recursive $G$. The step yields at least one changed
+elementary expansion. The number of elementary expansions and every
+one of their indices are bounded by the same $G$ after enlargement.
+\end{lemma}
+\begin{proof}
+We use the internal dispatcher and the reply rules in
+\texttt{IntrinsicLinkedExecution}. All register and
+matrix bounds concern the displayed numerical data. A set domain,
+a semantic callback, and a directory as an extensional function
+are not encoded in the numerical bound.
+
+\smallskip
+\noindent\emph{Call.} The head parameter has size $\le P(u)$. Select
+the referenced record. Its saved grade is $\le P(u)$ and its column
+is before the active column by placement. Apply Lemma~\ref{route}
+with that grade. The new command is the record's body at this
+parameter. Its bound is at most $\max(u,P(u))$. The new environment
+consists of old argument records and the selected record's children.
+Both already satisfy the record invariant.
+
+\smallskip
+\noindent\emph{Allocation, pack, fresh and external reply.}
+The one-slot fork uses a fuel-chain endpoint before the active column.
+For a fork of width $w$ and floor $f$, the code of
+\texttt{IntrinsicFuelAllocation.fork} uses
+$\mathrm{offset}=\max(\mathrm{limit},f)$ and calls the route with
+grade $w$ and padding $\mathrm{offset}+w$. Here $w=1$.
+The requested floor is zero except at fresh, where it is $P(u)$.
+The numerical outputs of this fork are bounded by a primitive
+recursive function of $u,P(u)$ by Lemma~\ref{route}. Ordinary
+installation takes one index-zero expansion and saves the specified
+body and exactly the selected captures. The possible future body
+bounds follow by prefixing the allocation to an inspection. For
+pack, the stored membership token has no possible call parameter;
+its children are the old marker and payload. The fresh marker also
+has empty parameter type. Its public name is $s_{i+1}$ at the new
+binder $i$, which is below the fork's matrix width. Feed this value
+to the fresh continuation and increase its bound by $i+1$.
+The directory records the chosen recipe. Its new limit is the
+maximum of its old limit and $i+1$. An external reply installs a
+receipt with no children or callable body, and enters the branch at
+the supplied numeral, of size at most $z$. Earlier records survive
+each installation; the numerical address increases by one.
+
+\smallskip
+\noindent\emph{Batch.} The head width is $w\le P(u)$. The fork just
+described takes floor zero and grade $w$. After reserving the space,
+\texttt{Batch.execute} performs $w$ index-zero installations. All
+initializer grades are bounded as observations of the original
+instruction. Each future body is an inspected child. Later initializers
+can capture earlier ones from this batch: induction on the number
+installed gives the same record bound for the captures. The continuation
+is the after-child of the original instruction. An empty batch still
+performs the fork. The new address is the old one plus $w$.
+
+\smallskip
+\noindent\emph{Unpack.} Read the two actual children of the token,
+using \texttt{IntrinsicStoredLookup}; the key and token are at
+physical columns bounded by the current width. Use the opened
+route of Lemma~\ref{route} with grade zero. The new environment
+contains the retained caller and a renamed copy of the payload.
+Lemma~\ref{rename} bounds the latter, including all its future bodies.
+The new command is the unit call \texttt{forward} in \texttt{IntrinsicUnpack}.
+The directory is copied with the same permutation and its new limit
+is the terminal last index plus block length. The family's invariance
+at the key follows from \texttt{fixedFamily}, which uses precisely the
+earlier-parameter property ensured when the recipe was installed.
+
+\smallskip
+In each case fuel is taken from a saved grade, the head grade, the
+remaining chain, or zero. No further matrix indices are chosen from
+proof witnesses. The \texttt{Chain} endpoint used by a fork, even if
+selected by existence, is a column of the current matrix. Parent
+positions, physical capture references and new binder positions
+are bounded by the corresponding widths. Logical addresses are kept
+on copies or supplied by the address counter. The register for the
+directory limit is updated at retain, install and copy as above.
+The numerical procedures in these cases are primitive recursive
+once the head sizes, grade, floor, width and positions have bounds.
+Take maxima over all such numerical inputs in their finite bounding
+boxes. Together with $P$ and $z$ this gives a uniform primitive
+recursive $G$. Calls and unpack have a changed final invocation.
+The other instructions have at least the changed fork invocation.
+\end{proof}
+
+For clarity, the receipt and typing assertions used in this lemma
+survive the changes of selectors. On call take the actual argument
+records and saved children. A fork preserves their values. On ordinary
+and batch installation the head is an ordinary type, and cannot be an
+external membership token; each captured child already has its old
+provenance. On pack the marker names a positive internal address,
+distinct from $s_0$. On fresh its type is a marker. On unpack the
+permutation fixes $s_0$, and the copied token information comes
+from an old child. On reply the only new external receipt has exactly
+the supplied numeral. These cases preserve the assertion that every
+external token in the entire hereditary environment names a previous
+reply, with empty initial environment. Sourcing of future requests
+passes to children, to stored bodies and through renaming by
+\texttt{SourcedWith.rename}. At fresh it requires just the family
+equation supplied by the selected recipe. The geometric assertions
+at each case use the same route postconditions and the same fork,
+installation and fuel-chain lemmas as in
+\texttt{IntrinsicFueledExecution.preserve}. Thus this argument uses
+the local invariants for the selected data; it does not identify a
+modified run with a \texttt{Run} generated by the pinned \texttt{fetch}.
+
+There is a sharper size estimate if the matrix is measured by its
+width and its largest coordinate. During all the preparations for
+one binder, the prefix strictly before $c$ is fixed. The successive
+active coordinates are drawn from the original prefix through $c$.
+Hence every trimmed input to a positive expansion in this exposure
+has width at most $c+1$ and maximum entry at most the original
+maximum $M$. For an expansion of index $v$ its output width is at
+most $(v+1)(c+1)$ and its maximum entry is at most $(v+1)M$.
+In particular these bounds do not compound over the preparations,
+since each surplus suffix is discarded before the next positive
+expansion. The last invocation has index at most the sum of the
+selected grade, padding and three. The binder positions, the two
+renamed intervals, the updated directory limit and the address counter
+in the cases above are therefore polynomially bounded in the incoming
+sizes and reply for each fixed proof, using the polynomial inspection
+bound. This estimate concerns physical coordinates, not the length
+of a binary encoding of a semantic callback or the complexity of
+selecting one.
+
+\begin{theorem}\label{finitehist}
+Let $\theta(y,x)$ be a bounded arithmetic formula with a $\Z$-proof
+of its set minimum principle. Let $R(y,x)$ imply $\theta(y,x)$ in
+the full model. There exist a height $h$, a number $u_0$ and a
+polynomial $b$ with natural coefficients with the following property.
+For every increasing control $z$, every $n,t$, and every sequence
+$x_0,\ldots,x_t$ satisfying
+\[
+          R(x_{j+1},x_j),\qquad x_j\le z(n+j)\quad(j<t),
+\]
+there is a list of exactly $t$ changed elementary expansions from
+$(0^h,1^h)$. Its digit at position $j$ is at most $p(n+j)$.
+Here $p$ is primitive recursive relative to $z$, by the recursion
+below with parameters $b,u_0$. The theorem holds for arbitrary $R$
+subject to the stated implication.
+\end{theorem}
+\begin{proof}
+Put $P(v)=v+b(v)$, $S(v)=(v+1)^v(3v+1)$,
+$K(v)=2(v+P(v))+6$ and $E(v)=S(v)+P(v)+1$. For $k,e,v\in\NN$
+write $A(v,k,e)=v+k+e+(k+2)^ev+1$. Set $U(0)=u_0$ and define
+\[
+ U(s+1)=\max\{U(s),A(U(s),K(U(s)),E(U(s))),2U(s)+1,z(s)\},
+ \qquad p(s)=\max\{u_0,K(U(s))\}.
+\]
+Take $u_0$ large enough for the initial state and seed expansion.
+At instruction $i$ the state fits $U(n+i)$ and every receipt names
+some $x_j$ with $j<i$. Answer a first request with $x_i$. A next
+request on $x_j$ uses the authorized edge from $x_{j+1}$. Thus the
+reply is at most $z(n+i)$. The estimates of Lemma~\ref{macro} give
+the same invariants for the successor. Each instruction contributes
+at least one changed expansion. At elementary position $\ell$
+of the resulting history, the instruction index is therefore at
+most $\ell$. Monotonicity gives the stated digit bound even after
+prefixing the initial seed expansion. Truncating gives exactly $t$
+digits. The Lean declaration \texttt{guardedSeedHistories} proves
+the assertion, including the order of the quantifiers.
+\end{proof}
+
+\begin{corollary}
+The same height works for every primitive recursive input control $z$,
+including nonmonotone ones, with a primitive recursive digit control.
+\end{corollary}
+\begin{proof}
+Replace $z(s)$ by $\max_{i\le s}z(i)$. Its primitive recursion uses
+one maximum at each successor. The file \texttt{BM4PrimitiveControls}
+derives the operations in $U$ and $p$ from zero, successor, product
+projections and pairing, composition and primitive recursion. The
+theorem \texttt{primitiveRecursiveSeedHistories} returns the resulting
+certificate for $p$ together with the controlled-history assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Theorem~\ref{finitehist} to the proof and the trial nodes of
+Lemma~\ref{tr}, with $z(s)=s^2+s$. The resulting $p$ works for
+every input and live time.
+
+Choose $c$ so $p(s)\le B(s+c)$ for all $s$. Every live time gives a
+path of that length in the controlled native tree. If the first halt
+is at time $r>0$, time $r-1$ is live, so either native clock plus
+one bounds $r$; the case $r=0$ is immediate. Primitive recursive
+bounded simulation recovers the output at the original index. This
+gives the forward function inclusion for either native clock. The
+explicit native-to-diagram compiler of~\cite{clocks} gives the same
+inclusion for either diagram clock (a path contributes its length
+many nonroot nodes). Conversely each fixed diagram clock has a
+$\Z$-provably total index by fixed-height well-foundedness. The
+bounded native search transfer in~\cite{clocks} computes both native
+clocks by bounded simulation from a higher diagram clock; hence each
+has a provably total index extensionally. Height zero has only terminal
+deletions and may also be handled directly. Primitive recursive
+postprocessing and a fixed input shift preserve provable totality.
+\end{proof}
+
+\subsection{One primitive recursive index rule for all witnesses}
+Put $J(v)=(v+1)^2$, $F(v)=J^{\,v}(v)$ and $z_0(v)=v^2+v$,
+where the superscript denotes iteration. In the recursion for $U$
+in Theorem~\ref{finitehist}, substitute $F$ for $P$, $z_0$ for $z$
+and $0$ for $u_0$. Denote the result by $V$ and put
+\[
+                 C(s)=2\bigl(V(s)+F(V(s))\bigr)+6 .
+\]
+From $(0^h,1^h)$ at time $m$, expand a nonempty matrix at index
+$C(m)$ and increase $m$ by one. Stop at width zero. Write $G_h(m)$
+for the number of steps when this run terminates. Generated BM4
+well-foundedness gives termination externally: every indicated
+expansion of a nonempty matrix changes it, since $C(m)\ge2$.
+
+\begin{theorem}\label{fixed-cutoff}
+For every bounded number formula $A(w,n)$ there is a binary primitive
+recursive $g_A$ with the following property. For each Hilbert derivation
+of $\forall n\,\exists w\,A(w,n)$ in $\Z$, there are $h,c\in\NN$
+such that for all $n$, whenever the run defining $G_h(n+c)$ ends
+after $t$ steps,
+\[
+               \min\{w:A(w,n)\}=g_A(n,t)\le t .
+\]
+If a primitive recursive readout $r(n,w)$ has the same value $f(n)$
+on every valid certificate, then $f(n)=r(n,g_A(n,G_h(n+c)))$.
+\end{theorem}
+\begin{proof}
+For each polynomial $p$ with natural coefficients there is a $k$
+such that $p(u)\le J^k(v)$ whenever $u\le v$ and $k\le v$.
+For an addition or multiplication use one more iteration than the
+larger of the bounds for its two arguments. Apply this to $u+b(u)$,
+where $b$ is the polynomial obtained from Lemma~\ref{tr} and
+Theorem~\ref{finitehist}. Choose $c\ge\max(k,u_0)$. Since $s\le V(s)$,
+induction in the displayed resource recursion gives $U(s)\le V(s+c)$
+and $p(s)\le C(s+c)$ for the digit control of Theorem~\ref{finitehist}.
+Thus $t+1$ failed trials would produce a controlled history of length
+$t+1$ from the seed.
+
+The deterministic run bounds the length of every such history. More
+generally start the competing history at a prefix of the run's
+current matrix, at an earlier or equal time. At equal matrices the
+smaller permitted index produces a prefix of the greedy child. A
+proper prefix is already a prefix of the zero child and hence of the
+greedy child, so advance the greedy run alone. Induction on its
+remaining duration gives the bound. Some $w\le t$ must therefore pass
+the bounded test. Evaluation of the fixed formula is primitive
+recursive by induction on its syntax. Scanning $0,\ldots,t$ returns
+the least such $w$, with a fixed default if all tests fail.
+\end{proof}
+
+This also gives the reverse inclusion for the family with control
+$C$, conditional on the fixed-height totality input used for
+Theorem~\ref{main}. Indeed $C(s)\le B(s+a)$ for some constant $a$.
+The search depth $L_h^*(m+a)$ bounds the run of $G_h(m)$. Iterating
+its primitive recursive transition with that budget computes $G_h(m)$.
+For each fixed $h$ this gives a provably total index extensionally.
+Together with a bounded first-halt verifier and its proof translation,
+Theorem~\ref{fixed-cutoff} then gives the one-call characterization
+of $\PT(\Z)$ with the same $G_h$ on both sides.
+
+\section{A strict hierarchy along native seed heights}
+For $C=L,Q$ write $\mathcal N_h^C$ for the functions
+$n\mapsto f(n,C_h^*(n+c))$ with $f$ primitive recursive and $c$ fixed.
+
+\begin{corollary}\label{separate}
+For every $H$ there is a $k>H$ such that each of $L_k^*$ and $Q_k^*$
+eventually strictly dominates every member of
+$\bigcup_{h\le H,\,C=L,Q}\mathcal N_h^C$.
+Each of $\mathcal N_k^L,\mathcal N_k^Q$ properly contains every
+one of those lower classes. In particular there is a cofinal
+subsequence of native heights with both properties at each step.
+\end{corollary}
+\begin{proof}
+For each of the finitely many lower clocks choose a provably total
+counter-machine index which computes it, by the converse in
+Theorem~\ref{main}. Let $M_H(n)$ be the maximum of $2n+2$ and all
+the outputs and running times of these machines on inputs at most
+$2n$. It has a provably total index: run the fixed list on that
+finite interval and count the steps. The function $D_H(n)=B(M_H(n))$
+also has a provably total index. Append a loop that takes at least
+$D_H(n)+2$ steps. Apply the history part of Theorem~\ref{main}
+to this single program. After a fixed shift $a$, both native
+clocks at the resulting height $k$ satisfy
+\[
+      L_k^*(n+a)>D_H(n),\qquad Q_k^*(n+a)>D_H(n).
+\]
+Indeed the machine is live for at least $D_H(n)+1$ steps, and a
+path of that length contributes that many nonroot nodes.
+
+Fix a lower clock $C_h^*$, shift $c$ and primitive recursive $f$.
+For large $m$ one has $m+c\le 2(m-a)$ and $m\le M_H(m-a)$.
+Put $s=M_H(m-a)$. The value $C_h^*(m+c)$ and the time to compute it
+are both at most $s$. Since $B(s)$ eventually exceeds the primitive
+recursive box maximum $\max_{i,j\le s} f(i,j)$, either higher clock
+at $m$ strictly exceeds $f(m,C_h^*(m+c))$ eventually.
+For inclusion in the higher function classes, use that clock at
+$m$ as the budget for simulating the chosen machine at $m+c$,
+then apply $f$. Bounded simulation is primitive recursive;
+the finitely many initial exceptions can be supplied as constants.
+Strictness follows since either higher clock belongs to its own
+class and eventually dominates every function of each lower class.
+If $k\le H$, this would give eventual strict domination of a
+clock by itself. Repetition gives the asserted subsequence.
+\end{proof}
+
+The two-column seeds and their expansion rule in this corollary
+are independent of the syntax of $\Z$. The proof obtains $k$ from
+a totality proof and gives no formula for the least such $k$.
+The proof here does not identify a correspondence between a native
+height and a specified comprehension fragment. The subsequent note
+\emph{Greedy lengths in the Bashicu matrix system} gives a direct
+separation for every pair $h,h+1$ with $h\ge1$, both for these
+native clocks and for a deterministic linear control.
+
+There is nevertheless a separation for each comprehension fragment of
+bounded depth. Write $S_d$ for arithmetic with the set induction axiom
+and comprehension whose defining formulas have set-quantifier nesting
+depth at most $d$, allowing arbitrary number quantifiers and free set
+parameters. Here $d$ counts nesting, including repeated quantifiers of
+the same kind.
+
+\begin{corollary}\label{fragments}
+For every standard $d$ there are a native height $k$ and a standard
+$b>d$ such that both $L_k^*$ and $Q_k^*$ eventually strictly dominate
+every $S_d$-provably total numerical function. Both have
+$S_b$-provably total indices. The height $k$ can be required to
+exceed any prescribed finite bound.
+\end{corollary}
+\begin{proof}
+Use the fixed-$d$ coded $\omega$-model lemma of~\cite{rows}.
+Inside $\Z$, take such a model of $S_d$ and its satisfaction set
+(both sorts of quantifier range over numerical codes).
+Induction on finite derivations proves soundness in this model.
+First-halt totality is arithmetic and is absolute because the number
+sort is standard in the sense of the ambient theory. This proves
+uniformly in $(p,e)$, within $\Z$, that if $p$ is an $S_d$ proof
+of totality of $e$, then $e$ halts on every numerical input.
+
+On input $n$, scan all pairs $p,e\le 2n$ passing this proof test.
+Run the certified programs on every $i\le 2n$ and take one plus
+the maximum of their outputs and zero. The resulting $D_d$ has a
+$\Z$-provably total index by the preceding uniform assertion and
+finite induction. Force a final loop of at least $D_d(n)+2$ steps.
+If a lower bound $H$ on the desired height is given, also run the
+long loop of Corollary~\ref{separate} for $H$ in the same program.
+Apply Theorem~\ref{main}; a single height $k$ and shift $a$ work
+for both clocks and all inputs. Fix a standard proof $p$ for an
+$S_d$-provably total index $e$. For all sufficiently large $m$,
+$p,e,m\le 2(m-a)$. The maximum computed at $m-a$ therefore includes
+the output of $e$ on $m$. Both clocks at $m$ strictly exceed it.
+The additional loop rules out $k\le H$ by the same argument as
+before. Each clock has a $\Z$-provably total index by
+Theorem~\ref{main}. Their two proofs involve only finitely many
+comprehension instances. Take $b>d$ at least as large as all
+their defining depths.
+\end{proof}
+Thus the two fragments disagree on the availability of a provably
+total index for a function given entirely by finite matrix moves.
+This gives an existence statement about the separating height,
+without identifying its optimal value or computing its ordinal.
+
+\section{Verification status}
+\texttt{BM4CompilerBounds} verifies preservation of command and
+record bounds for all eight instructions given their placements or
+authorized replies. Inspection includes future arguments and entire
+batches, and survives the copy permutation. The imported call and
+unpack operations take well-founded matrix descent as a premise.
+
+In \texttt{BM4SchemaBounds}, the compiled comprehension and induction
+axioms satisfy the inspection bound with $P(x)=x$ at their supplied
+grades. The former includes universal closure over all parameters
+and allows arbitrary set quantifiers in the body. The latter bounds
+every initializer in the induction batch for each $n$. Formula rank
+still enters the static grade requirement for comprehension.
+
+The Hilbert rules and logical axioms are treated in
+\texttt{BM4HilbertBounds} and \texttt{BM4LogicalBounds}.
+\texttt{BM4SignedBounds} covers both arithmetic polarities and all
+seven Peano axioms. \texttt{BM4MinimumBounds} assembles the normalized
+proof and comparison. \texttt{BM4GuardedBounds} verifies the link in
+Theorem~\ref{guarded-root}.
+
+The file \texttt{BM4WitnessSearch} verifies Lemma~\ref{tr} for the
+literal Hilbert sentence $\operatorname{Tot}(A)$.
+In \texttt{BM4RouteBounds}, Lemma~\ref{route} is verified for all
+three selections. The numerical schedule depends only on the incoming
+array, active column, target row and binder, and terminal index.
+The proof constructs placements satisfying the imported call, reserve,
+and token-opening interfaces at exactly the scheduled endpoints.
+These search theorems require no hypothesis of well-foundedness.
+
+The following bounds hold for complete linked instructions, including
+the records, the numerical state and the receipt invariant. Here $u$
+bounds the incoming state and $S=S(u)$ is as in Theorem~\ref{finitehist}.
+\[
+\begin{array}{lcc}
+ \text{instruction}&\text{length at most}&\text{index at most}\\
+ \hline
+ \text{call}& S & P(u)+2\\
+ \text{ordinary installation, pack, first reply, next reply}&S+1&u+4\\
+ \text{fresh predicate}&S+1&\max(u,P(u))+4\\
+ \text{batch}&S+P(u)&u+2P(u)+2\\
+ \text{unpack}&S&3
+\end{array}
+\]
+The batch suffix consists of exactly one zero digit per initializer,
+including those which capture earlier members of the batch. Both
+external instructions fix their entire matrix path before the answer.
+The path for unpack ends at the copied token and preserves the
+renamed payload, its captures and the original caller. For call and
+unpack, specializing the placement to the one selected by the
+original evaluator recovers that evaluator by definitional equality.
+
+\texttt{BM4NativeHistories.advance} checks all eight cases.
+\texttt{finiteHistory} concatenates their paths along any finite
+input chain. In \texttt{BM4GuardedHistories}, the conclusion starts
+at the native seed and quantifies over every Hilbert derivation of
+the indicated minimum sentence. The kernel reports propositional
+extensionality, classical choice and quotient soundness for this
+declaration. The files \texttt{BM4UniformCutoff},
+\texttt{BM4WitnessClock} and \texttt{BM4WitnessExtraction} verify
+the common digit control, the greedy length comparison and the
+least-witness and output conclusions of Theorem~\ref{fixed-cutoff}.
+Termination follows in the formalization from accessibility of the
+seed. A proof inside $\Z$ for each fixed clock and the translation
+from a separately specified machine convention are additional inputs
+to the extensional equality. A uniform PRA labeling of arbitrary
+proof reductions and a proof-theoretic ptyx remain open.
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{3}
+\bibitem{bm} A.~P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Lean source
+revision \texttt{fd800ec}}. File and declaration names above refer to
+\texttt{Z2BM4/Source}. The native expansion is in
+\texttt{Foundation/BMS/Reference}.
+\bibitem{rows} \emph{An adjacent-row lower bound for finite copy diagrams},
+companion project note, December 2026.
+\bibitem{clocks} \emph{A strict growth theorem for bounded searches
+through copy diagrams}, companion project note, December 2026.
+\end{thebibliography}
+\end{document}

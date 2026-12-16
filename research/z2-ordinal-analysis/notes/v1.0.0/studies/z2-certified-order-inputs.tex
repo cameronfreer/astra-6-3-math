@@ -1,0 +1,170 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Min}{Min}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\PRA}{\mathsf{PRA}}
+\title{Bounded arithmetic comparisons for descending-sequence trees}
+\date{}
+\begin{document}
+\maketitle
+
+Write $\Min(R)$ for the assertion that every nonempty set of numbers has an
+$R$-minimal member. For an arbitrary recursive ordering the running time of
+its comparison need have no primitive recursive bound. A challenge may
+include an accepting computation. We show that adding these certificates
+preserves the rank of the descending-sequence tree exactly, and that a proof
+of its minimum principle supplies the same minimum principle for a bounded
+formula suitable for the Bashicu reduction.
+
+\section{A bounded comparison}
+Put $J(u,c)=(u+c)^2+u+1$. Its two arguments are smaller than its value,
+and it is injective: for fixed $r=u+c$ the values lie in
+$[r^2+1,r^2+r+1]$, disjoint for different $r$. Let $g(d,s)$ be any
+bounded arithmetic formula and set
+\[
+   R_g(v,u)\ \longleftrightarrow\ \exists d\,g(d,J(v,u)).
+\]
+The class includes the accepting relations of recursive comparators given
+a bounded check on their computation certificates. Use $0$ as the root.
+Define the bounded formula $C_g(y,x)$ by
+\[
+\begin{split}
+ \exists v,d\le y\,[\,y=J(v,d)\ \land\
+  (x=0 \ \lor\ \exists u,c\le x\,[x=J(u,c)\land g(d,J(v,u))])\,].
+\end{split}
+\]
+Thus $C_g(J(v,d),0)$ holds for every $v,d$. At subsequent moves the
+new certificate concerns only the edge from $u$ to $v$.
+
+\begin{theorem}
+Arithmetical comprehension proves $\Min(R_g)\leftrightarrow\Min(C_g)$.
+The argument holds in nonstandard models, with set quantifiers ranging
+over the sets of the model.
+\end{theorem}
+\begin{proof}
+Suppose $\Min(R_g)$ and let $X$ be nonempty. Form
+$A=\{v:\exists d\,J(v,d)\in X\}$. If $A$ is empty, any member of $X$
+is $C_g$-minimal since every $C_g$-child is packed. Otherwise choose
+an $R_g$-minimal $v$ in $A$ and a $d$ with $J(v,d)\in X$. A
+$C_g$-predecessor in $X$ would project to an $R_g$-predecessor in $A$.
+For the converse start with nonempty $A$ and take
+$X=\{J(v,d):v\in A,\ d\in\mathbb N\}$. A $C_g$-minimal member
+$J(v,d)$ projects to a minimal $v$. Indeed, any $R_g(w,v)$ with
+$w\in A$ supplies a certificate $c$ and hence a predecessor $J(w,c)\in X$.
+\end{proof}
+
+In the Lean development, \texttt{AddressPackedOrderModels.minimum\_iff}
+checks the two implications in every Henkin model of the specified
+two-sorted calculus. Projection and cylinder comprehension both use fixed
+formulas independent of $g$. In particular the argument never chooses a
+family of certificates for all adjacent pairs.
+
+\begin{theorem}
+If $R_g$ is well-founded, the ordinary tree of its finite descending
+sequences and the tree with edge certificates from the root $0$ have
+equal root ranks. If $R_g$ is a well-order of type $\alpha$, this common
+rank is $\alpha$.
+\end{theorem}
+\begin{proof}
+Erase the certificates from a certified history. At every representative of
+every raw history the extensions project onto all of its legal extensions.
+For an empty history the next vertex is free; for a nonempty history
+ending in $u$, each $R_g(v,u)$ provides exactly the existential witness
+needed for some certified reply with next vertex $v$. Conversely every
+certified reply projects to a legal extension. Well-founded induction on
+raw histories now gives equality of their ranks with the ranks of
+\emph{every} representative. At each stage the two suprema of successor
+ranks coincide; repeated certificates do not affect a supremum. In a
+well-order the rank at a nonempty sequence is the order type below its
+last vertex, giving the asserted root value.
+\end{proof}
+
+\section{Use in a proof reduction}
+A proof of $\Min(R_g)$ can be followed by the forward implication of the
+first theorem and modus ponens. There is also a uniform syntactic argument
+for this elementary preprocessing step. In a two-sorted language with one
+additional binary number predicate $U$, write the proof above once for
+$U(d,s)$, using comprehension with $U$ allowed. Replace each atom
+$U(t,s)$ throughout this fixed derivation by a capture-avoiding instance
+of $g(t,s)$. Such replacement commutes with term substitution after
+renaming bound variables. Logical axiom instances remain instances, and a
+comprehension axiom becomes the comprehension axiom of the substituted
+formula. Modus ponens and generalization are preserved. Thus inserting
+$g$ in a fixed finite proof and appending it to the input proof costs a
+primitive recursive transformation on standard proof codes. This
+metamathematical argument is separate from checking an actual proof-code
+implementation in $\PRA$. The modules \texttt{AddressGuardSignature}
+and \texttt{AddressGuardSubstitution} check a stronger version of
+the template construction. The projection and cylinder comprehension
+instances and the arithmetic lemmas all use the original language.
+No comprehension axiom involving the extra predicate is required.
+A single finite marked proof suffices for all
+guards. Structural recursion substitutes the guard and produces the
+literal Hilbert implication. Besides the input proof, the resulting
+modus ponens proof contains exactly the fixed number of template nodes
+and one new node. Formula sizes can grow under substitution.
+\texttt{AddressUniformPackedRanks.uniform\_descent} uses this same
+template for every guard and every annotated input proof.
+
+For a typed Hilbert derivation of $\Min(C_g)$, the finite-box construction
+extracts a seed $A$ and digit cost $q$ before the first reply. For a
+chronological certified history $h$ let $L(h)$ be the result of its
+scheduled native matrix expansions from $A$. For every legal child
+$h^\frown i$ the construction gives the digit $d(h,i)$ and proves
+\[
+    L(h^\frown i)=L(h)[d(h,i)]\ne L(h).
+\]
+Here $M[d]$ denotes native Bashicu expansion. The Lean results
+\texttt{lift\_next}, \texttt{project\_next}, and \texttt{ranked\_step}
+in \texttt{AddressPackedOrderRanks} check the extension property and
+this last equation. Completeness and the model equivalence give a
+Hilbert derivation of $\Min(R_g)\to\Min(C_g)$ for each $g$. Hence the
+external theorem takes an ordinary, unannotated proof of $\Min(R_g)$:
+two finite data, a natural number and a polynomial expression, suffice
+to evaluate all its labels. The cost bound uses the earlier typed reduction.
+Its uniform verification in $\PRA$ from an arbitrary numerical proof
+code remains open.
+
+\section{Why rooted trees require a further check}
+In a general tree challenge the first move can be restricted. Encode
+the empty word by $0$ and appending $i$ to $t$ by $J(t,i)$. Suppose
+that a comparison checks a local guard on the new raw word and allows
+a packed parent carrying any certificate. A globally descending chain
+can then begin above a prefix rejected at the root.
+\begin{example}
+Let the guard accept $s$ precisely when
+$\exists t,i\le s\,(t>0\land s=J(t,i))$. No one-letter word passes.
+Nevertheless, for $s_0=J(0,0)$ and $s_{n+1}=J(s_n,0)$, the vertices
+$J(s_n,0)$ give an infinite chain in the local comparison. This
+bounded-formula counterexample is checked in \texttt{AddressCertifiedOrphan}.
+\end{example}
+A sufficient repair requires every accepted nonzero raw word to have an
+admissible history from the root. After the first edge of an arbitrary
+chain, use such a history for its child, then append the remaining
+letters. The incoming certificate of that child may change without
+affecting later edges. This gives the converse from rooted pathlessness
+to global pathlessness. There is an explicit bounded formula enforcing
+this condition for every $g$. Its certificate records the length and a
+single Chinese-remainder table whose rows give the raw prefix, next
+letter, and witness to $g$ at that step. Truncation changes the length
+field and keeps the same two remainder parameters. Conversely, a finite
+accepted history supplies all the rows of such a table. Thus
+\[
+ \exists c\ \mathrm{Table}_g(c,s)
+ \quad\longleftrightarrow\quad
+ \exists w\,[\,\mathrm{raw}(w)=s \land w\text{ is admissible for }g\,].
+\]
+The module \texttt{AddressPrefixGuard} proves both directions and
+computes a certificate from $w$. The translations in
+\texttt{AddressTablePath} commute with taking finite prefixes; a
+descent assigned to the table comparison therefore gives a descent
+on the original words. This assertion about finite histories and
+standard paths does not itself translate arbitrary object-theoretic
+proofs of pathlessness.
+For the descending-sequence construction above
+every possible first vertex is legal, so its rank comparison already covers
+all recursive orders admitting the stated presentation.
+\end{document}

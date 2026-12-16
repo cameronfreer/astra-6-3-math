@@ -1,0 +1,679 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ot}{otp}
+\DeclareMathOperator{\KB}{KB}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\ind}{\text{-}\mathsf{IND}}
+\newcommand{\AC}{\text{-}\mathsf{AC}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bh}{\mathbf h}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf s}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hit}{\mathsf{Hit}}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\Gen}{\mathcal G}
+\newcommand{\Ord}{\mathcal D}
+\newcommand{\cov}{\sqsubseteq}
+\newcommand{\fF}{\mathcal F}
+\newcommand{\M}{\mathsf M}
+\newcommand{\R}{\mathsf R}
+\newcommand{\D}{\mathsf D}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\zz}{\mathbf 0}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\el}{\operatorname{Elem}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\nx}{\varepsilon^+}
+\newcommand{\emp}{\varnothing}
+\newcommand{\sz}{\mathsf S}
+\newcommand{\raw}{\mathbin{\langle\!\langle}}
+\newcommand{\rawe}{\mathbin{\rangle\!\rangle}}
+\newcommand{\rstep}[2]{#1\langle #2\rangle}
+\newcommand{\unit}{\mathbf 0}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PR}{\mathsf{PR}}
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\U}{\mathcal U}
+\newcommand{\cc}{\mathsf c}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\lk}{\preceq}
+
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Cx}{\mathcal C}
+\newcommand{\Sh}{\mathcal R}
+\newcommand{\Tt}{T^+}
+\newcommand{\At}{A}
+\newcommand{\Bt}{B}
+\newcommand{\typ}{\operatorname{tp}}
+
+\newcommand{\PhiB}{\Phi}
+\newcommand{\lev}{\ell}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\Gr}{\mathcal G}
+\newcommand{\act}{\mathbin{*}}
+\newcommand{\sh}{\mathord{\uparrow}}
+\title[Two offsets in the Bashicu matrix system]{Two offsets in the Bashicu matrix system\\
+and a bound for second projective comprehension}
+\author{}\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+We give a direct termination argument in $\Pi^1_2$ comprehension
+for the three-row Bashicu word $(000)(111)(211)(210)$.
+The main step concerns the preceding word ending in $(211)$.
+Its expansion adds two to first entries and one to selected second
+entries. We distinguish increasing a coordinate of a finite tuple
+from appending a new coordinate. These operations give classes
+which act at the same numerical second-row offset but on different
+sets of prefixes. A restriction lemma permits repeated use of the
+construction. The result gives a lower bound for the second
+comprehension ordinal. It does not decide the comparison with
+the entire three-row segment.
+\end{abstract}
+\maketitle
+
+\section{The new step}
+A triple such as $211$ denotes the column $(2,1,1)$.
+Set $U=\Pi^1_2\CA$, with set parameters, and put
+\[
+ S=000\,111,\qquad B=000\,111\,210,\qquad
+ C=000\,111\,211,\qquad E=000\,111\,211\,210 .
+\]
+Write $W(P)$ for the assertion that there is no infinite sequence
+of changed BM4 expansions from $P$. Let $\rho$ denote position in
+the generated BM4 order, starting at zero.
+
+\begin{theorem}\label{bound}
+In $U$ one can prove $W(E)$ and
+$\forall m\,W(000\,(111\,211)^m)$.
+In the generated well-order,
+\[
+ \rho(S)<\rho(B)<\rho(C)<
+       \sup_{m<\omega}\rho(000\,(111\,211)^m)<\rho(E)<|U|_{\Pi^1_1}.
+\]
+\end{theorem}
+
+The earlier class calculation \cite{dc} reached $B$.
+At $B$ the copies alter only first entries. At $C$ the pivot moves to row two. The first
+three copies in $C[2]$ are
+\[
+                   000\,111\quad 210\,321\quad 420\,531 .
+\]
+In the proof the initial $000$ must be replaceable by a whole
+word. Only some of its columns then receive the second increment.
+The offsets $(2,1)$ require different closure properties from
+$(1,1)$. Sections~\ref{families}--\ref{restrict} prove these
+properties. We use the generated well-order \cite{bm,hunter}
+only to interpret the bound. The termination argument uses
+neither its type nor the pair-sequence calibration.
+
+\section{Copying and changes of coordinates}
+
+Use triples padded with zeros. Row zero takes as parent the
+nearest earlier strictly smaller entry. In a higher row take the
+nearest strictly smaller entry among strict ancestors in the
+preceding row. If $t$ is the last column, take the highest row
+$r$ with a parent and the parent $p$ there. Digit $q$ keeps
+the prefix before $p$ and writes copies $i=0,\ldots,q$ of
+$[p,t)$. In row $s<r$ add $i(t_s-p_s)$ at $p$ and at columns
+having $p$ as a row-$s$ ancestor. If no parent exists delete
+$t$. Stop at the empty word. Digit zero always deletes $t$.
+We work with raw words as well as generated ones.
+
+An ordinary word is empty or begins at zero and has no nonzero
+column starting with zero. Write $W$ also for the set of ordinary
+words satisfying $W(P)$, available by $\Pi^1_1$ comprehension.
+The domain is preserved under expansion. A row-zero ancestor of
+the last column has smaller first entry than every intervening
+column and is a row-zero ancestor of all of them, by chaining
+direct parent intervals. Consequently a positive pivot raises
+all first entries in the extra copies. We use induction on the
+children of $L\in W$ for arithmetic properties with set parameters.
+A failure would allow recursive choice of a failing child forever.
+
+A relative word starts with a head $(0,a,c)$ and all later first
+entries are positive. Call $a$ its level. Let $\sh^j$ add $j$
+to first entries only and set $X\act Y=X\,\sh Y$, with
+$\sh=\sh^1$. A list of blocks $X_0,\ldots,X_d$ stands for
+$X_0\,\sh X_1\cdots\sh^d X_d$, i.e., a right-associated product.
+The row-zero ancestors of its last head are the earlier heads
+in reverse order.
+
+For $t\ge0$ let $T_t$ add one to the second entry at a column
+if every second entry along the row-zero chain from that column
+through the head, both included, is strictly greater than $t$.
+Write $\delta_a$ for raising the head at level $a$ by one and
+raising later second entries if the chain \emph{excluding} the
+head is entirely above $a$. This last operation is used on words
+of level $a$. For a rooted ordinary word $P$ set
+$\Phi_0P=P$ and $\Phi_{a+1}P=\delta_a\Phi_aP$. Thus $\Phi_a$
+adds $a$ at the head and exactly its row-one descendants.
+A tie on the chain blocks an increment. For instance
+$\Phi_1(000\,111\,200)=010\,121\,200$.
+
+\begin{lemma}\label{moves}
+The following rules hold on relative words.
+\begin{enumerate}
+\item $T_tT_s=T_{s+1}T_t$ for $t\le s$, with the rightmost map
+applied first. On a block list, $T_t$ acts on each block until
+the first head at or below $t$, from which point it acts as the
+identity.
+\item For $t<a$, $T_t\Phi_aP=\Phi_{a+1}P$.
+For $R$ of level greater than $a$,
+$\delta_a(X\act R)=(\delta_aX)\act T_aR$ if $X$ has level $a$.
+\item If a test adds a common first offset and uses a succession
+of $T_t$ with thresholds below the current head level, it carries
+a row-two copy at that head with second difference one to the
+same copy at the raised head. More precisely, on a word $Q$
+of level $a$ let $D_iQ=\delta_{a+i-1}\cdots\delta_a Q$,
+with $D_0Q=Q$. For $t<a$,
+\[
+                          T_tD_iQ=D_i(T_tQ).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each column take the minimum second entry on its chain.
+Under $T_t$ this minimum increases by one if it exceeds $t$
+and otherwise stays fixed. This proves the interchange law,
+including equality of the thresholds. For the block assertion
+the chain outside the current block goes precisely through the
+previous heads. In $\Phi_aP$ a chain avoiding zero below the
+head has all its nonhead entries above $a$, and every other
+chain still contains a zero. This proves the second assertion.
+For the last identity a nonhead chain wholly above $a$ stays
+wholly above the new head after $T_t$. A blocking entry at
+most $a$ remains at most $a+1$. On the wholly higher chains
+both increments apply, and on other chains the $\delta$ moves
+leave the end entry unchanged and do not remove any obstruction
+to the $T_t$ test. The assertion at the head is immediate.
+\end{proof}
+
+We recall two basic facts \cite[Lemma 2.1]{dc}. Members of $W$
+concatenate, and a rooted $X\in W$ satisfies $X\act L\in W$
+for $L\in W$. For positive terminal first entry of $L$, shifts
+lift the children of $L$ exactly. Its old zero root already
+provides a smaller second entry if needed, so all higher parent
+tests are internal. In concatenation a terminal zero deletes.
+In $X\act(L_0\,000)$ it has pivot parent the head of $X$ and
+the children are $(X\act L_0)^{q+1}$. Induction on $L$ gives
+both facts. Call a set stable if it is closed under appending
+$\sh L$ for $L\in W$.
+
+\section{Families and tests}\label{families}
+Use addresses $u=(u_1,\ldots,u_d)$, with $u_1\ge0$ and all
+later coordinates positive. At depth zero there is just the
+empty address. Put $r(u)=\sum_h u_h$. A path of addresses
+increases one coordinate at a time by one. Its action on
+relative words of level strictly above $r(u)$ uses at that step
+\[
+                         T_{u_1+\cdots+u_h}                         \tag{1}
+\]
+when increasing coordinate $h$, with the sum taken \emph{before}
+the increase. Write $\tau$ for the composite. The level rises
+by one per step. Paths of length zero are allowed.
+
+At fixed depth suppose we have sets $A_u$ of relative words with
+heads $(0,r(u),0)$. At depth zero use the rooted members of $W$.
+We shall construct $S_{u,i}$ of head $(0,r(u)+i,0)$, $i\ge1$,
+and set $S_{u,0}=A_u$. The next depth uses $A_{(u,i)}=S_{u,i}$.
+At the first depth only, include $A_{(0)}=A_{\emptyset}$.
+This convention keeps an address of level zero with outgoing moves.
+
+For $i\ge0$ a family $F$ of excess $c>i$ and last entry $e$
+consists of sets $F_u$ of words with head $(0,r(u)+c,e)$.
+It belongs to $\Cl_i$ if the following hold.
+\begin{enumerate}
+\item Each $F_u$ is stable and $\tau F_u\subseteq F_v$ along
+every path $u\to v$.
+\item Membership at each address is the intersection of all
+valid tests of the following form. Choose a path $u\to v$ and,
+after its action, a finite sequence $\sigma$ of $T_t$ with
+$t\ge r(v)+i+1$. Choose blocks $X_0,\ldots,X_{p-1}$, $p\ge1$.
+The first has head $(0,r(v)+i,0)$ and all remaining heads have
+level strictly above $r(v)+i$. The test on $R$ is
+\[
+          X_0\,\sh X_1\cdots\sh^{p-1}X_{p-1}\,
+                    \sh^p(\sigma\tau R)\ \in S_{v,i}.              \tag{2}
+\]
+Use only \emph{persistent} tests. The local part of (2), starting
+after the path, must hold for all members of $F_v$ and must
+remain valid on the entire family at every later address $w$.
+To move this local test along a path from $v$ to $w$, act by
+(1) on its prefix blocks and raise the thresholds in $\sigma$
+by the length of the path. At $i=0$ there is one convention
+for the first block, whose head is at $r(v)$. When increasing
+the last coordinate use $\delta_{r(v)}$ there in place of
+$T_{r(v)}$. Every other coordinate has threshold strictly below
+$r(v)$ because coordinates after the first are positive.
+The convention on the first block induces exactly $T_{r(v)}$
+on later blocks by Lemma~\ref{moves}. The argument slot of
+the moved test takes arbitrary members at $w$, not just images
+of members at $v$. The initial path in (2) may have length zero.
+\end{enumerate}
+Equivalently each excluded word of the right shape fails one
+persistent test. This is arithmetic relative to $F$ and the indicated
+table. In addition, at $i\ge1$ include the identity family
+$S_{\cdot,i}$ of excess $i$ once it is stable and forward along
+paths. Its test is just membership. At $i=0$ use this exception
+only at depth zero. In particular an arbitrary anchor $A_u$
+is never assumed to transport to the next anchor.
+
+Use the following two inductive requirements at a given depth.
+\begin{enumerate}
+\item[(a)] $A_u$ contains its head and is represented by ground
+tests. Such a test asks $C\,\sh^k(\theta R)\in W$ where $\theta$
+uses thresholds strictly below the current head level at each
+step. Here $C$ is a list of $k$ blocks starting at the ordinary
+zero if $k>0$. For $k=0$ the input to $W$ starts at zero.
+\item[(b)] Every $F\in\Cl_0$ satisfies $X\act Y\in F_u$ for
+$X\in F_u$, $Y\in A_u$.
+\end{enumerate}
+At depth zero these follow from stability and the ground
+calculation. Requirement (b) is about every tested family.
+Restricting it to the anchors would lose the second offset.
+
+\section{A tower at fixed depth}
+Given the table through $i$, put a word $R$ of the specified
+head in $S_{u,i+1}$ just in case
+\[
+ \forall (u\xrightarrow{\tau}v)\ \forall F\in\Cl_i\
+             \forall X\in F_v\quad X\act(\tau R)\in F_v .          \tag{3}
+\]
+Only the quantifier over a coded family is a set quantifier.
+The path in (3) makes the defining action persist under further
+increases of coordinates.
+
+\begin{lemma}\label{tower}
+Under (a) and (b) the successive families satisfy
+\[
+     S_{\cdot,i+1}\in\Cl_i,\qquad \Cl_{i+1}\subseteq\Cl_i .
+\]
+Their members are characterized by ground tests as in (a)
+and every $S_{u,i+1}$ contains its head.
+\end{lemma}
+\begin{proof}
+We give the induction step, assuming the earlier inclusions
+and ground representations. A test in $\Cl_i$ can be completed
+down to $W$ by substituting in ground tests for $S_{v,i}$.
+The outside maps have thresholds below the first head and
+therefore distribute over all later heads in (2). In the
+sequence $\sigma$ any map at or above the current last head
+is the identity on the entire last block. Deleting such maps
+leaves exactly the kind of ground tests in (a). A failed test
+of membership gives a failed complete test by finite substitution.
+This argument also applies to the identity case.
+
+Forward transport in (3) follows by concatenating paths.
+For stability take $L\in W$ and prove (3) for $R\,\sh L$
+by induction on $L$, simultaneously over the numerical addresses
+and words for this fixed step. More explicitly, fix the already
+formed set $S_{\cdot,i+1}$ as a parameter of the induction.
+The added suffix is untouched by every second-row map, since
+its zero roots block the tests. In a complete test of the
+result, positive terminal first entries in $L$ lift their
+children exactly. For $L=L_0\,000$ the pivot parent is the
+head of the transported $R$. The children test the results of
+applying $\tau(R\,\sh L_0)$ to $X$ a total of $q+1$ times,
+at the same first-row offset each time. Indeed the consecutive
+copies have equal initial first entry and each skips the earlier
+copies on its parent chain. Thus the second-row maps act in the
+same way in each copy. The induction hypothesis gives these
+repeated applications in $F_v$. Every ground child passes.
+The empty case is (3) itself. The quantified families enter only
+when proving progress of this arithmetic induction.
+
+If (3) fails, take $v,F,X$ witnessing failure and then a failed
+valid test of $X\act(\tau R)$ in $F_v$. The further path acts
+on both blocks, as both heads are above the address level.
+For the identity family there is no further path. The additional
+maps $\sigma$ of (2) cannot change the inserted last block,
+whose level is exactly the new address level plus $i+1$.
+Absorb the transformed $X$ into the prefix. This gives a test
+of the required form in $\Cl_i$, valid on $S_{u,i+1}$ by (3)
+and excluding $R$. At every later address the transported $X$
+is still in $F$ by forward closure. The old local test is valid
+there on all of $F$, and (3) at that address applies to every
+member there. The extra maps on $X$ commute past the path with
+their thresholds raised, by Lemma~\ref{moves}. Thus the new test
+is persistent. The depth-zero identity case has no shifts.
+Hence $S_{\cdot,i+1}\in\Cl_i$.
+
+For inclusion substitute a test of $S_{\cdot,i+1}$ into a
+$\Cl_{i+1}$ test. The outer path distributes over the inner
+blocks. Its moves pass the inner additional maps by
+Lemma~\ref{moves}(1), raising their thresholds by one per move.
+The outer additional maps are inert on the inner expression
+since its first head now has level exactly $r(v)+i+1$ at the
+final address $v$. The remaining prefix starts at $r(v)+i$
+and all intervening heads are strictly higher. The new test is
+valid at the common endpoint: persistence of the inner test
+places its output in $S_{v,i+1}$ even on arbitrary members at
+$v$, and the outer test is valid there. The same reasoning
+after each further move gives persistence of the composite.
+A failure is witnessed by choosing the two failed tests
+successively. This proves inclusion, including the identity case.
+
+Finally test the singleton $h=(0,r(u)+i+1,0)$ in (3).
+In a valid test of $X$ in $F_v$, let $w$ be the final address
+and put $a=r(w)+i$. In the identity case take $w=v$.
+The expression for $X$ in $S_{w,i}$ has the form
+\[
+                   Q=C\,\sh^{d-1}(\sigma\tau' X)
+\]
+with $d$ heads, where $\tau'$ is the path from $v$ to $w$.
+For the identity case $d=1$ and both maps are identities.
+Appending the transformed singleton adds $(d,a+1,0)$.
+The row-one parent is the first head of $Q$, since all the
+other heads have second entry at least $a+1$. This remains true
+in every ground test after the common outer raises. Its children
+are the tests of $Y_{q+1}$ with
+\[
+                   Y_1=Q,\qquad Y_{j+1}=Q\,\sh^dY_j .
+\]
+To see this after outer raises, each copied head of level $a$
+has the earlier heads of level at least $a$ on its row-zero
+chain. The outside thresholds are strictly lower, so they act
+on every copy just as on $Q$.
+
+Suppose $Y_j\in S_{w,i}$. At $i=0$ apply (b) to $\tau'X$.
+At $i>0$ use $F\in\Cl_{i-1}$ and (3) at $w$. Either way
+$(\tau'X)\act Y_j\in F_w$. The local test is valid on all of
+$F_w$, and $\sigma$ does not change the added block because its
+level is $a$. This gives $Y_{j+1}\in S_{w,i}$. Starting with
+$Q$, all children pass their ground tests. This proves the
+head assertion. Ground representations of the new family follow
+from the proved membership in $\Cl_i$.
+\end{proof}
+
+\section{Restriction to a fixed coordinate}\label{restrict}
+
+\begin{lemma}\label{restrictlem}
+Requirements (a) and (b) hold at the next depth.
+\end{lemma}
+\begin{proof}
+Part (a) is Lemma~\ref{tower}. Take $F\in\Cl_0$ at the new
+depth and fix the last coordinate $i$. At the exceptional
+address $(0)$ use stability under ordinary $W$ words.
+For $i\ge1$ we claim that the family
+\[
+                             F'_u=F_{(u,i)}
+\]
+belongs to $\Cl_{i-1}$ at the preceding depth. Its excess is
+$i+c$ if $F$ has excess $c>0$. Stability and forward closure
+are inherited by keeping $i$ fixed.
+
+Take a failed test at $(u,i)$ leading to $(v,j)$, $j\ge i$.
+Reorder its path by making the old-coordinate moves first.
+Moving an old increment left past a last-coordinate increment
+is exactly $T_tT_s=T_{s+1}T_t$ with $t\le s$. The final moves
+on the input now have thresholds
+\[
+                      r(v)+i,\ldots,r(v)+j-1 .
+\]
+Together with the original additional maps these are all
+permitted additional maps at index $i-1$. The remaining local
+test has a prefix starting at level $r(v)+j$ and yields a
+membership question in $S_{v,j}$. By the tower inclusions
+$S_{\cdot,j}\in\Cl_{i-1}$. Choose a failed test of that
+membership, say ending at $w$. Compose as in Lemma~\ref{tower}.
+The path $v\to w$ passes the displayed additional maps by
+raising their thresholds. The outer additional maps may now
+act on the inner blocks, since $j$ can exceed $i$.
+On the final slot they induce a subsequence of these maps:
+a map acts on the slot only if all preceding inner heads
+exceed its threshold. The resulting thresholds are still
+at least $r(w)+i$.
+
+For validity at $w$, take any member of $F_{(w,i)}$. Increase
+its last coordinate to $j$. The result belongs to $F_{(w,j)}$.
+The original persistent local test transported from $(v,j)$ to
+$(w,j)$ sends this member into $S_{w,j}$. The local outer
+test therefore accepts. This is exactly the composite just
+described. After any further old-coordinate path the same
+calculation applies. The subsequence of extra maps reaching
+the slot is unchanged since the inner heads and thresholds
+rise together. Thus the composite is persistent and its failure
+witnesses exclusion from $F'_u$. This proves the claim.
+Applying (3) to $F'$ at index $i-1$ proves (b).
+\end{proof}
+
+The preceding restriction explains the choice of thresholds in
+(1). An increment of the last coordinate at $(u,i)$ must use
+$r(u)+i$, not the smaller $r(u)$. Otherwise it would not give
+an allowed additional map after restriction.
+
+\section{Existence of the tables in second projective comprehension}
+
+Every stage (3) is a $\Pi^1_1$ definition relative to the
+previous table and $W$. All tests, including persistence, are
+arithmetic in their displayed sets. The family quantified in
+(3) is a single set of pairs of address and word codes with
+two fixed numerical shape parameters. We justify the iteration
+over both indices rather than presuppose a simultaneous fixed
+point.
+
+For a fixed preceding depth, correctness of a finite list of
+new levels can be certified by an existential real followed by
+a universal real test. Put the list in the certificate, check
+all positive entries universally in (3), and attach a real
+counterexample for each negative entry of the right shape.
+Such witnesses can be collected by $\Sigma^1_1$ choice, available
+in $\Pi^1_1\CA$ by marking the pathless nodes of the corresponding
+recursive trees and choosing the least unmarked successors.
+All this is relative to the candidate table. Existence through
+level $i$ is therefore $\Sigma^1_2$. Extend one step by
+$\Pi^1_1$ comprehension, and apply number induction. Lists agree
+on overlaps by induction on sections using (3). By $\Sigma^1_2$
+comprehension collect the unique entries at every finite level.
+
+For a finite list of \emph{whole depths} the same certificate
+works: all positive entries of all tables satisfy their
+universal tests and a single array supplies the negative
+witnesses. A new whole depth exists by the preceding paragraph.
+Induct on depth and collect by $\Sigma^1_2$ comprehension again.
+Uniqueness uses the two successive number inductions. The
+verification of Lemmas~\ref{tower} and~\ref{restrictlem} is
+uniform in the resulting table. The class inclusions and (b)
+are universal over coded families with arithmetic matrices.
+Representation by ground tests can be stated arithmetically
+by quantifying over finite tests valid on the supplied set.
+Thus these inductions require no induction scheme beyond $U$.
+
+\section{Two different increases of one}
+
+Use only nonempty addresses from now on. For a word at the
+anchor level $a=r(u)$ move it along a path by (1) except that
+a last-coordinate increase acts by $\delta_a$. Call the result
+$\widehat\tau X$. Put
+\[
+ K_u=\{X\in A_u:\ \widehat\tau X\in A_v
+                           \text{ for every path }u\to v\}.
+\]
+It is forward under these anchor moves. Let $H_u$ have head
+$(0,r(u)+1,1)$ and require
+\[
+       (\forall u\xrightarrow{\tau}v)(\forall X\in K_v)
+                           \quad X\act(\tau R)\in K_v .              \tag{4}
+\]
+
+\begin{lemma}\label{H}
+At each positive depth $H\in\Cl_0$ and the head $(0,r(u)+1,1)$
+belongs to $H_u$.
+\end{lemma}
+\begin{proof}
+The anchor moves on $X\act R$ act on $X$ by $\widehat\tau$
+and on $R$ by $\tau$, by Lemma~\ref{moves}. Thus in (4) it
+suffices to require the output in $A_v$ for every path and
+every indicated $X$. Any further test for $K_v$ is thereby
+included. The prefix $X$ gives a persistent test since its
+future images remain in $K$. Forward closure follows by
+concatenation of paths. Stability follows by induction on
+$L\in W$ for $R\,\sh L$ as in Lemma~\ref{tower}. In the
+terminal-zero case repeat the action on the successive members
+of $K_v$ given by the induction hypothesis. This proves the
+class assertion without assuming $K$ itself to be a candidate.
+
+For the head, fix $X\in K_v$ and let $a=r(v)$. Test
+$X\,(1,a+1,1)$ in $A_v$. The pivot is row two at the head
+of $X$, and the children in a completed test are the tests of
+\[
+                   X\,\sh(D_1 X)\cdots\sh^q(D_q X).               \tag{5}
+\]
+Indeed the row-one guard at the head is the condition that
+every nonhead second entry on the chain exceeds $a$.
+All outer raises commute with the guarded increments by
+Lemma~\ref{moves}. In (5), $D_j X$ belongs to the anchor
+obtained by increasing just the last coordinate of $v$ by $j$.
+These anchors are consecutive levels in a single tower.
+The higher acts on the preceding one by (3) with the identity
+family. When the last coordinate is zero the preceding tower
+is at depth zero, where the identity exception is available.
+Compose from the right to get (5) in $A_v$. This proves the
+head assertion.
+\end{proof}
+
+Call an ordinary rooted word $P$ good if
+\[
+                   \Phi_{r(u)}P\in A_u
+                     \quad\text{at every nonempty address }u .
+\]
+It then belongs after translation to $K_u$ by Lemma~\ref{moves},
+and belongs to $W$ by the address $(0)$. The single zero is
+good. Goodness is arithmetic in the full table.
+
+\begin{lemma}\label{splice}
+If $P,Q$ are good, then so are
+\[
+                    P\,111,\qquad P\,111\,\sh^2(\Phi_1Q).
+\]
+\end{lemma}
+\begin{proof}
+For the first claim apply Lemma~\ref{H}. For the second fix
+$u$ and put $a=r(u)$. This time \emph{append} the coordinate one.
+Goodness gives $\Phi_{a+1}Q\in A_{(u,1)}=S_{u,1}$.
+By (3) this acts on $H_u$, since $H\in\Cl_0$. Thus
+\[
+            (0,a+1,1)\,\sh(\Phi_{a+1}Q)\in H_u .
+\]
+Apply (4) to $\Phi_aP$. The output is precisely
+$\Phi_a(P\,111\,\sh^2(\Phi_1Q))$: the head of the last block
+has $111$ on its row-zero chain and the internal zero
+obstructions are unchanged. This proves the claim.
+\end{proof}
+
+Increasing the last coordinate in (5) supplied an action on
+an anchor. Appending one supplied an action on $H$. Although the
+sums of the addresses agree, the argument never identifies
+these two sets.
+
+\section{The bound}
+
+\begin{proof}[Proof of Theorem~\ref{bound}]
+For good $P$ define
+\[
+    Y_1=P\,111,\qquad Y_{n+1}=P\,111\,\sh^2(\Phi_1Y_n).
+\]
+All are good by Lemma~\ref{splice}. At level $a$ the final
+column of $\Phi_a(P\,111\,211)$ is $(2,a+1,1)$.
+Its row-zero parent is $(1,a+1,1)$ and the equal second
+entry sends the row-one search to the initial head. This is
+the row-two pivot parent. Its children in every completed test
+are exactly the tests of $\Phi_aY_{q+1}$. Indeed in copy $j$
+the first offset is $2j$ and the second-row raise on the
+guarded columns is $j$. The row-zero chain of each copy head
+passes through the preceding copy heads with positive second
+entries. Hence within each block the surviving guard is the
+original one, and the translated blocks are
+$\sh^{2j}\Phi_{a+j}(P\,111)$. The outside raises preserve this
+calculation. This proves goodness of $P\,111\,211$ and, by
+induction, the uniform repetition assertion.
+
+For the last step let $R=(0,1,1)(1,1,1)$ in relative
+coordinates. For every good $P$, $P\act R=P\,111\,211$ is
+good. We claim the same for $R\,\sh L$ in place of $R$ whenever
+$L\in W$. Induct on $L$ for all good $P$. The suffix $\sh^2 L$
+is unaffected by all second-row raises because its internal
+zero roots block them. Positive terminal first entries lift.
+At a terminal zero of $L=L_0\,000$, the children test
+$P\,(\sh(R\,\sh L_0))^{q+1}$. Each repeated head has first
+entry one, so it skips earlier repeats on its row-zero chain
+and gives the identical guarded translation in each block.
+Repeated application of the induction hypothesis suffices.
+This proves the claim. With $Z_0$ empty set
+$Z_{j+1}=C\,\sh^2Z_j$. All these words are in $W$.
+They give the children $Z_{q+1}$ of $E$ since its final $210$
+has row-one parent the initial zero. Hence $W(E)$.
+
+For the comparisons start at the four-row seed and use digit
+two to obtain $000\,111\,222$. A digit one followed by truncation
+to three columns changes the third column successively to
+$221,220$. Digit two at $220$ gives $000\,111\,211\,311$.
+Keeping width four and taking digit one followed by truncation
+changes the fourth column successively to $310,300,211,210$.
+Thus $E$ is generated. A further such step gives $200$ in the
+fourth column. Its children are exactly
+$000\,(111\,211)^{q+1}$, by the row-zero pivot at the second
+column. These strictly increase to the position of their parent
+by the first edge of a path. The prefix $C$ gives $B$ by digit
+one and truncation to three columns, and $B$ truncates to $S$.
+
+Finally the recursive order of proper descendants of $E$ in
+lexicographic order, represented by least finite path codes, is
+provably well-ordered in $U$ by \cite[Lemma 7.1]{dc}.
+Equivalently, the Kleene--Brouwer order on the pathless tree of
+changed histories is provably well-ordered by arithmetic
+comprehension and dominates the position of $E$. A provable
+well-order can be extended by one point, giving strictness.
+\end{proof}
+
+\section{Scope of the calculation}
+
+This proof uses $\Pi^1_2$ comprehension to collect the families
+in the construction. It gives no reversal over a weaker theory.
+The next three-column word of interest is $000\,111\,220$.
+Its children require arbitrarily many copies of $211$ after
+one $111$. The repetition proved here repeats the pair
+$111\,211$. To make the distinction explicit, (4) proves an
+action on every $K_u$ for the single relative head. The proof
+of goodness of $P\,111\,211$ uses an input available at
+\emph{every} address. A member of $K_u$ is only required to
+transport along paths of that fixed depth. No extension to
+the appended address $(u,1)$ is part of its definition.
+Thus that goodness proof cannot simply be substituted for
+Lemma~\ref{H} in another step. The three-row diagonal comparison
+and the exact second comprehension cut remain open.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A.~P.~Goucher,
+\emph{The proof-theoretic ordinal of full second-order arithmetic
+and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision \texttt{fd800ec}},
+especially \texttt{Source/Foundation/BMS}.
+\bibitem{hunter} R.~Hunter, \emph{Well-Orderedness of the
+Bashicu Matrix System}, \href{https://arxiv.org/abs/2307.04606}{arXiv:2307.04606}.
+\bibitem{dc} \emph{The two-row cut in the Bashicu matrix system
+and the effect of number induction}, companion manuscript.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,636 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ot}{otp}
+\DeclareMathOperator{\KB}{KB}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\ind}{\text{-}\mathsf{IND}}
+\newcommand{\AC}{\text{-}\mathsf{AC}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bh}{\mathbf h}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf s}
+\setlength{\emergencystretch}{2em}
+\title[Collecting bits in finite relations]{Collecting bits in finite relations\\
+and the ordinals of induction and comprehension}
+\author{}\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+At each level of a finite relation test we may retain one bit, an
+initial segment of bits, or a whole row. A witness for a positive bit
+is requested separately. The last whole row determines the level of
+comprehension, and the last nonsingleton rule determines the level of
+number induction. Between two consecutive comprehension ordinals this
+gives a strictly increasing sequence indexed by the finite induction
+levels. Its limit is the ordinal for unrestricted number induction at
+the lower comprehension level and is strictly below the next
+comprehension ordinal. The corresponding controlled lengths separate
+the provably total recursive functions. We combine the orders into
+one recursive order for full second-order arithmetic with explicit
+positions for all these cuts.
+\end{abstract}
+\maketitle
+
+\section{The two parameters}
+
+Use set parameters and prenex projective formulas. Put $T_0=\A$ and
+$T_n=\Pi^1_n\CA$ for $n>0$, with the set induction axiom. For
+$n\le m<\omega$ put
+\[
+       T_{n,m}=T_n+\Sigma^1_m\ind,\qquad
+       T_{n,\omega}=T_n+\text{number induction for all formulas}.
+\]
+Use arithmetic induction at zero. Thus $T_{n,n}$ has the strength
+of $T_n$ by comprehension. Write $\lambda_{n,m}=|T_{n,m}|_{\Pi^1_1}$
+for the supremum of the types of recursive well-orders provably
+well-ordered in this theory, and $\lambda_n=\lambda_{n,n}$.
+No choice scheme is included in these definitions.
+
+Use three symbols $\bs,\bp,\bh$. At a request with numerical argument
+$t$, the positions $x$ required in the answer row are respectively
+\[
+                x=t,\qquad x\le t,\qquad x\in\N .
+\]
+Call this set $V_a(t)$ for a symbol $a$. For a finite word $w$ with
+positions starting at one put
+\[
+ n(w)=\max(\{0\}\cup\{i:w_i=\bh\}),\qquad
+ m(w)=\max(\{0\}\cup\{i:w_i\ne\bs\}).
+\]
+In particular, earlier positions need not have the same symbol as
+the last one. The order $C(w)$ is defined in Section~\ref{order}.
+
+\begin{theorem}\label{main}
+For every finite word $w$, writing $n=n(w)$ and $m=m(w)$, we have
+\[
+                     \ot C(w)=\lambda_{n,m}.
+\]
+Each standard proper initial segment is provably well-ordered in
+$T_{n,m}$. The controlled lengths of Section~\ref{order} characterize
+exactly its provably total recursive functions. For each $n$,
+\begin{equation}\label{chain}
+ \lambda_n<\lambda_{n,n+1}<\lambda_{n,n+2}<\cdots
+     \quad\longrightarrow\quad\lambda_{n,\omega}<\lambda_{n+1}.
+\end{equation}
+The corresponding inclusions of function classes are strict, with
+union at the indicated limit.
+\end{theorem}
+
+For instance the words $\bh\bp\bs\bs$ and $\bh\bp$ give the same
+ordinal. Replacing the last symbol of the first word by $\bp$ moves
+from $\Sigma^1_2$ to $\Sigma^1_4$ number induction at fixed
+$\Pi^1_1$ comprehension. Replacing it by $\bh$ gives $\Pi^1_4$
+comprehension. The examples compare order types. They need not
+give identical finite orders at a fixed round bound.
+
+In the earlier graph construction \cite{graphs} a shared row contains
+the witnesses themselves. In the present test the row contains only
+answers to yes-or-no questions. Even a whole row of answers carries
+no designated sequence of witness sets. This distinction allows
+an arbitrary pattern of the three rules. It also separates the
+elementary calibration of each word from the inner model argument
+used below to prove strictness at the first step.
+
+\section{The local rules}\label{test}
+
+Here is the fixed arithmetic part of the test, included to specify
+its scope. There are two sorts, numbers and rows. Use incidence
+$M(P,x)$ and write $P(x,y)$ for $M(P,p(x,y))$, with Cantor pairing
+$2p(x,y)=(x+y)(x+y+1)+2y$. Use the numerical and relation operations
+of \cite[Sec.~2]{last}. We give their rules below. Function names
+refer to single-valued tables. In the total reading all variables in
+a rule are universally quantified.
+
+\begin{enumerate}
+\item Use zero, successor, truncated predecessor, addition, multiplication,
+strict order, pairing and both projections. Numerical tables on finite
+inputs have the actual values. For the total reading impose successor
+injectivity and separation from zero, the predecessor equations including
+$S(\operatorname{pred}(x))=x$ off zero, arithmetic recursion, the
+pairing equation and the two inverse laws. Use $x<x+S(y)$ and
+$x<z\Rightarrow z=x+S(d(x,z))$ with truncated difference witness
+$d(x,z)=\max(z-x-1,0)$ on actual numbers, and irreflexivity.
+The input reads $b(i,j)$ have a graph row
+$M(G,p(i,p(j,y)))\leftrightarrow b(i,j)=y$.
+At $M(P,0)\land\neg M(P,x)$ require
+$M(P,h(P,x))\land\neg M(P,S(h(P,x)))$.
+\item Use binary relation graphs of identity, the two projections
+$l,r$, successor, constants with numerical parameter, and
+$z\mapsto l(z)+r(z),l(z)r(z)$. Include pointwise complement,
+intersection and converse. Composition $P;Q$ has a positive cell
+at $(x,z)$ if $P(x,y)$ and $Q(y,z)$ hold. A positive cell supplies
+such a $y$ by a numerical operation of $P,Q,x,z$. Include conversion
+of a unary row to its diagonal relation and extraction of the
+diagonal as a unary row. Each operation is tested by its equations
+at cells.
+\item Read a row $F$ as a function $f$ by
+$F(i,y)\Rightarrow 0<f(i)\le y+1$ and
+$f(i)>0\Rightarrow F(i,\operatorname{pred}(f(i)))$.
+Use a row $O$ representing the zero function and
+\[
+ t(F,0)=0,\qquad t(F,j+1)=1+p(t(F,j),f(j)).
+\]
+Include rows coding the graphs of $f$ and $t(F,-)$ for each $F$.
+Use a row $F\otimes H$ with values $p(f(i),h'(i))$ for $h'$ the
+function of $H$. For $P[F]$ impose
+\[
+             P[F](x,t(H,j))\ \longleftrightarrow\
+                         P(x,t(F\otimes H,j)).
+\]
+\end{enumerate}
+
+The boundary rule gives set induction. For arithmetic comprehension,
+code tuples by successive pairs. Functional graphs $D,E$ can be
+paired by intersecting $D;l^\smile$ with $E;r^\smile$. Term graphs
+follow by composition. Take diagonal parts of $D;E^\smile$ for
+equality and $D;\operatorname{diag}(P);D^\smile$ for membership.
+Booleans on diagonals and the diagonal part of $l^\smile;B;l$
+for existential projection of a last coordinate give arithmetic
+comprehension by induction on the fixed formula. Thus the total
+reduct has $\A$ after identifying rows by agreement of bits.
+The auxiliary names need not be extensional. The graph rows justify
+arithmetic induction for decoding prefixes even in nonstandard
+models. Conversely all these operations exist in $\A$, using least
+numerical witnesses and arithmetic definitions. Every finite prefix
+extends by zeros, so the displayed section equation suffices.
+
+\subsection*{The variable part}
+Start with a bit $a_0(P,x)$ meaning some $j$ fails the test
+$P(x,t(O,j))$. A positive bit supplies a numerical failure length.
+A negative bit requires the test at every $j$. At position $i>0$
+add a predicate $a_i$, a row witness $W_i(P,x)$ and an answer row
+$U_i(P,t)$. Impose just
+\begin{align}
+ a_i(P,x)&\ \Longrightarrow\ \neg a_{i-1}(P[W_i(P,x)],x),
+                                                        \label{pos}\\
+ \neg a_{i-1}(P[F],x)&\ \Longrightarrow\ a_i(P,x),
+                                                        \label{neg}\\
+ x\in V_{w_i}(t)&\ \Longrightarrow\
+            \big(M(U_i(P,t),x)\leftrightarrow a_i(P,x)\big).
+                                                        \label{wire}
+\end{align}
+There is no call reading $W_i$ as an array in $x$.
+Only the guard of \eqref{wire} depends on the letter.
+
+Define $A_0$ by the failure test above and
+\[
+             A_i(P,x)\quad\Longleftrightarrow\quad
+                   \exists F\,\neg A_{i-1}(P[F],x).
+\]
+For $i>0$ this is a $\Sigma^1_i$ predicate by expanding the fixed
+arithmetic section operations.
+
+\begin{lemma}\label{point}
+In a total structure the bits are exactly $A_i$, independently
+of the letters. On a given arithmetic row domain the additional
+requirement for a total expansion is precisely that for each $i,P,t$
+there be a row agreeing with $A_i(P,-)$ throughout $V_{w_i}(t)$.
+The sufficiency assertion is external.
+\end{lemma}
+\begin{proof}
+Induct on the level. A positive bit supplies the required witness
+by \eqref{pos}. Every such witness forces the bit by \eqref{neg}.
+Now apply \eqref{wire}. Conversely interpret the bits by $A_i$ and
+choose a row for each required agreement and one witness for each
+true instance, defaulting elsewhere. These are choices of operations
+on a structure in the metatheory. The internal upper bound below
+will make only a fixed finite number of requests.
+\end{proof}
+
+\begin{lemma}\label{normal}
+Over $\A$ every prenex $\Sigma^1_i$ predicate of $x$ with parameters,
+$i>0$, has the form $A_i(P,x)$ for an arithmetic row $P$ in the
+parameters.
+\end{lemma}
+\begin{proof}
+Pack each real block into one function by projections, with an
+arithmetic right inverse. In the innermost existential test in the
+current polarity, include in the last tape the numerical Skolem
+functions of the arithmetic matrix. For each fixed subformula these
+can be obtained by least witnesses with earlier universal numbers
+as arguments. A finite test checks the first $j$ numerical instances
+for $j$ steps on the available prefixes, postponing any unavailable
+read. A failed full instance is eventually detected, and true
+instances with correct witnesses pass all tests. Decode the tapes
+from the nested pairs, dropping the last zero component from $O$.
+The section equation fixes the tapes successively. The last
+$\neg A_0$ says that all tests pass. Each preceding step places
+an existential real before the negation in the required polarity.
+This is the parameterized path normal form of \cite[Sec.~3]{paths}.
+\end{proof}
+
+\section{Bounded collection of truth bits}
+
+\begin{lemma}\label{bounded}
+Over $\A$, number induction for prenex $\Sigma^1_i$ formulas,
+$i>0$, is equivalent to the existence for each such formula of its
+truth set on each bounded numerical interval. Moreover on that
+interval one real can record first-block witnesses for the true
+positions.
+\end{lemma}
+\begin{proof}
+Write the formula $\exists F\,B(x,F)$ with $B$ in $\Pi^1_{i-1}$
+or arithmetic. For a bound $t$ consider the attainable lengths
+$b\le t+1$ of lists of distinct $x\le t$ with a real coding witnesses
+for all listed positions. This is $\Sigma^1_i$. Encode the numerical
+list with the existential real. The bounded universal checks of $B$
+are arithmetic at $i=1$, and otherwise the universal number can be
+absorbed into the first universal set block by coding numbers as sets.
+There is no movement of a number quantifier past an existential real.
+
+Induction gives a greatest attainable length. Indeed in the absence
+of a greatest one, existence of an attainable length at least $j$
+would propagate from zero through $t+2$, a contradiction. An unlisted
+true position would extend the maximizing list by one, using
+arithmetic comprehension to append its witness. The list therefore
+gives both the truth bits and the asserted record. Conversely use a
+bounded truth set through any proposed counterexample to apply
+ordinary set induction, extending the set by all numbers beyond
+the bound.
+\end{proof}
+
+\begin{corollary}\label{reduct}
+The total reduct satisfies $T_{n(w),m(w)}$. Conversely this theory
+proves the existence of each individually requested answer row and
+of each individually required witness.
+\end{corollary}
+\begin{proof}
+At the last $\bh$ fix $t=0$ and apply Lemmas~\ref{point}
+and \ref{normal} to obtain comprehension, using complements for
+the opposite polarity. At the last $\bp$ use Lemma~\ref{bounded}
+if that position exceeds the last $\bh$. Lower levels are covered
+by padding quantifier prefixes. In the converse direction use
+comprehension for $\bh$, Lemma~\ref{bounded} for $\bp$, and excluded
+middle followed by a singleton or the empty row for $\bs$.
+The last argument works at any projective level. Each positive
+point test supplies its own witness by its definition.
+\end{proof}
+
+\section{The word orders and lengths}\label{order}
+
+A digit is a finite list of numbers extended by zeros on the right.
+Compare by length plus sum, then length, then lexicographically.
+A string of $\ell$ digits supplies $b(i,j)$ for $i<\ell$.
+For $k\ge1$ use two lists of nested subsets of $[0,\ell)$, one
+per sort, at rounds $0$ through $k$. Include constants at zero.
+At round $r<k$ every operation on every tuple present at $r$ has
+a value in round $r+1$. Take the union of these call domains,
+requiring identical values on repetitions. Put predicate bits on
+the final round. Test the rules of Section~\ref{test} on all
+assignments there for which all calls in a rule are defined. Use
+actual numerical operations and reads whenever called. Call this a
+board. All required numerical outputs must fit.
+
+Let $B(w,k)$ be the tree of strings with no board. A board persists
+on extension, and restricting a board to fewer rounds gives a board
+there. All tests are primitive recursive by finite array search.
+Set
+\[
+ C(w)=\sum_{k\ge1}\KB(B(w,k)),
+\]
+with proper extensions smaller than prefixes. Let $H_{w,k}(u)$ be
+the first empty length when digit $j$ has weight at most $(u+j+2)^2$.
+
+\begin{theorem}\label{fixed}
+For $n=n(w)$ and $m=m(w)$ the order and function assertions of
+Theorem~\ref{main} hold, with
+\[
+ \PT(T_{n,m})=\{u\mapsto f(u,H_{w,k}(u+c)):
+           f\text{ primitive recursive},\ k\ge1,\ c\in\N\}.
+\]
+\end{theorem}
+\begin{proof}
+For a fixed block, given a purported infinite stream, interpret the
+calls in order of rounds, including only necessary outputs. There
+is a standard finite bound on their number before seeing the stream,
+by iterating a polynomial in the preceding round size. Use actual
+sets for row names, fresh names for new choices and the same output
+for a repeated call. Interpret the finitely many predicate cells
+by their fixed formulas. Corollary~\ref{reduct} gives the required
+choices by finite existential elimination. A long enough prefix
+contains every name and numerical value, contradicting absence of
+a board. A descending sequence in the Kleene--Brouwer order yields
+a branch by stabilization of successive coordinates, using arithmetic
+comprehension. This proves the upper bound on finite initial sums
+and their successors, and the assertion about proper segments.
+
+For the converse take universal numerical read conditions that the
+theory proves impossible on a total input graph. By
+Corollary~\ref{reduct} the universal rules with these conditions
+are inconsistent. Herbrand's theorem with equality gives finitely
+many inconsistent ground instances. At a round bound covering their
+term depths any board would interpret all these instances, including
+congruence. Thus one block contains every locally correct string,
+meaning that all checks with available reads hold. This argument
+uses only the necessity part of Lemma~\ref{point}.
+
+As detailed in \cite[Sec.~3]{section}, put the next element of a
+decreasing list and the accepting comparison transcript with its
+predecessor in each new digit, omitting the transcript in the first.
+The start, transition and acceptance checks are universal numerical
+conditions. The graph row turns total records into internal finite
+computations. Hence the tree of decreasing lists for a certified
+recursive order maps into one block preserving one-step extension.
+Its root rank is the input type and is bounded by the position of
+the image root. An arithmetic comparison without a certified machine
+can first be replaced by the recursive comparison tree of
+\cite[Sec.~3]{section}, guessing subformula bits and numerical
+witnesses. Correct bits lift every finite descent and an infinite
+branch would contradict the given minimum principle.
+
+For functions use the successive live configurations of a provably
+total counter program. A fixed number of registers with unit increments
+gives weight at most $a(u+j+1)+b$ for fixed $a,b$. Shifting $u$ fits
+the quadratic control. The finite simulation up to the first empty
+length therefore suffices. In the other direction the controlled
+levels have primitive recursive search bounds, and arithmetic
+comprehension would supply a branch if every level were inhabited.
+This proves totality of each indicated clock and postprocessing.
+\end{proof}
+
+\section{Strictness at successive induction levels}\label{strict}
+
+Write $w_{n,m}=\bh^n\bp^{m-n}$ and $C_{n,m}=C(w_{n,m})$.
+For uniform arguments use these particular words, without unused
+high point predicates.
+
+\begin{lemma}\label{up}
+If $m>n$ or $m=n=0$, then
+$T_{n,m+1}\vdash\WO(C_{n,m})$.
+\end{lemma}
+\begin{proof}
+Work with an arbitrary stream. Code by one real the actual sets
+for all names in a partial computation, together with the finite
+numerical call record. Use fixed arithmetic definitions for the
+helpers. We claim existence of such a semantically correct computation
+through a given number of calls is $\Sigma^1_{m+1}$.
+
+At a whole row of level $i\le n$ require correct truth values at
+every number. Positive entries require $\forall x\,\Sigma^1_i$
+with an arithmetic guard. This is $\Pi^1_{i+1}$ by promoting the
+leading number to a universally quantified set. Negative entries
+require at most $\Pi^1_{i+1}$ as well. Here $i+1\le m$.
+At an initial segment of level $i\le m$ store first-block witnesses
+for all true entries up to its bound, using Lemma~\ref{bounded}.
+Checking them is at most $\Pi^1_{i-1}$, and checking negative entries
+is $\Pi^1_i$. Thus the extra universal block needed for a whole row
+is avoided. A point bit can likewise store one witness when true.
+For a witness call require that it works if a witness exists, a
+$\Pi^1_i$ condition by \eqref{pos} with the semantic tests substituted.
+All these checks, universally quantified over numerical call indices,
+are jointly $\Pi^1_m$ or arithmetic at zero. The outer existential
+code gives the claim.
+
+Induction on the number of calls is now available. Extend the code
+one operation or one predicate cell at a time by arithmetic
+comprehension, using the individual existence results above, including
+the witness record for a bounded answer. Repetitions reuse earlier
+outputs. The call schedule has a primitive recursive bound in $k$,
+and dummy steps after completion are harmless. Thus every round
+bound gives a board on some prefix. Stabilization of the outer
+block index and the argument of Theorem~\ref{fixed} finish the proof.
+\end{proof}
+
+The restriction $i+1\le m$ in this proof is substantive. In the
+first step above comprehension a variable list of whole top rows
+requires a different argument.
+
+\begin{lemma}\label{inner}
+For $n>0$ and $m\ge n$, adding $\Sigma^1_n\AC$ to $T_{n,m}$
+is conservative for $\Pi^1_2$ sentences. In particular this applies
+after adding the stronger induction scheme.
+\end{lemma}
+\begin{proof}
+At one use the hyperjump to decide extendibility of analytic witness
+trees and take least extendible successors. At two use the
+$\Sigma^1_2$ choice theorem of \cite[Sec.~VII.6]{simpson}.
+For $n\ge3$ we give the relativization detail. The input facts are
+Simpson's constructible inner model theorems
+\cite[Secs.~VII.3--6, summarized in I.13]{simpson}. For a parameter
+$X$ the reals of $L(X)$ form an inner model of $T_n$, with the same
+numbers and arithmetic, satisfying relative constructibility and
+therefore $\Sigma^1_n$ choice. For real parameters there,
+$\Sigma^1_2$ and $\Pi^1_2$ formulas are absolute. The predicate
+$Y\in L(X)$ on reals has a $\Sigma^1_2$ definition. In the countable
+set interpretation one witnesses a constructible level containing
+$Y$ by a well-founded code with its construction sequence. The
+satisfaction records can be included in the code, leaving arithmetic
+checks and well-foundedness. Equivalently use the $\Sigma^{\rm set}_1$
+definition and the translation of VII.3.24.
+
+We must still verify induction in the inner model. For each fixed
+prenex $\Sigma^1_m$ or $\Pi^1_m$ formula with inner parameters,
+its relativization is equivalent on those parameters to an ambient
+formula in the same class. For the last two blocks use absoluteness.
+Working outwards, a relativized existential block is
+$\exists Y\,(Y\in L(X)\land B^*(Y))$, where $B^*$ now starts
+universally with at least two blocks. The $\Sigma^1_2$ guard fits
+by merging its existential witnesses with $Y$ and its universal
+block with the next block. The equivalence for $B^*$ is needed
+only at inner $Y$. Dualize for a universal block. This uses only
+prenex operations on set quantifiers. Ambient induction with the
+additional parameter $X$ now proves every corresponding inner
+induction axiom.
+
+For a $\Pi^1_2$ conclusion $\forall X\exists Y\,\theta(X,Y)$ with
+arithmetic matrix, take the inner model at this very $X$, apply the
+relativized finite proof and use arithmetic absoluteness. Tuples are
+coded by joins. This argument does not invoke conservation over a
+weaker base as if it automatically persisted under new axioms.
+\end{proof}
+
+\begin{corollary}\label{old}
+The intermediate theory $S_n$ of \cite{graphs} has the same
+$\Pi^1_2$ consequences as $T_{n,n+1}$. Hence its finite-star
+ordinal and its class of provably total recursive functions are
+exactly those of $\bh^n\bp$.
+\end{corollary}
+\begin{proof}
+For $n>0$ the intermediate theory there is
+$T_{n,n+1}+\Sigma^1_n\AC$. Apply Lemma~\ref{inner}. At zero the
+theories coincide by definition. The ordinal and function claims
+use only $\Pi^1_1$ and arithmetic sentences.
+\end{proof}
+
+\begin{lemma}\label{first}
+For every $n$, $T_{n,n+1}\vdash\WO(C_{n,n})$.
+\end{lemma}
+\begin{proof}
+At zero apply Lemma~\ref{up}. Otherwise work temporarily with
+$\Sigma^1_n$ choice. In the computation of Lemma~\ref{up}, for
+a whole row at level $n$ first form the correct row by comprehension.
+Use choice to attach to it a single array of first-block witnesses
+for all positive entries, with dummy witnesses elsewhere. The
+requirement on one component is arithmetic or $\Pi^1_{n-1}$ with
+the row as parameter. Checking this record now has complexity
+$\Pi^1_n$, including the negative bits. Thus existence of a partial
+computation is $\Sigma^1_{n+1}$ as required. The induction proof
+applies, and Lemma~\ref{inner} transfers well-ordering back.
+\end{proof}
+
+\section{The limit at fixed comprehension}\label{limit}
+Every two-sorted formula is equivalent over $\A$ to a prenex
+projective formula at some finite level. Replace bound numbers by
+the values at zero of functions, then move all real quantifiers to
+the front. Arithmetic decoding is left in the matrix. Dummy blocks
+permit an existential start. Consequently
+\[
+       T_{n,\omega}=\bigcup_{m\ge n}T_{n,m}
+\]
+up to deductive equivalence. The ordinal is the supremum and the
+function class is the union by finiteness of proofs.
+
+\begin{lemma}\label{omega}
+The theory $T_{n+1}$ proves
+$\WO(\sum_{m\ge n} C_{n,m})$ for each fixed $n$.
+\end{lemma}
+\begin{proof}
+Use one countably coded $\beta$-model of $T_n$, available in
+$T_{n+1}$ by \cite[Secs.~VII.2 and VII.7]{simpson}. At zero one can
+take a coded $\beta$-model of $\mathsf{ATR}_0$. Form arithmetic
+truth relative to its code by arithmetical transfinite recursion.
+Satisfaction of two-sorted formulas in the coded model now reduces
+uniformly to arithmetic truth, since row quantifiers run through
+numerical names. This is satisfaction for one coded structure.
+
+For any internal stream and any numerical $m,k$ evaluate the required
+calls over that model. At the first $n$ levels the fixed comprehension
+instances give the whole rows. At all higher levels, evaluated by
+the satisfaction relation, only bounded answers are requested.
+For each such bound collect the correct finite bit string in the
+ambient theory and use in the model the row coding this numerical
+string. Its existence follows from one fixed arithmetic comprehension
+instance with the string code as parameter. Positive witnesses are
+chosen by least satisfying name. The argument is uniform in $m$:
+the formulas $A_i$ are generated by recursion on $i$, and the
+satisfaction recursion gives their two local clauses for all $i$.
+No correctness of the model about the actual projective predicates
+at these levels is needed.
+
+Thus there is no branch coded in the model through any of these
+trees. Each tree itself has a code there by the fixed arithmetic
+definition with $m,k$ as parameters. By $\beta$-correctness there
+is no external branch either. The sum is well-ordered by stabilization
+of its numerical indices.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+At each finite step Lemmas~\ref{up} and \ref{first} put an order of
+the old type, and hence its successor, within the new theory.
+Lemma~\ref{omega} does the same for the limit, since the sum bounds
+all the summands. For functions these proofs give uniform totality
+of the previous controlled lengths over $k$, and at the limit over
+$m,k$. Enumerate the primitive recursive postprocessings with the
+other numerical parameters. On input $u$ take one plus the maximum
+of the first $u$ outputs at $u$ (zero for the empty maximum).
+Universal evaluation of primitive recursive definitions is provably
+total in arithmetic by induction on their construction. The new
+theory therefore proves totality of a function eventually exceeding
+every old one. The union assertion was proved above.
+\end{proof}
+
+\section{A single order with marked cuts}
+
+For each $n$ make a row of blocks, and order the rows by $n$.
+Introduce points $e_{n,m}$ and $e_{n,\omega}$ at the indicated places:
+\[
+ \W=\sum_{n<\omega}
+       \left(\sum_{m=n}^{\infty}(C_{n,m}+\{e_{n,m}\})
+                         +\{e_{n,\omega}\}\right).
+\]
+The inner sum runs through finite $m$. The tags, markers, board
+test and comparisons are primitive recursive.
+
+\begin{theorem}\label{whole}
+The position of each $e_{n,m}$, including $m=\omega$, is exactly
+$\lambda_{n,m}$. The order has type $|\Z|_{\Pi^1_1}$, and each
+standard proper initial segment is provably well-ordered in $\Z$.
+The functions provably total recursive in $\Z$ are precisely the
+primitive recursive postprocessings of $u$ and a single shifted
+$H_{w_{n,m},k}(u+c)$ for fixed finite parameters.
+\end{theorem}
+\begin{proof}
+The ordinal of each theory considered is additively indecomposable.
+For any two smaller ordinals choose larger certified well-orders
+and use their provably well-ordered sum. Adjoining a last point
+shows that the sum remains strictly below the supremum.
+Consequently each new finite block absorbs all preceding summands
+by \eqref{chain}, using induction first on the row and then on
+$m$. At the limit the positions have supremum $\lambda_{n,\omega}$.
+Lemma~\ref{omega} also bounds the marked row internally, since
+adding end markers preserves well-ordering by the same stabilization
+argument. Any fixed proper segment is contained in finitely many
+such rows. Finally $\Z$ is the deductive union of the $T_n$ by the
+prenex argument of Section~\ref{limit}, now applied to comprehension.
+This gives the order type and the function statement.
+\end{proof}
+
+The markers are inserted in the definition. Their position theorem
+uses the strict inequalities and absorption. It does not locate the
+same cuts in a pre-existing matrix system.
+
+\section{Consistency reduction and verification scope}
+For the full-row word $\bh^n$ a single operation $U_i(P,0)$ gives
+the row of answers at level $i$. The proof translation in
+\cite[Thm.~7.2]{last} applies with these rows. To detail the small
+change, its last path test runs on the last tape paired with $O$.
+Drop that final zero component by the first projection. For each
+earlier section retain the nested projections already used there.
+At the bottom the witness for $a_0$ supplies the failure length.
+At every other level \eqref{pos} and \eqref{neg} give the two
+directions of the existential equivalence, and \eqref{wire} at
+$t=0$ gives the comprehension row. Thus the syntax templates of
+that proof only require one additional projection per decoded tape
+at the final pair and the displayed row equivalence. The translation
+uses a fixed arithmetic proof of prefix decoding and primitive
+recursion on the input formula, with fresh variables.
+
+More precisely, using the formalized Herbrand extraction and
+syntactic proof checks in that argument, a putative refutation $p$
+determines a largest required layer $n(p)$ and round bound $k(p)$
+by primitive recursion. Every word lies in $B(\bh^{n(p)},k(p))$
+under the refutation premise, since a board would satisfy every
+ground instance. Thus the terms of $\W$ at $n=m=n(p)$, block
+$k(p)$, with $j$ empty digits give a primitive recursive descent
+as $j$ increases. The image test on a candidate term is quantifier
+free in primitive recursive arithmetic: check the tags and that
+every digit is empty. Its complement is progressive under the
+premise, giving the same one-instance transfinite induction
+reduction as in the cited proof. This application depends on that
+syntactic verification. The ordinal and function calculations above
+do not require it.
+
+The companion file \texttt{BitWindows.lean} proves Lemma~\ref{point}
+for arbitrary row domains and section operations. Its external
+expansion direction uses choice. The file also proves agreement of
+the point bits under any two window assignments and preservation
+of the clauses when the windows shrink. It does not formalize
+the normal form, the theory comparisons, or the syntactic
+consistency reduction. Those are mathematical arguments in this
+draft. The test still uses finite partial structures. No comparison
+with individual native Bashicu expansions is established here.
+
+\begin{thebibliography}{9}
+\bibitem{last} \emph{Finite relation tables and one last symbol in a
+universal Bachmann--Howard collapse}, companion manuscript.
+\bibitem{graphs} \emph{Graphs of simultaneous choices between consecutive
+comprehension ordinals}, companion manuscript.
+\bibitem{paths} \emph{A two-tape tree for comprehension and the exact
+rank of its well-founded sections}, companion manuscript.
+\bibitem{section} \emph{Section depth in finite tables and the ordinals
+of projective comprehension}, companion manuscript.
+\bibitem{simpson} S.~G.~Simpson, \emph{Subsystems of Second Order
+Arithmetic}, 2nd ed., Sections VII.2--7, summarized in
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{Section I.13}.
+\end{thebibliography}
+\end{document}

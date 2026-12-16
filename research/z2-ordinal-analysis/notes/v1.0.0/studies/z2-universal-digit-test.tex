@@ -1,0 +1,352 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\ATR}{\mathsf{ATR}_0}
+\newcommand{\otp}{\operatorname{otp}}
+\title{A single Bashicu digit test for the first comprehension fragment}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Which tree indices can a proof in $\Pi^1_1$ comprehension certify
+as pathless under an analytic hypothesis? One test with the matrix
+$(000,111)$ gives exactly the union over all such proofs. The
+respondent first expands the matrix, then makes one changed expansion
+for every edge chosen in the input tree. The obligation to answer
+every finite challenge is analytic. Its soundness has a single proof
+in $\Pi^1_2$ comprehension, using the fixed-diagonal termination
+theorem. We construct a unique table of answers by recursion down
+the clock. A family of trees with explicit, uniform termination proofs
+shows that deciding whether the respondent can afford the opening
+move is already hard for the second Turing jump. On generated matrix
+inputs a single optimal digit rule uses only the width of the new
+challenge position.
+\end{abstract}
+\maketitle
+\section{One move before the first challenge}
+Write $T_n=\Pi^1_n\text{-}\mathsf{CA}_0$ with parameters, and
+$\alpha_T=|T|_{\Pi^1_1}$. A validation in $T$ for a uniformly
+primitive recursive family of rooted trees $(S_a)$ is a proof of
+$\forall a(R(a)\to\WF(S_a))$ for a lightface analytic $R$ in
+recursive tree normal form. When $T$ has pathlessness comprehension
+this is equivalent to proving membership in its comprehension set
+under $R$. Its range consists of the indices satisfying $R$ in
+the standard universe. Any family below can include numerical input
+parameters. We use the following companion results.
+\begin{enumerate}
+\item The normalized generated Bashicu order is ordered by nonempty
+paths of changed expansions. The position $\rho(B)$ of a generated
+matrix equals the rank of its digit tree. In particular, for
+$s_h=(0^h,1^h)$, the children of $s_{h+1}$ are the cofinal
+$d_j^h=(0^h,1^h,\ldots,j^h)$ in increasing order, where $i^h$
+denotes a column filled with $i$. Normalization retains empty-height
+columns. See \cite{bm,cuts}.
+\item The pair-sequence calculation gives $\rho(s_3)=\alpha_{T_1}$
+\cite{pair}. The finite-diagonal theorem gives
+$T_2\vdash\WF(d_j^3)$ for each standard $j$, including
+$d_1^3=s_3$. Its uniform conclusion for $s_4$ uses
+$T_2+\Sigma^1_3\text{-}\mathsf{IND}$ \cite{rows}. The fixed
+$j=1$ case suffices for the first-fragment theorem below.
+\end{enumerate}
+
+Fix a recursive rooted challenge tree $S$ and a clock tree $K$.
+An answer to an edge of $S$ is one edge of $K$.
+Call the inclusive test a success if a strategy answers on every
+legal finite challenge, starting at the root of $K$. For the strict
+test the respondent first chooses one child of that root and
+subsequently plays the inclusive game from that child. A strategy
+is a real supplying moves on numbered finite histories. For the
+strict test the opening move is part of its code. Correctness on a
+finite history is an arithmetic test. Hence existence of a strategy
+is analytic, including on inputs for which one of the trees has a path.
+For matrix clocks a legal move is just a digit changing the matrix.
+
+\begin{theorem}\label{comparison}
+Suppose $K$ is well-founded of rank $\beta$. The inclusive test
+accepts exactly the well-founded $S$ of rank at most $\beta$.
+The strict test accepts exactly those of rank less than $\beta$.
+Over $\ACA$, $\WF(K)$ implies soundness of both tests simultaneously
+for all coded trees.
+\end{theorem}
+\begin{proof}
+An input path and a successful strategy produce an infinite clock
+path by recursion on the input length. If a strategy exists and
+$K$ is well-founded, induction up the challenge tree bounds the
+rank at each history by that of the reached clock node. Conversely
+suppose a challenge position has rank at most the clock rank.
+Each challenge child has strictly smaller rank than the clock.
+There is a clock child whose rank is at least that child's rank,
+by the supremum-of-successors formula for tree rank. Choose the
+least such digit. This preserves the inequality on every move.
+The same formula supplies the opening digit exactly when the
+root inequality is strict. It also covers the empty choice at a
+terminal clock. The path argument alone proves the internal
+soundness assertion.
+\end{proof}
+
+\begin{theorem}\label{first}
+For every uniformly primitive recursive family $(S_a)$, the strict
+digit test at $s_3$ accepts precisely the indices in the union of
+the ranges of all $T_1$ validations. $T_2$ proves soundness of this
+single test. For the family of generated matrix queries no single
+$T_1$ validation can cover its range. The inclusive test adds precisely
+the inputs of rank $\alpha_{T_1}$.
+\end{theorem}
+\begin{proof}
+We recall the boundedness argument to specify both quantifiers over
+proofs. Given one validation with guard witnessed by a path in
+$V_a$, form the tree with a header $a$ over the synchronized product
+of $V_a$ and $S_a$. A path contradicts the validation. $T_1$
+therefore proves its Kleene--Brouwer order well-ordered. For each
+accepted input, zip its nodes with prefixes of a true guard witness.
+The resulting map strictly decreases in this one order at every
+edge. Thus all ranks in the range of the fixed proof are bounded
+strictly below $\alpha_{T_1}$ by a single provable order type.
+Conversely for every $T_1$-provably well-ordered recursive order
+$L$, existence of an edge-decreasing labelling in $L$ is a validated
+analytic guard. Its range comprises precisely the trees of rank less
+than $\otp(L)$, as one sees by labelling nodes by their subtree ranks.
+Taking the union gives precisely rank less than $\alpha_{T_1}$.
+
+Apply Theorem~\ref{comparison} and the pair-sequence calculation.
+For the internal soundness proof apply only the path argument to
+$T_2\vdash\WF(s_3)$. On generated matrix queries the accepted ranks
+are cofinal in $\rho(s_3)$, already on the children $d_j^2$.
+The bound for a single $T_1$ validation excludes cofinality.
+\end{proof}
+
+For matrix inputs the same set has an entirely numerical guard.
+Ask for a nonempty finite changed-digit path from $s_3$ to the input.
+Internal soundness follows by concatenating that path with any alleged
+infinite continuation. Externally the guard is also the literal
+column comparison $A<s_3$ on generated inputs. Thus a single extra
+comprehension level certifies the union even when membership must be
+demonstrated by finitely many written digits. The assertion of exact
+coverage is external; it does not supply a transformation of arbitrary
+challenge proofs into computable winning strategies.
+
+\section{An optimal digit on generated inputs}
+Let $w(A)$ count columns, including columns of normalized height
+zero. Set $q(w)=\max(0,w-1)$. For generated inputs the following
+rule removes the strategy quantifier entirely.
+
+\begin{theorem}\label{width}
+In the inclusive matrix game on $A\le B$, answer a move to $A'$
+with the digit $q(w(A'))$. In the strict game on $A<B$, open
+with $q(w(A))$ and then use the same rule. These strategies win
+at every height. The digit bound is the least possible function
+of the new challenge width, even for clocks of height one.
+\end{theorem}
+\begin{proof}
+We show that for generated $X<B$, the child of $B$ at digit
+$q(w(X))$ is changed and is at least $X$. A nonempty pivotless $B$
+has only its deletion as a child; every proper descendant is at or
+below it. At a pivot the children $B[k]$ are nested word prefixes
+after padding rows with zeros: increasing $k$ appends one more
+copy of the same nonempty block with its prescribed shifts.
+The width at digit $k$ is $w(B)-1+k\ell$, with $\ell\ge1$ the
+copied length and $w(B)\ge2$. Hence at digit $q=q(w(X))$ the
+width is at least $w(X)$. Some child $B[j]$ is at least $X$ by
+reachability. If $j\le q$ this suffices. Otherwise $B[q]$ is a
+prefix of $B[j]$ at least as long as $X$. In lexicographic order
+$X\le B[j]$ then implies $X\le B[q]$: either a smaller column
+occurs within that prefix or $X$ is itself a prefix. Every
+child at a pivot is changed. This sharpens the width estimate
+used for path search in \cite{hardy}.
+
+After a challenge $A\to A'$ the invariant gives $A'<B$.
+The preceding inequality restores $A'\le B[q]$. The same
+argument before play supplies the strict opening. For optimality
+take $B=s_1$ and let the challenge delete the last column of a
+word of $w+1$ zero columns. There remain $w$ forced deletions.
+The reply $B[k]$ consists of $k+1$ zero columns. If $k+1<w$
+the clock cannot answer all of them. At $w=0,1$ zero is the
+least digit. This also supplies the lower bound for a strict
+opening by starting directly with $w$ zero columns.
+\end{proof}
+
+Thus on generated matrices column comparison, success with some
+strategy, and success with this fixed stream of digits give the
+same predicate, with $\le$ or $<$ according to the opening rule.
+The respondent can discard its own matrix when computing the digit.
+For arbitrary recursive trees, the corresponding strategy may
+require the table below.
+
+\section{A common table for all challenges}
+The strategy quantifier can be removed from the evaluation using a
+single table. For a clock node $v$ and a challenge node $u$, put
+\[
+ D(v,u)\quad\longleftrightarrow\quad
+   (\forall u'\text{ child of }u)(\exists v'\text{ child of }v)
+                     \ D(v',u').                                      \tag{1}
+\]
+The row at $v$ contains bits for every challenge node in the given
+countable family, including ill-founded challenges. For a recursive
+clock and a uniformly recursive family these are numerical indices.
+The strict test at a root $v$ reads $\exists v'\,D(v',u)$ over its
+children; the inclusive test reads $D(v,u)$.
+
+\begin{proposition}\label{table}
+In $\ATR$, a well-founded clock has a unique table satisfying (1).
+It computes a common winning strategy on all accepted inputs by
+choosing the least successful response. For a fixed recursive
+well-founded clock and a fixed uniformly recursive family the table
+is hyperarithmetic.
+\end{proposition}
+\begin{proof}
+Use arithmetical transfinite recursion over the Kleene--Brouwer
+order of the clock histories; children precede their parents.
+The recursion defines a whole row at a time and never recurses on a
+challenge. Induction in the same order proves uniqueness. If a
+strategy wins, each reachable pair has a successful continuation.
+Induction on the clock puts each such pair in the table. Conversely
+at a true pair the least numbered successful child can answer any
+challenge child. For recursive data this arithmetical recursion along
+a recursive well-order is hyperarithmetic. The conclusion concerns
+one oracle for the whole family. It gives no finite jump bound
+independent of the clock.
+\end{proof}
+
+The set existence used here has an exact strength when the clock
+may be arbitrary. Over $\ACA$, existence of a table for all pairs
+of coded well-orders with every strict predecessor available as a
+move is equivalent to $\ATR$. The forward construction from $\ATR$
+is the same recursion along the clock order itself. For the converse
+take orders $X,Y$ with $Y$ the clock. For each $a\in X$ for which
+$D(b,a)$ holds at some $b\in Y$, let $f(a)$ be the least such $b$.
+Its graph exists by arithmetic comprehension. If $x<a$ and $f(a)$
+exists, (1) gives $f(x)<f(a)$. The domain is initial. The range is
+initial as well: if $c<f(a)$, take the least $x\le a$ with
+$f(x)\ge c$. If $f(x)>c$, then $\neg D(c,x)$ supplies $z<x$ with
+no successful response below $c$, contradicting minimality of $x$.
+Thus $f(x)=c$. If both initial segments are proper, take their
+least omitted elements $a,b$. Every $x<a$ has $f(x)<b$, giving
+$D(b,a)$ by (1), a contradiction. This constructs an initial
+embedding in one direction. Comparability of well-orders implies
+$\ATR$ \cite[Theorem 2.1]{ms}. This reversal concerns arbitrary
+coded well-orders, rather than the single matrix $s_3$.
+
+\section{The next seed and the cost of deciding strictness}
+There is an all-height version for the theories axiomatized by the
+diagonals themselves. For $h\ge2$ let
+$V_h=\ACA+\{\WF(d_j^h):j\in\mathbb N\}$. The diagonal ordinal
+calculation in \cite{rows} gives $|V_h|_{\Pi^1_1}=\rho(s_{h+1})$.
+The strict test at $s_{h+1}$ therefore realizes the union of all
+$V_h$ validations, and $V_{h+1}$ proves its soundness from the
+single axiom $\WF(d_1^{h+1})$. This use of validations requires
+no pathlessness comprehension in $V_h$. Identifying $V_h$ with
+individual projective fragments in ordinal strength is a separate
+question.
+
+For full second-order arithmetic the corresponding test allows one
+finite choice of height $h$ followed by strict play at $s_h$.
+Assuming the full-order identification in \cite{bm} and the
+fixed-height termination proofs in \cite{forest}, its range on
+any given recursive tree family is exactly the union of the ranges
+of the validations in $Z_2$. Indeed, the seed ranks are cofinal in
+$|Z_2|_{\Pi^1_1}$. The boundedness proof of Theorem~\ref{first}
+shows that one height suffices for all outputs of any one validation.
+Conversely at each standard height $Z_2$ proves soundness of the
+digit test by path concatenation. The union itself is a single
+analytic guard. On matrix inputs $Z_2$ cannot prove its uniform
+soundness, since the accepted ranks are cofinal in $|Z_2|_{\Pi^1_1}$.
+
+For each fixed $j$, $T_2$ proves soundness of the inclusive test
+at $d_j^3$. The union of these tests is extensionally the strict
+test at $s_4$. On native inputs it contains every generated matrix
+strictly below $s_4$. The single proof of its soundness in
+$T_2+\Sigma^1_3\text{-}\mathsf{IND}$ uses the uniform part of
+\cite{rows}. Thus $\rho(s_4)\le\alpha_{T_2}$. Equality would
+give an exact universal strict digit test for all $T_2$ validations,
+by the same two directions as in Theorem~\ref{first}. Conversely
+if this strict test covers every $T_2$ validation on native inputs,
+then $\alpha_{T_2}\le\rho(s_4)$, provided $\alpha_{T_2}$ lies at
+or below the type of the full native order (as follows from the
+full-order identification). Indeed, if $\rho(s_4)<\alpha_{T_2}$,
+some $T_2$ validation accepts $s_4$ itself. The strict test rejects
+that input. Coverage is the open implication.
+
+There is one matrix-defined oracle relative to which a counterexample
+to coverage can be found by ordinary proof enumeration. Choose a
+universal recursive family of challenge trees containing the trees
+$C_e$ of finite strict descents in presented recursive orders $L_e$,
+and also the trees $C_e^+$ with a forced first edge above the root
+of $C_e$. Use finite accepting computation traces as part of each
+edge when a comparison is given by machine code. Every actual
+comparison then has a certified move, and projecting away the
+traces preserves the rank at each node by induction. If $L_e$ is
+a well-order, $\rk(C_e)=\otp(L_e)$, since the rank at a last entry
+is its order position. Construct the single table $D$ of
+Proposition~\ref{table} with clock $s_4$ for this family. At the
+two roots it gives the bit
+\[
+           D(s_4,C_e^+)=1\quad\Longleftrightarrow\quad
+                         \otp(L_e)<\rho(s_4)
+             \qquad\text{for well-orders }L_e .
+\]
+Consequently, given the diagonal lower bound, equality at $s_4$
+is equivalent to the numerical $\Pi^0_1(D)$ assertion that this
+bit is one at every $T_2$ proof of $\mathrm{WO}(L_e)$. Here proof
+codes include the witnesses for any enumerated axioms. If equality
+fails, the search relative to $D$ terminates with a particular
+proof of a well-order of type at least $\rho(s_4)$. If equality
+holds, the same oracle chooses a successful opening digit and every
+subsequent response for every such proof. The fixed table is
+hyperarithmetic. Evaluating it at all proof codes is still a
+universal assertion; the reduction does not establish it.
+
+\begin{proposition}
+At either $s_3$ or $s_4$, deciding whether the opening move is
+possible is $0''$-hard even on a family admitting an explicit
+primitive recursive inclusive strategy. Every tree in the family
+has a termination proof uniform in the index relative to termination
+of the clock.
+\end{proposition}
+\begin{proof}
+Write $B$ for the seed, $\beta$ for its limit rank, and $\beta_j$
+for the strictly increasing ranks of $B[j]$. Let $k_e(t)$ count
+the distinct elements enumerated in the first $t$ steps of machine
+$e$. Give the challenge a root whose child $t$ carries a copy of
+the digit tree of $B[k_e(t)]$. In the inclusive game answer $t$
+with $k_e(t)$ and copy every subsequent digit. This proves the
+uniform termination claim and gives the rank
+\[
+                   \sup_t\bigl(\beta_{k_e(t)}+1\bigr).
+\]
+For a finite enumeration this is strictly below $\beta$; for an
+infinite enumeration it is $\beta$. Thus the strict test on this
+promised family decides finiteness of a computably enumerable set.
+For completeness, a predicate $\exists x\,\forall y\,P(e,x,y)$
+with recursive $P$ reduces to finiteness: at stage $t$ select the
+least $x\le t$ passing the first $t$ tests, or $t+1$ if none passes.
+Enumerate a fresh number whenever the selection changes. It stabilizes
+exactly if some $x$ passes all tests. Finiteness itself is
+$\Sigma^0_2$, so this example has exactly that complexity. The
+general strict test could have higher complexity.
+\end{proof}
+
+\begin{thebibliography}{5}
+\bibitem{bm} A. P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision fd800ec}.
+\bibitem{cuts} \emph{Bashicu matrix stage cuts}, companion manuscript
+\texttt{z2-matrix-stage-cuts.tex}, December 2026.
+\bibitem{hardy} \emph{Cantor normal forms and Hardy descent in BM4},
+companion manuscript \texttt{z2-native-hardy.tex}, width lemma.
+\bibitem{forest} \emph{Native parent forests}, companion manuscript
+\texttt{z2-native-parent-forests.tex}, fixed-height termination.
+\bibitem{pair} \emph{Pair-sequence comparison}, companion manuscript
+\texttt{z2-pair-segment.tex}, December 2026.
+\bibitem{rows} \emph{Finite rows}, companion manuscript
+\texttt{z2-finite-rows.tex}, fixed-diagonal theorem, December 2026.
+\bibitem{ms} A. Marcone and R. A. Shore, \emph{The maximal linear
+extension theorem in second order arithmetic},
+\href{https://arxiv.org/abs/1009.1528}{arXiv:1009.1528}.
+\end{thebibliography}
+\end{document}

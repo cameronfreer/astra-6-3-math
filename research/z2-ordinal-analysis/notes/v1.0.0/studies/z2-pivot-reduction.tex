@@ -1,0 +1,1962 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.99in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\Prf}{\mathrm{Prf}}
+\newcommand{\Tot}{\mathrm{Tot}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\htm}{\operatorname{ht}}
+\newcommand{\Ord}{\mathcal O}
+\newcommand{\cut}[1]{\mathord{\downarrow}#1}
+\newcommand{\seq}{\Rightarrow}
+\newcommand{\app}{\mathbin{{}^\frown}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\pr}{\mathrel{\triangleleft}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\empt}{\langle\,\rangle}
+\newcommand{\val}[2]{[#1]_{#2}}
+\newcommand{\nt}[1]{\mathsf N_{#1}}
+\newcommand{\kc}{\mathsf K}
+\newcommand{\run}{\mathsf{run}}
+\newcommand{\send}{\mathsf{send}}
+\newcommand{\live}{\mathrm{Live}}
+\newcommand{\ordT}{|\Z|_{\Pi^1_1}}
+\title[Finite copying and proof reduction]{Finite copying and proof reduction\\
+for full second-order arithmetic}
+\author{}
+\date{Research manuscript, December 2026}
+\begin{document}
+\begin{abstract}
+We assign a generated Bashicu matrix to each finite challenge to a proof
+of pathlessness in full second-order arithmetic. The assignment uses
+one pivot per letter of the challenge. Its finite invariants give a
+uniform proof in primitive recursive arithmetic that legal extensions
+strictly decrease the matrix. We use a two-sided calculus with cut.
+A single copy supplies all the continuations for numerical induction.
+At a comprehension inference the location of a declaration names the
+set. Opening a membership witness moves some of these names and fixes
+all parameters of the definition being opened.
+
+For the converse we give a direct account of the finite-diagram
+reflection argument on countable ordinals. We obtain the ordinary
+proof-theoretic ordinal, a consistency proof by descent, and two
+conservation results. Termination from each fixed seed axiomatizes the
+closed $\Pi^1_1$ consequences over arithmetical comprehension.
+For closed $\Pi^0_2$ consequences it suffices over primitive recursive
+arithmetic to run the successive digits $x,x+1,\ldots$ at each fixed
+seed. We treat prescribed machine indices as well as functions.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+
+The finite objects used here are the generated matrices of the
+Bashicu matrix system, version 4. We use ordered graphs as their
+coordinates. For example, the two-vertex graph $S_h$ has the single
+possible edge in each of $h$ colors. Its matrix is $(0^h)(1^h)$,
+where $a^h$ means $h$ repetitions. Every object below $S_{h+1}$
+has a presentation in $h$ colors. An arbitrary edge into the last
+vertex may be used for copying. A specified edge is exposed by
+a bounded sequence of ordinary Bashicu expansions.
+
+Write $\Ord$ for the order of Section~\ref{graphs}.
+A rooted tree $T_e$ is presented by a fixed primitive recursive
+predicate of $e$ and a finite word. The presentation includes
+computation certificates when needed. Write $W_e$ for the
+sentence of pathlessness in Section~\ref{sources}, and
+$\Prf(\pi,A)$ for its two-sorted calculus with full comprehension.
+In an argument place of $\Prf$, a displayed formula denotes its
+code, with numerical parameters replaced by their numerals.
+
+\begin{theorem}[Finite reduction]\label{main}
+There are primitive recursive $s,L$ for which $\PRA$ proves
+the following, uniformly in $\pi,e,u,i$. If
+$\Prf(\pi,W_e)$ and $u\in T_e$, then
+\[
+             L(\pi,e,u)\in\Ord,\qquad L(\pi,e,u)<S_{s(\pi,e)}.
+\]
+If also $u\app i\in T_e$, then
+\[
+             L(\pi,e,u\app i)<L(\pi,e,u).
+\]
+The strict inequality is witnessed by a primitive recursive
+nonempty path of changed Bashicu expansions. The first label is
+chosen before any letter is given. If $q$ is the maximum depth
+of a formula in the proof, counting the negative universal of
+Section~\ref{sources} as one, one can take $s=q+5$.
+\end{theorem}
+
+There is no hypothesis on a run of a program, or on a future
+extension of $u$. Each of the two displayed conclusions is a
+universal numerical assertion. The proof below specifies the
+algorithms by finite records and bounded tests. It is a proof on
+paper about $\PRA$. We give particular attention to the induction
+formulas, since a correctness proof using induction over the future
+behavior of procedures would not give this theorem.
+
+For $h\ge1$ let $A_h$ assert pathlessness of the tree of changed
+native expansions of $S_h$. Let $E(h,x,t)$ say that $t$ iterations
+using the digits $x,\ldots,x+t-1$ from $S_h$ give the empty word.
+Keep the empty word fixed. Put $B_h=\forall x\,\exists t\,E(h,x,t)$.
+In the following schemas $h$ ranges over the standard positive
+integers.
+
+\begin{theorem}\label{consequences}
+In the ordinary convention using primitive recursive well-orders,
+\[
+                       \ordT=\otp(\Ord).
+\]
+Moreover the following pairs have the same closed consequences
+in the indicated classes.
+\[
+\begin{array}{cll}
+\toprule
+\text{Class}&\text{First theory}&\text{Second theory}\\
+\midrule
+\Pi^1_1&\Z&\A+\{A_h:h\ge1\}\\
+\Pi^0_2&\Z&\PRA+\{B_h:h\ge1\}\\
+\bottomrule
+\end{array}
+\]
+One seed suffices to recover each particular consequence. The
+numerical comparison holds for totality of the specified index.
+No set of true universal numerical sentences is adjoined.
+\end{theorem}
+
+The ordinal identity was proved and formalized by Goucher
+\cite{goucher}. The proof here follows his use of saved
+procedures, membership receipts and finite diagrams. We also use
+the idea of a single induction batch from the finite-row work
+\cite{hzy}. The order comparison goes back to Hunter
+\cite{hunter}. We give the graph calculations, the source rules
+and all cases of the reduction to make the bases of the
+conservation results explicit. In particular the upper bound
+will not be inferred from the ordinal identity. General recursion
+on an arbitrary recursive copy of the same ordinal would give
+no such inference.
+
+The proof is organized in two directions. Sections~\ref{graphs}
+and~\ref{charts} are independent of a calculus. They show in
+$\Z$, separately for each height, that the corresponding part
+of the order is well-ordered. Sections~\ref{sources}--\ref{invariant}
+give the reduction. Sections~\ref{logicend}--\ref{printer} take
+up consistency, conservation, computation and uniform reflection.
+
+\section{Finite copying}\label{graphs}
+
+\subsection{The rule}
+The vertices of a graph of width $b+1$ are $0,\ldots,b$. For
+$0\le j<h$ let $R_j$ be a relation directed strictly to the right.
+The constant $K_m^h$ is the complete graph in every color on $m$
+vertices. The empty graph stops. Always allow deletion of the
+last vertex. Otherwise take any edge $aR_r b$ and any digit $v$.
+Keep the prefix before $a$ and put $v+1$ copies of $[a,b)$ after
+it in order. Use subscripts $0,\ldots,v$ for copies. Keep edges
+within each piece and from the prefix to the corresponding
+vertices of every copy. For $i<l$ put
+\begin{equation}\label{cross}
+ x_i R'_j y_l\quad\Longleftrightarrow\quad
+ j<r,\quad xR_j b,\quad (y=a\ \text{or}\ aR_j y).
+\end{equation}
+These are all the edges. The action at digit zero is deletion.
+We shall sometimes truncate the result, which means to follow
+the action with the specified number of deletions.
+
+The canonical rule chooses the largest $r$ with an edge into $b$
+and then the largest such $a$. If there is no edge it deletes $b$
+at every digit. Put $S_h=K_2^h$ for $h\ge1$. The canonical child
+of $S_{h+1}$ at digit $v$ is $K_{v+1}^h$, up to an empty top color.
+A graph is generated if it is obtained from some seed by finitely
+many canonical moves, possibly none. Ignore trailing empty colors
+throughout, retaining the vertex count. Height zero is allowed.
+The column at $y$ consists of the numbers
+\[
+             d_j(y)=|\{x:xR_jy\}|
+\]
+in order of increasing $j$. Compare the resulting words
+lexicographically, padding columns on the right with zeros.
+A proper prefix is smaller. We show that the words distinguish
+the generated graphs and define $\Ord$ by this comparison.
+
+\subsection{The row identities}
+For brevity use $R_{-1}$ for the strict order of all the vertices.
+Write $P_j(y)$ for the set of incoming sources in color $j$.
+On a generated graph the following hold.
+\begin{align}
+ R_j&\subseteq R_{j-1},                                             \label{nest}\\
+ xR_j y&\ \Longrightarrow\ P_j(x)=P_j(y)\cap[0,x),                 \label{tree}\\
+ xR_j y,\quad x<z<y,\quad zR_{j-1}y
+     &\ \Longrightarrow\ xR_j z.                                 \label{interval}
+\end{align}
+In particular two sources into the same endpoint on one row are
+related in that row. Relations are transitive.
+
+\begin{lemma}\label{forest}
+The three properties hold on $K_m^h$ and persist under every
+choice of pivot, as well as deletion. Each action strictly
+decreases the depth word.
+\end{lemma}
+\begin{proof}
+Only copying requires proof. Nesting follows from
+\eqref{cross}. For \eqref{tree} observe that if $j<r$ then
+$aR_j b$. The new predecessors of $y_l$ in this color are
+the old prefix and internal predecessors together with
+\[
+             (P_j(b)\cap[a,b))_i\qquad (i<l)
+\]
+when $y=a$ or $aR_j y$. In this case $y$ and $b$ have
+the same predecessors before $a$. Every member of the
+displayed sets is itself a copy of $a$ or of a descendant
+of $a$ in color $j$. Its predecessors are precisely the
+part of the new list before it, by the old \eqref{tree}.
+For a predecessor within copy $l$, membership in the
+part starting at $a$ entails the same test $x=a$ or $aR_jx$
+if it holds for $y$. Conversely this test for such a
+predecessor implies it for $y$ by transitivity. Thus earlier
+copies occur consistently in the lists. For a prefix
+predecessor only the unchanged prefix matters. If $j\ge r$
+there are no added predecessors and the identity is inherited.
+
+For \eqref{interval} denote the three new vertices by $X<Z<Y$.
+If they occur in the prefix and a single copy, use the old
+property. Otherwise $Y=y_l$ lies in a copy. When $Z=z_t$
+lies in a copy strictly before $l$, the lower edge into $Y$
+gives $j\le r$, $zR_{j-1} b$ and $y=a$ or $aR_{j-1} y$.
+These are valid also for $j=0$ by the convention on row $-1$.
+If $X$ is in the prefix, $XR_j y$ gives $XR_j a$ and hence
+$XR_j b$. Now $XR_j z$ follows from the old \eqref{interval}.
+If $X=x_t$ use $xR_j b$ from the crossing into $Y$ and the
+same argument. If $X$ is in a copy earlier than $t$, the
+crossing into $Y$ gives $j<r$ and $xR_j b$. We have $z=a$
+or $aR_j z$ by $aR_j b$ and the old \eqref{interval}, as
+required for the crossing into $Z$. Finally, when $Z=z_l$
+and $X$ is in an earlier copy, the crossing into $Y$ requires
+$aR_j y$ since $z<y$. Thus $z=a$ or $aR_j z$ by the lower
+edge from $z$. This proves the last case.
+
+At a positive digit the first new vertex at the old position
+$b$ is $a_1$. Its counts below $r$ are exactly the old counts
+at $b$, by the predecessor description. Its count at $r$ is
+$d_r(a)<d_r(b)$. The earlier positions have not changed.
+Deletion gives a proper prefix.
+\end{proof}
+
+One recovers the usual matrix rule from these identities.
+In color $j$ the greatest predecessor of $y$ is the first
+point of $P_{j-1}(y)$, read backwards, where the $j$th
+entry is smaller than $d_j(y)$. Indeed if $x$ is the greatest
+predecessor then $d_j(x)=d_j(y)-1$, and every intervening
+candidate is above $x$ on row $j$ by \eqref{interval}. If
+there is no predecessor the entry is zero. All the other
+predecessors follow by iteration by \eqref{tree}. For a
+canonical copy the extra count at $y_l$, when $j<r$ and
+$y=a$ or $aR_j y$, is precisely
+\[
+                       l\bigl(d_j(b)-d_j(a)\bigr).
+\]
+No other coordinate changes from its source value. This
+is the normalized BM4 expansion of \cite{hunter,goucher}.
+It proves equality of the presentations including individual
+digits. In particular there are no additional objects being
+inserted between old positions.
+
+\begin{lemma}[Exposing an edge]\label{expose}
+An arbitrary pivot on a generated graph can be simulated
+by a nonempty canonical path. Before the prescribed digit
+only digits zero and one are needed. At width $b+1$ in $h$
+colors the length is at most
+\[
+                    1+b\big((b+1)^{h-r}-1\big).
+\]
+\end{lemma}
+\begin{proof}
+Let the desired edge be $aR_r b$ and the canonical pivot
+$pR_t b$. If they differ, use digit one there and truncate
+the result to width $b+1$. The first $b$ vertices are
+unchanged. The last vertex now has predecessor sets
+$P_j(b)$ for $j<t$ and $P_j(p)$ for $j\ge t$. At $j=t$
+this removes just $p$. Thus $aR_r b$ survives, since either
+$t>r$ or $p\ne a$ at $t=r$. Repeat. The tuple of counts
+from $r$ up at the last column strictly decreases
+lexicographically in a box of size $(b+1)^{h-r}$. Each
+preparation costs at most $b$ actions. At the exposed pivot
+the only predecessor sets at $b$ used in \eqref{cross} are
+those below $r$, which have never changed. The prescribed
+digit therefore gives exactly the requested result.
+\end{proof}
+
+\begin{lemma}\label{comparable}
+On generated words strict comparison is nonempty reachability.
+Membership in $\Ord$ and comparison there are primitive
+recursive. In particular
+\[
+                     D<S_{h+1}\quad\Longleftrightarrow\quad
+                     \htm(D)\le h
+                 \qquad(D\in\Ord).
+\]
+\end{lemma}
+\begin{proof}
+Two finite canonical paths from a common start can be read
+with their current words always comparable by prefix. At
+equality, if both paths have remaining moves, read one
+letter on each. The smaller-digit child is a prefix of the
+other. At a proper prefix read only on the longer side, since
+a move loses at most the last old vertex. Stop when the
+longer side has finished, or when equal and one has finished.
+Deletions from the finished word to the shorter word and
+the latter's remaining path then compare the endpoints.
+This procedure takes at most the sum of the two input
+lengths in reading steps. Any two seeds have a common
+start since digit one lowers the height of a seed. Strictness
+in Lemma~\ref{forest} gives the claim. The height assertion
+follows since the first move at $S_{h+1}$ loses a row and
+all generated words in at most $h$ colors are lexicographically below
+that seed. For the latter comparison use the zero initial
+column and the counts at the second column, each at most one.
+
+Here is a bounded recognition algorithm. At actual height
+$h$ and positive width $n$ start at $K_n^h$ and search the
+finite directed graph of words of width at most $n$, using
+canonical moves with digits through $n$ and retaining only
+the first $n$ vertices. There are at most
+$\sum_{k\le n}2^{h\binom{k}{2}}$ graphs. Accept the empty
+graph directly. Each clipped move is a move followed by
+deletions. Conversely a generated input at this height has
+a path from $S_{h+1}$ via some $K_m^h$, by the preceding
+comparison. Widths above $n$ give no change on clipping
+a step from them. A digit above $n$ at a smaller width gives
+the same clipped result as digit $n$. The initial $K_m^h$
+either clips to $K_n^h$ or is reached from it by deletion.
+A search by marking successors for as many rounds as there
+are states suffices. This proves the test. From a depth
+word first reconstruct the graph by the parent scan and
+check the counts.
+\end{proof}
+
+All path operations here admit proofs in $\PRA$. One can
+number the bounded search by bit vectors. To see that no
+path length induction needs an unbounded existence formula,
+store the first predecessor of each newly marked state.
+Conversely propagate inclusion along a given path using the
+stabilized marking. The comparison algorithm takes two
+given paths to a path by a bounded scan. The lexicographic
+box in Lemma~\ref{expose} can be read as a number in base
+$b+1$ for $b\ge1$. We shall also use monotonicity of the
+copy calculation. If a forward graph is included edgewise
+in a generated graph on the same vertices, each of its
+actions is available in the latter, and the output inclusion
+holds by positivity of \eqref{cross}. Intermediate
+preparations in Lemma~\ref{expose} need no such inclusion.
+
+\section{Fixed heights in second-order arithmetic}\label{charts}
+
+This section proves the lower comparison. We include the
+fixed-height version of the argument of
+\cite[\texttt{Converse}]{goucher}. The form of the graph
+rule lets us apply reflection directly to a single current
+block. No choices indexed by an infinite play are required.
+
+\begin{theorem}\label{lower}
+For each fixed $h\ge1$, $\Z$ proves that all plays on
+arbitrary finite forward graphs in $h$ colors terminate.
+It proves $\WO(\cut{S_{h+1}})$ in the presentation of
+Section~\ref{graphs}. In particular $\Z$ proves $A_h$ and
+$B_h$ for each fixed $h\ge1$.
+\end{theorem}
+
+\subsection{Rows on ordinal types}
+Work in $\Z$. By an ordinal we mean the type of a coded
+well-order of a subset of $\Nat$. Equality means isomorphism.
+Strict comparison is isomorphism to a proper initial segment.
+All uses of a property of ordinals require invariance under
+isomorphism. We recall some coding details.
+
+Two well-orders can be compared by matching points with
+isomorphic strict segments. This is a set by comprehension.
+Uniqueness and compatibility of matches follow by least
+disagreement, since no well-order is isomorphic to a proper
+initial segment. If both orders have an unmatched point,
+their first unmatched points have matching predecessor
+segments, a contradiction. In particular all ordinals below
+a given ordinal are represented by the strict initial
+segments of any one code. Every nonempty definable class of
+ordinals has a least member. Restrict the defining test to
+the initial segments of any example, using comprehension.
+A finite tuple of codes can be given by columns of one
+real. All statements about such tuples, including ones of
+variable finite length, refer to coded tuples. Finite choice
+for a fixed formula follows by number induction on existence
+of a partial list, using pairing of real codes at the successor
+step. Number induction with arbitrary formulas is available
+by comprehension and set induction.
+
+Fix $p=h+1$. For $s<p$ define $a\pr_s b$ on ordinal types.
+Use recursion first on $b$ and within each $b$ on $s$.
+Require $a<b$. For every finite list of ordinals $x_i<b$
+and any chosen pins among its coordinates with $x_i<a$,
+there must be a list $y_i<a$ fixing the pins such that
+\begin{align}
+ x_i<x_j&\ \Longrightarrow\ y_i<y_j,\nonumber\\
+ x_i\pr_k x_j&\ \Longrightarrow\ y_i\pr_k y_j
+                                   &&(k<p),\label{inside}\\
+ x_i\pr_k b&\ \Longrightarrow\ y_i\pr_k a
+                                   &&(k<s).\label{boundary}
+\end{align}
+The list can be empty. Only positive requirements are imposed.
+It would be harmless to require equality preservation as well,
+by retaining one coordinate for repeated entries.
+
+On any coded well-order this is an arithmetical recursion
+on the stages $(b,s)$ in lexicographic order. Entries in
+lists are just points. The only tests at the current endpoint
+use previously constructed colors. For completeness, define
+a partial solution through a stage by the displayed equations.
+Two solutions agree on the overlap by the first disagreement.
+If there is a first stage without a solution through it,
+comprehension applied to existence of a partial solution
+containing a positive entry assembles the earlier stages.
+The next entry set is given by the equations, a contradiction.
+The same assembly gives the entire table. Isomorphisms of
+initial segments preserve it by the same argument. Taking
+a code with a last point added therefore defines the
+relations on types, uniformly in the finite number $p$.
+
+Adjoin one formal endpoint $\Omega$ above all coded ordinals.
+Define $a\pr_s\Omega$ by the same requirement, with the
+source lists ranging over all coded finite tuples of
+ordinals. At this endpoint we use $p$ successive formulas,
+one per color. The only tests referring to $\Omega$ on
+the right side of the definition are at smaller colors.
+This is the reason for fixing the height. There is no real
+purporting to enumerate the whole domain of ordinals.
+
+\begin{lemma}\label{rowfacts}
+The relations are nested downwards in color and transitive.
+If $x<a<b$, $x\pr_s b$ and $a\pr_j b$ for every $j<s$,
+then $x\pr_s a$. The upper endpoint $b$ may be formal.
+\end{lemma}
+\begin{proof}
+Nesting discards boundary tests. Compose two copying
+operations at the same level to prove transitivity. Each
+retains the prescribed pins. For the last assertion take
+a list below $a$ to be copied below $x$. Every boundary
+test of color $j<s$ into $a$ also holds into $b$ by
+transitivity. Apply $x\pr_s b$ to this list.
+\end{proof}
+
+\subsection{The first omitted type}
+A diagram is a finite conjunction of order, equality,
+row and endpoint requirements on a numbered list of
+variables, using all $p$ colors. The endpoint atoms are
+$x_i\pr_j\Omega$. Diagrams have numerical codes. For
+fixed $p$ the realization test has a single formula, by
+the preceding definitions and a finite case distinction for
+endpoint colors. Every realizable diagram has a least tuple
+of ordinal types in lexicographic order. For each next
+coordinate minimize among values admitting a completion.
+Induct on the length of the chosen initial part, retaining
+existence of a completion. This is a finite induction on a
+formula about coded tuples, even in a nonstandard model.
+
+Let $\HH$ be the class of all coordinates of these least
+tuples. An ordinal in $\HH$ is called named. The following
+two facts account for the role of minimality.
+
+\begin{lemma}\label{hull}
+A realizable diagram with finitely many named parameters
+has a realization entirely in $\HH$ fixing those parameters.
+Some ordinal is unnamed.
+\end{lemma}
+\begin{proof}
+For the first assertion prepend the defining diagrams for
+the parameters on separate lists of variables and identify
+the appropriate coordinates with the parameter positions
+by equality atoms. The combined diagram has a solution
+using those least defining tuples and the given realization.
+In its least solution every prepended tuple must therefore
+still be least, in their order of occurrence. This uses only
+finite choice of definitions and witnesses.
+
+For the second assertion, a name is a diagram number and a
+coordinate. By comprehension pick the least numerical name
+for each named type, meaning form the set of successful
+names with no earlier name for the same type. Order this set
+by the corresponding types, again by comprehension.
+It is a well-order, since for each nonempty subset the
+class of types represented in it has a least member. Write
+$\delta$ for its type. If all ordinals were named, a name
+for $\delta$ would have below it an order isomorphic to
+a code of $\delta$. Indeed match each point of that code
+to the selected name of the type of its strict initial
+segment, using comprehension. This contradicts proper
+initiality. No choice of a sequence of representative reals
+has been used.
+\end{proof}
+
+\begin{lemma}\label{gap}
+For some ordinal $a$ there is an endpoint $b>a$, real
+or formal, such that $a\pr_s b$ for all $s<p$.
+\end{lemma}
+\begin{proof}
+Let $a$ be the first unnamed type. If there is a named
+type above it take the least such as $b$, otherwise use
+$\Omega$. The named types below $b$ are exactly those
+below $a$. Prove the assertion in increasing order of $s$.
+For a list below $b$ as in \eqref{inside}--\eqref{boundary},
+pin the chosen coordinates by named parameters. Demand all
+its positive internal facts and the required boundary
+edges into $b$. For a real endpoint include $b$ as a named
+parameter and demand the strict bounds by $b$. At the formal
+endpoint use endpoint atoms. Lemma~\ref{hull} gives a
+named solution, hence a list below $a$. When one of its
+entries $y$ satisfies $y\pr_k b$ with $k<s$, all
+$a\pr_j b$ for $j<k$ are already available. By
+Lemma~\ref{rowfacts}, $y\pr_k a$. This proves the
+required boundary clauses.
+\end{proof}
+
+\subsection{A decreasing rank}
+Say a graph is represented by a strictly increasing list of
+ordinals at most $a$ if each $R_j$ is witnessed by $\pr_j$.
+All these tests can now be made on a single well-order
+coding $a+1$ with its table. They are arithmetic in these
+parameters.
+
+\begin{lemma}\label{insert}
+Every finite graph in $h$ colors has such a representation.
+From a representation of a nonempty graph each move gives
+one with strictly smaller last label, allowing a separate
+bottom point for the empty graph.
+\end{lemma}
+\begin{proof}
+First form a chain ending at $a$ with all earlier labels
+related to every later label in each of the $h$ colors.
+Starting with $a$, insert a new point immediately before
+$a$. Use $a\pr_h b$ on the current list, pinning the
+prefix before $a$. The boundary tests for the old $a$
+give all $h$ edges from the inserted point to $a$,
+and the pinned edges into the new point are preserved.
+The old edges into $a$ are still present. Repeat to the
+desired finite length. This proves the first assertion.
+
+In a copy move call the labels of the pivot and the last
+vertex $c,d$. Thus $c\pr_r d$. Use this relation to put
+one new block immediately before the original block, fixing
+the prefix. Use the list of all labels before $d$, pinning
+those before $c$. All internal and prefix edges persist.
+For $j<r$, every source in the new block corresponding
+to an old source into $d$ has a $\pr_j$ edge to $c$.
+This proves the crossing into the first old vertex.
+Transitivity proves the other edges of \eqref{cross}.
+Repeat immediately before the still original block, pinning
+the enlarged prefix each time. In particular the required
+edges from earlier inserted blocks to the newly inserted
+one are included among the pinned-to-block edges. This
+gives all crossings between nonconsecutive copies. After
+$v$ insertions discard $d$. The remaining last point is
+strictly below $d$. Deletion is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+Assign to each graph the least last label of a representation,
+with the separate bottom for the empty graph. This is a
+function by comprehension. Lemma~\ref{insert} applied at a
+representation attaining that least label proves strict
+decrease on every action. By Lemma~\ref{comparable} it also
+proves strict increase of the assigned labels in the order
+of generated graphs of at most $h$ colors. This proves both
+termination and the well-ordering assertion. A perpetual run
+of the successive digits would be a path, proving $B_h$.
+\end{proof}
+
+In ordinary set theory the same proof at each height gives
+well-foundedness of $\Ord$. An infinite descent lies below
+a single seed, for example the one just above its initial
+height. This external argument uses no assumption that an
+ordinal analysis is sound. Internally the proof just given
+has an instance for every fixed height. We return to the
+syntactic uniformity of these instances in Section~\ref{printer}.
+
+\section{A calculus with cut}\label{sources}
+
+\subsection{Arithmetic and syntax}
+Use the two sorts number and set. Set terms are variables.
+Number terms use a fixed finite signature of primitive recursive
+functions, including $0,S,+,\cdot$ and the operations on words and
+finite computations below. Include the finitely many auxiliary
+symbols of their primitive recursive definitions. They have their
+defining equations. This is an ordinary definitional extension
+of second-order arithmetic. For each of the fixed definitions,
+induction on the recursion variable proves existence and
+uniqueness of the finite computation sequence. We do not include
+a symbol for evaluating an arbitrary primitive recursive definition.
+Use equality only at the number sort. Set equality abbreviates
+agreement on every number. Extensional replacement for it follows
+by formula induction, since membership is the only atomic
+observation of a set.
+
+Atoms are $s=t$ and $t\in Y$. Our sole logical constructor is
+\[
+              \nt z(A_1,\ldots,A_k)=
+              \forall z\,\neg(A_1\land\cdots\land A_k)
+              \qquad(1\le k\le2).
+\]
+The binder has either sort, or is absent, written $-$. Put
+$\kc A=\nt{-}(A)$, so $\kc$ expresses negation. This basis
+expresses conjunction by $\kc\nt{-}(A,B)$ and universal
+quantification by $\nt z(\kc A)$. Give atoms depth zero and
+give $\nt z(\vec A)$ depth $1+\max_i\rk(A_i)$, writing
+$\rk$ for depth.
+
+Use finite lists on both sides of a sequent. Allow identity,
+weakening, contraction, exchange and cut. A logical or cut
+rule below has a common side context $\Gamma\seq\Delta$.
+It is suppressed in the following display. Thus an empty
+place denotes the corresponding side context alone.
+\begin{equation}\label{logic}
+ \frac{\seq A\qquad A\seq}{\seq}\ \mathrm{cut}
+ \qquad
+ \frac{A_1(z),\ldots,A_k(z)\seq}{\seq\nt z(\vec A)}
+ \qquad
+ \frac{\bigl(\seq A_i(t)\bigr)_{1\le i\le k}}
+      {\nt z(\vec A)\seq}.
+\end{equation}
+Here $z$ in the middle premise is an eigenvariable and $t$
+in the last rule is a term of the appropriate sort.
+When the binder is absent there is no parameter. The usual
+eigenvariable and capture restrictions apply. Use the
+arithmetic initial sequents
+\[
+     \seq t=t,\qquad \seq l=r,\qquad
+     St=0\seq,\qquad Ss=St\seq s=t,
+\]
+where $l=r$ ranges over term instances of the fixed defining
+equations. Allow replacement of equals in either side formula
+under a left hypothesis $s=t$, either direction. The formula
+with a hole and the two terms can be part of the inference
+record. The particular successor convention $St\ne0$ is
+immaterial.
+
+Write $M(t)$ for $t\in Y$. The induction rule is
+\begin{equation}\label{ind}
+ \frac{\seq M(0)\qquad M(i)\seq M(Si)\qquad M(t)\seq}
+      {\seq}.
+\end{equation}
+The number $i$ is fresh for the side context and the target.
+For a formula $D(x)$ of arbitrary complexity take $Y$ fresh
+for $D$ and the side context. The comprehension rule is
+\begin{equation}\label{comp}
+ \frac{F,G\seq}{\seq},\qquad
+ F=\nt x(M(x),\kc D(x)),\qquad
+ G=\nt x(D(x),\kc M(x)).
+\end{equation}
+Parameters are allowed. The displayed formulas say that $Y$
+is precisely the extension of $D$.
+
+These rules give the usual classical theory. For example,
+under the hypotheses of zero membership and successor closure,
+the first two premises of \eqref{ind} follow by logic, and
+the third allows the desired target on the right by identity.
+Conversely the induction axiom proves the rule. For
+\eqref{comp} use the two implications at a fresh set to prove
+their existential assertion. In the reverse direction use
+existential elimination on the comprehension axiom. Full
+formula induction follows by applying set induction to the
+extension of the formula. The logical rules are the classical
+rules for the displayed negative universal. In particular cuts
+are unrestricted. There is no prior reduction to a cut-free
+derivation.
+
+For definiteness use a finite ordered proof tree with
+annotations for selected occurrences, instances, variables
+and the maps on context slots. Variables may be specified by
+a list in scope at each node, containing all free variables.
+Fresh parameters extend the list. Unused additional variables
+in a premise may be given the defaults $0$ and a distinguished
+set name $*$. No variable determined by the conclusion or the
+inference data is changed by such an extension. Equivalently
+put all free parameters of the proof in the initial list
+after making eigenvariables distinct. The checking predicate
+uses only parsing, finite comparisons, substitution and
+the displayed rule tests.
+
+\subsection{The tree sentence}
+Let $P(e,u)$ be a fixed primitive recursive zero-one function
+on word codes, with $P(e,\empt)=1$ and with closure under
+prefix. Let $T_e$ be its tree. We specify the required range
+of presentations to avoid an implicit uniform totality
+assumption. Use a tagged disjoint union of the following
+tests, with a root-only tree for invalid tags. On malformed
+word codes use zero.
+\begin{enumerate}
+\item At each nonempty prefix the last digit supplies a
+letter and a finite accepting computation of the designated
+machine on the projected prefix. Check all these certificates.
+This covers a recursive tree by attaching proofs of acceptance.
+For a fixed primitive recursive tree the attaching function
+can itself be primitive recursive. A trace is obtained by
+concatenating traces at composition and accumulating them in
+a primitive recursion at each recursion instruction.
+\item A descending list for an index $a$ of a binary relation
+has a first entry $x_0$ with a dummy certificate. Subsequent
+digits give $x_j$ and an accepting trace for $x_j<_a x_{j-1}$.
+No test of totality of the relation is made by $P$.
+\item The unary tree has precisely the nodes $0^l$. Use
+$e_\infty$ for its tag.
+\item For a machine $a$ with absorbing halt state write
+$\live_a(n,t)$ if it is running after $t$ steps on $n$.
+The tag $\tau(a)$ has the root, all $\langle n\rangle$,
+and $\langle n\rangle\app 0^{t+1}$ exactly when
+$\live_a(n,t)$. These clauses use bounded simulation.
+\end{enumerate}
+All four cases and the proofs of prefix closure are primitive
+recursive with their defining checks in $\PRA$. For instance
+one can define the last predicate by checking liveness
+at all earlier times as well, and then use persistence of
+halting. Use a finite sequence code with primitive recursive
+append, projection, length and validity. One concrete choice
+for internal lists is empty code zero and nonempty code
+$1+(i+j)^2+i$ for head $i$ and tail code $j$. Bounded search
+decodes it. Invalid codes have defaults.
+
+For a set parameter $Y$ use the formulas
+\begin{align*}
+ J(x,Y)&=\nt i\big(P(e,x\app i)=1,\;x\app i\in Y\big),\\
+ H(Y)&=\nt x\big(x\in Y,\;J(x,Y)\big),\\
+ W_e&=\nt Y\big(\empt\in Y,\;H(Y)\big).
+\end{align*}
+Thus a refutation of $W_e$ supplies the root and, at every
+member of $Y$, some legal next member of $Y$. Over $\A$
+this is equivalent to the existence of a path. The range of
+a path gives such a set of prefixes. Conversely take the
+least successful next digit at each step, using arithmetical
+comprehension and number recursion. Extraneous members of
+$Y$ cause no problem.
+
+In particular, with
+$\Tot(a)=\forall n\,\exists t\,\neg\live_a(n,t)$, the
+theory proves $\Tot(a)\leftrightarrow W_{\tau(a)}$
+uniformly in $a$. For one direction a path fixes $n$ at
+its first digit and forces liveness for every $t$. In the
+other direction the specified sequence from a nonhalting
+input is a path. The predicate $\live$ can be written as
+an equation of fixed terms. We fix this derivation with
+one free number parameter. Substituting a numeral into it
+and cutting gives a primitive recursive transformation
+from a proof of $\Tot(a)$ to one of $W_{\tau(a)}$.
+Here and below the equations computing a numerical tag
+can be pasted into the proof by their primitive recursion.
+For any fixed primitive recursive function the list of such
+equation instances on numeral inputs, together with the
+verification of the list, is built by composition and
+recursion on its definition. The variable input to the
+transformation is an argument of the fixed function.
+
+\section{Values, cells and the three operations}\label{cells}
+
+We give a first-order version of the procedure interpretation.
+A left formula is supplied as a value of that formula. A right
+formula $A$ is supplied as a value of $\kc A$, called its
+continuation. There is only one kind of executable value.
+A value of $\nt z(\vec A)$ accepts a parameter $t$ and one
+value of each $A_i(t)$. Its body has no return instruction.
+Sending a value to a continuation is the special case with
+no parameter and one argument. The clauses below give
+syntactic tests of a state. None of the tests means that a
+procedure terminates or behaves correctly on all arguments.
+
+\subsection{Ground formulas}
+A valuation gives numbers to number variables and names to
+set variables. The external name $*$ and numbered declaration
+positions are disjoint. For $\val A\eta$ replace the free
+variables by their values, preserving bound letters, and
+evaluate every closed numerical subterm. At a numerical
+operation return a numeral if all operands have become
+numerals, otherwise retain the operation with its processed
+operands. Bound variables have canonical positions, for
+example de Bruijn indices. Names of free sets have a separate
+tag. The result is a finite formula, including when it begins
+with a binder. All terms of an atom in empty binding scope
+are now values.
+
+\begin{lemma}\label{norm}
+Specialization of a ground binder at a number or set name
+agrees with evaluating its body under the extended valuation.
+Instantiation in a proof followed by grounding gives the
+same result as specialization at the value of the term.
+These operations preserve depth, respect equal numerical
+arguments, and commute with any relabeling of free set
+names.
+\end{lemma}
+\begin{proof}
+On a numerical subterm already evaluated, a subsequent
+substitution for a previously bound letter has no effect.
+On a retained operation evaluate precisely when the last
+non-numeral operand becomes a numeral. This gives the two
+equalities by the term recursion. Set terms have just the
+variable case. The formula recursion retains the connective
+and lifts the substitution past an intervening binder.
+Use bound letters as inert symbols on both sides until
+the relevant binder is opened. For a given instance the
+calculation checks the two results at all occurrences in
+the parse tree, with the number of surrounding binders
+read off from that occurrence. This last description gives
+a bounded induction using the two computed tables. It does
+not require induction on a statement about all assignments.
+\end{proof}
+
+\subsection{Records}
+Fix a proof of maximum depth $q$ ending in $\seq W_e$.
+Take $\lambda=q+3$ and use colors $0,\ldots,\lambda$.
+The last vertex $b$ is active. Every position $c<b$ is
+blank or has exactly one record. Its form is one of the
+following.
+\begin{enumerate}
+\item A declaration at $m$ has as its name $m$. It stores
+a defining family $D(x)$ grounded except for $x$. Its
+other set names precede $m$ or are external. Its rank
+for references is $\rk(D)+2$.
+\item A closure stores a body tag, its ordinary numerical
+and set parameters, and a list of captured values or
+declaration references. Its formula $Q$ is a ground
+negative universal. Its reference rank is $\rk(Q)$.
+Its grade $d$ is a number specified by the body tag in
+Section~\ref{instructions}.
+\item A token at $t$ has formula $n\in m$ and rank zero.
+It contains a reference to the declaration at $m$ and
+a value of $D(n)$ for the family of that declaration.
+\end{enumerate}
+A set name occurring in the data at $c$ is $*$ or names
+a declaration strictly before $c$, except for the name
+introduced by a declaration itself. The same convention
+applies at the active endpoint. Carrying an ordinary set
+parameter does not confer permission to open its tokens.
+That operation needs a declaration reference.
+
+For a given challenge word $u$, a value of ground formula
+$A$ at endpoint $c$ is tested as follows.
+\begin{itemize}
+\item For a numerical equation use the empty datum and
+test that the numerical values coincide.
+\item For $n\in *$ use the empty datum and check that
+$n$ codes a prefix of $u$.
+\item For $n\in m$ use a position $t<c$ with a token of
+this formula and $tR_0 c$.
+\item For a negative universal $Q$ use a position $t<c$
+with a closure of exactly this formula and
+$tR_{\rk(Q)}c$.
+\end{itemize}
+A declaration reference at $c$ requires the indicated
+declaration at $m$ and $mR_{\rk(D)+2}c$. All these ranks
+are strictly below $\lambda$. Indeed even the additional
+continuations increase formula depth by only one, and the
+extra declaration rank is at most $q+2$. In the special
+entry instructions below the largest formula is $\kc W_e$.
+
+Every captured item is checked at the endpoint of the
+record saving it, and the active data are checked at $b$.
+For example the two fields of a token at $t$ are checked
+at $t$, independently of the users of that token. The
+check of a referenced record at its use needs its position,
+tag, edge and interface only. The local validity of every
+record is checked in a separate scan. Thus no transitive
+closure of a semantic validity predicate is intended.
+
+At a closure of grade $d$ and at an active instruction of
+grade $d$ require a reserve of length at least $d$. It is
+a list of positions strictly before the endpoint, increasing
+with all edges of color $\lambda$ between earlier and later
+positions and from each position to the endpoint. It need
+not consist of blanks. Store a list of exactly $d$ such
+positions, shortening it when necessary. Declarations and
+tokens require no reserve. It is important that a saved
+closure keeps its own list.
+
+\subsection{Allocation}
+The three operations will use the following fact. In a
+copy at $aR_r b$, for each $j<r$ every old source $xR_j b$
+reaches every new head $a_l$, $l>0$, in color $j$. For
+$x\ge a$ use $x_0$ in \eqref{cross}. For $x<a$, use
+$aR_j b$ and \eqref{tree} to obtain $xR_j a$ and then
+prefix inheritance. In every color, including colors at
+least $r$, sources into $a$ are retained into these heads.
+
+\begin{lemma}[Allocation]\label{allocate}
+With active grade $d\ge1$ one pivot and truncation can
+provide $N$ new record positions in order, followed by
+a new active position, for any $N\ge0$. Each position
+admits grade at most $d-1$. Old active references are
+available at all these positions, and each earlier new
+position can be referenced at every later one in every
+color below $\lambda$.
+\end{lemma}
+\begin{proof}
+Let $a$ be the last point of the reserve. Use the pivot
+$aR_\lambda b$ with digit $N+1$, retaining through the
+head of the last copy. The new positions are
+\[
+                a_l=b+(l-1)(b-a),\qquad 1\le l\le N+1 .
+\]
+Keep all old records before $b$. Other new slots may be
+blank. All reserve points before $a$ lead into $a$ in the
+highest color. Hence they lead to every $a_l$ in that color.
+Use the shortened list for each new body and the new active
+instruction. The preceding observation transfers old
+references. The heads see each other in all lower colors
+by \eqref{nest} and \eqref{cross}. All old names remain
+earlier than the first new position.
+\end{proof}
+
+Thus several saved bodies may share the very same shortened
+reserve. Only one of them is entered at a time. The case
+$N=0$ will allow a change of context to cost a strict move.
+
+\subsection{Invocation}
+For an instruction $\send(f,t,\vec v)$ let $f$ be an
+available value of $\nt z(\vec A)$, located at $a$.
+Require the parameter to fit the binder, and each $v_i$
+to be available at its specialized formula $A_i(t)$.
+Write $\send(k,v)$ for the continuation case.
+
+\begin{lemma}[Invocation]\label{invoke}
+One pivot and truncation enter the body of $f$ with its
+saved data and the supplied arguments. The resulting
+endpoint has the body's saved grade available.
+\end{lemma}
+\begin{proof}
+Use $aR_{\rk(Q)} b$ at digit one and retain through the
+first new head, which is again at position $b$. Each
+captured reference and each saved reserve point precedes
+$a$ and leads into $a$ on its required color. Prefix
+inheritance gives all those edges into the new head. Each
+explicit argument has strictly smaller rank than $Q$.
+Use the observation before Lemma~\ref{allocate} for its
+edge. Literal data remain true, including external
+receipts, and every supplied set name is still in scope.
+Use Lemma~\ref{norm} for the ground interfaces. No old
+record changes.
+\end{proof}
+
+\subsection{Opening a membership witness}
+The following operation is the impredicative case. Let
+a declaration at $m$ for $D$ be available, let a token
+at $t$ for $n\in m$ be available, and let $k$ be a value
+of $\kc D(n)$ at the active endpoint $b$. Write $r=\rk(D)$.
+The token's own declaration field points to $m$, because
+the formula specifies the name and this name identifies
+one position. Hence
+\[
+          mR_{r+2}b,\qquad mR_{r+2}t,\qquad m<t<b .
+\]
+There need be no edge from the payload position to $b$.
+
+\begin{lemma}[Opening]\label{opening}
+One pivot and truncation give an instruction $\send(k,v)$
+with $v$ a value of $D(n)$ at the new endpoint. This works
+also when the caller was stored later than the token.
+\end{lemma}
+\begin{proof}
+Pivot at $mR_{r+2}b$ with digit one. Use the map on old
+positions
+\[
+              \sigma(x)=
+              \begin{cases}
+                 x&x<m,\\
+                 x+b-m&m\le x<b .
+              \end{cases}
+\]
+Retain through $\sigma(t)$ and use it as active. Retain
+the old cells at all $x<b$. In the extra interval put
+copies of the records from $[m,t)$, replacing every
+position field by its $\sigma$-image. This includes saved
+reserves, references, set names and names occurring in
+the grounded parts of formulas. Fix $*$, all number
+data and the syntax of the original proof.
+
+For $x<y\le t$ every edge $xR_j y$ gives
+$\sigma(x)R'_j\sigma(y)$ by prefix and internal inheritance.
+The map is strictly increasing on the copied data together
+with the fixed prefix. Each copied declaration names its
+own new position. Its parameters refer only to still
+earlier positions. A copied token points to the copied
+or fixed declaration, and its payload has the corresponding
+specialized formula by Lemma~\ref{norm}. A copied closure
+has exactly the renamed interface and captures, and the
+images of its reserve meet the original grade. These are
+the individual field checks. They apply also to a body
+which will introduce a fresh set when subsequently entered.
+The body stores a proof location and the present parameters,
+not a table of its future specializations.
+
+Use the image of the token's payload as $v$. Every free
+set parameter of $D$ is fixed, since it already occurred
+at the declaration $m$. Thus its type is exactly $D(n)$.
+For the original $k$ let $c$ be its position. It has
+$cR_{r+1}b$. If $c\ge m$, \eqref{cross} gives
+$c_0R'_{r+1}t_1$ since $mR_{r+1}t$. If $c<m$, then
+$cR_{r+1}m$ by \eqref{tree}, so $cR_{r+1}t$ and the
+prefix edge persists. This proves availability of the
+caller with its old name assignment. The resulting send
+requires grade zero.
+\end{proof}
+
+The two different uses of the old suffix in this proof are
+essential. Using the old payload without copying would
+require an edge which the token interface does not provide.
+Renaming the caller as well would in general lose its
+storage position in the truncation.
+
+\section{Instructions for a finite derivation}\label{instructions}
+
+We specify the body tags used by the cells. All reference
+fields mentioned in this section are checked at the cell
+when saved and at the active endpoint when used. A
+$\run$ instruction at a proof node $v$ has its valuation
+and one field for each occurrence in its sequent. These
+are values of the ground left formulas and of the
+continuations of the ground right formulas. Use the
+slot maps of the rule to pass the side context. Each
+$\send$ has the check of Lemma~\ref{invoke}. In a body
+description, to \emph{enter} a node means to make its
+$\run$ instruction active. A displayed send becomes the
+next active instruction. It will be invoked on its own
+step.
+
+Here are the other instruction conventions. A closure
+pointing directly to a premise takes its parameters and
+arguments by the indicated slot map on invocation.
+For a body that must perform another operation the
+invocation instead makes that body instruction active
+with its saved and incoming fields. Simple reindexing,
+adjoining a received argument and computing a specialized
+parameter take place within the step just described.
+There are no steps performing an uncharged search for the
+next instruction.
+
+For the grade $g(v)$ write $d$ for the maximum of the
+grades of the immediate premises, zero for an empty list.
+Use the following table. The first column of numbers is
+the number of new cells at the first allocation, where
+a dash denotes a send without allocation.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Inference}&\text{Cells}&g(v)\\
+\midrule
+\text{Identity or numerical initial}&\text{--}&0\\
+\text{Structural or equality replacement}&0&1+d\\
+\text{Cut or right negative universal}&1&1+d\\
+\text{Left negative universal with }k\text{ inputs}&1&k+d\\
+\text{Set induction at value }t&t+1&1+d\\
+\text{Comprehension}&3&1+\max(1,d)\\
+\bottomrule
+\end{array}
+\]
+A node with a send and no allocation is read as that send
+on its step. A left numerical impossibility is dealt with
+below. We now list all body descriptions. Saving the
+entire available side context instead of just the slots
+used in a premise is allowed.
+
+\subsection{Identity, arithmetic and structural steps}
+At identity send the left value to the matching right
+continuation. At reflexivity or a defining equation send
+the literal value to its continuation. It is correct by
+the fixed numerical equations. At $Ss=St\seq s=t$ the
+incoming equation must be numerically true, so use the
+literal value for $s=t$. At $St=0\seq$ no valid input
+exists. For a structural step use Lemma~\ref{allocate}
+with zero new cells and enter the premise by the slot
+map. This permits a field to be used twice. For equality
+replacement do the same. The left equation has identical
+numerical sides, so the ground formula, including any
+part underneath a binder, is unchanged by
+Lemma~\ref{norm}.
+
+\subsection{Cut and the right rule}
+At a cut on $A$, allocate a closure for $\kc A$ with
+body the second premise of \eqref{logic}. Save the
+valuation and the side fields. Its one incoming value
+is the new left occurrence of $A$. Enter the first
+premise using the new closure for the new right occurrence.
+The saved and active grades are at most $d$.
+
+At a right rule for $Q=\nt z(\vec A)$, allocate a
+closure for $Q$ saving the side fields and valuation.
+Its body enters the premise with the eigenvariable
+set to the input parameter, and the new left occurrences
+supplied by the incoming arguments. Its grade is the
+premise grade. Make active the send of this closure to
+the given right continuation for $Q$. This send has
+grade zero.
+
+\subsection{The left rule}
+Let $f$ be the left value for $Q=\nt z(\vec A)$ and
+let $p$ be the evaluated instantiating term, omitted for
+no binder. Write $B_i=A_i(p)$ in ground notation.
+At stage $i-1$ we already have $v_1,\ldots,v_{i-1}$
+of the first $i-1$ types $B_j$. Allocate one closure
+for $\kc B_i$, saving the side fields, valuation, $f,p$
+and these values. Enter premise $i$ with this closure
+as the indicated right continuation. The closure, on
+receiving $v_i$, gives stage $i$ if $i<k$, or otherwise
+the instruction
+\[
+                     \send(f,p,v_1,\ldots,v_k).
+\]
+Stage zero is the original left rule. Stage $i<k$ after
+$i$ arguments have been supplied has grade $k-i+d$.
+The final send has grade zero. Thus every newly saved
+body and the premise entered fit the shortened reserve.
+This construction involves at most two distinct argument
+stages since $k\le2$.
+
+\subsection{Set induction}
+Let $t$ now denote the numerical value of the target.
+In one allocation make the $t+1$ closures
+\[
+                         k_t,\ k_{t-1},\ \ldots,\ k_0
+                   \qquad(k_j:\kc M(j)).
+\]
+The closure $k_t$ enters the last premise of \eqref{ind}
+on receiving the value of $M(t)$. For $j<t$ the closure
+$k_j$ saves $k_{j+1}$ and enters the middle premise with
+$i=j$, the incoming value of $M(j)$ and $k_{j+1}$
+for the right occurrence of $M(j+1)$. All save their
+side fields and valuation. The grades are those of the
+corresponding premises. Enter the first premise with $k_0$.
+The case $t=0$ uses just the last-premise closure.
+The reverse order of storage makes every additional
+reference a reference to an earlier head. The required
+grade is independent of $t$.
+
+\subsection{Comprehension}
+At \eqref{comp} allocate a declaration $m$ and the two
+closures for $F,G$ in that order. The declaration stores
+the family for $D(x)$ evaluated with $x$ left formal.
+All its free set parameters are strictly earlier or external
+because $Y$ is fresh. Each closure saves the declaration
+reference. Enter the premise giving $Y$ the name $m$
+and using the two closures. The closures have the following
+bodies.
+\begin{itemize}
+\item For $F$ the parameter is $n$, with inputs a value
+of $n\in m$ and one of $\kc D(n)$. The value of $n\in m$
+is a token with that very name. Use the opening operation
+of Lemma~\ref{opening}. The body has grade zero.
+\item For $G$ the parameter is $n$, with inputs a value
+of $D(n)$ and a continuation of $n\in m$. Allocate one
+token containing the declaration reference and the first
+input. Make active the send of that token to the continuation.
+The body has grade one.
+\end{itemize}
+All grades are covered by $1+\max(1,d)$ at the original
+node. In particular an arbitrary defining formula may use
+quantifiers over sets bearing names introduced much later,
+when its value is invoked. The stored syntax binds those
+variables and the opening argument fixes only the free
+parameters of the definition.
+
+\subsection{The entry instruction and the tree}
+Let $v_0$ be the root proof node. The initial instruction
+has grade
+\[
+                        D=1+\max(1,g(v_0)).
+\]
+Start at $K_{D+1}^{\lambda+1}$ with all cells before the
+last vertex blank. The preceding $D$ vertices form the
+reserve. The word supplied so far is empty. The entry
+instruction allocates a closure for $\kc W_e$ of
+grade one and enters $v_0$ with that right continuation.
+Unspecified parameters take the defaults above.
+
+The body of this continuation receives a value $w$ of $W_e$.
+It allocates a closure for $H(*)$ of grade zero and makes
+active
+\[
+           \send(w,*,\text{receipt for }\empt,\text{closure for }H(*)).
+\]
+The empty word is a prefix of every word. The body of
+$H(*)$ receives $x$, a receipt for $x\in *$, and a
+value $f$ of $J(x,*)$. This is the only instruction
+which uses a new letter of the challenge. If the word
+before the step is $u$, the receipt says $x$ is a
+prefix of $u$. Given a legal extension $u\app i$, let
+$j$ be the letter at index $|x|$ in $u\app i$, numbered
+from zero. The word $x\app j$ is a prefix of $u\app i$
+and is legal. Invoke $f$ on $j$, the literal value of
+$P(e,x\app j)=1$, and the receipt for $x\app j$. This is
+the send operation of Lemma~\ref{invoke} on that step.
+Its membership check uses the extended word. All previous
+receipts remain valid.
+
+\section{The numerical invariant}\label{invariant}
+
+We make explicit why the preceding construction has a
+uniform proof at the claimed base. Use primitive recursive
+arithmetic with symbols for each fixed primitive recursive
+definition and induction on quantifier-free formulas, with
+parameters. A bounded test in this section means the Boolean
+function obtained by running its finite loops. For example
+an assertion for all slots of a table is the conjunction
+computed up to its stored length. Induction on that loop
+gives both its use at a selected slot and its construction
+from the checked entries. The language is conservative under
+the introduction of the indicated primitive recursive
+definitions.
+
+\subsection{A finite checker}
+Encode tagged lists by the sequence convention of
+Section~\ref{sources}. A proof may be stored as a list
+of nodes in postorder with premise numbers smaller than
+the current number. Require an explicit conclusion, common
+side slots and slot maps as appropriate, and require the
+computed rule test at every node. One may require a tree
+by counting uses of each node. The operations below also
+work with sharing. Compute depths and grades in postorder.
+Define $\mathcal I(\pi,e,u,C)$ by the following tests on
+a state $C$.
+\begin{enumerate}
+\item Check the proof, $u\in T_e$, the generated graph
+at the specified color bound, the cell count, the active
+tag and the reserve lists. A path from the initial diagonal
+may also be stored, with each digit checked by replay.
+\item Scan all cells. For a declaration check the
+one-variable family and its name bounds. For a token check
+the declaration reference, the number and the specialized
+payload field at that cell. For a closure check its tag
+against the following list, its interface and grade, the
+valuation and all saved fields at that cell.
+\[
+\begin{array}{lll}
+\toprule
+\text{Body source}&\text{Interface}&\text{Additional saved data}\\
+\midrule
+\text{Cut}&\kc A&\text{second premise}\\
+\text{Right rule}&Q&\text{premise and eigenvariable}\\
+\text{Left rule, }i&\kc B_i& f,p,v_1,\ldots,v_{i-1}\\
+\text{Induction, }j<t&\kc M(j)&j,t,k_{j+1}\\
+\text{Induction, }j=t&\kc M(t)&t\\
+\text{Opening}&F&m\\
+\text{Packing}&G&m\\
+\text{Root}&\kc W_e&e\\
+\text{External successor}&H(*)&e\\
+\bottomrule
+\end{array}
+\]
+For a proof rule the body number identifies the node of
+the indicated rule. The first five rows include the valuation
+and side fields. Recompute $p$ or $t$ from the node and
+valuation where applicable. For the two declaration rows
+recover the family from the named declaration. Thus all
+interface comparisons in the table are syntactic after
+grounding. A saved field is checked by looking at its
+target's tag and displayed ground formula, by the required
+edge, or by the literal test. A scan of a target's own
+fields is never called recursively by this check.
+\item Check the active instruction in the same manner.
+The tags are entry, $\run$ at a proof node, a left stage
+with the arguments already received, the opening and packing
+bodies with their incoming data, the root and external
+successor bodies with their incoming data, and $\send$.
+Entering a direct premise on invocation constructs the
+corresponding $\run$ tag with its slot map already applied.
+A send checks the specialized arguments. The active external
+successor body checks the old prefix receipt but does not
+yet require a next digit.
+\end{enumerate}
+Stored fields may include redundant information, such as
+the result of grounding. Require equality to recomputed
+data. A family in a declaration may be stored simply as a
+well-formed ground formula with one number slot free and
+depth at most $q$. There is no need to verify that a given
+state was reached by an earlier state in order to use the
+field checks.
+
+\begin{lemma}[Local preservation]\label{local}
+There is a primitive recursive step function $\mathcal S$
+which returns a new state $C'=\mathcal S(\pi,e,u,i,C)$
+and a finite native path, for which $\PRA$ proves
+\[
+ \mathcal I(\pi,e,u,C)\ \land\ u\app i\in T_e
+ \quad\Longrightarrow\quad
+ \mathcal I(\pi,e,u\app i,C')\ \land\
+ \GG(C')<\GG(C),
+\]
+where $\GG$ extracts the generated graph. The path goes
+from $\GG(C)$ to $\GG(C')$ and is nonempty.
+\end{lemma}
+\begin{proof}
+On malformed data use a default. On accepted data dispatch
+on the active tag and, in a send, the selected record tag.
+One operation from Section~\ref{cells} is required. In the
+arithmetic impossible case the input test implies the
+contradiction $Sn=0$. In the external case the extra
+hypothesis supplies the only potentially missing letter.
+The answer is the indicated pivot and the indicated
+truncation, expanded to native digits by
+Lemma~\ref{expose}. All record operations use the initial
+and final graphs of this path.
+
+Here is the induction accounting for the scans. Every
+old cell has index $<b$. Its predecessors and the tests
+on its fields persist, since a positive copy retains the
+whole old prefix, the truncations retain at least $b+1$
+vertices, and old literal receipts persist. In an allocation
+the formula for $a_l$ gives a strictly increasing list.
+At each new head all the old side fields pass by
+Lemma~\ref{allocate}. A reference to an earlier new head
+uses its lower-color edge. In the induction batch the
+index $j=t$ is checked first, then $t-1,\ldots,0$.
+The assertion after $l$ heads is that all of the first
+$l$ records pass and all other already scanned new
+positions are blank. It is bounded by the new table.
+The three-cell batch uses the same scan, with $m$ checked
+before its two users. The remaining allocations install
+at most one record. The grade table checks the lengths
+after removing the last reserve point.
+
+On invocation the field test at $a$ gives the saved
+data needed for exactly the selected row of the table.
+Lemma~\ref{invoke} transfers those fields and the saved
+reserve, and Lemma~\ref{norm} gives the slot equalities
+for the incoming parameters and arguments. This also
+covers an incoming argument whose record is later than
+the closure. On opening, apply the field calculation of
+Lemma~\ref{opening} in increasing order of the copied
+positions. More explicitly, at $\sigma(y)$ any position
+field referring to $x<y$ reads the corresponding renamed
+entry at $\sigma(x)$, already written or fixed. The
+reference test follows from the preserved edge. The
+interface test follows by grounding with renamed set
+values, and the list test by applying $\sigma$ to its
+entries. The bounded conjunction through $y$ is the
+induction assertion. At $\sigma(t)$ only the two send
+fields are needed, by the last part of that lemma.
+
+Finally the active fields for the new instruction are
+precisely those of Section~\ref{instructions}. For a
+reindexing one checks at each new slot the indicated old
+slot. For a changed binder use the single instance of
+Lemma~\ref{norm}, and for a newly allocated field use the
+new head. All scans may be performed after constructing
+the full numerical output table. Their bounds therefore
+do not use estimates of future execution length. The
+operation count for the graph is bounded as in
+Lemma~\ref{expose} plus the number of deleted positions.
+The nonempty path and the strict comparison follow from
+Lemmas~\ref{forest} and~\ref{expose}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $s=\lambda+2$. At the seed $S_s$ use the first digit
+$D$ to reach $K_{D+1}^{\lambda+1}$. Its depth word is
+strictly smaller. The entry instruction and blank cells
+pass the tests with no prior witnesses. For a word $u$
+scan its letters in order from this initial state. At
+position $j$ apply $\mathcal S$ with the prefix of length
+$j$ and the next letter. Let $L(\pi,e,u)$ be the graph
+of the resulting state, written as its depth word. Use
+defaults on a failed input test. Initial segments of a
+successful scan agree with the scan on the corresponding
+prefix. This is the defining recursion, or a bounded
+induction on equality of the stored states.
+
+The induction assertion at $j\le |u|$ is the Boolean
+test $\mathcal I$ at that prefix and computed state,
+together with the bound by $S_s$. Prefix closure, the
+initial calculation and Lemma~\ref{local} prove the
+induction in $\PRA$. Apply the lemma once more at the
+given extension. Every induction just used has numerical
+parameters and a predicate with a primitive recursive
+characteristic function. In particular there was no
+induction hypothesis asserting that an arbitrary future
+assignment, argument or branch has an execution. This
+proves the uniform assertions.
+\end{proof}
+
+For orientation, a cut whose left proof ends with the
+right rule for $Q$ first saves the right subproof of the
+cut as a continuation. The right rule saves the premise
+producing $Q$. The next send enters the right subproof
+with a reference to this producer. If contraction duplicates
+the reference, the closure retains its own reserve on each
+subsequent call. The three distinct decreases in this
+description are two allocations and an invocation. The
+algorithm need not normalize the entire cut before
+responding to the next challenge.
+
+\section{Consistency, ordinals and tree conservation}\label{logicend}
+
+\subsection{An empty conclusion}
+Let $\pi$ have empty end sequent. Append right weakening
+with $W_{e_\infty}$, obtaining $\widehat\pi$. The code
+operation appends one node with the old root as premise,
+the indicated formula on the right and empty inherited
+contexts. If the convention for contradiction is instead
+a proof of $0=S0$, use symmetry under a left equality and
+$S0=0\seq$, then cut and weaken. The checks of the
+additional nodes are defining equalities on finite records.
+
+For $n\in\Nat$ put $D_\pi(n)=L(\widehat\pi,e_\infty,0^n)$.
+The sentence
+\[
+    \Prf(\pi,\seq)\ \longrightarrow\
+    \bigl[D_\pi(n+1)<D_\pi(n)< S_{s(\widehat\pi,e_\infty)}\bigr]
+                                                               \tag{8.1}
+\]
+with validity of each term is provable in $\PRA$. The
+induction on $n$ uses $0^{n+1}=0^n\app0$ and the unary
+tree test. Thus a hypothetical contradiction gives one
+specified primitive recursive infinite descent. Well-foundedness
+of $\Ord$ rules it out. In the usual transfinite-induction
+form, apply induction to exclusion of the range of
+$D_\pi$, with $\pi$ a parameter. This is a universal
+numerical predicate. If all smaller terms are excluded,
+an occurrence at $n$ is impossible by the occurrence at
+$n+1$. This proves consistency over $\PRA$ with that
+induction principle. It does not prove consistency in
+$\PRA$ alone.
+
+\subsection{The two ordinal inequalities}
+Let $\ordT$ be the supremum of the types of primitive
+recursive linear orders for which $\Z$ proves well-ordering.
+A primitive recursive field is allowed. Unused numbers
+can instead be put last in their usual order. For the lower
+inequality, every strict segment at $S_{h+1}$ has a
+primitive recursive presentation by
+Lemma~\ref{comparable} and is provably well-ordered by
+Theorem~\ref{lower}. These segments are cofinal. Thus
+$\otp(\Ord)\le\ordT$.
+
+For the upper inequality, let $R$ be such an order.
+Use the descending-list test of Section~\ref{sources}.
+A path through that tree would give an infinite descending
+$R$-sequence by projection. Hence there is a proof of its
+sentence $W_e$. Here one uses the program obtained from
+the given primitive recursive definition, whose finite
+evaluation and correctness are verified by induction on
+that fixed definition in arithmetic. Alternatively the
+order can be given at the outset by its usual computation
+predicate.
+
+Give a node of a well-founded tree rank
+$\sup\{\rk(v)+1:v\text{ an immediate child}\}$.
+For each certified list ending in $x$ its
+rank is at least the position of $x$ in $R$, by induction
+on that position. For every $yRx$ an accepting certificate
+exists, and every element can be first. The root therefore
+has rank at least $\otp(R)$. By Theorem~\ref{main} the
+position of its label bounds its rank, by induction up
+the tree. This gives
+\[
+              \otp(R)\le\rk(T_e)\le
+              \otp(\cut{L(\pi,e,\empt)})<\otp(\Ord).
+\]
+This proves the reverse inequality without any need for
+a computable embedding of the elements of $R$ themselves.
+If a convention permits arbitrary arithmetic comparison
+formulas recursive only in the standard model, the
+supremum is unchanged by the argument using Kreisel
+invariance in \cite[\S2]{walsh}. In detail, add the true
+arithmetic statement of totality and agreement of the
+chosen comparison program and linearity. Use codes
+$(i,t)$ with $t$ least such that all comparisons on
+$0,\ldots,i$ have halted by $t$. Compare valid codes by
+running to the larger displayed time. Put invalid codes
+last in numerical order. The added truth proves the
+valid part isomorphic to the old order. Kreisel invariance
+for true $\Sigma^1_1$ sentences removes this enlargement
+from the supremum. This convention change makes no
+assertion about proof translation for that arbitrary
+choice of a program.
+
+\subsection{Trees}
+Each closed $\Pi^1_1$ sentence is equivalent over $\A$
+to some $W_e$. To recall the construction, negate the
+sentence, take a single real coding the existential sets,
+and put the remaining number formula in prenex form.
+Supply functions for the existential number moves, depending
+on the earlier universal numbers. They exist under the
+negation by taking least witnesses to the remaining fixed
+arithmetic formulas. Conversely any such functions work.
+A word gives an initial table of membership bits and
+function values at numbered arguments. At length $l$
+check the bit restrictions, and inspect the first $l$
+tuples of universal inputs. Test the quantifier-free
+matrix whenever all requested entries are known. Check
+the same conditions at each shorter length. Every fixed
+tuple is eventually tested on a path since it makes only
+finitely many requests. These arguments use just
+arithmetical comprehension for each fixed sentence.
+The tests are primitive recursive and may be equipped
+with their accepting traces as in Section~\ref{sources}.
+
+Suppose $\Z\vdash W_e$ with proof $\pi$. The universal
+finite calculations of Theorem~\ref{main} are available
+in $\A$. From a path, start with the digit $D$ of
+Section~\ref{instructions} and concatenate the nonempty
+finite native answers to successive letters. The first
+$l$ answers suffice to compute at least $l$ digits, so
+arithmetic comprehension yields an infinite native path
+from $S_{s(\pi,e)}$. Thus $\A+A_{s(\pi,e)}$ proves $W_e$.
+Conversely $\Z$ proves every $A_h$ by Theorem~\ref{lower}.
+This proves the first conservation assertion of
+Theorem~\ref{consequences}.
+
+\section{Linear digits and numerical functions}\label{digits}
+
+\subsection{Paying for a large digit}
+A play with budget $x$ may use at most $x+j$ at step $j$,
+starting with step zero. A greedy play uses exactly those
+digits. Work with canonical native moves when speaking
+of the greedy play. If it reaches the empty word after $t$
+steps, every budgeted native play from the same start
+uses at most $t$ changed moves. Here is a finite proof.
+Maintain that the other play has consumed at most as
+many letters and its current word is a prefix of the
+greedy word. At a proper prefix let the greedy play advance
+alone. At equality, if a letter of the other play remains,
+advance both. The other digit fits the current greedy
+budget and its child is a prefix. If the other play ends
+we have the bound. If the greedy word becomes empty
+the other word must be empty. This is a bounded induction
+through $t$.
+
+For $k\ge0$ let $J_k$ be the one-color graph on $k+1$
+vertices with just the edges from the first vertex to
+the other $k$ vertices. Edge color zero suffices. At
+a last copy of $J_{k+1}$ use its first vertex as pivot
+and digit $x$, the current budget. The result consists
+of $x+1$ successive copies of $J_k$ with no required
+edges between copies. We can consume the copies from
+right to left. A $J_0$ is consumed by one deletion.
+The final budget for consuming $J_k$ with initial
+budget $x$ is therefore
+\[
+            F_0(x)=x+1,\qquad
+            F_{k+1}(x)=F_k^{\,x+1}(x+1)
+\]
+in graph steps. Superscripts here denote iteration.
+Every fixed $F_k$ and the indicated list of moves
+are primitive recursive. One defines the next list
+by a loop of $x+1$ iterations of the preceding algorithm.
+Other vertices to the left are unchanged.
+
+For any fixed primitive recursive function $f$ of finitely
+many numerical inputs, some fixed $k,c$ give
+\begin{equation}\label{major}
+                    f(\vec z)\le F_k(x)
+              \quad (x\ge c,\quad z_i\le x).
+\end{equation}
+The assertion for that $f$ is provable in $\PRA$.
+Indeed each fixed $F_k$ is increasing and above its
+argument by numerical induction on its iteration loops.
+For a composition use one common level for the inner
+and outer functions and two applications at that level.
+For recursion on a number at most $x$, one application
+bounds the initial value and at most $x$ further applications
+bound all step values, including the argument counter.
+The next level suffices for $x\ge2$. This is an induction
+in the metatheory on a fixed finite definition, yielding
+a numerical bound and a proof for that definition. No
+totality of a variable-level hierarchy is used.
+
+\begin{lemma}\label{padding}
+Fix a primitive recursive digit bound $f(\vec z,j)$.
+Let a finite graph play in $h\ge1$ colors start at width
+$m\ge1$ and have at most $f(\vec z,j)$ as digit at step
+$j$. There are fixed $k,c$ as above such that, for
+\[
+      x\ge\max\{2,c,(k+2)m,z_1,\ldots,z_l\},
+\]
+$\PRA$ proves that $E(h+1,x,t)$ bounds the length of
+this play by $t$. The bound is uniform in the finite
+play and in $h$.
+\end{lemma}
+\begin{proof}
+Replace every vertex by a first vertex followed by a
+private $J_k$. Keep the old edges between first vertices.
+The entire layout is a subgraph of $K_{(k+2)m}^h$.
+Obtain this complete graph by the first canonical
+expansion at $S_{h+1}$ using digit $(k+2)m-1$.
+
+Before each simulated action consume the private graph
+of the last vertex at the current graph budget. The
+remaining first vertex is now last. By \eqref{major}
+the simulated digit fits, since the budget at the
+start of this consumption is at least $x+j$.
+For a deletion remove the exposed vertex. For a copy
+use the corresponding first vertex of the pivot and
+the prescribed digit. Every vertex in the interval
+to be copied has its entire private graph intact.
+Inheritance gives those graphs again. Every required
+crossing between first vertices follows from
+\eqref{cross}, including its equality case at the
+head. Extra edges may be ignored. This restores the
+layout for the next step.
+
+Carry this play as an edgewise subgraph of the current
+generated graph. By Lemma~\ref{expose} the extra native
+digits before a requested digit are at most one. Charge
+the graph budget one unit per graph step, ignoring
+these preparations. Native time is always at least
+this large, so the native digits fit the native budget.
+Each simulated step takes at least one native action.
+Apply the greedy comparison.
+
+For the formal bound, all private plays at the fixed
+$k$ are calculated by the fixed nested recursions above.
+Concatenate the prepared paths by recursion on the
+length of the given graph play. Check layout inclusion
+and the budget inequalities on the computed list.
+Thus no minimization over terminating native runs is
+needed to prove the implication.
+\end{proof}
+
+\subsection{A uniform numerical inequality}
+\begin{theorem}\label{numerical}
+There are primitive recursive $s_0,c_0$ for which $\PRA$
+proves, with all indicated inputs variable,
+\begin{equation}\label{num}
+ \Prf(\pi,\Tot(a))\ \land\
+ E(s_0(\pi,a),\,n+c_0(\pi,a),\,t)
+               \quad\Longrightarrow\quad \neg\live_a(n,t).
+\end{equation}
+The seed is the one for the transformed proof of
+$W_{\tau(a)}$ in Section~\ref{sources}.
+\end{theorem}
+\begin{proof}
+Suppose instead that the machine is live. The word
+$\langle n\rangle\app0^{t+1}$ is then legal. The
+reduction on the transformed proof gives a graph
+play of at least $t+2$ moves starting at the initial
+diagonal. We use the graph action and its following
+truncations here, before expanding into native digits.
+
+There is a \emph{single} primitive recursive bound on
+the digit at graph step $j$, with arguments $\pi,a,n,j$.
+For clarity run the finite reduction through the first
+$j+1$ letters of the formal sequence $n,0,0,\ldots$,
+stopping on a failed check. Take the largest requested
+graph digit on that scan, including zero. At graph step
+$j$ of an actual legal run the number of letters begun
+is at most $j+1$, since each preceding letter cost at
+least one graph step. Prefix agreement proves the bound
+even when the extra formal letters fail their tests.
+Use $k,c$ for this fixed bound in Lemma~\ref{padding}.
+For example with $m=D+1$ for the transformed proof take
+\[
+                c_0(\pi,a)=2+c+(k+2)m+\pi+a.
+\]
+The number of colors of the diagonal is $s_0-1$.
+Lemma~\ref{padding} contradicts the length $t+2$.
+All constructions use the fixed bound on the entire
+interpreter with proof codes as numerical arguments.
+\end{proof}
+
+If $\Z\vdash\Tot(a)$, use its particular proof in
+\eqref{num}. The assertion $B_{s_0}$ then proves totality
+of that very index over $\PRA$. Conversely each $B_h$
+is a theorem of $\Z$. A closed numerical $\Pi^0_2$
+sentence in primitive recursive notation has form
+$\forall n\,\exists w\,D(n,w)$, after tuple coding.
+Take a machine which searches for a witness and stops
+only with a successful check. The search is total
+in $\Z$ if the sentence is provable there. In $\PRA$
+a completed computation yields such a witness by inspecting
+the finite trace. This proves the second conservation
+assertion of Theorem~\ref{consequences}. It also covers
+the usual bounded-matrix convention for $\Pi^0_2$.
+
+\begin{corollary}\label{functions}
+Let $T_h(x)$ be the first empty time in the stated linear
+run. The functions with some $\Z$-provably total index are
+exactly
+\[
+        n\longmapsto v\bigl(n,T_h(n+c)\bigr)
+       \qquad(h\ge1,\ c\in\Nat,\ v\ \text{primitive recursive}).
+\]
+For a prescribed index $a$, $\Z\vdash\Tot(a)$ holds if and
+only if for some $h,c$ the theory $\PRA$ proves
+$\forall n,t\,[E(h,n+c,t)\to\neg\live_a(n,t)]$.
+\end{corollary}
+\begin{proof}
+For the first direction take $v$ to read the output of
+the bounded computation of that index. For the converse
+compute the first empty time by search and apply $v$.
+Use Theorem~\ref{lower} for this particular $h$. For
+a prescribed index use \eqref{num} in one direction and
+$B_h$ with the displayed implication in the other.
+\end{proof}
+
+There is also a direct version in terms of descending
+matrices. For a fixed $h$, choose any primitive recursive
+$g(n,j)$ giving elements below $S_h$, with invalid values
+replaced by the empty graph. Stop at the first $j$ at
+which $g(n,j+1)<g(n,j)$ fails. Apply a primitive recursive
+readout to $n,j$. Theorem~\ref{lower} proves that this
+search stops. Conversely, for a provably total index
+use its proof of $W_{\tau(a)}$. At time $j$ use the
+label after the letter $n$ and as many zero letters
+as the initial consecutive live times among $0,\ldots,j-1$.
+Then descent holds at every live time and the first
+failure is exactly the first halt. This last assertion
+is verified by bounded induction in $\PRA$. As a result
+one may also use, for the given-index characterization,
+a primitive recursive $g$ and a $\PRA$ proof of validity,
+the fixed bound and strict descent at every live time.
+
+\section{Printing the fixed-height proofs}\label{printer}
+
+A schema of individually provable lower bounds does not
+by itself give a weak arithmetic proof that all the
+derivation codes exist. Here the dependence on the
+height in the proof of Theorem~\ref{lower} is confined
+to a finite unfolding. We give the details.
+
+Write $\sigma(h)$ for a tree index whose paths are
+infinite changed native plays from $S_h$. It is convenient
+to include the native word test as an additional fixed tag
+of $P$. Equivalently use the first tag with a fixed program
+checking a finite play at parameter $h$. In that version
+$\A$ constructs the accepting traces uniformly in $h$ by
+the fixed primitive recursive verification. In both
+conventions $\A$ proves uniformly
+$W_{\sigma(h)}\leftrightarrow A_h$ for $h\ge1$.
+
+\begin{lemma}[Templates]\label{template}
+Consider an auxiliary predicate letter $U(j,X)$ in the
+calculus, allowing its occurrences in comprehension
+formulas. For a fixed derivation in this auxiliary language,
+substitution of an arbitrary formula $V(j,X)$ for $U$,
+renaming bound letters to avoid capture, has a primitive
+recursive operation on proof codes. $\PRA$ proves the
+corresponding proof check assuming well-formedness and
+the indicated free variables. The same applies to a fixed
+finite derivation with several such letters or with
+specified premises to be pasted in.
+\end{lemma}
+\begin{proof}
+Use a proof skeleton with explicit holes for the auxiliary
+atoms and a reserved list of letters for eigenvariables.
+At each hole insert a copy of the formula with its local
+arguments substituted. Fresh letters can be chosen in
+increasing order above all supplied indices. In a binder
+implementation use lifting by the depth of the hole.
+The only compatibility check needed for instantiation
+is that inserting the formula and then substituting a
+term agrees with substituting the term at the arguments
+of each hole before insertion. At a variable there are
+the bound, parameter and unaffected cases. Operations and
+connectives preserve the assertion on their children.
+Under a binder both sides lift by one. This is verified
+by a bounded scan over the occurrences of the inserted
+formula with the two substitutions and their shifted
+argument lists displayed, just as in Lemma~\ref{norm}.
+An eigenletter is absent from unauthorized free slots by
+construction. The comprehension rule remains precisely
+\eqref{comp} with its defining formula replaced.
+Equality replacement remains a substitution into the
+replaced formula. Identity, structural rules, cut and
+the arithmetic and induction rules have unchanged tests.
+There are only fixed finitely many node checks in the
+skeleton. Pasting premises changes the corresponding node
+numbers by the computed list offsets.
+\end{proof}
+
+\begin{theorem}\label{prints}
+There are primitive recursive proof functions $p_A,p_B$,
+with $\PRA$ proofs of the following checks for $h\ge1$.
+\[
+       \Prf(p_A(h),W_{\sigma(h)}),\qquad
+       \Prf(p_B(h),\Tot(\iota(h))).
+\]
+Here $\iota(h)$ is an index computing $T_h$, with
+$\PRA$ proving uniformly that its totality implies $B_h$.
+\end{theorem}
+\begin{proof}
+Separate the formal endpoint part of Section~\ref{charts}
+from everything on coded ordinals. For parameter $p$
+let $\Phi_p(j,X;U)$ express the copying requirement for
+the type of the well-order $X$ into the formal endpoint,
+with colors $<p$ and source boundary tests $U(l,Z)$
+for $l<j$. It is false on invalid order codes. In
+particular its internal row tests use the \emph{single}
+formula for the table on a coded order, with numerical
+parameter $p$. The whole requirement about arbitrary
+finite tuples uses reals for their codes. This is a fixed
+formula in the auxiliary language. A fixed derivation
+proves its locality
+\[
+ \left(\forall l<j\,\forall Z\,[U(l,Z)\leftrightarrow V(l,Z)]\right)
+ \ \longrightarrow\
+ \bigl(\Phi_p(j,X;U)\leftrightarrow\Phi_p(j,X;V)\bigr).
+                                                               \tag{10.1}
+\]
+This follows by replacing the boundary tests in the
+definition. All uses in it are guarded by $l<j$.
+
+In that language there is a fixed derivation with free
+height parameter $h\ge1$, $p=h+1$, from the single
+assumption
+\[
+      \forall j<p\,\forall X\
+               [U(j,X)\leftrightarrow\Phi_p(j,X;U)] .             \tag{10.2}
+\]
+Its conclusions are $W_{\sigma(h)}$ and totality of the
+clock search at $h$. To see uniformity, in the proof of
+Theorem~\ref{lower} substitute $U$ for the endpoint
+relation. Equation (10.2) gives all its defining clauses.
+Isomorphism invariance at this endpoint follows from
+the clauses by induction through the colors. Every
+diagram test now quantifies over its finitely many
+colors by a number quantifier, using $U$ in the endpoint
+case. All comprehension and induction instances in the
+argument are fixed formulas of this extended calculus.
+The other uses of $h$ are numerical bounds and the
+arithmetical recursion on the coded order. Thus this
+argument is one proof with a free numerical parameter.
+The encoding of assumptions as implications or as left
+formulas can be fixed once.
+
+For a given numeral $p$ make a list of formulas
+\[
+ U_0(j,X)\equiv 0=S0,\qquad
+ U_{d+1}(j,X)\equiv\Phi_p(j,X;U_d)
+                          \qquad(0\le d\le p).
+\]
+Simultaneously make proofs of
+$\forall j<d\,\forall X\,[U_d(j,X)\leftrightarrow
+U_{d+1}(j,X)]$. The base is empty restriction. Given
+the proof at $d$, for $j<d+1$ and $l<j$ use $l<d$ and
+apply (10.1) with $U_d,U_{d+1}$. This gives exactly the
+next proof. At $d=p$ the conclusion is (10.2) for $U_p$.
+Insert $U_p$ into the single derivation and cut off the
+proved assumption. The lists and proofs are built by
+primitive recursion even though occurrences of earlier
+formulas can multiply. The induction in $\PRA$ is on
+the syntactic tests of the current formulas and proof
+and equality of the end sequent to the indicated formula
+code. Its successor uses the fixed template of (10.1) and
+the elementary numerical inequalities, by
+Lemma~\ref{template}. It asserts no truth predicate
+for the sequence of formulas.
+
+For specificity take $\iota(h)$ to initialize a register
+with $h$ and run a fixed program on input $x$ trying
+$t=0,1,\ldots$ until $E(h,x,t)$, then returning $t$.
+The prefix can be $h$ increments and a fixed transfer
+with adjusted addresses. On a completed computation
+the successful iteration contains a counter $t$ with
+$E(h,x,t)$, by induction along the given trace, using the
+fixed evaluation of $E$. In the other direction a first
+success gives a completed trace by concatenating the
+fixed primitive recursive evaluations through that
+iteration. Both assertions are uniform numerical
+calculations. They give the stated implication in $\PRA$
+and the fixed verification of the clock program used
+in the auxiliary derivation. Evaluating the numerical
+indices on fixed numeral inputs inside the printed
+proofs uses the equation construction of
+Section~\ref{sources}.
+\end{proof}
+
+\begin{corollary}[Uniform reflection]\label{reflect}
+For the proof and program codings of this paper one has
+\begin{align*}
+ \A&\vdash
+ \WO(\Ord)\ \longleftrightarrow\
+ \forall h\ge1\, A_h\
+ \longleftrightarrow\
+ \forall\pi,e\,(\Prf(\pi,W_e)\to W_e),\\
+ \PRA&\vdash
+ \forall h\ge1\, B_h\
+ \longleftrightarrow\
+ \forall\pi,a\,(\Prf(\pi,\Tot(a))\to\Tot(a)).
+\end{align*}
+\end{corollary}
+\begin{proof}
+An infinite native path is a descending sequence.
+Conversely a descent in $\Ord$ starts below a seed.
+Compute paths from that seed to the first term and
+between consecutive terms by the membership and path
+procedures in Lemma~\ref{comparable}. Concatenate them
+as in Section~\ref{logicend}. This argument is uniform
+also at variable heights. The two forward reflection
+implications now follow from Theorem~\ref{main} and
+\eqref{num}. For the converses apply the stated reflection
+formulas to the proof codes of Theorem~\ref{prints}.
+\end{proof}
+
+The reflection principles in this statement are given
+in the indicated tree and machine normal forms. In
+particular no satisfaction predicate for arbitrary
+formulas is presupposed in the base theories. The single
+universal assertion about heights on each line is
+stronger in use than any finite list of standard
+instances.
+
+\section{Scope}
+
+The notation, comparison, pivot and linear digit rule
+in this analysis require only finite ordered graphs, or
+equivalently finite integer matrices. They have no
+parameter for a language, a proof or a satisfaction test.
+The coding of proofs enters the reduction and the
+statements of reflection. The rule for the upper bound
+uses each higher color to carry arguments of all strictly
+lower ranks across a call. The rule for the lower bound
+uses each higher color to retain one more boundary test
+at a reflected endpoint. These are uses of the same
+strict comparison of colors in \eqref{cross}.
+
+The height bound in Theorem~\ref{main} measures the
+displayed formulas of an actual proof, including its
+cuts. It does not compute the exact least row bound
+for an axiomatic fragment allowing unrestricted cuts.
+In particular an exact calculation at every projective
+comprehension level is a further question. The proofs
+of the finite arithmetic implications and of the
+template construction here are mathematical arguments.
+The formalized ordinal identity in \cite{goucher} does
+not formally certify these additional proof transformations.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{goucher} A.~P.~Goucher,
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}
+{\emph{The proof-theoretic ordinal of full second-order arithmetic
+and the Bashicu matrix system}}, Lean sources, revision
+\texttt{fd800ec}. See especially the modules
+\texttt{Source/IntrinsicDescriptor}, \texttt{Source/IntrinsicStoredTransfers},
+\texttt{Converse/RowReflection}, \texttt{Converse/HullClosure}
+and \texttt{Converse/DirectSeed}.
+\bibitem{hunter} R.~Hunter,
+\href{https://arxiv.org/abs/2307.04606}{\emph{Well-Orderedness
+of the Bashicu Matrix System}}, Sections 1--2.
+\bibitem{hzy} hzy,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/tree/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds}
+{\emph{Finite-row bounds for the proof-theoretic ordinals of
+analytical comprehension}}, revision \texttt{aecb272}.
+See \texttt{PROOF.md}, Section 3.
+\bibitem{walsh} J.~Walsh,
+\href{https://arxiv.org/abs/2209.09765}{\emph{Characterizations
+of ordinal analysis}}, Theorem 1.2 and Proposition 2.1.
+\end{thebibliography}
+\end{document}

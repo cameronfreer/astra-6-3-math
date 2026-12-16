@@ -1,0 +1,522 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{Z_2}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\title{The Turing degree of choosing a Bashicu seed}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+An input is the index of a primitive recursive tree of rank strictly
+below the ordinary proof ordinal of full second-order arithmetic.
+An output is any two-column Bashicu seed whose expansion tree has
+at least that rank. We identify the least Turing degree sufficient
+to make this choice. It is the degree of a joined jump hierarchy
+along an explicit recursive presentation of the full matrix ordinal.
+The same oracle finds the least covering seed and answers each input
+edge by an actual changed expansion. On indices of trees provably
+pathless using true $\Pi^0_k$ premises, the corresponding degree
+for heights is the $k$th jump, given the individual fixed-seed
+termination results. Supplying the proof makes the choice of some covering
+height computable even in the presence of true analytic premises.
+\end{abstract}
+\maketitle
+
+\section{Trees, matrices and oracles}
+Let $T=\Z$, $\alpha=|T|_{\Pi^1_1}$, and $s_h=(0^h,1^h)$ for
+$h\ge1$. For a normalized generated Bashicu matrix $A$ let $C_A$
+be the rooted tree of finite digit sequences on which each successive
+expansion changes the matrix. Let $\rho(A)$ be the position of $A$
+in the generated order. We use Hunter's comparison of reachability
+with lexicographic order and Goucher's identification of its order
+type with $\alpha$ \cite{hunter,goucher}. Taking transitive closure
+preserves the height rank of a well-founded relation, so
+$\rk(C_A)=\rho(A)$. The seed ranks increase strictly and are cofinal.
+Enumerating finite runs and skipping repeated endpoints gives a
+recursive copy $L$ of the generated order. Matrices in a run and
+their indices in $L$ are effectively interconvertible. All tree ranks
+below refer to the root, with leaves of rank zero.
+
+The input $e$ codes a primitive recursive rooted tree $D_e$ on finite
+number sequences. On the promise $\rk(D_e)<\alpha$ (including
+well-foundedness), an opening answer is an $h\ge1$ with
+$\rk(D_e)\le\rho(s_h)$. A response to an edge is one changed digit
+from the current matrix. An oracle $X$ solves a promise problem when
+an ordinary partial $X$-recursive procedure returns correct answers
+on its domain of obligation. Its behavior elsewhere is unrestricted.
+In particular the procedure is never asked whether an input meets
+the promise.
+
+For a recursive well-order $P$ put
+\[
+ K_b=\bigoplus_{c<_P b}J_c,\qquad J_b=K_b',\qquad
+ J(P)=\bigoplus_{b\in P} J_b .
+\]
+Use zero bits off the indicated field and the usual diagonal halting
+jump. These equations specify a unique real by transfinite recursion.
+Form $P$ by replacing each position of $L$ by a consecutive pair
+in lexicographic order, the matrix coordinate primary.
+Then $\operatorname{otp}(P)=2\cdot\alpha=\alpha$: the supremum
+defining $\alpha$ is a nonzero limit, and $2\cdot\omega=\omega$.
+The pair of slots is part of the specified recursive presentation.
+
+\begin{theorem}\label{main}
+An oracle solves the opening problem if and only if it computes
+$J(P)$. The very same degree suffices to choose the least covering
+height and to answer each subsequent edge. For each fixed procedure
+solving the opening problem the reduction to its oracle below works
+on queries within the promise alone.
+\end{theorem}
+
+\section{Extracting jumps from arbitrary upper estimates}
+Write $T^\dagger$ for $T$ with all true lightface analytic
+sentences. We recall the link between this theory and the promise,
+including the direction needed to justify a call to a partial selector.
+
+\begin{lemma}\label{cert}
+For a primitive recursive rooted tree $D$,
+$T^\dagger\vdash\WF(D)$ is equivalent to $\rk(D)<\alpha$.
+For each recursive well-order of type below $\alpha$ the same
+theory proves its well-ordering.
+\end{lemma}
+\begin{proof}
+An order of greater type with a $T$-proof of well-ordering exists
+by definition of $\alpha$. An embedding of the smaller order,
+or an edge-decreasing map of the smaller tree, is a true analytic
+premise. Conversely combine the extra premises of a proof into one
+true analytic sentence $\sigma$. Choose a primitive recursive
+witness tree $U$ whose having a path is equivalent to $\sigma$ in
+$\A$. Such a tree records a set witness and Skolem functions for
+the number quantifiers, checking finite instances once the entries
+they use have appeared. Paths give the witnesses; arithmetic
+comprehension supplies the least numerical choices relative to a
+given set witness. This construction is effective in the formula.
+The synchronized product $U\times D$, pairing coordinates at equal
+length, is $T$-provably pathless. Its root-inclusive Kleene--Brouwer
+order is therefore $T$-provably well-ordered. In $\A$ a descending
+sequence in this order would give a path by successive stabilization
+of its prefix coordinates. Externally fix a path in $U$; pairing
+its prefixes with nodes embeds $D$ in the product. Thus the provable
+order has type at least $\rk(D)+1$. Unused node codes may be put in
+a separate numerical summand. See also \cite{walsh}.
+\end{proof}
+
+\begin{lemma}\label{jump}
+If $B$ is any recursive well-order all of whose proper initial
+segments have type below $\alpha$, every opening solver computes
+$J(B)$.
+\end{lemma}
+\begin{proof}
+Fix $b\in B$ and a machine index $i$. Let $E(b,i)$ be the following
+primitive recursive tree, uniformly in $b,i$. Below the root a
+header $c$ gives a proposed halting transcript of machine $i$ on
+$i$, with oracle $K_b$. Let $t$ be its number of machine steps.
+The guard for $c$ asserts existence of a real giving the jump
+hierarchy on $B_{<b}$ for which the transcript is correct. The
+equations defining this hierarchy, including the off-field convention,
+are arithmetic in the real; hence the guard is lightface analytic.
+Below the header place the synchronized product of its primitive
+recursive witness tree with $C_{s_{t+1}}$. Reject malformed headers.
+An index for the complete tree is computed before any oracle inquiry.
+
+For every $b,i$ the index is promised. Indeed $T^\dagger$ proves
+well-ordering of $B_{<b}$ by Lemma~\ref{cert}. Within that theory
+uniqueness of the hierarchy follows by taking the least differing
+column using arithmetic comprehension. Externally the genuine
+computation either diverges or has a definite finite transcript.
+In the former case use the true analytic premise that a hierarchy
+exists with that divergence. Every header guard is then pathless.
+In the latter case use the true analytic premise giving the genuine
+transcript. Every successful guard has the same running time $t$;
+a path would give a path in $C_{s_{t+1}}$, which is separately
+provably pathless by Lemma~\ref{cert}. Thus $T^\dagger$ proves
+$\WF(E(b,i))$ in either case. No uniform selection between these
+two proofs occurs in the procedure.
+
+Ask for a covering height $h$ of $E(b,i)$. If the machine really
+halts at $t$, its correct header guard has a path. Pairing that
+path with the seed histories puts a copy of $C_{s_{t+1}}$ strictly
+below the root. Hence $\rho(s_h)\ge \rho(s_{t+1})+1$ and $t<h$.
+This implication is valid for every permissible answer.
+
+Now simulate $i(i)$ for $h$ oracle-machine steps. For a query
+$\langle c,j\rangle$ with $c<_B b$ call this same procedure on
+$(c,j)$ to answer the bit of $J_c$. Return zero on other queries.
+Such self-calls are implemented by one ordinary recursive program
+with the solver's oracle (or by a stack of suspended simulations).
+Induction on the genuine order $B$ proves that every call returns
+the correct answer: at $b$ the simulation has finitely many
+steps, all its subcalls terminate by induction, and the bound
+rules out a later first halt. Time spent answering a subcall is
+outside the simulated machine's step count. This decides every
+column, uniformly in its index.
+\end{proof}
+
+\section{Computing the moves}
+For the other implication of Theorem~\ref{main} define the bits
+\[
+ W_A(e,u)\ \longleftrightarrow\
+ \forall i\,[ui\in D_e\ \longrightarrow\
+ \exists d\,(A[d]\ne A\ \land\ W_{A[d]}(e,ui))] .
+\]
+Use the bits only for $u\in D_e$, taking false outside. Decoding
+a primitive recursive expression and evaluating it on finite input
+is uniform recursive. By induction on $A$ these bits mean precisely
+that the subtree at $u$ is well-founded of rank at most $\rho(A)$.
+A true bit excludes infinite paths by successive replies. For the
+rank comparison use $\rho(A)=\sup_d(\rho(A[d])+1)$ over changed
+children. A child of the input has rank $<\rho(A)$ exactly as needed
+to be covered by some actual matrix child whenever the parent rank
+is at most $\rho(A)$.
+
+Here is a uniform Turing procedure, including at limit matrices.
+Put $K=\bigoplus_{p<(A,0)}J_p$. The desired test is $\Pi^0_2$
+relative to $K$ once earlier bit computations are available. More
+explicitly, an existential reply consists of a digit and a finite
+halting run returning one for the earlier bit. That run can be
+checked using $K$. In simulating the bit procedure on an earlier
+matrix $A'$, use only the columns through $(A',1)$, all contained
+in $K$. Fix one index for this definition by the ordinary recursion
+theorem for machine indices. The two new columns compute $K''$:
+the first is $K'$ and the second is the jump of the join of $K$
+and $K'$. The reductions for these assertions and for the
+$\Pi^0_2$ test are uniform. Thus the prescribed index decides the
+test at $A$ with access only through $(A,1)$. External induction on
+$A$ verifies the earlier computations used by its existential tests.
+This avoids any assumption of a computable isomorphism between
+different presentations of $\alpha$.
+
+With $J(P)$ search $h=1,2,\ldots$ for a true root bit at $s_h$.
+Cofinality ensures termination and the search returns the least
+covering height. After each legal input edge search for the first
+digit with a true bit at the new pair. Lemma~\ref{jump} applied to
+this same $P$ gives the opposite degree reduction. This proves
+Theorem~\ref{main}.
+
+\subsection*{Independence of the recursive presentation}
+\begin{corollary}\label{any}
+For every recursive copy $B$ of $\alpha$, $J(B)$ has the degree
+in Theorem~\ref{main}.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{jump} gives one direction. To compute an opening answer
+using $J(B)$, run the following tests on the collection of all input
+trees and all seed trees. At a node $u$ of a tree $D$ write
+\[
+\begin{split}
+ P_b(u)&\ \longleftrightarrow\ \exists c<b\,\exists a<c\ M_c(a,u),\\
+ M_b(a,u)&\ \longleftrightarrow\
+ a<b\ \land\ \forall i\,[ui\in D\ \longrightarrow\ P_a(ui)] .
+\end{split}
+\]
+Both tests use a single jump over the earlier columns. In the first
+test search for a successful earlier computation; in the second
+search for a child with a negative earlier answer and complement
+the result. One recursive index suffices, with every call on an
+earlier column answered through $K_b$. Well-founded induction gives
+totality, including on nodes of ill-founded input trees.
+
+If $b$ has position $2\delta+j$, $j<2$ (ordinal multiplication
+on the left), $P_b(u)$ means that the subtree is well-founded of
+rank $<\delta$. Indeed, the possible half-positions of points
+$a<c<b$ are exactly the $\gamma<\delta$: position $2\gamma$
+allows an intervening $c$, while any $a$ allowing an intervening
+point has smaller half-position. The requirement on the children
+at $a$ says that all are well-founded of rank $<\gamma$.
+This is equivalent to the parent being well-founded of rank
+$\le\gamma$, including a leaf at $\gamma=0$. This proves the
+assertion by induction. For each $\xi<\alpha$ the position
+$2(\xi+1)$ occurs below $\alpha$ since $\alpha$ is a limit and
+$2\alpha=\alpha$. At that position an input of rank $\xi$ is
+marked and any seed of strictly greater rank is unmarked. Search
+all pairs $(b,h)$ for this difference. The resulting partial
+procedure selects a covering height, so by Theorem~\ref{main}
+it also computes $J(P)$.
+\end{proof}
+
+\subsection*{Requiring termination outside the promise}
+\begin{theorem}\label{total}
+The least degree for a height procedure that halts on every tree
+index, with arbitrary values allowed outside the promise, is
+$\deg_T(J(P)')$.
+\end{theorem}
+\begin{proof}
+Put $J=J(P)$. Its jump decides whether the $J$-computable seed
+search of Theorem~\ref{main} halts. Answer one when it does not.
+Conversely let $X$ compute a total procedure. Already $J\le_T X$.
+To decide $i\in J'$, form a primitive recursive tree with headers
+$(b,c)$, where $c$ is a proposed halting transcript of $i^J(i)$
+of length $t$. The guard asks for a jump hierarchy on $P_{<b}$
+consistent with the transcript. Require every query on the field
+of $P$ to have its column below $b$; off-field answers are zero.
+Append the synchronized product with $C_{s_{t+1}}$ as before.
+
+Suppose the computation really halts in $t_0$ steps. Fix $b_0$
+above all columns it queried. The theory $T^\dagger$ proves uniqueness
+on $P_{<b_0}$, and we can add a true analytic premise providing the
+correct hierarchy there and the actual transcript. Every successful
+guard agrees on the overlap with this hierarchy: restrict the
+longer of the two solutions to the shorter initial segment.
+Uniqueness on the overlap uses only well-ordering of $P_{<b_0}$.
+These facts can be used uniformly for the variable header $b$.
+With the fixed initial segment presented by its program, include
+the true arithmetical facts that $P$ is a linear order and its
+field and comparison programs are total. Until a first discrepant
+answer both simulations have made the same queries. The requirements
+on the two transcripts place each such query in the overlap, or
+off-field with a fixed zero answer. There is consequently no
+discrepancy, and their halting times coincide. The fixed theorem
+$\WF(C_{s_{t_0+1}})$ now proves the test tree pathless in $T^\dagger$.
+The correct guard also inserts that seed tree below a header.
+By Lemma~\ref{cert}, in this halting case the output of the total
+procedure bounds $t_0$.
+
+In either case ask the total procedure for its number and simulate
+the machine with oracle $J$ for that many steps. In the divergent
+case every finite bound gives the correct negative answer. This
+computes $J'$ in $X$.
+\end{proof}
+
+\section{What a proof contributes}
+Write $T_k=T+\Tr_{\Pi^0_k}$ for $k\ge1$, $T_0=T$, and
+$T_\omega=T+$ all true arithmetical sentences. In this section the
+promise for a theory $S$ is $S\vdash\WF(D_e)$. We distinguish a
+bare index from an index accompanied by the finite proof. Height
+means any covering height.
+
+\begin{lemma}\label{given}
+For $S=T^\dagger$ there is a computable height procedure on inputs
+accompanied by genuine proofs, with their analytic premises identified.
+The same holds for the theories $T_k$ and $T_\omega$.
+\end{lemma}
+\begin{proof}
+From the proof and the conjunction $\sigma$ of its additional axioms,
+compute an ordinary $T$ proof of $\sigma\to\WF(D_e)$. Compute
+$U$ as in Lemma~\ref{cert} and a proof in $T$ of
+$\WF(U\times D_e)$ and of the minimum principle for its
+root-inclusive Kleene--Brouwer order. All these proof transformations
+can alternatively be implemented by proof search for their stated
+conclusions after discharging the indicated hypotheses.
+In the latter minimum principle only the product and its order occur.
+A finite comprehension fragment proves that same principle:
+replace quantified number variables in each comprehension matrix
+by singleton set codes and move the resulting set quantifiers to
+the front, using arithmetic guards. This preserves dependencies and
+gives a finite projective bound. Search in all the prenex fragments
+for a proof and return $n+2$ upon finding one in level $n\ge1$.
+By hzy's finite-row upper theorem its proof ordinal is at most
+$\rho(s_{n+2})$ \cite{hzy}. The rank of the product is strictly
+below that fragment ordinal, as its root is included. A path in
+$U$ exists externally by the promised truth of $\sigma$, so this
+height covers $D_e$. The program never searches for the path.
+\end{proof}
+
+\begin{theorem}\label{finite}
+Assume for each fixed $h$ that $T_1\vdash\WF(C_{s_h})$, as supplied
+by the finite certificate argument of \cite{native}. On bare indices
+with the $T_k$ proof promise the least degree for choosing a covering
+height is $\mathbf{0}^{(k)}$ for each $k<\omega$, and for the
+$T_\omega$ promise it is the effective join $\mathbf{0}^{(\omega)}$.
+\end{theorem}
+\begin{proof}
+At level $k$ the $k$th jump can recognize true extra axioms in
+the stipulated prenex class; at $\omega$ the effective join decides
+arithmetical truth. Search for a proof and apply Lemma~\ref{given}.
+At level zero ordinary proof search suffices.
+
+For the lower bound use the time test of Lemma~\ref{jump} with
+oracle $0^{(m-1)}$, $1\le m\le k$, using the fixed finite jump
+definitions. Existence and uniqueness of these jumps are provable
+in $T$. Divergence is a $\Pi^0_m$ sentence. Each correct finite
+transcript is described by a Boolean combination of assertions
+about the preceding jump and has a $\Pi^0_m$ presentation
+($m=1$ requires only bounded simulation). These equivalences
+for the fixed jump definitions are available in $T$. Hence for
+each such test its pathlessness proof uses only $T_m$: freeze the
+divergence or the genuine transcript, and in the latter case invoke
+the stated individual seed theorem in $T_1$. A covering height
+again bounds the halting time. Induction starting with the computable
+oracle decides $0^{(m)}$ by bounded simulation with recursive calls
+for the preceding jump. The construction of the test trees and the
+program is uniform in $m$: write out the first $m-1$ jump equations
+or include a real coding their finite sequence. For an oracle solving
+the $T_\omega$ promise this single algorithm therefore computes the
+effective join, not just each fixed jump separately.
+\end{proof}
+
+\begin{corollary}\label{overshoot}
+There is no computable procedure on proof-bearing $T$ inputs
+whose covering heights are bounded even just on the inputs
+presenting the one-node tree.
+\end{corollary}
+\begin{proof}
+Suppose a bound $k$ exists. Choose one $T$-provably pathless
+primitive recursive tree $S$ of rank greater than $\rho(s_k)$:
+use finite descents in a provable order of greater type. From a
+machine $i$ form a tree having just a root unless $i(i)$ halts.
+If it first halts at stage $t$, the root has child $t$ followed
+by a copy of $S$. Membership uses bounded simulation. A $T$-proof
+of pathlessness is effective in $i$, since any infinite continuation
+would give a path in $S$. The proposed procedure returns a value
+above $k$ exactly on the halting instances. With the fixed constant
+$k$ this would decide the halting problem.
+\end{proof}
+
+\begin{theorem}\label{controlled}
+On proof-bearing $T$ inputs require that for each fixed minimum
+covering height $m$ all outputs for inputs of that minimum height
+be bounded. Under the certificate hypothesis below the least
+degree sufficient for this requirement is again $\deg_T J(P)$.
+No modulus for the bounds is supplied.
+\end{theorem}
+\begin{proof}
+Use the uniformly primitive recursive certificate trees $Q_j$ with
+$T\vdash\WF(Q_j)$ separately for each $j$ and
+$\rk(Q_j)\ge\rho(s_j)$, as in \cite[Lemma 2.1]{certificates}.
+Proof search obtains these individual proofs effectively. Given
+only a raw tree $D$ of rank below $\alpha$, form $D\times Q_j$.
+Projection to $Q_j$ supplies a $T$ proof of pathlessness. The rank
+of the product is the minimum of the two ranks. Projection gives
+the upper estimate; for every ordinal strictly below both ranks
+choose a child of each tree with at least that rank and apply
+induction to the pair of children.
+
+Let $t_j$ be the procedure's answer on this proof-bearing product.
+Search $j=1,2,\ldots$ until $t_j<j$. For all sufficiently large $j$
+the product has rank $\rk(D)$, so its optimal covering height is
+fixed. The boundedness requirement forces the search to succeed.
+At success, $\rho(s_{t_j})<\rho(s_j)\le\rk(Q_j)$, whereas the
+product rank is at most $\rho(s_{t_j})$. Hence $\rho(s_{t_j})$
+covers $D$. This computes a raw selector and Theorem~\ref{main}
+applies. Conversely $J(P)$ computes the optimal height ignoring
+the proof, which satisfies the requirement.
+\end{proof}
+
+\subsection*{The difference between covering rank and computing moves}
+\begin{theorem}
+There is a uniformly primitive recursive family $D_i$, with a single
+$\A$ proof of $\forall i\,\WF(D_i)$, all of rank $\omega$. A respondent
+from the one-row seed $01$ is computable in $X$ exactly when the
+c.e.\ set $W_i$ is computable in $X$. Deciding, within this family,
+whether the least seed height supporting a computable respondent is
+one or two has degree $\mathbf 0'''$.
+\end{theorem}
+\begin{proof}
+After an opening challenge $x$, the next move may name the first
+stage $s$ at which $x$ enters $W_i$. It is then followed by at most
+$s$ dummy moves. A separate opening tag $n$ allows exactly $n$
+further dummy moves. A finite word can be checked by bounded
+simulation. A path choosing $x$ either ends there or supplies the
+finite length bound at its next move. Thus $\A$ proves pathlessness
+uniformly and the arbitrary finite countdowns give root rank $\omega$.
+
+The first reply $q$ from $01$ gives exactly $q+1$ zero columns,
+each subsequently deleted in one move. To cover the release of $s$
+and the $s$ dummies one needs $s\le q$. Thus the first reply bounds
+a search deciding whether $x$ enters $W_i$. Conversely a decider
+for $W_i$ lets the respondent find $s$ on positive instances and
+choose enough columns. For the separate countdown its length is
+known at once. From the two-row seed, one can always answer the
+first challenge by digit one, reaching $01$; when the second move
+arrives the remaining length is explicit. Hence the least working
+height is one or two according as $W_i$ is recursive or nonrecursive.
+The index set of the recursive c.e.\ sets is $\Sigma^0_3$-complete
+\cite{cenzer}. This conclusion concerns computable moves; the least
+height covering the rank alone is one on every member of the family.
+\end{proof}
+
+\section{A limit on extracting labels from arithmetic presentations}
+An arithmetic formula may define a recursive comparison in the
+standard model without furnishing a proof of agreement with its
+decider. Goucher's
+\href{https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Comparison.lean#L19-L25}{definition of a presentation}
+allows this convention. It matters even when the minimum proof
+is supplied and the starting height can depend arbitrarily on the
+proof.
+
+\begin{theorem}
+There is an arithmetic comparison on the naturals with a $Z_2$
+proof of its minimum principle whose standard relation is recursive
+of type $\omega+1$ and has no computable order embedding into the
+entire generated matrix system.
+\end{theorem}
+\begin{proof}
+Use the diagonal tree of \cite[Theorem 4.1]{games}. We recall the
+construction. One type of first move selects an arbitrarily long
+finite countdown. The other chooses a certificate for a finite
+history from a seed to a generated $B$, together with a program $i$.
+Starting at $B$, each next challenge must give the exact halting
+time of $i$ on the challenge history so far; the computed reply
+must change the current matrix, which is then updated. Membership
+is primitive recursive by finite replay. Each component below a
+first move is a finite chain: it has at most one continuation at
+each step, and an infinite one would descend through generated
+matrices. Its Kleene--Brouwer order is therefore a sum of infinitely
+many nonempty finite blocks in natural order, followed by the root.
+Its type is $\omega+1$.
+
+There is no computable respondent from any generated $B$. Choose
+the certificate for that $B$ and the respondent's own index as the
+opening challenge. Each promised reply now supplies a legal next
+challenge by running to its exact first halt. Winning would give
+an infinite matrix run. A computable embedding $f$ of the
+Kleene--Brouwer order would supply such a respondent from the root
+image: when a new node is offered, search for a nonempty finite
+path to its strictly smaller image and take the first digit.
+The matrix reached stays at or above the image, so the search
+succeeds at every round.
+
+Enumerate valid nodes in increasing numerical code order to put
+this order, denoted $R$, on all naturals. The explicit infinitely
+many countdown headers prove totality of this enumeration in $\A$;
+its inverse on nodes is bounded counting. Let $\theta$ be the true
+arithmetic assertion that for each first move the codes of all
+nodes in its component are bounded. Arithmetic comprehension proves
+$\theta\to\mathrm{WO}(R)$ by excluding paths and using the
+Kleene--Brouwer argument. Use the following arithmetic formula as
+the comparison furnished to the proof calculus:
+\[
+        (\theta\land R(x,y))\ \lor\ (\neg\theta\land x<y).
+\]
+By cases on $\theta$, already $\A$ proves its minimum principle.
+Externally $\theta$ is true, so its relation is precisely $R$ and
+inherits the obstruction. The case split proves well-ordering
+without deciding $\theta$ or proving agreement with the external
+algorithm for $R$.
+\end{proof}
+
+The full-degree theorem uses neither the finite certificate hypothesis
+of Theorem~\ref{finite} nor an exact finite-fragment ordinal. Each
+proof-augmented problem in Lemma~\ref{given} asks only for an opening
+height. Extracting a computable digit at every proof-reduction step,
+with a uniform correctness proof in primitive recursive arithmetic,
+is a separate requirement.
+
+\begin{thebibliography}{9}
+\bibitem{hunter} R. Hunter, \emph{Well-orderedness of the Bashicu matrix
+system}, \href{https://arxiv.org/abs/2307.04606}{Corollary 2.4 and Theorem 2.7}.
+\bibitem{goucher} A. P. Goucher, \emph{The proof-theoretic ordinal of
+full second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/blob/fd800eccc0d345f9d23dddbe86781d92c0de86b0/Z2BM4/Equality.lean}{pinned equality theorem}.
+\bibitem{walsh} J. Walsh, \emph{Characterizations of ordinal analysis},
+\href{https://arxiv.org/abs/2209.09765}{Proposition 2.1}.
+\bibitem{hzy} hzy, \emph{Finite-row bounds for analytical comprehension},
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/FiniteRowUpper.lean}{finite-row upper theorem}.
+\bibitem{native} \emph{Fixed Bashicu seeds and the consequences of full
+comprehension}, companion manuscript, Lemma 1.1.
+\bibitem{certificates} \emph{Reflection measured by Bashicu expansions},
+companion file \texttt{z2-native-reflection-spectrum.tex},
+Lemma 2.1.
+\bibitem{cenzer} D. Cenzer and J. B. Remmel, \emph{Effectively Closed Sets},
+\href{https://people.clas.ufl.edu/cenzer/files/Closed-Sets-Book-2017.pdf\#page=150}{Theorem 5.0.4(v)}.
+\bibitem{games} \emph{Matrix comparison games at comprehension ordinals},
+companion file \texttt{z2-matrix-comparison-games.tex}.
+\end{thebibliography}
+\end{document}

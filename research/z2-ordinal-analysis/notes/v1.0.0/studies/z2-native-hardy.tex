@@ -1,0 +1,649 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ot}{otp}
+\DeclareMathOperator{\KB}{KB}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\ind}{\text{-}\mathsf{IND}}
+\newcommand{\AC}{\text{-}\mathsf{AC}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bh}{\mathbf h}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf s}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hit}{\mathsf{Hit}}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\Gen}{\mathcal G}
+\newcommand{\Ord}{\mathcal D}
+\newcommand{\cov}{\sqsubseteq}
+\newcommand{\fF}{\mathcal F}
+\newcommand{\M}{\mathsf M}
+\newcommand{\R}{\mathsf R}
+\newcommand{\D}{\mathsf D}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\zz}{\mathbf 0}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\el}{\operatorname{Elem}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\nx}{\varepsilon^+}
+\newcommand{\emp}{\varnothing}
+\newcommand{\sz}{\mathsf S}
+\newcommand{\raw}{\mathbin{\langle\!\langle}}
+\newcommand{\rawe}{\mathbin{\rangle\!\rangle}}
+\newcommand{\rstep}[2]{#1\langle #2\rangle}
+\newcommand{\unit}{\mathbf 0}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PR}{\mathsf{PR}}
+\title[Cantor normal forms in BM4]{Cantor normal forms and Hardy descent\\
+on the generated Bashicu matrices}
+\author{}\date{Research draft, December 2026}
+\begin{document}
+\begin{abstract}
+We give a bounded recognition procedure for the generated BM4
+matrices and read their Cantor normal forms from the columns.
+A nonempty matrix represents an epsilon number precisely when it
+has at least two columns, only one zero column, and no column
+$(1,0,\ldots)$. We compute addition, exponentiation to base
+$\omega$, and the next epsilon number by operations on the words.
+Reindexing the native expansion gives a Cantorian regular Bachmann
+system. Its ordinary Hardy functions at a seed lie between the
+linear greedy lengths at two consecutive inputs after subtracting
+the initial argument. We give the precise dependencies of the
+application to provably total functions of full second-order
+arithmetic. No auxiliary stream order is used.
+\end{abstract}
+\maketitle
+
+\section{Conventions and inputs}
+
+Use Goucher's normalized BM4 expansion \cite{bm}. A matrix is a
+word of columns read from left to right, each column a tuple of
+natural numbers read from row zero upwards. Pad by trailing zero
+rows for comparisons and trim common trailing zero rows after
+operations. A zero-height word retains its width. Write $\unit$
+for a zero column, $\one=(1,0,\ldots)$, $t=(1,1,0,\ldots)$ and
+$\sz_h=(0^h,1^h)$ for the two-column seed of height $h$.
+A word is generated if it is obtained from some seed by finitely
+many expansions. Height zero is harmless since
+$\sz_{h+1}\langle1\rangle=\sz_h$.
+
+In row zero take the nearest earlier column of smaller entry as
+parent. In each higher row search the strict ancestors in the
+preceding row for the nearest smaller entry. For last column $b$
+with a parent let $r$ be its highest parent row and $p$ the direct
+parent there. For $\rstep{A}{q}$ retain the prefix before $p$ and
+write $q+1$ copies of $[p,b)$. In copy $i=0,\ldots,q$, for column
+$j$ of this interval and row $s<r$, add
+$i(A[b,s]-A[p,s])$ if $j=p$ or $p$ is a row-$s$ ancestor of $j$.
+Leave other entries unchanged. Without a parent delete the last
+column. The empty word stays fixed. In particular index zero
+deletes one column whenever possible.
+
+We use the following two external results separately.
+\begin{enumerate}
+\item Nonempty paths of changed expansions give a strict well-order
+on generated words \cite{hunter,bm}. Its order type is the ordinary
+$\Pi^1_1$ ordinal of $\Z$ by Goucher's comparison
+\cite[\texttt{Equality.lean}]{bm}. Only the well-order assertion
+is used in the structural calculations.
+\item For the function application in Section~\ref{functions}
+we use the finite-history and fixed-height results of
+\cite{bounded,greedy}. We state the exact requirements there.
+The equality of order types alone would not imply them.
+\end{enumerate}
+Write $\rho(A)$ for position, or for the expansion-tree rank
+when discussing a raw word whose expansion tree is well-founded.
+They agree on generated words since every strict path starts with
+a changed edge. At a pivot the children increase strictly with
+$q$ by prefix deletion, hence the position is the supremum of
+their positions. A nonempty word without pivot has the successor
+of the truncated position.
+
+\section{Recognition by bounded descent}\label{rec}
+
+Order words lexicographically, including the entries of each
+column, with proper prefixes smaller. Each changed expansion
+strictly decreases this order. Indeed at a pivot with positive
+index the first replaced column agrees with the old one below
+row $r$ and is strictly smaller at row $r$. Thus on generated
+words comparison agrees with lexicographic comparison by totality.
+
+\begin{lemma}\label{width}
+If $B<A$ are generated, $A$ has a pivot and $B$ has width $w$,
+then $B\le\rstep{A}{w}$. More generally, if
+$\rstep{A}{i}<B<A$, then $\rstep{A}{i}$ is a proper prefix of $B$.
+\end{lemma}
+\begin{proof}
+A path to an intervening $B$ must first take an index greater
+than $i$. The resulting word has $\rstep{A}{i}$ as a proper
+prefix. Every expansion preserves this prefix until it reaches
+the prefix itself, after which it cannot reach $B$. This proves
+the second assertion. The width of $\rstep{A}{w}$ is
+$|A|-1+w(b-p)\ge w+1$, proving the first.
+\end{proof}
+
+Two elementary invariants will be useful. The positive entries in
+each column form an initial run of rows. Whenever the first entry
+is one, the positive entries are all one. Also the second column,
+when present, is zero or a run of ones. For the first invariant,
+a positive increment at row $s$ forces positive increments in all
+lower rows by nesting of the ancestor tests. For the second,
+a newly changed first entry equal to one must arise from zero with
+copy number one and difference one. The source column was zero.
+Below the pivot it copies the entries of a last column starting
+with one, and above and at the pivot it stays zero. Unchanged
+first entries cannot have increments at a higher row. The second
+column is retained unless the old word has width two or less,
+where the assertion follows directly from the seed shape.
+The first column of a nonempty generated word is always zero.
+
+\begin{theorem}\label{recognize}
+Generation is primitive recursive on arbitrary finite matrices.
+For two generated words $B<A$ a path from $A$ to $B$ can be
+produced by primitive recursion, uniformly in the words.
+\end{theorem}
+\begin{proof}
+For recognition of a normalized input $B$ of width $w$ and height
+$h$ start at $\sz_{h+1}$. A generated $B$ must lie below this seed
+by the second-column invariant. For the path assertion start at
+the given $A$. Use a common padded height $H$ for start and target.
+The empty target is reached by deletions.
+
+If the current word starts with $B$, delete its excess and succeed.
+If it is lexicographically smaller than $B$, reject. Otherwise let
+$i$ be the first disagreement. Delete the suffix after column $i$,
+then expand at index $w+1$ and repeat. For a generated target,
+truncation preserves strict comparison by the disagreement.
+At a pivot Lemma~\ref{width} keeps the result at least $B$.
+Without a pivot the sole child is the immediate predecessor,
+so it also suffices.
+
+At fixed $i$ the first $i$ columns never change. The disagreeing
+column decreases lexicographically each pass that leaves a column
+there. Each coordinate is either unchanged or copied from one
+of the preceding $i$ columns. Thus at most $(i+1)^H$ distinct
+values are possible from the start of this phase. Equality moves
+the disagreement to the right or terminates the test, and
+undershooting rejects. A bound of $2+w(w+1)^H$ passes suffices.
+Every expansion after truncation has width at most $(w+2)w$.
+All arithmetic and the production of the deletion lists are
+primitive recursive. An acceptance is an actual path, so the
+test has no false positives.
+\end{proof}
+
+\section{The first column of type \texorpdfstring{$\one$}{one}}
+
+Call a nonempty word rooted if its first column is zero and all
+later first entries are positive. Split a generated word just
+before every zero column to obtain its rooted components. A
+\emph{core} is a generated rooted word containing no $\one$.
+The one-column $\unit$ is a core. Write $\up B$ for adding one to
+each first entry, and $D_E(B)=E(\up B)$ for rooted $E$.
+
+\begin{lemma}\label{rank}
+For well-founded words starting with zero and with every column
+starting in zero entirely zero, including the empty word, we have
+\[
+ \rho(AB)=\rho(A)+\rho(B),\qquad
+ \rho(D_E(B))=\rho(E)\,\omega^{\rho(B)}.
+\]
+In the second identity $E$ is rooted and well-founded.
+For a rooted $P$ the rank of $Pt$ is the least epsilon number
+strictly above $\rho(P)$.
+\end{lemma}
+\begin{proof}
+For concatenation all parent tests of the suffix stay internal.
+For $D_E(B)$ a shifted zero column acquires the initial zero of
+$E$ as its row-zero parent. Higher parent tests of positive
+columns stay internal since their old zero root was already
+eligible whenever its second entry was strictly smaller. Thus a
+positive last first entry of $B$ gives
+$D_E(B)\langle q\rangle=D_E(\rstep{B}{q})$. For $B=B'\unit$,
+\[
+              D_E(B'\unit)\langle q\rangle=D_E(B')^{q+1}.
+\]
+The superscript denotes repeated concatenation. Induction on the
+suffix rank gives both identities and well-foundedness.
+
+For $Pt$ the pivot is row one with parent the initial column.
+All other columns of $P$ have that parent on their row-zero
+chain. Therefore
+\[
+  (Pt)\langle j\rangle=X_j,\qquad X_0=P,\quad X_{j+1}=D_P(X_j).
+\]
+Taking suprema gives the least fixed point of
+$x\mapsto\rho(P)\omega^x$ above $\rho(P)$. Any such fixed point
+is epsilon since $x\ge\omega^x\ge x$. Every epsilon number
+strictly above $\rho(P)$ is fixed, by absorption in the exponent.
+These identities also appear in \cite[Sections 2--3]{epsilon}.
+\end{proof}
+
+\begin{lemma}\label{core}
+Every core other than $\unit$ has epsilon position. If it does
+not end in $t$, its position is a limit of smaller epsilon numbers.
+\end{lemma}
+\begin{proof}
+A core ending in $t$ is covered by Lemma~\ref{rank}. Consider a
+longer-than-unit core with any other ending. It has a pivot.
+If row zero is the pivot, the last first entry exceeds one,
+since a column starting with one in a core has a positive
+second entry. The second column starts with one, so the pivot
+parent is not the initial zero. The copies are unchanged and
+remain inside the rooted component.
+
+At a higher pivot the parent $p$ is a row-zero ancestor of the
+last column. Every intervening first entry exceeds that of $p$
+and every intervening column has $p$ on its row-zero chain.
+Indeed along a direct parent interval the intermediate entries
+are at least the child's, and chaining the intervals gives the
+claim. Hence all new copies increase every first entry. The
+only way to introduce a first entry one is at the initial zero,
+in the first extra copy, when the last column began with one.
+If the pivot were row one that last column would be $t$ by
+the initial-run invariant. At a higher pivot the new column
+retains a positive second entry. Thus all children are again
+cores. Their positions strictly increase to the parent position.
+Induction in the generated order and closure of the epsilon
+numbers under increasing limits prove the assertion, ignoring
+the possible first child $\unit$.
+\end{proof}
+
+\begin{theorem}\label{factor}
+Every component $F$ of a generated word is itself generated.
+Split $F$ immediately before its first $\one$, or at the end
+if absent. It has the unique form
+\[
+              F=D_E(B),\qquad E\text{ a core},\quad
+              B\text{ generated}.
+\]
+If $\rho(B)\ge\rho(E)$ then $B$ begins with $E$.
+In every case $\rho(B)<\nx(\rho(E))$. Component ranks are
+nonincreasing, and each component is additively principal.
+\end{theorem}
+\begin{proof}
+Induct on the finite generating path. The seeds of height at least
+two are cores, the height-one seed is $D_{\unit}(\unit)$, and
+height zero consists of two units. A nonempty shifted suffix starts
+with $\one$ and has no other kind of column starting in one.
+This makes the indicated split unique whenever it exists.
+
+Only the last component changes. It is generated separately by
+induction, so we can apply the same expansion to that component
+alone. If it is a core, deletion of the unit ends it. A core not
+ending in $t$ otherwise gives a core by Lemma~\ref{core}'s proof.
+For $Pt$, $P$ is a core and the child $X_j$ above is generated
+for each $j$. For $j>0$ its suffix parameter $X_{j-1}$ is
+generated, starts with $P$ and has position below $\rho(Pt)$.
+
+For $D_E(B)$ with nonempty $B$ ending positively, the child has
+parameter $\rstep{B}{q}$. It is generated and the upper bound
+persists. An expansion of a proper extension of $E$ retains $E$
+as prefix. If $B=E$ the child is strictly smaller, and if already
+smaller it stays smaller. This proves the prefix assertion.
+For $B=B'\unit$ the result consists of $q+1$ copies of $D_E(B')$.
+Each is separately generated by taking index zero on the original
+component. Deleting a column from $B$ preserves both parameter
+conditions by the same argument.
+
+Finally $\rho(E)=\omega^e$ with $e=0$ at the unit and
+$e=\rho(E)$ otherwise. Thus
+\[
+                    \rho(F)=\omega^{e+\rho(B)}.
+\]
+All new final components are equal to one another and smaller
+than the old last component, since their first copy is a prefix
+of its changed child. The preceding components remain fixed.
+This proves nonincrease as well.
+\end{proof}
+
+\begin{corollary}\label{identify}
+The rooted components are exactly the summands of Cantor normal
+form with coefficients written by repetition. The epsilon numbers
+are precisely the nonunit cores. For any generated word $A$ the
+least epsilon number strictly above it is represented by $Et$,
+where $E$ is the core of its first component, using $\unit$ for
+the empty word.
+\end{corollary}
+\begin{proof}
+The sum assertion follows from Lemmas~\ref{rank} and
+Theorem~\ref{factor}. A component with nonempty parameter lies
+strictly above its core and below the next epsilon number by
+closure below that number. A finite sum with this leading core
+stays below the same bound. Hence the epsilon test follows.
+The seeds are cofinal and infinitely many are nonunit cores,
+so the next epsilon number exists in the order. Its representative
+must end in $t$ by Lemma~\ref{core}, since there is no intervening
+epsilon number above the core. Removing $t$ gives a core, necessarily
+$E$ by Lemma~\ref{rank} and uniqueness of positions. This includes
+the first epsilon number.
+\end{proof}
+
+\section{Exponent extraction and the norm}\label{norm}
+
+Use concatenation in the following algorithms, including concatenation
+with the empty word. For a component $F=D_E(B)$ define
+\[
+ \log_\omega F=
+ \begin{cases}
+ B & E=\unit,\\
+ B & E\ne\unit,\ B\ne\emp\text{ and the first component of }B>E,\\
+ EB & \text{otherwise}.
+ \end{cases}                                                     \tag{1}
+\]
+Use lexicographic comparison of normalized words.
+
+\begin{theorem}\label{operations}
+Formula (1) gives a generated word of position $e+\rho(B)$.
+To form $\omega^{\rho(W)}$ at a generated word $W$, return
+$\unit$ for the empty input. Otherwise let $E$ be the core of
+its first component. Remove that first component if it is
+literally $E\ne\unit$, retaining $W$ unchanged in every other case.
+Call the result $C$ and return $D_E(C)$. Addition of a nonempty
+right argument deletes the trailing components of the left
+argument strictly smaller than the first component on the right,
+then concatenates. These algorithms are primitive recursive.
+\end{theorem}
+\begin{proof}
+Whenever we have a finite nonincreasing list of generated principal
+components, the sum of their positions is still in range. Indeed
+a larger epsilon seed bounds them and their finite sum. The word
+at that position must have precisely those components by Cantor
+uniqueness, Theorem~\ref{factor} and uniqueness of individual
+positions. Thus their concatenation is generated. This proves
+the addition rule, also for a tail obtained by dropping components.
+
+For a nonunit core, the initial summand $e$ is absorbed exactly
+when $B$ has a larger leading component. Otherwise it is prefixed
+as one more component. This proves (1). For the inverse, by
+Corollary~\ref{identify} the leading core determines the epsilon
+interval of $W$, with the unit used below $\eps_0$. The power of
+its position lies in the same interval: it is at least its
+exponent and stays below the next epsilon number. Its representative
+exists by the seed bound and is a single component. It must have
+the same leading core. In (1) a returned parameter without the
+prefixed nonunit core then starts with a strictly larger component,
+whereas a prefixed core is recovered literally. This gives exactly
+the algorithm stated, including at a fixed point.
+\end{proof}
+
+Write $w,h,M$ for width, normalized height and maximum entry
+(default zero). Put $N(A)=1+w(A)+h(A)+M(A)$.
+Each sublevel of $N$ is finite. If the exponent words of a
+nonempty matrix are $W_1,\ldots,W_k$, put
+$q=\max(k,N(W_1),\ldots,N(W_k))$.
+
+\begin{lemma}\label{size}
+We have $q\le N(A)\le 8(q+1)^2$ and
+$m<N(\omega^m)\le8(m+1)^2$ for finite $m$, writing an ordinal
+in the norm for its representative.
+\end{lemma}
+\begin{proof}
+Removing a core or lowering the shifted suffix cannot increase
+any of the three measures. For the upper bound consider (1).
+When $W_i=EB$ the component is obtained by shifting the suffix
+up one, which adds at most one each to maximum and height.
+For $E=\unit$ one further column suffices. In the absorption
+case $W_i=B$ and $B$ begins with $E$ by Theorem~\ref{factor}.
+In particular the apparently lost core has no greater width,
+height or maximum than $B$. Thus $N(F_i)\le2N(W_i)+2$ in all
+cases. Summing the bounds suffices. The word for $\omega^m$
+is a zero followed by $m$ columns $\one$, by Theorem~\ref{operations}
+applied to $m$ zero columns. This proves the last estimate.
+\end{proof}
+
+\section{Native fundamental sequences}
+
+For the empty word put $A[u]=A$, and for a word ending in zero
+delete that column at every index. For all other words put
+\[
+       A[0]=\text{the prefix before the final rooted component},
+       \qquad A[u+1]=\rstep{A}{u}.                              \tag{2}
+\]
+The omitted component has at least two columns. The new initial
+value is therefore strictly smaller than the next one. At positive
+arguments the operation uses one unmodified native expansion.
+
+\begin{theorem}\label{bach}
+With (2) and $N$ the generated matrices form a primitive recursive
+Cantorian regular Bachmann system in the sense of
+\cite[Definitions 5.1--5.2]{fw}. With Goucher's theorem its
+order type is $|\Z|_{\Pi^1_1}$.
+\end{theorem}
+\begin{proof}
+The recognition and operations were given above. Words with pivot
+are limits by the rank recurrence and the strict increase of their
+cofinal children. If $u>0$ and $A[u]<B<A$, Lemma~\ref{width}
+makes $A[u]$ a proper prefix of $B$. The term $B[1]$ deletes
+one column, so $A[u]\le B[1]$. For any $B<A$ the inequality
+$B\le A[N(B)]$ follows from the same lemma since
+$N(B)-1\ge w(B)$, or from immediate predecessorship. These
+are the Bachmann condition and regularity.
+
+An ordinal sum in Cantor normal form with positive last part is
+literal concatenation by Corollary~\ref{identify}. All positive
+indices operate within the suffix. The zero index removes the
+last component or the terminal zero and also respects the sum.
+For $\omega^{m+1}$ the final pivot copies the entire preceding
+word, so (2) gives exactly $\omega^m u$ at index $u$, including
+zero. Lemma~\ref{size} verifies both norm estimates in the
+Cantorian definition. This explains the reindexing: the raw rule
+would give $u+1$ copies at index $u$.
+\end{proof}
+
+\section{Hardy walks and greedy lengths}\label{walks}
+
+Let $T_A(x)$ be the number of raw expansions at successive indices
+$x,x+1,\ldots$ before reaching the empty word. A play of length
+$l$ may instead choose any indices $i_j\le x+j$ at its nonempty
+positions. Greedy play has maximum length \cite[Section 2]{greedy}:
+while comparing a shorter prefix to a longer matrix, a proper
+prefix survives a move on the longer one, and at equality the
+smaller index produces a prefix of the larger child. Induction
+on the remaining greedy trace gives the bound.
+
+Use ordinary Hardy evaluation with (2). It returns its argument
+at the empty word. Deleting a terminal zero increments the
+argument by one. A pivot takes $A[y]$ at unchanged argument $y$.
+Write its output as $H_A(y)$.
+
+\begin{theorem}\label{sandwich}
+For every generated matrix and $x\ge0$,
+\[
+             T_A(x)\ \le\ H_A(x+2)-(x+2)\ \le\ T_A(x+1).
+\]
+Neither inequality uses a comparison of ordinal values.
+\end{theorem}
+\begin{proof}
+For the right inequality a Hardy trace from $x+2$ is a play
+from $x+1$: at a pivot its index is the current argument minus
+one, and at a terminal column use zero. Its output increment is
+the number of terminal steps, at most the length.
+
+For the other inequality take a Hardy run from $(B,y)$ with output
+$R$. For a play of length $l$ from $(A,x)$ suppose
+\[
+   A\text{ is a prefix of }B,\qquad y\ge2,\qquad
+   y\ge x+1,\qquad y\ge x+2\text{ or }A\ne B.
+\]
+We prove $R\ge x+2+l$ by induction on the Hardy trace. At the
+empty word we have equality of matrices, hence the full margin
+and $l=0$. If the prefix is proper, leave the play untouched.
+A deletion restores the full margin. A pivot uses index
+$y-1\ge1$ and cannot decrease width, so the prefix stays proper.
+In either case induction applies.
+
+At equality the full margin is available. There is nothing to
+check for a stopped play. Otherwise at a terminal step consume a
+move on both sides and increase both budgets. At a pivot the
+play uses $i\le x<y-1$. Its result is a \emph{proper} prefix of
+the Hardy result because successive copies have positive length.
+With new play budget $x+1$ and unchanged $y$ the hypotheses hold
+again. In both cases the reduction in $l$ compensates for the
+increase in $x$. Start at equality with $y=x+2$ and take the
+greedy play.
+\end{proof}
+
+This comparison is sharp already for $A=\sz_1$: the raw run has
+length $x+2$ and the Hardy run at $x+2$ makes $x+2$ terminal
+deletions. At $A=\emp$ both bounds are equal.
+
+\section{The function comparison}\label{functions}
+
+We distinguish the following proof-theoretic inputs from the
+matrix lemmas.
+\begin{enumerate}
+\item For each fixed height $h$, $T_{\sz_h}$ has a $\Z$-provably
+total index. For this external assertion it suffices to have a
+provably total function bounding the clock, followed by bounded
+simulation. The companion proof uses fixed-height diagram
+well-foundedness and the controlled simulation of native moves
+\cite{bounded,greedy}.
+\item For a $\Z$-provably total counter computation there exist
+$h,c$ such that its time on input $x$ is at most
+$1+T_{\sz_h}(x+c)$. This is the bounded-history conclusion for
+a bounded first-halt verifier followed by the ramp simulation
+\cite{bounded,greedy}. Concretely a witness includes a full
+finite trace and bounds its time. Each live time gives a play
+at a fixed seed with a primitive recursive digit bound. The ramp
+simulation changes the height and shift to give the stated
+linear bound. This uses the identification of the machine
+totality proof with a bounded verifier, not merely the
+well-ordering of the seed.
+\end{enumerate}
+For the first input one should keep the distinction between
+a provably total index for the standard function and an internal
+proof about a specified transition algorithm. We need the former.
+
+\begin{theorem}\label{functionsThm}
+With these two inputs the extensional class of provably total
+recursive functions of $\Z$ is exactly
+\[
+       \{x\mapsto g(x,H_A(x)): A\text{ generated},
+                            \ g\text{ elementary recursive}\}.
+\]
+Each such function is strictly bounded pointwise by some $H_B$.
+One may use only seed words followed by finitely many zero columns
+for both conclusions. Moreover $x\mapsto H_{\sz_{x+1}}(x)$
+eventually strictly dominates every member of this class.
+\end{theorem}
+\begin{proof}
+For any fixed generated $A$ take a finite raw path from a seed
+to $A$. Choose a constant $C$ greater than all indices of the
+path plus two. A Hardy run from $A$ at positive input $x$ is
+a play with budget $x-1$. Prepending the fixed path gives a play
+from the seed at $x+C$, bounding the number of Hardy steps by
+that greedy length. At input zero one can separately use the
+fixed answer. The first input and primitive recursive bounded
+iteration therefore give a provably total index for $H_A$.
+
+Conversely the second input and Theorem~\ref{sandwich} bound
+the entire computation by $H_{\sz_h}(x+c+2)$. Appending $c+2$
+zero columns gives precisely that evaluation at $x$ by (2) and
+the addition theorem. A unit counter simulation for a bounded
+number of steps is elementary by coding the bounded list of
+configurations. The output register starts at most at $x$ and
+increases by at most one per step, so the same Hardy output is
+a strict pointwise bound after increasing the constant if needed.
+
+For the last assertion take the bound just obtained for the
+running maximum of the given function. For all sufficiently
+large $x$ the corresponding fixed matrix $B$ lies below
+$\sz_{x+1}$ and $N(B)\le x$. An ordinary Hardy run from the
+latter at $x$ cannot pass below $B$ without visiting it. Indeed
+at every larger term $D$ with argument $y\ge x$, regularity gives
+$D[y]\ge D[N(B)]\ge B$. The visit is at argument at least
+$x$, so the value strictly exceeds the required running maximum.
+\end{proof}
+
+\section{An audit of the criterion}
+
+For comparison, a construction using proof indices can also have
+a regular Hardy hierarchy. Here is a precise reason. For a sound
+recursively axiomatized theory $T$ containing $\Pi^1_1\CA$, list
+proofs of pathlessness of primitive recursive trees, using a
+dummy one-node tree on invalid codes. Use primitive recursive
+\emph{bounded} simulation in the uniform tree, since unrestricted
+universal evaluation of primitive recursive descriptions need
+not be primitive recursive. For index $i$ and word $\sigma$ of
+length $l$ reject if a proper prefix is seen to be outside its tree
+within $l$ steps. Retain the root. Testing only prefixes
+of length strictly below $l$ makes the child test independent
+of the new digit. At each fixed index $T$ proves pathlessness
+since the fixed decider is provably total. All the original nodes
+persist. The sum, using an initial index digit, has type $|T|_{\Pi^1_1}$
+by finite sums for the upper bound and certified descent trees
+for the lower bound. For an arithmetic comparison, synchronized
+finite arithmetic truth checks on the consecutive pairs give a
+primitive recursive pathless tree in the same theory
+\cite[Section 5]{arrows}.
+
+Every nonleaf has all children. Taking the indexed child gives
+the regular address system of \cite[Section 4]{hardy}. Its
+Cantor extension there preserves the type since the theory proves
+the epsilon well-ordering principle. The live counter traces of
+each provably total program are also a provably pathless primitive
+recursive tree, with linearly bounded entries. The norm argument
+of \cite[Section 7]{hardy} therefore gives the same function
+characterization. In particular regularity and an exact Hardy
+theorem alone cannot exclude a proof-index construction.
+
+The additional content here is the intrinsic test on the actual
+BM4 columns, including the recognition bound, the position of
+epsilon numbers and the two adjacent inputs in
+Theorem~\ref{sandwich}. No proof codes occur in these operations.
+We do not deduce which matrix represents the ordinal of
+$\Pi^1_2\CA$, or a uniform primitive recursive verification of
+the full typed compiler, from this calculation.
+
+The Lean file \texttt{BM4NativeHardy.lean} checks both finite
+trace inequalities against the native \texttt{ValidArray.expand}
+via \texttt{BM4Greedy.lean}. It assumes traces, not global
+termination. The accompanying Python program tests the finite
+algorithms. The normal form and recognition theorems, regularity
+and the application of the proof-theoretic inputs remain paper
+arguments.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A.~P.~Goucher, \emph{The proof-theoretic ordinal
+of full second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{Lean source at
+\texttt{fd800ec}}, especially \texttt{Equality.lean} and
+\texttt{Source/Foundation/BMS}.
+\bibitem{hunter} R.~Hunter,
+\href{https://arxiv.org/abs/2307.04606}{Well-Orderedness of the
+Bashicu Matrix System}.
+\bibitem{fw} D.~Fern\'andez-Duque and A.~Weiermann,
+\href{https://doi.org/10.1016/j.apal.2024.103455}{Fundamental
+sequences and fast-growing hierarchies for the Bachmann--Howard
+ordinal}, \emph{Ann. Pure Appl. Logic} \textbf{175} (2024), 103455.
+\bibitem{epsilon} \emph{Successive epsilon numbers above the
+two-row segment of the Bashicu matrix system}, companion note.
+\bibitem{bounded} \emph{Bounded native matrix histories from
+numerical totality proofs}, companion manuscript.
+\bibitem{greedy} \emph{Greedy lengths in the Bashicu matrix
+system}, companion manuscript.
+\bibitem{arrows} \emph{Two arrows and projective comprehension},
+companion manuscript.
+\bibitem{hardy} \emph{A Cantorian system of fundamental sequences
+and a Hardy hierarchy for full second-order arithmetic},
+companion manuscript.
+\end{thebibliography}
+\end{document}

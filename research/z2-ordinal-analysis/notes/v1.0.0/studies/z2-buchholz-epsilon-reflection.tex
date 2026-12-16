@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newcommand{\OT}{\mathrm{OT}}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\RFN}{\mathrm{RFN}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Epsilon closure of a Buchholz term order and iterated reflection}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(D\) be the initial segment of Buchholz's 1986 order of standard
+terms below \(D_0D_\omega0\). We give a primitive recursive embedding
+of the nested Cantor normal forms for \(\varepsilon_D\) into \(D\).
+Its construction tags each power by the greatest epsilon constant in
+its exponent. The tag level is read from the indices in that constant's
+name. For \(D^{(k)}=\OT\mathbin{\upharpoonright}D_0D_k0\), the same
+construction proves that \(\WO(D^{(k+1)})\) implies uniform
+\(\Pi^1_1\)-reflection for \(\mathsf{ACA}_0+\WO(D^{(k)})\).
+Walsh's reflection theorem also identifies \(\WO(D)\) over
+\(\ACA\) with a single sentence expressing \(1+D\) iterations of uniform
+\(\Pi^1_1\)-reflection over \(\ACA\).
+\end{abstract}
+
+\section{The initial segment}
+A raw Buchholz term is a finite list of principal terms \(D_i b\),
+where \(b\) is a raw term and \(i\in\{0,1,\ldots,\omega\}\).
+The empty list is \(0\). We identify a principal term with its singleton
+list. Lists compare lexicographically, with a proper prefix smaller.
+Principals compare first by index, then by body. Write \(u*v\) for
+list concatenation. For a list \(b\), take the union of \(G_i\) on its
+principals, where
+\[
+ G_i(D_jc)=
+ \begin{cases}
+ \{c\}\cup G_i(c)& i\le j,\\
+ \varnothing & j<i .
+ \end{cases}
+\]
+A list is standard if its principals are standard and weakly decreasing.
+A principal \(D_i b\) is standard if \(b\) is standard and every
+element of \(G_i(b)\) is strictly below \(b\). These are the formation
+rules of \cite[\S2]{buchholz}. Write \(D=\{a\in\OT:a<D_0D_\omega0\}\).
+
+\begin{lemma}\label{lem:level}
+Every nonzero element of \(D\) has only index \(0\) at the outer list and
+has finite indices throughout. For \(a\in D\) and \(1\le k<\omega\),
+\[
+ a<D_0D_k0 \quad\Longleftrightarrow\quad
+ \text{every index occurring anywhere in \(a\) is less than \(k\)}.
+\]
+\end{lemma}
+\begin{proof}
+For \(1\le k\le\omega\), if a nonempty standard list lies below the
+singleton \(D_0D_k0\), its first principal must be strictly smaller than
+that singleton. Thus each outer principal is \(D_0 b\) with
+\(b<D_k0\). Every outer principal in \(b\) has index \(<k\), since
+\(D_k0\) is the least principal of index \(k\). Every principal
+occurring deeper in \(b\) is an outer principal in the body \(c\) of
+some occurrence inside \(b\). Such \(c\) lies in \(G_0(b)\), since
+every index is at least \(0\). The guard on \(D_0b\) gives
+\(c<b<D_k0\), so all outer indices of \(c\) are \(<k\) as well.
+This proves the first assertion by taking \(k=\omega\).
+For the converse at finite \(k\), the outer principals of \(a\) have
+index zero by membership in \(D\), and each of their bodies compares
+strictly below \(D_k0\) by its outer indices. The empty list satisfies
+both sides.
+\end{proof}
+
+Set \(h(0)=1\) and let \(h(a)\) be one plus the largest index in
+nonempty \(a\in D\). By Lemma~\ref{lem:level}, \(h(a)\) is the least
+positive \(k\) such that \(a<D_0D_k0\). In particular it is
+nondecreasing on \(D\). Define the principal
+\[
+                          K_a=D_{h(a)}a .
+\]
+It is standard because \(G_{h(a)}(a)=\varnothing\): all outer indices
+of \(a\) are zero. We have \(K_a<K_b\) whenever \(a<b\), even if
+\(h(a)=h(b)\). Each of \(a\) and the elements of \(G_0(a)\) lies below
+\(K_a\), since its outer indices are less than \(h(a)\).
+
+\section{Translation of normal forms}
+For a linear order \(L\), write \(E(L)\) for the following nested Cantor
+normal forms. A form is a finite weakly decreasing list of principals.
+A principal is a constant \(e_a\) for \(a\in L\), or \(P(t)\) for a form
+\(t\) other than a singleton constant. We write \(e_a\) for both the
+principal and its singleton. The power with exponent \(e_a\) is already
+represented by \(e_a\). Empty lists and proper prefixes are treated as
+above. Constants compare by \(L\), and powers compare by their
+exponents. To compare a constant and a power, compare the constant
+with the exponent of the power: \(e_a<P(t)\) iff \(e_a<t\), and
+\(P(t)<e_a\) iff \(t<e_a\). This is the usual presentation of the
+order below \(\varepsilon_L\) used in \cite[\S2.3]{walsh}.
+
+The support of a form comprises the indices of its constant occurrences.
+An index is an atom for the purposes of this definition. Its Buchholz
+subterms do not count as occurrences in the source form. Adjoin a bottom
+symbol for the maximum of the empty support and write \(m(t)\) for the
+maximum thus extended.
+
+\begin{lemma}\label{lem:cnf}
+Comparison of forms with different support maxima agrees with comparison
+of their maxima. The least form with maximum \(a\in L\) is \(e_a\).
+Every exponent occurrence in a form \(t\) is strictly below \(t\).
+\end{lemma}
+\begin{proof}
+For principals the first assertion reduces, for two powers, to their
+exponents, and for a mixed pair to the comparison of the singleton
+constant with the exponent. For lists, their first principals have
+the largest respective support maxima, since the lists decrease.
+Formally one inducts on the combined sizes of the two forms, giving a
+list wrapper positive size even for a singleton. When identifying the
+largest support in a list, the necessary pairwise comparisons of its
+principals have smaller combined size than the pair of lists under
+consideration. Equivalently one can prove these statements by induction
+on maximum tree height, comparing principals before lists at each height.
+For equal maximum \(a\), the leading principal of the list either
+is \(e_a\), or is a power whose exponent has maximum \(a\).
+In the latter case the exponent is strictly above \(e_a\) by induction
+and the exclusion of a singleton constant as exponent. This proves
+minimality and uniqueness.
+
+For the final assertion first show \(u<P(u)\) for each allowed power.
+This is immediate for \(u=0\). If the leading principal of \(u\) is
+\(e_b\), then \(e_b<u\) by the exclusion, whence \(e_b<P(u)\).
+If it is \(P(v)\), then \(v<P(v)\le u\) by induction, so \(P(v)<P(u)\).
+In both cases \(u<P(u)\) by first-principal comparison.
+Every principal of a list is at most the whole list; applying the
+inequality down through the power occurrences proves the result.
+\end{proof}
+
+Define \(F:E(D)\to\text{raw terms}\) by applying it principal by
+principal. In particular \(F(0)=0\). On principals set
+\[
+\begin{aligned}
+F(e_a)&=D_0K_a,\\
+F(P(t))&=
+\begin{cases}
+ D_0F(t) & \supp(t)=\varnothing,\\
+ D_0\big(K_a*F(t)\big)&a=m(t)\in D .
+\end{cases}
+\end{aligned}
+\]
+The occurrences of \(K_a\) on the right are singleton lists. Each image
+principal has outer index zero.
+
+\begin{theorem}\label{thm:embedding}
+The map \(F\) is a primitive recursive order embedding of \(E(D)\)
+into \(D\). The assertion about the map is provable in \(\ACA\)
+without assuming \(\WO(D)\).
+\end{theorem}
+\begin{proof}
+First compare the images as raw terms. Two pure powers compare by
+their translated exponents. A pure power has body \(0\) or a list
+beginning with index zero, hence is less than any tagged principal.
+For principals with different nonempty maxima, compare \(K_a\)
+and \(K_b\), using their strict increase. For two constants this is
+also the stipulated order on their names. With the same maximum \(a\),
+the constant body \(K_a\) is a proper prefix of the tagged power body:
+an exponent containing a constant has nonempty translation.
+Lemma~\ref{lem:cnf} gives this mixed comparison on source terms.
+Two tagged powers with the same maximum have identical initial principal
+and compare on the translations of their exponents. On lists the
+translation preserves lengths and the lexicographic comparison of
+their principals. These clauses prove simultaneous preservation of
+less-than and equality by induction on the compared expressions.
+
+We now verify standardness by induction. Lists remain decreasing by
+the preceding comparison. For \(D_0K_a\), the elements of \(G_0(K_a)\)
+are \(a\) and those in \(G_0(a)\), all strictly below \(K_a\).
+For a pure power with exponent \(t\), the elements of \(G_0(F(t))\)
+are exactly the translations of exponent occurrences in \(t\). They
+lie below \(F(t)\) by Lemma~\ref{lem:cnf}. This includes the empty
+guard for \(P(0)\).
+
+For a tagged power put \(B=K_a*F(t)\), where \(a=m(t)\).
+The list \(B\) is standard by induction since \(K_a\) has positive
+index and all outer indices of \(F(t)\) are zero.
+Every element of \(G_0(B)\) is the body of a principal occurrence
+in \(B\). We check the possible origins.
+\begin{itemize}
+\item An occurrence in a marker \(K_b\), including its outer principal,
+has body \(b\) or an element of \(G_0(b)\). Here \(b\le a\), so every
+index in that body is \(<h(b)\le h(a)\), giving strict inequality
+with \(K_a\). This also covers the initial \(K_a\) itself.
+\item A translated pure power has a body \(0\) or a list headed at
+index zero, hence below \(K_a\). A translated constant \(e_b\) has
+body \(K_b\le K_a<B\).
+\item A translated tagged power \(P(w)\) occurring in \(t\) has body
+\(K_b*F(w)\), with \(b=m(w)\le a\). If \(b<a\), compare the first
+principals. If \(b=a\), its exponent \(w<t\) by
+Lemma~\ref{lem:cnf}, so \(F(w)<F(t)\) by raw comparison.
+\end{itemize}
+Thus \(G_0(B)<B\) pointwise. Finally every image principal has body
+either empty or headed at a finite index, hence strictly below
+\(D_\omega0\). Every image list therefore lies below \(D_0D_\omega0\).
+The algorithms recurse on finite input trees and use only list
+comparison, copying, and maxima of finite lists. Ordinary arithmetic
+induction verifies their primitive recursive definitions and the
+preceding local checks.
+\end{proof}
+
+\section{Reflection}
+Use Walsh's single-sentence iteration \(R^\lambda\) of uniform
+\(\Pi^1_1\)-reflection over \(\ACA\). By the fixed point defining
+the iteration,
+\[
+ R^\lambda\ \longleftrightarrow\
+ \forall\beta<\lambda\;
+ \RFN_{\Pi^1_1}(\ACA+R^\beta).
+\]
+Write \(R^{1+D}\) for the sentence whose index has lower cone the
+ordinal sum of one point followed by \(D\), with the presentation
+of \(D\) specified above.
+
+\begin{theorem}
+Over \(\ACA\) one has
+\[
+             \WO(D)\ \longleftrightarrow\
+             \WO(E(D))\ \longleftrightarrow\ R^{1+D}.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:embedding} gives the forward implication between
+well-ordering assertions. The constant map \(a\mapsto e_a\) is an
+order embedding in the opposite direction. For the second equivalence
+use Walsh's Theorem~4.4 \cite{walsh}, applied at a new top point whose
+lower cone is \(D\). The normal forms strictly below the constant at
+this point are exactly \(E(D)\), by Lemma~\ref{lem:cnf}.
+
+For Walsh's elementary presentation requirement, encode a finite-index
+list as a word: at each principal write its positive head token \(i+1\),
+followed by the encoded body, and end each list with token zero.
+Complete words then compare by the ordinary lexicographic order.
+Balanced parsing, adjacent-principal comparison and the guard tests
+are bounded tests on positions and intervals in a finite word. For a
+guard at level \(i\) check the bodies of all descendants reachable
+through heads of index at least \(i\). The ancestor relation is read
+from matching delimiters. For example tokens may be stored unary in a
+binary word; token positions, depths and matching delimiters admit
+bounded counting tables of elementary size in the word code. This
+gives a bounded definition in elementary arithmetic with exponentiation
+(equivalently one may include the canonical tables in the codes).
+The field is restricted to standard lists with all outer indices zero
+and only finite indices, which is exactly \(D\) by the argument of
+Lemma~\ref{lem:level} at \(k=\omega\). Elementary arithmetic proves
+linearity of lexicographic word comparison on this field; adjunction
+of the top point preserves that proof.
+\end{proof}
+
+The theory reflected at the base of the progression is \(\ACA\).
+An identification of \(\WO(D)\) with uniform \(\Pi^1_1\)-reflection
+for \(\Pi^1_1\text{-}\mathsf{CA}_0\) would require a further argument.
+
+\section{Reflection between finite index bounds}
+Write \(A_k=D_0D_k0\), \(D^{(k)}=\{a\in\OT:a<A_k\}\) and
+\(T_k=\ACA+\WO(D^{(k)})\) for \(k\ge1\).
+
+\begin{theorem}
+For each \(k\ge1\) there is a primitive recursive embedding
+\[
+                E(D^{(k)}+1)\ \longrightarrow\ D^{(k+1)} .
+\]
+The embeddings are uniform in \(k\). In particular
+\[
+                    T_{k+1}\ \vdash\ \RFN_{\Pi^1_1}(T_k).
+\]
+If \(T_k\) is consistent, \(T_k\) cannot prove \(\WO(D^{(k+1)})\).
+\end{theorem}
+\begin{proof}
+Keep the markers \(K_a\) for \(a<A_k\). For the new largest constant
+use the principal \(K_*=D_k A_k\). Its guard is empty since the sole
+outer index of \(A_k\) is zero and \(k\ge1\). For \(a<A_k\) we have
+\(h(a)\le k\), and even when equality holds we have \(a<A_k\). Hence
+\(K_a<K_*\). The bodies of all principal occurrences in \(K_*\) are
+\[
+                       A_k,\quad D_k0,\quad 0.
+\]
+Each is smaller than \(K_*\): in particular \(D_k0<D_k A_k\) since
+\(A_k>0\). This checks exactly the marker-body inequality used in
+Theorem~\ref{thm:embedding}, including the case of a new top constant
+inside an exponent whose maximum is itself the top. For every old
+marker its corresponding bodies are \(<K_a<K_*\).
+The remaining guard and comparison arguments apply verbatim.
+The output is countable with indices at most \(k\) throughout, so
+Lemma~\ref{lem:level} puts it in \(D^{(k+1)}\).
+
+In the order \(D^{(k)}+1+1\), let \(\gamma\) be the first added point
+and \(\alpha\) the second. Walsh's Lemma~4.2 \cite{walsh}, applied to
+\(\gamma<\alpha\), gives over \(\ACA\)
+\[
+ \WO(E(D^{(k)}+1))\ \longrightarrow\
+ \RFN_{\Pi^1_1}\bigl(\ACA+\WO(E(D^{(k)}))\bigr).
+\]
+The embedding just constructed supplies the antecedent in \(T_{k+1}\).
+The constant embedding \(D^{(k)}\to E(D^{(k)})\) gives an \(\ACA\)
+proof of the inclusion of \(T_k\) in the theory on the right.
+A primitive recursive proof substitution transfers reflection for that
+theory to \(T_k\). Since \(\RFN_{\Pi^1_1}(T_k)\) entails
+\(\mathrm{Con}(T_k)\), the final assertion follows from the second
+incompleteness theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{buchholz} W. Buchholz, \emph{A new system of proof-theoretic
+ordinal functions}, Ann. Pure Appl. Logic 32 (1986), 195--207.
+\url{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}
+\bibitem{walsh} J. Walsh, \emph{Reflection ranks via infinitary
+derivations}, \S\S2.2--2.3 and Theorem 4.4, arXiv:2107.03521v3.
+\url{https://arxiv.org/pdf/2107.03521}
+\end{thebibliography}
+\end{document}

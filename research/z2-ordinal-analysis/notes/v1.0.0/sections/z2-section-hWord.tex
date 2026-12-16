@@ -1,0 +1,131 @@
+\section{The universal order of words}\label{hword}
+
+Fix $r,n,k$ as in Theorem~\ref{huniv}. Let $D$ be an input
+of type $r-1$ in the positive category. For $r=0$ omit the
+input and all marked letters. Use the alphabet
+\begin{equation}\label{halpha}
+               (0,a,z),\qquad (1,x,a,z)
+                      \quad(a,z\in\Nat,\ x\text{ a node of }D).
+\end{equation}
+Order as written, lexicographically. For the order on the nodes
+of $D$ use depth first as a numerical key, then compare paths
+from roots lexicographically, using the order at a site and a
+fixed order of the finitely many possible answers at each
+question. A path compares the answer at a question before the
+child in its answer site. This puts siblings in their original
+order and is preserved by forest embeddings. It is a well-order
+on a good $D$. Indeed a descent would stabilize in depth, then
+at each of the finitely many successive site and answer entries.
+
+In a word of length $L$ the marked letters $(1,x,a,z)$ must
+choose distinct points, ancestors before descendants and with
+all ancestors present. These points determine a partial forest
+$X$ named by their positions in the word, starting at zero.
+Use its atomic diagram on these positions, including the
+declarations. Specifically, use bits for the domain, a root,
+a parent with its answer, the order in a site, and a declaration,
+with tags and tuples coded by iterated pairing. An atom referring
+to an absent position is false. A declaration describes the
+query on the lower history by the indices of that history, never
+by the names of external points. The code of a bit is at least
+each position it mentions. Consequently its first $L$ bits do
+not change on extension. The $z$ entries give the first $L$
+values for $H$. There is no condition relating the $a$ entries
+to $H$.
+
+Take the tree of such words for which $\Ftb_{r,n,k}(L)$ fails.
+The prefix assertion follows from persistence of the test.
+Define $\Up_{r,n,k}(D)$ to be the Kleene--Brouwer order on
+the words in this tree whose selected forest is \emph{complete}.
+The empty word qualifies. Completeness is tested at the end
+of the word only. It permits a nonterminal node to be selected
+before any of its descendants.
+
+\begin{lemma}\label{hupper}
+The orders $\Up_{r,n,k}$ are recursive positive presentations.
+For each fixed triple $P_n\vdash\Good_r(\Up_{r,n,k})$.
+Increasing $n$ or $k$ gives a natural inclusion.
+\end{lemma}
+\begin{proof}
+The symbols are words on canonical finite input forests using
+every point. Their instances use the indicated placements.
+A comparison of two letters reads only the joint diagram and
+the numerical data. Restriction to complete selections ensures
+that the support consists of the chosen leaves with their
+ancestors. An arbitrary incomplete selection could depend on
+a node without specifying any supporting leaf below it.
+All table lookups are primitive recursive at fixed type.
+A finite set of symbols has bounded word length. On a good input
+the alphabet is well-ordered, and bounded-length words in its
+Kleene--Brouwer order are well-ordered. This proves positivity.
+Monotonicity follows from restriction of rectangles.
+
+Work now in $P_n$. An infinite descending sequence on a good
+input would give an infinite branch of the larger tree of words,
+allowing incomplete selections. Indeed after a fixed prefix has
+stabilized, the word equal to that prefix can occur at most once.
+The next letters must eventually be constant. The argument uses
+arithmetic comprehension as in Lemma~\ref{hpad}. Take the
+partial forest on all marked positions of this branch and the
+graph of its $z$ entries. The first is an ancestor-closed part
+of $D$ up to reindexing. It satisfies $\Xi_r$ even if a
+nonterminal node never acquires a selected child. The graph
+is total. Lemma~\ref{hexists} supplies a finite rectangle.
+At its final radius $b$ the prefix of length $b$ already fixes
+all the prescribed bits. This contradicts membership in the
+tree.
+\end{proof}
+
+\subsection{Recording an instance}
+We construct an embedding for an arbitrary recursive positive
+$F$ certified in $P_n$. Pass to its ordered forest by
+Lemma~\ref{hfirst}. Use distinct natural names for the nodes
+of $F$. In a site with order $<$ let $w(v)$ be the list of
+successive strict minima, in that order, among nodes $y$ with
+\[
+         \operatorname{name}(y)\le\operatorname{name}(v),
+              \qquad v\le y ,
+\]
+visited in increasing order of name. Store the names in the
+list. Its last entry is the name of $v$. By the argument of
+Corollary~\ref{elementembed}, if $v<v'$ then at a first split
+$w(v)$ has the smaller numerical entry, or $w(v)$ properly
+extends $w(v')$. This assertion uses only the finite scans
+and linearity.
+
+For an instance \eqref{hpath} write out the lists
+$w(v_0),\ldots,w(v_m)$ consecutively. Use their entries for
+$a$. Use plain letters throughout the first list. The first
+letter of $w(v_{j+1})$ is marked with $x_j$. Its remaining
+letters are plain. We shall choose the auxiliary $z$ at each
+step as a deterministic function of the prefix so far, ignoring
+the names in $D$ and using only the induced diagram on positions.
+In particular, the calculation does not use the ultimate target
+of a record list.
+
+\begin{lemma}[Comparison]\label{hcomp}
+With any such auxiliary data, this prescription preserves and
+reflects order, preserves the supporting leaves and is natural
+in $D$.
+\end{lemma}
+\begin{proof}
+Until a first difference all primary letters and all $z$'s
+agree. A first unequal reply is compared in its site by the
+marked letters. At distinct siblings, a split of the two
+lists compares their numerical entries. If the smaller sibling
+has a properly extending list, it continues with a plain
+letter while the other word ends or continues with a marked
+letter. In both cases the extending side is smaller. These
+cases cover the first difference. The selected nodes are
+exactly the placed arity. An embedding of $D$ preserves
+their induced diagram and the auxiliary data, giving naturality.
+\end{proof}
+
+\begin{example}\label{hgreedy}
+Suppose three siblings have names $8,2,5$ in their site order.
+Their lists are $(2,8),(2),(5)$. If the middle node asks for
+a point while the first node stops, the plain $8$ still compares
+before any marked continuation of $(2)$. Naming extra points
+of the input between two earlier replies leaves all three
+lists unchanged.
+\end{example}

@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\KB}{\mathrm{KB}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ot}{\operatorname{otp}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\title{Ordinal bounds on positive uses of pathlessness comprehension}
+\author{}\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a proof that accepts an index of a recursive tree under an
+analytic hypothesis and concludes that the index belongs to the
+pathlessness comprehension set. One provably well-ordered recursive
+order bounds all tree ranks accepted by the proof. Conversely, each
+provably well-ordered presentation gives a single analytic hypothesis
+whose accepted indices form exactly its rank cut. Applied to Bashicu
+expansion trees, this gives a fragment-by-fragment description of
+which matrix ranks can occur. A finite transcript may reuse a proved
+positive answer or supply a path for a negative one. Allowing the
+transcript to read an unrestricted positive answer changes the result.
+\end{abstract}
+
+\section{The cut against comprehension}
+Fix a uniformly primitive recursive family of rooted trees
+$S_a\subseteq\mathbb N^{<\mathbb N}$, closed under prefixes.
+Pathlessness $\WF(S_a)$ means that no real codes an infinite path.
+Use full standard semantics for external claims about witnesses and
+order types. Let $T\supseteq\ACA$ be $\Pi^1_1$-sound and put
+\[
+ \alpha_T=\sup\{\ot(L):L\text{ is a recursive order with a fixed
+ effective presentation and }T\vdash\WO(L)\}.
+\]
+One may equivalently use primitive recursive presentations. Include
+the verification of the presentation in the well-order assertion.
+Adjoining a top to any such presentation gives another one.
+Write
+\[
+ C(W)\ \equiv\ \forall a\,\big(a\in W\leftrightarrow\WF(S_a)\big).
+\]
+This is one instance of pathlessness comprehension, with existence
+asserted by $\exists W\, C(W)$. An analytic guard will be given in
+the tree normal form $R(a)\equiv\exists p\,\forall n\,
+ (p{\upharpoonright}n\in V_a)$ with uniformly primitive recursive
+witness trees. Equivalently one can supply a proof in $T$ of the
+equivalence to this form. All guard parameters in the definition of
+the spectrum are numbers fixed in the proof. Unbound real parameters
+would change the definition.
+
+Call a proof of $\forall a(R(a)\to\WF(S_a))$ a validation. In any
+$T$ proving $\exists W\,C(W)$, a validation and a proof of
+\[
+ \forall W\big(C(W)\to\forall a(R(a)\to a\in W)\big)
+ \tag{1}
+\]
+are interconvertible. Instantiate the latter at a comprehension
+witness, apply $a\in W\to\WF(S_a)$,
+and eliminate the existential. To recover (1) from a validation,
+apply $\WF(S_a)\to a\in W$.
+The validation formulation also applies when $T$ does not prove
+existence of this set.
+
+\section{The exact cut}
+\begin{theorem}\label{cut}
+For each validation there is a single recursive linear order $L$ with
+$T\vdash\WO(L)$ and $\rk(S_a)<\ot(L)$ for every true $R(a)$.
+Conversely for every such $L$ there is one validated analytic guard
+accepting precisely the indices of well-founded trees of rank less
+than $\ot(L)$. Consequently the union of the ranges of all validated
+guards equals
+\[
+       \{a:\WF(S_a)\text{ and }\rk(S_a)<\alpha_T\}.
+\]
+\end{theorem}
+\begin{proof}
+Construct a tree $P$ with a root and a child $\langle a\rangle$ for
+each index whose two component roots are present. Below that child
+place words of pairs, the two projections being nodes of the same
+length in $S_a$ and $V_a$. Pair entries by a primitive recursive
+bijection. In $\ACA$ a path through $P$ gives one index, a witness
+to $R(a)$, and a path through $S_a$. Hence appending this argument to
+the validation proves $\WF(P)$ in $T$.
+
+Take $L=\KB(P)$, ordered by proper extension first, then by increasing
+entry at the first discrepancy. For completeness, $\ACA$ converts an
+infinite strictly decreasing sequence of nodes into a path. Starting
+at the empty prefix with infinitely many members of the sequence
+extending it, discard its single possible exact occurrence. The next
+digits on the remaining subsequence are nonincreasing, hence eventually
+constant. Choose the least digit with infinitely many extensions in the
+sequence. The set of prefixes with infinitely many extensions exists
+by arithmetical comprehension, so iterating this choice gives a path.
+This proves $T\vdash\WO(L)$. Both the comparison and the construction
+of this proof from a validation in tree normal form are effective.
+
+Fix an actual guard witness $p$. The map
+\[
+ u\longmapsto \langle a\rangle^\frown
+           \operatorname{zip}(u,p{\upharpoonright}|u|)
+\]
+sends each child to a strict predecessor in $L$. Induction up the
+well-founded tree bounds each node rank by the order position of its
+image. In particular $\rk(S_a)<\ot(L)<\alpha_T$. Only a finite prefix
+of the supplied witness enters any one comparison.
+
+For the converse take $R_L(a)$ to say that a real codes a total
+map from the nodes of $S_a$ into $L$ strictly decreasing on each
+edge. This guard has tree normal form: enumerate all finite words,
+with parents before children, and successively guess the label of
+each word, testing domain and strict comparison for legal nodes.
+For primitive recursive inputs these finite prefix tests are
+primitive recursive. For a merely recursive presentation the finite
+computations can be supplied with their checking traces. Inside $T$
+an infinite path would compose with the map to contradict $\WO(L)$.
+Externally a decreasing labelling bounds the root rank by its label
+position. In the reverse direction, if the root rank is less than
+$\ot(L)$, label each node by the unique element at its subtree rank.
+This external witness need not be computable. Finally, if
+$\rk(S_a)<\alpha_T$, some provably well-ordered $L$ has larger type.
+\end{proof}
+
+\section{What the bound measures in the matrix order}
+Take $a$ to code a generated normalized Bashicu matrix of version 4,
+and $S_a$ to be its tree of finite digit histories in which every
+expansion changes the matrix. Restrict conclusions to generated
+indices (other codes can denote the one-node tree). Write $\rho(a)$
+for its position in the native ordering and $s_h$ for the designated
+height-$h$ seed. The following application uses the native order
+results separately from Theorem~\ref{cut}: tree rank equals $\rho$,
+the seed ranks are cofinal in $\alpha_{\Z}$, and the two-row
+diagonals are cofinal in the $\Pi^1_1$-comprehension cut. The
+native comparison and stage conventions are those of the accompanying
+manuscripts on parent forests and pair segments.
+
+\begin{corollary}
+For $T=\Pi^1_n\text{-}\mathsf{CA}_0$ ($n\geq1$), the matrices
+accepted by some consumer of the form (1) are exactly those with
+$\rho(a)<\alpha_T$. One fixed consumer in $\Z$ accepts only matrices
+below some $s_H$. For $n=1$ one fixed consumer accepts only matrices
+below a single two-row diagonal $D_{2,k}$. The union over consumers
+at $n=1$ reaches the entire initial segment below $s_3$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{cut} to the expansion trees and use, respectively,
+$\sup_h\rho(s_h)=\alpha_{\Z}$ and
+$\sup_k\rho(D_{2,k})=\rho(s_3)=\alpha_{\Pi^1_1\text{-}\mathsf{CA}_0}$.
+\end{proof}
+
+There is also a proof-dependent way to choose $H$ using the uniform
+seed selection theorem in the accompanying work. Its input is an
+annotated $\Z$-proof of the minimum principle for a bounded arithmetic
+comparison. To apply it, code a node of $P$ by its finite word.
+Use certified edges: the source and target of the bounded comparison
+are pairs consisting of a word and an auxiliary number. The auxiliary
+number at the lower endpoint supplies a computation trace verifying
+that its word is an immediate extension of the upper word in $P$.
+No test uses the upper endpoint's auxiliary number. A fixed register
+program checks the recursive edge predicate. A finite trace can be
+checked by bounded arithmetic by including the trace length and
+sequence coding parameters in the lower endpoint, bounding all the
+decoded entries and checking successive instructions by bounded
+quantifiers. Every true edge has an effectively obtainable certificate.
+
+A descending sequence of such pairs projects to a path after the
+finite initial word is prepended. Over $\ACA$ failure of the minimum
+principle gives a sequence by repeatedly taking the least numbered
+predecessor in the offending set. The validation therefore yields
+a proof of the required minimum principle. Given a guard witness,
+start at the root of $P$, move to its header, then follow the
+synchronized image of each input edge. Supply the certificates just
+described. The seed selection theorem converts each edge into one
+changed expansion from its selected seed, with earlier output digits
+preserved on further input. By well-founded induction this bounds
+the rank of the input tree by the rank of the output position
+after the header move, strictly below $\rho(s_H)$. This specifies an
+effective route from a validation to a height, conditional on the
+annotated compiler theorem. Even brute-force proof search for the
+derived minimum principle terminates for valid inputs. No primitive
+recursive running-time claim for this entire translation is needed.
+The order bound of Theorem~\ref{cut} is independent of that compiler.
+
+\section{Finite transcripts and the unrestricted positive read}
+Suppose a finite transcript contains numerical instructions and
+positive or negative assertions about $\WF(S_a)$. A bare transcript
+carries all evidence for its numerical checks and a path for each
+negative assertion. Assume the bare checks are arithmetical in the
+transcript and its real evidence, and hold on prefixes. A controller
+may copy values and choose its next index from earlier entries.
+Suppose $T$ proves that for every $W$ satisfying $C(W)$, whenever a
+bare transcript up to a positive assertion has all earlier assertions
+correct relative to $W$, its current index belongs to $W$.
+\begin{corollary}
+If $T$ proves pathlessness comprehension, one $T$-provably
+well-ordered recursive order bounds the ranks of all positive
+assertions in all bare transcripts of this controller.
+\end{corollary}
+\begin{proof}
+The range guard says that there exists a bare transcript ending in a
+positive assertion about $a$, with its evidence. A finite sequence of
+reals is coded by one real, so this is analytic. In $T$ choose $W$ by
+comprehension. With the transcript and $W$ fixed, correctness of
+all assertions before position $i$ is arithmetical in these parameters.
+Induct on $i$. For a negative assertion the supplied path forces
+nonmembership by $C(W)$. For a positive assertion apply the
+controller proof to the prefix. The last assertion therefore implies
+$\WF(S_a)$, giving one validation for the range guard.
+Theorem~\ref{cut} applies.
+\end{proof}
+
+This bound survives duplication of an assertion or substitution of an
+index whenever the resulting transcript passes the same checks. It
+bounds the matrix calls. A strict rank on steps that merely copy calls
+requires an additional measure on those steps.
+
+For a sharp failure on dropping the hypothesis, let the controller
+consult $W$ at $s_h$ for arbitrary input $h$ and echo any positive
+answer. The correctness implication for a truthful read follows
+immediately from $C(W)$, already at $\Pi^1_1$ comprehension. In the
+standard model all these reads succeed. The verification tree
+consisting of a root with children carrying $S_{s_h}$ has rank
+$\sup_h(\rho(s_h)+1)=\alpha_{\Z}$. It cannot be labelled strictly
+downward in the native order including at its root. Here admissibility
+uses an uncertified positive read. The corresponding guard
+$\WF(S_a)$ is coanalytic. The example concerns uniform verification
+of the answers; computing the echo itself takes only a finite read.
+
+The exact spectrum identifies an ordinal consequence of each
+comprehension fragment. It gives an explicit matrix boundary at
+$n=1$. Determining a comparable native boundary for $n\geq2$ requires
+further ordinal information. The converse uses arbitrary real rank
+witnesses and supplies no procedure that produces them from matrices.
+\end{document}

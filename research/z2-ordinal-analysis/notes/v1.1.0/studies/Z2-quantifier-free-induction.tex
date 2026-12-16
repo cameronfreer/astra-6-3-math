@@ -1,0 +1,242 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered,pdftitle={Quantifier-free transfinite induction in an ordinal analysis of Z2}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\Ord}{\mathcal O}
+\newcommand{\Hist}{\mathcal L}
+\newcommand{\TI}{\mathsf{TI}}
+\newcommand{\Tot}{\mathsf{Tot}}
+\newcommand{\Prf}{\mathsf{Prf}}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\live}{\mathsf{live}}
+\newcommand{\wdt}{\operatorname{wd}}
+\newcommand{\hgtD}{\operatorname{ht}}
+\newcommand{\Cert}{\mathsf{Cert}}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\qf}{\mathrm{qf}}
+\newcommand{\cut}[1]{D_{<#1}}
+\newcommand{\emptyword}{\langle\,\rangle}
+\newcommand{\equivpr}{\mathrel{\equiv_{\Pi^0_2}}}
+\title[Transfinite induction in an ordinal analysis of $\Z$]{Quantifier-free transfinite induction\\ in an ordinal analysis of $\Z$}
+\author{}
+\date{Supplementary note for review, December 2026}
+\begin{document}
+\begin{abstract}
+We derive a proof-theoretic reduction in the sense of Rathjen and Sieg from specified results of \cite{M}. A single quantifier-free predicate of finite copying suffices on a cofinal sequence of proper cuts. The corresponding induction instance on the whole order is equivalent over primitive recursive arithmetic to reflection for machine totality. A second construction obtains the reduction directly from the proof labels, without estimating running times.
+\end{abstract}
+\maketitle
+
+\section{The criterion}
+
+The fourth Bashicu matrix system (BM4) gives a concrete test for an ordinal analysis of full second-order arithmetic. Goucher \cite{G} identified its order type with the ordinary proof-theoretic ordinal of $\Z$. In addition to the ordinal equality, one may ask for primitive recursive transformations of formal proofs to and from induction on that particular order. This question depends on the presentation.
+
+Let $D$ be either the generated Bashicu matrix order $\Ord$ or the order $\Hist$ of free histories from \cite{M}. For $c\in D$ put $\cut c=\{d\in D:d<_D c\}$. For a domain $I\subseteq D$ and a formula $P(d,\vec a)$ write
+\[
+ \TI(I,P)=\forall\vec a\,\Big[
+  \big(\forall d\in I\,[(\forall e\in I\,(e<_D d\to P(e,\vec a)))\to P(d,\vec a)]\big)
+  \to\forall d\in I\,P(d,\vec a)\Big].
+\]
+Use classical first-order $\PRA$ with symbols for primitive recursive definitions. A bounded search with a primitive recursive test can therefore be written as an equation. Set
+\[
+ U_D=\PRA+\{\TI(\cut c,P):c\in D,\ P\text{ quantifier-free}\}.
+\]
+Each endpoint is a fixed numeral. A proof uses only finitely many instances. Parameters of $P$ are numerical.
+
+\begin{theorem}\label{main}
+Assume the results of \cite{M} specified below. For either order $D$, let $V_D$ be the subtheory of $U_D$ obtained by taking just the instances in Lemma~\ref{clock}, one per positive integer. Then
+\[
+                      \Z\equivpr U_D\equivpr V_D .
+\]
+For each common closed $\Pi^0_2$ conclusion the translation out of $\Z$ needs at most one of these instances.
+\end{theorem}
+
+Here $\equivpr$ requires proof translations as in \cite[Definitions 1.3 and 3.4]{RS}. In each direction there is a primitive recursive $f$ with
+\begin{equation}\label{map}
+ \PRA\vdash \forall p,A\,
+ \big[\Pi^0_2(A)\land\Prf_T(p,A)\to\Prf_{T'}(f(p),A)\big].
+\end{equation}
+Proof codes include their conclusions. Section~\ref{syntax} specifies the common language, including closed equations. Equality of the sets of consequences alone would leave \eqref{map} to be proved.
+
+The forward argument uses the numerical implication in Theorem 10.2 of \cite{M}. For $U_D$ alone, Theorem 1.4 and Lemma 4.3 of \cite{M} give a shorter route. The reverse argument uses the fixed-height proof construction in Theorem 11.2. These are inputs to this note. The fragments, normalization and higher-type results of \cite{M} play no role.
+
+\section{An induction predicate defined by copying alone}\label{copy}
+
+Write $K_m^h$ for the triangle on $m$ vertices with every entry $h$, and $S_h=K_2^h$ for $h\ge1$. In $\Ord$ a term is generated from a seed by the canonical rule of \cite[\S2]{M}. Compare the words of column counts lexicographically, padding each column with zeros. In $\Hist$ a term is a starting triangle and a finite legal play, ordered first by start (height, width, entries) and then by Kleene--Brouwer comparison. An extension is smaller. Put
+\[
+              c_{\Ord}(h)=S_h,\qquad
+              c_{\Hist}(h)=(S_h,\emptyword).
+\]
+We use the primitive recursive field and comparison tests of \cite[\S\S2,4]{M}.
+
+At time $j$ apply the canonical move with digit $x+j$, keeping the empty triangle fixed. Start at $S_h$. A move on a nonempty triangle either deletes the last vertex or keeps a prefix and appends $x+j+1$ copies of a nonempty block. Each such move strictly decreases the generated term. In the history order record the actual moves, using the deletion index whenever the move deletes. Stop adding letters at the empty triangle.
+
+Let $G_j$ be the triangle at time $j$ and write $F_j$ for $G_j$ in $\Ord$, or the history through time $j$ in $\Hist$. These functions depend on $h,x$. Put $b_{\Ord}(d)=\wdt(d)$ and $b_{\Hist}(d)=$ the number of moves in $d$. Define
+\begin{align*}
+ P_D(d,h,x)&\ \longleftrightarrow\
+ \neg\big[h\ge1\ \land\ (\exists j\le b_D(d))\,(G_j\ne\varnothing\ \land\ F_j=d)\big],\\
+ B_h&\ \longleftrightarrow\ \forall x\,\exists t\ (G_t=\varnothing).
+\end{align*}
+Here and below bounded tests denote their Boolean equations. Give invalid inputs fixed defaults. The condition $h\ge1$ makes the instance for $h=0$ vacuous.
+
+\begin{lemma}\label{clock}
+Uniformly for $h\ge1$, $\PRA$ proves
+\[
+ B_h\ \longleftrightarrow\
+ \TI\big(\cut{c_D(h+1)},P_D(\,\cdot\,,h,x)\big).
+\]
+Only $x$ is universally closed as a parameter of this induction. In $V_D$ the displayed $h$ is a numeral. Also
+\[
+ \PRA\vdash
+ \big(\forall h\ge1\,B_h\big)\ \longleftrightarrow\ \TI(D,P_D),
+\]
+where both $h$ and $x$ are parameters.
+\end{lemma}
+
+\begin{proof}
+Fix $h,x$. Every live term lies below $c_D(h+1)$. Call a term marked if it fails $P_D$. The initial term is marked. Suppose the run never empties. In $\Hist$ the next move from a marked history gives a smaller marked history. In $\Ord$ take a marked occurrence at time $t$ of width $w>0$. Among the next $w$ moves some move must copy, since $w$ consecutive deletions give the empty triangle. For such a step $j$ with $t\le j<t+w$,
+\[
+            \wdt(G_{j+1})\ \ge\ x+j+1\ \ge\ j+1 .
+\]
+Thus $G_{j+1}$ is marked and strictly smaller than $G_t$. Transitivity along this finite interval is enough. Consequently $P_D$ is progressive and fails at the initial term.
+
+Conversely, if the run empties at time $r$, every marked occurrence has index $<r$. Scan the first $r$ indices, retaining the least term in the order among the nonempty occurrences with $j\le b_D(F_j)$. This list includes the initial term. The least marked term refutes progressiveness. The argument works in either indicated domain. The inductions on scan length use bounded tests, including the test that the retained term is least among the entries scanned.
+\end{proof}
+
+\section{Two reductions of machine totality}\label{direct}
+
+Use the register machines of \cite[\S5]{M}. Put $\Tot(a)=\forall n\,\exists t\,\neg\live_a(n,t)$, where $\live$ is the bounded simulation test. Write $\Prf$ for the finite-signature proof check of that section. In a code position a numerical parameter in a formula is replaced by its numeral.
+
+\subsection*{Via the greedy run}
+Theorem 10.2 of \cite{M} supplies fixed primitive recursive $s_0,c_0$ and a $\PRA$ proof of
+\[
+ \Prf(p,\Tot(a))\ \land\ G_t(s_0(p,a),n+c_0(p,a))=\varnothing
+                 \ \longrightarrow\ \neg\live_a(n,t).
+\]
+Here $G_t(h,x)$ displays the two suppressed arguments. The height is positive on valid inputs. By Lemma~\ref{clock} the single axiom of $V_D$ at $s_0(p,a)$ suffices for $\Tot(a)$ once the proof check is supplied.
+
+\begin{corollary}\label{reflection}
+Using Corollary 11.3 of \cite{M}, we have
+\[
+ \PRA\vdash\TI(D,P_D)\ \longleftrightarrow\
+       \forall p,a\,\big(\Prf(p,\Tot(a))\to\Tot(a)\big).
+\]
+\end{corollary}
+\begin{proof}
+The forward implication is the preceding calculation with variable inputs. For the converse use the proof codes of Theorem 11.2 of \cite{M} for the clock programs, whose totality implies $B_h$ uniformly. Apply Lemma~\ref{clock}.
+\end{proof}
+
+This is one induction formula on $D$. It implies consistency by weakening an empty end sequent to totality of a fixed program that loops forever. No equivalence with the entire scheme on $D$ is asserted.
+
+\subsection*{Directly from the proof labels}
+The complement of the range of a primitive recursive descent is in general given by a universal numerical formula. To use quantifier-free induction we give the terms a size bound that makes every occurrence detectable by bounded search.
+
+\begin{lemma}\label{length}
+Under Theorem 1.4 of \cite{M} there are primitive recursive labels $J(p,e,u)$ such that $\PRA$ proves, for a checked proof $p$ of $W_e$ and a legal tree word $u$,
+\[
+       J(p,e,u)<_D c_D(s(p,e)),\qquad b_D(J(p,e,u))\ge |u|.
+\]
+Every legal one-letter extension decreases $J$ strictly. Here $W_e$ asserts pathlessness and $s$ is the seed height of that theorem.
+\end{lemma}
+\begin{proof}
+For $\Hist$ use the construction at the end of \cite[\S8]{M}. It starts with a proper move from $S_s$ and adds at least one move for each letter.
+
+For $\Ord$ modify \cite[Theorem 9.1]{M}. Let $X_u$ be the generated label of Theorem 1.4 there. Begin at $K_{\wdt(X_{\emptyword})+2}^{s-1}$, a child of $S_s$. This represents $X_{\emptyword}$ between an anchor and a final vertex. It has room for every edge since $X_{\emptyword}<S_s$. Apply the separation construction of \cite[Lemma 4.3]{M} to the nonempty path $X_u\to X_{u\cat i}$, with reply number $i+1$ in place of $i$.
+
+In that construction a retained prefix is followed by an anchor, the represented triangle with possible extra edges, and a last vertex. The initial pivot of the reply reserves $i+1$ further copies of the block from the anchor up to the last vertex, excluding the latter. All subsequent operations of the reply take place after this enlarged prefix. Each reserved block contains at least its anchor. Thus the retained length grows by at least one per letter. The lemma gives strict descent and the next representation. Bounded induction through the letters gives the size bound. The replacement $i\mapsto i+1$ even preserves separation at a first split.
+\end{proof}
+
+Given a proof of $\Tot(a)$, the fixed derivation in \cite[\S5]{M} produces a proof $p$ of $W_{\tau(a)}$. On a nonhalting input $n$ all words $u_j=\langle n\rangle\cat 0^j$ are legal. Write $J_j=J(p,\tau(a),u_j)$. The formula
+\[
+                    Q_D(d,p,a,n)\quad\longleftrightarrow\quad
+                   \neg(\exists j\le b_D(d))\ J_j=d
+\]
+is a Boolean test. Below $c_D(s(p,\tau(a)))$ it fails at $J_0$, and each failure at $J_j$ has a smaller failure at $J_{j+1}$ by Lemma~\ref{length}. Hence one instance of $U_D$ proves totality from the check. This argument uses neither the comparison with the greedy run nor any bound on the digits of the proof reduction.
+
+\section{Uniform treatment of arithmetic conclusions}\label{syntax}
+
+We give coding details for \eqref{map}. Use trees of zero, successor, projection, composition and primitive recursion as names for functions of specified arities. Relations have Boolean definitions. Use closed formulas $A=\forall\vec x\,\exists\vec y\,R(\vec x,\vec y)$ with quantifier-free $R$, allowing empty blocks. Code the tuples by iterating a fixed pairing with projections, using the empty tuple for every code at arity zero. The projection identities give proofs of the packed and unpacked forms in both theories.
+
+\subsection*{The common language}
+In the finite signature of \cite[\S5]{M}, let $A^\circ$ eliminate additional function symbols by graphs, binding fresh values for subterms at atoms. A $\Z$ proof of a common conclusion $A$ is coded by $(A,p)$ where $\Prf(p,A^\circ)$. This fixes a definitional presentation of $\Z$ and leaves the conclusion code $A$ unchanged. Use ordinary annotated classical sequent proofs for the first-order theories, with defining equations, the number axioms, quantifier-free number induction and the indicated transfinite induction axioms. For the latter include the endpoint and predicate in the annotation. Proof and axiom recognition are primitive recursive.
+
+Use a single primitive recursive test $\Cert(d,\vec z,y,t)$ for a finite evaluation certificate of definition $d$ on inputs $\vec z$ with output $y$. A node records the definition, inputs, output and list of child records. Initial nodes check their equation. Composition checks the evaluations of the arguments and the outer function. A recursion at $k$ has a base child and $k$ step children. Step $i<k$ uses the parameters, $i$ and the preceding output. The last output must be the advertised one. Check all tags, arities, links and local conditions by a finite tree scan. One can encode children by proper subcodes of a nested list, rejecting malformed records. In the finite signature use an arithmetic graph for this one fixed test. Put
+\[
+                     H_d(\vec z,y)=\exists t\,\Cert(\bar d,\vec z,y,t).
+\]
+This is the graph used in the expansion. The test checks evidence supplied as input. It never has to find an evaluation of a variable definition.
+
+\begin{lemma}\label{cert}
+From $d$ one can print proofs in $\Z$ of totality, uniqueness and the defining equations for $H_d$, and in $\PRA$ of
+\[
+                  \Cert(\bar d,\vec z,y,t)\ \longrightarrow\
+                          y=f_d(\vec z).
+\]
+Here $f_d$ is the function symbol with definition $d$. The printers are primitive recursive and $\PRA$ proves that their outputs pass the indicated syntactic checks, uniformly on well-formed definitions.
+\end{lemma}
+
+\begin{proof}
+Keep a table of derivations in order of subdefinitions. For an initial node use a one-node certificate. For composition, join the certificates for the arguments to the outer certificate, or read these children back, applying uniqueness to the arguments first. At a recursion, deletion or adjunction of the last step child, with the root fields updated, gives the recursion equation. In $\Z$ induction on the counter gives existence and uniqueness, using the base and step results already in the table. For the $\PRA$ proof, take the supplied record. Quantifier-free induction up to its counter shows that the output after $i$ steps equals $f_d(i,\vec z)$ in the recursion convention. At $i=0$ use the base entry. At $i+1$ use the step entry and the defining equation. All entries inspected are projections of the supplied record.
+
+For the syntactic check, at each constructor insert the child proofs by cut into the indicated rule templates. A variable arity requires a list of instantiations, one per argument, built by a loop through its slots. At slot $j$ the context contains the first $j$ argument graphs and their established value identities as needed. At a recursion the new induction formula is formed from the displayed graph or from the equation on the projected output. Choose fresh indices above those in the inputs, lifting at binders. The invariant of the outer loop is that every completed entry passes its proof test and has the prescribed end formula computed from its subdefinition. The checks on the child entries, the slot loop and the final rule are primitive recursive tests on these stored strings. These are quantifier-free inductions in $\PRA$ on proof construction, as in \cite[Lemma 11.1]{M}. They make no assertion of uniform numerical evaluation.
+\end{proof}
+
+\subsection*{One search program}
+Form the Boolean definition $d$ of the packed matrix of $A$ by composing its terms, atomic tests and Boolean operations. Define $a_d$ to initialize a register with $d$ and on input $x$ try the pairs $(y,t)$ in order of their codes until $\Cert(d,(x,y),1,t)$ holds. Apart from initialization and address shifts this is one fixed search routine.
+
+There are uniformly printed proofs
+\begin{equation}\label{search}
+          \Z\vdash A^\circ\to\Tot(\overline{a_d}),\qquad
+          \PRA\vdash\Tot(\overline{a_d})\to A .
+\end{equation}
+Indeed, graph totality and the equations in Lemma~\ref{cert} give a successful pair from any witness to the expanded matrix. A first successful pair gives a finite halting trace. Conversely, a halting trace supplies a successful pair. The second proof in Lemma~\ref{cert} gives $f_d(x,y)=1$, which unfolds to the matrix. To check the program claims, the fixed test has a primitive recursive trace builder by \cite[\S5]{M}. Concatenate its traces through a first success. In the reverse direction inspect the exit branch of the run and the test immediately preceding it. Induction on a supplied trace, with bounded scans for iteration boundaries, verifies the preserved input, the parameter and the tested pair. The initialization consists of $d$ increments in a fresh register. Its trace and the address shift are checked by induction on that prefix. Thus the fixed routine admits proofs with a numerical parameter for $d$.
+
+The conversion between the Boolean equation and the matrix is printed by walking the term and connective trees, using the corresponding defining equation at each node and the two truth values at a Boolean connective. The tuple projections use the same slot loop as in Lemma~\ref{cert}. Substitution into the fixed routine proofs and the resulting cuts preserve the table invariant there. In particular $\PRA$ can check both proof codes in \eqref{search} as functions of $A$.
+
+\section{The proof translations}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the forward direction take the proof of $A^\circ$ in the input and cut with the first proof in \eqref{search}. Denote the resulting proof of $\Tot(\overline{a_d})$ by $p$. Compute $h=s_0(p,a_d)$. Print the induction axiom of $V_D$ at $h$, specialize Lemma~\ref{clock} and the numerical implication of Section~\ref{direct}, and supply the proof check and the equation for $h$ on numerals. This gives a proof of $\Tot(\overline{a_d})$ in $V_D$. Cut with the second proof in \eqref{search}. The same construction works in $U_D$ by inclusion. Alternatively use Lemma~\ref{length} in $U_D$ after the fixed conversion to $W_{\tau(a_d)}$.
+
+The numeral proofs here concern fixed primitive recursive functions on variable numeral inputs. For each such function, print its equation instances by recursion on the given counter in a recursion clause, carrying the current value and the derivation of its numeral equation. At composition concatenate the subderivations and use equality. This is primitive recursive for each fixed definition, and the same recursions verify the proof checks in $\PRA$. For example the proof predicate on $p$ is one fixed test, irrespective of the arithmetic vocabulary encoded by $A$. On failure of an input check return a default code.
+
+Conversely consider a transfinite induction axiom of $U_D$ with endpoint $c$. Compute $k=\hgtD(c)+1$, using starting height for $\Hist$. Theorem 11.2 of \cite{M} prints a $\Z$ proof of $W_{\sigma(k)}$ with its check verified in $\PRA$. In $\ACA$ this sentence rules out any infinite changed native play from $S_k$, uniformly in $k$. For $\Ord$, every term of $\cut c$ lies strictly below $S_k$ by \cite[Lemma 2.3]{M}. For $\Hist$, first use the height-preserving embedding of \cite[Proposition 4.4]{M}. A descent in the cut would give a descent below $S_k$. Join the nonempty paths from the seed to the first term and between successive terms by Lemma 2.3 there. This gives the prohibited play. Arithmetical comprehension suffices since the paths are computed from their endpoints and each contributes at least one move. These are fixed proofs with numerical parameters. The computations of $k$, of validity and of $\sigma(k)$ on numerals use the preceding equation construction.
+
+From $\WO(\cut c)$ the expanded induction instance follows in $\Z$. Form the set of counterexamples by comprehension. Under progressiveness each member has a smaller member, so a nonempty set would give a descent by taking the least natural code of a smaller member at each step. This proof has a single predicate slot, filled by the expansion of the given formula with its parameters. The fixed arithmetic definitions of the domain and comparison agree with their certificate expansions by their defining equations and uniqueness.
+
+Finally translate the first-order proof in premise order. Defining equations use Lemma~\ref{cert}, and induction uses comprehension and set induction. In a quantifier or equality rule involving a term $t$, use the equivalence
+\[
+    (F[t/x])^\circ\ \longleftrightarrow\
+        \exists v\,\big(H_t(v)\land F^\circ[v/x]\big),
+\]
+where $H_t$ is the value graph of the term and $v$ is fresh. Print it by recursion on $F$. At an atom substitute the unique term value. Across a connective use totality for unused occurrences and uniqueness for repeated ones. At a binder first rename away from $t$ and $v$, then move the independent value graph past the binder using totality. Structural rules and cuts retain their premise indices after the computed offsets.
+
+The proof table at each stage checks the translated end sequent of each processed node, its annotations and the cited premises. The additional inductions for substitution check the graph equivalence just displayed at each subformula. All are bounded tests on the constructed tables. Template insertion uses \cite[Lemma 11.1]{M}. This proves \eqref{map} in the reverse direction after adding the original conclusion tag. Composing the checked maps gives the translation from $U_D$ to $V_D$.
+\end{proof}
+
+\subsection*{Scope}
+For the equality of consequences alone the reverse argument needs only the individual fixed-height proofs of \cite[Theorem 3.1]{M}. For \eqref{map} their uniform syntactic construction matters. None of the equivalences proves the well-foundedness of $D$ externally. That is a separate part of the ordinal analysis in \cite[\S\S2--4,9]{M}.
+
+The accompanying Lean file \texttt{MatrixInduction.lean} verifies the matrix cases of the two equivalences in Lemma~\ref{clock} as statements about natural numbers and generated arrays. The declarations \texttt{fixed\_cut} and \texttt{whole\_order} use the reference expansion, and \texttt{visible\_within} proves the finite width estimate. The proof of the terminating case uses backward induction on the remaining time, equivalent to taking the last marked occurrence. The accompanying check inspects the statements and their dependencies. These formal results do not assert derivability in $\PRA$. The history case, the proof transformations and the application of the hypotheses from \cite{M} are arguments on paper for review.
+
+\begin{thebibliography}{RS}
+\bibitem{G}
+A.~P.~Goucher, \href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{\emph{The proof-theoretic ordinal of full second-order arithmetic and the Bashicu matrix system}}, Lean sources, revision \texttt{fd800ec}.
+\bibitem{M}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/775506a0bfb42aa4d9f7fe3c3fe1c4beba93c7f5/z2-ordinal-analysis/manuscript/Z2.pdf}{\emph{An ordinal analysis of full second-order arithmetic $\Z$}},
+research manuscript, version 1.0.0, 12 December 2026.
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/775506a0bfb42aa4d9f7fe3c3fe1c4beba93c7f5/z2-ordinal-analysis/verification}{Verification record and sources}.
+\bibitem{RS}
+M.~Rathjen and W.~Sieg,
+\href{https://plato.stanford.edu/entries/proof-theory/}{\emph{Proof Theory}},
+Stanford Encyclopedia of Philosophy, Definitions 1.3 and 3.4.
+\end{thebibliography}
+\end{document}

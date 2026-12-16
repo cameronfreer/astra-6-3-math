@@ -1,0 +1,216 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Tr}{Trans}
+\newcommand{\CT}{\mathrm{CT}_{\rm PS}}
+\newcommand{\RT}{\mathrm{RT}_{\rm PS}}
+\setlength{\emergencystretch}{2em}
+\title{A finite inverse for the translation of pair sequences}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+The number of columns in a reduced pair sequence is at most one
+plus the unary symbol weight of its Buchholz translation.
+The bound gives a primitive recursive inverse, with a finite history
+from the three-row Bashicu seed, for terms in the image of the
+countable standard pair sequences. It also gives a digit which
+dominates a requested smaller term without computing its inverse.
+The proof uses the local translation equations, the established
+order comparison and a bounded traversal of generated words.
+\end{abstract}
+\maketitle
+\section{Weight}
+Use the corrected pair-sequence translation at revision
+\texttt{d1be91f} of \cite{pin}. Pair sequences are nonempty
+lists of numerical pairs. Write $|M|$ for their length. A reduced
+sequence lies in $\RT$; every standard sequence is reduced.
+The class $\CT$ consists of the standard sequences which begin at
+$(0,0)$. Via padding it consists exactly of the nonempty generated
+words below $s_3=(000,111)$ \cite{pair}. For finite-subscript
+Buchholz terms, put
+\[
+   w(0)=0,\qquad
+   w((D_{i_1}t_1,\ldots,D_{i_r}t_r))
+      =\sum_{a=1}^r(1+i_a+w(t_a)).
+\]
+The form with one principal component is denoted $D_i t$.
+On lists of principals addition in the syntax is concatenation.
+Every translation of a reduced pair word is finite-subscript
+by the \texttt{Trans\_Mark\_invariant} of the pinned translation.
+Weight is additive on the $D$ symbols in the flattened string:
+replacing an occurrence of a principal subterm $c$ by $c'$ changes
+the weight by $w(c')-w(c)$, computed in the integers. In the
+translation's string surgery the surrounding strings are retained
+and the result parses as the indicated new term; these are the
+marked-context conclusions in the proof of its invariant.
+
+\begin{lemma}\label{weight}
+For reduced words,
+\[
+       |M|\le w(\Tr M)+1.
+\]
+For a monomial word in the sense of the pair system,
+$|M|\le w(\Tr M)$.
+\end{lemma}
+\begin{proof}
+Induct simultaneously on length. A reduced singleton is a zero
+word or gives a nonzero principal term. A two-column monomial
+with second entries $a,b$ translates to $D_a(D_b0)$ by
+\texttt{two\_column\_Trans} \cite{two}. Its weight is at least two.
+For a longer monomial let $N=\mathrm{Pred}(M)$,
+the word without its last column. It is reduced and monomial
+by \texttt{RTPS\_Pred} and \texttt{monoT\_Pred\_long} \cite{two}. We check
+$w(\Tr M)\ge w(\Tr N)+1$. If $\Tr N=0$ the nonzero translation
+of $M$ suffices. Otherwise the monomial equation replaces in
+$\Tr N$ the principal component $D_v u$ by $D_v u'$.
+Let $e$ be the final column's second entry and let $j$ be its
+row-zero parent's second entry. The cases are those of
+\texttt{transC2Core}, with the shape of $u$ in case VI as in
+\texttt{od4\_site\_c2} \cite{site}.
+\begin{itemize}
+\item In I, III and V, $u'=u+D_e0$.
+\item In VI, $e=j+1$. For an admissible parent $u=0$; otherwise
+$u=D_j0$. In both cases $u'=D_e0$, and its weight exceeds that of
+$u$ by at least one. The nonadmissible shape is essential:
+arbitrary replacement by a larger principal in the term order
+need not increase weight.
+\item In the remaining branches, if $u=0$ then $u'=D_j(D_e0)$.
+If $u$ ends in $D_j b$, write $u=a+D_j b$. Then
+$u'=a+D_j(b+D_e0)$, retaining the prefix $a$ and the argument $b$.
+If the last subscript differs from $j$, then
+$u'=u+D_j(u+D_e0)$. Each formula gives strict increase.
+\end{itemize}
+Since $|N|=|M|-1$, the monomial induction bound on $N$ now gives
+the stronger bound for $M$.
+
+In the multiple-component case write $M=A J$ for the split at
+\texttt{Pcut}. Both factors are shorter, nonempty and reduced.
+The final component $J$ is a zero word or a monomial, by the
+component decomposition and preservation of reducedness
+\cite{multi}. A reduced zero word is the singleton $(0,0)$.
+For this $J$ the translation appends $D_00$ to $\Tr A$, paying
+for its one column. In the other case the result is the principal
+list concatenation of $\Tr A$ and $\Tr J$. Adding the general
+bound on $A$ to the stronger bound on $J$ gives the result with
+just one additive constant. This completes the induction.
+\end{proof}
+
+The first bound is attained for every finite numerical term $n$,
+the sum of $n$ copies of $D_00$. The word of $n+1$ zero columns
+is obtained from $s_3$ by digits $1,1,n$. Its first singleton
+translates to zero and each additional singleton appends $D_00$.
+Thus its width is $n+1=w(n)+1$. Counting $D$ constructors while
+ignoring their subscripts would give no bound at all: for $q\ge1$,
+the diagonal of width $q+1$ has translation $D_0(D_q0)$.
+
+\section{A uniform finite traversal}
+Write $C[q]$ for normalized BM4 expansion at digit $q$.
+The width response theorem \cite{digit} says that for generated
+$B<C$, the changed child $C[\max(0,|B|-1)]$ is at least $B$
+in the padded lexicographic order. Increasing this digit only
+extends the copied prefix (or leaves the same child).
+
+\begin{theorem}\label{sweep}
+For each $W\ge1$ there is a single primitive recursively
+constructed finite digit history from $s_3$ visiting all the
+nonempty generated $B<s_3$ of width at most $W$.
+\end{theorem}
+\begin{proof}
+Start with digit $W-1$ at $s_3$, obtaining the two-row diagonal
+$d^2_{W-1}$. Every standard $B$ in the assertion has second
+entry at most first entry at most $i$ in column $i$, indexed
+from zero \cite[\texttt{ctps\_coeff}]{coeff}. The diagonal
+therefore dominates every target, including itself.
+
+From each nonempty boundary word $C$, use digit $W-1$ and then
+zero digits to truncate the child to its first $W$ columns, if it
+is longer. Each resulting boundary word remains generated and is
+strictly below $C$. If $B<C$ has width at most $W$, the child
+dominates $B$ by the width response theorem. Truncation to $W$
+columns preserves that comparison: either the first differing
+entry remains or $B$ is a prefix. As long as $C>B$, the sweep
+thus cannot pass below $B$. There are at most
+$(W+1)^{2W+1}$ boundary words including empty, by padding
+and \texttt{ctps\_coeff} (encode length separately). Strict
+decrease forces the visit to $B$ by that bound. All truncations
+are literal changed steps, and their number is bounded by the
+computed width of the single child. Finite replay and the
+displayed bound give primitive recursion on $W$. Stop at empty.
+\end{proof}
+
+\begin{theorem}
+There is a primitive recursive function of a Buchholz term code
+which returns its inverse word in $\CT$ and a history generating
+that word from $s_3$, whenever the term belongs to the standard
+segment below $D_0D_\omega0$. For a nonempty generated pair word
+$C$ and a standard term $t<\Tr C$, digit $w(t)$ gives a nonempty
+child satisfying $\Tr(C[w(t)])\ge t$.
+\end{theorem}
+\begin{proof}
+All terms in the indicated segment are images of $\CT$ by the
+pinned bijectivity theorem, hence have finite subscripts. For
+other input codes take any total default on parsing failure or
+an infinite subscript. Run Theorem~\ref{sweep} with
+$W=w(t)+1$. Compare the translations of the nonempty boundary
+words with $t$ by literal syntax equality. Lemma~\ref{weight}
+and bijectivity show that the unique desired word is found.
+Return the prefix of the digit history up to its occurrence.
+If the search fails, take a fixed default. In particular this
+algorithm needs no decision procedure for the inductive predicate
+of standard generation.
+
+For effectivity of this finite test, \texttt{TransAux/MarkAux}
+are fuelled by $8(\nu(M)+1)(|M|+1)+8$ in \cite{trans}.
+The possible recursive calls at a given node are on the predecessor,
+pieces of its component split, or the reduction of that word, with
+marks determined from the input mark or a bounded parent calculation.
+All these argument words and marks can be listed before receiving
+any subcall value. \texttt{RedAux} in turn uses fuel $\nu(M)+1$,
+and its input-dependent list of child words also precedes its
+recursive results. Thus in each case expand the possible call
+tree one level at a time up to the supplied fuel and evaluate it
+bottom-up by finite list recursion. Parent and admissibility tests
+are bounded scans, component splitting has length fuel, the
+constructor and term-string operations are on finite syntax, and
+the parser works on substrings with bounded fuel. These descriptions
+give primitive recursive functions in conventional finite list
+codings. Fuel alone, without control over recursive arguments,
+would not justify this conclusion.
+
+Finally let $B$ be the inverse of $t$. Order preservation and
+reflection give $B<C$. Since $w(t)\ge |B|-1$, the width response
+gives $C[w(t)]\ge B$. This child is nonempty and the pair order
+comparison gives the asserted inequality. The inverse need not
+be computed to play this digit.
+\end{proof}
+
+These are paper proofs about the standard interpretation, using
+the named existing translation theorems. The digit and inverse
+algorithms are primitive recursive. A proof in PRA of their
+unrestricted correctness would require a further arithmetization
+or a separate syntactic proof of the required comparison facts.
+
+\begin{thebibliography}{9}
+\bibitem{pin} Koteitan and contributors, \emph{Pair-sequence
+formalization}, \href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{revision d1be91f}.
+\bibitem{trans} Ibid., \texttt{lean/PSS/Trans.lean}, lines 136--231,
+and \texttt{lean/7/7.3-Trans-welldefined.lean}.
+\bibitem{site} Ibid., \texttt{lean/8/8.7-otpred-close.lean},
+lines 106--194.
+\bibitem{two} Ibid., \texttt{6.5-Red-Pred-commute.lean},
+\texttt{6.6-reduced-coeff.lean} and \texttt{7.3-two-column.lean},
+theorem \texttt{two\_column\_Trans}.
+\bibitem{multi} Ibid., \texttt{6.6-P-preserves-reduced.lean},
+\texttt{7.3-Trans-welldefined.lean}, theorem
+\texttt{Trans\_Mark\_multi\_equations}, and
+\texttt{7.3-Pred-Trans-descend.lean}.
+\bibitem{coeff} Ibid., \texttt{Bijectivity/12b-ctps-finite.lean}.
+\bibitem{pair} \emph{The pair-sequence comparison}, companion source
+\texttt{z2-pair-segment.tex}.
+\bibitem{digit} \emph{A single Bashicu digit test for the first
+comprehension fragment}, companion, section on the optimal digit.
+\end{thebibliography}
+\end{document}

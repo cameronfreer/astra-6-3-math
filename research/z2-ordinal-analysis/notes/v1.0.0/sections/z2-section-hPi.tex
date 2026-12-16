@@ -1,0 +1,175 @@
+\section{Consequences and evaluation}\label{hconseq}
+
+\subsection{A normal form}
+We give the higher normal form argument in the presentation
+used here. The normal form principle is due to Girard, see
+\cite[slides 23 and 26]{jeonslides}. We need both directions
+over the stated base and totality of the presentation even
+when the represented sentence is false.
+
+\begin{lemma}\label{hgnf}
+For each prenex $\Pi^1_{r+1}$ formula $\varphi(A)$ there is a
+positive presentation $F_A$ of type $r$, recursive in $A$,
+whose presentation laws and the following equivalence are
+provable in $\A$
+\[
+                     \varphi(A)\ \longleftrightarrow\
+                                      \Good_r(F_A).
+\]
+The construction is effective on formulas. A tuple of real
+parameters can be coded by one real.
+\end{lemma}
+\begin{proof}
+At type zero use the tree for the negation obtained by giving
+its existential real, bits for the arithmetic subformulas,
+and number witnesses for true existential bits. Test each
+condition once all its entries are present and the condition
+index is in range, retaining previous tests. Given the real
+and true arithmetic matrix, arithmetic comprehension and least
+choices supply a branch. Conversely induction on the fixed
+matrix reads it from a branch. Take the Kleene--Brouwer order,
+with numerical letters. This is the relativization of the
+tree argument of Section~\ref{logicend}.
+
+For $r>0$ write $\neg\varphi(A)$ as
+$\exists B\,\psi(A,B)$ with $\psi$ in $\Pi^1_r$.
+Obtain by induction a complete positive forest $Q_{A,B}$
+of type $r-1$. We construct, on $D$, the order of attempts to
+place $Q_{A,B}$ in $D$ for some $B$. A stage $i$ gives the
+following finite data.
+\begin{enumerate}
+\item Extend the finite binary approximation to $B$ through
+at least position $i$. Supply terminating computations
+relative to $A$ and these bits deciding which numbers through
+$i$ are leaves of $Q_{A,B}$. For those that are, recover
+their paths and the whole induced diagram. Every oracle query
+to $B$ must lie within the supplied approximation.
+\item Give a placement of this diagram in $D$, extending the
+earlier placements. Keep the images of shared nonterminal
+nodes as well as those of the leaves.
+\end{enumerate}
+The empty history and all correct finite histories are ordered
+by Kleene--Brouwer comparison. Within a letter compare the
+numerical part of (1) first, then the images in a fixed
+enumeration of the finite diagram, using the node order of
+Section~\ref{hword}. The length of this image tuple is
+determined before it is compared. The numerical part does
+not record names from $D$. The selected diagrams are complete.
+This gives recursive comparison tables as in Lemma~\ref{hupper}.
+Finite sets of symbols have bounded length. For a good input
+the letter order is well-founded by stabilization of the
+numerical key and the finitely many remaining coordinates.
+Thus the tables are positive independently of $\varphi$.
+Use Lemma~\ref{hfirst} to pass back to forests at the end of
+each induction step.
+
+A descent on a good $D$ gives a branch. On it the bits give
+a single $B$, and the verified computations give the actual
+diagrams of $Q_{A,B}$. Every node belongs to some leaf path.
+Consequently the placements unite to an embedding
+$Q_{A,B}\nh D$. Goodness is inherited, so $\psi(A,B)$.
+Conversely if $\psi(A,B)$, take $D=Q_{A,B}$ and the identity
+placements. For each stage run the finitely many total
+computations and extend the binary approximation as far as
+they require. These numerical choices along the given $B$
+form a branch, and its successive prefixes descend. This
+proves the equivalence.
+
+The assertions about arbitrary histories in this induction
+are arithmetic in the supplied codes. Finite computation
+traces in the attempted placements serve to make the tests
+total even on unsuccessful guesses. For each fixed type the
+stabilization argument, the recovery of paths and the
+finite comparison lemma use just arithmetic comprehension.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{huniv}(3)]
+Given a closed consequence of $P_n$ in the stated class, apply
+Lemma~\ref{hgnf} without parameters. The resulting presentation
+is certified in $P_n$. By Section~\ref{hword}, for some $k$,
+$\A$ proves it embeds naturally in $\Up_{r,n,k}$. Thus adding
+the one assertion of goodness proves the consequence. In
+the reverse direction use Lemma~\ref{hupper}. For the second
+line of the theorem choose $m$ by the finite conversion at the
+end of Section~\ref{hword}. All these applications concern
+closed consequences, with number parameters universally
+quantified if required.
+\end{proof}
+
+\subsection{Evaluation at an individual argument}
+For dilators compare the calculation of Aguilera and Pakhomov
+\cite[Corollary 5, Lemma 8 and Theorem 9]{ap}. We prove the
+evaluation formula in our presentation at every positive type.
+A recursive argument must come with a certified presentation. Its goodness need not be certified
+in the theory.
+
+\begin{theorem}[Evaluation]\label{heval}
+Let $r\ge1$. Let $(T,V)$ be $(\Z,\Up_r)$ or
+$(P_n,\Up_{r,n})$ for $n\ge r$. Let $A$ be a recursive
+positive $(r-1)$-ptyx with totality and presentation laws
+provable in $T$. Then
+\[
+          \otp V(A)=\big|T+\Good_{r-1}(A)\big|_{\Pi^1_1}.
+\]
+\end{theorem}
+\begin{proof}
+Every finite initial sum of the defining summands evaluated
+at $A$ is a provably recursive well-order of the enlarged
+theory. Use finite computation certificates to pass to primitive
+recursive presentations. For instance attach to each field
+element $i$ the canonical halting computations for all membership
+and comparison tests on numbers through $i$. To compare two
+such records the larger numerical index supplies the required
+test. The computations are unique when stopped at first halt.
+The orders are isomorphic, provably in the enlarged theory.
+Taking the supremum gives the upper bound.
+
+Let $R$ be a primitive recursive order proved well-ordered
+in $T+\Good_{r-1}(A)$. On $D$ form the tree which attempts
+simultaneously a descending list in $R$ and an embedding of
+$A$ into $D$. At stage $i$ attach one element of the list
+and place the complete diagram generated by the leaves of
+$A$ with names at most $i$. As in Lemma~\ref{hgnf}, require
+coherence with previous placements. Use the numerical name
+of the new element of $R$ as the \emph{first} comparison key
+of a letter, followed by the numerical computations and then
+the image tuple. This construction makes sense even when
+linearity of $R$ is proved only in the enlarged theory.
+In $T$, a descent in this Kleene--Brouwer order on a good
+$D$ gives a branch, hence an embedding $A\nh D$. Thus $A$
+is good, and the branch contradicts the conditional assertion
+about $R$. This certifies the resulting $r$-ptyx in $T$.
+
+At $A$ take identity placements, with fixed computations at
+each stage. The record lists of Corollary~\ref{elementembed}
+send $R$ into this order. At a first split the primary numerical
+key decides comparison, and a proper extension decreases.
+Apply Theorem~\ref{huniv}(2) and take suprema.
+\end{proof}
+
+In particular every argument certified good in $T$ gives the
+same ordinary value $|T|_{\Pi^1_1}$. There are recursive good
+arguments with strictly larger values. For $T=\Z$ take the
+generated matrix order $\Ord$ at type zero, or the constant
+order $\Ord$ at the required positive type. Its presentation
+uses only stops at the root site and is certified as a
+presentation. Goodness implies $\WO(\Ord)$ by evaluation at
+the empty input when needed. The enlarged theory proves
+well-ordering of $\Ord+1$, so Theorem~\ref{heval} gives a value
+strictly greater than $\ordT$. A constant functor with value
+$\Ord$ would miss this comparison.
+
+\begin{corollary}[Strictness]\label{hstrict}
+For $n\ge\max(1,r)$ the natural comparison from $\Up_{r,n}$
+to $\Up_{r,n+1}$ cannot be reversed. At any positive input
+certified good already in $P_n$ the inequality of their
+ordinal values is strict.
+\end{corollary}
+\begin{proof}
+At a certified argument use Theorem~\ref{heval}, or the
+type-zero calculation for $r=0$. The two values are
+$\alpha_{n+1}$ and $\alpha_{n+2}$ by Theorem~\ref{levels}.
+The empty argument suffices to exclude the reverse embedding.
+This application of the fragment calculation is separate from
+Theorem~\ref{huniv}.
+\end{proof}

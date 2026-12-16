@@ -1,0 +1,230 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\KB}{\mathrm{KB}}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\Tr}{\operatorname{Th}_{\Sigma^1_1}(\mathbb N,\mathcal P(\mathbb N))}
+\title{The first native Bashicu seed beyond a comprehension fragment}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+Let $T$ be a $\Pi^1_1$-sound extension of $\ACA$ and put
+$T^+=T+\Tr$. The additional axioms are all true \emph{closed
+lightface} $\Sigma^1_1$ sentences. Write $|T|$ for the supremum of
+the types of primitive recursive linear orders that $T$ proves
+well-founded. Allowing primitive recursive domains gives the same
+supremum, since unused codes can be placed after the domain in
+numerical order.
+
+\begin{theorem}\label{tree}
+Let $D\subseteq\mathbb N^{<\omega}$ be a rooted primitive recursive
+tree. Then $T^+\vdash\WF(D)$ precisely when $D$ is well-founded
+and its root has rank strictly below $|T|$. A terminal root has
+rank zero.
+\end{theorem}
+\begin{proof}
+Kreisel's invariance theorem in Walsh's formulation gives
+$|T^+|=|T|$; the same source proves that adjoining true
+$\Sigma^1_1$ sentences preserves $\Pi^1_1$ soundness
+\cite[Proposition 2.1 and Lemma 2.3]{walsh}.
+If $T^+\vdash\WF(D)$, arithmetical comprehension proves that the
+Kleene--Brouwer order of $D$, with siblings in numerical order, is
+well-ordered. Every child precedes its parent. Induction on the tree
+therefore bounds each node's rank by its position in $\KB(D)$.
+In particular
+\[
+   \rk(D)<\operatorname{otp}(\KB(D))\le |T^+|.
+\]
+No equality between the rank and the order type of the strict
+segment preceding the root is needed.
+
+Conversely, choose a primitive recursive $T$-provably well-founded
+order $L$ of type greater than $\rk(D)$. Assign each node the
+element of $L$ at its rank. Existence of a set coding a total
+assignment of elements of $L$ to nodes of $D$ which decreases on
+each child edge is a true lightface $\Sigma^1_1$ sentence. The only
+constants required in this sentence are the fixed numerical indices
+of $D$ and $L$. A branch would compose with the assignment to give
+an infinite descent in $L$. This proves $\WF(D)$ in $T^+$.
+\end{proof}
+For a tree given by a total decision program one can include its true
+arithmetical totality axiom and use bounded computation certificates:
+at a node of length $k$, record the first halting accepting
+computation for each of its nonempty prefixes. This gives a primitive
+recursive tree isomorphic to the original tree, with inverse defined
+by arithmetical comprehension using totality. Thus
+Theorem~\ref{tree} also applies to recursive presentations under this
+convention. The forward proof only uses the Kleene--Brouwer
+well-ordering implication over $\ACA$. The converse uses the full
+set of true analytic axioms. Walsh's Lemma 3.2 gives the corresponding
+criterion for primitive recursive linear orders \cite{walsh}.
+
+\section*{The native cutoff}
+Let $P_0=\ACA$ and $P_n=\Pi^1_n\text{-}\mathsf{CA}_0$ for
+$n\ge1$, with number and set parameters, prenex comprehension and
+the single set-induction axiom. Put $p_n=|P_n|$. Let $S_h$ be
+the two-column seed $(0^h)(1^h)$ for $h\ge1$, and let $C_h$ be
+the primitive recursive tree of finite strings of expansion digits
+giving changed moves from $S_h$. The root is the empty string.
+Write $\rho(S_h)$ for the type of the strict initial segment of the
+generated matrix order below $S_h$. Each strict descendant is
+reached by a nonempty finite path. Hence $\rho(S_h)=\rk(C_h)$,
+by induction on that order. With $\beta_j$ the type of the
+generated matrices of height at most $j$, the precise shift is
+$\rho(S_{j+1})=\beta_j$. The sequence $(\beta_j)$ is strictly
+increasing \cite{row}.
+
+\begin{corollary}\label{cut}
+Define $H^+(n)$ as the least $h\ge1$ for which
+$P_n^+\nvdash\WF(C_h)$. Then
+\[
+ H^+(n)=\min\{h\ge1:p_n\le\rho(S_h)\}.
+\]
+For every $n\ge1$, $H^+(n)\le n+2$. With the paper lower bound
+$\beta_{n-1}\le p_n$ for $n\ge2$ one obtains
+\[
+                         n\le H^+(n)\le n+2 .
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{tree} gives the cut with equality on the side of
+unprovability. The indexed upper theorem gives
+$p_n\le\beta_{n+1}=\rho(S_{n+2})$ \cite{upper}. If $1\le h<n$,
+then $\rho(S_h)=\beta_{h-1}<\beta_{n-1}\le p_n$. The pinned
+source gives a Lean proof of the upper for $n\ge1$ and of the lower
+for $n=2$. Its lower bound for $n\ge3$ is a paper argument
+\cite{paper}. Its arithmetic presentations allow comparisons which
+define recursive relations in the standard model. The equivalence
+of the supremum with the primitive recursive convention is explained
+in \cite[Objects and sources]{paper}, using true arithmetic
+totality and agreement axioms and Kreisel invariance.
+\end{proof}
+
+The one- and two-row identifications
+$\beta_0=\omega$, $\beta_1=\varepsilon_0=p_0$ and
+$\beta_2=p_1$, together with $p_0<p_1<p_2$, give
+\[
+                    H^+(0)=2,\qquad H^+(1)=3,\qquad H^+(2)=4.
+\]
+For the last equality, $S_3$ has rank $p_1<p_2$ whereas $S_4$
+has rank at least $p_2$. Thus the strict cutoff determines the
+first unprovable seed for $P_2^+$ even while the question
+$p_2=\beta_3$ remains. Hunter records the first two positive-row
+calibrations in her introduction and attributes the two-row result
+to the pair sequence analysis \cite{hunter}. This use of the
+two-row identification is separate from the indexed Lean upper.
+For strictness, $\mathsf{ATR}_0$ proves well-ordering at
+$\varepsilon_0$ and is contained in $P_1$. For $n\ge1$,
+Simpson's coded $\beta$-model theorem gives $P_{n+1}$ a
+$\beta$-model of $\Delta^1_{n+1}\text{-}\mathsf{CA}_0$ and hence
+of $P_n$ \cite[Corollary VII.7.9]{simpson}.
+The satisfaction relation of this coded model exists in
+$P_{n+1}$, which can take the $\omega$-jump relative to its code.
+It verifies all $P_n$ derivations of well-foundedness; $\beta$-correctness
+transfers the conclusions. Form a single recursive order, the
+natural-number sum of the orders in proof-certified primitive
+recursive presentations of $P_n$-provable well-orders. Equivalently,
+use Kleene--Brouwer orders of a uniform family of proof-certified
+computation trees representing those descents; invalid proof codes
+give singleton blocks. Certificates for halting computations make
+the uniform presentation recursive. The model proves the
+well-foundedness of each certified block, so $P_{n+1}$ proves the
+sum and its one-point extension well-founded. The sum dominates
+each $P_n$-provable type. This gives $p_n<p_{n+1}$.
+
+\section*{What proves termination above the cutoff?}
+For the fixed native seed $S_{n+2}$, $n\ge1$, the results give
+\[
+ P_n^+\nvdash\WF(C_{n+2}),\qquad
+ P_{n+3}^+\vdash\WF(C_{n+2}).
+\]
+For the second assertion use
+$\rho(S_{n+2})=\beta_{n+1}\le p_{n+2}<p_{n+3}$ and
+Theorem~\ref{tree}. The paper lower-bound argument gives a
+stronger assertion for this fixed seed. For each standard $h\ge3$
+and fixed $t$ it proves termination of histories from the diagonal
+$D_h(t)=S_{h+1}[t]$ inside $P_{h+1}$. Take $h=n+2$ and $t=1$,
+so that $D_h(1)=S_h$. This yields the bare
+$P_{n+3}\vdash\WF(C_{n+2})$ on the stated paper argument
+\cite[Sections 1--2]{paper}. Independently of that indexed lower
+argument, the fixed-height results and exhaustion of $Z_2$ by its
+finite fragments give a bare proof in some finite fragment. Here
+one needs a $Z_2$ proof about the actual play tree: the simulation
+by the fixed-height tree of parent forests supplies it
+\cite{forests}. Finite support then captures this proof in a
+fragment \cite{hierarchy}.
+
+\begin{corollary}[Adjacent fragments distinguished by a plain seed]
+\label{frequency}
+Infinitely many indices $j$ admit a plain native seed for which
+$P_j^+$ fails to prove termination and $P_{j+1}^+$ proves it.
+The same assertion holds for bare fragments. With the paper
+lower bound, every three consecutive indices $n,n+1,n+2$,
+$n\ge1$, contain such an index for the augmented theories.
+The seed can be chosen in advance as $S_{n+2}$. With the paper's
+fixed-diagonal derivations, every such triple also contains an
+index for the bare theories with this same seed.
+\end{corollary}
+\begin{proof}
+For fixed $n$ choose $S_{n+2}$. The upper bound gives failure
+already in $P_n^+$. A fixed-height termination proof enters some
+finite bare fragment. For each of the two increasing sequences of
+theories, take the least $k>n$ which proves the fixed sentence.
+Then $j=k-1$ works. Since this works above every $n$, the indices
+are unbounded. For the augmented sequence, cofinality of the
+fragment ordinals above each fixed row likewise suffices for this
+first conclusion \cite{hierarchy}.
+
+For the frequency assertion the three inequalities are
+\[
+           p_n\le\beta_{n+1}\le p_{n+2}<p_{n+3}.
+\]
+By strict increase there is a unique $j\in\{n,n+1,n+2\}$ such that
+$p_j\le\beta_{n+1}<p_{j+1}$. Theorem~\ref{tree} gives the required
+augmented separation at $j$. For the bare sequence, the fixed
+diagonal proof above bounds its least $k$ by $n+3$. These two
+least indices can differ. In either sequence the separated
+adjacent pairs have lower asymptotic density at least $1/3$, by
+partitioning the positive indices into disjoint triples.
+\end{proof}
+
+For $P_{n+1}^+$ at the same native seed, Theorem~\ref{tree} gives
+the exact condition $\beta_{n+1}<p_{n+1}$. The indexed bounds do
+not supply this comparison in general. By contrast, the game
+which also requires successive digit colors to decrease in a
+primitive recursive order of type $p_n$ has rank
+$\min(\rho(S_h),p_n)$. Once $h\ge n+2$ this rank equals $p_n$.
+The stronger fragment proves termination of that \emph{constrained}
+game when it proves its color order well-founded. The ordinal
+cutoff for the unconstrained seed concerns a different tree.
+Neither cutoff supplies a uniform weak-arithmetic proof of a
+descent label for arbitrary input derivations.
+
+\begin{thebibliography}{9}
+\bibitem{walsh} J.~Walsh, \emph{Characterizations of ordinal analysis},
+\href{https://arxiv.org/pdf/2209.09765}{Proposition 2.1 and Lemmas 2.3 and 3.2}.
+\bibitem{row} hzy, \emph{Finite-row bounds}, revision aecb272,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/RowLimit.lean#L72}{\texttt{rowLimit\_eq\_seedRank} and \texttt{rowLimit\_strictMono}}.
+\bibitem{upper} hzy, same revision,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/FiniteRowUpper.lean#L31}{\texttt{pto\_le\_next\_row}}.
+\bibitem{paper} hzy, same revision,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/PROOF.md}{paper argument and conventions}.
+\bibitem{hierarchy} hzy, same revision,
+\href{https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/aecb272b73c55d3f4c2ea2b187fbbaa1ff55c1f0/bms-bounds/Hierarchy.lean#L360}{finite support and finite-fragment capture of fixed presentations}.
+\bibitem{forests} \emph{Parent forests for Bashicu expansion},
+companion manuscript, theorem on the order of the forest history
+trees and its fixed-height well-foundedness proof.
+\bibitem{hunter} R.~Hunter, \emph{Well-Orderedness of the Bashicu
+Matrix System}, \href{https://arxiv.org/html/2307.04606v3#S1}{Section 1}.
+\bibitem{simpson} S.~G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, 2nd ed.,
+\href{https://doi.org/10.1017/CBO9780511581007.008}{Chapter VII}.
+\end{thebibliography}
+\end{document}

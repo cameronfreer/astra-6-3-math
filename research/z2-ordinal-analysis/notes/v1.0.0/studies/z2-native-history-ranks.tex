@@ -1,0 +1,593 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\KB}{\mathrm{KB}}
+\newcommand{\BM}{\mathrm{BM4}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\step}{\longrightarrow}
+\newcommand{\many}{\longrightarrow^{*}}
+\newcommand{\strict}{\longrightarrow^{+}}
+\DeclareMathOperator{\otp}{otp}
+\title{Compiling ordered descent histories into single Bashicu matrices}
+\author{}\date{Research note, December 2026}
+\begin{document}
+\begin{abstract}
+We embed the Kleene--Brouwer order of the native expansion histories
+from each Bashicu seed into the generated matrix order. Both the
+map and the finite path witnessing each strict comparison are
+primitive recursive, uniformly in the height. The proof turns a
+move to a matrix $C$ into a path to $C$ with an extra zero column.
+It then writes the branching digits as multiplicities of shifted
+blocks. We also turn the bounded-history theorem for full
+second-order arithmetic into a causal rank assignment. For each
+fixed proof of a bounded minimum principle there are finite
+constants with which extending a source descent takes one prescribed
+changed native expansion. For a bounded linear order this gives a
+primitive recursive pointwise embedding, with primitive recursive
+path witnesses, into one fixed seed segment. A single segment serves
+all proofs from a fixed projective comprehension fragment.
+The same path operation gives a primitive recursive normal-form
+translation in both directions on the full interval below the
+next epsilon number above any seed of height at least two.
+\end{abstract}
+\maketitle
+
+\section{Native histories}
+Use Goucher's generated BM4 system and its normalized expansion
+$B[v]$ \cite{bm}. Arrays are words of columns, padded with common
+trailing zero rows during a calculation. Write $0$ for a zero
+column, $BC$ for concatenation and $s_h=(0^h,1^h)$ for the
+two-column seed. Below a seed the strict comparison is nonempty
+finite reachability in the direction of expansion. The proof
+that this relation is a strict well-order is an external input
+when we assert order embedding. The paths constructed here can
+be checked without that input.
+
+Let $S_h$ be the tree of strings $v_0,\ldots,v_{t-1}$ of indices
+of changed expansions from $s_h$, including the empty string.
+In $\KB(S_h)$ proper extensions precede their prefixes; at a
+first disagreement compare the indices as natural numbers.
+Distinct indices remain distinct even at a terminal column where
+their expansions agree.
+
+\begin{theorem}\label{native}
+There is a primitive recursive map
+\[
+         \sum_{h<\omega}\KB(S_h)\ \longrightarrow\ \BM
+\]
+preserving and reflecting strict comparison. For an input in
+summand $h$ it produces a matrix strictly between $s_{h+2}$ and
+$s_{h+3}$. Both its generating path and a nonempty native path
+from the image of the greater to the image of the smaller of any
+two distinct inputs are primitive recursive in the inputs.
+The two orders have equal order type.
+\end{theorem}
+
+Remembering only the last matrix of a history loses information even
+for a single move at a zero column. The proof keeps the whole history
+in one matrix and supplies paths between different branches.
+
+\section{Successors of prescribed children}
+Every generated matrix is empty or begins with a zero column and
+has all columns of first entry zero entirely zero \cite[Section 1]{epsilon}.
+For such matrices a nonempty terminal word with no pivot ends in
+a zero column. At a pivot let $r$ be the pivot row, $p$ its parent
+column, and $t$ the last column. The expansion retains the earlier
+prefix and concatenates $v+1$ copies of $[p,t)$. The first copy
+is the original interval. In the first column of the second copy
+the entries below row $r$ equal those of $t$, the entry in row
+$r$ is strictly smaller and the entries from that row upwards are
+those of $p$. This is the reference copy rule at local column
+zero, where the increment guard always holds below the pivot.
+Index zero deletes exactly one column, with subsequent normalization.
+
+\begin{lemma}\label{zero}
+From a changed step $B\step C=B[v]$ one can construct a native path
+$B\many C0$ by primitive recursion. Consequently any nonempty given
+path $B\strict C$ gives such a path by changing only its last step.
+\end{lemma}
+\begin{proof}
+If the last column is zero, $B=C0$ already. Otherwise take index
+$v+1$ and delete all but the first column of the extra copy. This
+leaves $Cc$. While $c$ has positive first entry, expand at index one,
+then delete columns until only one column beyond $C$ remains.
+The copy rule just stated preserves $C$ and strictly decreases
+$c$ lexicographically with row zero first. At any row the new value
+is either the old value or an entry of $C$ at that row. For padded
+height $H$ and largest initial entry $m$ of $Cc$, at most
+$(m+1)^H$ passes suffice. A remaining positive first entry would
+have a parent since $C$ begins at zero. At termination the last
+column is zero by the preserved zero-column property. The
+truncations use actual index-zero moves. The bound, the preliminary
+width and every individual expansion are primitive recursive.
+\end{proof}
+
+For rooted $A$ (only its first column starts with zero) put
+$D_A(B)=A(\up B)$, where $\up$ adds one to the first entry
+of every column. We need the following literal path identities from
+\cite[Section 2]{epsilon}. A move in $B$ lifts under $D_A$ with
+the same index if the last first entry is positive, and with index
+zero if the last column is zero. Moreover
+\[
+             D_A(B0)[q]=D_A(B)^{q+1}.
+\]
+Indeed a positive last column has its internal row-zero parent;
+the old zero roots have second entry zero, so higher parent searches
+remain internal. At a shifted zero column the pivot is in row
+zero with parent the first column of $A$. Superscripts on words
+mean repeated concatenation. A path on a nonempty suffix beginning
+at zero also lifts with a fixed prefix: all its row-zero parents
+stay in that suffix, hence so do all higher parents. One can delete
+the entire suffix by zeros.
+
+\section{The matrix and its comparison paths}
+Set $H=h+2$, $A=s_H$, and let $B_0=s_h$, $B_{j+1}=B_j[v_j]$.
+The matrix assigned to $u=(v_0,\ldots,v_{t-1})$ is
+\[
+     N_h(u)=
+       D_A(B_0)^{2v_0+2}\cdots
+       D_A(B_{t-1})^{2v_{t-1}+2}\, D_A(B_t0).                 \tag{1}
+\]
+The last factor, including on the empty path, has an explicit
+zero in its exponent word. All factors begin at zero.
+
+For an extension $uv$, fire the last factor at index $2v+2$.
+Keep the first $2v+2$ copies of $D_A(B_t)$ untouched. In the
+last copy lift the path $B_t\many B_t[v]0$ of Lemma~\ref{zero}.
+This gives exactly $N_h(uv)$. The first move changes the matrix,
+so the comparison is strict even if the lifted path is empty.
+
+Suppose two histories differ first after $u$, with digits $v<w$.
+In the image of the greater history erase columns by index zero
+until, beyond the common prefix factors, exactly $2v+3$ copies of
+$D_A(B_{|u|})$ remain. There were at least $2w+2$ such copies,
+so an actual deletion occurs. Keep all but the last and lift
+Lemma~\ref{zero} for digit $v$ inside the last copy. The result
+is $N_h(uv)$. Append the extension paths for any remaining digits
+of the smaller history. This argument includes equal endpoints
+at the first pair of differing digits.
+
+For generation first reach $D_A(A)$ from $s_{H+1}$. We recall
+the finite construction from \cite[Section 3]{epsilon}. At index
+two start with $s_H\,2^H$. Reduce the last column
+$2^a1^b0^c$ to $110\cdots0$. When $b=0$ apply index one at
+the middle parent to change one leading two to a one and fill
+the tail with ones. When $b>0$ apply index one at the zero parent
+and delete the second column of the new copy. This changes the
+last one to zero. Stop the first time the required column appears.
+There are at most $(H+1)^2+H+1$ iterations by decreasing $a$
+and, for fixed $a$, decreasing $b$. At the required column one
+more index-one expansion gives $A(\up A)$: the full preceding
+block is copied with every first entry raised once.
+There is a path of two index-one moves from $s_H$ to $s_h$.
+Use Lemma~\ref{zero} on its last step and lift under $D_A$.
+This gives $N_h(\varnothing)$. Generation follows for every $u$.
+Conversely every $N_h(u)$ properly extends $s_H$ as a word and
+reaches it by zero deletions. These paths and the paths between
+consecutive seeds settle cross-summand comparisons.
+
+The algorithms use bounded scans and primitive recursion on the
+given finite histories. Each insertion uses its own source matrix
+and digit, and each zero-deletion count is the difference of
+two explicit widths. One may concatenate the separately computed
+path lists by ordinary primitive recursion. Strictness and
+reflection now follow from the displayed paths and asymmetry of
+the generated order. For order-type equality in Theorem~\ref{native},
+the rank of the expansion tree at a generated matrix equals its
+position, since the strict relation is the transitive closure of
+the moves. Its rank is at most its Kleene--Brouwer type by
+induction on nodes. The cofinality of the seeds gives the reverse
+ordinal bound. This proof of equality between the two matrix orders
+uses no identification of either one with a theory.
+
+There is also a recursive embedding in the opposite direction on
+the promised domain of generated matrices. Compare two such matrices
+by equality and simultaneous search for paths in the two directions.
+Trichotomy ensures that the comparison terminates. For a target
+choose the least seed greater than or equal to it. From that seed,
+when strictly above the target take the least digit whose changed
+child is greater than or equal to the target. Such a child occurs
+on a path to the target. Continued search must end at the target
+by well-foundedness. For two targets at a common node the digits
+eligible for the larger form a subset of those eligible for the
+smaller. Consequently the first distinct digits increase with the
+target, or the path to the larger is a proper prefix. The least
+seed indices handle comparisons across summands. Termination of
+this reverse algorithm uses the external native well-order theorem.
+
+\section{A normal form for a whole native interval}
+Fix $A=s_h$, $h\ge2$, of position $\alpha$. Put $t=(1,1,0,\ldots)$,
+$X_0=A$ and $X_{j+1}=D_A(X_j)$. The companion epsilon calculation
+\cite[Sections 2--3]{epsilon} gives $\rho(D_A(B))=\alpha\omega^{\rho(B)}$
+for generated $B$, with $\rho$ denoting expansion-tree rank even
+on raw words. Concatenation adds ranks when the suffix begins at
+zero and satisfies the zero-column property. All $X_j$ are generated:
+$(At)[j]=X_j$ with the convention $X_0=A$. The position of $At$
+is the least epsilon number $\epsilon^+(\alpha)$ strictly above
+$\alpha$, and the positions of the $X_j$ increase to it.
+
+\begin{theorem}\label{normal}
+The entire strict segment below $At$ is isomorphic to the following
+relative Cantor term system. A term consists of a finite nonincreasing
+list of earlier-built exponent terms and a tail, which is a generated
+matrix strictly below $A$. The empty list is allowed. Compare exponent
+lists lexicographically, with a proper prefix smaller; at identical
+lists compare tails in the given segment below $A$. Write $M_i$ for
+the matrix of an exponent term. The translation of a list with tail
+$C$ is literally
+\[
+                   D_A(M_1)\cdots D_A(M_m)\,C.                 \tag{2}
+\]
+Both directions are primitive recursive on the finite words, uniformly
+in $h$ on the stated domains. Comparison and formation on the term
+side use only the order of the leaves below the seed.
+\end{theorem}
+\begin{proof}
+More precisely, one layer of (2) gives all matrices below $D_A(X_j)$
+when each $M_i<X_j$. First prove generation. With no factors one
+can delete to $A$ and then reach $C$. Otherwise group equal exponents.
+If the next group requests $k>0$ copies with exponent $M$, the current
+last factor is $D_A(B)$ with a known nonempty path $B\strict M$.
+Use Lemma~\ref{zero} and lift to $D_A(M0)$. Fire there at index
+$k$ to retain $k$ copies and one working copy for a subsequent
+smaller group or a nonempty tail. For a last group with empty tail
+fire at $k-1$ and stop. A residual working copy reduces to $A$ by
+deleting its shifted suffix; from $A$ follow the path to $C$.
+All operations on the working suffix lift past previously completed
+copies. Start with $B=X_j$. The comparison paths among the exponent
+matrices and parameters suffice for this certificate construction.
+
+The position of (2) is
+\[
+       \alpha\left(\omega^{\rho(M_1)}+\cdots+
+                           \omega^{\rho(M_m)}\right)+\rho(C).
+\]
+Given any $\xi<\alpha\omega^{\rho(X_j)}$, ordinal division gives a
+unique $\xi=\alpha\eta+\delta$ with $\delta<\alpha$ and
+$\eta<\omega^{\rho(X_j)}$. Expand $\eta$ in ordinary Cantor
+normal form, repeating summands according to their coefficients.
+Its exponents are strictly below $\rho(X_j)$; choose the generated
+matrices at those positions and at $\delta$. The construction above
+produces a generated matrix of rank $\xi$. In a well-order there
+is just one element at that position. This proves surjectivity
+onto the literal strict segment and the asserted comparison.
+
+There is no search for an ordinal or a generation witness in the
+inverse. While the remaining word begins with the literal prefix
+$A$, peel one factor through the end of its rooted component
+(stop before the next column whose first entry is zero, or at the
+end). After removing $A$ from that factor, subtract one from each
+remaining first entry. This recovers $M_i$, also when it is empty.
+The tail $C<A$ cannot begin with $A$, since a word with that prefix
+can delete to $A$. Each $D_A(M_i)$ has exactly one column of first
+entry zero. These facts prove the parser inverse on the one-layer
+range. Recursively parse each recovered $M_i$, which is strictly
+shorter than the original word. Padded rows are normalized before
+comparison. Length-bounded recursion on slices of the input is
+primitive recursive, as is the forward finite-tree assembly: the
+number of output columns is bounded by the total leaf widths plus
+$|A|$ per exponent occurrence, and entries grow by at most the
+nesting depth above their initial maxima. Induct on $j$ for the
+depth-bounded assertion and take the union of these intervals.
+The inverse needs the promise that its input is generated below
+$At$; it supplies no global recognition test for arbitrary arrays.
+\end{proof}
+For $A=s_3$, the pair-sequence calibration in
+\cite[Section 4 and references]{epsilon} identifies $\alpha$ with
+$|\Pi^1_1\text{-}\mathsf{CA}_0|$. Thus every matrix from this
+fragment up to the next epsilon cut has an explicit normal form
+over matrices in the known two-row segment. This calculation does
+not use the identification of the whole BM4 order with the ordinal
+of $\Z$.
+
+\section{A causal reduction for minimum proofs}
+For a bounded numerical formula $R(y,x)$ suppose given a full
+second-order arithmetic Hilbert proof of its set minimum principle.
+The following verified input of \cite[Theorem on finite histories]{bounded}
+is important in its stated quantifier order. The Lean declaration
+is \texttt{BM4NativeHistories.guardedSeedHistories}. There exist
+$h,u_0$ and a polynomial $b$ such that for every increasing
+$z:\mathbb N\to\mathbb N$ and every chain $x_0,\ldots,x_t$
+with $x_j\le z(j)$ for $j<t$, there is a changed $t$-move native
+history at $s_h$ with digit $j$ bounded by $p_z(j)$. The offset
+in that theorem is here set to zero. Writing $P(u)=u+b(u)$, the
+bound has the form
+\[
+ u_{j+1}=\max(u_j,\mathrm{nextBound}(P,u_j,z(j))),\qquad
+ p_z(j)=\max(u_0,2(u_j+P(u_j))+6).
+\]
+The numerical operation \texttt{nextBound} is the fixed primitive
+recursive width and fuel bound of that source. Only its displayed
+arguments are used. The sequence $p_z$ is nondecreasing. In
+particular the digit bound at time $j$ does not read future
+values of $z$.
+
+\begin{lemma}\label{greedy}
+Let $p$ be nondecreasing, and let $g(j)\ge\max(2,p(j))$.
+If a matrix admits $t$ changed steps with digit $j$ bounded by
+$p(j)$, its prescribed first $t$ steps using $g(0),\ldots,g(t-1)$
+are all changed. No monotonicity of $g$ is required.
+\end{lemma}
+\begin{proof}
+Keep the competing matrix as a normalized prefix of the scheduled
+one, with its clock at $r$ and the scheduled clock at $s\ge r$.
+If the prefix is proper, take one scheduled step and leave the
+competitor still. The proper prefix survives because at most the
+last old column is lost. If the matrices agree, take a step in
+both: the competitor's digit is at most $p(r)\le g(s)$ and the
+smaller-index output is a prefix of the larger. While fewer than
+$t$ scheduled steps have occurred, the competitor still has a
+changed step left. The scheduled matrix is therefore nonempty.
+At index at least two a pivot increases the width, and a terminal
+step decreases it. This proves the finite assertion.
+\end{proof}
+
+\begin{theorem}\label{causal}
+For each such proof there are finite constants $h,u_0,b$ and a
+primitive recursive assignment of a native history to each finite
+$R$-chain starting at a fixed root. Adding a vertex adds exactly
+one changed expansion, and at a common prefix the new digits
+increase strictly in the numerical name of the new vertex.
+\end{theorem}
+\begin{proof}
+On a chain put $z(j)=\max_{i\le j}x_i$, completing it constantly
+after the chain if necessary. Take the digit
+\[
+                     g(j)=p_z(j)+2+x_{j+1}.
+\]
+The input theorem and Lemma~\ref{greedy} show that the prescribed
+path is legal. Every earlier digit is unchanged under extension.
+At siblings the base digit is identical, so numerical order is
+preserved. These calculations are primitive recursive on the
+finite chain for the chosen constants. Lean verifies this theorem,
+the prefix dependence and the strict sibling inequality in
+\texttt{BM4CausalRanks.lean}. It imports the companion result and
+the reference expansion. No assumption of termination of the
+greedy schedule occurs in the Lean theorem.
+\end{proof}
+
+\section{Embeddings of provable orders and fragment bounds}
+\begin{corollary}\label{embed}
+For a bounded strict linear order on natural-number names with a
+$\Z$ proof of its minimum principle, there is a primitive recursive
+order embedding into a single native seed segment. A primitive
+recursive function on a pair in the source strict relation gives
+a nonempty expansion path for the comparison of its two images.
+\end{corollary}
+\begin{proof}
+Adjoin a greatest element, using an order-preserving shift of the
+numerical names of ordinary elements (and a fresh root name).
+This bounded relation still has a minimum proof. For a target $x$
+start at the new top. Scan ordinary names in numerical order through
+$x$. Append $i$ exactly when $x\le_R i$ and $i$ is strictly below
+the last appended value. This finite decreasing chain ends at $x$.
+Here a bounded recursive carrier predicate can also be tested in
+the scan. If $x<_R y$, the scans agree until the first record in
+$[x,y)_R$. Such a record must occur before or at the numerical
+name of $x$. If the other scan has already reached $y$, its word is
+a proper prefix. Otherwise the scan for $y$ skips this record and
+its next accepted name is numerically larger. Before either scan
+stops, a candidate accepted only on the $y$ side is impossible
+while their last records coincide. This proves strict comparison
+in the Kleene--Brouwer order of chains. Theorem~\ref{causal}
+preserves that comparison, and (1) compiles it into actual
+matrix reachability. The path construction uses finite scans,
+including the comparison of the two digit strings. It neither
+searches for the rank of an element nor minimizes over possible
+matrix executions.
+\end{proof}
+
+Here is a uniformity consequence for fragments. Put $T_0=\mathsf{ACA}_0$
+and $T_n=\Pi^1_n\text{-}\mathsf{CA}_0$ with set induction and parameters
+for $n>0$.
+\begin{theorem}\label{fragment}
+For each fixed finite $n$ one tuple of constants in Theorem~\ref{causal}
+suffices for the certified descent histories of \emph{all}
+$T_n$ proofs of bounded minimum principles. All bounded linear
+orders so presented have pointwise embeddings with comparison paths
+in one common native seed segment. The same assertion with recursive
+maps holds for recursive comparisons whose decider and agreement
+with the proved relation are verified in the fragment.
+\end{theorem}
+\begin{proof}
+Use one bounded relation $U_n$ on triples $(p,x,w)$. An edge to
+$(p,y,w')$ from $(p,x,w)$ is allowed when $w'$ certifies acceptance
+by a fixed checker on $(p,y,x)$. The checker tests that $p$ is a
+$T_n$ proof of a minimum principle, parses its bounded comparison,
+and evaluates that comparison at $(y,x)$. For verified machine
+presentations also accept a header containing the proof of
+totality and agreement and check the actual accepting run. Different
+headers never interact. An accepting finite register tableau has a
+bounded verifier in the language of addition and multiplication:
+store its length and remainder-coded registers, bound all indices,
+residues and local transition witnesses by its code, and check the
+initial row, consecutive rows and final acceptance. Increasing the
+code to include intermediate products permits bounded decoding.
+All data may be packed by polynomial pairing. Only checking a
+supplied transcript is part of $U_n$.
+
+In $T_{n+1}$ take one coded $\beta$-model of $T_n$ by
+\cite[Sections VII.2 and VII.7]{simpson}. Coded satisfaction
+is available there. An infinite $U_n$-descent fixes one numerical
+header. The internal soundness induction on that proof shows that
+the model satisfies its minimum principle. For the uniformly
+coded arithmetic comparison its absence of a descending sequence
+is absolute to the $\beta$-model: use the single recursive
+acceptance relation at that header. Bounded formula evaluation
+agrees with the coded satisfaction test by arithmetic induction on
+syntax. The projected $x$'s would witness a descent, a contradiction.
+Lack of a descending sequence gives the set minimum principle by
+least numerical predecessor selection in any counterexample set.
+Thus $\Z$ has a single proof for $U_n$ with a fresh top adjoined.
+Apply Theorem~\ref{causal} once.
+
+For the pointwise embedding scan source names as in
+Corollary~\ref{embed}. Attach a verified transcript to each
+accepted source edge. To preserve the numerical order of siblings,
+use padded names: for each $i$ compute a table containing the
+transcripts (including negative outcomes) on all pairs of names
+at most $i$. New records in a scan have increasing numerical
+names. The edge checker may therefore read the relevant positive
+transcript from the table of its child. Choose strictly increasing
+numerical names for these padded vertices by including an unused
+padding field larger than the previous code, using monotone
+polynomial pairing. The first record only needs the new top
+edge. For each fixed bounded formula all the finite evaluations,
+their encodings, and the padding have primitive recursive bounds
+(induct on the fixed formula). A fixed verified recursive decider
+gives total recursive padding by finite simulation. This constructs
+the stated embeddings with the same constants. Formally use the
+version of $U_n$ allowing a table and padding in $w'$ from the
+outset; its bounded verifier and its soundness argument are identical.
+\end{proof}
+
+In particular the argument applies to the verified recursive term
+order $G_n$ at the first positive diagonal fixed point of the
+preceding fragment manuscript \cite[Sections 4--5]{veblen}.
+That order has a $T_{n+1}$ proof. Use Theorem~\ref{fragment} at
+$n+1$. Thus each of those relative Veblen intervals now has a
+recursive embedding into actual generated matrices, with recursive
+positive comparison witnesses. The proof gives a strict common
+upper seed for the whole fragment since (1) places every image
+below the fixed host $s_H(\up s_H)$, itself strictly below
+$s_{H+1}$. For the usual ordinary ordinal the verified comparison
+presentations are cofinal by the comparison-tree lemma of
+\cite[Section 3]{section}. Arbitrary arithmetic definitions of
+externally recursive orders need not supply a verified decider.
+
+This also separates the two inputs to the ordinary ordinal equality.
+For the lower bound use the embeddings just proved on the cofinal
+verified presentations, with finite accepting transcripts in the
+machine case. Each fixed $\Z$ proof lies in a finite comprehension
+fragment after prenex conversion. For the upper bound use Goucher's
+\texttt{fixedHeightCovers} in \texttt{Equality.lean}: the strict
+segment at each seed embeds in a recursive arithmetic presentation
+whose minimum principle has an object-level $\Z$ derivation.
+Cofinality of the seeds gives $\otp(\BM)\le|\Z|_{\Pi^1_1}$.
+Together these yield
+\[
+    \otp\!\left(\sum_h\KB(S_h)\right)=\otp(\BM)=|\Z|_{\Pi^1_1}.
+\]
+This deduction still uses the source compiler through the
+bounded-history theorem, fixed-height coverage, and the native
+well-order theorem. Its additional conclusion is an algorithm for
+individual comparisons in the lower direction.
+
+The constants in Theorems~\ref{causal} and \ref{fragment} are
+existential in the imported compiler theorem. After fixing them,
+the history algorithm is explicit. One can obtain a limit-computable
+choice for a uniformly given sequence of certified bounded
+relations: a proposed tuple fails precisely the finite-history
+legality test used here if some finite descending input has a
+stationary prescribed step. This failure is recursively enumerable.
+Use the halting oracle to choose the least tuple passing every
+test. Equivalently discard failed tuples in finite stages; the
+least surviving candidate eventually stabilizes. This only tests
+the desired causal conclusion, which at least one tuple satisfies;
+it need not recognize certificates for the original semantic
+compiler. For the particular uniform sum $\sum_n G_n$ this gives
+a single embedding computable in the halting oracle. Search for the
+verified $T_{n+1}$ proofs for the effective $n$th presentation,
+use the tuple for its fragment header relation, and choose the
+host height recursively in this oracle larger than the source
+height and every previous host height. The proof of (1) works for
+any host height at least $h+2$, by extra index-one seed steps.
+The disjoint intervals give comparison across all summands. Thus
+the dependence on $n$ in this translation is bounded explicitly.
+A primitive recursive selection from arbitrary proof
+codes, with correctness verified in primitive recursive arithmetic,
+remains open. The construction gives interval embeddings, not the
+least matrix at the next comprehension ordinal, and does not compute
+the action of the proof-theoretic ptyx on arbitrary joint supports.
+
+\section{The rank of each positive copy height is an epsilon number}
+There is a related consequence for the finite copy diagrams of
+\cite[Sections 1 and 4]{copy}. Write $D\step E$ for a single
+certified move at height $h$. A diagram has ordered columns and
+$h$ forward relations. A preparation at $aR_rb$ copies selected
+labels of $[a,b)$ to new labels below $a$, above designated lower
+labels. It preserves internal relations, transmits relations from
+lower labels to images, and gives $y'R_k a$ from $yR_k b$ for
+$k<r$. The output must lie below a terminal label $d<*$, where
+$*$ is the old bound. Put $r_h(D)$ for the rank of a starting
+diagram in the fixed-height well-founded game and
+$\theta_h=\sup_D(r_h(D)+1)$.
+
+\begin{theorem}
+For $h\ge1$ one has $\omega^{\theta_h}=\theta_h$.
+For $h\ge0$ one has
+$\theta_{h+1}\ge\min\{\delta>\theta_h:\omega^\delta=\delta\}$.
+\end{theorem}
+\begin{proof}
+At positive height let $Q(D)$ prefix a column $l$ with
+$lR_kx$ for every old column $x$ and every row $k$. Ordered
+concatenation $P\oplus Q$ retains internal marks only. The
+branching operation of the companion bounded-search paper
+(\texttt{branchCertificate} in \texttt{copy-search-check.mjs})
+takes $Q(D)$ to any finite ordered list of rooted successors
+$Q(E_j)$ in one certificate at the same height. We recall the
+argument since the position of the root matters.
+
+Simulate each certificate to the right of $l$, adding $l$ to each
+lower list. Maintain $lR_ky$ for each old or newly copied ordinary
+label $y$ and all rows $k$. These facts are initial on old columns
+and transmit from each template label to its image. The old bound
+$*$ has no outgoing order or row fact: it has none initially and
+no generation rule can first create one, since lower-list members
+are strictly below the pivot and new images are fresh. In particular
+a template label or the terminal bound $d<*$ is an ordinary label.
+The tuple $l$ followed by the $E_j$ labels thus carries the
+marks of $Q(E_j)$ and lies in $[l,d)$. Copy that entire tuple
+using the pivot $lR_0d$. Put all earlier output images in its
+lower list. This orders the copies from left to right and preserves
+their internal marks. The terminal bound is $l<*$, also when
+there are no copies. A fixed prefix can be kept by putting its
+protected columns into each lower list, as in \cite[Section 4]{copy}.
+
+Write $r=r_h$. We prove by induction on $r(D)$, for every prefix $P$,
+\[
+                   r(P\oplus Q(D))\ge r(P)+\omega^{r(D)} .
+\]
+A move to the empty suffix gives the base. For each $D\step E$
+take $k$ copies of $Q(E)$ after $P$. Repeated application of the
+induction hypothesis gives $r(P)+\omega^{r(E)} k$ as a lower
+bound on that successor. The supremum over $k$ and then over
+$E$ yields the claim. Arbitrarily many copies of $Q(D)$ therefore
+give $\theta_h\ge\sup_D\omega^{r(D)+1}=\omega^{\theta_h}$.
+Every ordinal is at most its base-$\omega$ exponential, giving
+equality. Finally, at height $h+1$ two fully marked columns move
+to any lifted $h$-diagram \cite[Lemma on repeated copying]{copy}.
+The rank of this one diagram is at least $\theta_h$, by lifting
+old certificates with the added row empty. Thus
+$\theta_h<\theta_{h+1}$, proving the second assertion.
+\end{proof}
+The numerical estimate concerns free-start diagram ranks. It does
+not identify the height with a projective comprehension index.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A.~P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{revision fd800ec}.
+\bibitem{epsilon} \emph{Successive epsilon numbers above the two-row
+segment of the Bashicu matrix system},
+companion file \texttt{z2-native-epsilon.tex}, Sections 1--3.
+\bibitem{bounded} \emph{Bounded native matrix histories from numerical
+totality proofs}, companion manuscript and Lean files, December 2026.
+\bibitem{copy} \emph{An adjacent-row lower bound for finite copy
+diagrams}, companion manuscript, December 2026.
+\bibitem{section} \emph{Section depth in finite tables and the ordinals
+of projective comprehension}, companion manuscript, December 2026.
+\bibitem{veblen} \emph{A relative Veblen hierarchy between comprehension
+fragments}, companion manuscript, December 2026.
+\bibitem{simpson} S.~G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, 2nd ed., Cambridge University Press, 2009.
+\href{https://sgslogic.net/t20/sosoa/chapter1.pdf}{Author's introduction.}
+\end{thebibliography}
+\end{document}

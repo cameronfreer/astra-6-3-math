@@ -1,0 +1,147 @@
+\section{Finite arrays for a partial input}\label{hrect}
+
+We now give the finite test on words. Its two named rows
+will be called $X$ and $H$. The first will describe a partial
+input, the second the graph of a numerical function. We start
+with the parameters $r,n,k$. Type $r$ determines just one
+additional requirement on the first row. The number $n$ bounds
+the number of successive row operations, and $k$ bounds the sizes
+of the tests and the number of rounds of extension. Throughout
+$n\ge r$. In this section take the arithmetic signature
+$0,S,+,\cdot$.
+
+\subsection{The columns}
+Use coordinates of two sorts, numbers and rows. Indices of both
+sorts are stored as numbers. There is no operation turning a
+number coordinate into a row coordinate. Use the following
+columns on lists of coordinates.
+\begin{enumerate}
+\item Start with tests $t=u$ and $M(Y,t)$, with $t,u$ terms in
+the number coordinates and $Y$ a row coordinate.
+\item On one or two columns on the same list one may take the
+complement of their intersection. One may also take the
+complement of its projection, deleting a final number coordinate.
+These operations together with (1) give the arithmetic columns.
+\item From an arithmetic column take $j$ successive operations
+of complemented projection, each deleting one final row
+coordinate, for $1\le j\le n$. At each operation there is
+one operand.
+\end{enumerate}
+Include all choices of input slots, with repetition and unused
+slots allowed. Thus two trees can be read on the same list.
+Use every tree of size at most $k$ with every intermediate
+list of length at most $k$. Count nodes, including terms,
+with coordinate occurrences of cost one. The tree and its list
+specify the column. In particular a permutation of the storage
+of the columns has no effect on the test.
+
+An operation in (2) or (3) is exactly an $\nt z$ of
+Section~\ref{sources}. The columns of (3) give a block of
+alternating set quantifiers starting universally, with the
+arithmetic part negated when necessary. For $r>0$ fix one such
+column expressing
+\[
+                   \Xi_r(X)=\Ad_{r-1}(X)
+\]
+in the prenex form above, with $r$ row operations. At $r=0$
+omit $X$ and this condition. Fix an arithmetic column
+$\operatorname{Fun}(H)$ asserting that $H$ is the graph of
+a total function on the numbers. For pairs use, for example,
+$\langle i,z\rangle=(i+z)(i+z+1)+2z$. Require no bits off
+the range of this coding. Let $k_r\ge 2$ contain these fixed
+trees and their lists.
+
+\subsection{The rectangles}
+For a bound $b$ choose integers
+\[
+ k+3\le R_0<R_1<\dots<R_k=b,\qquad
+                   R_{i+1}\ge4(1+R_i)^2 .
+\]
+Use a $b$ by $b$ incidence array $M$ and a bit for each column
+on every assignment below $b$. Designate rows $0,1$ for
+$X,H$ respectively. At type zero just use row $1$. Require
+the bits for $\Xi_r$ when present and $\operatorname{Fun}$ at
+these rows to be one. Impose the following conditions.
+\begin{enumerate}
+\item Numerical comparisons are actual comparisons.
+$M(Y,t)$ reads the incidence bit whenever the value of $t$
+is below $b$. A complement of an intersection obeys its Boolean
+equation.
+\item A one at a complemented projection forbids simultaneous
+ones of the operands for every last coordinate below $b$.
+A zero on a tuple below $R_i$, $i<k$, requires such simultaneous
+ones for a last coordinate below $R_{i+1}$.
+\item For every admitted column $D(x,\vec a)$ with a designated
+number slot $x$, and each assignment $\vec a$ below $R_i$,
+$i<k$, there is a row $Y<R_{i+1}$ such that
+\[
+             M(Y,x)=D(x,\vec a)\qquad\text{for every }x<b .
+\]
+\end{enumerate}
+Only the displayed directions are required. In particular
+the last layer can contain an unwitnessed zero of a complemented
+projection. The section equation in (3) must continue to hold
+even for points discovered after the row was chosen.
+
+For $L\ge b$ prescribe the first $b$ bits of the named rows
+from data of length $L$. Write $\Ftb_{r,n,k}(L)$ for the
+existence of such arrays for \emph{some} $b\le L$, with these
+prescribed bits. The data are suppressed in the notation.
+Use consistent prefixes. The test is primitive recursive at
+each type, by finite enumeration of the trees, radii and bit
+arrays. It persists when the data are extended. A table for
+larger $n$ or $k$ restricts to one for smaller parameters
+in range, by discarding columns and, if necessary, restricting
+to the smaller last radius. A one at a projection still
+forbids all visible witnesses, and each required witness and
+section still fits.
+
+\begin{lemma}[Existence]\label{hexists}
+For each fixed $r,n,k$ in range, $P_n$ proves that actual
+$X,H$ satisfying the named requirements admit a rectangle
+at some finite radius with their prescribed bits.
+\end{lemma}
+\begin{proof}
+Assign actual sets to the row indices, starting with the two
+named sets and filling other initial places with the empty set.
+For an assignment list coded by one set, read a row as its
+corresponding numerical section. Evaluate the finitely many
+columns using the ambient domains at all quantifiers.
+The bits as functions of the numerical slots and row indices
+exist by $P_n$ comprehension. For a column of (3) the row
+operations have precisely its indicated prenex complexity,
+since substituting sections for parameters is arithmetic.
+Another free number slot gives all required section sets
+simultaneously.
+
+At layer $i$ choose witnesses for zero projections. Number
+witnesses can be found by least search in the truth sets.
+For a row operation with $j$ blocks the required witness
+satisfies a $\Pi^1_{j-1}$ condition, arithmetic if $j=1$.
+We detail finite choice here since $R_i$ need not be a
+standard numeral in the internal argument. First form the
+numerical set $Q$ of assignments needing witnesses. For a
+list of length $l$ use induction on $a\le l$ for
+\begin{equation}\label{hfinitechoice}
+      \exists V\ \forall d<a\
+       \bigl(d\in Q\ \to\ C(d,V_d)\bigr),
+\end{equation}
+where $V_d$ is the $d$-th set coded in $V$ and $C$ is that
+witness condition. The universal number can be merged with
+the leading universal real of $C$ by coding the pair in one
+real, using an arithmetic format check. If $C$ is arithmetic
+there is nothing to merge. Thus \eqref{hfinitechoice} is
+$\Sigma^1_j$, with induction available by comprehension and
+set induction. At each successor append the one required
+set, or an empty column. This handles each of the fixed
+finitely many columns separately.
+
+Give the new sets fresh row indices. Increase the radius
+to contain all witness values and new indices and meet the
+square bound. Keep earlier assignments, filling unused places
+by empty sets. Old bits remain correct because their interpretation
+already used the full domains. After $k$ such extensions
+evaluate the final arrays. All section equations hold on them.
+For $n=0$ only the arithmetic construction is needed. There
+is no use of countable choice.
+\end{proof}

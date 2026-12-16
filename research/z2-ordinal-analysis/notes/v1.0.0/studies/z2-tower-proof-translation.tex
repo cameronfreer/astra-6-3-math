@@ -1,0 +1,394 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\WF}{\operatorname{WF}}
+\newcommand{\WO}{\operatorname{WO}}
+\newcommand{\TI}{\operatorname{TI}}
+\newcommand{\Prog}{\operatorname{Prog}}
+\newcommand{\om}{\Omega}
+\title{Finite towers for tree proofs relative to a well-order}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+From a proof of pathlessness in arithmetical comprehension with a
+well-order axiom we extract a primitive recursive rank on the edges
+of the given tree. Its values are nested finite lists over the given
+order with three extra points. Each cut-reduction pass adds one list
+level. Primitive recursive arithmetic verifies the comparison on
+each edge. Conversely, each such certificate proves pathlessness
+in the original theory.
+\end{abstract}
+\maketitle
+
+\section{The relative theorem}
+For a coded linear order $A$, let $\om(A)$ consist of finite weakly
+decreasing lists in $A$, compared lexicographically, a proper prefix
+being smaller. Write $[a]$ for a singleton and $\#$ for merging
+two lists in decreasing order, preserving multiplicities. If $A$
+has type $\alpha$, then $\om(A)$ has type $\omega^\alpha$. Put
+$\om^0(A)=A$ and $\om^{i+1}(A)=\om(\om^i(A))$.
+
+\begin{theorem}\label{main}
+Let $L$ be a primitive recursive strict linear order on a primitive
+recursive domain, with its order laws verified in $\PRA$. Let $D$
+be a rooted primitive recursive tree with prefix closure verified in
+$\PRA$. From an annotated proof
+\[
+                 \ACA+\WO(L)\ \vdash\ \WF(D)
+\]
+one obtains $j\ge2$, a primitive recursive rank on $D$ in
+$\om^j(2+L+1)$, and a $\PRA$ verification of formation and strict
+decrease on every immediate extension. Conversely any such certificate
+implies $\ACA+\WO(L)\vdash\WF(D)$.
+
+The construction is uniform for fixed primitive recursive families of
+trees and orders with uniform verifications as above. With the codes
+specified below, the layer count and the rank on a supplied finite
+history are jointly primitive recursive in the indices and the
+annotated proof. $\PRA$ proves the local assertion conditional on
+the input proof check.
+\end{theorem}
+
+Use a fixed finite arithmetic signature with primitive recursive
+closed-atom evaluation, including the fixed family tests with their
+indices as number arguments. Number the syntax by finite trees.
+Numerical equality admits the usual derived substitutions. A formula
+in the language with an extra unary predicate $E$ is called arithmetic
+if all of its quantifiers are numerical. A uniform result on families
+uses their given uniform tests, so it requires no universal evaluation
+of arbitrary primitive recursive definitions.
+
+\section{The finite proof and its induction axiom}
+Let $r$ code the empty sequence and $R(m,a)$ assert that $m$ is an
+immediate successor of $a$ in $D$. Abbreviate
+\[
+ J(m,a)=\neg R(m,a)\lor E(m),\quad V(a)=\forall m\,J(m,a),\quad
+ C(a)=\neg E(a)\land V(a),\quad B=\exists a\,C(a).
+\]
+From the input proof derive the one-sided sequent $B,E(r)$ in the
+two-sorted theory with free predicate $E$. Indeed, if both formulas
+fail, then $r$ is outside $E$, and from any node outside $E$ one
+can take the least immediate successor outside $E$. Arithmetical
+comprehension and number induction give a path. This argument is
+one fixed proof template in the family indices.
+
+Use $\WO(L)$ in its equivalent set-induction form
+$\forall U\,\TI_L(U)$, with the quantifiers in $\TI_L$ restricted to
+the field. Over $\ACA$ the equivalence with absence of an infinite
+descent follows by iterating the least available predecessor in a
+nonempty counterexample set. Replace the two-sorted proof by a proof
+in $\PA(E)$ with $\TI_L(\varphi)$ for arithmetic $\varphi$, with
+number parameters. Here are the details concerning the extra axiom.
+Normalize equality of sets to extensional equality. Put the universally
+closed axiom uses on the left of a two-sorted first-order sequent
+derivation and apply finitary cut elimination and atomic identity
+expansion as in \cite{fr,online}. Distinguish occurrences descended
+from axiom prefixes, copying the distinctions at structural rules.
+Read the cut-free proof from its conclusion with an environment of
+arithmetic definitions for the set names. Interpret $E$ by itself.
+An arbitrary otherwise unassigned set name receives the empty
+predicate. At a left existential comprehension rule define its fresh
+witness by the arithmetic matrix with the preceding substitutions.
+Its exposed premise assumption is now an identity
+$\forall z(\varphi(z)\leftrightarrow\varphi(z))$ and can be cut away.
+At a set-induction instance the exposed assumption is ordinary
+arithmetic induction for the interpreted predicate. For a left
+instantiation of the extra axiom by $U$, the exposed assumption is
+exactly $\TI_L(\delta_U)$, where $\delta_U$ is the current arithmetic
+definition of $U$. Discharge it by that instance of the arithmetic
+scheme. Unused marked assumptions may be dropped. Atomic identity
+on membership becomes identity for the interpreted formula; numerical
+congruence becomes the equality theorem for that formula. Regularize
+eigenvariables globally before the traversal and substitute without
+capture. Thus a later numerical eigenvariable cannot occur free in a
+definition assigned earlier outside its subtree. Keep the order of
+instantiation at mixed universal prefixes. The proof transformation
+and its numerical proof check are primitive recursive and verifiable
+in $\PRA$; finitary first-order cut elimination here has an
+iterated-exponential bound \cite[proof of Theorem 1.2]{fr}.
+
+For the infinitary embedding introduce a tagged copy of the field of
+$L$ and an extra code $t$ above it. Write $\triangleleft$ for this
+order, made false when either code lies outside that augmented field.
+For an interpreted formula $\varphi$ use
+\[
+ \Theta(x)=\forall m\,\bigl(x=\langle m\rangle_L
+            \land m\in L\ \longrightarrow\ \varphi(m)\bigr).
+\]
+This formula holds at $t$ and off the tagged field. For every
+$s\in L+\{t\}$ allow the following special initial sequent:
+\[
+ \neg\Prog_{\triangleleft}(\Theta),\quad
+             \forall x\,(x\triangleleft s\longrightarrow\Theta(x)),\qquad
+ \Prog_{\triangleleft}(\Theta)=
+ \forall x\,\bigl(\forall y\,(y\triangleleft x\to\Theta(y))\to
+                                      \Theta(x)\bigr).
+ \tag{1}
+\]
+In a finite input derivation only $s=t$ is needed. From
+$\Prog_L(\varphi)$ a fixed arithmetic argument proves
+$\Prog_{\triangleleft}(\Theta)$, by a case split on $x$. The other
+formula of (1) at $t$ gives $\forall m\in L\,\varphi(m)$.
+Thus an instance of the arithmetic induction scheme along $L$ is
+derived from (1), including all its number parameters. The cut
+bound below is taken \emph{after} these replacements. Translate to
+the finite one-sided calculus of \cite[Section 1.4]{bu}.
+
+\section{Typed proof notations}
+Put $X=2+L+1$, writing $0_X,1_X$ for its first two points and
+$\iota(s)$ for the copy of $s\in L+\{t\}$ above them. Set
+$K_0=\om(X)$, $K_{i+1}=\om(K_i)$. A finite derivation, with
+parameters specialized to numerals when its root is closed, gives
+a level-zero notation. Its label $o$ is the empty list on a basic
+axiom, $[1_X]$ on an ordinary number-induction axiom, and
+$[\iota(s)]$ on (1). On a finite logical inference or cut take
+the maximum of the premise labels incremented by $\#[0_X]$.
+Use the omega rule for a numerical universal introduction.
+The numerical substitution in its selected premise preserves labels.
+Ordinary induction unfolds at numeral $n$ to finitely many ordinary
+rules over logical identities. These have finite labels, strictly
+below $[1_X]$.
+
+At (1) choose a numerical premise $n$. If
+$n\not\triangleleft s$, the true arithmetic literal
+$\neg(n\triangleleft s)$ yields the required instance by disjunction.
+If $n\triangleleft s$, write $G=\neg\Prog_{\triangleleft}(\Theta)$.
+Use (1) at $n$ for $G,\forall y(y\triangleleft n\to\Theta(y))$.
+Combine this with the identity on $\Theta(n)$, keeping side formulas,
+to introduce
+$\forall y(y\triangleleft n\to\Theta(y))\land\neg\Theta(n)$.
+Existential introduction with witness $n$ gives $G$ and the retained
+$\Theta(n)$. Introduce $\neg(n\triangleleft s)\lor\Theta(n)$.
+These are the finite premises in \cite[Section 3.4]{bu}. The reused
+induction axiom has label $[\iota(n)]$, and the identity has finite
+label. A finite number of increments of either is below $[\iota(s)]$.
+The negative case also has finite label. This proves the local descent
+for the special axiom, without an induction on $L$.
+
+Use the finite proof constructors of \cite[Sections 2.9--3.8]{bu}
+with the following types. Inversion $I_{k,A}$ at a conjunction or
+universal formula preserves its input level and label. Reduction
+$R_C(u,v)$ for a compound disjunctive $C$ takes two notations at
+the \emph{same} level and has label $o(u)\#o(v)$ there. The elimination
+constructor $P$ takes level $i$ to $i+1$ with label $[o(h)]$.
+Allow true arithmetic initial literals and complementary $E$-literals
+at equal numerical arguments. Copy atomic cuts under $P$.
+The local sequent and degree calculations are the ones in
+\cite[Section 3]{online}; we give the premise and height checks
+since the level changes at $P$.
+
+Inversion has premises $I_{k,A}(h[n])$. When the original rule
+introduces $A$, designate premise $k$ by a repetition rule.
+Reduction propagates $R_C(u,v[n])$ when copying a rule. At an
+introduction of $C$ by $v$ with witness $k$, the new rule cuts
+on $C[k]$ with premises $R_C(u,v[0])$ and $I_{k,\neg C}u$.
+All these operations stay at the indicated level. The propagated
+premise decreases the second summand. In the other premise
+$o(u)<o(u)\#o(v)$, since the introduction has a smaller premise,
+so that $o(v)$ is nonempty. Inversion inherits the decrease at its
+input. Neither compound operation removes a witnessing initial
+literal or complementary pair.
+
+At a compound cut with premises $u,v$ orient it so that the
+disjunctive cut formula is $C$ in $v$. Then $Ph$ has a repetition
+with designated premise $R_C(Pu,Pv)$. Both operands have level
+$i+1$. Its label is $[o(u)]\#[o(v)]<[o(h)]$, since both exponents
+are smaller than $o(h)$. At every other inference, including an
+atomic cut, $Ph$ copies the inference with premises $P(h[n])$.
+Its strict label comparison is singleton monotonicity. These
+arguments use only lexicographic comparison of finite lists.
+
+Charge a cut on $A$ by $1+\ell(A)$, where literals have depth zero.
+Give finite proofs the maximum $c$ of $1$ and their cut charges.
+Inversion preserves the bound, reduction takes the maximum of its
+two input bounds and $\ell(C)$, and $P$ changes $b$ to
+$\max(1,b-1)$. The residual principal cut on $C[k]$ has charge at
+most $\ell(C)$; a copied atomic cut has charge $1$. A cut
+transformed at $P$ has $\ell(C)+1\le b$ before transformation.
+These inequalities verify preservation of the bound on all
+designated premises. Starting at $P^c d$, every reachable cut is
+atomic, every premise remains at level $c$, and the label belongs
+to $K_c$.
+
+\section{One strict comparison per input edge}
+Maintain a reduced notation $h$ and an input prefix $\sigma\in D$.
+Permit $B,C(a)$ at any prefix, $E(a)$ and $V(a)$ when $a$ codes
+a prefix of $\sigma$, and $\neg E(a)$ when $a$ is invalid or
+disagrees at an already visible coordinate. Permit $J(m,a)$ when
+$R(m,a)$ and $m$ codes a prefix of $\sigma$. Permit a numerical
+literal if its value is false. These finite tests persist on
+extension. The end sequent is permitted at the empty prefix and
+no permitted sequent is initial.
+
+For $B$ use the indicated existential premise. For $C(a)$ wait
+until $|a|$ entries are visible, then use $\neg E(a)$ on disagreement
+and $V(a)$ on agreement. Invalid codes take the negative premise
+immediately. At $V(a)$ wait for $|a|+1$ entries and take the prefix
+$m$ of that length, an immediate successor of $a$. At $J(m,a)$ either
+indicated disjunct is permitted. At a numerical atomic cut select
+the false literal. At an $E$-cut apply the same agreement test at
+length $|a|$; an invalid code makes $\neg E(a)$ permitted.
+A repetition takes its designated premise. These cases preserve
+every premise formula by the local sequent inclusions.
+
+Give the current state an absolute threshold $q(h)$ equal to the
+specified waiting length, or zero at rules requiring no wait.
+With $\ell=|\sigma|$, put $w=q(h)\mathbin{\dot-}\ell$. The
+reader label in $\om(K_c)$ is the list consisting of $w+1$ copies
+of $o(h)$. On each new input entry do exactly one of two things.
+If $\ell+1<q(h)$, keep the proof state and decrease the multiplicity.
+Otherwise move to the selected premise. Its first list entry is
+strictly smaller, irrespective of the new multiplicity. At $q(h)=0$
+the old multiplicity is one, including at the root. Empty labels in
+$K_c$ can serve as entries of nonempty lists in $\om(K_c)$.
+The absence of an initial permitted sequent suffices also when
+the current tree node has no successors. The labels therefore
+decrease at each actual edge in $\om^{c+2}(X)$.
+
+\section{Verification on codes}
+Use a level-zero alphabet of tagged numbers and code a list as a
+finite tree of its successive entries. For given depth, validate and
+compare two terms by descending through their actual subterms.
+One can tabulate comparison on all pairs of subterm occurrences
+in increasing order of their combined sizes, checking the bottom
+comparison at atoms. Bounds are primitive recursive in the supplied
+codes and the depth; variable depth requires no evaluation of an
+indexed primitive recursive function. Merging two sorted outer
+lists, taking a singleton, and repeating an entry a specified finite
+number of times are primitive recursive operations. The linear-order,
+merge-monotonicity and singleton comparisons follow by finite
+list induction from the order laws at the bottom. For example,
+strict inequality of two sorted lists is decided at the largest
+entry whose multiplicities differ, scanning the finite union of
+their entries. Adding equal multiplicities preserves that test.
+Order laws at successive list levels can be checked by the same
+bounded recursion on triples of subterms.
+
+Type-check a proof notation on its constructor tree. The designated
+premise operation recurses on that finite tree, with explicit
+finite level-zero replacements at (1) and at ordinary induction.
+The finite replacements use primitive recursion on a numeral or
+the code of an identity formula. For local verification at index
+$n$, check the constructor subterms bottom up, with the finitely
+many required premise indices: the input $n$, binary indices,
+and the rule indices read within the construction. Equivalently
+first expand the finite dependency tree of this local calculation:
+each recursive call moves to a strict constructor subterm and
+requests only finitely many explicitly computed indices. A bound
+is obtained by iterating a primitive recursive majorant for one
+round of expansions through the constructor height. Tabulation
+gives quantifier-free induction on the completed calculation,
+as in \cite[Sections 3 and 5]{bu}. All local obligations above concern
+these finite tests. They do not require an infinite derivation as
+an object of arithmetic. Finally iterate the verified reader for
+the length of the supplied path prefix. Invalid inputs may return
+fixed default codes. This proves the uniform forward assertion
+of Theorem~\ref{main}.
+
+For the converse, $\ACA$ proves $\WO(A)\to\WO(\om(A))$
+\cite[Theorem 1.1]{mm}. For each given standard certificate
+iterate this theorem $j$ times, starting with $2+L+1$.
+A path through $D$ would then give a descending sequence of
+certified labels, by recursive comprehension. The proof uses a
+finite iteration for the supplied $j$.
+
+\begin{corollary}
+If $L$ is externally a well-order of type $\lambda$, the ordinary
+$\Pi^1_1$ proof-theoretic ordinal of $\ACA+\WO(L)$ is the least
+epsilon number strictly above $\lambda$.
+\end{corollary}
+\begin{proof}
+The orders $\om^j(2+L+1)$ are provably well-ordered, separately for
+each standard $j$. Their types are cofinal in the stated epsilon
+number, by continuity of $\xi\mapsto\omega^\xi$.
+Conversely take a provably well-ordered primitive recursive order
+$P$ and form its tree of finite strictly descending sequences.
+The rank of its root is the order type of $P$: the subtree after a
+last entry $p$ has rank equal to the type of the segment below $p$.
+Theorem~\ref{main} bounds the root rank by the position of its
+assigned term in a finite tower. This proves the reverse inequality.
+The same supremum is obtained using recursive presentations whose
+total comparison the theory proves, by attaching least accepting
+computation records to the prefixes of a descending sequence.
+Externally those records are unique, and the coded tree has the same
+rank. An infinite coded path projects to a descent, as the theory
+proves by recursive comprehension.
+\end{proof}
+
+\section{A single choice of block from a matrix-theory proof}
+Let $s_h$ ($h\ge1$) be the Bashicu seed with a zero column and
+a column of $h$ ones, and let $C_h$ be its tree of legal finite
+digit histories in which each move changes the matrix. Compare
+histories by the Kleene--Brouwer order $K_h$, putting proper
+extensions first and reading natural digits at the first difference.
+We use the normalized seed presentation, omitting all-zero trailing
+rows. Its two-column expansion with digit $1$ at a seed of height
+$j\ge2$ leaves the seed of height $j-1$. Equivalently one may
+retain zero padding throughout and erase it when comparing the
+states. Consequently prefixing $H-h$ copies of digit $1$ is a
+primitive recursive embedding of $C_h$ as the subtree above the
+specified prefix of $C_H$ for $1\le h\le H$. It preserves the
+Kleene--Brouwer comparison, since the common added digits disappear
+at the first difference, and it preserves proper extension.
+The edge and comparison checks are finite inductions on the
+prefix and the subsequent history in $\PRA$.
+
+Put $M=\ACA+\{\WF(C_h):h\ge1\}$ with \emph{separate} axioms, and put
+\[
+              U_k=\om^k(2+K_{k+1}+1)\qquad(k\ge1).
+\]
+Given an annotated $M$-proof, choose $H$ to be the maximum of $1$
+and the seed indices of its listed nonlogical axiom uses. Replace
+each such use by a deduction from $\WO(K_H)$: a path through
+$C_h$ gives, by the prefix map, an infinite sequence of proper
+extensions in $C_H$ and hence a strict descent in $K_H$. The
+arithmetic checks in this deduction are uniform in $h,H$.
+The maximum is taken before finite proof translation. Apply
+Theorem~\ref{main} to the resulting proof with $L=K_H$.
+Having computed its cut bound $c$, choose $k=\max(H,c+2)$.
+The prefix embedding $K_H\to K_{k+1}$ extends to the three extra
+points by their tags. Apply it entrywise through $c+2$ list
+levels, then apply $a\mapsto[a]$ another $k-c-2$ times.
+These are order embeddings in $\PRA$, uniformly on their finite
+input codes. The order chosen to translate the input axioms thus
+does not depend on the subsequently computed cut bound.
+
+In the reverse direction $M$ proves $\WO(K_{k+1})$ for each fixed
+$k$. Indeed, an infinite descending sequence in the Kleene--Brouwer
+order of a tree yields a path by arithmetical comprehension: choose
+the successive stabilized entries, whose existence follows from
+descent of the nonstabilized next entries in the natural order.
+Thus $M$ proves $\WO(U_k)$ for each fixed $k$. We have established
+\[
+ M\vdash\WF(D)\quad\Longleftrightarrow\quad
+ \text{$D$ has a $\PRA$-verified primitive recursive edge rank
+       in some $U_k$.}
+\]
+The forward construction is jointly primitive recursive on proof
+headers and supplied histories. In the numerical sum $\sum_k U_k$
+put a header and all its continuations in the computed block.
+A new common root over all headers can be assigned a new greatest
+element of $(\sum_k U_k)+1$.
+
+\begin{thebibliography}{9}
+\bibitem{bu} W. Buchholz, \emph{Notation systems for infinitary
+derivations}, Arch. Math. Logic \textbf{30} (1991), 277--296.
+\href{https://epub.ub.uni-muenchen.de/3846/1/13.pdf}{Author's copy}.
+\bibitem{fr} H. Friedman, \emph{Conservation} (1999).
+\href{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/Conservation92499-2l5mhyx.pdf}{Manuscript}.
+\bibitem{mm} A. Marcone and A. Montalb\'an, \emph{The Veblen
+functions for computability theorists}, J. Symbolic Logic
+\textbf{76} (2011), 575--602.
+\href{https://arxiv.org/abs/0910.5442}{Preprint}.
+\bibitem{online} \emph{An online Bashicu descent for arithmetic
+comprehension}, companion manuscript,
+\texttt{z2-online-arithmetic-reflection.tex}.
+\end{thebibliography}
+\end{document}

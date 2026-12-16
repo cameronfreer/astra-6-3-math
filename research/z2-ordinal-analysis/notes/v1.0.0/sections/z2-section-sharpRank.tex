@@ -1,0 +1,212 @@
+\subsection{Using the last row twice}
+We describe the changes to Sections~\ref{cells}--\ref{invariant}.
+Use exactly $V$ colors. For reference rank $r$ use $R_{r-1}$,
+where $R_{-1}$ is the strict order of positions. In particular
+a membership token may be cited at any later position. A mark
+requires a reference to an actual gate declaration at the position
+named by its first argument, with the indicated template and
+set parameters. Thus two names assigned to the same position
+cannot designate different declarations. Access to a principal
+declaration requires the analogous reference at its own rank.
+A token at $t$ for a declaration at $m$ stores the declaration
+reference and the specialized family value, both at the rank
+of the family. References are checked where they are stored,
+as in Section~\ref{cells}.
+
+Write $\lambda=V-1$. At grade $d$ keep a reserve of
+$L_d$ increasing positions, with every forward $R_\lambda$
+edge among them and to the endpoint, where
+\[
+                     L_0=0,\qquad L_{d+1}=2L_d+2 .
+\]
+Require in addition that a rank $V$ reference available at
+this endpoint reach \emph{every} reserve position on the top
+row. Apply this condition separately to the saved environment
+of each closure with its own grade. A token or declaration
+has grade zero.
+
+\begin{lemma}[Two allocations]\label{sharpalloc}
+At grade $d+1$ either of the following operations costs a
+nonempty free play followed by truncation, leaving grade $d$.
+\begin{enumerate}
+\item Save a single record of any rank at most $V$,
+possibly with a body of grade at most $d$.
+\item Save any finite number of closures of rank less than $V$,
+each with body grade at most $d$.
+\end{enumerate}
+Old references remain available at the new positions. Each
+saved position can be used at its rank by the later ones
+and at the new endpoint.
+\end{lemma}
+\begin{proof}
+Put $s=L_d$ and list the reserve as $p_0,\ldots,p_{2s+1}$.
+For the first operation copy at $a=p_0$ on the top row with
+digit one and stop at the image of $p_{2s+1}$ in the new
+copy. All the images $p'_i=p_i+b-a$ are at or beyond the
+old endpoint $b$. Use $p'_0,\ldots,p'_{s-1}$ as reserve
+for the saved record at $p'_s$, and $p'_{s+1},\ldots,p'_{2s}$
+as reserve for the active endpoint. Internal inheritance
+gives all top edges, including the ones from $p'_s$ to the
+new active reserve. An old top reference precedes $a$ and
+reaches every $p_i$, so prefix inheritance suffices. At a
+lower physical row $j$, an old source $xR_j b$ reaches
+every $p'_i$. For $x\ge a$ use \eqref{cross} and for $x<a$
+use \eqref{tree} and prefix inheritance. At rank zero use
+$x<b\le p'_i$. Keep the old records below $b$, leaving
+unassigned new positions blank.
+
+For the second operation use the last reserve point as
+pivot and take as many new heads as there are closures
+plus one. Keep the first $s$ old reserve points for all
+these heads. Old top references reach this list as well
+as all the heads. On lower rows the heads see one another
+by \eqref{cross} and retain all old references as in
+Lemma~\ref{allocate}. A body needing less reserve uses a
+shorter list. This also gives a strict step with no new
+record.
+\end{proof}
+
+Invocation is the pivot of Lemma~\ref{invoke} with the row
+index shifted down by one. No incoming argument has top
+rank. All stored top references still reach the whole saved
+reserve, and incoming rank-zero data need only precede the
+new head. A value of the family $R(t)$ in \eqref{sharpread}
+will always be invoked with its arguments already at hand.
+
+\begin{lemma}[Immediate invocation]\label{sharpopen}
+Suppose that a declaration at $m$ of rank $r$ and a
+membership token at $t$ for that declaration are available.
+Given an instantiating tuple and all argument values of
+the specialized family, one can enter the body of the
+token's payload in two pivots with truncations. This holds
+also for $r=1$ and $r=V$.
+\end{lemma}
+\begin{proof}
+We have $mR_{r-1}b$ and $mR_{r-1}t$.
+Use Lemma~\ref{opening}'s copy map with pivot $m$ on row
+$r-1$, stopping at $\sigma(t)$. Copy the records in $[m,t)$
+with the same renaming. The extra checks on top references
+hold because all edges to the images of the reserve points
+are retained. The rank of the payload is $r$ and its
+reference at $\sigma(t)$ comes by inheritance. Its formula
+is unchanged, since free set parameters of the family
+precede $m$ or are external.
+
+Leave the instantiating tuple and its arguments in the old
+names. An argument of positive rank $j<r$ has a source
+$cR_{j-1} b$. For $c\ge m$ it reaches $\sigma(t)$ by
+\eqref{cross}, since $mR_{j-1}t$. For $c<m$ use
+\eqref{tree} and prefix inheritance. At rank zero every
+old position is already earlier than $\sigma(t)$. The
+intermediate instruction is a send of grade zero. Invoke
+the payload at once, using the preceding invocation
+calculation. In particular there was no need to pass a
+continuation of rank $r+1$ across the copy.
+\end{proof}
+
+\subsection{Execution of the translated proof}
+\begin{proof}[Proof of Theorem~\ref{sharpthm}]
+Use the proof furnished by Lemmas~\ref{sharptranslation}
+and~\ref{sharpcut}. Side conditions carry declaration
+references. For a set context give each signed formula one
+field. When two copies of the same formula are requested
+use this field twice. When two offered fields compete for
+one formula in a premise, use the first in a fixed ordering
+of the inherited and new slots. Either offered field has
+the required type and availability, and no rule tests
+equality of values supplied for duplicate formulas. Distinct
+syntactic formulas can still have distinct fields even if
+their ground instances agree. An atomic identity on a mark just sends the
+reference to its continuation. Logical rules and atomic
+cuts have the instructions of Section~\ref{instructions}
+using the first allocation of Lemma~\ref{sharpalloc} for
+one record. At a left rule process the arguments successively.
+The continuation for an argument has rank at most that
+of the negative universal. The construction works for
+a simultaneous tuple by saving and instantiating the
+entire tuple. The atomic arithmetic cases are unchanged.
+At induction use the second allocation for the reverse
+list of rank-one closures, since $1<V$. Introducing a
+declaration uses the first allocation, passing its name
+and reference to the premise.
+
+Here are the instructions for \eqref{sharpread}.
+Write $p$ for the value of the numerical term, $f$ for
+the closure to be built, and $r$ for the family rank.
+\begin{enumerate}
+\item Allocate $f:R(p)$, saving the side fields and
+the declaration reference. Allocate a token for $M(p)$
+with this reference and payload $f$. Enter the first
+premise with that token and $f$.
+\item On invocation of $f$ with a tuple $\vec z$ and values
+of the $B_i(p,\vec z)$, allocate a rank-one continuation
+for $M(p)$. It saves the reference, tuple and argument
+values. Enter the second premise with the supplied fields
+and this continuation.
+\item On receipt of a token the continuation performs
+Lemma~\ref{sharpopen} using its saved data. The received
+token can have been produced by a different read of the
+same declaration.
+\end{enumerate}
+The first two allocations in step one are separate, so
+that even a top-rank payload is available at the token.
+If $r=V$, the position of $f$ reaches the entire new
+active reserve after the first allocation. It therefore
+reaches the token and the remaining reserve after the
+second. Old top references saved in $f$ instead see the
+first part of the copied reserve assigned to $f$, which
+is the part restored when $f$ is invoked.
+The second premise needs only the right membership
+continuation and the left arguments. Its side context,
+including the retained declaration, is available from
+$f$. A token is bound to its declaration by the position
+in its membership formula.
+
+For precision let $d$ be the largest premise grade, or
+zero at a leaf. Give the above read grade $d+3$, the
+body of $f$ grade $d+1$ and the membership continuation
+grade zero. After the first allocation $d+2$ suffices
+and after the second $d+1$ suffices. A declaration rule
+or an induction costs one grade above $d$. At a logical
+left rule with $k$ arguments allow $d+k$, reducing the
+allowance by one at each argument, with the final send
+of grade zero. A right introduction, atomic cut or
+reindexing costs one grade above $d$. Use grade zero for
+an immediate send. If a leaf needs an arithmetic test
+before the send one extra grade suffices. These choices
+bound every new body and every new active instruction.
+No recursion through a future token invocation occurs
+in the grade calculation.
+
+Let $d_0$ be the grade of the translated conclusion. Begin
+at $K_w^V$ with $w=1+L_{d_0+1}$. The entry instruction
+allocates the rank-two $H(*)$ closure of Section~\ref{instructions}
+with body grade zero, and gives the proof that closure
+and the empty prefix receipt. On each legal new letter
+advance one instruction, using the extended word for
+the external call as before. This includes the case when
+the instruction only allocates a record. All previous
+receipts remain valid. In a presentation with an explicit
+intermediate send in Lemma~\ref{sharpopen} one can instead
+count the two pivots as separate instructions.
+
+Use the bounded checks of Section~\ref{invariant} with
+the changed reference rows, the additional reserve edges,
+the template and mark tests, and the three instruction
+cases for the read. The first two cases require only
+checks on the allocated fields and the instantiating
+tuple. The third uses the scan of the copied cells,
+including the edges from each captured top reference
+to each entry of the copied reserve. Thus every check
+is on finite data already computed. The ranks and grades
+are obtained by scans of syntax and proof trees, and
+$d\mapsto L_d$ is primitive recursive. Together with
+Lemma~\ref{sharpcut} this gives the same bounded induction
+on the actual word as for Theorem~\ref{main}, uniformly
+also in $n$. Replace each free pivot by its native path
+as in Lemma~\ref{expose}. This proves the first assertion.
+For the second apply Lemma~\ref{spare} at each response,
+starting with $K_{w+2}^V$ exactly as in
+Theorem~\ref{kbembedding}. Both starts are children
+of $S_{n+2}$.
+\end{proof}

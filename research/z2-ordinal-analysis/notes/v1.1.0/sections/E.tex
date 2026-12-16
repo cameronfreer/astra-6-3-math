@@ -1,0 +1,443 @@
+\section{Copying with a finite transition table}\label{networks}
+\newcommand{\Net}{\mathcal N}
+\newcommand{\weakto}{\rightsquigarrow}
+\newcommand{\payto}{\mathrel{\rightsquigarrow_{\!+}}}
+\newcommand{\heightT}{\lambda}
+\newcommand{\NetStop}{\mathsf{Stop}}
+
+The scalar rule can be varied substantially. Suppose we are
+given just a finite diagram of allowed changes of letters.
+Some changes carry a mark. At a crossing we require a marked
+change, but allow each of the new entries to make a different
+choice. When do all the resulting plays terminate? If they do,
+which fragment proves it, and what is the longest play at a
+given budget? All three questions have answers in terms of
+walks in the original finite diagram.
+
+\subsection{The rule}
+
+A table $D$ is a finite alphabet with two directed edge relations,
+plain and marked. Loops are allowed, as are both kinds of edge
+between the same pair. Write $a\weakto b$ if a walk, possibly
+empty, leads from $a$ to $b$, and $a\payto b$ if some such walk
+uses at least one marked edge. In particular
+$a\payto b$ implies $a\weakto b$. A blank is absence of a
+letter. It has no outgoing changes.
+
+A network $G$ on $0,\ldots,b$ assigns a letter or a blank to
+each pair $x<y$. The empty network stops. Deletion of the last
+vertex has digit zero. For a positive digit $v$, choose $a<b$
+with letter $r$ at $(a,b)$. Keep the prefix before $a$ and
+append $v+1$ successive copies of $[a,b)$. The following are
+all the conditions on the new network.
+\begin{enumerate}
+\item On deletion and on all inherited pairs in a copy move,
+a letter $s$ can be changed to any letter $z$ with
+$s\weakto z$, or erased. A blank stays blank. Inherited pairs
+are the pairs within one piece and those from the prefix into
+a copy.
+\item For $i<l$ the pair $(x_i,y_l)$ may be blank. To put
+a letter $z$ there require
+\begin{equation}\label{licenses}
+ r\payto z,\qquad G(x,b)\weakto z,\qquad
+                  y=a\ \ \text{or}\ \ G(a,y)\weakto z.
+\end{equation}
+\end{enumerate}
+Each choice is separate. For example two copies can keep
+different subsets of their inherited edges. A table can have
+many incomparable letters and cycles of plain changes. There
+is no prescribed order on the letters.
+
+Call a table safe if there is no $z$ with $z\payto z$.
+For a particular start restrict it to the letters reachable
+from at least one initial letter, including the initial letters
+themselves. Call this the active table. Safety of the active
+table will suffice.
+
+\begin{lemma}\label{table-height}
+In a safe table put
+\[
+ \heightT(a)=1+\max\{\text{number of marked edges on a walk from }a\}.
+\]
+Write $h(D)$ for the maximum of these weights, zero for the empty
+table. A weak change cannot increase weight and a marked change
+decreases it strictly. Each letter $a$ of weight $d$ belongs to
+a chain
+\[
+ a=a_d\payto a_{d-1}\payto\cdots\payto a_1,\qquad
+                       \heightT(a_j)=j.
+\]
+One has $a_j\payto a_i$ for all $1\le i<j\le d$.
+Safety, the weights and such a chain can be computed by primitive
+recursion, with these finite assertions provable in $\PRA$.
+\end{lemma}
+\begin{proof}
+A repeated vertex on a walk bounds a closed subwalk. If that
+subwalk uses a marked edge we have a witness to failure of safety.
+Otherwise remove it without changing the number of marks. In a
+safe table it therefore suffices to try simple walks. In testing
+safety itself, try each marked edge and test whether its end
+can reach its beginning by a simple walk. Concatenation proves
+the two monotonicity claims. On a maximizing walk take the
+initial vertex and the vertices just after the successive marks.
+Their weights decrease at least once per mark and the last is
+positive, giving equality throughout. The tests and loop removals
+use bounded scans of finite lists.
+\end{proof}
+
+For a safe active table define $h(G)$ to be the maximum weight
+of a letter occurring on the network, with empty maximum zero.
+This equals the height of the active table. Replacing the
+letters by their weights and blanks by zero gives a triangle
+$V(G)$. We use the same weights for all subsequent positions.
+They agree with weights computed after discarding newly
+unreachable letters, since every walk from a remaining letter
+is retained.
+
+\begin{theorem}[Classification at a starting network]\label{table-local}
+All plays from $G$ terminate if and only if its active table is
+safe. When it is safe and $d=h(G)\ge1$, the rank $r_D(G)$
+of the tree of plays satisfies
+\[
+        \alpha_{d-1}=r(S_d)\ \le\ r_D(G)\
+           \le\ r(V(G))\ <\ \alpha_d.
+\]
+At height zero the rank is the width. For each fixed standard
+network and each $n\ge1$, the theory $P_n$ proves termination
+from that network precisely when its active table is safe and
+$h(G)\le n+1$.
+\end{theorem}
+\begin{proof}
+Suppose an initial edge $(a,b)$ bears a letter $s$ with
+$s\weakto z\payto z$. Delete the suffix after $b$ and use
+digit one at $a$. In the two copies the pair of heads may
+bear $z$, since $s\payto z$ and $s\weakto z$. Erase all
+other letters and delete the suffix after the second head.
+At this edge the operation can be repeated indefinitely. In
+particular, on two vertices with the single letter $z$ the
+move is a loop. These prescriptions give a recursive path.
+
+Now assume safety on the active table. Suppose a triangle
+$X$ of the same width dominates $V(G)$ entry by entry.
+A deletion is matched by deletion. At a positive digit and
+pivot of letter $r$, make the same move on $X$ with
+$k=\heightT(r)-1$. This is allowed because the pivot entry
+is at least $\heightT(r)$. All inherited bounds persist and
+every crossing weight is at most $k$ by the first test in
+\eqref{licenses}. The other tests give exactly the remaining
+bounds in \eqref{minrule}. Thus the new triangle dominates
+the new weighted network. No letter outside the active
+table appears. This proves termination by the free rule and
+$r_D(G)\le r(X)$ by induction on $r(X)$.
+
+For a converse simulation choose any letter $a_d$ of weight
+$d$ and the chain in Lemma~\ref{table-height}. Realize a
+triangle of height at most $d$ by putting $a_j$ at each
+positive entry $j$, with blanks at zero. A free move can be
+made on its realization with exactly the same digit and result
+under this coding. Indeed a positive crossing entry is
+strictly below the pivot entry and at most each of the other
+required entries, so all the tests in \eqref{licenses} hold.
+
+For the given start choose $a_d$ on an actual edge. The last
+simulation still works if just the nonblank requirements of
+the realization are satisfied on an increasing subsequence of
+the vertices. Before a move, delete the part after the last
+distinguished vertex. For deletion remove that vertex too.
+For a copy use the image of the pivot and distinguish the
+images in each copy, in their old order. The heads of these
+copies are precisely the distinguished pivot images. Thus
+the exceptional clause $y=a$ is preserved. Inherited
+requirements can be kept, all other letters erased and the
+required crossings inserted. In particular there is no
+demand for an edge from an undistinguished vertex. Every
+answer takes at least one step. Starting with $S_d$ at
+the chosen edge gives $r(S_d)\le r_D(G)$ by induction,
+as in Lemma~\ref{fits}. The remaining rank bound is
+\eqref{cuts}. If $d=0$ only deletions are possible.
+
+Each of these simulations is primitive recursive on finite
+plays with the local checks provable in $\PRA$. An infinite
+path therefore transfers in $\A$ by concatenating nonempty
+answers. In the safe case apply Theorem~\ref{levels} to
+$V(G)$ for the positive direction and to $S_d$ for the
+negative direction. In the unsafe case the explicit path
+refutes the termination sentence already in $\A$. Here, as
+in Theorem~\ref{levels}, the unprovability statements are in
+the external metatheory.
+\end{proof}
+
+\subsection{An exact bound at every budget}
+
+Let $\NetStop(D,m,x,t)$ mean that every play from a
+network of width at most $m$ over $D$ with the digit at
+step $j$ at most $x+j$ is empty by time $t$. Equivalently,
+there is no legal play of length $t$ ending nonempty.
+The empty position is absorbing in a simulation. This is a
+primitive recursive test even with the table as input. At each
+step the next width is at most the old width times $x+j+1$.
+Generate all tables of entries up to the successive bounds,
+including the blank choice, and check the finite plays. Zero
+steps test the initial width.
+
+\begin{theorem}[Exact clock]\label{table-clock}
+For a safe table $D$ of height $h$ one has, uniformly in
+$\PRA$ under these finite hypotheses,
+\[
+                \NetStop(D,m,x,t)\ \longleftrightarrow\
+                                      E_{h,m}(x,t).
+\]
+The maximum length, counting the final deletion, is
+$T_{h,m}(x)$. For a fixed $m$ the maximum rank among starts
+of width at most $m$ is $r(K_m^h)$. Both maxima are attained
+on one network. The same answers hold when taking the maxima
+over \emph{all} safe tables on $h$ letters.
+\end{theorem}
+\begin{proof}
+In the upper simulation of Theorem~\ref{table-local} start
+with the complete triangle of the given width and height
+bound $h$. It fits in $K_m^h$. Follow the finite comparison
+of Lemma~\ref{maximum}. If a play of length $t$ ends nonempty,
+it can still take a deletion, so the comparison contradicts
+$E_{h,m}(x,t)$. No existence of a stopping time enters this
+argument.
+
+For $h>0$ use a longest chain and put its top letter at all
+pairs on $m$ vertices. This realizes $K_m^h$. Every free
+play from it lifts by the chain construction, including the
+greedy play up to any prescribed time. A forced deletion is
+read as digit zero. This proves the finite converse and the
+two equalities of maxima. For $h=0$ use the blank network,
+including the cases $m=0,1$. A safe table on $h$ letters
+has height at most $h$. The line on those letters with
+marked edges from each letter to its immediate predecessor
+attains this bound.
+\end{proof}
+
+There is also a retraction on the plays themselves. Map every
+letter of a safe table to its weight on the line of length
+$h$, keeping the blanks. On a longest chain use the reverse
+map $j\mapsto a_j$. Both preserve weak and marked changes,
+hence all the steps of the network rule with their digits.
+Their composite on the line is the identity. In particular
+there can be arbitrarily many plain loops without a change
+in either maximum, provided the height is unchanged.
+
+\begin{example}\label{table-example}
+Take plain edges both ways between $p$ and $q$ and a marked
+edge from $q$ to $r$, with no other edges. The weights are
+$2,2,1$. From two vertices and budget one the maximum is
+five steps. From a $p$ edge, put $r$ on the crossing at
+digit one. At digit two the three new vertices have no
+letters, so three deletions remain. Adding the plain edge
+from $r$ back to $p$ permits the two-vertex loop. Adding
+instead a new letter with a marked loop but no links to the
+old letters leaves the first calculation unchanged for all
+starts using just $p,q,r$.
+\end{example}
+
+\subsection{A linear notation on all admissible plays}
+
+A term of $\Net$ consists of a finite table, an initial network
+with safe active table, and a finite legal play from it. Allow
+unused letters. Use alphabets $1,\ldots,s$ with $s=0$ allowed.
+A start includes the table. Order starts first by active height
+and then by
+\[
+  (s+m,\ s,\ \text{plain and marked adjacency bits},\
+                    \text{entries of the initial network})
+\]
+lexicographically, where $m$ is the initial width. Read both
+adjacency arrays in row order and the network in the column order
+of Section~\ref{words}, using zero for a blank. At a fixed start
+order histories by Kleene--Brouwer comparison. The local choices
+are ordered by digit, then pivot when present, then by the
+entries of the result. A deletion has no pivot. The walks
+witnessing permissions are tests, not part of a choice. All
+ties are thereby resolved. Every fixed digit has only finitely
+many choices. For an index in the list of choices, after the
+deletions try at most the index plus one positive digits if
+any pivot is available. At every such digit the all-blank
+reply exists. Without a pivot there are only the deletions.
+This gives primitive recursive encoding, decoding and comparison.
+
+\begin{theorem}\label{network-order}
+There are height-preserving primitive recursive embeddings in
+both directions between $\Net$ and $\Ord$, with their finite
+comparison laws provable in $\PRA$. The free history order
+$\Hist$ embeds in $\Net$ preserving height and taking each
+move to one move with the same digit. Its image is primitive
+recursive. Thus
+\[
+         \otp(\Net)=\ordT,\qquad
+         \otp(\Net\text{ through height }h)=\alpha_h.
+\]
+The exact criterion of Theorem~\ref{levels} holds for the
+strict cut at any term of $\Net$ with its starting height.
+\end{theorem}
+\begin{proof}
+At height $h>0$, for each start $G$ set
+\[
+       b=2+\sum_{G'\text{ earlier at height }h}
+                                    (\wt(G')+2).
+\]
+There are finitely many such starts, found by the displayed
+bounds on $s+m$. Begin with $K_{b+\wt(G)+2}^h$, retaining
+the prefix of length $b$ as in Proposition~\ref{histtype}.
+Represent $V(G)$ between the anchor and the last vertex.
+For each choice apply the upper simulation of
+Theorem~\ref{table-local} to the current triangle of the
+same width covering the network. Use the resulting free
+step in Lemma~\ref{spare}, with the index of the entire
+network choice as reply number. The output contains the new
+covering triangle with its anchor and spare vertex. In
+particular two different replacement decisions can use the
+same covering step, since the reply numbers still separate
+them. The retained prefix orders the distinct starts and
+keeps the height. At height zero there are only blanks and
+deletions. For each start of width $m$ reserve $m+1$
+successive edgeless words, in order of starts, and use them
+in decreasing order of width along its history. The lower
+end of this interval is the sum of the lengths of preceding
+intervals. This proves the first embedding.
+
+For the other direction embed all of $\Hist$ in $\Net$.
+For a start of height $h$ take the line on $h$ letters,
+numbered by their weights, and use this same table throughout
+the play. Read zero as blank. At each step choose exactly
+the prescribed free result, permitted by the chain simulation
+of Theorem~\ref{table-local}. This map orders starts correctly,
+since at fixed $h$ the table is fixed and width precedes entries.
+At a first split the digit and pivot have the same priority in
+both comparisons. If only the thresholds differ, the columns
+before the head of the second copy are unchanged. In the
+column of that head the entries from the prefix are unchanged
+too. The very next entry, from the first head, is
+$\min(k,A(a,b))=k$. Thus the first difference reads the
+threshold in the correct order. A proper extension remains
+a proper extension. To recognize the image, check the table
+at the start and replay the ordinary deletions and copy moves,
+reading $k$ at the indicated pair of heads and checking all
+entries of the result. This works also for the empty alphabet,
+where only deletion occurs. Compose with the embedding
+$\Ord\to\Hist$ of Proposition~\ref{histtype}.
+
+The checks use the bounded scans already specified, induction
+on the length of the supplied play and the comparison laws of
+Proposition~\ref{histtype} and Lemma~\ref{spare}.
+The equalities follow. For the fixed-cut claim, embed the
+strict cut into the matrix cut at its image. At a height
+above $n+1$ the whole part through height $n+1$ of type
+$|P_n|_{\Pi^1_1}$ lies strictly below the term. Adjoining
+a greatest element to a provably well-ordered cut would
+contradict that supremum, just as in Section~\ref{t-end}.
+\end{proof}
+
+Composing the finite reduction of Theorem~\ref{main} with
+the second embedding gives labels below the image of its
+bound in $\Net$. One can also keep the actual histories:
+start at the line realization of $S_s$ and record the
+nonempty initial path and all subsequent answers of
+Section~\ref{invariant}. Use the empty history there as
+bound. Each extension adds a nonempty list. This version
+has the length estimate of Lemma~\ref{qi-length}. On the
+line realizations the two proofs using a marked history in
+Appendix~\ref{qfti} use exactly the same bounded test, and
+the first embedding supplies the reverse cut comparison.
+For fixed $h=n+1$ the starts realizing $K_m^h$ increase
+with $m$, including the change from height zero at $m=1$.
+Consequently the induction comparisons there hold for the
+network history order as well.
+
+\subsection{Cost of varying the table}
+
+Write $J$ for the following assertion, expressed with a
+universal quantifier over plays:
+\begin{quote}
+If a finite network admits an infinite play, a letter on one
+of its original edges can reach a closed walk in the table
+containing a marked edge.
+\end{quote}
+The conclusion is a finite test of the original data.
+For $s,m,x,t\in\Nat$ let $F(s,m,x,t)$ be one if
+$\NetStop(D,m,x,t)$ holds for every safe table on $s$
+letters, and zero otherwise. This bit is computed by testing
+all $2^{2s^2}$ choices of the two adjacency arrays. In
+particular neither $J$ nor $F$ requires a fixed table of
+instructions encoding a theory.
+
+\begin{theorem}\label{table-reflection}
+One has
+\[
+ \A\vdash J\ \longleftrightarrow\ \WO(\Ord)
+                    \ \longleftrightarrow\ \WO(\Net).
+\]
+The same equivalence holds for $J$ restricted to safe tables
+and starts of width two. Uniformly in $\PRA$,
+\[
+                F(s,m,x,t)=1\ \longleftrightarrow\ E_{s,m}(x,t).
+\]
+Thus for the two lines of \eqref{unitbits} one may replace
+$H(i,t)$ for $i\ge1$ by $F(i,2,1,t)$ and $F(n+1,i,0,t)$,
+respectively, in \emph{both} $K$ and $U$, with the same
+calibrations.
+
+For each fixed safe table of height $n+1$, $n\ge1$,
+unrestricted termination over all starts is equivalent over
+$\A$ to tree reflection for $P_n$. The assertion
+\[
+        \forall m\ge1\,\exists t\,\NetStop(D,m,0,t)
+\]
+is equivalent over $\PRA$ to totality reflection for $P_n$.
+Each separate width instance in both statements is provable
+in $P_n$.
+\end{theorem}
+\begin{proof}
+From an infinite play with safe active table, compute the
+infinite triangle play by the upper simulation. Transfer it
+to canonical play from a complete triangle by
+Lemmas~\ref{fits} and~\ref{expose}. This contradicts
+$\WO(\Ord)$. Conversely every infinite canonical play from
+$S_h$ lifts to an infinite network play on the safe line on
+$h$ letters, starting at width two. Apply
+Corollary~\ref{reflect}. The comparison with $\Net$ uses
+the two embeddings of Theorem~\ref{network-order}. All
+infinite transfers use arithmetical comprehension for
+concatenations of the finite computations.
+
+For $F$, the proof of Theorem~\ref{table-clock} treats
+the upper bound $s$ as a variable and has the line on $s$
+letters as a uniform witness to the converse. This proves
+the displayed equivalence, including $s=0$. For the
+certificate assertion, apply Lemma~\ref{q-reduction} to
+the fixed equation comparing the bits, using the convention
+of value one at $i=0$ on both sides. Substitution of the
+size numeral and transitivity of equality transfer
+certificates in both directions by primitive recursion.
+Thus the consistency test can use exhaustive bounded search
+over networks in place of the canonical greedy rule.
+
+Finally, for a fixed safe table use the same two simulations
+at height $n+1$ and each width $m$. Apply
+Theorem~\ref{fragreflection} and its first-move equivalences,
+using \eqref{mtrade} for budget zero. For a given width use
+Theorem~\ref{t-lower}, with the upper simulation. This
+proves all the claims.
+\end{proof}
+
+The numerical assertion about networks in this theorem asks for
+a common finite bound at a given size. We used the finite
+comparison for that bound. We did not infer it in $\PRA$ from
+an assertion quantifying over infinite paths.
+
+In particular, arbitrary finite changes of the alphabet, the
+transition relations, and the choices of letters at crossings
+cannot lift this family past $\Z$. A consistent extension of
+$\A$ proving $J$ cannot admit a reduction verified in $\PRA$
+which turns any contradiction proof into an infinite play from
+a network with safe active table. It would prove its own
+consistency by $J$ and the reduction. Here the proof checker
+of the extension is required to satisfy the elementary
+syntactic conditions in Theorem~\ref{separation-cost}.
+The same limitation follows on the ordinal side by adjoining
+a greatest term to $\Net$ once its well-ordering is provable.

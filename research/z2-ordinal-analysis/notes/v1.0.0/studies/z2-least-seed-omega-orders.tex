@@ -1,0 +1,221 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bst}{\operatorname{boost}}
+\newcommand{\pk}{\operatorname{peak}}
+\newcommand{\rank}{\operatorname{rk}}
+\title{Least Bashicu seed heights for computable copies of \(\omega\)}
+\author{}\date{}
+\begin{document}
+\begin{abstract}
+For a fixed numerical schedule of Bashicu expansions, choosing the
+least adequate positive seed has Turing degree \(\mathbf 0'\) even for
+computable orders of type \(\omega\) on all the natural numbers, supplied
+with proofs of their minimum principles. One family uses a bounded
+comparison predicate. A second family admits uniformly primitive
+recursive isomorphisms to the usual ordering. In both cases the only
+possible answers are one and two.
+\end{abstract}
+\maketitle
+
+\section{The first two seeds}
+Let \(S_h=(0^h)(1^h)\) be the two-column Bashicu seed of positive height \(h\),
+with expansion as in Hunter \cite{hunter}. A letter \(a>0\) names the vertex
+\(v(a)\) and certificate \(d(a)\) determined by
+\(a=2^{v(a)}(2d(a)+1)\). Set \(v(0)=d(0)=0\).
+Write \(P(v,u)=(v+u)^2+v+1\). A bounded arithmetic guard \(g(d,z)\)
+presents \(v\prec_g u\) by \(\exists d\,g(d,P(v,u))\).
+The first letter is free. Each later letter \(a\), following \(b\),
+must satisfy \(g(d(a),P(v(a),v(b)))\). Every finite descending chain
+starting at \(v(a)\) can thus follow the chosen first letter \(a\).
+
+We use the fixed scalar schedule in the accompanying Lean sources.
+Starting at \(b_0=0\), a word \(a_0,\ldots,a_{m-1}\) prescribes expansion
+digits \(b_{j+1}=\bst(b_j,a_j)\). A height is \emph{adequate} when
+every expansion prescribed by every legal finite word changes the matrix.
+Write \(k(a)=\bst(0,a)\). The schedule satisfies
+\[
+ k(a)=11+\pk(a),\qquad k(0)=12,\qquad
+ k(a)\ge v(a)+12,\qquad \bst(b,a)\ge 2b+2 .
+\]
+Indeed \(\pk(a)=\max_{i\le a}P(v(i),d(i))\), so it is nondecreasing
+and \(\pk(a)\ge P(v(a),d(a))\ge v(a)+1\).
+The schedule formula at zero and its lower bound at arbitrary \(b\)
+follow by substitution in \texttt{boost}. The finite maximum identity
+follows from the attainment and domination lemmas for the packed peak
+in the accompanying Lean sources \cite{native}.
+
+\begin{lemma}\label{native}
+After first letter \(a\), seed \(S_1\) pays for exactly \(k(a)+1\)
+further letters, regardless of their digits. For seed \(S_2\), any word
+of total length at most \(k(a)+3\) can be played.
+\end{lemma}
+\begin{proof}
+The first expansion of \(S_1\) consists of \(k(a)+1\) zero columns.
+Every subsequent expansion deletes one column until none remains.
+For \(S_2\) put \(k=k(a)\). The reference list
+\[
+       1,\quad k+3,\quad \underbrace{0,\ldots,0}_{k+1}
+\]
+gives \(k+3\) changed expansions by the two-row strategy with
+argument \(k+1\). Its digits are bounded by the nondecreasing sequence
+\(1,k+3,k+3,\ldots\). The actual first digit is \(k\ge12\). The second is
+at least \(2k+2\ge k+3\), and later digits increase. The scheduled
+replay theorem gives all the specified moves, including each shorter
+prefix \cite{native}.
+\end{proof}
+
+\newpage
+\section{A bounded comparison predicate}
+For a copy \((\N,\prec)\cong\omega\), let \(f(v)\) be the number of
+predecessors of \(v\). A descending chain starting at \(v\) can use
+exactly \(f(v)\) further vertices. Let \(m(v)=\min\{k(a):v(a)=v\}\).
+Monotonicity of \(\pk\) gives \(m(0)=12\) and \(m(v)=k(2^v)\) for \(v>0\).
+Lemma~\ref{native} gives
+\begin{equation}\label{crit}
+ S_1\text{ adequate}\quad\Longleftrightarrow\quad
+ (\forall v)\ f(v)\le m(v)+1.
+\end{equation}
+For \(S_2\), the inequality \(f(v)\le m(v)+2\) for every \(v\)
+is sufficient.
+
+\begin{theorem}\label{bounded}
+There is a computable sequence of bounded guards \(g_e\) defining
+linear orders on all of \(\N\) of type \(\omega\).
+Proofs in \(Z_2\) of their minimum principles are uniformly obtainable.
+Their least positive adequate seed heights equal
+\(1+\mathbf1_K(e)\), where \(K=\{e:\varphi_e(e)\downarrow\}\).
+The comparison guard may ignore its certificate argument.
+\end{theorem}
+\begin{proof}
+Choose a fixed bounded arithmetic test \(V(e,t)\) with
+\(e\in K\) iff \(\exists t\,V(e,t)\). For example, \(t\) bounds a finite
+register computation and the parameters of its G\"odel \(\beta\)-code.
+Bounded quantifiers verify the initial registers, transitions and final
+halting state. Every finite computation admits such a code \cite[\S9]{marks}.
+Define
+\[
+ M_e(x)\ \longleftrightarrow\
+ \exists t\le x\bigl[14t<x\le14t+14\ \land\
+ V(e,t)\ \land\ (\forall r<t)\neg V(e,r)\bigr].
+\]
+Place the marked elements first, in natural order, followed by the
+unmarked elements, also in natural order. Write \(C_e(v,u)\) for this
+strict comparison. Explicitly, \(C_e(v,u)\) holds if \(v\) is marked
+and \(u\) unmarked, or if they have equal marking and \(v<u\).
+Use \(g_e(d,z)\equiv\exists v,u\le z\,[z=P(v,u)\land C_e(v,u)]\).
+The polynomial \(P\) is injective (its intervals for different sums
+\(v+u\) are disjoint), and bounds both coordinates. The guard is
+therefore bounded and defines \(C_e\).
+
+One proof works with \(e\) free. Given a nonempty \(X\), take its
+least marked element if one exists, and otherwise its least element.
+Arithmetical comprehension and the natural least-number principle
+justify both choices, including in nonstandard models. Substituting the
+numeral for \(e\) produces the required proofs.
+
+If \(e\notin K\), the order is the usual one, and
+\(f(v)=v\le m(v)+1\). If \(e\in K\) with least certificate \(t\), exactly
+the fourteen elements \(14t+1,\ldots,14t+14\) move to the front.
+This finite permutation preserves order type \(\omega\) and gives
+\(f(0)=14\). From letter zero one can descend through all fourteen marked
+points, in reverse order. Height one allows just thirteen further letters.
+
+In either case \(f(v)\le v+14\). For a word starting at \(v=v(a)\)
+its total length is thus at most \(v+15\). The native reference path
+\(1,v+15,0^{v+13}\) has this length. Its digits are bounded by
+\(1,v+15,v+15,\ldots\), since \(k(a)\ge v+12\) and the second actual
+digit is at least \(2k(a)+2\). The same replay argument as in
+Lemma~\ref{native} proves adequacy of \(S_2\).
+\end{proof}
+
+\newpage
+\section{Supplying the isomorphisms}
+In the first family the unique isomorphism to \(\omega\) sends zero
+to \(14\) or \(0\) according to whether \(e\in K\). Thus that family
+has no uniformly computable sequence of such isomorphisms.
+The following change keeps the dependence on halting visible in
+\eqref{crit} even when both directions of every isomorphism are supplied.
+
+\begin{theorem}\label{iso}
+There are primitive recursive functions \(f(e,x)\) and \(j(e,x)\)
+whose sections are mutually inverse permutations of \(\N\).
+Present \(v\prec_e u\) by \(f(e,v)<f(e,u)\).
+For uniformly obtainable bounded witness guards and \(Z_2\)-proofs of
+the minimum principles, the least adequate positive height is again
+\(1+\mathbf1_K(e)\).
+\end{theorem}
+\begin{proof}
+In the absence of certificates let \(f_e\) be the identity. If \(t\)
+is the least certificate, set \(s=t+1\), \(B=m(s)+2\); then \(B>s\).
+On \([s,B]\) set \(f_e(s)=B\) and \(f_e(x)=x-1\) for \(s<x\le B\).
+Outside this interval set \(f_e(x)=x\). Its inverse sends \(B\) to
+\(s\) and \(x\) to \(x+1\) when \(s\le x<B\).
+
+Both directions are uniformly primitive recursive. To compute either
+at \(x\), search \(t<x\) for the first successful test. If the search
+fails, \(x\) is unchanged even if a later test succeeds. Otherwise
+compute \(s,B\) and apply the displayed rotation. The function
+\(m(s)=11+\pk(2^s)\) for positive \(s\) is primitive recursive from the
+explicit schedule; the formula for \(\pk(a)\) for \(a\ge9\) is
+\(\lfloor(a-1)/2\rfloor^2+1\), with a fixed table below nine.
+
+The strict comparison is uniformly decidable. A bounded witness guard
+may unpack \(z=P(v,u)\), seek within \(d\) two finite computation tables
+for \(f(e,v), f(e,u)\), and check that the first output is smaller.
+The algorithm is fixed, so its transition test is bounded as above.
+Peano arithmetic proves its totality and the uniqueness of each output
+by primitive recursion. The proof that \(j_e\) inverts \(f_e\) formalizes
+by the least-certificate case distinction in the same theory. In \(Z_2\)
+one may therefore form the image of any nonempty set under \(f_e\) and
+take its least element. These arguments with parameter \(e\) give
+uniform object-theory proofs, independently of the outcome of \(V\).
+
+Here the predecessor count of \(v\) is exactly \(f_e(v)\). Apart from
+the exceptional vertex \(s\), \(f_e(v)\le v\); at \(s\),
+\(f_e(s)=m(s)+2\). Equation~\eqref{crit} decides the height-one case
+as claimed, and the height-two bound following it applies everywhere.
+\end{proof}
+
+\begin{corollary}
+On either family, minimization has Turing degree \(\mathbf0'\).
+On the promised class of proof-bearing presentations of order type
+\(\omega\) admitting some positive adequate height, the same degree
+holds, including when indices for computable isomorphisms are supplied.
+\end{corollary}
+\begin{proof}
+Failure at a proposed height has a finite, decidably verifiable
+counterexample. The halting oracle can test heights in increasing
+order until finding the first adequate one. The respective lower
+reductions are Theorems~\ref{bounded} and~\ref{iso}.
+\end{proof}
+The Lean construction for Theorem~\ref{bounded} takes any bounded
+input matrix \(G\) and uses \(G(t,0)\) as its certificate test.
+The encoded guard and its first accepted numerical Hilbert proof pass
+the input checker. Existence of a proof follows from the minimum
+argument in every model of \(Z_2\) and completeness. For this input the
+finite-word test rejects height zero on some word. It accepts every word
+at height two, and at height one exactly when no certificate exists
+\cite{native}. The specialization of \(G\) to the
+universal machine's computation test and the rotation construction
+of Theorem~\ref{iso} are given here on paper.
+
+\begin{thebibliography}{3}
+\bibitem{native} Accompanying Lean sources. The seed bounds are
+\texttt{one\_iff} and \texttt{two\_clock} in \texttt{AddressOmegaSeedCapacity}.
+The comparison is \texttt{guard\_edge} in \texttt{AddressPromotedOmegaGuard},
+the proof is \texttt{proof} in \texttt{AddressPromotedOmegaMinimum}, and
+the height calculation is \texttt{classification} in \texttt{AddressOmegaOrderRanks}.
+See \texttt{accepted}, \texttt{orderTypeOmega} and \texttt{verdicts} in
+\texttt{AddressCertifiedOmegaSeed} for the numerical inputs.
+\bibitem{hunter} R.~Hunter, \emph{Well-Orderedness of the Bashicu Matrix System},
+\href{https://arxiv.org/abs/2307.04606}{arXiv:2307.04606v3}, 2024.
+\bibitem{marks} A.~Marks, \emph{Computability Theory}, 2024,
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf}{\S9}.
+\end{thebibliography}
+\end{document}

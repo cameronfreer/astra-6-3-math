@@ -1,0 +1,383 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.98in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Sound}{Sound}
+\newcommand{\rca}{\mathsf{RCA}_0}
+\newcommand{\aca}{\mathsf{ACA}_0}
+\newcommand{\pra}{\mathsf{PRA}}
+\newcommand{\na}{\mathcal N}
+\newcommand{\tr}{\mathrm{Tr}_{\Sigma^1_1}}
+\setlength{\emergencystretch}{2em}
+\title{Oracle reflection at a Bashicu matrix and the first impredicative cut}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Associate to a matrix a first-order theory of numerical computations
+with a free function. Over recursive comprehension, if the matrix
+can reach the two-row seed, termination of all its digit runs is
+equivalent to existential reflection for this theory at every real
+oracle. We determine exactly which generated matrices admit such
+reflection provably in the first projective comprehension fragment,
+using the two-row ordinal comparison and fixed-diagonal termination
+proofs. The first excluded matrix is the three-row seed, even after
+adjoining all true lightface analytic premises. The second fragment
+proves reflection there. For a general sound extension of arithmetic
+comprehension we calculate the cut in the presence of analytic premises.
+\end{abstract}
+\maketitle
+
+\section{A single statement for a given matrix}
+Use normalized Bashicu expansion. Every digit changes a nonempty
+matrix, and the empty matrix is stationary. Write $s_h=(0^h,1^h)$
+and $A[q]$ for the child selected by $q$. Finite replay is primitive
+recursive. The tree $C_A$ consists of the finite digit strings
+on which every step changes the matrix starting at $A$, including
+the empty string. Write $\WF(A)$ for pathlessness of $C_A$.
+
+In a first-order language let $f$ be a free unary number-valued
+function symbol. Write $\na_A[f]$ for primitive recursive arithmetic
+relative to $f$ with the separate axioms
+\[
+             \forall x\,\exists t\,\mathrm{Stop}^f_{A,d}(x,t).
+\]
+Here $d$ ranges over syntactic definitions by primitive recursion
+and composition with $f$. For fixed $d$ the test is primitive
+recursive in $f$. Replay the digits $d(x,i)$ to the first stationary
+step and check its index $t$. The language has explicit defining
+equations and quantifier-free induction. First-stopping-time symbols
+are introduced only during Skolemization. The original proof predicate
+is primitive recursive uniformly in $A$ and uses no oracle diagram.
+
+Fix a universal oracle machine. Let $H(f,a,w)$ check the finite
+halting trace $w$ for its machine and input packed into $a$. A
+query entry $(i,b)$ requires $f(i)=b$. This is a fixed primitive
+recursive test relative to $f$. Use a set $G$ coding the graph of
+a total number-valued function on the second-order side. Define
+\[
+\begin{split}
+ \Sound(A):\quad \forall G\bigl(\Fun(G)\ \longrightarrow\
+ \forall a,p\,\bigl(&\mathrm{Prf}_{\na_A[f]}
+     (p,\ulcorner\exists w\, H(f,\bar a,w)\urcorner)\\[-2pt]
+ &\longrightarrow \exists w\, H(G,a,w)\bigr)\bigr).
+\end{split}
+\]
+This is one lightface $\Pi^1_1$ sentence at each $A$. Arbitrary
+number-valued queries allow a digit to be supplied in one call.
+
+\begin{theorem}\label{equiv}
+In $\rca$, uniformly in $A$ and a supplied finite path from $A$
+to $s_2$ (possibly of length zero), the following are equivalent.
+\begin{enumerate}
+\item $\WF(A)$.
+\item For every total oracle $G$, the joint interpreter for finite
+programs with primitive recursive numerical instructions relative
+to $G$ and first-stop calls at $A$ is total on all codes and inputs.
+\item $\Sound(A)$.
+\end{enumerate}
+Over $\aca$ the equivalence holds for every $A$.
+\end{theorem}
+\begin{proof}
+The interpreter reads straight-line instructions with references to
+previous results. Numerical and digit definitions are supplied as
+syntax. At a stopping instruction the argument is already available.
+Ill-formed programs return zero. Termination always means existence
+of a finite trace.
+
+For (1) to (2), first make the ordinary interpreter for primitive
+recursive definitions relative to $G$ total on variable codes. The
+given path makes $\WF(s_2)$ follow from $\WF(A)$. Use the evaluator
+of \cite[Lemma 2.1]{height}. A task of budget $k$ has block $(0,1^k)$.
+Replacing it by $m>0$ subcalls of budget $k-1$ is digit $m-1$.
+Removing a basic call costs $k+1$ deletions. Composition schedules
+the inner calls and then the outer call with references to result
+cells. Primitive recursion on a supplied $n$ schedules the base
+and $n$ step calls, all at lower depth. An $f$ instruction is basic.
+Total functionality of $G$ supplies its unique answer. The initial
+block is reached from $s_2$ by primitive recursive preparation.
+If an evaluation never returned, concatenation of its nonempty
+digit lists would yield a path from $s_2$. The state stream exists
+by recursion relative to the total function. Each tick of the
+buffered digit replay is a fixed algorithm. This argument in $\rca$
+covers input definitions of unbounded depth. Over $\aca$ one can
+instead use arithmetic induction on depth for totality on all
+arguments. Within the recursion clause induct on the recursion
+argument with completed subcall traces. This proves the ordinary
+interpreter total without the preliminary seed.
+
+Given a call with code $d$ and argument $x$, total ordinary
+evaluation and determinism give the graph of the whole digit stream
+by $\Delta^0_1$ comprehension relative to $G$. Hypothesis (1) gives
+a stationary step. Its prefix and digit evaluations have a single
+finite trace, by $\Sigma^0_1(G)$ induction on the prefix length.
+For an entire input program the assertion that the first $i$
+instructions have a completed transcript is again $\Sigma^0_1(G)$.
+Induction gives the full transcript even when later calls use
+earlier answers. This induction in the second-order base accounts
+for the difference from the extra row in \cite[Theorem 3.2]{height}.
+
+For (2) to (3), apply formalized first-order Herbrand extraction
+to the proof with universal premises \cite[\S10.1]{ab}. The
+syntactic argument is available in elementary arithmetic with
+superexponentiation. Use the induction and stopping-axiom
+translation of \cite[Theorem 4.2]{height}, with $f$ an extra
+function symbol. Convert induction for a quantifier-free test into
+a universal bounded first-failure instance. Give each stopping
+axiom a distinct Skolem symbol. The finite propositional implication
+has ground instances of the universal premises and a disjunction
+of target instances. All tests and subterms are evaluated by one
+input program. For induction request the truth values up to the
+bound. For defining equations compare completed subcalls by bounded
+induction on pairs of recorded trees. For a stopping axiom compare
+digits before the first stationary step with its replay. At empty
+every final digit is stationary. Repeated oracle calls with equal
+arguments agree by $\Fun(G)$. Thus the premises hold. For the fixed
+test $H$, induction on its fixed definition identifies its returned
+bit with $H(G,a,w)$. The propositional implication supplies a
+witness. The syntactic transformations are uniform in $A$.
+
+For (3) to (1) take $d(x,i)=f(i)$. In $\na_A[f]$ the algorithm
+which replays $A$ using these digits until stationary provably
+halts. From the axiom witness $t$, primitive recursion relative
+to $f$ constructs its trace by simulating $t+1$ steps. Substitution
+of the numeral for $A$ in a single template constructs the proof
+primitive recursively. Apply (3) to that algorithm. A path through
+$C_A$ would supply a total graph with no stationary step.
+\end{proof}
+
+\section{The cut seen by a comprehension theory}
+For a $\Pi^1_1$-sound theory $T$ extending $\aca$ let $o(T)$
+be the supremum of the order types of its provably well-ordered
+recursive linear orders in the usual presentations. Let $\tr$
+denote all true lightface $\Sigma^1_1$ sentences.
+\begin{theorem}\label{cut}
+If $C_A$ is well-founded with root rank $\alpha$, then
+\[
+         T+\tr\vdash\Sound(A)\quad\Longleftrightarrow\quad \alpha<o(T).
+\]
+For generated matrices the comparison of position with digit-tree
+rank gives $\alpha=\rho(A)$. The statement with tree rank requires
+no calculation of the generated order.
+\end{theorem}
+\begin{proof}
+If $\alpha<o(T)$, choose a recursive order $L$ of type greater
+than $\alpha$ for which $T$ proves well-ordering. Existence of
+a map $C_A\to L$ strictly decreasing at each extension is a true
+lightface $\Sigma^1_1$ sentence. With it $\aca+\mathrm{WO}(L)$
+proves $\WF(A)$, hence $\Sound(A)$ by Theorem~\ref{equiv}.
+
+Conversely suppose $T+\sigma\vdash\Sound(A)$ for a finite
+conjunction of true analytic premises. Use the usual recursive
+tree normal form over $\aca$ to write $\sigma$ as existence of a
+path through a recursive tree $U$. Form the synchronized product
+$V$ of $U$ and $C_A$, pairing nodes of equal length coordinatewise.
+A path through $V$ supplies both $\sigma$ and a path through $C_A$.
+The assumed derivation and Theorem~\ref{equiv} therefore exclude
+this in $T$. Then $T$ proves well-ordering of the Kleene--Brouwer
+order of $V$. Here $\aca$ suffices: an infinite descending sequence
+gives a branch by successively taking the eventually fixed values
+of its coordinates on tails. Externally choose an actual path
+through $U$. Zipping its prefixes with the nodes of $C_A$ embeds
+the tree into $V$, preserving root and immediate extensions.
+The root of $V$ thus has rank at least $\alpha$. The position of
+each node in the Kleene--Brouwer order bounds its rank by induction
+on extensions. The order type is strictly greater than $\alpha$,
+which gives $\alpha<o(T)$. This proof specializes the analytic
+comparison studied in \cite{walsh}.
+\end{proof}
+
+Let $P_i=\Pi^1_i\text{-}\mathsf{CA}_0$ and
+$d_j^r=(0^r,1^r,\ldots,j^r)$, where $i^r$ denotes a constant
+column. The following corollary uses three external inputs: strict
+comparison of generated words by nonempty finite descent, the
+two-row calculation $\rk(C_{s_3})=o(P_1)$ \cite{first,pair}, and the
+fixed two-row diagonal theorems \cite{diag}. Write $A<s_3$ for
+this strict matrix comparison.
+
+The pair calculation identifies a normalized matrix digit $q$ with
+the positive pair-sequence index $q+1$ and accounts for the extra
+least empty matrix. The bijection with the Buchholz terms below
+$D_0D_\omega0$ uses the pinned pair-sequence source \cite{pss}.
+At that revision the fundamental-sequence cofinality lemma is derived
+from the Bachmann property. The source guards for the axiom reports
+of the bijection and order isomorphism expect extensionality of
+propositions, classical choice and quotient soundness. We audited
+the pinned sources. Two transitive import filenames differ only in
+case, so the local case-insensitive checkout cannot serve as an
+independent clean kernel build. The normalization comparison
+and the classical identification of the Buchholz ordinal with
+$o(P_1)$ are further mathematical inputs. The oracle equivalence
+and the positive proofs for each proper descendant do not require
+this ordinal identification.
+
+\begin{corollary}\label{gap}
+For every fixed generated $A$,
+\[
+     P_1\vdash\Sound(A)
+       \quad\Longleftrightarrow\quad A<s_3
+       \quad\Longleftrightarrow\quad P_1+\tr\vdash\Sound(A).
+\]
+At $s_3$ the principle is provable in
+$P_1+\Sigma^1_2\text{-}\mathsf{IND}$ and in $P_2$.
+\end{corollary}
+\begin{proof}
+When $A<s_3$, choose a particular finite descent from $s_3$ to
+$A$. Its first digit $j$ gives $s_3[j]=d_j^2$. For this standard
+$j$, $P_1$ proves $\WF(d_j^2)$ by the fixed-diagonal theorem.
+It checks the remaining finite path and proves $\WF(A)$, hence
+$\Sound(A)$. When $A\ge s_3$, its rank is at least $o(P_1)$
+and Theorem~\ref{cut} applies even with all the analytic premises.
+The stronger induction theory proves $\forall j\,\WF(d_j^2)$,
+hence $\WF(s_3)$. The fixed-seed argument in $P_2$ gives the
+other positive conclusion \cite{diag,first}. In particular all
+true first-order arithmetic added to $P_1$ still does not prove
+$\Sound(s_3)$.
+\end{proof}
+
+\subsection*{What can be verified about proof codes}
+The two directions at the first cut have different finitary content.
+Given a nonempty path $s_3\leadsto A$, one can produce a $P_1$ proof
+of $\Sound(A)$ by primitive recursion. Here is the proof construction.
+In \cite[section on heads and the induction scheme]{diag}, let $E(i)$
+assert existence of a correct list of classes through level $i$,
+including a base set coding the well-founded ordinary words.
+The fixed base and extension arguments give proofs in $P_1$ of
+$E(0)$ and $\forall i\,(E(i)\to E(i+1))$. The head lemma for
+any supplied correct list gives a single proof of
+$\forall i\,(E(i)\to\WF(d_i^2))$. One need not prove
+$\forall i\, E(i)$ in $P_1$. On first path digit $j$, start with
+the base proof, instantiate the extension proof on successive
+numerals and append $j$ applications of modus ponens. Apply the
+head lemma at $\bar j$, the proof for concatenation with the
+given finite suffix, and the implication in Theorem~\ref{equiv}
+over $\aca$. These last operations use only fixed proof templates,
+numeral substitution and primitive recursive finite replay.
+With the fixed derivations written in an ordinary arithmetized
+calculus, quantifier-free induction on the number of concatenations
+verifies the output proof predicate in $\pra$. This describes a
+proof-code construction; the templates have not been transcribed
+into a machine-checked calculus here.
+
+There is a precise obstruction to demanding the reverse syntactic
+certification. If $P_1$ is consistent, $\pra$ cannot prove
+that every $P_1$ proof of $\Sound(A)$ for generated $A$ entails
+$A<s_3$. Specialize at the concrete generated $A=s_3$. The finite
+comparison is irreflexive there, and ex falso sends any $P_1$ proof
+of $0=1$ to one of $\Sound(s_3)$ by a primitive recursive proof map.
+The proposed implication would therefore prove $\mathrm{Con}(P_1)$
+in $\pra$ and hence in $P_1$, contradicting the second incompleteness
+theorem. A local reduction with its termination justified by a
+separate well-foundedness principle does not imply this prohibited
+claim in $\pra$.
+
+\subsection*{Reflection for the comprehension theory's own tree proofs}
+Fix a primitive recursive family of rooted trees $(U_e)$ with
+indices for computation-certified trees and, by an additional tag,
+the trees $C_{d_j^2}$. A node of a computation-certified tree is a
+finite sequence of numbers together with accepting computation
+records for each nonempty prefix on the indicated machine. The
+edge tests are primitive recursive jointly in the index. For a
+recursive tree, a path determines the accepting records by search,
+and projecting a path of records gives an original path. This is
+the usual tree representation with explicit numerical witnesses.
+Let $R(P_1)$ assert that whenever $p$ is a $P_1$ proof of
+$\WF(U_{\bar e})$ the tree $U_e$ is pathless; here $\WF$ applied
+to a tree means its ordinary pathlessness.
+
+\begin{corollary}
+Over $\aca$, $R(P_1)$ implies $\WF(s_3)$, hence $\Sound(s_3)$.
+There is one specified true lightface $\Sigma^1_1$ premise
+$\sigma_*$ under which $\aca$ also proves the converse.
+\end{corollary}
+\begin{proof}
+The preceding proof-code construction gives, uniformly in $j$,
+a $P_1$ proof of pathlessness for the tagged tree $C_{d_j^2}$,
+using the fixed head lemma at $j$. Apply $R(P_1)$ and then use
+$s_3[j]=d_j^2$. The first implication needs no analytic premise.
+
+Form a recursive rooted tree $Q$ whose children are valid proof
+headers $(p,e)$ with $P_1$ conclusion $\WF(U_{\bar e})$ and
+beneath each such child put $U_e$, identifying its root with the
+header. Pathlessness of $Q$ is exactly $R(P_1)$ over $\rca$.
+In the standard model each attached tree has rank less than
+$o(P_1)$: take the Kleene--Brouwer order of this particular
+provably pathless tree. The tagged diagonals occur and their
+ranks plus one have supremum $\rho(s_3)=o(P_1)$. Thus $Q$ and
+$C_{s_3}$ have the same root rank.
+
+Let $\sigma_*$ say that a map from $Q$ into $C_{s_3}$ sends the
+root to the root and each edge to an edge. This is a single
+analytic sentence about two specified recursive trees. It is
+true: given a matched node of at least the source rank, each
+source child has rank strictly below the target node's rank.
+Some target child has rank at least that of the source child.
+Choose the least adequate child and recurse on finite length.
+With such a map any path in $Q$ gives a path from $s_3$, which
+proves the converse under $\sigma_*$. This construction by actual
+tree ranks establishes the existence of a real. It gives no
+recursive map on arbitrary comprehension proof histories.
+\end{proof}
+
+At the next seed, each $d_j^3$ for $j\ge1$ reaches $s_2$ by
+truncation to $s_3$ and its unit digit. The children of $s_4$
+are exactly the $d_j^3$ after padding, and $d_0^3$ is a single
+zero column. The uniformity in Theorem~\ref{equiv} gives in $\rca$
+\[
+         \WF(s_4)\ \longleftrightarrow\ \forall j\ge1\ \Sound(d_j^3).
+\]
+The fixed-diagonal theorem gives $P_2\vdash\Sound(d_j^3)$ for
+each standard $j\ge1$, and $P_2+\Sigma^1_3\text{-}\mathsf{IND}$
+proves their universal closure \cite[Theorem 1.1]{rows}. This
+leaves open whether $P_2$ proves that closure and whether
+$\rho(s_4)=o(P_2)$.
+
+\begin{corollary}
+Using the fixed three-row diagonal bounds, the unresolved equality
+has the following necessary and sufficient condition:
+\[
+      \rho(s_4)=o(P_2)\quad\Longleftrightarrow\quad
+          P_2+\tr\nvdash\Sound(s_4).
+\]
+\end{corollary}
+\begin{proof}
+Every standard child of $s_4$ has a $P_2$ proof of pathlessness.
+The Kleene--Brouwer argument bounds each child's rank strictly
+below $o(P_2)$. Taking the supremum of these ranks plus one gives
+$\rho(s_4)\le o(P_2)$. Apply Theorem~\ref{cut} to distinguish
+strict inequality from equality. Unprovability in $P_2$ alone
+would leave open a proof using a true analytic premise.
+\end{proof}
+
+These equivalences concern what each theory verifies about numerical
+proofs with a free real parameter. The $\omega$-model of recursive
+sets satisfies $\rca$ and every true $\Pi^1_1$ sentence, and omits
+the halting set. Thus even all the true principles $\Sound(A)$ over
+$\rca$ do not imply arithmetic comprehension.
+
+\begin{thebibliography}{9}
+\bibitem{ab} S. Artemov and L. Beklemishev, \emph{Provability logic},
+\href{https://sartemov.ws.gc.cuny.edu/files/2012/10/Artemov-Beklemishev.-Provability-logic.pdf}{\S10.1}.
+\bibitem{walsh} J. Walsh, \emph{Characterizations of ordinal analysis},
+\href{https://arxiv.org/abs/2209.09765}{arXiv:2209.09765}.
+\bibitem{height} \emph{One additional Bashicu row for a universal
+numerical interpreter}, companion, December 2026.
+\bibitem{first} \emph{A single Bashicu digit test for the first
+comprehension fragment}, companion, December 2026.
+\bibitem{pair} Pair-sequence comparison, companion source
+\texttt{z2-pair-segment.tex}; W. Buchholz, \emph{A new system of
+proof-theoretic ordinal functions},
+\href{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}{1986}.
+\bibitem{pss} Koteitan and contributors, pair-sequence formalization,
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a/bijectivity/lean/Bijectivity}{revision d1be91f},
+\texttt{Cited.lean} and \texttt{Audit.lean}.
+\bibitem{diag} Two-row fixed-diagonal proof, companion source
+\texttt{z2-diagonal-classes.tex}, December 2026.
+\bibitem{rows} \emph{Finite three-row diagonals in the Bashicu matrix
+system and second projective comprehension}, companion, December 2026.
+\end{thebibliography}
+\end{document}

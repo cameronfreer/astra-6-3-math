@@ -1,0 +1,271 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pra}{\mathsf{PRA}}
+\newcommand{\pa}{\mathsf{PA}}
+\newcommand{\aca}{\mathsf{ACA}_0}
+\newcommand{\nh}{\mathcal N}
+\newcommand{\stopat}{\operatorname{Stop}}
+\newcommand{\rn}{\operatorname{rev}}
+\newcommand{\nxt}{\operatorname{next}}
+\newcommand{\prf}{\operatorname{Prf}}
+\newcommand{\emp}{\varnothing}
+\title{A single Bashicu schedule for arithmetic comprehension}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We construct a primitive recursive schedule at the two-row seed of
+BM4 whose termination is equivalent to uniform $\Sigma^0_1$ reflection for
+Peano arithmetic over primitive recursive arithmetic. The schedule
+simulates Beklemishev's worm game by literal matrix expansions. Its
+construction uses a primitive recursive path between the preorder
+words of any two strictly decreasing Cantor normal forms below
+$\varepsilon_0$. Every arithmetic $\Pi^0_2$ theorem of arithmetical
+comprehension consequently follows from this one stopping axiom.
+The transfer preserves a specified machine index in a totality assertion.
+\end{abstract}
+\maketitle
+
+\section{Paths between Cantor normal forms}
+Write $A[q]$ for a normalized BM4 expansion at digit $q\in\mathbb N$.
+A stationary step is an attempted expansion of the empty word.
+Let $s_2=((0,0),(1,1))$. Its expansion at $d$ is the one-row
+word $(0,1,\ldots,d)$, with zero rows suppressed. Indeed, the pivot
+is the second row and each new copy of the initial column increments
+its first entry by one. The remaining calculations take place in one
+row. A final zero is deleted at every digit. If a word has the form
+$P k$ with $k>0$ and $j$ is the last position in $P$ with entry
+less than $k$, write $P=GD$ with $D$ the suffix starting at $j$.
+The one-row expansion rule is
+\[
+                      (P k)[q]=P D^q .
+\]
+Thus digit zero deletes one column of every nonempty word.
+
+Use hereditary Cantor normal forms with repeated summands for
+coefficients. For $\alpha=\omega^{\beta_1}+\cdots+\omega^{\beta_m}$,
+where $\beta_1\ge\cdots\ge\beta_m$, define
+\[
+ E(0)=\emp,\qquad
+ E(\alpha)=(0\,{\uparrow}E(\beta_1))\cdots
+            (0\,{\uparrow}E(\beta_m)).
+\]
+The operator $\uparrow$ adds one to each entry. Juxtaposition
+denotes concatenation. This is the preorder list of node depths in the
+ordered forest. A subtree begins at an entry $l$ and continues until
+the next entry at most $l$, or the end of the word. The nonempty
+words $E(\alpha)$ start at zero, and successive depths increase
+by at most one. At each node, the complete subtrees of its children,
+read from left to right, have weakly decreasing words in lexicographic
+order. The same holds for the roots.
+
+To see this, compare the exponent lists of two normal forms.
+At their first unequal exponents the two corresponding trees have
+the same initial depth, and comparison proceeds to their child
+forests. If one child forest is a proper prefix, the longer one
+continues at a depth strictly greater than the root depth.
+The shorter tree is followed by a sibling at root depth or ends
+its containing forest. In either case it compares smaller.
+If all paired exponents agree, the shorter list is an initial
+segment. Induction on the finite input trees proves
+\[
+       \alpha<\beta \quad\Longleftrightarrow\quad
+                      E(\alpha)<_{\rm lex} E(\beta),
+\]
+with a proper prefix smaller. Applied to exponents at any node
+this proves the assertion about its children. The coding,
+the comparisons and the induction on the pairs of subtrees in the
+two inputs are available in $\pra$. Binary coefficients can first be
+expanded into lists of copies by primitive recursion on the notation.
+
+\begin{lemma}\label{path}
+There is a primitive recursive function that, given a one-row
+word $A$ starting at zero with upward increments at most one,
+and $B=E(\beta)<_{\rm lex} A$, returns a nonempty list of digits
+taking $A$ to $B$ by changed expansions. This property is provable
+in $\pra$. In particular there is a primitive recursive path from
+$s_2$ to each $E(\beta)$.
+\end{lemma}
+\begin{proof}
+The current word $C$ is at least $B$. Stop on equality. If
+$B$ is a proper prefix, delete to $B$. Otherwise let $i$ be
+the length of the longest common prefix $P$, with positions
+numbered from zero. Delete the part of $C$ after position $i$.
+The result is $P k$, with $k>l=B_i$. Since both words start
+at zero, $i>0$. The last entry below $k$ in $P$ is exactly
+$k-1$: on the way to $k$ the depth had to visit $k-1$, and
+returning to $k$ from a smaller value would visit it again.
+Let $D$ be the nonempty suffix starting at this last entry.
+
+If $k-1>l$, expand at one and delete all of the new suffix $D$
+except its initial $k-1$. The same prefix is protected and the
+differing entry has dropped by one. If $k-1=l$, expand instead at
+$q=|B|+1$. The resulting word is $P D^q$. In $B$ the occurrence
+of $D$ at the end of $P$ is a complete subtree rooted at level
+$l$: its interior lies above $l$ and $B_i=l$. The subtree beginning
+at $i$ is its next sibling. Until the depth falls below $l$,
+the remaining word is a sequence of sibling subtrees at level
+$l$, each at most $D$ in lexicographic order. If one is strictly
+smaller at a differing entry, comparison with the corresponding
+copy of $D$ is decided there. If it is a proper prefix of $D$,
+the following entry of $B$, if any, is at most $l$, whereas $D$
+continues above $l$. If all these siblings equal $D$, the end of
+$B$ or its first entry below $l$ decides the comparison. There are
+fewer than $q$ such siblings. Thus $B\le_{\rm lex} P D^q$, and
+the common prefix now includes position $i$.
+
+The operations preserve the upward increment bound, since $D$
+starts at $k-1$ and all entries after its start are at least $k$.
+No new maximum entry is created. Write $b=|B|$ and $M=\max(A)$.
+While $i$ is fixed, at most $M+1$ passes are needed before either
+termination or a longer common prefix. There are at most $b+1$
+prefix lengths. After the first truncation, a word produced in a
+pass has length at most $(b+2)^2$, since $|P|\le b$, $|D|\le b$
+and $q=b+1$. The original word contributes at most $|A|$ further
+deletions. These bounds allow construction of the entire list
+by bounded loops. Bounded induction over the passes and each
+truncation verifies the identities in $\pra$. The construction for
+empty $B$ consists solely of deletions. For initialization expand
+$s_2$ at $d=b+1$. Its child $(0,1,\ldots,d)$ exceeds $B$, since
+$B_i\le i$ at every position and this child is longer. Apply the
+first assertion.
+\end{proof}
+
+\section{The schedule}
+A worm $w$ is a finite word of natural numbers, read with the
+head on the right. If the head is zero, $\nxt(w,m)$ deletes it.
+For a positive head $k$, the good prefix $r$ ends at the last
+earlier letter strictly below $k$, or is empty if there is none.
+In the remaining suffix lower the final $k$ by one to obtain
+$v$. Put $\nxt(w,m)=r v^{m+1}$. Start at $w_0=w$ and take
+$w_{i+1}=\nxt(w_i,i+1)$, keeping the empty worm fixed.
+The assertion $\mathsf{WP}$ is $\forall w\,\exists i\,(w_i=\emp)$.
+
+Use Beklemishev's ordinal assignment $a(w)=o(\rn(w))$.
+The reversal is necessary since the modal word has its active
+letter on the left. In Definition~5.7 of \cite{bek}, $o(0^k)=k$.
+Otherwise split the modal word at zeros into positive-letter
+blocks, lower the letters of each block by one, and sum the
+corresponding powers of $\omega$ in reverse block order, including
+empty blocks. Use ordinal addition, normalizing the result.
+Lemma~5.13 gives elementary computability in standard ordinal
+codes. Lemma~5.14 and Corollary~5.15 give the finite comparison
+\[
+        w\ne\emp\ \Longrightarrow\
+             a(\nxt(w,m))<a(w) \qquad(m\in\mathbb N).
+\]
+These statements apply to arbitrary worms. Their ordinal images
+are in normal form. The comparison is available in $\pra$.
+In the cited calculation a zero head gives a predecessor. At a limit
+the active exponent is either a successor, replaced by finitely many
+copies of a smaller power and a final unit, or is itself a limit,
+in which case its comparison is obtained by lowering the positive
+block. These calculations on ordinal codes are verified by finite
+induction on the successive lowered blocks. The empty worm has
+ordinal zero.
+
+\begin{theorem}\label{schedule}
+There exists a primitive recursive digit schedule $d_*(w,t)$ for
+which $\pra$ proves, uniformly in $w$,
+\[
+       \exists t\,\stopat_{2,d_*}(w,t)
+              \quad\longleftrightarrow\quad
+       \exists i\ (w_i=\emp).
+\]
+Here $\stopat$ records the time of the first stationary attempt
+from $s_2$, with the first expansion attempted at time zero.
+\end{theorem}
+\begin{proof}
+Compute the initialization list of Lemma~\ref{path} for
+$E(a(w))$. Emit its digits one per step. At its endpoint store
+the current worm and worm time $i=0$. At a nonempty worm $u=w_i$,
+compute $u'=\nxt(u,i+1)$ and the list taking $E(a(u))$ to
+$E(a(u'))$. It is nonempty by strict comparison. Emit it, then
+continue at $u'$ and time $i+1$. At the empty worm emit zeros
+forever. A primitive recursion on $t$ keeps the finite pending
+list, its next position and the next worm endpoint. Computing
+a new list and emitting its first digit take one numerical step.
+Ill-formed external codes may be interpreted as the empty worm.
+
+Bounded induction on $t$ verifies that each partially emitted
+list has reached the indicated intermediate matrix. Every digit
+within each list is a changed expansion. After initialization
+the endpoint of each completed list is exactly the word coding the
+updated worm ordinal. A stationary attempt therefore occurs
+only after arrival at the empty worm. At most $t+1$ lists can
+have finished by that attempt, since each is nonempty.
+In the other direction, suppose that $w_i=\emp$ and find the
+least such $j\le i$ by bounded search. Add the initialization
+length to the lengths of the transition lists for
+$w_0,\ldots,w_{j-1}$. The sum is primitive recursive in $w,j$.
+Replay of this many digits reaches the empty matrix through
+changed steps. The next attempt is stationary at this very time.
+Both witness conversions use only finite induction in $\pra$.
+\end{proof}
+
+\section{Arithmetic consequences}
+Let $T_*=\pra+\{\forall w\,\exists t\,\stopat_{2,d_*}(w,t)\}$.
+It is a subtheory of the native numerical theory $\nh_2$ containing
+the stopping axioms for all primitive recursive schedules of height
+at most two. Write $\mathrm{HaltBy}_e(n,u)$ for bounded simulation
+of a specified machine.
+
+\begin{corollary}
+$T_*$ is equivalent over $\pra$ to adjoining $1$-consistency
+of $\pa$, for the usual first-order presentation. If
+$\aca\vdash\forall n\exists y\,R(n,y)$ for a fixed primitive
+recursive test $R$, then $T_*\vdash\forall n\exists y\,R(n,y)$.
+This applies to $R(n,u)=\mathrm{HaltBy}_e(n,u)$ for the original
+index $e$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{schedule} identifies the extra axiom of $T_*$ with
+$\mathsf{WP}$ over $\pra$. The equivalence of $\mathsf{WP}$ with
+$1$-consistency of $\pa$ is provable in elementary arithmetic by
+\cite[Theorem 16 and \S5.8]{bek}. Here $1$-consistency expresses
+uniform $\Sigma^0_1$ reflection. In particular, for every fixed
+$\Sigma^0_1$ formula $\theta(x)$ we have
+\[
+     \forall n\,\forall p\
+       \bigl(\prf_{\pa}(p,\ulcorner\theta(\bar n)\urcorner)
+                        \longrightarrow\theta(n)\bigr).
+\]
+
+Recall the arithmetical conservativity argument for $\aca$. Expand
+any model $M$ of $\pa$ by its parametrically arithmetically
+definable subsets. An arithmetical comprehension instance with set
+parameters is satisfied by substituting their defining formulas.
+Set induction holds by the corresponding induction axiom of
+$\pa$. The resulting structure is a Henkin model of $\aca$, with
+the same arithmetic reduct. Completeness gives a $\pa$ proof
+$p$ of the indicated arithmetic sentence. Graph definitions with
+computation witnesses can be used for additional fixed primitive
+recursive symbols. Given this fixed $p$, specializing its leading
+universal quantifier at $\bar n$ is primitive recursive on $n$,
+and $\pra$ verifies the resulting $\pa$ proof code. Apply reflection
+to $\theta(n)=\exists y\,R(n,y)$, expressed in $\Sigma^0_1$ form,
+and generalize. Substituting the bounded simulation of the given
+$e$ yields its totality assertion.
+\end{proof}
+
+Given an $\aca$ derivation of such a sentence, proof search in
+$\pa$ terminates by conservativity. This is an effective procedure
+on valid inputs for obtaining the $p$ above. The argument is
+external at this step. The uniform internal reflection just proved
+has source $\pa$. The inclusion of $\Pi^0_2$ consequences is
+strict: $T_*$ proves $\mathrm{Con}(\pa)$,
+whereas a consistent $\pa$, and hence $\aca$ by conservativity,
+cannot prove this assertion.
+
+\begin{thebibliography}{1}
+\bibitem{bek} L.~D. Beklemishev, \emph{Reflection principles and
+provability algebras in formal arithmetic}, Russian Math. Surveys
+\textbf{60} (2005), 197--268, Definition~5.7, Lemmas~5.13--5.14,
+Corollary~5.15 and Theorem~16.
+\href{https://doi.org/10.1070/RM2005v060n02ABEH000823}{doi:10.1070/RM2005v060n02ABEH000823}.
+\end{thebibliography}
+\end{document}

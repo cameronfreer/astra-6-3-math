@@ -1,0 +1,85 @@
+\section{A presentation test for uniform finite verification}
+\label{sec:presentation-guard}
+
+Let $s_h=(0^h,1^h)$, and write $S_h(w)$ for the primitive recursive
+test that each digit of the finite word $w$ changes the matrix in the
+replay starting at $s_h$. Fix a primitive recursive Boolean predicate
+$R$ and the sentence $\sigma=\forall m\,R(m)$. Define another
+primitive recursive, prefix-closed tree by
+\[
+ S_h^\sigma(w)\quad\longleftrightarrow\quad
+ S_h(w)\ \land\ \forall m<|w|\ R(m).
+\]
+When $\sigma$ is true, the two tests agree on every standard finite
+history. They present the same tree, with the same digit at every edge
+and the same root rank.
+
+Fix a proof $D_0$ of the minimum principle for $y<x$ in second-order
+arithmetic. A history for this proof is a finite chain
+$x_0>\cdots>x_t$ with $t$ edges. Allow a primitive recursive
+assignment of output histories to these chains and require a proof
+in primitive recursive arithmetic that each output belongs to the
+target tree and that each new source edge gives a proper extension
+of the preceding output. The initial output may be empty.
+
+\begin{theorem}\label{thm:presentation-guard}
+Such a certificate for $D_0$ into $S_h^\sigma$ at some fixed $h\ge1$
+exists if and only if $\mathsf{PRA}\vdash\sigma$. When it exists, one
+can take $h=1$, require one digit per edge, and make that digit
+strictly increasing in the new child at each fixed source history.
+\end{theorem}
+\begin{proof}
+For necessity, work within $\mathsf{PRA}$ with the fixed numerical
+assignment and its verification. Given $n$, form the chain
+$n+1,n,\ldots,0$. The code of its prefix with $j$ edges is primitive
+recursive in $n,j$ for $j\le n+1$. The local verification gives an
+increase of at least one in output length at each edge. Quantifier-free
+induction on $j$, using the coded prefix and output-length functions,
+gives length at least $j$ there. In particular the last output has
+length at least $n+1$. Its verified membership in $S_h^\sigma$ yields
+$R(n)$. The proof uses $n$ as a free number variable, so gives
+$\forall n\,R(n)$ in $\mathsf{PRA}$. Separate checks for each
+standard numeral would not supply this inference.
+
+For sufficiency, the output on $x_0>\cdots>x_t$ is the word
+$(x_1,\ldots,x_t)$. The pivot of the one-row seed $((0),(1))$
+is its first column at row zero, so the
+copy interval consists of that column alone. There are no rows
+below the pivot row to increment. The expansion at $q$ consequently
+keeps $q+1$ copies of the zero column. Row normalization retains
+these $q+1$ columns even if it erases the zero row. At a nonempty
+list of such columns the last column has no parent, and every digit
+deletes it. For $t\ge1$ the first edge therefore leaves $x_1+1$
+columns. There are at most $x_1$ further edges, since their endpoints
+are strictly decreasing natural numbers below $x_1$. These array
+identities and the inequality $x_j+(j-1)\le x_1$ for $1\le j\le t$
+are verified by bounded scans and quantifier-free induction.
+Thus $\mathsf{PRA}$ proves the ordinary history assignment correct.
+The digit on a new edge is its endpoint, giving the claimed sibling
+order. A $\mathsf{PRA}$ proof of $\sigma$ supplies the guard at every
+length and completes the certificate.
+\end{proof}
+
+The theorem concerns proper extension of histories. An independent
+ordinal label need not grow in word length when it decreases in the
+Kleene--Brouwer order. For example, $x\mapsto (x)$ embeds the natural
+order in the one-letter histories under their increasing-digit
+comparison. Each label tests only $R(0)$, regardless of the number
+of source edges. For an analogous test of independent labels in a
+recursive linear order on numerical codes, guard the \emph{domain}
+of a label $a$ by $\forall m<a\,R(m)$. If membership and strict
+decrease are verified and the verified comparison is transitive and
+irreflexive, $n+2$ labels on a descending chain are distinct.
+Finite pigeonhole, formalizable by bounded counting in
+$\mathsf{PRA}$, then gives a label $a>n$ and hence $R(n)$.
+
+Take $R(m)$ to say that $m$ is not a $\mathsf{PRA}$ proof of a
+contradiction. If $\mathsf{PRA}$ is consistent, the guarded history
+presentation agrees with the ordinary one on every standard input,
+yet G\"odel's second incompleteness theorem and
+Theorem~\ref{thm:presentation-guard} exclude a $\mathsf{PRA}$
+certificate for $D_0$ into any guarded seed. The ordinary one-row
+presentation has the explicit certificate above. A proof of uniform
+correctness for the ordinary matrix compiler must consequently use
+properties of its actual finite definitions beyond their external
+order type or agreement on standard plays.

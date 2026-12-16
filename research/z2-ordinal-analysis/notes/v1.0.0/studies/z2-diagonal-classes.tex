@@ -1,0 +1,601 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ot}{otp}
+\DeclareMathOperator{\KB}{KB}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\CA}{\text{-}\mathsf{CA}_0}
+\newcommand{\ind}{\text{-}\mathsf{IND}}
+\newcommand{\AC}{\text{-}\mathsf{AC}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bh}{\mathbf h}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf s}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hit}{\mathsf{Hit}}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\Gen}{\mathcal G}
+\newcommand{\Ord}{\mathcal D}
+\newcommand{\cov}{\sqsubseteq}
+\newcommand{\fF}{\mathcal F}
+\newcommand{\M}{\mathsf M}
+\newcommand{\R}{\mathsf R}
+\newcommand{\D}{\mathsf D}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\zz}{\mathbf 0}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\el}{\operatorname{Elem}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\nx}{\varepsilon^+}
+\newcommand{\emp}{\varnothing}
+\newcommand{\sz}{\mathsf S}
+\newcommand{\raw}{\mathbin{\langle\!\langle}}
+\newcommand{\rawe}{\mathbin{\rangle\!\rangle}}
+\newcommand{\rstep}[2]{#1\langle #2\rangle}
+\newcommand{\unit}{\mathbf 0}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PR}{\mathsf{PR}}
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\U}{\mathcal U}
+\newcommand{\cc}{\mathsf c}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\lk}{\preceq}
+
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Cx}{\mathcal C}
+\newcommand{\Sh}{\mathcal R}
+\newcommand{\Tt}{T^+}
+\newcommand{\At}{A}
+\newcommand{\Bt}{B}
+\newcommand{\typ}{\operatorname{tp}}
+\title[The two-row cut in BM4]{The two-row cut in the Bashicu matrix system\\
+and the effect of number induction}
+\date{Research draft, December 2026}
+\author{}
+\begin{document}
+\begin{abstract}
+For each fixed two-row diagonal we prove termination of the native
+Bashicu expansions in $\Pi^1_1$ comprehension. The proof iterates a
+single operation on classes of words. It quantifies over classes
+closed under a first-row shift and tested by inserting a prefix.
+With $\Sigma^1_2$ number induction the argument is uniform in the
+diagonal length and proves termination at $(000)(111)(200)$.
+With $\Pi^1_2$ comprehension we obtain $(000)(111)(210)$.
+Using the pair-sequence comparison, the standard generated words
+whose termination is provable in $\Pi^1_1$ comprehension form
+exactly the strict initial segment below $(000)(111)$.
+The positive termination proofs do not use an ordinal assignment
+or the global well-ordering theorem.
+\end{abstract}
+\maketitle
+\section{Statements}
+
+Write $T=\Pi^1_1\CA$, $\Tt=T+\Sigma^1_2\ind$ and
+$U=\Pi^1_2\CA$. Allow set parameters. Write $|V|$ for the
+supremum of the order types of recursive linear orders provably
+well-ordered in $V$. A triple such as $210$ names one column
+$(2,1,0)$, read from row zero up. Put
+\[
+ d_m=(0,0)(1,1)\cdots(m,m),\qquad
+ S=000\,111,\quad A=000\,111\,200,\quad B=000\,111\,210.
+\]
+Here and below we identify words differing by trailing zero rows.
+Let $W(P)$ mean that no infinite sequence of digits gives changed
+expansions from $P$. This is a $\Pi^1_1$ formula on numerical words.
+
+\begin{theorem}\label{pos}
+For each standard $m$, $T\vdash W(d_m)$. Furthermore
+\[
+ \Tt\vdash \forall m\, W(d_m),\qquad
+ \Tt\vdash W(A),\qquad U\vdash W(B).
+\]
+\end{theorem}
+
+\begin{theorem}\label{cut}
+Assume the generated BM4 well-order and the calibration
+$\rho(S)=|T|$ of the pair segment, where $\rho$ is position
+starting at zero. For every standard generated word $P$,
+\[
+                 T\vdash W(P)\quad\Longleftrightarrow\quad P<S.
+\]
+The same equivalence holds for provable well-ordering of the
+native strict descendant order of $P$, with the recursive
+presentation of Section~\ref{direct}. In particular
+$T\nvdash\forall m\, W(d_m)$. We have the bounds
+\[
+       |T|=\rho(S)<\rho(A)<|\Tt|,\qquad
+       \rho(A)<\rho(B)<|U|.
+\]
+\end{theorem}
+
+The hypotheses of Theorem~\ref{cut} are the native order result
+of \cite{bm,hunter} and the comparison in \cite{pairs}, using
+\cite{ps} and the classical ordinal calculation for $T$.
+The distinction between a separate proof for each $m$ and a
+proof for variable $m$ is essential. No separation of $\Tt$
+from $U$ by $W(B)$ is asserted. In particular we have not
+identified $|U|$ with the three-row segment.
+
+\section{Words and insertions}
+
+Use the normalized BM4 operation \cite{bm}. At row zero the parent
+is the nearest earlier strictly smaller entry. At each higher row
+search the strict ancestors in the preceding row for the nearest
+strictly smaller entry. If the last column $t$ has a parent, let
+$r$ be the highest parent row and $p$ the parent there. Retain
+the prefix before $p$ and put $q+1$ copies of $[p,t)$ after it
+at digit $q$. In copy $i=0,\ldots,q$, at row $s<r$ add
+$i(t_s-p_s)$ at $p$ and those columns having $p$ as a row-$s$
+ancestor. Without a parent delete the last column. The empty word
+stops. Write $P[q]$ for a child. Digit zero always deletes one
+column of a nonempty word.
+
+Work in $T$ unless a stronger theory is specified. We may form
+the set of $W$ words by comprehension. For this proof call a
+word ordinary if it is empty or begins at zero and all columns
+with first entry zero are entirely zero. In uses of $W$ as a
+set of suffixes restrict it to ordinary words. This domain is
+closed under expansion. Indeed a row-zero ancestor $p$ of $t$
+has smaller first entry than every intervening column and is
+a row-zero ancestor of them all. Chain the direct parent intervals
+to see this. At a positive pivot all first entries in each extra
+copy increase together, and a row-zero pivot copies unchanged.
+Induction down the children of a $W$ word for any arithmetic
+property with set parameters is available. From a failure of a
+progressive property one could recursively choose the least
+failing digit forever.
+
+Let $\up^j$ add $j$ to first entries only. A word of shape
+$\Sh_c$ starts with $(0,c,0,\ldots)$ and has all subsequent
+first entries positive. These are relative coordinates. Only
+shape zero is ordinary. Write
+\[
+                    X*Y=X\,\up Y,\qquad \up=\up^1.
+\]
+Parentheses matter. In $X*(Y*Z)$ the three offsets are $0,1,2$,
+whereas $(X*Y)*Z$ uses $0,1,1$. Say that a set $F$ of one shape
+is stable if
+\[
+                    X\in F,\quad L\in W\quad\Longrightarrow
+                    X\,\up L\in F.
+\]
+
+\begin{lemma}\label{basic}
+$S_0=\Sh_0\cap W$ is stable. Well-founded ordinary words
+can be concatenated.
+\end{lemma}
+\begin{proof}
+The parents for a positive last first entry in an ordinary
+suffix are internal. Its row-zero chain ends at a zero column,
+which already provides a smaller second entry whenever needed.
+At second entry zero there is no parent there. Thus higher rows
+also agree internally. This gives concatenation by induction
+on the suffix, deleting a terminal zero when present.
+After translating the suffix by a constant the same argument
+still applies to a positive last first entry. Row-zero differences
+and all guards within the copied interval are unchanged.
+In $X\,\up(L_0\,0)$ with $X$ rooted, the translated last zero
+has row-zero parent the head of $X$ and no higher parent.
+The children are $(X\,\up L_0)^{q+1}$ with ordinary concatenation.
+Induction on $L$ and the first assertion prove stability.
+\end{proof}
+
+\section{Classes defined by prefix tests}
+
+Fix $S_b\subseteq\Sh_b$. For $c>b$ a test on $\Sh_c$ uses a
+nonempty list $X_0,\ldots,X_{d-1}$ of relative words. The first
+has shape $b$ and the others have shapes strictly greater than
+$b$. It asks whether
+\[
+       X_0\,(\up X_1)\cdots(\up^{d-1}X_{d-1})\,(\up^d R)
+                         \in S_b.                                    \tag{1}
+\]
+For $c=b$ the only test is $R\in S_b$. The first columns of
+these blocks will be called their heads. The row-zero parent
+chain at the final head passes through the preceding heads in
+reverse order, since a tail stays above its own head.
+
+A class $F$ of shape $c$ belongs to $\Cx_b$ if $c\ge b$, it is
+stable, and it satisfies the following condition. For $c=b$
+require $F=S_b$. For $c>b$ require that each $R\in\Sh_c\setminus F$
+fails some test (1) passed by all members of $F$. Thus $F$
+is the intersection of its valid tests, allowing the empty
+intersection at $c>b$. The condition is arithmetic in $F,S_b$
+since tests are finite. We keep the shape as part of the data,
+even for an empty class.
+
+For $F$ of any permitted shape define
+\[
+  D_{b+1} F=\{R\in\Sh_{b+1}:(\forall X\in F)\ X*R\in F\}.
+\]
+Starting with $S_0$ of Lemma~\ref{basic}, put
+\[
+ S_{b+1}=\{R\in\Sh_{b+1}:
+             (\forall F\in\Cx_b)\ R\in D_{b+1}F\}.                  \tag{2}
+\]
+This is one $\Pi^1_1$ comprehension relative to $S_b,W$.
+The quantifier ranges over sets of words. The definition of
+the expansion itself has no class parameter.
+
+\begin{lemma}[Composition]\label{comp}
+If $S_b$ is stable and has a representation by prefix tests
+down to $S_0$, every $F\in\Cx_b$ has such a representation.
+If $S_{b+1}\in\Cx_b$, then $\Cx_{b+1}\subseteq\Cx_b$.
+\end{lemma}
+\begin{proof}
+Substitute a tested word for the last argument in a test, adding
+the first-row offsets. This concatenates the head lists.
+For the inclusion, an outer test for $S_{b+1}$ in $S_b$ begins
+at $b$, and all the newly inserted heads have second entries
+at least $b+1$. A failed inner membership therefore gives a
+failed composite test valid on the original class. Stability
+was required separately. The identity test covers equality
+of shapes. Repetition down a finite list gives the first claim.
+\end{proof}
+
+In particular, for a finite list of classes already constructed,
+the complete tests of a member of $\Cx_b$ are ordinary words
+tested in $W$. A complete test places the argument after a fixed
+prefix with one first-row offset, which may be zero. One can
+use all valid outer tests and all valid inner tests. Validity
+is arithmetic relative to the finite list. If the intermediate
+class is given by (2), its extension in that list suffices.
+
+\begin{lemma}[Stability of an action]\label{act}
+Suppose $F$ is stable and represented by prefix tests down to
+$S_0$. Then $D_{b+1}F$ is stable. In the construction above
+$S_{b+1}\in\Cx_b$ and $\Cx_{b+1}\subseteq\Cx_b$ at every step.
+\end{lemma}
+\begin{proof}
+Take $R\in D_{b+1}F$. Prove $R\,\up L\in D_{b+1}F$ by induction
+on $L\in W$. For any $X\in F$, a complete test of
+$X*(R\,\up L)$ ends with
+\[
+                         (\up^k R)\,(\up^{k+1}L)
+\]
+for some $k\ge1$. For the empty word use the assumption on $R$.
+For a positive terminal first entry the tested children lift
+the children of $L$ by Lemma~\ref{basic}'s internal parent
+argument. If $L=L_0\,0$, the pivot parent is exactly the head
+of the displayed $R$. The tested children correspond to
+\[
+                    X\,(\up(R\,\up L_0))^{q+1}
+\]
+in the original test of $F$. Each application of the induction
+hypothesis takes the current member of $F$ to another member.
+All children therefore pass their ground tests. This proves
+stability. No assertion that the test itself preserves arbitrary
+concatenations is needed.
+
+Now (2) is stable by intersection. A failure for a word of the
+right shape has witnesses $F\in\Cx_b$, $X\in F$ and a failed
+test of $X*R$ in $F$. Add $X$ as the last prefix block to that
+test. The resulting test is valid on $S_{b+1}$ and excludes $R$.
+If $F=S_b$, use the single block $X$. This gives $S_{b+1}\in\Cx_b$,
+and Lemma~\ref{comp} gives inclusion. For a fixed finite
+construction this argument iterates from $S_0$.
+\end{proof}
+
+\section{The heads and the induction scheme}
+
+\begin{lemma}\label{head}
+For every level in a constructed finite list, the single head
+$h_b=(0,b,0,\ldots)$ belongs to $S_b$. In particular $d_m\in W$
+when the list reaches $S_m$.
+\end{lemma}
+\begin{proof}
+The initial head is immediate. To prove $h_{b+1}\in S_{b+1}$
+take $F\in\Cx_b$, $X\in F$ and a valid test of $X$ in $S_b$.
+Include the identity test when $F=S_b$. Write its output as
+$Q=C\,\up^{d-1}X\in S_b$, where the number of heads including
+$X$ is $d\ge1$. We must test $Q\, (d,b+1,0,\ldots)$ in $S_b$.
+On completing any outer tests down to $W$, the row-one pivot
+parent is the head of $Q$. Indeed the intervening heads have
+second entries strictly greater than $b$, and the row-zero
+chain follows the heads. The extra outer shift changes no
+difference. Every intervening column is a row-zero descendant
+of this pivot parent. Thus the children in these tests are the
+corresponding tests of $Y_{q+1}$, where
+\[
+                    Y_1=Q,\qquad Y_{i+1}=Q\,\up^dY_i .
+\]
+When $b=0$, $F$ is stable and $Y_i\in S_0$ implies
+$X\,\up Y_i\in F$. When $b>0$, $F\in\Cx_{b-1}$ by inclusion,
+so $Y_i\in S_b$ gives exactly the same implication by (2).
+The original test applied to $X\,\up Y_i$ now gives
+$Y_{i+1}\in S_b$. All the ground children are therefore in $W$,
+which proves the required membership. Finally
+$h_0*(h_1*(\cdots*h_m))$ with right association is $d_m$.
+At every step $S_i\in\Cx_i$ by stability, so the higher word
+acts on the lower head.
+\end{proof}
+
+Here is the formal distinction between a fixed list and all lists.
+For a prescribed standard length $m+1$, use $m$ instances of
+comprehension (2) in $T$ after forming $W$. The preceding proofs
+apply inside $T$ to this list. More generally $T$ proves the
+conclusions for any supplied correct finite list of arbitrary
+length. To spell out the induction in the latter assertion,
+the conditions $S_{i+1}\in\Cx_i$ with the list as parameter
+are arithmetic. Their initial validity up to $i$ permits the
+finite substitution of tests down to $S_0$ at step $i+1$.
+For a given failure, finite substitution uses number choices of
+test codes. No sequence of classes witnessing failures is needed.
+The inclusions then follow one at a time from composition.
+The final head conclusions are arithmetic in the supplied list.
+
+\begin{lemma}\label{list}
+Relative to $W$, existence of a correct list through level $m$
+is expressible by a $\Sigma^1_2$ formula over $T$. The lists
+agree on overlaps. In $\Tt$ they exist for all $m$, and in
+$U$ the entire sequence is a set.
+\end{lemma}
+\begin{proof}
+Write the next membership condition as $\forall F\,\eta(i,x,F)$
+with arithmetic $\eta$ relative to the putative list and $W$.
+The positive entries of the list must satisfy one universal
+set test. For every negative entry of a successor level we need
+a counterexample $F$. In $T$ we can collect these into one set.
+For clarity, express the arithmetic failures with an existential
+set quantifier as projections of recursive trees relative to
+the parameters, including numerical witnesses in the path.
+Use $\Pi^1_1$ comprehension to mark all nodes with no infinite
+extension, and for each requested witness follow the least
+unmarked successor. This gives simultaneous witnesses, with
+a default at the other entries. This is the usual proof of
+$\Sigma^1_1$ choice in $T$.
+Thus the list and the counterexample array are existential sets
+followed by a universal set test. The base and extension steps
+are proved by comprehension in $T$. Apply $\Sigma^1_2$ number
+induction for arbitrary length. Agreement follows by arithmetic
+induction on the equal sections of any two correct lists and
+extensionality of (2). In $U$, comprehension for the existence
+of a certified list with a specified positive entry gives the
+whole sequence, taking complements as needed.
+\end{proof}
+
+Consequently $\Tt\vdash\forall m\, W(d_m)$. Since $S[q]=d_q$,
+this gives $W(S)$. To go beyond $S$ we use the same list at
+successive second-row offsets.
+
+\section{A third-row pivot with a nonconstant guard}
+
+For an ordinary rooted word $P$ let $P^{[b]}$ add $b$ to the
+second entry at its initial column and at precisely the columns
+with that initial column as row-one ancestor. Use the original
+word to make the test. Put
+\[
+      G(P)\quad\Longleftrightarrow\quad
+      P\in\Sh_0\ \text{ and }\ (\forall b)\ P^{[b]}\in S_b .
+\]
+In $\Tt$ quantify over all certified finite lists through $b$.
+By Lemma~\ref{list} the displayed predicate is then $\Pi^1_2$,
+since a failure has an existential list and counterexample array
+with a universal correctness test. In $U$ it is arithmetic in
+the whole sequence. We have $G(000)$ by Lemma~\ref{head} and
+$G(P)$ implies $W(P)$ by taking $b=0$.
+
+\begin{lemma}\label{carry}
+In $\Tt$, $G(P)$ implies $G(P\,111)$.
+\end{lemma}
+\begin{proof}
+The new last column of $(P\,111)^{[b]}$ is $(1,b+1,1)$.
+Its row-zero parent is the initial head, as is its row-one
+parent. The pivot is in row two at that head. For the copies
+we need the row-one descendants after translation.
+
+For a column after the head, follow the row-zero chain up to
+but excluding the head. The head is a row-one ancestor exactly
+when all second entries on this list, including the starting
+column's, are positive. This is the strict record-low description
+of row-one ancestors, since the head has entry zero. In the
+positive case every entry on the list receives $b$ and stays
+above the new head entry $b$. Otherwise a zero remains zero and
+blocks the head. In a completed prefix test the same comparisons
+up to the head persist. In particular the guard \emph{does not}
+shift every second entry.
+
+The children of the completed test are therefore the tests of
+\[
+ P^{[b]}\,(\up P^{[b+1]})\cdots(\up^q P^{[b+q]}).
+                                                               \tag{3}
+\]
+For each digit take a list through $b+q$, agreeing with the
+original list through $b$. Compose the factors from the right
+by (2), as in Lemma~\ref{head}. This places (3) in $S_b$.
+Every ground child is in $W$, so the tested word is in $S_b$.
+\end{proof}
+
+Induction on $j$ gives $G(000\,(111)^j)$ for every $j$ in
+$\Tt$. Here $\Pi^1_2$ induction follows from $\Sigma^1_2$
+induction by the usual reversal on a bounded interval.
+The children of $A$ are $000\,(111)^{q+1}$ by the row-zero
+pivot at $111$. This proves $\Tt\vdash W(A)$.
+
+For an example where the guard matters, take $P=000\,111\,200$.
+Then $(P\,111)[1]=000\,111\,200\,110\,221\,300$.
+The last column of that child is $300$ because the second entry
+of $200$ was zero. This example, also recorded in \cite{pairs},
+is covered by (3).
+
+\section{Collecting the levels}
+
+We now work in $U$. With $G$ as a set define the set of relative
+words $R$ beginning with $(0,1,1)$ and with all later first
+entries positive that satisfy
+\[
+                  (\forall P\in G)\ P*R\in G .
+\]
+Call it $H$. Lemma~\ref{carry} puts the singleton $(0,1,1)$ in $H$.
+The following stability assertion uses the collected sequence.
+
+\begin{lemma}\label{higher}
+For $R\in H$ and $L\in W$ one has $R\,\up L\in H$.
+\end{lemma}
+\begin{proof}
+Induct on $L\in W$ for all $R\in H$. The assertion is arithmetic
+in the available sets. In testing $P*(R\,\up L)$ the suffix
+$\up^2L$ receives no second-row increment in the translation
+by $b$. Each row-zero chain in it reaches a translated zero of
+$L$ with second entry zero before it could reach the initial
+column of $P$. Thus this suffix survives unchanged apart from
+the common first-row shift of the complete test.
+For a positive last first entry the children lift just as in
+Lemma~\ref{basic}. For $L=L_0\,0$ the last translated zero has
+row-zero parent the head of $R$. Its children before translation
+are
+\[
+                        P\,(\up(R\,\up L_0))^{q+1}.
+\]
+Translation of these repeated blocks agrees with repeating the
+translated block. In fact each successive head at first entry
+one has row-zero parent the initial column of $P$, skipping all
+earlier blocks. For its interior the row-zero chain reaches
+that head before leaving its block. This proves the same guard
+test for every copy. The induction hypothesis applies repeatedly
+to the current member of $G$ and gives all these children in $G$.
+The empty case uses $R\in H$. This proves the lemma.
+\end{proof}
+
+Consequently $G(P)$ and $W(L)$ imply $G(P\,111\,\up^2L)$.
+The row-one pivot of $B$ has parent the initial column, since
+the intervening $111$ has equal second entry. Its children are
+$Z_{q+1}$ where $Z_0$ is empty and
+\[
+                          Z_{i+1}=000\,111\,\up^2 Z_i .
+\]
+Induction gives $W(Z_i)$ for all $i$, hence $W(B)$.
+This finishes Theorem~\ref{pos}. The use of the whole table
+in the proof of Lemma~\ref{higher} is a sufficient condition.
+We have no lower bound on the strength of that lemma over $\Tt$.
+
+\section{The native descendant order}\label{direct}
+
+For an ordinary word $P$ let $D(P)$ consist of the endpoints of
+nonempty finite changed paths out of $P$, in lexicographic order.
+To give a primitive recursive presentation, use the least numerical
+path code for each endpoint. Minimality requires only bounded
+search below the proposed code. Order these representatives by
+their endpoints, with a proper prefix smaller and entries read
+from row zero upwards in each column. No assumption about
+recognition of the whole generated domain is needed.
+
+\begin{lemma}\label{native}
+Already over $\A$, for all ordinary words $P$,
+\[
+                         W(P)\ \longleftrightarrow\ \WO(D(P)).
+\]
+\end{lemma}
+\begin{proof}
+A changed step strictly decreases lexicographic order. At a
+positive digit with a pivot the first new column agrees with
+the old terminal column below the pivot row and is smaller in
+that row. Otherwise a last column is deleted. Thus a path gives
+a descending sequence by minimizing the codes of its successive
+nonempty prefixes.
+
+Conversely suppose a descending sequence lies strictly below $P$
+by reachability. Choose a path to its first term, and let $C=P[j]$
+be its first child. Every subsequent term is a strict descendant
+of $C$. Indeed it is lexicographically below $C$ since the first
+term was at most $C$. If a path to a subsequent term starts at
+$P[k]$ for $k\le j$, reach $P[k]$ from $C$ by deleting excess
+copies. For $k>j$ at a pivot, $P[k]$ properly extends $C$.
+A move out of a proper extension of $C$ preserves $C$ as a
+prefix, since it retains all but the last column. To get strictly
+below $C$ the path must therefore have reached $C$ itself.
+Without a pivot all children agree. This proves the assertion.
+
+Now discard the first term, replace $P$ by $C$ and repeat.
+Search for a finite path from the new root to the next term.
+The preceding argument proves each search succeeds. Equivalently,
+the invariant that all terms of the remaining tail are strict
+descendants of the current root is arithmetic, and arithmetic
+induction proves the existence of every finite stage of this
+deterministic construction. The resulting digits give a path.
+\end{proof}
+
+Consequently $\Tt$ proves well-ordering of the whole two-row
+segment presented as $D(S)$, and also of $D(A)$. The individual
+orders $D(d_m)$ have proofs already in $T$. In this argument
+there is no appeal to the order type of a Kleene--Brouwer
+linearization of a branching tree.
+
+\section{Identification of the cut}
+
+\begin{proof}[Proof of Theorem~\ref{cut}]
+On generated words use the well-order by nonempty finite paths
+of changed expansions. A strict predecessor of $S$ is reached
+through some fixed $d_q$. Every particular finite path can be
+verified in $T$, and $W$ passes to descendants. Theorem~\ref{pos}
+gives the positive direction.
+
+For the converse, Lemma~\ref{native} gives a provable recursive
+well-order of type exactly $\rho(P)$, by the definition of the
+generated comparison. Its type is strictly below the supremum for
+the theory, since it can be extended by one. Thus $T\vdash W(P)$
+implies $\rho(P)<|T|=\rho(S)$. The same lemma gives the equivalence
+for the native order. Uniform termination on the diagonals would give $W(S)$.
+
+For clarity, the three-column words used here are generated.
+Start at the four-row seed and take digit two to obtain
+$000\,111\,222$. Keeping the first two columns, take digit one
+and truncate to width three by zero digits at every step.
+The third columns run through
+\[
+                    222,\ 221,\ 220,\ 211,\ 210,\ 200 .
+\]
+Truncation to width two gives $S$. Hence $S<A<B$.
+Apply the native order bound in $\Tt$ at $A$ and in $U$ at $B$.
+\end{proof}
+
+One can read the results as a distinction between two uses of
+comprehension. At a fixed diagonal length the argument constructs
+only finitely many sets by (2). Uniformity demands the existence
+of arbitrarily long finite lists. Collecting the lists into one
+set permits induction on arbitrary well-founded suffix trees
+with the entire sequence as parameter. The lower obstruction at
+$S$ is exact under the pair calibration. Neither a reversal to
+an induction scheme nor a matching obstruction at $A$ or $B$
+has been established.
+
+The accompanying Lean file checks concrete paths and several
+individual expansions against the BM4 reference. The general
+class argument, the complexity calculation and the applications
+of the ordinal comparisons are mathematical arguments.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A.~P.~Goucher,
+\emph{The proof-theoretic ordinal of full second-order arithmetic
+and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision \texttt{fd800ec}},
+especially \texttt{Source/Foundation/BMS}.
+\bibitem{hunter} R.~Hunter, \emph{Well-Orderedness of the
+Bashicu Matrix System}, \href{https://arxiv.org/abs/2307.04606}{arXiv:2307.04606}.
+\bibitem{pairs} \emph{The two-row segment of BM4 and the first
+impredicative comprehension fragment}, companion manuscript,
+Theorem 1.2 and its ordinal calibration.
+\bibitem{ps} Koteitan, \emph{pss-proof}, formalization of the
+pair-sequence translation and Naruyoko's bijectivity theorem,
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}{source revision \texttt{d1be91f}}.
+\end{thebibliography}
+\end{document}

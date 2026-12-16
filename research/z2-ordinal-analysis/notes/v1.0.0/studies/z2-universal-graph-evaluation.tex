@@ -1,0 +1,426 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[left=1in,right=1in,top=.9in,bottom=.9in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Num}{\mathcal F}
+\title{Universal numerical evaluation on a three-vertex graph}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+One transitive edge on three vertices changes the class of ordinary
+numerical functions computed by colored interval copying. With the
+edge, the class consists exactly of primitive recursive substitutions
+into a universal evaluator for fixed starts with one fewer color. The
+enlarged graph computes a function eventually greater than every
+function computed from the original graph. Equivalently, one call
+to the length of the linearly scheduled Bashicu run at the same
+seed height suffices, with primitive recursive pre- and postprocessing.
+The interpreter implements
+variable primitive recursive instructions using only a one-color
+graph on three vertices. No ordinal comparison occurs in its program.
+\end{abstract}
+\maketitle
+\section{Programs and their numerical functions}
+An $h$-color graph is a finite ordered set of vertices with forward
+relations $R_k$ for $k<h$. From last vertex $b$ one may delete $b$,
+or choose $aR_rb$, keep the prefix below $a$, and replace $[a,b]$ by
+$m\ge1$ copies of $[a,b)$. Within the prefix, inside a copy, and
+from the prefix into a copy, edges are inherited. Between copies
+$i<j$ put
+\[
+ x_iR'_k y_j\ \Longleftrightarrow\
+ k<r,\quad xR_k b,\quad (y=a\ \text{or}\ aR_k y).
+\]
+A fixed program initializes numerical state by primitive recursion.
+In each live round a primitive recursive function of the state and
+graph either returns a number or supplies a move and updated state.
+Illegal moves return zero. At exhaustion one may apply a fixed
+primitive recursive readout to the stored state. The constructions
+also apply with a stored output register as the readout.
+
+Let $\Num(G)$ be the unary numerical functions of these programs
+started at $G$. Inputs of any fixed finite arity are coded by pairing.
+Let $\Num_h$ be the union over all finite $h$-color starts.
+An index $e$ specifies a literal finite starting graph and finite
+LOOP codes for the initialization, transition, and terminal readout.
+Malformed indices return zero. Let $U_h(e,x)$ be the result at input
+$x$. Its totality for fixed $h$ uses well-foundedness at that height.
+The LOOP syntax enumerates all primitive recursive functions
+\cite{mr}. The controller's cost convention permits a fixed
+primitive recursive computation per physical move.
+
+For $h\ge1$, let $D_h$ have vertices $0<1<2$, edges $0\to1\to2$
+in color $h$, and $0\to2$ in each lower color. Add $0R_h2$ to
+obtain $D_h^+$. Set
+\[
+ \mathcal P_h=\{x\mapsto U_h(p(x),q(x)):p,q\text{ primitive recursive}\}.
+\]
+
+\begin{theorem}\label{main}
+For $h\ge1$, $\Num(D_h^+)=\mathcal P_h=\Num(D_{h+1})$.
+Moreover $\Num(D_h)\subseteq\Num_h$, and a program on $D_h^+$
+computes
+\[
+       L_h(n)=1+\max_{e\le n}U_h(e,n).
+\]
+Thus $L_h$ eventually strictly dominates every member of $\Num_h$,
+including every member of $\Num(D_h)$.
+\end{theorem}
+
+\section{Interpreting a variable instruction}
+Write $B_d$ for a one-color star with root joined to $d$ leaves.
+Write $A$ for the complete ordered graph on three vertices in color
+zero. From $A$, the pivot at vertex 1 with $d$ copies gives $B_d$
+for $d\ge1$. From $B_d$ with $d\ge1$, pivoting at its root gives
+$m$ disjoint copies of $B_{d-1}$. No crossing color is available.
+
+\begin{lemma}\label{loop}
+A single program on $A$ evaluates arbitrary LOOP syntax and input.
+It can be run in a designated final interval of a larger graph,
+preserving the earlier columns.
+\end{lemma}
+\begin{proof}
+Use instructions zero, increment and copy, binary sequencing, and
+bounded repetition with the count read on entry. Maintain registers
+and a stack of pending instructions. Reserve one $B_d$ per pending
+instruction in reverse execution order. The degree $d$ is at least
+its syntactic depth, with atoms of depth zero. The first expansion
+chooses the depth of the input program, increased to one if needed.
+At a sequence instruction use two copies of $B_{d-1}$ and assign its
+two proper subprograms to them. At a repeat with positive entry count
+$m$, use $m$ copies for its body. The count is fixed before any of
+these copies executes. At an atom, update the registers once and delete
+its whole star, one vertex per move. A zero-count loop just deletes
+its star. The current width records how many deletions remain.
+The last deletion of an instruction sets up the next one. Padding
+in the initial degree and in the degrees of shorter children causes
+no difficulty in deleting a completed star.
+
+Each physical round uses primitive recursive arithmetic on finite
+codes. Induction on LOOP syntax gives the output and termination:
+sequence runs two correct smaller computations, and repetition
+runs a finite list of them. The same actions retain their required
+edges if the actual graph has extra marks. If a physical embedding
+uses spaced vertices, delete trailing padding before a move and
+use the mapped pivot, copying the corresponding representatives.
+The crossing rule preserves the ordered edge-preserving injection.
+Deletion and copying within the final interval retain the earlier
+prefix unchanged.
+\end{proof}
+
+\section{The universal evaluator}
+The children of $D_h^+$ at its new pivot have $m$ pairs
+$(0_i,1_i)$. Their first vertices form a complete $h$-color graph
+$K_m^h$. This permits a primitive recursively chosen initial width.
+
+\begin{lemma}\label{univ}
+There is a fixed program on $D_h^+$ computing $U_h(e,x)$.
+The same program layout evaluates any primitive recursively specified
+finite batch of such calls whose inputs and indices are known at the
+opening, and takes their maximum.
+\end{lemma}
+\begin{proof}
+For a simulated graph with $n$ vertices reserve, in the indicated
+order, a terminal-readout clock $A$, then an anchor and a private
+copy of $A$ for each vertex, then one initialization clock $A$.
+Only the anchors carry the simulated edges. No edges between the
+clocks and other blocks are prescribed. This layout has $6+4n$
+vertices and embeds on the first vertices of the opening pairs.
+Passive partners are padding. Track the required graph and its
+ordered injection into the actual graph. In particular the simulated
+program reads its own graph, not the marks in the complete majorant.
+
+Run initialization on the rightmost clock and clear its remaining
+interval. At a live simulated round evaluate the transition on
+the private clock of the last anchor. It returns the entire tagged
+answer, including the next state, as one output of Lemma~\ref{loop}.
+Clear the clock and trim padding to expose the last anchor. On a
+legal logical pivot use the source anchor with the same color
+and multiplicity. Every copied logical vertex has its private
+clock in the copied interval, with all its required edges; the
+expended clock of the removed vertex is absent. Every required
+crossing anchor edge follows from the physical crossing rule,
+including the equality case at the pivot anchor. A logical deletion
+deletes the exposed last anchor. On exhaustion use the readout
+clock retained at the left. This also handles an initially empty
+logical graph. Early return and invalid moves produce the prescribed
+value. The finite code operations of the interpreter, including
+the maintenance of the injection and the deletion counts, are
+primitive recursive, independently of the simulated code.
+
+For a batch concatenate these layouts with no required edges
+between them, in reverse order of execution. Reserve one additional
+leftmost vertex per job. The sum of the layout widths and these
+markers is primitive recursive in the batch. The next job starts
+after the preceding job returns, its unused physical suffix and
+padding have been trimmed, and its marker is deleted. Record the
+running maximum on this deletion. Any change of control with no
+graph operation of its own is incorporated into the preceding
+transition or the next legal move. Thus every nonreturning physical
+round spends a move. An empty batch may return a fixed default.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Primitive recursive preprocessing in Lemma~\ref{univ} gives
+$\mathcal P_h\subseteq\Num(D_h^+)$. Its batch version gives $L_h$.
+If $e$ codes a fixed $h$-color program then $L_h(n)>U_h(e,n)$
+whenever $n\ge e$.
+
+For the upper inclusion run the first round of a \emph{fixed}
+program at $D_h^+$ by primitive recursion on its input. An immediate
+return can be encoded as a constant program. Otherwise encode the
+finite child, updated state, and fixed residual program in an index.
+The child of an ordinary pivot of color $r$, or the new pivot with
+$r=h$, has the pairs above with a clique on their first vertices in
+the colors $k<r$. The remaining marks go from each first vertex
+to its passive partner in color $h$. The pivot at 1 gives a
+monochromatic star and deletion gives a single edge.
+
+In the paired graphs a color-$h$ pivot ends at a passive vertex with
+no other incoming color. It creates no crossing marks. All ordinary
+crossing marks stay between active vertices. These facts persist under
+copying. Hence relabel the exceptional color zero and preserve the
+ordinary palette. Each logical move can be replayed in the relabeled
+graph, since every required strict comparison between crossing colors
+involves only ordinary colors. The simulated program keeps its
+original graph in its state to ignore extra physical marks
+\cite[Lemma 4.2]{sparse}. Thus the residual index uses at most $h$
+colors, and is primitive recursive in the original input. The same
+argument on $D_{h+1}$ uses at most $h$ colors. Conversely its
+color-$h$ pivot at 0 already supplies $K_m^h$ on the first vertices
+of the pairs, so the lower construction applies there as well.
+
+Finally $\Num(D_h)\subseteq\Num_h$ even for $h=1$. Relabel the
+color-$h$ edges by zero already at the initial graph. The initial
+pivot at 1 creates no crossing marks, because the only possible
+lower source lies to its left. Every necessary crossing for the
+other initial pivots uses two ordinary colors. All subsequent
+positions satisfy the preceding passive-vertex argument, or are
+monochromatic stars and their descendants (the latter use only a
+single logical color). Replay the given fixed program in this fixed
+$h$-color majorant, keeping the original graph as data.
+\end{proof}
+
+\begin{corollary}\label{unary}
+For each $h\ge1$, $\Num(D_h^+)$ consists exactly of the functions
+\[
+         n\longmapsto v\bigl(n,L_h(u(n))\bigr),
+         \qquad u,v\ \text{primitive recursive}.
+\]
+\end{corollary}
+\begin{proof}
+Preprocessing and postprocessing by fixed primitive recursive
+functions can be folded into the controller of $L_h$.
+For the converse use the normal form $U_h(p(n),q(n))$.
+Fix a numerical interpreter with one primitive recursive microstep:
+sequence and loop expansion each cost one, atoms cost one, and
+separate dispatch instructions perform the fixed graph update,
+code checks and store operations. All register and stack operations
+here act on finite codes. Cost refers to these microsteps.
+
+There is a primitive recursive \emph{syntactic} transformation of
+any fixed lower program to a program on its same graph that returns
+the microstep count of this interpreter. For a LOOP instruction
+append an update of a private counter for each charged operation.
+At a sequence or a bounded repeat charge its expansion once and
+instrument its children recursively. Rename registers so the
+counter is private. Instrument the initialization and terminal
+readout as well. Add the fixed dispatch charges when the tagged
+transition result is available. For an illegal proposal the
+instrumented program explicitly returns the count instead of
+submitting that proposal. The counter measures only the original
+computation. Treat a malformed index by a fixed constant-count
+program. This constructs codes without executing the input code.
+
+Let $a(n)$ be the code for this instrumented program obtained from
+$p(n)$ with the argument fixed to $q(n)$. Specialization is primitive
+recursive (prefix a register initialization to a literal). In its
+instrumentation keep the cost convention for the original input,
+omitting specialization overhead. On any input the program at
+index $a(n)$ therefore returns the needed bound. With
+$u(n)=\max\{n,a(n)\}$, the defining maximum gives
+$L_h(u(n))>U_h(a(n),u(n))$. Iterate the fixed primitive recursive
+microstep for this many steps on the original index and input,
+retaining a completed output once it is obtained. This bounded
+replay gives the required $v$.
+\end{proof}
+
+\section{A normal form using only matrix expansion}
+Let $T_j(u)$ count the native moves from the two-column Bashicu
+seed $s_j=(0^j,1^j)$ to the empty array, using the successive digits
+$u,u+1,\ldots$. Here a copy of multiplicity $m$ has digit $m-1$.
+The function $T_j$ has no program index in its definition.
+
+\begin{theorem}\label{greedy}
+For every $h\ge1$,
+\[
+ \Num(D_h^+)=
+ \{\,n\longmapsto v(n,T_{h+1}(u(n))):u,v\ \text{primitive recursive}\,\}.
+\]
+Here the change of numerical argument $u$ is allowed to be any
+primitive recursive function.
+\end{theorem}
+\begin{proof}
+After its first move the greedy native run has the diagonal of
+width $u(n)+1$ in $h$ rows, with full strict-ancestor graph
+$K_{u(n)+1}^h$. At $D_h^+$ buy this many pairs and use their first
+vertices. Store the array and the current digit numerically and
+make its native pivots on these represented columns. Native
+expansion on its ancestor graph has the displayed graph rule
+\cite{pivots}. Trim padding as necessary. Counting the initial
+move and all later native moves computes $T_{h+1}(u(n))$.
+
+For the converse fix the program on $D_h^+$. Its first round and
+the projection of its child give, by Theorem~\ref{main}'s proof,
+a primitive recursively computed $h$-color starting graph and
+initial state, with a \emph{fixed} residual controller. Indeed
+the original program is fixed: store the child type and original
+graph, and use a fixed case distinction to project its moves.
+Encode an immediate return as a trivial residual computation.
+The same construction can be applied to the fixed program for $U_h$.
+
+Compile the entire residual transition to a fixed LOOP program.
+Its registers receive the numerical state and the code of the
+logical graph. It computes the return or move, updated numerical
+state, and the \emph{code of the next logical graph}. It also
+validates the move. Use a tuple code whose components are bounded
+by the code, or keep these outputs in separate registers. The
+readout is treated by a fixed LOOP program as well. In particular
+the interpreter does not inject a newly computed graph code into
+its registers for free between transitions.
+
+Start directly from $s_{h+1}$ and choose the diagonal wide enough
+for the layout of Lemma~\ref{univ} for this residual computation.
+Take a primitive recursive bound $u(n)\ge2$ for that opening digit,
+all initial register values, and the depths of the fixed LOOP
+programs. In the resulting full $h$-row mask run the decorated
+simulation. After $t$ physical graph moves, every data register
+of the LOOP computation is at most $u(n)+t$. Zeroing and copying
+preserve the bound, and a single increment costs at least one
+physical move. At a reset, the next registers are outputs of the
+preceding charged computation, or zero or fixed constants.
+Private stack codes and physical embedding data maintained by the
+controller can be larger. They are never used as numeric inputs
+to LOOP or as copy counts. A bounded repeat uses the value of a
+register on entry, sequence uses two copies, and opening a private
+clock uses at most its fixed syntax depth (or one). A logical copy
+uses a digit returned in a charged register. Deletions use zero.
+Consequently every digit in this graph simulation is bounded by
+$u(n)+t$ when it is issued.
+
+Keep the current graph as a subgraph of the native ancestor mask.
+The arbitrary-pivot simulation of \cite{pivots} exposes the chosen
+pivot using only digits 1 and 0, then uses the requested digit.
+Deletion uses zero. The result again contains the desired graph
+on the same columns, and each simulated move uses a nonempty
+finite native path. Thus the native time when a digit is used is
+at least its graph time. All native digits at time $s$ are bounded
+by $u(n)+s$, including those of the opening and the preparations.
+
+The greedy run bounds the length of every finite native play so
+controlled \cite{greedy}. To see this, if the smaller play is at
+a proper prefix of the greedy array it may wait while the greedy
+play advances, since a move retains the old array except possibly
+its last column. At equality advance both: the expansion at the
+smaller digit is a prefix of the expansion at the larger. The
+greedy time never lags the smaller time. When the greedy array is
+empty the comparison has consumed all moves of any finite smaller
+play. It follows that the simulation uses at most $T_{h+1}(u(n))$
+physical graph moves. Bounded iteration of its fixed primitive
+recursive round function, with one final return test, recovers
+the numerical output. This is the claimed $v$.
+\end{proof}
+
+\begin{corollary}\label{fixed}
+Let $T[A](x)$ count the same greedy moves from the fixed matrix $A$.
+Let $E_m^h$ be the $h$-row diagonal on $m\ge1$ columns. Then
+\[
+ \Num_h=\{\,n\mapsto v(n,T[E_m^h](n+c)):
+          m,c\text{ fixed},\ v\text{ primitive recursive}\,\}.
+\]
+The function $T_{h+1}(n)$ eventually strictly exceeds every member
+of $\Num_h$, at the same argument $n$.
+\end{corollary}
+\begin{proof}
+For a fixed graph and program, the whole decorated layout has
+fixed width $m$. Start from the full mask of $E_m^h$. Put only
+$n$ in an input register and evaluate initialization on its
+designated clock. All other initial values and all instruction
+depths are bounded by a constant $c$. The preceding proof works
+with initial budget $n+c$ and this fixed diagonal. Conversely the
+native greedy run on the diagonal and a fixed final readout are
+programs on the corresponding fixed graph.
+
+For domination apply the construction to a fixed program computing
+$g(n)=f(n)+n+1$. To obtain this program on the original graph
+retain $n$ and postprocess every return, explicitly handling an
+illegal proposal before submitting it. Start now at $s_{h+1}$
+with initial budget $n$. For all sufficiently large $n$ it covers
+the fixed opening width, templates, and all initial constants.
+The value $g(n)$ is read from a charged output register; the
+initialization, final addition and readout all run as LOOP code.
+If $t$ physical moves were taken, its value is at most $n+t$
+and $t\le T_{h+1}(n)$. Hence
+$f(n)<T_{h+1}(n)$ eventually.
+\end{proof}
+
+The height in Theorem~\ref{greedy} cannot be lowered uniformly.
+For $h>1$, one call to $T_h$ with primitive recursive pre- and
+postprocessing gives $\Num(D_h)$, a subclass of $\Num_h$.
+At $h=1$ the clock $T_1$ is primitive recursive. In both cases
+the smaller class omits $L_h$.
+
+\section{Provably total functions}
+The first-projective numerical comparison in \cite{pivots} identifies
+$\Num_2$ with the functions having a
+$\Pi^1_1\text{-}\mathsf{CA}_0$-provably total index, subject to
+the fixed-diagonal and numerical extraction results specified there.
+On these inputs $L_2$ eventually strictly dominates \emph{every}
+such numerical function, and consequently has no such index.
+The single fixed graph $D_2^+$ computes it by the algorithm above.
+Corollary~\ref{fixed} gives the same dominance for $T_3$ and gives
+the fixed-diagonal description for every $h$. The two-row
+specialization and domination by $T_3$ were also obtained by a
+different argument in \cite{two}.
+Fixed-height termination yields a $Z_2$ proof of totality for the
+actual evaluator. This separates the two three-vertex starts using
+ordinary numerical functions without an oracle or a decision-rank
+argument.
+
+Under the full-system numerical comparison of \cite{graphs} one
+also has
+\[
+ \{f:f\text{ has a } Z_2\text{-provably total index}\}
+       =\bigcup_{h\ge1}\mathcal P_h .
+\]
+Indeed $\Num_h\subseteq\mathcal P_h$ by constant program index,
+and $\mathcal P_h\subseteq\Num_{h+1}$ by Theorem~\ref{main}.
+There is a recursive universal evaluator for indices carrying their
+own finite height. If its numerical function had a $Z_2$-provably
+total index, diagonal application followed by successor would have
+one as well. A fixed finite graph program for that diagonal would
+contradict its value on its own index. Each fixed $U_h$ does have
+a $Z_2$-provably total index by its fixed three-vertex start.
+The reverse inclusions from theory proofs to graph programs use
+the cited proof-theoretic inputs. The graph interpreter provides
+no uniform PRA verification of those inclusions.
+
+\begin{thebibliography}{9}
+\bibitem{mr} A. R. Meyer and D. M. Ritchie,
+\emph{The complexity of loop programs}, Proc. ACM National Meeting
+(1967), 465--469, \href{https://people.csail.mit.edu/meyer/meyer-ritchie.pdf}{Theorem 1}.
+\bibitem{graphs}\emph{Ordinal ranks of colored interval copies},
+companion paper, Section 5.
+\bibitem{pivots}\emph{Choosing a pivot in the Bashicu matrix system},
+companion paper, section on comprehension and computation.
+\bibitem{greedy}\emph{Greedy lengths in the Bashicu matrix system},
+companion paper, lemma on the longest linearly controlled play.
+\bibitem{two}\emph{Successive Bashicu digits and the provably total
+functions of first projective comprehension}, companion paper.
+\bibitem{sparse}\emph{Sparse parent graphs for Bashicu expansion},
+companion paper, Sections 3--4.
+\end{thebibliography}
+\end{document}

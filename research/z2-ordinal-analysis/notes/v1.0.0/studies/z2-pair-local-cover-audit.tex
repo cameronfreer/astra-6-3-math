@@ -1,0 +1,129 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Tr}{\operatorname{Trans}}
+\newcommand{\pairOp}{\operatorname{oper}}
+\newcommand{\otOp}{\operatorname{operB}}
+\title{Local covering for the translation of pair sequences}
+\date{December 2026}
+\begin{document}
+\maketitle
+Write \(L=D_0D_\omega0\), and let \(<_{B}\) be Buchholz's syntactic
+comparison on standard terms. A countable standard pair word is a
+nonempty descendant of a diagonal \(((j,j))_{0\le j\le v}\) by
+positive pair indices. These words have native histories from the
+three-row Bashicu seed \(s_3\). At width greater than one the pair
+operation with index \(n\ge1\) has native digit \(n-1\).
+We use the corrected definitions at revision
+\href{https://github.com/koteitan/pss-proof/tree/d1be91f79265f0b0a07b8b04e72f5fd936deff3a}
+{\texttt{d1be91f}} of the pair-sequence development.
+
+\begin{proposition}
+Let \(M\) be a countable standard pair word and let \(t\) be a standard
+term with \(t<_{B}\Tr(M)\). There is an \(n\ge1\) for which
+\[
+   t\le_B\Tr(\pairOp(M,n))<_B\Tr(M).
+\]
+The witness can be found by searching just the values of \(\Tr\) on
+the immediate native children.
+\end{proposition}
+\begin{proof}
+The translation is a standard term below \(L\). The terms below \(L\)
+have finite subscripts. The nonzero term \(\Tr(M)\) has domain \(1\)
+or \(\omega\). For the latter two syntactic facts see
+\texttt{19-alphabet-below-bound}, in particular
+\texttt{domTag\_cases\_of\_bound}. If the domain is \(1\), take \(n=1\).
+By \texttt{successor\_fseq} in module 15 the translations are respectively
+\(D_00,0\), or \(\Tr(M)\) is obtained by appending \(D_00\)
+to the child's principal list. In the list comparison \(D_00\) is
+the least principal and appending it produces the immediate successor.
+Thus the child dominates \(t\).
+
+If the domain is \(\omega\), apply \texttt{y4\_bachmann} to the two
+standard, finite-subscript terms \(\Tr(M),t\), obtaining \(m\) with
+\(t\le_B\otOp(\Tr(M),m)\), where \(m\) is written as a numerical
+term. Then \texttt{fseq\_relation} in module 16 gives \(n\ge1\)
+with \(\otOp(\Tr(M),m)\le_B\Tr(\pairOp(M,n))\).
+In either case \(M\) has width greater than one: the only countable
+standard singleton is \(((0,0))\), whose translation is zero.
+The strict upper inequality is \texttt{Trans\_fseq\_descend}
+in \texttt{8.7-termination}. The search therefore succeeds.
+\end{proof}
+
+\section*{Arithmetic for the two evaluations}
+The local proof uses two different recursion schemes. We record their
+arithmetical interpretations to distinguish the numerical operations
+from induction on the order of standard terms.
+
+In \texttt{PSS/Trans.lean}, \texttt{TransAux} and \texttt{MarkAux}
+have common fuel \(8(\nu(M)+1)(|M|+1)+8\). Before reading any returned
+value, a node of the joint computation can list all its possible
+recursive queries at the preceding fuel. The word is either
+\(\operatorname{Red}(M)\), the predecessor, or one of the two pieces
+of the final component split. The possible marks are the input mark,
+the computed admissible parent, or the input mark minus the cut
+position (with truncation at zero). A branch testing whether the
+predecessor translation is zero may schedule both alternatives and
+discard the unused result. The reduction procedure in
+\texttt{PSS/Red.lean} has fuel \(\nu(M)+1\); its component, channel,
+and core-reduction recursive arguments also precede the returned
+values. Build these query trees one level at a time by primitive
+recursion on the fuel, then fill the finite tables from leaves to
+root. The parser, marked-context replacement and the row scans use
+bounded finite strings. This gives primitive recursive translations
+and a PRA proof of the defining evaluation equations. It leaves
+the order-preservation and standardness theorems as separate proofs.
+
+In \texttt{Buchholz-rel-ord-6.lean} (lines 33--86),
+\texttt{bOperCore} jointly defines the fundamental sequence and its
+auxiliary sequence \(x_i\). A call on a term, a principal, or a list
+has the natural-number triple \((w,0,0)\) formed from its structural
+weight; a call computing \(x_i\) for a body \(b\) has triple
+\((w(b),1,i)\). Each component is compared lexicographically.
+At the nested call in the collapsing case, both the auxiliary sequence
+for \(b\) and the subsequent evaluation on \(b\) have smaller first
+coordinate than the enclosing principal. To compute \(x_{i+1}\)
+use \(x_i\) at the same body, then evaluate at \(b\) with the resulting
+argument. The former reduces \(i\), the latter changes \(1\) to \(0\).
+All other term, list and principal calls use smaller structural weight.
+Code a finite evaluation by a tree whose nodes record their input,
+clause, and output. Validity is a primitive recursive check.
+PA proves that every input has such a tree by nested arithmetic
+induction on the three coordinates, universally quantifying the
+unchanged or as yet unknown second argument of a term evaluation.
+Finite trees paste for the two successive calls. Uniqueness follows
+by induction on a supplied tree. This proves PA-total recursiveness
+of \(\otOp\), and makes its graph available in
+\(\mathsf{ACA}_0\). The weight here is the syntactic size in
+\texttt{bOperMeasure}; the descending relation on Buchholz terms
+plays no part in this calculation.
+
+\section*{An inverse under the local hypotheses}
+Over \(\mathsf{ACA}_0\), assume the arithmetical assertions that
+diagonal translations are cofinal below \(L\), that generated
+translations are standard, and that the displayed local covering
+inequality holds on generated words. Then
+\(\mathsf{WF}(C_3)\), pathlessness of the changed-digit tree of
+\(s_3\), implies that every standard \(t<_B L\) is a translation.
+Choose a diagonal strictly above \(t\) using
+\texttt{exists\_trans\_gt} in module 20. Until equality, search for
+the least positive index satisfying the displayed inequality.
+If equality is never reached, iteration produces a path in \(C_3\):
+the initial diagonal has a one-move native history and each selected
+index contributes one changed digit. Arithmetical comprehension
+suffices to collect the finite iterates, giving a contradiction.
+This proves surjectivity without assigning ordinals to terms or
+minimizing in their order. Uniqueness follows if one also supplies
+strict monotonicity of the translation on the linear order of
+generated words.
+
+The finite induction in \texttt{y4\_bachmann} is on structural
+weight (syntactic cofinality file, lines 1438--1448); the proof
+of \texttt{Trans\_preserves\_OT} starts with induction on a finite
+standard-generation witness. These observations and the two evaluations
+above identify a route to discharge the local hypotheses in arithmetic.
+A verification of the full arithmetic dependency closure of modules
+15--16 and the two translation invariants remains outstanding.
+\end{document}

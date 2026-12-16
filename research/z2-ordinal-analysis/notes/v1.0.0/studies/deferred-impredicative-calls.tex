@@ -1,0 +1,381 @@
+% Self-contained research addendum. Compile twice with pdflatex.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\ot}{\operatorname{ot}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Call}{\mathsf{call}}
+\newcommand{\Wait}{\mathsf{await}}
+\title{Epsilon terms and deferred calls in impredicative reduction}
+\date{December 2, 2026. Research note.}
+\begin{document}
+\begin{abstract}
+We give a primitive recursive rank for a two-stage reduction whose second recursive call depends on the value returned by the first. The continuation controls may be cofinal below the control of the original cut. Closing a calibrated base order under Cantor normal forms with epsilon constants preserves its proof-theoretic calibration and supplies bounds for finite-type expressions on bounded domains. We distinguish the resulting call-by-value inequality from the higher-type bounding assertion required for unrestricted collapse.
+\end{abstract}
+\maketitle
+\section{An operational notation}
+Let \(C\) be a primitive recursive linear order with initial segments \(C_i\) increasing to \(C\), each recursive, such that \(\Z\vdash\mathrm{WO}(C_i)\) for every standard \(i\). For the exact type statement assume in addition
+\begin{equation}\label{base}
+       \ot(C)=|\Z|_{\Pi^1_1}.
+\end{equation}
+For example, the \(C_i\) in the finite-tree manuscript are the finite initial sums of its two-table game blocks. That manuscript argues~\eqref{base} using model reflection and arithmetic ranking. The following construction and its local comparison proofs work for any primitive recursive linear order. Only the calibration corollary uses this earlier identification.
+
+\begin{definition}
+The terms of \(\E(C)\) are constants \(e_b\) (\(b\in C\)) and finite nonincreasing exponent lists, including \(0=[]\). A list with just one entry equal to a constant \(e_b\) is excluded. Compare constants by their indices. For every other comparison, expand a constant \(e_b\) to the exponent list \([e_b]\), leave a list unchanged, and compare the resulting lists lexicographically, with shorter proper prefixes first. Compare their entries by the same rules.
+\end{definition}
+
+Put \(\omega^x=[x]\), using \(e_b\) as normal form for \([e_b]\). Natural sum \(x\mathbin{\#}y\) merges the two expanded lists, sorts in decreasing order, and performs the same singleton normalization. The symbol \(\omega^x\) now takes another term of the \emph{same} sort as its argument; this differs from placing a single outer list constructor on a base order.
+
+\begin{lemma}\label{linear}
+Validity and comparison are primitive recursive. The comparison is a strict linear order. Every exponent of a nonempty nonconstant term is strictly smaller than the term. The operation \(\#\) strictly preserves order in either argument.
+\end{lemma}
+\begin{proof}
+If both arguments are constants there is no recursive call. Otherwise at least one compared exponent is a proper subterm. The lexicographic computation can thus be performed by a bounded table on subcode pairs. Validity additionally checks the sorting and singleton conditions. For linearity one can restrict any three terms to their finite support. List the finitely many occurring constants in increasing order and interpret them by \(\varepsilon_0,\ldots,\varepsilon_{m-1}\) in that order. Interpret a list by the indicated Cantor sum. The comparator computes exactly the comparison of the values by induction on the total number of nodes in the compared terms. For constant against constant this uses only their relative order; otherwise use uniqueness of Cantor normal form. Equality of values forces equality of terms: the only possible collision of a constant with a nonconstant is a singleton having that constant as its unique exponent, which is excluded (use the same induction on subterms). To verify the subterm property directly, induct on list depth: its leading exponent \(a\) is below \(\omega^a\) if it is nonconstant and positive, while if \(a=e_b\) the list must have an additional entry. The zero-exponent case is immediate. The common finite interpretation therefore proves the asserted subterm and order properties. The largest exponent at which multiplicities differ remains unchanged after merging a common list, proving strictness for \(\#\).
+
+The elementary order properties also have syntactic induction proofs. For transitivity compare the first differing entries in three expanded lists. If a pair consists of constants, the comparison of their singleton expansions is its base-order comparison. At a triple of entries either all are constants or comparison at the differing index has replaced at least one nonconstant by a proper subterm. Induct on total subterm size, including the two-way equality and antisymmetry tests. For the subterm property, induction gives \(a\leq\omega^a\) for the leading exponent \(a\), with equality only for constants; in the equality case the extra entry gives strictness. This argument works arithmetically with the base-order laws as hypotheses.
+\end{proof}
+
+\begin{theorem}\label{well}
+Full second-order arithmetic proves \(\mathrm{WO}(B)\to\mathrm{WO}(\E(B))\) for coded linear orders \(B\).
+\end{theorem}
+\begin{proof}
+Call a term accessible if its strict predecessor segment is well-ordered. Full comprehension forms the set of accessible terms. Accessibility of \(a\) implies well-ordering of the segment including \(a\). The list order on a well-order is well-ordered: induct on its largest allowed exponent, observing that permitting repetitions of a new maximum forms an \(\omega\)-sum of copies of the previous initial list order. At a limit take the nested union of initial segments; a descent is bounded by its first member. Include the empty list throughout.
+
+It follows that a nonempty list with accessible leading exponent \(a\) is accessible. Indeed each smaller term expands to a nonincreasing list of exponents at most \(a\), and expansion preserves comparison on those terms. Zero is accessible. Induct now on \(b\in B\) to show \(e_b\) accessible. Every term below \(e_b\) uses only constants indexed strictly below \(b\), by the subterm property. Those constants are accessible by the outer induction hypothesis, so structural induction, using the list case, makes every term below \(e_b\) accessible. A descent below \(e_b\) would contradict accessibility of its own first member. Finally induction on terms makes all of \(\E(B)\) accessible.
+\end{proof}
+
+The support of a term is the finite set of constant indices occurring in it. One has
+\begin{equation}\label{cap}
+       x<e_b \quad\Longleftrightarrow\quad
+       (\forall c\in\supp(x))\,c<b .
+\end{equation}
+Necessity follows from subterm domination. For sufficiency use structural induction: a nonempty list whose first exponent is strictly below \(e_b\) is lexicographically smaller than \([e_b]\). Consequently \(\E(C_i)\) is an initial segment of \(\E(C)\).
+
+\begin{proposition}[Exact type, conditional on~\eqref{base}]\label{exact}
+\(\ot(\E(C))=|\Z|_{\Pi^1_1}\). Every term is contained in a recursive initial segment whose well-ordering is provable in \(\Z\).
+\end{proposition}
+\begin{proof}
+The constant map embeds \(C\), giving the lower bound. Every term is in some \(\E(C_i)\), since its support is finite. Each of these is an initial segment provably well-ordered by Theorem~\ref{well}. Their types therefore give the upper bound by the definition of the proof-theoretic ordinal. This proof makes no claim that \(\Z\) proves \(\mathrm{WO}(\E(C))\) uniformly.
+\end{proof}
+
+\section{A two-stage principal reduction}
+A characteristic case of Towsner's full-system reduction is the principal \(\mathrm{Cut}\Omega^\flat\) in the proof of Theorem~5.14 of~\cite{full}. In schematic notation, if \(d_+\) is its positive premise and \(F\) is the lifted negative premise viewed as a proof transformer, the result requires evaluation of
+\[
+                    D\bigl(F(D(d_+))\bigr).
+\]
+The first \(D\)-call can be made from the initial data. The argument of the second \(D\)-call depends on what the first one returns. The following lemma handles that dependency for arbitrary returned values, provided the two strict control comparisons are available. It applies to an evaluator asking for a finite observation of a proof as well as to an evaluator returning a finite value. The lemma assumes no operation that completes an infinite proof in one machine step.
+
+\begin{theorem}[Deferred return]\label{return}
+Let controls be terms of \(\E(C)\). A call of control \(\beta\) may open a waiting frame of control \(\beta\) and issue finitely many calls of controls strictly below \(\beta\). On receiving the required results the frame may be removed and replaced by finitely many calls whose controls, computed from those results, are strictly below \(\beta\). A call or frame with no further work may be deleted. Every such transition in any finite stack or multiset has a primitive recursively calculated, strictly decreasing rank in \(\E(C)\).
+\end{theorem}
+\begin{proof}
+Give a live call of control \(\beta\) two copies of \(\omega^\beta\) and a waiting frame of that control one copy. Take the natural sum over all occurrences. On opening a call the multiplicity at exponent \(\beta\) drops by one; every new child contributes only exponents below \(\beta\). On resumption the final copy at \(\beta\) disappears and again all new exponents are smaller. Deletion is strict by positivity. Unrelated occurrences add the same multiset to either side. This is a comparison of finite codes and needs no appeal to their well-foundedness.
+\end{proof}
+
+For a single positive call of control \(\alpha\) and a particular continuation call of control \(\delta(v)\), the two strict comparisons are
+\[
+ \omega^\beta\mathbin{\#}(\omega^\alpha\mathbin{\#}\omega^\alpha)
+                  <\omega^\beta\mathbin{\#}\omega^\beta,\qquad
+ \omega^{\delta(v)}\mathbin{\#}\omega^{\delta(v)}<\omega^\beta .
+\]
+It is enough that each actually resumed control be below \(\beta\). There need not exist one ordinal \emph{below} \(\beta\) bounding every possible resumed control. If \(\delta(v)=\beta\) is permitted, the second inequality reverses. The frame cannot manufacture this missing strict comparison.
+
+\begin{proposition}[A certificate for bounded open expressions]\label{typed}
+Fix \(b\in C\), and interpret the base sort by \(I_b=\{x:x<e_b\}\). Interpret a product by the product of its interpretations and \(\sigma\to\tau\) by total functions sending arguments in the interpretation of \(\sigma\) into that of \(\tau\). Finite simply typed expressions formed with constants in \(I_b\), natural sum, maximum, \(x\mapsto\omega^x\), pairing, projections, abstraction and application preserve this interpretation at every finite type. In particular a base-valued continuation described by such an expression has output strictly below \(e_b\) on every permitted tuple of inputs.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{cap} gives closure under natural sum and exponentiation because they add no indices to the support. Maximum selects one operand. The assertion for terms with free variables follows by induction with assignments ranging over their stated interpretations. At abstraction extend the assignment by any argument in the indicated domain. At application use the function's range condition. This is an external soundness theorem for each finite type, and also applies to coded functions satisfying the appropriate range conditions. It contains no assertion that a single real codes the full hierarchy of function spaces.
+\end{proof}
+
+Thus for a parent with control \(e_b\), if the positive control is in \(I_b\) and its result is a certified input for such a continuation, Theorem~\ref{return} proves the principal call inequalities without an oracle for the result. An example of genuine input dependence is \(q(h,x)=\omega^{h(x)}\mathbin{\#}x\), of type \((I_b\to I_b)\times I_b\to I_b\). This calculation covers every \(h\) preserving \(I_b\). It does not identify an arbitrary proof transformer with such an \(h\).
+
+\section{A principal predicate cut}
+To specify what the call theorem does for formula substitution, consider the ordinary intuitionistic natural-deduction rules for existential predicate quantification. If \(X\) is fresh for \(\Gamma,R\), the principal conversion is
+\begin{equation}\label{pack}
+ \mathsf{unpack}\bigl(\mathsf{pack}(B,u);\,X,y.v\bigr)
+                      \ \longrightarrow\ v[B/X,u/y].
+\end{equation}
+Here \(\Gamma\vdash u:A(B)\) and \(\Gamma,y:A(X)\vdash v:R\); binders are renamed fresh first. Proof substitution after predicate substitution gives \(\Gamma\vdash v[B/X,u/y]:R\), for arbitrary \(B\), by induction on the two typing substitutions. With de Bruijn indices the construction consists of primitive recursions on syntax. New cuts in the target can act on the full formula \(B\).
+
+For example let \(A(X)=(X(0)\to R)\land X(0)\), and take \(v=(\pi_1 y)(\pi_2 y)\). A package with witness \((f,u)\) yields, after~\eqref{pack} and two projection contractions, the application \(f(u):R\). Here \(B(0)\) can have any projective complexity. If \(f\) is accompanied by a control expression as in Proposition~\ref{typed}, its application can be run as the continuation in Theorem~\ref{return}; a finite sequence of preliminary projection steps can be charged finitely many additional copies of the parent exponent. This supplies the strict ordinal comparison for the application \emph{with its control contract}. Subject reduction in~\eqref{pack} alone supplies no such contract for \(f\).
+
+\section{A boundary on the higher-type argument}
+In the open \(\Omega^\flat\) case of~\cite[proof of Theorem~5.14]{full}, an ordinal assignment at a function position is obtained by taking a supremum over admissible input deductions and over output positions above that position. Theorem~\ref{return} handles an executed return. The open rule additionally asks for a bound on the function before its particular argument is given. Even a finite-expression language can distinguish these requirements.
+
+\begin{lemma}\label{cofinal}
+Suppose \(c<d\) are adjacent indices in \(C\). Let \(x_0=e_c\mathbin{\#}1\) and \(x_{n+1}=\omega^{x_n}\). The \(x_n\) are strictly increasing and cofinal below \(e_d\).
+\end{lemma}
+\begin{proof}
+All have support \(\{c\}\), so they are below \(e_d\). Each is nonconstant, and \(x_n<\omega^{x_n}\). If \(y<e_d\), its constants have index at most \(c\). Bound its constants and zero by \(x_0\). Induct on \(y\): given a finite list with exponents less than \(x_n\), the list is strictly below the singleton \([x_n]=x_{n+1}\) by lexicographic comparison. For constants one can use a strict bound at the base since \(e_c<x_0\). This proves cofinality.
+\end{proof}
+
+In \(B_{1,1}\) the one-digit words with paired digits \(0=\pi(0,0)\) and \(1=\pi(1,0)\) are adjacent. Each is a leaf: an extension of length two has active slot \(1=c(\langle0\rangle)\), since the first test at witness length one needs the as-yet unread zero-row selector. The child label would have to be below the root-slot label zero. No other first digit lies between \(0\) and \(1\); the empty root is above both. Thus the cofinality example occurs in the actual game-block order. It shows why an open bound strictly below a \emph{given} successor anchor cannot in general bound all finite iterations starting at the preceding anchor. The next lemma exhibits a different choice of anchor for which a fresh smaller reserve can be calculated.
+
+
+\section{Fresh bounds inside an actual game block}
+We use the concrete \(C\) of the finite-tree paper in this section. Recall its address \(c(\emptyset)=0\), \(c(v^\frown j)=1+\pi(c(v),j)\); its depth-\(k\) label order \(G_k\); and the validity test in \(B_{r,k}\). At slot \(c(v)\) an active child needs a label below that of its parent. A proper extension of paired digits is smaller in KB order.
+
+A protected prefix of length \(m\) carries a strictly descending sequence \(h_0,\ldots,h_{m-1}\) in \(G_k\). Choose any input digits. For every \(j<m\), pair input digit \(j\)'s value with the label \(h_{|c^{-1}(j)|}\). This subscript is available since \(|c^{-1}(j)|\leq j\). The resulting block term \(p\) is valid: every required parent--child inequality holds, even without checking activity. The root with empty sequence is permitted.
+
+\begin{lemma}[Allocation]\label{allocation}
+Given such a prefix \(p\), a budget \(h\in G_k\) below its last budget (arbitrary at the empty root), and finitely many \(x_i<e_p\) in \(\E(C)\), one can calculate by primitive recursion a protected child \(q\) with last budget \(h\) such that
+\[
+             x_i < e_q < e_p\qquad\text{for every }i .
+\]
+\end{lemma}
+\begin{proof}
+Every index in the union of the supports lies below \(p\). Those in earlier blocks or on an earlier incompatible branch will lie below any child. For those strictly extending \(p\), take an input value bigger than every paired digit they use immediately after \(p\); if there are none, use zero. Append that input digit and the prescribed label for slot \(m\), using the budget sequence extended by \(h\). Cantor pairing of this input with the prescribed label is at least the input. Each surveyed extension is consequently smaller than the new child in KB order. Thus \(\supp(x_i)<q<p\), and~\eqref{cap} gives both strict inequalities. Extraction of supports, bounded maximum and construction of the child are primitive recursive. In particular no search for an infinite witness record occurs.
+\end{proof}
+
+This lets the return of a closed cut allocate an argument-dependent reserve. Suppose a call at \(e_p\) has received \(v<e_p\) and its continuation is given by a finite-type expression from Proposition~\ref{typed}. Include \(v\) and all scalar parameters in the surveyed list. If its free functional parameters preserve each allowed fresh cap (in the logical-relations sense of Proposition~\ref{typed}), the resumed control lies below \(e_q<e_p\). Theorem~\ref{return} then pays for the corresponding principal transition. The chosen cap depends on the returned proof data. One can repeat this construction under \(q\) as long as a smaller depth budget is supplied. Conversely, sibling allocations from the same parent and budget can be repeated arbitrarily often, each time surveying the previous sibling. Thus the side condition is on nesting, as distinct from the size of the predicate witness or the number of sibling witnesses.
+
+\begin{proposition}
+Fix a protected prefix \(p\) and an admissible next budget \(h\). Let \(q_n\) be the child formed with this budget and input digit \(n\). In \(\E(C)\),
+\[
+                 e_p=\sup_{n<\omega}e_{q_n}.
+\]
+\end{proposition}
+\begin{proof}
+Every child extends \(p\), hence \(e_{q_n}<e_p\). Given \(x<e_p\), apply Lemma~\ref{allocation} to the single observation \(x\). The constructed child uses the same prescribed label as the \(q_n\), and so equals \(q_n\) for its chosen digit \(n\). Thus \(x<e_{q_n}\). This proves the least upper bound assertion directly in the term ordering.
+\end{proof}
+
+This gives a finite term for the supremum of one explicitly generated family of bounds. If \(p\) itself was allocated under a larger prefix, this supremum lies strictly below the enclosing cap. A range bound at \(p\) alone does not imply range bounds at its descendants. For example, take \(p\) to be a block root, prescribe a positive next budget, and let \(F(x)\) return the anchor chosen by Lemma~\ref{allocation} on input \(x\). The function maps \(I_p\) into \(I_p\). Its value on zero is \(e_{q_0}\). Choose a protected child \(s\) of \(q_0\) at budget zero. Then \(0<e_s< F(0)\), so \(F\) fails to preserve \(I_s\). A proof that an actual transformer preserves the caps used after lifting must therefore use a property of that transformer.
+
+For freely generated functional terms the cap-preservation hypothesis survives substitution and application by Proposition~\ref{typed}. For example \(h\mapsto(x\mapsto h(h(x)))\) preserves it. The argument does not yet derive such contracts for the \(D_{m,\ell}\)-functionals in the full calculus. In particular, recursive reentry at the same syntactic level requires its own strict progress argument. Reusing the old last budget as the new one would invalidate the proof of protected-prefix formation.
+
+A sharper obstruction requiring no adjacency is this: no \(t\in\E(C)\) bounds the identity on the entire base sort. Given its finite support, choose a later block root \(e_b>t\). Theorem~\ref{typed} avoids this by using an explicit cap. The unresolved premise for the full reduction is a source-level construction of caps and strictly decreasing controls for both recursive calls, compatible with lifting and producing functions on arguments that are themselves proof transformers. Neither bounded-expression closure nor exactness of the enlarged order proves this premise.
+\section{Eventual comparison on a countable domain}\label{germs}
+Let \(p\) be a protected prefix admitting a further budget. Put \(I=I_p\). Section~5.1 of~\cite{full} compares functions by strict inequality beyond a threshold. We use the formulation in the proofs of Lemmas~5.2--5.3 there: the two functions are evaluated at the point \emph{beyond} the threshold. Thus
+\[
+ f\prec g\quad\Longleftrightarrow\quad
+       (\exists a)(\forall b\succ a)\ f(b)\prec g(b).
+\]
+At scalar sort use strict ordinal comparison. Products use componentwise strict comparison. The argument in~\cite{full} for the well-foundedness of the function sort uses a common bound for the countably many thresholds from a putative descending sequence. The following describes what happens if that domain is replaced by \(I\).
+
+\begin{proposition}\label{diagonal}
+There is a uniformly primitive recursive sequence of nondecreasing maps \(f_n:I\to I\) with \(f_{n+1}\prec f_n\) for every \(n\).
+\end{proposition}
+\begin{proof}
+Fix a next budget and the sequence \(u_j=e_{q_j}\) of Proposition~5.2. It increases strictly, since the paired digit increases with its input, and is cofinal below \(e_p\). Set
+\[
+ k(x)=\min\{j:x<u_j\},\qquad f_n(x)=\max(k(x)-n,0),
+\]
+where the last value is the finite ordinal. Lemma~\ref{allocation} computes a digit witnessing the search bound on \(j\). Thus bounded search suffices. The functions are nondecreasing. For \(x>u_n\) we have \(k(x)>n\), so \(f_{n+1}(x)<f_n(x)\). No \(x\in I\) is above every \(u_n\).
+\end{proof}
+
+Consequently even a monotone, effective, cap-preserving function need not belong to a class ranked by this comparison. This counterexample concerns a countable interpretation. The original qualitative proof uses an ordinal domain on which the countable thresholds can be bounded.
+
+\subsection{Finite queries at arbitrary finite levels}
+Here is a class on which a strict comparison nevertheless has a scalar rank. The class permits higher-type parameters to be passed as arguments. At each input slot allow either the scalar sort \(I\), or a function sort \(S\to I\) where \(S\) is a scalar sort or a nonempty finite product of earlier sorts. Assign the scalar level zero and a function level one greater than the maximum level of its input components. At function sorts admit \emph{all} functions with the stated domain and range. Interpret comparisons as above. Each sort has a strict common upper bound for any finite set: at a function sort take the pointwise maximum of its outputs plus one, and at a product take common upper bounds coordinatewise. Every sort is nonempty. Induction on sorts proves transitivity and irreflexivity of \(\prec\), using a common upper bound for two thresholds in the transitivity step. This argument needs no well-foundedness at the function sorts.
+
+Consider finite scalar expressions made from scalar inputs, constants in \(I\), maximum, ordinal addition, natural sum, exponentiation \(x\mapsto\omega^x\), and calls to the functional input slots. Scalar subexpressions are evaluated before being passed as arguments. A function-valued argument to a call at level \(j\) may be a lower-level slot, or a function specified using already evaluated scalar values and functional slots of level strictly below \(j\). Its entire value, including values on inputs at which it has not yet been evaluated, must be determined by those data. For instance one may pass \(g\), or the function \(y\mapsto g(y)\mathbin{\#}z\) with previously computed \(z\). Finitely many such expressions may be combined using scalar let bindings. These rules distinguish a stored scalar from a deferred computation in a function body. They guarantee finitely many scalar calls in the main evaluation. With oracle-free descriptions for the operations for forming function arguments, the syntax and the rank defined next are effective; no function equality test is needed in computing the rank.
+
+\begin{theorem}[A scalar rank for joint eventual comparison]\label{queryrank}
+Fix the input signature and the cap \(p\). For such an expression \(P\), evaluate its scalar inputs at \(e_p\) and replace every functional slot by the constant-zero function. This gives a term \(R_p(P)\) of \(\E(C)\) by primitive recursion. If \(P\prec Q\) as scalar-valued functions on the \emph{product} of their input sorts, then
+\[
+                         R_p(P)<R_p(Q).
+\]
+The same conclusion holds for a closed scalar inequality with no input slots.
+\end{theorem}
+\begin{proof}
+First choose \(u=e_{q_n}<e_p\) above the finitely many scalar thresholds and above every constant in both expressions. Use \(u\) at all scalar inputs, and zero functions in all functional slots. Write \(P_0(u),Q_0(u)\) for these evaluations. The evaluations at \(u\) and \(e_p\) are related by replacing the single index \(q_n\) by \(p\) and fixing the supports of all constants. This is an order embedding on the finite set of indices concerned. Renaming indices along such an embedding preserves and reflects comparison of normal forms. It commutes with merging exponent lists, exponentiation, selection of a maximum, and ordinary addition. In the last case a nonzero right summand discards precisely the trailing exponents of the left summand strictly smaller than its leading exponent and then appends its own list. Thus it suffices to prove \(P_0(u)<Q_0(u)\).
+
+Keep the scalar inputs fixed. Process functional slots in increasing order of level. Suppose the next slot is \(H:S\to I\), with comparison threshold \(L:S\to I\). Execute the two finite expressions in the current environment, with \(H\) still zero, and collect the finite set \(A\subset S\) of arguments actually passed to \(H\). Use the replacement
+\[
+ H'(s)=
+ \begin{cases}
+  0,&s\in A,\\
+  L(s)+1,&s\notin A .
+ \end{cases}
+\]
+Here \(L(s)+1\in I\) by closure of the epsilon segment. Take a strict common upper bound for \(A\) in \(S\); every argument above that bound is outside \(A\), by transitivity and irreflexivity. Hence \(H'\succ L\). This patch is an external existence argument in the full function space.
+
+Replay the two evaluations in temporal order. At a call to \(H\) the scalar arguments agree by induction on earlier replies. Any function arguments at this call depend only on those stored scalars and on lower-level slots, which have not changed. Thus the argument is in \(A\) and the reply stays zero. At a call to a previously patched slot the same reasoning shows the argument and reply unchanged. A higher-level slot still answers zero for every argument, even if the value of a functional argument has changed. An unprocessed slot at the current level also answers zero. This proves equality of all scalar results after each replacement. Lastly all slots exceed their respective thresholds. The assumed joint inequality now gives \(P_0(u)<Q_0(u)\), as required. The argument with only scalar inputs is its first step alone; for closed terms use the given inequality directly.
+\end{proof}
+
+The rank calculation skips arguments of zero-function calls. Its scalar result can exceed \(e_p\); it lies in \(\E(C)\), and only uses indices at most \(p\). A fixed later block therefore bounds all these ranks. The significance of the theorem is the forward implication from a semantic strict comparison to a finite term comparison. It does not decide the semantic comparison. The counterexample of Proposition~\ref{diagonal} inspects the codes of scalar inputs to find their cofinal indices; that operation is absent from the scalar grammar.
+
+Initial proof bounds in~\cite[Lemmas~5.9--5.10]{full} include an application of a parameter at level \(m\) to a tuple of parameters at lower levels. This is exactly the form of argument passing allowed here when those parameters are interpreted at the indicated finite sorts. The scalar arithmetic of~\cite[Theorem~5.11]{full} is also present. Theorem~\ref{queryrank} gives a finite rank for joint eventual inequalities between expressions in this syntax under the stated countable interpretation. A source assignment also involves changing sets of tags and comparisons between the different environments attached to two nodes. These are additional hypotheses to verify, as is preservation of the syntax by the recursive collapse \(D_{m,\ell}\).
+
+\begin{proposition}[Dependence of the second threshold]\label{currying}
+At the curried sort \((I\to I)\to(I\to I)\), the identity \(J(h)(x)=h(x)\) eventually strictly exceeds the zero functional. On the product sort \((I\to I)\times I\to I\), evaluation \(E(h,x)=h(x)\) does not eventually strictly exceed zero.
+\end{proposition}
+\begin{proof}
+For \(J\) take the outer threshold to be the zero function. Whenever \(h\succ0\), its value \(J(h)=h\) already exceeds zero in the required function order. For \(E\), take arbitrary proposed thresholds \(L,a\); choose \(x>a\). Change \(L(s)+1\) to zero at \(s=x\). The resulting function still eventually exceeds \(L\) and its value at \(x\) is zero. Thus no joint threshold works.
+\end{proof}
+
+In particular, the map in Theorem~\ref{queryrank} cannot be transported through arbitrary currying: it assigns the same zero value to both sides of the strict curried comparison above. The principal cut in~\cite[Section~5.2]{full} lets the placeholder exceed a supplied argument. A full notation proof has to retain that dependence when it passes from the open transformer to its application. A single joint threshold or an arbitrary range-preserving program cannot justify this step.
+\subsection{Extracting a dependent threshold}
+Call \(a\in I\) a threshold for \(h\succ0\) if \(h(x)>0\) whenever \(x>a\). Supplying \(a\) with \(h\) repairs the evaluation comparison in Proposition~\ref{currying}: after receiving \(h\) and its certificate, choose \(x>a\) and get \(h(x)>0\). In the game block, Lemma~\ref{allocation} chooses such an \(x=e_q<e_p\) above any additional finite list of scalar data.
+
+\begin{theorem}\label{modulus}
+Even on primitive recursive functions \(h:I\to\{0,1\}\) which are identically one except possibly at a single input, there is no partial computable operation on program indices guaranteed to terminate and return a valid threshold on this class.
+\end{theorem}
+\begin{proof}
+Given a Turing machine \(M\) on blank input, construct the following primitive recursive \(h_M\), uniformly on indices. On input \(x\), compute \(k(x)\) as in Proposition~\ref{diagonal}. Simulate \(M\) through stage \(k(x)\). If it first halts at a stage \(t\) in that simulation and \(x=u_t\), return zero. Otherwise return one. Since \(k(u_t)=t+1\), a machine first halting at \(t\) produces exactly one exceptional input \(u_t\). Every \(h_M\) belongs to the promised class. A threshold \(a\) for \(h_M\) forces \(u_t\leq a\) for any halting stage \(t\), and hence \(t<k(a)\). After computing the alleged threshold, simulation through stage \(k(a)\) would decide the halting problem.
+\end{proof}
+
+For a finite tower of curried scalar-valued bounds there is a constructive use of \emph{supplied} witnesses. At scalar sort take a strict majorant of any nonempty finite list by its maximum plus one. At a product take coordinatewise majorants, and at a function sort take the pointwise majorant of the output terms, abstracting the input variables. Induction on sorts verifies strict domination: the output comparison holds on every argument, so any threshold is admissible. These constructions preserve the cap at scalar outputs. Suppose a certificate for a curried comparison supplies the threshold for its first argument, and, after any argument strictly above that threshold, supplies the residual comparison certificate. Instantiating at the computed strict majorant, and repeating for each remaining argument, terminates by induction on the number of arrows and gives a strict scalar inequality at the selected tuple. This calculation permits later choices to depend on earlier ones. It applies to the arguments selected in this way. For a prescribed argument the certificate must instead establish that this argument meets the threshold. Theorem~\ref{modulus} explains why the necessary witnesses cannot generally be reconstructed from programs merely known to satisfy the semantic comparison.
+\begin{theorem}[A computable threshold from scalar syntax]\label{syntaxmodulus}
+Let \(P,Q\) have the same nonempty tuple of scalar inputs, scalar constants in \(I_p\), and no functional parameters. Use the scalar operations of Theorem~\ref{queryrank}. One can compute \(a\in I_p\) from their constants alone such that
+\[
+ P\prec Q\quad\Longleftrightarrow\quad
+   (\forall\vec x\in I_p)\bigl[(\forall i\ x_i>a)
+              \ \Longrightarrow\ P(\vec x)<Q(\vec x)\bigr],
+\]
+where the tuple quantifier ranges over tuples of the given arity.
+\end{theorem}
+\begin{proof}
+Take \(a=e_s\) by Lemma~\ref{allocation}, surveying the constants at the fixed budget. Suppose some tuple above \(a\) violates the inequality. Each \(x_i\) contains an index at least \(s\), by~\eqref{cap}, and all constant indices are below \(s\). For arbitrary proposed thresholds \(z_i\in I_p\), list in increasing order the finitely many indices at least \(s\) in the support of the tuple. Replace them in their indicated order by distinct child indices of \(p\). Choose the first new anchor above all \(z_i\) and all the old indices, and choose each subsequent one above its predecessor, by repeated sibling allocation. Fix the remaining support. This renaming embeds the combined finite support, preserves all scalar operations and fixes the constants. Its image tuple still violates the inequality. Each component now dominates one of the new anchors and hence exceeds its proposed threshold. Thus a failure above \(a\) rules out any eventual comparison. The converse uses the constant tuple of thresholds \(a\).
+\end{proof}
+
+In particular, if a scalar bound \(h\) given by this syntax is known to satisfy \(h\succ0\), a program can furnish a valid threshold from the syntax without a search for exceptions. Composing scalar bounds by substitution preserves the grammar; the same operation on the combined support produces a threshold for the composite whenever the required comparison holds. For a concrete principal application with a freely chosen scalar placeholder, this removes one semantic witness from the descent argument. It leaves open whether unrestricted \(D_{m,\ell}\) yields bounds with this finite-support invariance.
+\begin{theorem}[Thresholds for finite higher-type observations]\label{jointmodulus}
+Allow the functional slots of Theorem~\ref{queryrank} as well. Require every function-valued argument recipe, when tested at a supplied argument, to be a finite expression of the same kind, using only its captured scalars, its test arguments, and slots strictly below the level of the receiving call. This includes forwarding a lower-level slot unchanged. Let \(a\) be the anchor calculated from all scalar constants in these expressions, including their argument recipes, as in Theorem~\ref{syntaxmodulus}. Then
+\[
+ P\prec Q \quad\Longleftrightarrow\quad
+  (\forall \vec x>a)(\forall \vec H)\
+                P(\vec x,\vec H)<Q(\vec x,\vec H).
+\]
+Here the comparison on the left is joint eventual comparison. On the right each scalar input exceeds \(a\) and the functional inputs range over their entire sorts. If there are no scalar inputs, the right side is pointwise strict comparison on every tuple of functions. Comparisons of scalar terms may also be used as tests in finite conditionals.
+\end{theorem}
+\begin{proof}
+It suffices to transport any violating evaluation on the right beyond arbitrary proposed thresholds on the left. Record both finite computations, the scalar variables and replies, and, for each call, its slot, the recipes for its arguments with their actual scalar captures, and the returned scalar. In the recorded computations a scalar capture is thereafter a value; its original computation is already part of the record.
+
+Enlarge the record as follows, processing levels from highest to lowest. For each pair of calls to the same slot at the level under consideration with unequal recorded replies, their argument tuples were unequal. Choose a component distinguishing them. For a scalar component record its two unequal values. For a function component choose a test argument at which the two functions give unequal scalar outputs. Record the two computations on that test argument, together with the distinguishing outputs. Any functional components of the test argument may be introduced as fresh names for their original values. The type of a test argument is strictly below the level of the functional component being distinguished. The two computations can call only lower-level slots, including those newly named test inputs: this is precisely where the restriction on argument recipes is used. Forwarded slots are tested by a single call. Thus processing one level creates finitely many records and only creates new call records at strictly lower levels. After finitely many levels all requested distinguishing tests have been recorded. No procedure for finding witnesses of inequality of arbitrary functions is assumed.
+
+Include every recorded scalar in the finite support under consideration. Fix all indices below \(s\), where \(a=e_s\), and rename all indices at least \(s\) to distinct, increasing child indices above the proposed scalar thresholds as in the preceding proof. If there are no such indices, take the identity. Scalar constants in the program and its recipes are fixed. Scalar equality, strict order, the arithmetic operations, and the outcomes of scalar conditionals are preserved. Each original scalar input above \(a\) now exceeds its proposed threshold.
+
+Reconstruct the functional slots in \emph{increasing} order of level. For a call to a slot \(H\) at the current level, form its new key (its argument tuple) from the renamed scalar captures and the already reconstructed lower-level slots. Assign to this key the renamed recorded reply. This is a consistent finite table. Indeed, two keys requiring different replies have a recorded distinction. A scalar distinction survives renaming. A function distinction survives at the reconstructed test argument, because its two recorded test computations use only lower-level slots whose tables are already in place. Induction on their finite evaluation traces gives the two renamed outputs, which are unequal. This also covers distinct forwarded slots; there is no assumption that syntactically different functions are extensionally different.
+
+Extend each table with default value \(L(s')+1\) at other keys \(s'\), where \(L\) is the proposed threshold for that slot. For a fresh test name use zero as its default. Each original slot now strictly exceeds its proposed threshold: take a strict common upper bound for the finitely many table keys. The assignments exist in the full function spaces; evaluating equality of arbitrary keys is not part of the algorithm for \(a\). Finally, replay both main traces. Every scalar operation and branch produces the renamed value, and every oracle call finds its recorded reply at the reconstructed key. The original violation therefore persists above the proposed thresholds. Conversely, the right side immediately gives an eventual inequality by taking scalar thresholds \(a\) and zero functions as the functional thresholds.
+\end{proof}
+
+The tests at lower levels are necessary in the proof. For example, calls \(H(g)\) and \(H(g')\) with different replies require the reconstructed \(g,g'\) to remain distinct. Preserving their values at a single distinguishing input suffices. The theorem gives a computable scalar threshold from syntax \emph{conditional on a joint comparison}; it does not turn a comparison between curried functions into a joint comparison. Nor does it show that computing the bound for an open collapse requires only such finite observations.
+One consequence concerns the expression \(\beta(\vec u)\) in the bound for predicate substitution in~\cite[Lemma~5.9]{full}. With \(\beta\) freely ranging over its full function sort, no scalar expression \(Q(\vec u)\) independent of \(\beta\) can strictly dominate this application in the joint eventual order. Otherwise Theorem~\ref{jointmodulus} permits us to fix the other inputs above the calculated scalar threshold and then take \(\beta\) constantly equal to the value of \(Q\) there. This contradicts strictness. In particular one cannot discharge the substitution step by assigning the unconstrained input transformer an independent smaller scalar reserve merely because its queries are finite. The relation between the placeholder and the supplied transformer, or an explicit restriction on its range, matters already for this source rule.
+\section{The cut at a boundary of the rule hierarchy}\label{boundary}
+Fix the global bounds \(N,L\) of~\cite[Definition~4.3]{full}, and write \(T_{m,\ell}\) for its rank-zero theory and \(C_{a,t},R_{a,t}\) for its cut and Read rule families. In the following calculations the depth indices run from zero to \(N\) and the level indices from zero to \(L\). The cut families in \(T_{m,\ell}\) have indices strictly below \((m,\ell)\), in the order comparing level first. Its Read families have exactly the indices
+\[
+                 a<m\quad\hbox{or}\quad t<\ell.
+\]
+The domain theory \(T^-_{m,\ell}\) uses only the first alternative for Reads. These are the inequalities printed in the March 2024 PDF, p.~12.
+
+\begin{proposition}[A finite test of the printed collapse]
+For \(N\ge1\), the copying clause in the proof of~\cite[Theorem~4.18]{full} at stage \((1,0)\) can output a rule outside the asserted target \(T_{0,0}\), on a derivation of an arithmetic sequent with ordinal bound one.
+\end{proposition}
+\begin{proof}
+Take a root \(\mathrm{Cut}\Omega^\flat\) on \(\exists^2 X\,X(0)\) and use \(\mathrm{True}_{0=0}\) at both leaves. In the paper's sequent convention, side formulas propagate and weakening is implicit (Definitions~2.3--2.6). The end sequent is \(\{0=0\}\), without tags, and the positive eigenvariable is absent from both leaf conclusions. The complexity of the cut is \((0,0)\), since its matrix is a literal with an unleveled bound variable. Its three nodes have constant bounds \(1,0,0\), independently of the tag environment. The source \(T_{1,0}\) contains this cut; \(T_{0,0}\) contains no cuts. The clause in the proof copies the root unless it is a cut or Read of complexity \((1,0)\). Hence it copies this cut. This tests the defined transformation. The target of course proves the displayed sequent directly.
+\end{proof}
+
+\begin{lemma}[Stage differences and the level transition]\label{stages}
+Moving from \(T_{m+1,\ell}\) to \(T_{m,\ell}\) removes precisely \(C_{m,\ell}\) among the cuts, and precisely the families \(R_{m,t}\) with \(t\ge\ell\) among the Reads. At a level transition from \(T_{0,\ell+1}\) to \(T_{N,\ell}\) the lost cut family is \(C_{N,\ell}\), the lost Read family is \(R_{N,\ell}\), and the gained Read families are \(R_{a,t}\) with \(a<N,\ t>\ell\).
+\end{lemma}
+\begin{proof}
+Subtract the two strict initial segments of cut indices. For Reads, subtract the sets defined by the two displayed disjunctions above. This calculation includes \(m=0\) and \(\ell=0\).
+\end{proof}
+
+One can factor the level transition through an auxiliary \(T_{N+1,\ell}\) defined on the same finite index grid by the same inequalities. It has exactly the cuts of \(T_{0,\ell+1}\) and admits every Read on the grid. Thus the very same derivation embeds in the auxiliary theory, with unchanged conclusion. By~\cite[Definition~5.6]{full}, a bounded derivation at depth zero has scalar labels strictly decreasing between comparable non-Read positions. Viewed in the auxiliary theory these labels become constant functions of the extra tags and still satisfy every required comparison. This first part of the level transition is therefore effective on the derivation and its scalar labels. The remaining transition is from depth \(N+1\) to depth \(N\) at fixed level. In this formulation the new cut tag has depth \(N<N+1\) and its parent placeholder is present. At a general horizontal step the same statement holds at depth \(m<m+1\). A proof of the full transition must also account for the Read families in Lemma~\ref{stages}, including any Reads generated by the transformation. Changing a subscript in the cut clause alone does not verify that obligation.
+
+\begin{lemma}[Arbitrary predicate substitution]\label{depthsub}
+Replace a free predicate \(P^\lambda\) by a formula \(B\) in \(\chi\), avoiding capture. Let \(S\) be a set of tracked predicate variables disjoint from \(P^\lambda\) and the free predicate variables of \(B\). Write \(b=\operatorname{lvl}(B,\emptyset)\), and \(j=\max(0,b-(\lambda+1))\). In the measures of~\cite[Definition~4.2]{full} one has
+\[
+\begin{split}
+ \operatorname{dp}(\chi[B/P^\lambda],S)&=\operatorname{dp}(\chi,S),\\
+ \operatorname{lvl}(\chi[B/P^\lambda],S)&\leq\operatorname{lvl}(\chi,S)+j.
+\end{split}
+\]
+Consequently an old predicate binder keeps its depth and its level can rise by at most \(j\). Predicate binders newly inserted at atomic occurrences have the complexities of their corresponding binders in \(B\).
+\end{lemma}
+\begin{proof}
+If \(S\) misses all free predicate variables of \(B\), the defining clauses give \(\operatorname{dp}(B,S)=0\) and \(\operatorname{lvl}(B,S)=b\): at each first second-order quantifier the no-dependency clause applies. Negation and substitution of a number term for the numerical argument preserve both measures, by induction. Thus at a replaced literal its former depth zero stays zero and its former level \(\lambda+1\) increases by at most \(j\). Other literals are unchanged. Maximum and addition of one preserve the level estimate. At a second-order binder \(Y\) the dependency test on the tracked variables has the same truth value before and after replacement: \(P^\lambda\) is untracked and the replacement introduces no tracked free variable. In the dependent clause add \(Y\) to the tracked set; capture avoidance makes \(Y\) fresh for \(B\). In the independent clause use the empty set, as prescribed. Induction now gives both assertions. Apply the assertion with the singleton containing each old binder, renaming that binder first. At a newly inserted binder, the numerical argument of \(B\) is the only substitution into its own syntax.
+\end{proof}
+
+This proves the depth assertion used in~\cite[Theorem~4.6]{full} and supplies a numerical estimate for the accompanying level change for witnesses of arbitrary projective complexity. The estimate concerns the formula labels. For instance, replacing a predicate literal by an arbitrarily complex closed matrix can create new binder depths without changing the tracked depth of the context. It does not measure the recursive evaluation of the proof transformer which performs the substitution.
+
+\section{A bounded representation of functions at every finite type}\label{two}
+A returned function may range cofinally in an initial segment. We now give it a strictly larger placeholder, fixed before the return, and preserve its eventual comparisons under change of domain. The construction uses two representations of a value. One preserves its ordering; the other transports its arguments. This distinction already occurs for scalar functions.
+
+Let \(I=I_p\) and \(J=I_P\), where \(p<P\) are protected indices, each with an admissible further budget. Use the inclusion \(B_0:I\hookrightarrow J\); its range is strictly below \(e_p\). Call a map \(t:D\to D'\) cofinal on tails if for each \(v\in D'\) one can choose \(u\in D\) with \(x\succ u\Rightarrow t(x)\succ v\). The choice \(u\) is a threshold, and \(t\) need not be monotone. All products below are finite and nonempty. A nullary input is treated as a scalar result.
+
+\begin{lemma}\label{tailbijection}
+There is a primitive recursive bijection \(T_0:I\to J\) with primitive recursive inverse, cofinal on tails in both directions with primitive recursive thresholds.
+\end{lemma}
+\begin{proof}
+Use increasing child anchors cofinal in each segment, as in Proposition~5.2. In each segment partition into bands \([0,u_0)\) and \([u_{k-1},u_k)\), \(k\ge1\). The band of a given term is computed by the bounded search of Proposition~\ref{diagonal}. Every band is infinite and has uniformly computable finite lists of arbitrarily many distinct canonical terms: take its lower endpoint plus each finite number in turn. These terms stay below the next epsilon anchor. Use a fixed injective primitive recursive coding of the normal forms with primitive recursive recognition and decoding. Match elements in corresponding bands by their rank in the \emph{numerical} order of codes. Counting earlier valid codes in a band is bounded search. To recover its \(n\)-th element, the maximum code of \(n+1\) explicit examples bounds the search. This gives the required bijection and inverse. A term beyond the upper endpoint of the band of a given threshold has image in a later band than that threshold if the threshold's band index is taken in the target and its endpoint in the source. The inverse has the same property.
+\end{proof}
+
+Interpret scalar, finite product and arrow types over both \(I\) and \(J\), with full function spaces and strict eventual comparison at arrows as in Section~\ref{germs}. Define \(T\) componentwise on products and at arrows by conjugation:
+\[
+ T_{\sigma\to\tau}f(y)=T_\tau\bigl(f(T_\sigma^{-1}y)\bigr).
+\]
+Its inverse conjugates in the other direction. Define \(B\) componentwise on products and at arrows by
+\[
+ B_{\sigma\to\tau}f(y)=B_\tau\bigl(f(T_\sigma^{-1}y)\bigr).
+\]
+Let \(\kappa_\tau\) be \(e_p\) at type zero, the tuple of the corresponding \(\kappa\)'s at product type, and the constant function with value \(\kappa_\tau\) at type \(\sigma\to\tau\).
+
+\begin{theorem}\label{twolift}
+At every finite type, \(T\) is a bijection cofinal on tails in both directions with explicit threshold operators. The map \(B\) preserves and reflects strict comparison, is injective, and satisfies \(B_\tau x\prec\kappa_\tau\) for all \(x\). For every application one has
+\[
+ B(f)(T x)=B(fx),\qquad T(f)(T x)=T(fx).
+\]
+\end{theorem}
+\begin{proof}
+For \(T_\tau\), write \(M_\tau(v)\) for a source threshold forcing \(T_\tau x\succ v\) above it, and use the corresponding inverse operators. At products use coordinatewise thresholds. Given \(G:\sigma_J\to\tau_J\), a source threshold at arrow type is
+\[
+             x\longmapsto M_\tau\bigl(G(T_\sigma x)\bigr).
+\]
+If \(f\) eventually exceeds this function, there is an argument threshold \(a\) after which its output exceeds the displayed threshold at \(x\). For all sufficiently large \(y\) we have \(T_\sigma^{-1}y\succ a\), by the induction hypothesis for the inverse. Substitution gives \(T_{\sigma\to\tau}f(y)\succ G(y)\) there. Exchange source and target for the inverse. Bijectivity follows from the inverse equations. The threshold operators are finite typed compositions of those already constructed. On program descriptions the constructors are effective; the argument imposes no decidability assumption on extensional comparison.
+
+At type zero \(B\) is an order embedding. Suppose \(f\prec g\) above \(a\) in the smaller input sort. For all sufficiently large \(y\), \(T_\sigma^{-1}y\succ a\); apply the induction hypothesis for \(B_\tau\) to the two outputs. For reflection use \(T_\sigma\) cofinal on tails in the forward direction. Coordinatewise comparison handles products. Surjectivity of the argument map and injectivity in the result sort give injectivity at arrows. The strict bound by \(\kappa\) holds at every scalar output, so the arrow comparison with the constant bound holds for every argument. Finally the two application equations follow by cancellation of \(T^{-1}T\).
+\end{proof}
+
+For the local comparison of~\cite[Definition~5.6]{full} this gives a specific principal-cut calculation. Suppose the child's new tag projects to a parent placeholder of sort \(\tau\). Keep the inherited tag values equal, set the placeholder to \(\kappa_\tau\), and put \(B_\tau h\) in the new tag for any return \(h\) in the smaller sort. Theorem~\ref{twolift} proves the required strict comparison for the new tag, uniformly in \(h\). Hence a valid pair of local source labels \(V,U\) on the larger sorts gives
+\[
+             V(\ldots,B_\tau h)<U(\ldots,\kappa_\tau)
+\]
+with the inherited coordinates matched as prescribed. The right side is the same term evaluation for every return. This is the second call inequality from Theorem~\ref{return} if these evaluations are ordinal codes, the positive call has smaller control, and the resumed derivation computes the indicated child bound. One may use a new outer segment for a further such lift. The proof works when the returned function has outputs cofinal in \(I\).
+
+The argument equations specify an additional fidelity requirement. A paired evaluator stores \((B x,T x)\) and at application uses the test coordinate of the argument in both calls. A scalar arithmetic operation on the test coordinate is its conjugate by \(T_0\); the bounded coordinate uses native ordinal arithmetic. Products are componentwise. Abstraction uses the inverse argument representation in the two displayed definitions. Induction on a finite typed expression gives the two representations of its denotation. The primitive recursive scalar conversion is a numerical recoding and is used for transport, while scalar ranks retain their ordinary comparisons. The test coordinate need not preserve strict order; ordinal comparison of two represented values is made on their bounded coordinates.
+
+In contrast, supplying only bounded coordinates need not preserve application. Pick \(x\in I\) with \(T_0x\ne B_0x\); such a point exists since \(T_0\) maps onto \(J\). For the small identity \(f\), we then have \(B(f)(B_0x)=B_0(T_0^{-1}(B_0x))\ne B_0x\). Thus coherence of lifting with application is substantive even in the first function sort. The paper's actual Read and lifting clauses operate on a single tagged proof tree. It remains to construct the two coherent representations for the recursively produced positive premise and to prove that the lifted negative premise computes the bounded coordinate of the true resumed proof. Theorem~\ref{twolift} provides the domain conversion and strict tag comparison; it does not establish this identification or the label for the open \(\Omega^\flat\) supremum.
+\begin{proposition}[Transport of the local tag condition]\label{coherent}
+Replace each tag of sort \(\tau\) by a pair \((B_\tau x,T_\tau x)\) for a single underlying \(x\), and compare such pairs by their first coordinates. Then the local label condition of~\cite[Definition~5.6]{full}, with its projection of tags and its weak or strict coordinate comparisons, holds on these paired environments if and only if it holds on the corresponding small environments. In contrast, a bounded lift of the scalar identity cannot satisfy its strict tag-progress inequality on \emph{all} large scalar inputs, if \(I,J\) are well-orders.
+\end{proposition}
+\begin{proof}
+On pairs from one underlying value, Theorem~\ref{twolift} reflects as well as preserves strict comparison, and injectivity gives reflection of equality. Thus every weak or strict comparison specified by the tag projection is equivalent on the two sides. Evaluate each label at the test coordinates by the bounded representation of the label. Repeated use of the application and product equations gives exactly the inclusion of its original scalar output. The equivalence follows for every pair of comparable positions, irrespective of their different tag sets.
+
+For the second assertion, the identity bound in~\cite[Lemma~5.7]{full} transfers a strict input-tag decrease to a strict output decrease. Its bounded lift on unrestricted large scalars would have to satisfy \(y'<y\Rightarrow B(\mathrm{id})(y')<B(\mathrm{id})(y)\) with both outputs in \(I\). This would strictly embed \(J\) into its proper initial segment \(I\). In fact \(B(\mathrm{id})=B_0T_0^{-1}\), so the numerical transport in Lemma~\ref{tailbijection} necessarily has some inverted scalar comparisons. The impossibility holds for any function with the asserted bounded range and strictness on all inputs.
+\end{proof}
+
+This distinction affects the use of the principal-cut calculation above. If a valid pair of labels on the larger sorts is already given, the fixed-placeholder comparison follows. Transporting the small labels proves validity only on coherent environments, and \(\kappa_\tau\) itself lies strictly outside the bounded image. To obtain an actual source reduction one must extend these transported labels to the boundary placeholder and show that all the inherited-tag comparisons still hold there. Giving the boundary parent scalar value \(e_p\) bounds every small output across a single new-tag edge. It supplies no strict inequality between two successive positions that both keep the same boundary tag and both receive value \(e_p\). This is an explicit remaining case for the collapse proof; unrestricted lifting of the identity cannot settle it.
+\subsection{Extending native source labels to a boundary placeholder}
+There is a stronger extension for labels in the finite syntax of Theorem~\ref{jointmodulus}. Interpret their operations and calls natively in \(J\). In particular the native interpretation of the identity label is the identity on \(J\), whereas its bounded representation in Theorem~\ref{twolift} ranges in \(I\). For successive positions keeping the same boundary placeholder, the following gives the missing strict comparison directly from the small-domain condition.
+
+\begin{theorem}[Finite tag comparisons]\label{absolutelocal}
+Let \(P,Q\) be scalar labels given by the finite typed syntax of Theorem~\ref{jointmodulus}, with constants in \(I\). They may have different finite tag sets. Fix a finite list \(A\) of equalities, weak comparisons and strict comparisons between assigned tags of matching sorts. All function tags have scalar result, with earlier sorts in their input, as in Definition~5.6 of~\cite{full}. Then the universal implication
+\[
+                         A\ \Longrightarrow\ P<Q
+\]
+has the same truth value with native interpretations over \(I\) and over \(J\). This includes the local comparison with one new tag strictly below its projected parent and arbitrarily many inherited tags.
+\end{theorem}
+\begin{proof}
+Transport a violating evaluation in either direction. Record its inputs, calls, scalar replies, and separating tests for distinct higher-type keys exactly as in the proof of Theorem~\ref{jointmodulus}. Identify function slots of the same sort assigned the same extensional function, even if the slots come from different positions. Consequently their call records feed a single table. Add all scalar tags to the finite support whether queried or not. From \(J\) to \(I\), fix the finitely many support indices below \(p\), and replace the remaining indices in increasing order by distinct child indices below \(p\) and above the fixed indices. This is possible by Lemma~\ref{allocation}. From \(I\) to \(J\), use inclusion. Both maps preserve scalar comparisons and scalar evaluation on the recorded support.
+
+For each sort, the finitely many strict comparisons required between the identified function slots form an acyclic graph: in the original assignment they belong to the strict transitive eventual relation. Replace each weak comparison by equality or strict comparison according to its original value, with weak comparison meaning equality or strict comparison. Assign each vertex a natural number strictly increasing on every directed edge, for example the length of its longest incoming path. Reconstruct functions in order of type level with the finite tables of the proof of Theorem~\ref{jointmodulus}. Give each table its vertex number as the default scalar value. The separating tests make the tables consistent. Beyond a strict common upper bound for the finitely many keys of any two tables their defaults determine the comparison, so every required strict comparison of functions holds. Equalities hold because the two occurrences name one table. Products of sorts use the coordinate constraints (for equality or strict product comparison, componentwise; for a weak product comparison, use the original equality or strict alternative). Thus all of \(A\) holds. Replaying the recorded computations gives the renamed outputs in their original, violating order. This proves both directions.
+\end{proof}
+
+The same finite-support argument applies when the larger scalar structure is an initial segment of actual ordinals ending at a limit of epsilon numbers, with the smaller constants interpreted as its initial sequence of epsilon numbers. Indeed each ordinal has a finite normal form over epsilon constants. Stop the Cantor expansion at zero and at epsilon numbers. Every exponent of every remaining node is strictly smaller, and there are finitely many immediate successors. Well-founded induction on the ordinal therefore gives a finite expansion. This allows the finite-support renaming in the preceding proof even if the larger assignments were originally described by actual ordinals. The ordinal interpretation of the smaller constants here presupposes the external well-ordering of their base. The local syntactic theorem for \(I,J\) itself only uses their finite comparisons and their available child indices.
+
+In particular, suppose the negative and parent labels for a cut already have this finite syntax and satisfy Definition~5.6 on \(I\). Use their native evaluations on \(J\), put \(\kappa_\tau\) in the parent placeholder, and put the bounded representation of the returned value in the new child tag. Theorem~\ref{absolutelocal} and Theorem~\ref{twolift} then give the strict second call comparison without assuming validity on the larger sorts. The same argument preserves strictness along further edges on which the placeholder is retained. This yields a source-level criterion for the local principal inequality. To use it for every cut one must still give finite labels or an equally effective extension for the recursive collapse, identify the returned label with the bound of the transformed premise under lifting, and verify the resulting descent in the proposed weak base. Neither the pointwise condition for finitely written labels nor the external existence of a supremum supplies those derivation-level facts.
+\begin{thebibliography}{9}
+\bibitem{full} H.~Towsner, \emph{Proofs that modify proofs}, 2024, \href{https://arxiv.org/html/2403.17922v1}{arXiv:2403.17922v1}, especially Lemma~4.15 and Theorems~5.11--5.14.
+\bibitem{half} H.~Towsner, \emph{Proofs that modify proofs, 1/2}, 2025, \href{https://arxiv.org/html/2506.16491v1}{arXiv:2506.16491v1}, in particular Lemma~4.19 and Theorems~5.16 and~6.10.
+\end{thebibliography}
+\end{document}

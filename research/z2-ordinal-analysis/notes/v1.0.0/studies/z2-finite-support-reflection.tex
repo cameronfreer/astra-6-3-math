@@ -1,0 +1,340 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\R}{\mathsf{RCA}_0}
+\newcommand{\Pra}{\mathsf{PRA}}
+\newcommand{\WF}{\operatorname{WF}}
+\newcommand{\WO}{\operatorname{WO}}
+\newcommand{\Path}{\operatorname{Path}}
+\newcommand{\Desc}{\operatorname{Desc}}
+\newcommand{\uphar}{\mathbin{\upharpoonright}}
+\newcommand{\ep}{\varepsilon_0}
+\title{Finite-support ranks for the first impredicative reflection tree}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+A proof in recursive comprehension that well-ordering of a specified
+order implies pathlessness of a primitive recursive tree yields a
+primitive recursive edge rank for the tree. The target consists of
+finite words of pairs. Their first coordinates decrease below
+$\varepsilon_0$, and their second coordinates range over the given
+order with two extra points. Primitive recursive arithmetic verifies
+descent. The construction allows the index of a descending computation
+to depend on the whole hypothetical path. Applied to the universal tree
+for $\Pi^1_1$-comprehension, it gives ranks over the classical collapsing
+notation and, separately, over finite gap-labelled binary trees. The
+second target has a comparison independent of the language of analysis.
+\end{abstract}
+\maketitle
+
+\section{A rank from countably many candidate computations}
+
+Let $D\subseteq\mathbb N^{<\mathbb N}$ be a primitive recursive rooted
+tree. We use presentations in which $\Pra$ verifies prefix closure,
+for instance by testing every prefix. Let $L$ have primitive recursive
+domain and strict comparison. In the application $L$ is a well-order.
+Write $L^*$ for $L$ followed by two new points $b<t$. A word of
+$F_\gamma(L)$ is a finite list
+\[
+ ((a_0,z_0),\ldots,(a_{\ell-1},z_{\ell-1})),\qquad
+ \gamma>a_0>\cdots>a_{\ell-1},\quad z_i\in L^* .
+\]
+Use canonical Cantor normal forms below $\ep$ for the $a_i$. We also
+allow $\gamma=\ep$ by omitting the bound test. Compare words
+lexicographically, first comparing $a$ within a pair, then $z$.
+A proper prefix is smaller. The empty word belongs to each system.
+Only the supplied presentation of $L$ enters its alphabet.
+
+If $\lambda=\operatorname{otp}(L)+2$, each word denotes the ordinal
+\[
+ \sum_{i<\ell}\omega^{\lambda\cdot a_i+|z_i|},
+ \qquad |z|=\operatorname{otp}(L^*\uphar z).
+ \tag{1}
+\]
+The exponents strictly decrease, and comparison of these normal forms
+agrees with word comparison. Thus $F_\gamma(L)$ embeds in
+$\omega^{\lambda\cdot\gamma}$ for positive $\gamma$. This upper bound
+allows unused terms. Formula (1) is an external interpretation.
+The finite algorithm for comparing words uses none of the ordinal
+values $|z|$.
+
+In fact
+\[
+       \operatorname{otp}(F_\gamma(L))
+              =\bigl(1+\operatorname{otp}(L)+2\bigr)^\gamma .
+       \tag{1a}
+\]
+Identify a word with a finitely supported function on $\gamma$, whose
+zero digit means absence and whose positive digits range over $L^*$.
+The largest position at which two functions differ decides the
+comparison. Stage zero has just the empty word. At a successor stage
+there is a copy of the preceding stage for each possible value of the
+new highest digit, including absence. At a limit the shorter stages
+are initial segments and their union contains every finite support.
+These are the defining recursions for the right side of (1a).
+
+Use oracle machines reading a function $X:\mathbb N\to\mathbb N$.
+At length $m$ simulate each machine under consideration, with only
+$X\uphar m$ available. Advance it by at most one instruction per new
+input entry. Suspend a query until its argument is available. Give a
+machine at most one output event per stage. Accept an output only if
+it lies in $L$ and compares strictly below the last accepted output,
+initially $b$. A malformed instruction can be treated as a halt. An
+invalid output can be discarded. The finite simulation gives primitive
+recursive functions $c_e(u)$ and $z_e(u)$, the number of accepted
+outputs so far and the last accepted value, with default $b$. Equal
+initial input gives identical computations through the corresponding
+stage. On extending $u$ by one entry the count either stays constant
+and the value stays equal, or increases by one and the new value
+passes the strict comparison with the old one. These properties are
+provable in $\Pra$ from the finite transition rules. Checking a single
+new event per input entry avoids a transitivity assumption in this
+last verification. Every oracle instruction in a completed finite
+computation can be performed at a sufficiently late stage on the
+full oracle.
+
+\begin{theorem}\label{main}
+Suppose $\A$ proves
+\[
+  \forall X\bigl(\Path_D(X)\ \longrightarrow\
+          \exists e\,\forall n\,\exists m\ [c_e(X\uphar m)>n]\bigr).
+  \tag{2}
+\]
+There exist a fixed $0<\gamma<\ep$, a primitive recursive map
+$H:D\to F_\gamma(L)$, and a $\Pra$ proof that its values are
+well-formed and $H(v)<H(u)$ on each edge $u\subset v$.
+These data can be selected recursively from a proof of (2).
+\end{theorem}
+
+\begin{proof}
+Form a tree $S$ of pairs $(u,\vec q)$ of equal length $m$, coded
+as a word of pairs of integers. Require $u\in D$ and
+\[
+                c_i(u)\le q_i\qquad(i<m).
+                \tag{3}
+\]
+The counts are nondecreasing on extensions, so (3) implies all prefix
+tests. An infinite path through $S$ gives an $X$ through $D$ and a
+function $q$. For each $i$, (3) holds with $q_i=q(i)$ at all stages
+past $i$. Earlier counts are bounded by the count at stage $i+1$.
+This contradicts (2). The argument proves $\WF(S)$ in $\A$.
+
+We record the precise use of arithmetic ordinal analysis.
+On numerical codes for $S$ put $w\prec v$ if $w$ properly extends
+$v$ and both are in $S$. Its strict partial-order laws hold in $\Pra$.
+In $\A$, failure of set induction along $\prec$ gives a set without
+a minimal element. Successively choosing least coded extensions in the
+set gives a path in $S$. Thus $\A$ proves set induction.
+Arai's Theorem~1.1 \cite{arai} yields a primitive recursive rank
+$\delta$ into a fixed initial segment of the canonical notation for
+$\ep$ and an $\mathsf I\Sigma_1$ proof of strict comparison on $\prec$
+under the partial-order laws. These laws are available. Replacing
+ill-formed or out-of-bound values by zero handles isolated nodes,
+since the original strict comparison puts both endpoints of every
+comparable pair inside its prescribed segment. Enlarge the bound by
+one if necessary. The formation and edge assertions are universal with
+primitive recursive tests, so Parsons' conservation theorem gives
+$\Pra$ proofs. Write $\gamma<\ep$ for a strict positive bound.
+One can obtain $\gamma,\delta$ and their certificate by enumerating
+primitive recursive definitions and proofs of these universal
+assertions until the search succeeds.
+
+For $u\in D$ of length $m$ let $p(u)$ be its decoration in $S$ with
+$q_i=c_i(u)$ for $i<m$. Write
+\[
+ a_i(u)=\delta(p(u)\uphar i)\quad(0\le i\le m).
+\]
+The displayed ordinals decrease strictly as $i$ increases. Define
+\[
+ H(u)=\bigl((a_0(u),z_0(u)),\ldots,(a_{m-1}(u),z_{m-1}(u)),
+                                      (a_m(u),t)\bigr).
+ \tag{4}
+\]
+In particular $H(\varnothing)$ has one pair. The $i$th decoration of
+an old input position can change on a later input.
+
+Suppose that $v$ extends $u$ by one entry.
+If an old count changes, let $i<m$ be the first such index. The
+decorated prefixes of length $i$ agree. All earlier pairs of (4)
+also agree. At position $i$ the first coordinate is unchanged, and
+$z_i(v)<z_i(u)$ by the accepted-output test. All remaining pairs lie
+after the first difference. If no old count changes, the old decorated
+prefix of length $m$ is unchanged. The first $m$ pairs agree, and
+the pair at position $m$ replaces $(a_m(u),t)$ by
+$(a_m(u),z_m(v))$, with $z_m(v)<t$. This covers $m=0$ as well.
+Bounded replay and search for the least changed index formalize this
+case split in $\Pra$. Assign the empty word to inputs outside $D$.
+\end{proof}
+
+\section{A proof in recursive comprehension supplies the candidates}
+
+\begin{lemma}\label{interpret}
+Suppose $\R$ proves $\WO(L)\to\WF(D)$, where well-ordering means the
+absence of an infinite strict descent in the specified linear order.
+Then $\A$ proves (2).
+\end{lemma}
+
+\begin{proof}
+Work in $\A$ with arbitrary $X$ through $D$. Relativize the usual
+recursive interpretation of $\R$ to $X$. Number variables keep their
+meaning. Set variables range over indices of total $X$-recursive
+characteristic functions, with extensional equality. This
+interpretation can be applied syntactically to the fixed proof.
+For $\Delta^0_1$ comprehension, search in parallel for the positive
+and the negative witness, substituting the total characteristic
+functions for the set parameters. The $\Delta^0_1$ premise ensures
+termination. Relative $\Sigma^0_1$ induction follows by coding the
+finite computations of the oracle tests, or directly by arithmetic
+induction in $\A$. The arithmetic defining equations and extensionality
+hold under this interpretation. Thus the interpreted proof is valid
+in $\A$. The graph of $X$ has an oracle index. The interpreted
+contrapositive supplies an index for the graph of a descending
+sequence in $L$ relative to $X$. Search its graph successively for
+the unique values at $0,1,\ldots$ and emit them. Every finite initial
+computation eventually runs under the bounded-input convention.
+All its outputs pass the comparison. This proves (2). The proof
+requires neither a set of indices chosen simultaneously for all $X$
+nor a machine choosing the successful index uniformly in $X$.
+\end{proof}
+
+\begin{corollary}\label{transfer}
+For any specified primitive recursive order $L$ and tree $D$ to which
+Lemma~\ref{interpret} applies, there is a primitive recursive
+$\Pra$-verified edge rank in $F_\gamma(L)$ for some $\gamma<\ep$.
+\end{corollary}
+
+A presentation in which $\WO(L)$ includes linearity also fits the
+lemma when $\R$ proves the order laws. The statement uses a proof of a
+unary implication over the indicated weak base. Equality of two order
+types in the metatheory does not supply this input. Replacing $\R$ by
+$\A$ in Lemma~\ref{interpret} would require a different interpretation,
+since $X$-computable sets need not contain the jump of $X$.
+
+\section{Impredicative comprehension}
+
+Let $P=\Pi^1_1\text{-}\mathsf{CA}_0$ with set parameters. Use a universal
+primitive recursive family $D_e$ of trees whose nodes include accepting
+computation certificates for their prefixes. The rooted tree $B_1$
+has a child $(e,p)$ when $p$ is a $P$-proof of $\WF(D_{\bar e})$,
+and below that child put $D_e$. A path provides the header and a path
+through its tree, using recursive operations available in $\R$.
+For the single formula $\WF(D_e)$, uniform $\Pi^1_1$ reflection on
+$P$ therefore implies $\WF(B_1)$ over $\R$. Uniformity in the
+numerical parameter $e$ matters. Separate external soundness assertions
+for each standard proof do not give this implication.
+
+Friedman \cite[Theorem 0.10A.2, p.~129]{friedman} states over $\R$
+the equivalence of $\Pi^1_1$ reflection for $P$ and well-ordering
+of the standard notation $\Theta=\theta\Omega_\omega$. We use the
+direction from well-ordering to reflection, for its specified
+primitive recursive presentation. The $\Omega_\omega$ subscript
+distinguishes this theorem from the calibration in his Theorem 0.9A.5.
+
+\begin{corollary}\label{b1}
+There is a primitive recursive $\Pra$-verified edge rank for $B_1$
+in $F_\gamma(\Theta)$ for some $\gamma<\ep$. One rank handles every
+proof header. If $\theta=\operatorname{otp}(\Theta)$ then its range
+embeds in the order of type $(1+\theta+2)^\gamma$.
+\end{corollary}
+\begin{proof}
+Compose Friedman's implication with the preceding reflection instance
+and apply Corollary~\ref{transfer}.
+\end{proof}
+
+There is a second choice of alphabet in which each comparison concerns
+finite trees. Use the full binary, structured version of the extended
+Kruskal theorem in \cite[Theorem 0.10B.2, p.~130]{friedman}. For each
+fixed parameter pair $(k,n)$ use Friedman's class and its
+infimum-preserving gap embeddings. Membership and embeddability are
+primitive recursive by finite searches on the two coded trees.
+Form a tree $G$ with root, a header for $(k,n)$, and finite bad
+sequences in the corresponding class. A sequence is bad if no earlier
+entry embeds into a later one. Give $G$ the Kleene--Brouwer order $K$,
+using natural codes at the first differing position and placing a
+proper extension strictly \emph{below} its prefix. Formation and
+comparison in $K$ are primitive recursive. An infinite bad sequence
+of a fixed class yields a strict descent in $K$ by taking prefixes.
+Consequently $\R$ proves that $\WO(K)$ implies the full binary theorem.
+Conversely $\A$ proves that pathlessness of a tree on $\mathbb N$
+implies well-ordering of its Kleene--Brouwer order. Given an infinite
+descending sequence, after a finite prefix has stabilized, either
+there are eventually strict extensions of it with stabilized next
+entry, or the sequence ceases to descend. The next entries of the
+extensions form a nonincreasing sequence of naturals. Arithmetic
+comprehension collects the stabilized prefixes into a path. Thus $K$
+is externally a well-order by extended Kruskal.
+
+\begin{corollary}
+The universal reflection tree $B_1$ has a primitive recursive
+$\Pra$-verified edge rank in $F_\gamma(K)$ for some $\gamma<\ep$.
+The target comparator uses finite labelled binary trees, natural
+order on their codes, and normal forms below $\ep$.
+\end{corollary}
+\begin{proof}
+In $\R$, $\WO(K)$ implies extended Kruskal, which implies $\WO(\Theta)$
+by Friedman's Theorem 0.10B.2. Now apply Corollary~\ref{transfer} to
+the composite implication.
+\end{proof}
+
+\begin{theorem}\label{calibrate}
+For each of $L=\Theta,K$, over $\A$ the single assertion
+$\WO(F_{\ep}(L))$ is equivalent to uniform $\Pi^1_1$ reflection
+for $P$.
+\end{theorem}
+\begin{proof}
+For $\Theta$ the equivalence between $\WO(L)$ and reflection follows
+from Friedman's Theorem 0.10A.2. For $K$, the preceding
+Kleene--Brouwer argument gives $\WO(K)$ from the full binary theorem
+in $\A$, and the converse already holds in $\R$. Use both directions
+of Friedman's Theorem 0.10B.2 to obtain the same equivalence.
+
+For either $L$, map $z$ to the one-pair word $((0,z))$. This proves
+$\WO(F_{\ep}(L))\to\WO(L)$ in $\R$. Conversely, assume $\WO(L)$
+in $\A$. Reflection for $P$ gives $\WO(\ep)$ for the hereditary
+Cantor normal forms used here: $P$ has a fixed proof of this
+$\Pi^1_1$ sentence (already $\mathsf{ATR}_0$ proves it).
+The ordered sum $L^*$ is well-ordered. Take the order on pairs
+$(a,z)$ with $a<\ep$ primary and $z\in L^*$ secondary. This product
+is a well-order in $\A$: on a descending sequence the first
+coordinates must eventually stabilize, after which the second
+coordinates strictly descend. Finally $\A$ proves that ordinal
+exponentiation with base $\omega$ preserves well-orders
+\cite[Theorem~1.1]{wo}. Map each word to the sum of powers of $\omega$
+whose exponents are its successive pairs in the product order. Their
+first coordinates strictly decrease, so the result is in normal form,
+and comparison is lexicographic on the displayed summands. This gives
+$\WO(F_{\ep}(L))$. The argument uses the coded order operations in
+$\A$; the external equality of order types in (1a) is unnecessary.
+\end{proof}
+
+The target $F_{\ep}(K)$ has the same definition for all source trees.
+The simulations in (4) and the auxiliary rank $\delta$ occur only in
+the map. The order of the natural codes used in $K$ may depend on the
+chosen finite-tree presentation, but it uses no enumeration of
+formulas or proofs of $P$. A change to the ordinal notation or to
+the tree embedding requires its own comparison theorem. The bounds
+above neither identify $\operatorname{otp}(K)$ nor give a map into a
+particular Bashicu digit tree. They provide an upper bound for one
+impredicative comprehension level. Specializing the same construction
+at a higher level requires a new weak-base reflection implication with
+a specified alphabet.
+
+\begin{thebibliography}{9}
+\bibitem{arai} T.~Arai, \emph{Provably well-founded strict partial
+orders}, Theorem~1.1, \href{https://arxiv.org/abs/2303.14271}{arXiv:2303.14271}.
+\bibitem{friedman} H.~M. Friedman, \emph{Boolean Relation Theory and
+Incompleteness}, June 13, 2011 version, Theorems 0.10A.2 and
+0.10B.2, pp.~129--130.
+\href{https://cpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/0EntireBook061311-wh0yjy.pdf\#page=129}{Author's manuscript}.
+\bibitem{parsons} J.~J. Joosten, \emph{Two proofs of Parsons' theorem},
+\href{https://www.phil.uu.nl/ozsl/articles/joosten01.pdf}{paper}.
+\bibitem{wo} A.~Marcone and A.~Montalb\'an, \emph{The Veblen
+functions for computability theorists}, Journal of Symbolic Logic 76
+(2011), 575--602, \href{https://arxiv.org/abs/0910.5442}{preprint}.
+\end{thebibliography}
+\end{document}

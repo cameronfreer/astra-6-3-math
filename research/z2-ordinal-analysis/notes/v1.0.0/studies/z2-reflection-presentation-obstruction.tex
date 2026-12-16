@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\Con}{\mathrm{Con}}
+\newcommand{\RFN}{\mathrm{RFN}_{\Pi^1_1}}
+\newcommand{\ot}{\operatorname{otp}}
+\title{Finite stages and reflection do not determine a consistency strength}
+\author{}\date{}
+\begin{document}
+\maketitle
+Let \(P=\Pi^1_1\text{-}\mathsf{CA}_0\). In Buchholz's 1986 term
+system write \(A_k=D_0D_k0\), \(L_k=\mathrm{OT}\upharpoonright A_k\)
+for \(k\ge1\), and \(D=\mathrm{OT}\upharpoonright D_0D_\omega0\).
+Write \(E(L)\) for nested Cantor normal forms with epsilon constants
+indexed by the linear order \(L\), so \(\ot E(L)=\varepsilon_{\ot L}\)
+when \(L\) is well-ordered.
+
+\begin{theorem}
+Suppose \(P\) is consistent. There are uniformly recursive orders
+\(U_n\) forming successive initial segments of a recursive order
+\(U=\bigcup_n U_n\), with the following properties.
+\begin{enumerate}
+\item Externally \(\ot U_n=\ot L_{n+1}\) for every \(n\), and
+\(\ot U=\ot D\).
+\item \(\ACA\) verifies a primitive recursive embedding
+\(E(U)\to U\), and uniformly the embeddings
+\(E(U_n+1)\to U_{n+1}\). In particular,
+\[
+ \ACA+\WO(U_{n+1})\ \vdash\
+       \RFN(\ACA+\WO(U_n)),\qquad
+ \ACA\ \vdash\ \WO(U)\longleftrightarrow
+       \RFN^{\,1+U}(\ACA)
+\]
+in Walsh's single-sentence convention.
+\item \(\ACA+\WO(U)\nvdash\Con(P)\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use an elementary proof predicate for \(P\), with certificates on proof
+lines as necessary. Put
+\[
+ G_k=\{a\in L_k:\ (\forall p\le a)\;
+                p\text{ does not code a \(P\)-proof of \(0=1\)}\},
+\]
+with the order inherited from \(L_k\). The inequality \(p\le a\)
+compares natural-number codes. With tagged ordinal sums define
+\[
+ U_0=G_1,\qquad U_{n+1}=U_n+E(U_n+1)+G_{n+2}.
+\]
+Retain the existing stage tags each time, so \(U_{n+1}\) extends
+\(U_n\) literally. An epsilon constant in the newly added block
+stores an earlier-stage term or the symbol for the added top.
+Domain and comparison are primitive recursive by recursion
+on finite annotated terms. In particular, one can tabulate comparisons
+of all pairs of subexpressions in increasing order of their combined
+sizes. This gives elementary tests on flat, delimited syntax, including
+the bounded proof check. The elementary proof of linearity proceeds
+by the corresponding finite induction for triples of subexpressions.
+Thus the arguments also give presentations in Walsh's sense.
+
+Consistency gives \(G_k=L_k\) in the standard model. We first verify
+\[
+             \varepsilon_{\ot L_k+1}<\ot L_{k+1}.                \tag{1}
+\]
+The finite-level embedding of \cite{closure} sends \(E(L_k+1)\)
+into \(L_{k+1}\). Its greatest marker is \(K_*=D_k A_k\);
+every other marker is strictly smaller. A translated principal has
+outer index zero and body either empty, headed at index zero, or headed
+by one of these markers. The term
+\[
+                        B_k=D_0D_k(A_k*A_k)
+\]
+therefore strictly bounds the image, including lists. Here \( * \)
+denotes concatenation. Indeed \(D_k(A_k*A_k)>K_*\) by the proper-prefix
+rule. Its own guard is empty because both outer indices of \(A_k*A_k\)
+are zero. For the surrounding \(D_0\), the descendant bodies are
+\(A_k*A_k,D_k0,0\), each strictly below \(D_k(A_k*A_k)\).
+Thus \(B_k\) is standard, and its indices are at most \(k\), so
+\(B_k\in L_{k+1}\). This proves (1).
+
+The order type of \(L_{k+1}\) is additively indecomposable. Indeed,
+the terms below the principal \(A_{k+1}\) are exactly the finite
+decreasing lists, with repetitions allowed, of standard principals
+strictly below \(A_{k+1}\). If the latter principals have order type
+\(\eta\), the list order has type \(\omega^\eta\).
+By (1), if \(\ot U_n=\ot L_{n+1}\), the sum of the types of \(U_n\)
+and \(E(U_n+1)\) is strictly below \(\ot L_{n+2}\). Appending
+\(G_{n+2}=L_{n+2}\) gives precisely \(\ot L_{n+2}\).
+The base case is immediate. Taking suprema gives the assertion for
+\(U\) since \(D=\bigcup_{k\ge1}L_k\) by the finite-index lemma
+of \cite{closure}.
+
+The middle summand of \(U_{n+1}\) supplies the local embedding.
+For the global one, given a form in \(E(U)\), find the least \(n\)
+for which all its constants have indices in \(U_n\), taking \(n=0\)
+when there are none. Copy the form into the summand \(E(U_n+1)\)
+newly placed in \(U_{n+1}\).
+Forms assigned to different stages compare by their greatest support
+indices. Pure forms accompany the stage-zero forms and are below all
+forms with constants. Within a stage the original comparison is preserved.
+This proves the global embedding. Walsh's Lemma~4.2 at the last two
+points of \(U_n+1+1\), followed by the constant embedding
+\(U_n\to E(U_n)\), gives the first reflection assertion
+\cite{walsh}. Walsh's Theorem~4.4 and the two embeddings between
+\(E(U)\) and \(U\) give the second.
+
+Reason now in \(P+\neg\Con(P)\). A code \(p\) for a contradiction
+bounds the numerical field of every \(G_k\), so each \(G_k\) is finite.
+The theory \(P\) proves that \(E\) preserves well-orders, already a
+theorem of \(\mathsf{ACA}_0^+\) \cite{mm}. By \(\Pi^1_1\)-comprehension
+the set \(\{n:\WO(U_n)\}\) exists. It contains zero and is closed
+under successor by the construction and closure of well-orders under
+finite sums. Hence \(\forall n\,\WO(U_n)\). A descending sequence in
+\(U\) would stay in the stage containing its first entry, so \(\WO(U)\)
+holds. By the second incompleteness theorem \(P+\neg\Con(P)\) is
+consistent. It contains \(\ACA\) and proves both \(\WO(U)\) and
+\(\neg\Con(P)\), which establishes part 3.
+\end{proof}
+
+For the actual Buchholz presentation \(D\), proving
+\(\ACA+\WO(D)\vdash\RFN(P)\) requires information beyond items 1
+and 2. The bounded proof test identifies where the artificial order
+can behave differently in a nonstandard model.
+
+\begin{thebibliography}{9}
+\bibitem{closure} \emph{Epsilon closure of a Buchholz term order and
+iterated reflection}, companion note, final section. For the term
+system see W.~Buchholz, \emph{A new system of proof-theoretic ordinal
+functions}, Ann. Pure Appl. Logic 32 (1986), 195--207.
+\url{https://epub.ub.uni-muenchen.de/3841/1/3841.pdf}
+\bibitem{mm} A.~Marcone and A.~Montalb\'an,
+\emph{The Veblen functions for computability theorists},
+J. Symbolic Logic 76 (2011), 575--602.
+\url{https://arxiv.org/abs/0910.5442}
+\bibitem{walsh} J.~Walsh, \emph{Reflection ranks via infinitary
+derivations}, Lemma 4.2 and Theorem 4.4.
+\url{https://arxiv.org/pdf/2107.03521}
+\end{thebibliography}
+\end{document}

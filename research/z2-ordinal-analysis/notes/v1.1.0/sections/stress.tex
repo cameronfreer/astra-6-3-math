@@ -1,0 +1,117 @@
+\subsection{A repeated use of the set just defined}\label{two-open}
+
+We spell out one execution in which a second use depends on the
+first. Write $P,Q$ for set parameters. Use the formulas
+\[
+\begin{aligned}
+ B(P,Q)&=\nt{-}\big(P(0),\kc Q(0)\big),\\
+ C(x,Z)&=\nt y\big(Z(x+y),B(P,Q)\big),\\
+ D(x)&=\nt Z\big(\kc C(x,Z),C(x,Z)\big).
+\end{aligned}
+\]
+Take the comprehension inference for $M(x)=Y(x)$ defined by
+$D(x)$. Thus $Y$ is fresh. In the actual deduction take the same
+set for the two parameter slots $P,Q$. They may both use $*$.
+The bound set variable of $D$ is kept distinct from the two
+slots and from the eigenvariable $Y$.
+
+Here is shorthand for a fragment of a sequent proof. In the
+body of a proof, $f[p]\,u\,v$ uses the left rule on $f$ at
+$p$, with right arguments proved by $u,v$. Omit the bracket
+if there is no binder. An argument which is a variable uses
+identity. An argument $\lambda[p]\,u\,v.\,L$ uses the right
+rule and continues by $L$ on the new left occurrences. With a
+single input use just one variable. Carry the same side context
+in the premises, duplicating left occurrences by contraction
+where needed. In this notation
+\[
+ d_x=\lambda[Z]\,l\,c.\,l\,c,\qquad
+ r=\lambda p\,k.\,k\,p
+\]
+prove $D(x)$ and $B(P,P)$ respectively. The quantified parameter
+of $d_x$ is instantiated \emph{at the set being defined} in the
+uses below.
+
+Inside the premise of comprehension cut on $M(n)$. The first
+premise uses $G[n]\,d_n\,(\lambda t.\,\mathrm{id}_t)$, where
+$\mathrm{id}_t$ is identity into the new right $M(n)$.
+In the other premise make two left occurrences $t_1,t_2$ of
+$M(n)$ and use
+\[
+\begin{aligned}
+ & F[n]\,t_1\,(\lambda a.\,a[Y]\,L\,K),\\
+ L={}&\lambda c.\,G[n+s]\,d_{n+s}\,(\lambda w.\,c[s]\,w\,r),\\
+ K={}&\lambda[i]\,w\,q.\,
+            F[n]\,t_2\,(\lambda a'.\,a'[Y]\,L_i\,K'),\\
+ L_i={}&\lambda c.\,c[i]\,w\,q,\\
+ K'={}&\lambda[j]\,v\,q'.\,E_j(v).
+\end{aligned}
+\]
+Here $n,s$ are numbers and the expressions on the right
+are inserted in their indicated scopes. In particular $L_i$
+is in the scope of $i,w,q$. At $E_j(v)$ cut in the defining
+equation $\operatorname{pred}(S(n+j))=n+j$. Use equality
+replacement on $v:M(n+j)$ to finish with
+\[
+            F[\operatorname{pred}(S(n+j))]\,v\,
+                          (\lambda a''.\,\pi_0),
+\]
+where $\pi_0$ is an arbitrary proof of the side conclusion,
+weakened into this context. All uses of a right rule at a
+binder take fresh variables before specialization.
+
+We trace this deduction using the actual operations. Write
+$A_N$ for the allocation of $N$ cells, $I$ for invocation and
+$O$ for opening. Each symbol denotes one step with a nonempty
+native path. Comprehension uses $A_3$. Cut uses $A_1$.
+A binary left application takes its two arguments in order,
+using $A_1 I$ for a variable and $A_1 A_1 I$ for a right
+abstraction, then $I$ to enter the head. A unary application
+uses just the first argument sequence followed by $I$.
+In addition a call of $G$ uses $A_1 I$ for packing and
+delivery, and a call of $F$ uses $O I$ for opening and
+delivery. The following are the successive interfaces.
+\begin{enumerate}
+\item $G[n]$ packs $d_n$. The identity invokes the cut
+continuation with the token $t$. Contraction uses $A_0$,
+giving two references to this same token.
+\item $F[n]$ opens the first reference. The resulting $d_n$
+takes $Y,L,K$. Its body passes $K$ to $L$. Thus $G[n+s]$
+packs a new token $w$ at $n+s$, and $K$ is entered with
+$i=s$, $w$, and $q=r$.
+\item $F[n]$ opens the second reference. Its caller now
+captures $i,w,q$. The second $d_n$ passes $K'$ to $L_i$.
+Thus $K'$ receives $j=i$, $v=w$ and $q'=q$. The two
+applications of $d_n$ have different saved arguments even
+when $s=0$.
+\item The equation cut uses $A_1$, the numerical initial
+uses $I$ and equality replacement uses $A_0$. Grounding
+gives the very same number $n+j$ on both sides. The last
+opening uses the token returned through the earlier call,
+and delivers a value of $D(n+j)$ before $\pi_0$.
+\end{enumerate}
+Each explicit exchange, weakening or additional contraction
+in a list presentation inserts $A_0$ at that node. The trace
+can occur on legal inputs. Take $\pi_0$ proving $W_e$ for
+a machine accepting just words of length at most a fixed $l$.
+The trace test of Section~\ref{sources} then has a branch of
+length $l$ and none longer, as is verified by the length
+test. Choose $l$ larger than the number of instructions
+before entry into the weakened proof. This number depends
+on the displayed rule pattern, including the chosen structural
+rules, independently of the size of $\pi_0$.
+
+In this example $B,C,D$ have ranks $2,3,5$. The declaration
+has rank seven, as does $F$, and $G$ has rank six. In an
+opening, a payload of rank five stored only at the token need
+not be available at the caller. The pivot of rank seven
+transports the old rank-six caller into the new active position,
+while the renaming carries the payload's data on internal
+edges. In particular it fixes both earlier parameter slots,
+even if they coincide. The second call specializes the bound
+$Z$ at the \emph{original} $Y$ supplied by the caller. Replacing
+this by the copy of the declaration would give the wrong type
+for $w$. Lemmas~\ref{allocate}--\ref{opening} give the saved
+or shortened reserve at every step. For each of $A_N,I,O$ the
+strict inequality is the one in Lemma~\ref{local}, including
+when the new active vertex has the old numerical index.

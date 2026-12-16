@@ -1,0 +1,331 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\WF}{WF}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CA}{\mathsf{CA}}
+\title{Finite forests in the epsilon indices of the Bashicu matrix system}
+\date{}
+\begin{document}
+\begin{abstract}
+A regular language of columns of bounded depth recognizes a full interval
+of generated epsilon cores. Increasing the allowed depth by one
+exponentiates the length of the interval in the epsilon index. All the
+intervals admit internal termination comparisons. We obtain a divisibility
+condition by $\varepsilon_0\cdot\omega$ on the first unprovable epsilon index of each
+bare projective comprehension fragment, and compute a single explicit
+matrix which realizes the limit of the intervals over the three-row seed.
+\end{abstract}
+\maketitle
+
+Write $P_n=\Pi^1_n\text{-}\CA_0$ with set parameters and set induction.
+All positions refer to the generated BM4 order used in the companion
+papers. A core is a rooted generated word without a column
+$(1,0,\ldots)$; the one-column zero word is the unit. Set
+\[
+ a_1=(1,1,0,\ldots),\qquad a_j=(j,0,0,\ldots)\quad(j\ge2),
+ \qquad T_1=\omega,\quad T_{d+1}=\omega^{T_d}.
+\]
+Trailing zeroes pad columns. Fix a nonunit core $K$ at position
+$\eps_\eta$. A forest word is empty or starts at $a_1$,
+and each next column $a_j$ has depth at most one greater than the
+preceding depth. Interpret this as a preorder listing of an ordered
+forest. The parent of a nonroot at depth $j$ is the most recent vertex
+at depth $j-1$. Let $D_d(K)$ consist of a nonempty prefix of $K$
+followed by a forest word with depths at most $d$. This is a regular,
+prefix-closed language on nonempty words.
+
+\begin{theorem}\label{interval}
+For each $d\ge1$ and each generated core $A\ge K$,
+\[
+     A\in D_d(K)\quad\Longleftrightarrow\quad
+     \rho(A)<\eps_{\eta+T_d}.
+\]
+The first excluded core $L_d$ is computable from $K,d$. For every
+fixed generated word $A$ between $K$ and $L_d$, endpoints included,
+$P_1\vdash\WF(K)\leftrightarrow\WF(A)$.
+Here $\WF$ means that no infinite sequence of changed expansions starts
+at the given word.
+\end{theorem}
+
+We use the following companion results. The nonunit cores are precisely
+the epsilon positions, and appending $a_1$ gives the next epsilon core
+when generated. The children of a limit word are cofinal; their union
+is a stream of increasing prefixes. Each finite prefix is generated.
+A positive-row pivot gives an unbounded stream, whereas a row-zero pivot
+gives $GU^\omega$, with children $GU^{q+1}$. The head of $U$ is the
+row-zero parent of the terminal column, has strictly smaller first entry
+than the other columns in $U$, and the terminal column has first entry
+one greater and all higher entries zero. These are the generated-order,
+successor-core, and parent-depth lemmas of \cite{prefix,forest,two}.
+For the internal argument we use the uniform raw-word closure
+$\WF(R)\to\WF(Ra_1)$ for rooted ordinary $R$ from \cite{veblen}.
+Higher columns in the alphabet require no additional closure premise.
+
+For a forest $F$ write $w(F)$ for the ordered sum of its tree weights.
+A tree with child forest $E$ has weight $\omega^{w(E)}$.
+Thus a leaf has weight one. Sums are ordinal sums in the order written,
+including when later terms absorb earlier ones. A depth-$d$ forest
+has weight less than $T_d$, by induction.
+
+\begin{lemma}\label{weight}
+If $P$ is a nonunit core at $\eps_\xi$ and $PF$ is generated, then
+$\rho(PF)=\eps_{\xi+w(F)}$. For the unit prefix and nonempty $F$
+of weight $\alpha$, the index is the unique $\beta$ with
+$1+\beta=\alpha$.
+\end{lemma}
+\begin{proof}
+Induct on $\alpha=w(F)$ simultaneously for all forests and all
+permitted prefixes. At a terminal root leaf remove its final $a_1$
+and apply the successor-core result. At the unit with one root leaf
+the index is zero. Otherwise the last leaf has depth $j>1$, and the
+native pivot is row zero. Let $V$ be the word from its parent through
+the column just before this leaf. It consists of the parent and all
+its earlier child trees. The $q$th expansion replaces the parent
+tree, including its last leaf, by $q+1$ copies of $V$. Indeed the
+terminal $a_j$ has parent $a_{j-1}$, nearest with smaller first
+entry, and all higher entries of $a_j$ vanish. The native calculation, including an arbitrary intervening block, is formalized as \texttt{last\_leaf} in the accompanying Lean source.
+
+If the earlier child forest of this parent has weight $\gamma$, the
+replacement changes $\omega^{\gamma+1}$ into
+$\omega^\gamma(q+1)$. The latter values are strictly increasing and
+cofinal below the former. In the ancestors on this last branch each
+operation is addition of a fixed prefix on the left or exponentiation
+with base $\omega$. Both operations are strictly increasing and
+continuous in the varying argument. The children therefore have
+smaller forest weights cofinal in $\alpha$. They are generated because
+the parent is generated. Apply induction, child cofinality and continuity
+of the epsilon enumeration. For the unit, the inverse of
+$\beta\mapsto1+\beta$ on positive ordinals preserves these limits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{interval}]
+Every generated member of $D_d(K)$ is a prefix of a core followed by
+columns of the stated alphabet and contains no $(1,0,\ldots)$.
+The prefix is generated by deletion, has position at most $\rho(K)$,
+and is either the unit or an epsilon core. Lemma~\ref{weight} bounds
+its extension strictly below $\eps_{\eta+T_d}$, since $T_d$ is
+additively indecomposable.
+
+Let $L$ be the least epsilon core above $K$ outside $D_d(K)$.
+A sufficiently high seed witnesses existence. Its index is a limit:
+at a successor the preceding core is in the language, and appending
+$a_1$ is allowed. Every nonempty prefix $p$ of the child stream of
+$L$ belongs to $D_d(K)$. In fact earlier cores in the language are
+cofinal below $L$. Take such a core above $p$ and a still larger
+child extending $p$. In lexicographic order the intervening core
+extends $p$, so prefix closure proves the assertion.
+
+Only finitely many prefixes of $K$ can serve as the initial segment
+in a parse. One split serves arbitrarily long stream prefixes and hence
+the entire remaining stream obeys the forest depth rule. Its entries
+are bounded. The pivot is therefore row zero; write the stream
+$GU^\omega$. All letters of $U$ occur in the tail. Say the head of
+$U$ is $a_j$. Every other depth in $U$ exceeds $j$.
+If $j<d$, the terminal column is $a_{j+1}$ and
+$L=GU a_{j+1}$. For $j=1$ one may append $U a_2$ as a fresh tree
+to any parse of $G$. The word $G$ contains the initial zero column.
+For $j>1$ the first $a_1$ after the chosen split must precede $U$,
+as $U^\omega$ has no root letter. Thus $GU$ already has a parse
+with a nonempty forest, and the final $a_{j+1}$ satisfies its depth
+rule. Either case contradicts the choice of $L$.
+
+It follows that $U=a_d$, the terminal column is $a_{d+1}$, and the
+tail of the stream consists of $a_d$'s. For $d=1$ the stream has
+form $P a_1^\omega$ for a generated prefix $P$ in the language.
+For $d>1$, cut just before the last root in the chosen forest parse
+and call the preceding word $P$. In the remaining tree the last
+vertices at depths $1,\ldots,d-1$ lie on a single branch, followed
+by infinitely many leaves at depth $d$. The finite tree prefixes
+have weights cofinal in $T_d$. More explicitly, the sum of the
+leaf weights tends to $\omega=T_1$. One level up, exponentiation
+takes the limit to $T_2$; any fixed preceding sibling contribution
+is less than $T_2$ and is absorbed in that limit. Iterating gives
+$T_d$. For $d=1$ the finite forest weights themselves tend to
+$\omega$. Since $P$ is generated and in the language, the index
+of $L$ is $\xi+T_d$ with $\xi<\eta+T_d$ (take $\xi=0$ at the unit).
+It is strictly above $\eta$. For additively indecomposable $T_d$,
+$\xi+T_d$ is the first left multiple of $T_d$ strictly above
+$\xi$. Ordinal division gives $\xi+T_d=\eta+T_d$.
+
+To compute $L$, enumerate generated words with their generation paths
+until finding a word above $K$ of form $P F a_{d+1}$ with
+$P\in D_d(K)$ and $F$ a nonempty forest of depth at most $d$ ending
+at $a_d$. These are finite tests. The preceding proof supplies one
+such word (for $d=1$, split just before a final root). Every such word
+has children $P F a_d^q$ and the same limit calculation places it at
+the single position $\eps_{\eta+T_d}$. This proves the recognition and
+effectivity assertions.
+
+In $P_1$ form the set $W$ of codes of well-founded raw words by
+$\Pi^1_1$ comprehension. Induct on finite Cantor terms of value
+$\alpha<T_d$ for the arithmetical assertion, with parameter $W$,
+that for all forest words of weight $\alpha$ and all rooted $R$,
+$\WF(R)$ implies $\WF(RF)$. At a final root, first apply induction
+to the preceding forest and then use the raw $a_1$ closure. In
+every other nonempty case the same row-zero replacement as in
+Lemma~\ref{weight} gives smaller weights for all children, whether
+or not the raw parent was generated. Every branch would have to
+continue through one of these children. This proves the closure.
+The finite tower orders used here are provably well-ordered in
+$P_1$; the uniform version below gives the base-theory details.
+
+From $\WF(K)$ deletion gives $\WF(P)$ for all its nonempty prefixes
+and the closure gives $\WF$ on $D_d(K)$. For the fixed endpoint,
+its children $P F a_d^q$ all have the displayed parses, uniformly
+in $q$. Hence $\WF(K)$ implies $\WF(L)$. For a fixed generated
+$K\le A\le L$ use finite reduction paths from $L$ to $A$ and from
+$A$ to $K$ in the generated order.
+\end{proof}
+
+\begin{theorem}\label{unbounded}
+Allow all finite depths in $D_*(K)=\bigcup_{d\ge1}D_d(K)$. Among the
+generated cores at or above $K$, this language recognizes precisely
+the interval below $\eps_{\eta+\eps_0}$. The first excluded core $L_*$
+is computable from $K$, and $P_1$ proves $\WF(K)\leftrightarrow\WF(A)$
+for each fixed generated word $K\le A\le L_*$.
+\end{theorem}
+\begin{proof}
+One seed bounds all the $L_d$: choose a seed of height greater than
+the height of $K$ and greater than two. Its last column is allowed
+neither in a prefix of $K$ nor in any forest suffix. The supremum of
+the positions of $L_d$ is therefore represented in the generated order.
+By continuity it is $\eps_{\eta+\eps_0}$. Taking the union of the
+fixed-depth recognizers proves the external assertion. A finite input
+belongs to $D_*$ exactly when some nonempty prefix of $K$ is followed
+by a finite forest; this is a decidable test on its columns.
+
+In $P_1$ comprehend the set of $d$ for which the standard order of
+Cantor terms below $T_d$ is well-ordered. The predicate is
+$\Pi^1_1$, with a uniform arithmetical presentation. The base case
+is $\omega$. The successor step is the usual well-ordering of finite
+nonincreasing exponent lists over a well-order
+($\mathrm{WO}(X)\Rightarrow\mathrm{WO}(\omega^X)$ in
+$\mathsf{ACA}_0$, by Girard and Hirst; see \cite{girard}). Number induction on this set yields all depths.
+A descending sequence of canonical Cantor terms below $\eps_0$ is
+bounded by its first term, which lies in one finite tower. Thus the
+base proves well-ordering of the full system below $\eps_0$. Normalize
+the finite forest sums into this system and repeat the $W$-relative
+induction above for all forest words at once. This proves, in one argument within $P_1$,
+that $\WF(R)$ implies $\WF(RF)$ for all rooted $R$ and all finite
+forests $F$.
+
+It remains to give the internal proof at $L_*$. Earlier cores in
+$D_*(K)$ are cofinal. The same lexicographic argument as for $L_d$
+therefore places every finite prefix of the child stream in $D_*(K)$.
+Here the assertion about all children must itself have a proof in the
+base theory. The following effective test supplies one. By the native
+copy rule \cite{prefix}, the infinite stream is a fixed finite stem
+followed by blocks $U+iD$, $i=0,1,\ldots$, with fixed nonnegative
+integer arrays. Use a common height for the rows. Choose one of the
+finitely many splits at a nonempty prefix of $K$. Beyond the split the
+first letter must be $a_1$. Each later column either has the entries
+of $a_1$, or has first entry at least two and all other entries zero.
+At each adjacent pair the next first entry is at most one greater
+than the preceding first entry. Check also the prefix itself.
+For a fixed split these conditions on the infinite stream are
+Presburger conditions: enumerate the finitely many residues within
+a block, include the pair across consecutive blocks, and check the
+finite stem and the first partial block separately.
+
+One split works on arbitrarily long prefixes, so it satisfies all
+these tests. Conversely a passing split gives a parse of every finite
+prefix: the shorter ones are prefixes of $K$. For these fixed
+coefficients the true universal checks have proofs already in primitive
+recursive arithmetic. For instance, past the finitely many changes
+of sign of the linear differences on each residue, every atomic
+comparison is constant in truth value, by elementary arithmetic;
+the finite initial portion is a numerical calculation. The formula
+for the $q$th child as the stem followed by the first $q+1$ blocks
+is a direct finite-loop identity for the fixed pivot. Thus $P_1$
+can apply the uniform forest closure to all the children of $L_*$.
+It obtains $\WF(K)\to\WF(L_*)$. The fixed finite paths again give
+the comparison throughout the closed interval.
+
+For effectivity, enumerate generated limit cores above $K$ outside
+$D_*(K)$, testing their streams by the finite-split procedure. The
+preceding argument supplies a candidate. Every candidate has position
+at least $\eps_{\eta+\eps_0}$ by the external recognition result.
+Its children are generated words in $D_*(K)$ and have positions
+strictly below this ordinal (also for those below $K$).
+Cofinality gives the reverse inequality. Uniqueness in the generated
+order proves that the search returns $L_*$.
+\end{proof}
+
+\begin{corollary}\label{cut}
+For $n\ge1$, let $B_n$ be the first generated word whose termination
+$P_n$ does not prove. Then
+\[
+             \rho(B_n)=\eps_{(\eps_0\cdot\omega)\cdot\delta_n}
+             \qquad\text{for some }\delta_n>0 .
+\]
+\end{corollary}
+\begin{proof}
+The existence of $B_n$ and its position at a nonzero epsilon index
+$\lambda$ are the bare-fragment cutoff result of \cite{prefix}.
+Divide $\lambda=\eps_0\gamma+\theta$, $\theta<\eps_0$. If $\theta>0$,
+the core at index $\eps_0\gamma$ has provable termination by minimality
+and Theorem~\ref{unbounded} proves it at $B_n$. If $\theta=0$ and
+$\gamma$ is a successor, applying the closed-endpoint assertion at the
+preceding multiple gives the same contradiction. Thus $\gamma$ is a
+nonzero limit, so $\gamma=\omega\delta_n$ for some $\delta_n>0$.
+\end{proof}
+
+\begin{corollary}\label{host}
+Put $S_3=(000)(111)$ and let its position be $\eps_\eta$. Then the generated matrix
+\[
+             H=(000)(111)(110)(200)(310)
+\]
+has position $\eps_{\eta+\eps_0}$.
+In $P_1$, $\WF(S_3)\leftrightarrow\WF(H)$. Consequently
+$P_2$ proves termination and $P_1$ fails to prove termination
+at every particular generated word in the closed interval
+$[S_3,H]$.
+\end{corollary}
+\begin{proof}
+The native host calculation \cite{host} gives a finite generation path
+and $H[q]=S_3 a_1 a_2\cdots a_{q+2}$ for every $q$. This forest is
+a single chain of weight $T_{q+1}$. Its positions tend to
+$\eps_{\eta+\eps_0}$ by Lemma~\ref{weight}.
+
+For example $H[2]=S_3a_1a_2a_3a_4$ is the depth-three
+endpoint. Its children are $S_3a_1a_2(a_3)^{q+1}$. The normalized
+replay and the all-digit identities are checked in
+\texttt{SixColumnOmegaAudit.lean}. The generated-word hypothesis
+in Lemma~\ref{weight} matters even here. The two forests with depth
+words $123$ and $1223$ both have weight $\omega^\omega$, since
+$1+\omega=\omega$. The first is generated over $S_3$ by $H[1]$,
+so the second cannot also be generated there.
+
+The uniform forest closure from Theorem~\ref{unbounded} applies
+to these children for all $q$, so $\WF(S_3)$ implies $\WF(H)$.
+Deletion gives the reverse implication. Finally use the two-row
+calibration and diagonal computation
+$P_1\nvdash\WF(S_3)$ and $P_2\vdash\WF(S_3)$ from \cite{diag}.
+\end{proof}
+The uniform search is implemented in \texttt{bm4\_forest\_interval.py}; it returns the endpoint with a generation history. The cutoff corollary restricts the epsilon index of each fragment. The exact values of the quotients $\delta_n$ remain open. The order and the forest language are defined entirely by
+matrix columns. The proof-reduction correctness theorem in primitive
+recursive arithmetic remains a separate obligation.
+
+\begin{thebibliography}{9}
+\bibitem{prefix} \emph{Limits of finite prefixes in the Bashicu matrix
+system}, generated comparisons and the first bare-fragment cutoff.
+\bibitem{forest} \emph{Parent forests for Bashicu expansion}, parent
+depths and copied blocks.
+\bibitem{two} \emph{A two-letter test for intervals of Bashicu epsilon
+cores}, successor-core and child-stream calculations.
+\bibitem{veblen} \emph{Veblen derivatives by column copying in the
+Bashicu matrix system}, uniform raw rooted suffix closure.
+\bibitem{girard} A. Marcone and A. Montalb\'an, \emph{The Veblen
+functions for computability theorists}, Theorem 1.1
+(the Girard--Hirst well-ordering principle), \href{https://arxiv.org/abs/0910.5442}{arXiv:0910.5442}.
+\bibitem{host} \texttt{BM4NativeEpsilon.lean}, declarations
+\texttt{reach\_host} and \texttt{host\_children}.
+\bibitem{diag} \emph{The two-row cut in the Bashicu matrix system and
+the effect of number induction}, Theorems 1.1 and 1.2.
+\end{thebibliography}
+\end{document}

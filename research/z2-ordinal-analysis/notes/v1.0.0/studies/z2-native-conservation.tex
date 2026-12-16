@@ -1,0 +1,419 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathsf Z_2}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\Tr}{\mathsf{Tr}_1}
+\DeclareMathOperator{\WF}{WF}
+\setlength{\emergencystretch}{1em}
+\title{Fixed Bashicu seeds and the consequences of full comprehension}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Work relative to the true universal numerical sentences. We show that
+the closed $\Pi^1_1$ consequences of full second-order arithmetic
+are axiomatized over arithmetical comprehension by termination of
+the expansion tree from each fixed Bashicu seed. For numerical
+$\Pi^0_{r+3}$ consequences one can restrict to paths computable in
+the $r$th jump. For numerical $\Pi^0_2$ consequences it suffices,
+over primitive recursive arithmetic with the same universal truths,
+to run a deterministic expansion at linearly increasing indices.
+The recovering argument for this last assertion concerns the actual
+clock algorithm, including in nonstandard models. It yields a
+separation of comprehension fragments by literal $\Pi^0_2$
+sentences about single seeds. Removing the universal truths preserves
+two extensional conclusions: the fixed-clock schema over primitive
+recursive arithmetic has exactly the provably total functions of
+full second-order arithmetic, and the fixed-tree schema over
+arithmetical comprehension has its ordinary proof-theoretic ordinal.
+\end{abstract}
+\maketitle
+
+\section{Finite certificates without unbounded search}
+Let $\Tr$ consist of all true $\Pi^0_1$ numerical sentences, in
+primitive recursive notation. We use it as a set of axioms.
+Every proof uses a finite subset. In particular the totality of an
+arbitrary recursive function is not one of the available assumptions.
+Write $s_h=(0^h,1^h)$ for the normalized two-column seed of height
+$h\ge1$ in the generated BM4 system of Goucher \cite{g}. A word of
+digits belongs to $S_h$ if every expansion along it changes the
+matrix. The empty word belongs to $S_h$. Membership and replay are
+primitive recursive. In a theory with set variables, $\WF$ means
+absence of an infinite path belonging to its set domain.
+
+\begin{lemma}\label{coding}
+There is a primitive recursive map sending every finite history in
+$S_h$ to a history in the numerical certificate tree $K_h$ of
+\cite[Lemma 2.1]{reflection}. It sends the root to a header and adds
+one certificate digit per changed expansion. One true universal
+numerical sentence expresses its finite correctness for all heights.
+Consequently, for each standard $h$,
+\[
+                    \Z+\Tr\ \vdash\ \WF(S_h).
+\]
+\end{lemma}
+\begin{proof}
+The header records the width and the mask of strict row ancestors.
+Compute the latter by scanning the finitely many columns for each
+parent and following the parent chains. A certificate digit records
+the new width and mask, a proof table and the operands for its
+lines. We compose the finite list construction of
+\cite[section on compiling native moves]{copy} with the arithmetic
+checker of \cite[Section 2]{reflection}. Here are details about
+the codes in this composition.
+
+For a deletion use the original labels before the last column and
+use the last label as output bound. Otherwise let $b$ be the last
+column, let $a$ be its parent in the pivot row $r$, let $G$ be the
+prefix before $a$, and let $U=[a,b)$. Initialize the list of
+images to empty. For digit $v$ prepare $v+1$ requests at $aR_rb$.
+Each has upper list $U$ and lower list $G$ followed by the images
+already made. Append the images of $U$ after each request.
+These are actual numerical requests. Use the source constructor for
+the image of the $j$th upper entry, namely
+$1+\langle 1,\langle q,j\rangle\rangle$, where $q$ is the key of
+the request and $\langle i,j\rangle=(i+j)^2+i$. Encode every list
+of operands by a numerical $\beta$-table. Distinct positions in a
+request give distinct images. The successive nonempty upper lists
+increase the lower length, hence give distinct keys. The image
+addresses are larger than every operand: each operand in a list is
+bounded by its table code, and both codes and the pivot labels occur
+in the nested key. They are disjoint from sentinel and column names
+by injectivity and the differing constructor tags.
+
+For explicit proof lines take the finite set of names consisting
+of the sentinel, the original labels and these computed images.
+Saturate level-zero order and the $h$ ancestry relations on this
+set using transitivity, forgetting a row, and the five copy
+conclusions on the listed requests. Seed the facts with input order,
+sentinel bounds and marked ancestors. Permit preparation of a request
+only when its numerical side conditions hold and its premises
+have appeared. Only a prepared request contributes copy conclusions.
+Store the first rule and its operands for each new fact. With $N$
+names and $d$ requests there are at most $(h+1)N^2+d$ facts and
+preparations. This many passes through a fixed finite rule list
+suffice. The middle operand in transitivity ranges over the same
+names. The expansion assembly in \cite{copy} proves that these
+requests suffice: after each insertion the prefix, earlier images,
+new block and original upper block realize its successive
+representation. At the end the target consists of $G$ and the
+image blocks, with bound $a$. The cited proof derives all marked
+output edges using precisely those names and rows, so saturation
+contains the required output lines. Interior and boundary facts may
+become available after preparation; the repeated passes allow this.
+
+To encode a list $u_0,\ldots,u_{\ell-1}$ put
+$c=\ell!(1+\max(\{0\}\cup\{u_i:i<\ell\}))$.
+The moduli $1+(i+1)c$ are pairwise coprime: a common prime would
+divide $j-i$ and hence $c$, although it divides $1+(i+1)c$.
+Bounded search below their product finds a simultaneous residue $b$
+by the Chinese remainder theorem. Use the source numerical pairing
+of $b,c$ for this table (its decoding is given in \cite{reflection}).
+Products, bounded searches, request iteration and bounded saturation
+are primitive recursive, with defaults on malformed inputs. Encode
+the ordered proof lines, their operands, the target labels and
+the bound. In particular the numerical constructor requiring fresh
+addresses is respected even when many blocks are copied.
+
+On a history perform this construction at each move using only its
+source and digit. Thus correct membership, header formation and
+extension by one digit are universally quantified primitive recursive
+tests on $h$ and finite words. Their conjunction is true by the
+preceding argument. It belongs to $\Tr$. For each standard $h$ the
+certificate-rank theorem gives $\Z\vdash\WF(K_h)$
+\cite[Lemma 2.1]{reflection}. Arithmetic comprehension relative to
+a proposed branch now forms its image and contradicts this fixed
+theorem. No uniform assertion about obtaining the fixed-height proofs
+has been used.
+\end{proof}
+
+\section{Consequences at each complexity}
+For a standard numeral $h$ write $A_h=\WF(S_h)$. For a fixed
+standard $r\ge0$ let $A^r_h$ assert that no total program with
+oracle $0^{(r)}$ produces an infinite path in $S_h$, using the
+empty oracle at $r=0$. Use the usual numerical partial truth and jump
+definitions at each fixed level. Then $A^r_h$ is $\Pi^0_{r+3}$.
+Braces in the statement below denote a schema over \emph{standard
+numerals}. A proof can use any finite list of instances.
+
+\begin{theorem}\label{conservation}
+The following pairs have the same closed consequences in the
+indicated class:
+\[
+\begin{array}{c|c|c}
+ \text{class}&\text{first theory}&\text{second theory}\\ \hline
+ \Pi^1_1 & \Z+\Tr & \A+\Tr+\{A_h:h\ge1\}\\
+ \Pi^0_{r+3} & \Z+\Tr & \A+\Tr+\{A^r_h:h\ge1\}.
+\end{array}
+\]
+In the direction from left to right one seed suffices per theorem.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{coding} proves each axiom of the right-hand theories in
+the first. Conversely, let $\varphi$ be proved on the left with
+finite true universal conjunction $\pi$. Then $\Z$ proves
+$\pi\to\varphi$. Normalize that implication in its indicated class;
+a numerical antecedent of complexity $\Pi^0_1$ preserves both
+classes here. For the first line use a primitive recursive tree $D$
+for counterexamples. Explicitly, a branch supplies the real in the
+negation and numerical witnesses for the existential moves of its
+arithmetic matrix. Use functions of earlier universal moves and
+check a growing finite set of ground instances, deferring an
+instance until all requested entries have been provided. Enforce
+all earlier checks. Finite witnesses for computations can be
+included as coordinates. Arithmetic comprehension constructs
+witness functions by least choice relative to the real for the
+fixed matrix. This gives in $\A$ the equivalence between the
+normalized sentence and $\WF(D)$.
+
+For the second line write the negation as $\exists c\,\psi(c)$
+with $\psi$ of complexity $\Pi^0_{r+2}$. Use $c$ as header.
+After each universal move, search for the least existential reply
+satisfying the remaining suffix. At the first such search the
+suffix is $\Pi^0_r$ and later ones have lower complexity. The
+fixed jump decides those tests in $\A$; for $r=0$ they are
+decidable without an oracle. If the sentence is false the resulting
+path is total recursive in that jump with $c$ as a program parameter.
+Any path, regardless of complexity, refutes the sentence.
+
+In either case $\Z$ has an ordinary proof of $\WF(D)$. For this
+one fixed proof there is a fixed height and a primitive recursive
+map from the finite $D$-histories to $S_h$ preserving proper
+extension. To see the point about primitive recursion, attach to a
+child a transcript for the primitive recursive membership check of
+its word and immediate predecessor. For this fixed predicate choose
+its program by structural recursion on its primitive recursive
+definition. Its computation trace is primitive recursive: for a
+composition concatenate the component evaluations, and in a
+primitive recursion append one evaluated step at each iteration.
+The clause testing a supplied transcript in the vertex is bounded
+arithmetic. An infinite chain in the resulting relation would
+project to a path in $D$. The fixed $\Z$ proof therefore gives a
+bounded minimum proof and an annotated derivation of it. Apply
+\cite[Theorem 1.1]{seed} to its chains, using a common root.
+All source proofs in this construction are fixed standard objects.
+If a height-zero budget occurs, both seed columns are zero and at
+most two deletions are possible. The same finite map then bounds
+the source path length in the base, without a clock axiom.
+Computing the map on new words uses no proof search. Its finite
+correctness is a true universal statement with primitive recursive
+matrix. We may thus use it in $\A+\Tr$. Taking unions preserves
+paths and, in the numerical case, preserves jump computability
+because each extension increases output length. A counterexample
+would contradict the single instance $A_h$ or $A^r_h$. Reintroduce
+the available $\pi$.
+\end{proof}
+
+\section{A deterministic clock for the \texorpdfstring{$\Pi^0_2$}{Pi-0-2} theory}
+At input $x$ start from $s_h$ and at step $j$ use digit $x+j$.
+Keep the empty matrix fixed. Let $E(h,x,t)$ say that the result
+after $t$ steps is empty, and put $B_h=\forall x\,\exists t
+\,E(h,x,t)$. This is a literal $\Pi^0_2$ sentence with a primitive
+recursive test. Index zero deletes a column; every expansion of a
+nonempty generated matrix changes it, including at digit one.
+Indeed deletion decreases width. If a step which copies retains
+the width, the digit and the copied interval length must both
+equal one. In that case the replacement last column has a smaller
+entry in the pivot row. Padding with zero rows gives the same
+comparison after normalization.
+
+\begin{theorem}\label{clock}
+The theories $\Z+\Tr$ and $\PRA+\Tr+\{B_h:h\ge1\}$ have the same
+closed numerical $\Pi^0_2$ consequences. One clock axiom suffices
+to recover each such theorem of $\Z+\Tr$.
+\end{theorem}
+\begin{proof}
+For each fixed $h$, the implication $A_h\to B_h$ holds in
+$\A+\Tr$. Finite replay is primitive recursive; nonempty generated
+states along a run give legal changed moves, a universal fact
+about bounded histories. Perpetual failure of $E$ would give the
+path $j\mapsto x+j$. Lemma~\ref{coding} proves the upper inclusion.
+There is a second check using only the fixed-height function
+comparison in \cite{bounded,greedy}. It gives a $\Z$-provably
+total index $e$ for the first empty time at this $h$ in the standard
+model. Every completed computation of $e(x)$ with output $t$
+satisfies $E(h,x,t)$. This last assertion is universal in the
+input and the finite computation transcript. It therefore gives
+$B_h$ in $\Z+\Tr$ for the literal expansion algorithm.
+
+For the lower inclusion let $\varphi$ be a $\Pi^0_2$ theorem
+proved using the finite universal conjunction $\pi$. Write the
+consequence $\pi\to\varphi$ of $\Z$ as $\forall n\exists w\,D(n,w)$
+with primitive recursive decidable $D$, including bounded computation
+certificates in $w$ if necessary. These fixed normal-form changes
+use first-order logic and primitive recursive coding in $\PRA$.
+Choose a machine searching for a witness. Its totality is provable
+in $\Z$. Use the fixed-height linear runtime bound of
+\cite{bounded,greedy,diagonal} for a machine that returns the first
+witness and also counts down its value before halting. There exist
+standard $h,c$ such that the first empty time from $(s_h,n+c)$
+bounds that witness. A bound holding only eventually suffices:
+one can hard-code the finitely many small witnesses in the readout.
+In particular there is a primitive recursive $b(n,t)$ such that
+\[
+     \forall n,t\quad E(h,n+c,t)\ \longrightarrow\
+                     \exists w\le b(n,t)\ D(n,w).
+\]
+Use $t$ itself with a finite constant to cover any exceptions.
+If the supplied height was zero, its run has constant length, so
+a constant readout bound works at any positive seed.
+This sentence is true $\Pi^0_1$ because the displayed witness
+quantifier is bounded. In $\PRA+\Tr+B_h$ substitute $n+c$ and
+apply that sentence to a terminating time. This proves the
+normalized implication, and $\pi$ yields $\varphi$.
+\end{proof}
+
+\begin{corollary}\label{strict}
+For $P_n=\Pi^1_n\text{-}\mathsf{CA}_0$, given $n\ge1$ there are
+$h$ and $m>n$ such that $P_m+\Tr\vdash B_h$ and
+$P_n+\Tr\nvdash B_h$. One may take heights and fragment indices
+strictly increasing along a cofinal subsequence.
+\end{corollary}
+\begin{proof}
+Take for $\varphi$ uniform $\Pi^0_2$ reflection for $P_n$, a
+single $\Pi^0_2$ sentence under the fixed partial truth definition.
+$\Z$ proves it by the coded $\beta$-model theorem used in
+\cite[Section 6]{history}. By Theorem~\ref{clock} take one $B_h$
+from which $\PRA+\Tr$ derives it. If $P_n+\Tr$ proved $B_h$, some
+finite true $\Pi^0_1$ conjunction $\rho$ would suffice for
+$P_n+\rho$ to prove that reflection. A contradiction proof from
+$P_n+\rho$ gives a $P_n$ proof of the $\Sigma^0_1$ sentence
+$\neg\rho$, which embeds in $\Pi^0_2$. Reflection and $\rho$
+would prove consistency of $P_n+\rho$ there, contrary to G\"odel's
+second theorem. In the other direction the fixed $\Z+\Tr$ proof of
+$B_h$ uses finitely many comprehension instances, hence lies in
+$P_m+\Tr$ for sufficiently large $m$. To exclude the first $H$
+heights, first increase the lower fragment until it proves their
+finitely many $B_j$ over $\Tr$, and apply the construction there.
+Iterate with the new upper fragment. This cofinality argument
+does not assert optimal heights.
+\end{proof}
+
+The common universal truths in these statements have a specific
+role: they certify numerical implications on finite histories.
+They cannot already imply every true $\Pi^0_2$ totality assertion.
+For instance the diagonal function that eventually exceeds all
+provably total functions of $\Z$ in \cite{diagonal} still has no
+$\Z+\Tr$-provably total index. Indeed from a proof of totality
+using a true universal conjunction $\pi$, run the given machine
+in parallel with search for a counterexample to $\pi$. This new
+index is provably total in $\Z$ by cases, and in the standard
+model it computes the same function.
+
+\section{Two conclusions without truth axioms}
+Let $F=\PRA+\{B_h:h\ge1\}$ and $M=\A+\{A_h:h\ge1\}$.
+Both axiom schemas are recursively enumerable from the same raw
+matrix expansion. For a theory $T$, let $\mathrm{PT}(T)$ consist
+of standard functions with a $T$-provably total machine index.
+Write $|T|_{\Pi^1_1}$ for the supremum of order types of recursive
+well-orders with $T$-verified well-ordering.
+
+\begin{theorem}\label{bare}
+Without adding any true sentences to the displayed theories,
+\[
+          \mathrm{PT}(F)=\mathrm{PT}(\Z),\qquad
+          |M|_{\Pi^1_1}=|\Z|_{\Pi^1_1}.
+\]
+Every function on the left of the first equality has a representative
+provably total using just one $B_h$. For every $n$ one can also find
+a particular $h$ and $m>n$ for which the first empty time
+$x\mapsto\min\{t:E(h,x,t)\}$ has a $P_m$-provably total index
+and has no $P_n$-provably total index.
+\end{theorem}
+\begin{proof}
+For any theory extending $\PRA$, the parallel search for a
+counterexample to a finite universal conjunction described above
+shows $\mathrm{PT}(T+\Tr)=\mathrm{PT}(T)$. On finding a counterexample
+the new program returns zero. The two competing bounded computations
+and their output selection are formalizable in $\PRA$. Apply this
+fact to both sides of Theorem~\ref{clock}, using its single-axiom
+conclusion for each fixed program. For the separation take $h,m$
+from Corollary~\ref{strict}. The $P_m+\Tr$ proof of $B_h$ gives a
+provably total index for least search there and hence a representative
+in $P_m$. If $P_n$ had such a representative $e$, the assertion
+that each halting computation of $e(x)$ outputs $t$ with $E(h,x,t)$
+would be true universal. Its use in $P_n+\Tr$ would give $B_h$.
+
+For the ordinal equality use the following finite restriction of
+trees. Suppose $T\supseteq\A$ and $T+\Tr$ proves $\WF(D)$ for a
+primitive recursive tree $D$. Take a true conjunction $\pi=\forall
+i\,R(i)$ sufficient for this proof, with $R$ primitive recursive.
+Define
+\[
+    D^\pi=\{w\in D:\ \forall i<|w|\,R(i)\}.
+\]
+In $T$ the case $\pi$ gives the original proof and the case
+$\neg\pi$ bounds the length of every word by the first failed
+test. Thus $T\vdash\WF(D^\pi)$, and externally the two trees have
+exactly the same nodes. This change of numerical presentation need
+not be provably an identity in $T$.
+
+For either theory $T_0=M,\Z$, take a $T_0$-verified recursive
+well-order $L$ of type $\alpha$. Its tree $D$ of finite descents
+may use an incoming accepting transcript on each comparison to
+make membership primitive recursive. $T_0$ proves $\WF(D)$ by
+projection. The ordinary rank of the root in the standard model
+is at least $\alpha$: below a last element one can append every
+smaller element with a genuine comparison transcript. Theorem
+~\ref{conservation} transfers $\WF(D)$ to $T_1+\Tr$ for the other
+theory $T_1$. Apply the finite restriction. In $\A$ a well-founded
+tree on the naturals has a well-ordered Kleene--Brouwer order:
+from a descending sequence construct a branch by successively
+taking the eventual next coordinates below each stabilized prefix.
+Arithmetic comprehension relative to the sequence supplies the
+choices. The $T_1$-verified primitive recursive order
+$\mathrm{KB}(D^\pi)$ has external order type at least $\alpha$,
+since the position of each node bounds its tree rank by induction
+over its children. Hence $|T_0|_{\Pi^1_1}\le |T_1|_{\Pi^1_1}$.
+Interchange the theories for the opposite inequality.
+\end{proof}
+
+\begin{corollary}
+The single numerical axiom $\forall h\,B_h$ adds a new provably
+total function to $F$. Neither $M$ nor $\Z+\Tr$ proves
+$\forall h\ge1\,\WF(S_h)$.
+\end{corollary}
+\begin{proof}
+The diagonal function $\Delta(h)=\min\{t:E(h,2,t)\}$ eventually
+strictly dominates every function in $\mathrm{PT}(\Z)$
+\cite[Section 3]{diagonal}. A finite change at height zero is
+immaterial. The uniform clock axiom proves totality of that very
+index by instantiation at input two, whereas Theorem~\ref{bare}
+excludes $\Delta$ from $\mathrm{PT}(F)$. Uniform tree termination
+in $\Z+\Tr$ would prove the same totality by replay of the linear
+digits. This contradicts $\mathrm{PT}(\Z+\Tr)=\mathrm{PT}(\Z)$.
+Every axiom of $M$ is a theorem of $\Z+\Tr$ by Lemma~\ref{coding},
+so the same conclusion holds in $M$.
+\end{proof}
+
+The statements with an internal $\forall h$ thus differ already
+on a numerical computation from the schemas of fixed heights.
+Likewise these proofs do not give a reduction of the universal
+finite simulation axioms to $\PRA$ or compute the least height
+for an individual comprehension fragment.
+
+\begin{thebibliography}{9}
+\bibitem{g} A. P. Goucher, The proof-theoretic ordinal of full
+second-order arithmetic, \href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision \texttt{fd800ecc}}.
+\bibitem{copy} \emph{A strict growth theorem for bounded searches
+through copy diagrams}, companion manuscript.
+\bibitem{reflection} \emph{Reflection measured by Bashicu expansions},
+companion manuscript.
+\bibitem{seed} \emph{Uniform seed selection for proofs in
+second-order arithmetic}, companion manuscript.
+\bibitem{bounded} \emph{Bounded native matrix histories from numerical
+totality proofs}, companion manuscript.
+\bibitem{greedy} \emph{Greedy lengths in the Bashicu matrix system},
+companion manuscript.
+\bibitem{diagonal} \emph{A diagonal Bashicu clock and the functions
+of comprehension fragments}, companion manuscript.
+\bibitem{history} \emph{Compiling ordered descent histories into
+single Bashicu matrices}, companion manuscript.
+\end{thebibliography}
+\end{document}

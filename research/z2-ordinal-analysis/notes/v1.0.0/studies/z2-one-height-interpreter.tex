@@ -1,0 +1,445 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pra}{\mathsf{PRA}}
+\newcommand{\nh}{\mathcal N}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\wf}{\operatorname{WF}}
+\title{One additional Bashicu row for a universal numerical interpreter}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Fix a positive height $h$. Consider finite programs with primitive
+recursive numerical instructions and a call returning the first
+stationary time of a given primitive recursive digit schedule at a
+seed of height at most $h$. The instructions, digit schedules and
+number of calls are supplied as input. We bound their universal
+interpreter by one primitive recursive schedule at height $h+1$.
+The reduction charges evaluation of a variable primitive recursive
+definition to an actual one-row expansion. A copying lemma restarts
+this evaluation after each change of the simulated matrix. This
+gives a strict hierarchy of provably total functions and, in a
+universal presentation of the numerical theories, numerical
+reflection for the preceding height. The theories measure native
+termination at a fixed height. Identification of their individual
+stages with projective comprehension fragments is a further problem.
+\end{abstract}
+\maketitle
+\section{The numerical languages}
+Use normalized BM4 \cite{bm}, padding all columns with zeros to
+their common ambient height while a calculation is in progress.
+Digit zero deletes the last column; the empty word is stationary.
+Every digit at a nonempty word changes it. Write $s_j=(0^j,1^j)$.
+Let $\nh_h$ consist of $\pra$ and, for every $1\le j\le h$ and
+every primitive recursive numerical function $d$, the axiom
+\[
+             \forall x\,\exists t\ \mathrm{Stop}_{j,d}(x,t).
+\]
+The predicate records the first stationary step, starting at time
+zero, in the run using digits $d(x,0),d(x,1),\ldots$ from $s_j$.
+For fixed $d$ it is primitive recursive; no universal primitive
+recursive evaluator is presupposed.
+
+A program consists of a finite list of numerical instructions with
+references to the input and previous results. A numerical instruction
+applies a primitive recursive definition supplied as syntax. A
+stopping instruction takes the value of a previous expression and
+uses a specified $j\le h$ and a syntactically supplied definition
+$d$. It returns the least stationary time of that schedule. Each
+individual program uses fixed definitions. A single interpreter
+$V_h(p,x)$ reads the entire program as data; ill-formed programs
+return zero. Tuple arguments allow any finite numerical arity.
+This language includes conditionals on previously computed values,
+by ordinary numerical selection. A repeated occurrence may be
+evaluated again. For a fixed program $\nh_h$ proves its totality
+by successively instantiating its finitely many stopping axioms.
+
+\section{Paying for the numerical evaluation}
+Let $J_k$ be the one-row word consisting of zero followed by $k$
+ones. For $k>0$ the last one has the initial zero as parent and
+the pivot is in row zero. Thus
+\[
+                     J_k[q]=(J_{k-1})^{q+1}.
+\]
+This equality also holds after a fixed prefix on the left, since
+the suffix starts with zero. A stack of tasks is stored in reverse
+execution order, so the next task is at the right. Give a task a
+budget $k$ at least its remaining syntax depth. Its block is $J_k$.
+At an expansion of a syntax node give \emph{every} new task budget
+$k-1$, even if its actual depth is smaller. From a singleton the
+budgets then remain weakly decreasing from left to right.
+
+\begin{lemma}\label{eval}
+There is a primitive recursive single-step evaluator for arbitrary
+codes of primitive recursive functions with a witnessed changed
+matrix path for each transition. Its initial clock is reachable
+from $s_2$ by primitive recursion on the supplied code.
+\end{lemma}
+\begin{proof}
+Use a store of numbered result cells. An instruction carries the
+source expression, addresses of its arguments, address of its
+result and its remaining budget. At a composition allocate one
+fresh cell for each inner result. Schedule the inner calls and
+then the outer call, whose argument addresses are those cells.
+At a recursion on $n$, schedule its base call followed by $n$
+step calls, each receiving the loop index, the preceding result
+and the fixed parameters. Allocate intermediate cells at expansion
+time. The value of $n$ is known when the recursion instruction
+is taken. The base and step expressions have strictly smaller
+syntax depth. Basic instructions write the result and leave no
+tasks. An administrative operation on finite lists or cells is
+part of the primitive recursive microstep. No loop with an
+unknown stopping time is one microstep.
+
+If $m>0$ subcalls replace a task they have the common budget $k-1$,
+and one digit $m-1$ effects the replacement in the matrix. To
+remove a task with no children use $k+1$ deletions. Zero-budget
+tasks are basic. At the start, $s_2[2]=(0,1,2)$ after normalization;
+one expansion at $k-1$ gives $J_k$ for $k\ge1$, and deletions reach
+$J_0$. The stored reverse stack thus gives a literal path at every
+stage. All array identities and the invariants of allocated cells
+are finite tests, with induction on a supplied trace. In particular
+two completed evaluations of the same expression on the same input
+give identical outputs by determinism (a padded budget only changes
+the accompanying label). The result concerns primitive recursion
+for one step and its finite replay. The unbounded input-code
+evaluator is a partial-recursive machine at this point.
+\end{proof}
+
+\section{Restoring a clock inside an outer run}
+A rooted word starts with zero and has positive first entry in every
+other column. Write $D_K(U)=K\,\up U$, where $\up$ raises every
+first entry by one. We use suffixes $U$ which are empty or start
+with zero, with every zero-first-entry column entirely zero. Seeds,
+their descendants, and concatenations of such words have this
+property \cite{shift}. It is preserved by direct parent and copy
+tests: a row-zero copy preserves columns, and a higher pivot raises
+the first entry throughout every new copy of its interval.
+
+\begin{lemma}\label{reset}
+Suppose $K$ is rooted and $U\to U[q]$ is a changed expansion.
+There is a primitive recursive construction, verified by finite
+induction in $\pra$, of a nonempty path
+\[
+                  D_K(U)\ \leadsto\ D_K(U[q])\,K.
+\]
+\end{lemma}
+\begin{proof}
+First, given a rooted $P$ and a positive-first-entry column $e$,
+reach $P^2$ from $Pe$ while protecting the prefix $P$. Until the
+pivot is in row zero with parent at the initial zero, expand at one
+and truncate to $w(P)+1$. The retained new last column agrees with
+$e$ in the rows below the pivot, strictly decreases at the pivot,
+and copies a column of $P$ from the pivot upwards. Its first entry stays positive for a
+higher pivot, and for a row-zero pivot with noninitial parent it
+copies a positive entry of $P$. A pivot always exists. For height
+$H$ and maximum initial entry $M$, the last column decreases in a
+grid of size $(M+1)^H$. Once the designated pivot is reached, digit
+one gives $P^2$ exactly. In particular if $K$ is a prefix of $P$,
+deletions now reach $P K$.
+
+If $U$ ends in zero, $D_K(U)$ ends in $(1,0,\ldots,0)$ with
+row-zero parent at the initial zero. Its child at one is
+$D_K(U[q])^2$. If the last first entry of $U$ is positive, expansion
+inside the shifted suffix gives $D_K(U[j])$ for every digit $j$.
+Indeed a positive old first entry finds its old parent before the
+row-zero search leaves the suffix. At an old root all higher entries
+are zero. A search for a smaller positive second entry therefore
+stops by that root, and a zero second entry has no parent. All row-one
+parents agree, and hence so do higher parents. The copied interval
+and ancestry tests agree inside it, and translation preserves the
+row-zero difference. Take $j=q+1$. Its prefix $P=D_K(U[q])$ is
+followed by a nonempty block of positive-first-entry columns.
+Truncate after its first column and apply the preceding construction.
+In each case a genuine change has occurred. The grid counter and
+the bounds for all the other scans are primitive recursive.
+\end{proof}
+
+\begin{theorem}\label{all}
+For every standard $h\ge1$ there is a single primitive recursive
+schedule at $s_{h+1}$ whose stopping axiom over $\pra$ proves the
+totality of $V_h$ on all program codes and inputs.
+\end{theorem}
+\begin{proof}
+First suppose $h\ge2$ and put $K=s_h$. Divide the input program
+at its stopping instructions. A phase first evaluates the finite
+straight-line numerical preparation of the next argument, and then
+repeatedly evaluates the digit program, takes one outer expansion,
+and updates its elapsed time. When its clock first becomes empty,
+the stationary time is already known: the next digit cannot change
+the empty matrix. A final numerical phase computes the output.
+Every ordinary preparation between two charged outer moves is one
+evaluation as in Lemma~\ref{eval}. A code for this joint evaluation
+is obtained by finite substitutions, or by compiling the straight-line
+program into calls with stored results. The syntactic compiler is
+primitive recursive on input program codes (even full tree unfolding
+has a primitive recursive size bound by iteration on list length).
+It never evaluates one of the supplied definitions to produce
+its code.
+
+For detail on accounting, start the outer word with $2m+1$ copies
+of $K$, where $m$ is the number of stopping instructions. For
+each instruction reserve two copies. Use the last as a disposable
+copy while computing its numerical preparation. Delete that copy
+in two zero moves, lower the new last copy to the query seed by
+successive unit digits, and use it for the query. On each live
+query move, all earlier copies are protected since the active suffix
+starts with zero. The interpreter tracks the width of the active
+suffix separately; width zero ends the query even when earlier
+reserve copies remain.
+The next intact copy is disposable, or is the last copy reserved
+for final evaluation. A numerical preparation may include preparing
+the first digit if desired. Under the stated accounting every new
+numerical evaluation after the first is preceded by at least one
+outer change, including across phase boundaries.
+
+Maintain independent finite path certificates for a label
+$D_K(U)W$, where $U$ is this outer word and $W$ is the current
+numerical evaluation clock, descended from $K$ by unit digits down
+to $s_2$ and Lemma~\ref{eval}. Numeric microsteps lift in the
+suffix; the initial zero of each suffix prevents external row-zero
+parents and higher searches stay on those chains. At a macrostep
+delete any remaining suffix. For every outer change apply
+Lemma~\ref{reset}. It supplies a fresh $K$ for the next numerical
+evaluation. If the desired change needs several outer moves, delete
+the intermediate restored $K$ before continuing. Finite bookkeeping,
+initialization and the final return can be bundled with an adjacent
+charged move. Equivalently initialize a dummy basic task for an empty
+numerical phase, and count its deletion. Hence every live transition
+of the interpreter produces a certified nonempty finite path.
+
+Here is a common starting point for \emph{all} $m$ at height $h+1$.
+From $s_{h+1}[2]=(0^h,1^h,2^h)$ preserve $K$ and lower the last
+tuple to $(1,1,0,\ldots,0)$ by the diagonal truncation rule of
+\cite{cert}. Digit two followed by one deletion now gives
+$L=K\,(\up K)\,(2,0,\ldots,0)$. At its row-zero pivot,
+$L[j]=D_K(K^{j+1})$. Choose $j=2m+1$, truncate the last shifted
+copy to its first positive column and use the protected-prefix
+construction in Lemma~\ref{reset} to reach $D_K(K^{2m+1})K$.
+This supplies the first evaluation clock. Initial path construction
+is primitive recursive on $m$. Every loop above either implements
+one primitive recursive transition or consumes an explicit bounded
+list. To obtain a single digit schedule, store each constructed
+nonempty list of digits in a buffer. On each tick emit and remove
+its first digit. When the buffer empties, compute the next
+interpreter transition and its list. After return emit zeros.
+Each tick is primitive recursive, so iteration for $t$ ticks is
+primitive recursive jointly in the program, data and $t$. Induction
+on this bounded replay proves that each digit before return changes
+the physical matrix. A stationary tick therefore supplies a finite
+interpreter computation. Its numerical macrosteps have primitive
+recursively constructible ordinary machine traces, since the
+transition and the buffer operations are fixed primitive recursive
+functions. Concatenating these traces gives the usual halting witness.
+
+For $h=1$, the first digit $q$ at $s_1$ gives $q+1$ zeros; their
+deletions are followed by the first stationary move at $q+2$.
+Replace the stopping instruction in the input code by evaluation
+of $d(x,0)+2$. The resulting number program is handled entirely by
+Lemma~\ref{eval} at $s_2$. Defaults on invalid input are elementary.
+\end{proof}
+
+\section{Separation and reflection}
+\begin{corollary}\label{strict}
+For every $h\ge1$, $\nh_{h+1}$ proves totality of a specified
+program computing a function eventually strictly dominating every
+$\nh_h$-provably total function. The lower theory augmented by all
+true numerical $\Pi^0_1$ sentences still has no provably total
+index for this function.
+\end{corollary}
+\begin{proof}
+Take $1+\max_{p\le n}V_h(p,n)$. For uniform totality one should
+avoid induction for a formula asserting termination of the interpreter.
+On input $n$, form a single finite program which contains the
+instructions of all well-formed codes $p\le n$, with addresses
+renamed, followed by one maximum and increment. Substitute the
+default zero for rejected codes. The construction is primitive
+recursive and Theorem~\ref{all} gives its termination directly.
+Any fixed $\nh_h$-provably total program has its function computed
+by a fixed finite numerical and stopping program: the Herbrand
+proof of \cite[Theorem 5.1]{cert} evaluates all finitely many
+query terms and then uses bounded simulation with the witnessed
+halting time. Conversely every fixed such program has provable
+totality in $\nh_h$. If a proof uses a finite conjunction of true
+universal numerical assumptions, race the machine against search
+for a counterexample to that conjunction, returning zero if one is
+found. The lower theory proves the modified index total. It computes
+the same function in the standard model. The diagonal inequality
+now proves both claims.
+\end{proof}
+
+The interpreter also accepts finite Herbrand expansions. The additional
+issue for reflection of ordinary proofs is the uniform correctness
+of the source proof calculus, including its arithmetic axioms. We
+give the presentation and the resource assumptions explicitly.
+
+\begin{theorem}\label{reflect}
+Fix $h\ge1$ and an original-language primitive recursive test $R$.
+For the first-order presentation below, $\nh_{h+1}$ proves
+\[
+   \forall p,n\bigl(
+      {\rm Prf}_{\nh_h}(p,\ulcorner\exists y\,R(\bar n,y)\urcorner)
+             \ \longrightarrow\ \exists y\,R(n,y)\bigr).
+\]
+In particular it proves $\mathrm{Con}(\nh_h)$.
+\end{theorem}
+\begin{proof}
+Use the language of primitive recursive definitions by composition
+and recursion with explicit arities, their universal defining
+equations, and quantifier-free induction in the original language.
+Use syntax-coded stopping axioms as above. The proof checker is
+primitive recursive. In a proof replace induction for a test
+$P(a,i)$ by the universal axiom giving $P(a,z)$ or a failure of
+$P(a,0)$ or a pair $P(a,i),\neg P(a,i+1)$. Here $i$ is computed
+by a fixed syntactic constructor for the predecessor of the least
+failure up to $z$, with zero as default. Compile quantifier-free
+formulas into their primitive recursive Boolean tests. Their truth
+equivalences follow by induction on the formula code, as a
+transformation of proofs using the defining equations. This
+translation needs no induction in a language enlarged with
+stopping-time symbols. Specialize any universal closures first
+or retain them among the universal premises.
+
+Skolemize the stopping axioms with a distinct symbol for each pair
+of height and schedule syntax. Move the finitely many instantiated
+theory axioms (in universally closed form) to the left of a pure
+logical sequent, with universal equality and congruence axioms
+for the symbols occurring. Use the formalized first-order Herbrand
+theorem for pure predicate calculus in elementary arithmetic
+with superexponentiation, hence available in $\pra$ \cite{ab}.
+Its finite expansion gives ground instances of those premises
+and a finite disjunction of target instances, propositionally
+valid. For clarity, an expansion can be extracted by finite
+rank cut elimination, followed by the usual reading of weak
+quantifier instances from a cut-free proof. The upper bound is
+an exponential tower of finite, input-dependent height. The
+syntactic extraction uses symbols as names; it invokes no truth
+predicate for the variable primitive recursive definitions.
+Use the finite output as a code parameter in Theorem~\ref{all}.
+
+Evaluate all its subterms and tests in topological order by one
+finite stopping program. Retain the completed traces. The following
+details justify verifying the universal premises in a weak base.
+For an original defining equation, completed evaluations of the
+two sides agree by the decomposition of an invocation into its
+numbered subcalls. At a recursive successor split the recorded
+loop after its first $n$ step calls. Determinism identifies their
+results with the separately recorded calls on the other side.
+More explicitly each completed invocation has a finite tree of
+subcall intervals. Two trees for equal code and equal arguments
+can be compared in the finite table of pairs of recorded intervals,
+ordered by the sum of their lengths. Basic results agree directly.
+Matching subcalls have equal arguments successively in their
+execution order and have smaller intervals. Hence the results of
+the parent pair agree. This is bounded induction on supplied
+data, including when the definition code is variable.
+
+For an induction instance first evaluate its parameter terms.
+An extra numerical call records the bits $P(a,i)$ for $0\le i\le z$.
+A code for this loop is built from $P$ by
+ordinary primitive recursion on syntax. Its completed trace
+supplies the array of bits; bounded comparison with the given
+least-failure computation verifies the induction instance.
+For a stopping axiom record the actual digit evaluations and
+their outer matrices up to the returned time. The bounded
+replay test in that axiom is a primitive recursive definition
+built from the schedule syntax. Its completed subcalls agree
+with these digit computations for every index strictly below the
+return time. At the return time the active suffix is empty for
+every choice of digit. At height one, only the first digit is
+needed by the optimized interpreter: the replay has $q+1$ zeros
+left after this digit, then deletes one per step. The axiom test
+itself can evaluate all further digits in its ordinary numerical
+loop. In both cases its bit is true. Equal
+stopping arguments at the same symbol return the same first
+stationary time by comparing the finite traces up to the
+shorter time. The remaining equality axioms are numerical.
+All such auxiliary observations can be requested in the one
+finite program before interpreting it. Record subcall trees
+by adding a primitive recursive trace log at each interpreter
+step; the matrix labels do not depend on this log. Extracting
+them after termination is a bounded simulation. Consequently
+the correctness checks only require quantifier-free induction
+on finite output, even jointly in the original proof code. The
+propositional tautology forces a successful target term. For each
+fixed $R$, external induction on its definition gives a $\pra$
+proof that a completed evaluation of its code returns the
+bit of $R$ on the recorded arguments. In the recursion case use
+bounded induction on the recorded loop; numerical evaluation of
+the input numeral similarly gives $n$. Thus the selected term
+supplies a witness for $R(n,y)$ in the original language.
+For consistency append an existential introduction to any proof
+of $0=1$, obtaining a proof of $\exists y\,(0=1)$ by a primitive
+recursive map. Apply the theorem with this fixed false test.
+\end{proof}
+
+The reflection conclusion uses the stated formalized syntactic
+extraction and the particular recursive presentation. The evaluation
+and arithmetic verification are paper proofs. Ordinary arithmetical
+truth in an external standard model would not suffice for this
+conclusion. Corollary~\ref{strict} uses only external extraction
+for each fixed proof and the internal termination of the universal
+interpreter.
+
+\section{The first comprehension boundary}
+There is also a well-ordering consequence for a free oracle. In the
+first-order language add one unary function $f$ as a basic instruction.
+Write $\nh_h[f]$ for primitive recursive arithmetic relative to this
+symbol, with the same stopping schemes for digit definitions primitive
+recursive in $f$. Derivations have no set quantifiers.
+
+\begin{corollary}
+Let $\prec$ be a fixed primitive recursive relation. If $\nh_h[f]$
+proves $\exists i\,\neg(f(i+1)\prec f(i))$, then
+$\mathsf{RCA}_0+\wf(s_{h+1})$ proves that $\prec$ has no infinite
+descending sequence. Here $\wf(s)$ asserts termination of every
+digit run from $s$.
+\end{corollary}
+\begin{proof}
+Fix the source proof and an arbitrary total function $f$ in the
+second-order base. In the Herbrand expansion, application of $f$
+is a basic instruction whose result is obtained by one query.
+Its matrix block is removed exactly as for a projection. All
+buffer operations and bounded replays in Theorem~\ref{all} are
+therefore primitive recursive relative to $f$. The base forms
+the resulting digit sequence by recursive comprehension.
+Termination gives the completed computations of all ground
+instances in the fixed expansion. The proof of
+Theorem~\ref{reflect} verifies them relative to $f$; equal
+arguments to the new basic instruction have equal answers because
+$f$ is a function. A witness $i$ follows. Generalize over $f$.
+\end{proof}
+The hypothesis here asks for a first-order proof with a free oracle;
+the conclusion quantifies over all coded descending sequences. At
+the numerical base, $\nh_1$ has the same theorems as $\pra$, by
+the calculation $t=d(x,0)+2$ for each fixed $d$.
+
+Set $\lambda=|\Pi^1_1\text{-}\mathsf{CA}_0|_{\Pi^1_1}$. The
+two-row comparison puts $s_3$ at $\lambda$. The universal
+interpreter for $h=2$ uses a single schedule at this very seed.
+Its soundness follows also inside $\Pi^1_2$ comprehension from
+the fixed-diagonal proof of $\wf(s_3)$ \cite{first}. Each further
+height carries the same one-row increase of numerical reflection.
+These comparisons give actual arithmetic theorems verified by the
+next matrix height. They do not equate $\nh_h$ with a given
+projective comprehension theory or remove the finite correctness
+assumption for arbitrary $Z_2$ proofs.
+
+\begin{thebibliography}{5}
+\bibitem{ab} S. Artemov and L. Beklemishev, \emph{Provability logic},
+\href{https://sartemov.ws.gc.cuny.edu/files/2012/10/Artemov-Beklemishev.-Provability-logic.pdf}{Section 10.1}.
+\bibitem{bm} A. P. Goucher, \emph{The proof-theoretic ordinal of
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{source revision fd800ec}.
+\bibitem{shift} \emph{Native epsilon numbers}, companion
+\texttt{z2-native-epsilon.tex}, one-shift lemma.
+\bibitem{cert} \emph{Shortest Bashicu paths and a finitary criterion
+for proof labels}, companion \texttt{z2-certified-matrix-descent.tex}.
+\bibitem{first} \emph{A single Bashicu digit test for the first
+comprehension fragment}, companion \texttt{z2-universal-digit-test.tex}.
+\end{thebibliography}
+\end{document}

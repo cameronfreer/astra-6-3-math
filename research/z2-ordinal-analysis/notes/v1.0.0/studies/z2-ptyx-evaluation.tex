@@ -1,0 +1,485 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathsf Z_2}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\Dil}{\mathrm{Dil}}
+\newcommand{\ot}{\mathrm{otp}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\title{Evaluating the proof-theoretic ptyx on a matrix order}
+\author{}\date{December 2026}
+\begin{document}
+\begin{abstract}
+We construct two computable $2$-ptykes by taking products of a
+Bachmann--Howard term order with the sum of finite-height copy orders
+for full second-order arithmetic. Both have the exact scalar value of
+the proof-theoretic ptyx on every provably dilating recursive input.
+One explicit weakly finite input separates the two constructions and
+the full ptyx. The first still has the ordinary proof-theoretic ordinal
+$\beta$ there. The second has value at least $\beta^2$. Its additional
+terms come from a natural embedding of $D(X)$ into the Bachmann--Howard
+terms for $\underline X+D$. The strict upper comparison follows by
+evaluating the implication preptyx of Aguilera and Pakhomov.
+\end{abstract}
+\maketitle
+
+\section{The value on a recursive input}
+Work with countable coded predilators, natural embeddings, and
+order-valued $2$-preptykes preserving directed colimits and pullbacks.
+A dilator takes well-orders to well-orders. A $2$-ptyx takes dilators
+to well-orders. For an arithmetically presented, recursively axiomatized
+sound theory $T$ extending $\mathsf{ACA}_0$, use Jeon's sum presentation
+\cite{jeon}
+\[
+             \J_T(D)=\sum_{i<\omega} P_i(D)
+\]
+where the $P_i$ range over recursive preptykes proved to be $2$-ptykes
+in $T$. One may enumerate proofs with syntactic padding so every
+certified program occurs arbitrarily late. Repeating summands leaves
+the natural bi-embeddability class unchanged: each finite sum is
+itself certified, and one can also use arbitrarily many distinct
+padded indices for the same operator. Computable presentation means
+that the value on a recursive coded input is recursively presentable.
+Below, recursive input codes have base-verifiable predilator data;
+the assertion $\Dil(A)$ includes preservation of well-ordering.
+
+\begin{theorem}\label{eval}
+For a recursive dilator $A$ in this convention,
+\[
+             \ot\J_T(A)=|T+\Dil(A)|_{\Pi^1_1}.
+\]
+In particular $\ot\J_T(A)=|T|_{\Pi^1_1}$ whenever $T\vdash\Dil(A)$.
+\end{theorem}
+\begin{proof}
+Put $S=T+\Dil(A)$. Each finite initial sum at $A$ is recursive
+and $S$ proves it well-ordered by the finitely many cited proofs.
+The supremum of their types is $\ot\J_T(A)$, giving the upper bound.
+For the lower bound take a recursive order $L$ with $S\vdash\WO(L)$.
+By deduction $T\vdash\Dil(A)\to\WO(L)$. Use the implication preptyx
+of Aguilera and Pakhomov \cite[Proposition 3.2 and Claim 6.7]{ap}.
+We spell out the ordinal lower estimate.
+
+On input $D$ the tree builds both a natural embedding $A\to D$ and
+a descending sequence in $L$. At stage $k$ match the trace symbol of
+code $k$ in $A$, if present, to a full-support symbol in $D$ of the
+same arity; at unused codes there is a dummy entry. Preserve all
+comparisons between instantiations of matched symbols. This is a
+finite test for each symbol pair of arities $r,s$: try each pair of
+increasing maps into a common order of size at most $r+s$ whose images
+jointly cover it, including comparisons of a symbol with itself.
+Every finite instantiation reduces to this union by functoriality.
+Consequently a total match gives an embedding at each order, natural
+under substitutions. At each stage also append an element of $L$
+strictly below its predecessor.
+
+Order the tree by Kleene--Brouwer comparison, with extensions smaller.
+For sibling comparison one can order the entries naming elements of $L$
+by their \emph{numerical codes}, and break ties by the order in $D(r)$
+on the matched symbols (or the singleton dummy order).
+The abstract order of $L$ is used in the descent test. If $D$ is a
+dilator each sibling order is well-founded. The usual stabilization of
+prefixes of a Kleene--Brouwer descent gives a branch in
+$\mathsf{ACA}_0$. A branch would give $\Dil(A)$ by embeddability in
+$D$ and a descending sequence in $L$. The deduction above therefore
+certifies the preptyx in $T$. Acting on a natural embedding relabels
+the matched symbols. A node lies in its range exactly when its finitely
+many matched symbols lift; hence the operator preserves pullbacks and
+directed colimits.
+
+At $D=A$ always use the identity match. Every descending finite list
+from $L$ now has a tree node, compatibly under extension. If $L$ is
+well-ordered, descent induction shows that the root rank is at least
+$\ot L$. The Kleene--Brouwer position of each node bounds its rank,
+so this summand of $\J_T(A)$ has type at least $\ot L$. Taking the
+supremum proves the claim. One can use primitive recursive orders in
+this argument: for a machine-presented order, take a tree of finite
+descending lists with computation certificates for each edge. Its
+membership is primitive recursive and its Kleene--Brouwer order is a
+base-verifiable linear order; proof of well-foundedness transfers and
+its rank bounds the original type.
+\end{proof}
+The construction of the implication preptyx is from \cite{ap}. The
+pointwise supremum calculation is the order-valued analogue of their
+evaluation of the proof-theoretic dilator on a recursive well-order
+\cite[Theorem 9]{ap2}. Theorem~\ref{eval} is an external equality;
+it does not produce a natural embedding merely from a pointwise
+inequality.
+
+\subsection{The full dilator on a fixed arity}
+There is also an exact comparison which is natural in the input.
+Write $\mathcal D_T$ for the sum presentation of the ordinary
+proof-theoretic dilator \cite{ap2}. For $r\ge0$ put
+\[
+       L_r(X)(Y)=\sum_{x\in X}[Y]^r,\qquad E_r(D)=D(r).
+\]
+We allow the empty tuple. Thus $L_0(X)=\underline X$; for $r>0$
+the only trace arity of $L_r(X)$ is $r$. There is a natural
+isomorphism $E_rL_r(X)\cong X$ since $[r]^r$ is a singleton.
+
+\begin{theorem}\label{retract}
+For each $r$ there are natural embeddings in both directions between
+$X\mapsto\J_T(L_r(X))$ and $\mathcal D_T$. This holds on arbitrary
+coded linear orders and their embeddings.
+\end{theorem}
+\begin{proof}
+Both $L_r$ and $E_r$ preserve directed colimits and pullbacks, by the
+support condition for their indicated coordinates or by pointwise
+evaluation. The base theory proves that $L_r$ sends well-orders to
+dilators and $E_r$ sends dilators to well-orders. Consequently $P_iL_r$
+is a $T$-provable dilator for every summand $P_i$ of $\J_T$.
+Choose its occurrence arbitrarily far out in the sum for $\mathcal D_T$.
+Doing so in increasing order of $i$ embeds the first functor into the
+second. Conversely each certified dilator $F_i$ gives the certified
+ptyx $F_i E_r$. Choose increasing corresponding occurrences in the
+sum for $\J_T$ and use $F_i E_r L_r\cong F_i$. The choices of
+indices in both arguments are independent of $X$ and its morphisms.
+\end{proof}
+In particular, for $r>0$ the restriction probes the entire
+proof-theoretic dilator on inputs whose values below arity $r$ are
+all empty. This is stronger than a comparison of the order types
+at recursive well-orders separately.
+
+\section{A dilator with finite values on finite orders}
+Let $B=\sum_{h<\omega}K_h$, where $K_h$ is the Kleene--Brouwer order
+of finite, witnessed plays of the height-$h$ forward copy game. We
+use precisely the presentation in \cite[Theorem 2.2]{rows}, including
+its natural-number sibling order. The two inputs from that result are
+\[
+  \T\vdash\WO(K_h)\quad\hbox{for each standard }h,\qquad
+  \ot B=\beta=|\T|_{\Pi^1_1}=\ot(\mathrm{BM4}).
+\]
+The scalar identification uses Goucher's ordinal comparison
+\cite{goucher} and the fixed-height copy comparison in \cite{rows}.
+The terms and comparison of $B$ are primitive recursive. No
+$\T$ proof of $\WO(B)$ is assumed.
+
+Take any finite-alphabet serialization of these finite diagram data
+with unary numerals, parentheses and tags. Give a term $b$ arity
+$m(b)=1+$ its serialized length. The terms of bounded arity can be
+listed by inspecting finitely many strings; a unique serialization
+is used for each term. Let $[X]^r$ be the lexicographic order on
+strictly increasing $r$-tuples in $X$. Form the functor
+\[
+                   A_B(X)=\sum_{b\in B}[X]^{m(b)} .
+\]
+A term consists of a copy history and an increasing tuple. The length
+convention serves only to make the finite values finite. All arguments
+apply to any positive computable arity assignment with computably
+finite sublevel sets and the indicated elementary coding proofs.
+No ordering of the formulas or proofs of $\T$ enters this assignment.
+
+\begin{lemma}\label{detector}
+$A_B$ is a recursive weakly finite dilator. Over
+$\mathsf{ACA}_0$ one has $\Dil(A_B)\leftrightarrow\WO(B)$.
+Also $A_B(0)=0$. For each fixed $n$, the subfunctor generated by its
+trace symbols of arity at most $n$ is provably a dilator in $\T$.
+\end{lemma}
+\begin{proof}
+The action sends the tuple through the embedding and retains its
+history. The tuple is its support. This proves functoriality and the
+range condition. At a finite $n$ only finitely many histories can
+occur, and each has finitely many instantiations. If $B$ and $X$ are
+well-orders, an infinite descent in the sum would eventually fix its
+history $b$. A descending sequence of fixed finite tuples is impossible:
+the first coordinate eventually stabilizes, and then so do the
+successive coordinates. This proof is uniform for finite tuple lengths
+in $\mathsf{ACA}_0$, using arithmetical induction on the stabilizing
+prefixes of a given purported sequence. Conversely
+\[
+      b\longmapsto (b,\langle 0,1,\ldots,m(b)-1\rangle)
+\]
+embeds $B$ into $A_B(\omega)$. For the subfunctor use the finite
+ordered list of histories with $m(b)\le n$ in the same proof.
+\end{proof}
+
+Write $P(D)=\varphi(1+\vartheta(D),0)$ as in
+\cite[Theorem 6.1]{calibration}; $\vartheta$ is Freund's
+Bachmann--Howard construction \cite{freund}. A node of $\vartheta(D)$
+has a full-support trace label and exactly its arity many distinct
+children. If $D(0)=0$ there is no leaf, hence no finite tree.
+It follows, in particular, that
+\[
+             P(A_B)=P(0)=\varphi(1,0),\qquad
+             \ot P(A_B)=\varepsilon_0 .
+\]
+The nullary data miss the order already present in $A_B(\omega)$.
+
+\section{Seeding the Bachmann--Howard terms}
+Denote the constant predilator with value $X$ by $\underline X$.
+In a sum of predilators the first summand precedes the second
+pointwise.
+
+\begin{lemma}\label{seed}
+For all linear orders $X$ and predilators $D$ there is an order
+embedding
+\[
+              D(X)\ \longrightarrow\ \vartheta(\underline X+D)
+\]
+natural in both arguments.
+\end{lemma}
+\begin{proof}
+The nullary symbol for $x\in X$ gives a leaf $c_x$. The leaves
+are ordered as $X$ by the label clause of the Bachmann--Howard
+comparison. Write an element of $D(X)$ uniquely as a full-support
+trace symbol evaluated at $x_0<\cdots<x_{r-1}$. Make a node with
+that symbol in the second summand and children
+$c_{x_0},\ldots,c_{x_{r-1}}$. Every marker leaf is below every such
+node: its support is empty and its transported label belongs to
+the first summand. In comparing two of the constructed nodes the
+left children are therefore below the right node, and the left
+node cannot be at most a right child. The comparison reduces to
+the transported labels in $D$ on the joint ordered support. This
+is exactly the comparison in $D(X)$, including the case of empty
+supports. Relabeling either the leaves or the trace labels commutes
+with construction of the node.
+\end{proof}
+
+The companion Lean file \texttt{SeededBHComparison} checks this
+comparison at the level of trace denotations. Its input is the trace
+table's comparison on two labels with the cross comparisons of their
+argument lists. It defines the two Bachmann--Howard clauses on finite
+trees and proves stabilization once the recursion depth exceeds the
+sum of the tree heights. The declarations \texttt{seed\_lt\_iff},
+\texttt{seed\_admissible}, \texttt{seed\_injective} and
+\texttt{seed\_natural} verify preservation and reflection of the
+comparison, legality for increasing arguments, injectivity and
+commutation with relabeling. The transfinite inequalities below
+are paper proofs.
+
+Put $P^\#(D)=P(\underline\omega+D)$. For any $2$-preptyx $F$ put
+\[
+                 \M_F(D)=(1+F(D))\cdot B .
+\]
+The right factor indexes the copies. Points have the concrete form
+$(b,t)$ where $b$ is a finite copy history and $t$ is either the
+distinguished first point or an $F(D)$ term. Morphisms fix $b$.
+Write $\M=\M_P$ and $\M^\#=\M_{P^\#}$.
+
+\begin{theorem}\label{comparison}
+In the natural embedding order one has
+\[
+          P<_{\rm emb}\M<_{\rm emb}\M^\#<_{\rm emb}\J_{\T}.
+\]
+For every recursively presented $D$ such that $\T\vdash\Dil(D)$,
+the last three operators all have value of type $\beta$.
+Nevertheless, on the single input in Lemma~\ref{detector},
+\[
+ \ot\M(A_B)=\beta
+ \quad<\quad \beta^2\ \le\ \ot\M^\#(A_B)
+ \quad<\quad \ot\J_{\T}(A_B)=|\T+\WO(B)|_{\Pi^1_1}.
+\]
+\end{theorem}
+\begin{proof}
+The one-point sum, constant marker functor and products here preserve
+the required pullbacks and directed colimits by their finite-support
+range conditions. Freund's theorem proves in $\T$ that $P$ and $P^\#$
+are $2$-ptykes. For either $F$, the product with $K_h$ in place of
+$B$ is a $\T$-provable $2$-ptyx for each fixed $h$. Send its whole
+block into a corresponding summand of $\J_{\T}$, choosing the
+summands in strictly increasing index order. This is a single natural
+embedding of $\M_F$; it uses no uniform proof of $\WO(K_h)$ in $\T$.
+The inclusion $D\to\underline\omega+D$ gives $\M\to\M^\#$,
+and any fixed $b\in B$ gives $P\to\M$.
+
+The distinguished first point in each factor embeds $B$ into
+$\M_F(D)$ for every $D$. For provably dilating recursive inputs
+Theorem~\ref{eval} supplies the matching upper bound $\beta$. At zero
+$P$ has type $\varepsilon_0<\beta$, since $\T$ proves the ordinary
+well-ordering of $\varepsilon_0+1$. This witnesses the first strict
+inequality. Since $P(A_B)=P(0)$, also $\M(A_B)=\M(0)$ up to
+isomorphism.
+
+The embeddings of Lemmas~\ref{detector} and~\ref{seed} give
+$B\hookrightarrow\vartheta(\underline\omega+A_B)$. A row index
+$y$ embeds into the Veblen order by $y\mapsto\varphi_{\bar y}(0)$,
+where $\bar y$ belongs to the right summand of $1+\vartheta$.
+This gives $\ot P^\#(A_B)\ge\beta$. Taking the product gives the
+bound $\beta^2$, strictly above the nonzero infinite $\beta$.
+Finally $\T+\Dil(A_B)$ proves $\WO(B)$, the dilation of $A_B$ and
+the well-ordering of $P^\#(A_B)$. It therefore proves the well-ordering
+of the actual recursive product $\M^\#(A_B)$ with one point appended.
+Theorem~\ref{eval} gives the strict last inequality and the equality.
+Each strict pointwise gap rules out a reverse natural embedding.
+\end{proof}
+
+\subsection{A finite test for the action on embeddings}
+Even the two embeddings $u,v:L_1(1)\to L_1(2)$ already distinguish
+$\M$ from $\J_{\T}$. They send the one trace label into the first or
+second copy, respectively. All objects here have no nullary symbol.
+Their Bachmann--Howard orders are empty, so $\M(u)=\M(v)$.
+In $\J_{\T}$ the certified summand $D\mapsto D(1)$ distinguishes $u$
+from $v$ on its unique source element. A natural embedding
+$e:\J_{\T}\to\M$ would give $e_{L_1(2)}\J_{\T}(u)=e_{L_1(2)}\J_{\T}(v)$,
+contradicting injectivity. All four objectwise order types in this
+test equal $\beta$.
+
+The marker repair passes this test for every pair of distinct natural
+embeddings. Distinct $f,g:D\to E$ differ on some trace label, by
+finite support. Evaluating that label at a fixed increasing tuple
+in $\omega$ distinguishes $f_\omega$ and $g_\omega$. Lemma~\ref{seed}
+and the row embedding into the Veblen order distinguish $P^\#(f)$
+and $P^\#(g)$, hence also $\M^\#(f)$ and $\M^\#(g)$. Thus the repair
+is faithful on morphisms. The strict gap at $A_B$ persists.
+
+There is also a failure along inclusions alone. Let $A_n$ be the
+arity-$\le n$ truncations of $A_B$. Any \emph{finite} chain of the
+$A_n$ admits compatible embeddings of the $\J_{\T}$ values into the
+$\M$ values: choose an embedding at the last stage (both types are
+$\beta$) and precompose along the chain. The target maps on this
+chain are identities. A compatible choice through all stages would
+induce an embedding at their directed union $A_B$, contrary to
+Theorem~\ref{comparison}.
+
+\section{A general obstruction to scalar upper bounds}
+The same test applies to an arbitrary proposed upper construction.
+We give the finite-value reduction since it limits how much can be
+inferred from checking the finite arities of a candidate.
+
+\begin{lemma}\label{pad}
+Given a recursive predilator $A$ with base-verifiable data and a
+fixed cutoff $k$, one can construct a recursive weakly finite
+predilator $W$ which is empty at every arity $\le k$ and satisfies
+$\Dil(W)\leftrightarrow\Dil(A)$ over $\mathsf{ACA}_0$.
+\end{lemma}
+\begin{proof}
+Give a trace label $\sigma$ of arity $r$ an injective natural code
+$i$ (including its arity). A $W(X)$-term consists of this label and
+an increasing tuple of length $r+i+k+1$. The first $r$ entries
+evaluate $\sigma$ in $A(X)$. Order by that value first, and on ties
+compare the remaining tuple lexicographically. A tie fixes the trace
+label and its first $r$ entries by unique trace representation, so
+the remaining length is fixed. All entries of the tuple form the
+support; embeddings act coordinatewise. At a finite arity $n$ there
+are only finitely many eligible codes $i<n$ and finitely many tuples.
+If $A$ dilates, the fiber over each $A(X)$-value at a well-order $X$
+is a well-order of fixed finite tuples, so $W$ dilates. Conversely
+embed $A(X)$ into $W(X+\omega)$ by keeping the original support in
+$X$ and taking the indicated padding from the added $\omega$.
+This works for every well-order $X$ in the base theory. The numerical
+choice of code changes this test presentation of $W$; no functor in
+the variable $A$ is claimed for the padding operation.
+\end{proof}
+
+\begin{corollary}\label{barrier}
+Suppose $Q$ is a recursive $2$-preptyx and, for one true lightface
+$\Pi^1_2$ sentence $\gamma$, $\T+\gamma$ proves that $Q$ is a
+$2$-ptyx. For every fixed $k$ there is a recursive weakly finite
+dilator $W$, empty through arity $k$, such that
+\[
+                      \ot Q(W)<\ot\J_{\T}(W).
+\]
+\end{corollary}
+\begin{proof}
+Girard's normal form supplies a base-verifiable recursive predilator
+$A$ with $\mathsf{ACA}_0\vdash\gamma\leftrightarrow\Dil(A)$
+\cite[Theorem 2.20]{normal}. Use Lemma~\ref{pad}. The sound theory
+$\T+\Dil(W)$ proves $\gamma$ and hence proves $\WO(Q(W)+1)$.
+Apply Theorem~\ref{eval}. The bound applies equally to a true
+$\Pi^1_1$ sentence, in particular to any one recursive well-ordering
+assertion.
+\end{proof}
+
+For each fixed $k$, the values of $\J_{\T}$ on recursive weakly finite
+dilators empty through arity $k$ are cofinal in $\omega_1^{\rm CK}$.
+Indeed, for any recursive well-order $U$ use the construction of
+Lemma~\ref{detector} with indices in $U$ and arity equal to the index
+code plus $k+1$. Dilation is equivalent to $\WO(U)$ (for an arbitrary
+recursive machine presentation one can use the primitive recursive
+tree replacement in Theorem~\ref{eval}). The evaluation is at least
+$\ot(U)+1$ by that theorem, and each evaluated order is recursive.
+All these inputs have $\ot\M(W)=\beta$ by the absence of nullary
+constructors. More generally, the construction in
+Corollary~\ref{barrier} realizes $|\T+\gamma|_{\Pi^1_1}$ exactly at
+such an input for every true lightface $\Pi^1_2$ sentence $\gamma$.
+In Theorem~\ref{comparison} the calibrated finite pieces, the
+separating input and the seeded repair use finite tuples, copy
+histories and ordered trees. The proof-sum $\J_{\T}$ enters as the
+reference invariant. The strict inequalities show why reproducing its
+ordinary ordinal on all inputs certified by $\T$ still falls short
+of an analysis of its full action on dilators.
+
+\section{A local criterion for a proposed upper embedding}
+Here is a formulation of the comparison still needed on a system of
+finite matrix terms. A finite trace table $R$ describes a subpredilator
+generated by finitely many trace symbols. Its values on infinite
+orders can of course be infinite. The table stores the result of
+comparing two symbols for each possible joint ordered support of their
+arguments. With arities fixed there are only finitely many such tests.
+Restricting the trace symbols of an arbitrary predilator to a subset
+gives a subpredilator by keeping their instantiations and the inherited
+comparison. The union of finitely many finite trace subtables is finite.
+
+\begin{lemma}\label{local}
+Let $F,Q$ be $2$-preptykes in the finite-support presentation. To give
+a natural embedding $F\to Q$ it suffices to specify, for every finite
+trace table $R$ and every $a\in F(R)$ using all its trace symbols, a
+term $q_R(a)\in Q(R)$ with the following property. For each pair of
+such data $(R,a),(S,b)$ and embeddings $f:R\to V$, $g:S\to V$ whose
+images jointly exhaust the trace symbols of $V$, require
+\[
+ F(f)(a)<F(g)(b)
+   \quad\longleftrightarrow\quad
+ Q(f)(q_R(a))<Q(g)(q_S(b)).
+\]
+The condition is also necessary.
+\end{lemma}
+\begin{proof}
+Use any fixed representatives of the finite trace tables. Each
+$x\in F(D)$ lifts from a finite trace subobject of $D$ by preservation
+of directed colimits. Among these it has a least one: intersect a
+chosen finite support with the other supports, applying pullback
+preservation, and discard any deletable trace symbol. There is a
+unique preimage $a$ on that least support since the maps are embeddings.
+Choose an identification of that table with $R$, write $f:R\to D$
+for the resulting map, and send $x$ to $Q(f)(q_R(a))$.
+
+For two choices or two elements work inside the union of the two
+finite images. The displayed condition in both directions (also
+with the pair swapped) preserves strict comparison and equality.
+It proves independence of the identification, injectivity and
+order preservation. Least supports are carried to least supports
+under embeddings by the same range-intersection argument. Therefore
+postcomposition of $f$ gives naturality. Necessity follows by evaluating
+a natural embedding on $R$ and $S$. The target table in each comparison
+has at most $|\mathrm{Tr}(R)|+|\mathrm{Tr}(S)|$ trace symbols.
+\end{proof}
+For example, suppose a proposed $Q$ is an ordered sum of combinatorial
+blocks $Q_h$, each certified as a $2$-ptyx by $\T$ for fixed $h$.
+This already puts $Q$ below $\J_{\T}$. For the reverse embedding one
+sufficient construction would take any $\T$ proof certifying a
+preptyx $F$, and supply the assignments of Lemma~\ref{local} into an
+arbitrarily late block. Choosing strictly increasing blocks along the
+proof enumeration then embeds the entire sum. The proof may be used
+to construct the assignments; the terms and comparison of the blocks
+can be specified beforehand. Lemma~\ref{local} describes the finite
+compatibility obligations. The two constructions in this paper fail
+the reverse embedding, as witnessed in Theorem~\ref{comparison}.
+
+\begin{thebibliography}{8}
+\bibitem{ap} J.~P. Aguilera and F. Pakhomov,
+\emph{The spectrum of $\Pi^1_3$-soundness}, Phil. Trans. R. Soc. A
+\textbf{381} (2023), \href{https://doi.org/10.1098/rsta.2022.0013}{20220013}.
+\bibitem{ap2} J.~P. Aguilera and F. Pakhomov,
+\emph{The $\Pi^1_2$ consequences of a theory},
+\href{https://doi.org/10.1112/jlms.12707}{J. London Math. Soc.}
+\bibitem{jeon} H. Jeon, \emph{Proof theory for higher pointclasses},
+\href{https://hanuljeon95.github.io/files/Presentation_HigherProofTheory.pdf}{author's presentation}.
+\bibitem{normal} H. Jeon, \emph{Proof-theoretic dilator and intermediate
+pointclasses}, \href{https://arxiv.org/abs/2501.11220}{arXiv:2501.11220}.
+\bibitem{freund} A. Freund, \emph{Computable aspects of the Bachmann--Howard
+principle}, \href{https://arxiv.org/abs/1809.06774}{arXiv:1809.06774}.
+\bibitem{goucher} A. P. Goucher, \emph{The proof-theoretic ordinal of full
+second-order arithmetic and the Bashicu matrix system},
+\href{https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0}{revision \texttt{fd800ec}}.
+\bibitem{rows} \emph{An adjacent-row lower bound for finite copy diagrams},
+companion manuscript, Theorem 2.2.
+\bibitem{calibration} \emph{Veblen comparisons in the finite-row copy game},
+companion manuscript, Theorem 6.1.
+\end{thebibliography}
+\end{document}

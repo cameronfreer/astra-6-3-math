@@ -1,0 +1,582 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[left=1in,right=1in,top=.88in,bottom=.88in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{Z_2}
+\newcommand{\p}{\mathsf{PRA}}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\Min}{Min}
+\title{A finite axiom list as input to the matrix compiler}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We give a primitive recursive construction of a second-order arithmetic
+proof of tree reflection for each supplied finite list of its axioms.
+The proof is obtained by writing a partial truth formula of a depth
+determined by the list. Composing with the annotated minimum-principle
+compiler yields a single seed per finite support, independently of
+the lengths and cut formulas of proofs from that support. Verifying
+the matrix simulation on this particular family of generated proofs
+would suffice for all tree proofs. We identify an undecidable
+extensional test in one proposed route to that verification.
+\end{abstract}
+\maketitle
+\section{Producing the reflection proof}
+Work in the two-sorted first-order presentation of $\Z$ with its
+comprehension axioms, number axioms and set induction. Let $F$ be
+a finite list of closed nonlogical axioms with their instance
+annotations. Open instances may first be universally closed. Write
+$F\vdash_{\rm fo} C$ for derivability in two-sorted first-order
+logic with equality from this finite list. Fix the primitive
+recursive tree family $P_e$ whose nodes give accepting computation
+records of machine $e$ on every successive prefix of a string.
+Include the empty node. Write $W(e)$ for its pathlessness.
+The formula $W(\bar e)$ has logical depth bounded independently of
+$e$; numeral length only affects term depth.
+
+The primitive recursive tree $B_F$ has a root, a header $(e,p)$
+where $p$ is a proof that $F\vdash_{\rm fo}W(\bar e)$, and a copy
+of $P_e$ under that header. All acceptance tests use bounded replay
+of supplied computations or a fixed proof verifier. This is the
+finite-list version of the universal tree in \cite{cert}.
+
+\begin{theorem}\label{ref}
+From $F$ one can construct by primitive recursion an annotated
+$\Z$ proof of $\WF(B_F)$. This construction requires neither a
+search for a reflection proof nor a bound on the logical depths
+of derivations from $F$.
+\end{theorem}
+\begin{proof}
+Fix once a $\Z$ derivation of the arithmetized first-order
+cut-elimination theorem in the following form. From a derivation
+using a finite list of premises one obtains a cut-free derivation
+of the sequent with those premises on the left. Logical depth
+in this derivation is bounded by the depth of the end formulas,
+ignoring term complexity. Use the ordinary subformula version of
+the Hauptsatz \cite{ts}. For equality one may first axiomatize it
+by the fixed finite list of equivalence and congruence axioms for
+the two sorts and the finitely many primitive symbols. The general
+equality-substitution rule is derivable from these by structural
+recursion on its formula. Keep those axioms on the left too.
+This fixed cut-elimination theorem is used \emph{in} the generated
+$\Z$ proof. The generator never normalizes the variable proof $p$.
+
+Compute $d$ as the largest logical depth in $F$, the fixed equality
+list and the template $W$. Generate a formula $S_d(c,\eta)$
+expressing truth under the assignment $\eta$ for formulas of depth
+at most $d$. Number assignments are sequences and set assignments
+are sections of a single set; a change in one section has a code
+by elementary comprehension. At depth zero evaluate terms and
+atomic predicates. For $S_{j+1}$ use the atomic clauses or the
+outer constructor and $S_j$ on the immediate subformulas. At a
+set quantifier quantify over the new set in the object language.
+This is a finite iteration on \emph{formula codes}. Each generated
+formula is allowed to contain unbounded set quantifiers.
+
+Generate at the same time derivations of the following laws.
+Adjacent levels agree on their common domain: at depth zero use
+the atom clauses, and for a successor separate the finitely many
+outer constructors and apply the preceding agreement to their
+arguments. Atomic term substitution is evaluation after assignment
+update. For a connective lift this identity through its truth
+clause; for a binder use a fresh variable and the composition of
+assignment updates. These derivations give the Tarski and
+substitution clauses for the single predicate $S_d$ on its domain.
+Truth of each fixed premise $C$ is obtained by traversing $C$,
+constructing its disquotation proof and appending the annotated
+axiom proof of $C$. Do the same traversal for the fixed open
+template $W(e)$, then apply term substitution to the numeral.
+This proves the conclusion disquotation uniformly in the number $e$.
+
+Now $\Z$ proves the soundness of any cut-free derivation in that
+depth bound, using $S_d$. For each proof node the induction formula
+says its sequent holds for every assignment. Comprehension for that
+one formula and set induction justify induction on the finite
+derivation. The logical inferences use the clauses just generated;
+an eigenvariable is assigned the arbitrary relevant number or set.
+The truth of the premises now gives
+\[
+         \forall e,p\,
+        \bigl(\operatorname{Prf}_{F}(p,W(\bar e))\ \to\ W(e)\bigr).
+\]
+Every branch in $B_F$ would give a header and a path in its attached
+tree, so the last displayed statement gives the desired proof.
+
+For the complexity assertion, the cut-elimination and tree projection
+proofs are fixed templates with numerical parameter $F$. Building
+$S_{j+1}$ and its two accompanying law proofs uses a fixed list of
+variable-renaming, formula-copying and inference templates on the
+preceding codes. Iterate $d$ times. The disquotation traversals are
+primitive recursions on the premise trees. The soundness induction
+uses the single computed formula as the matrix of a comprehension
+instance, so the generator also supplies its axiom annotation.
+Concatenation and insertion of these finite derivations give the
+asserted primitive recursive operation in an annotated sequent or
+Hilbert presentation, using fixed inference-by-inference translations.
+There is no assertion of a single $\Z$ truth predicate for all $d$.
+\end{proof}
+
+\section{A compiler test on a specified family of proofs}
+One can use a bounded numerical comparison with a single fixed
+template. A vertex encodes a word and an accepting trace of the
+fixed checker for membership of that word in $B_F$. A child
+represents a word extending its parent's word by one symbol.
+Both traces are required to be valid. Other names are isolated.
+Use bounded arithmetic verification of a coded computation tableau,
+and bounded comparison of lengths and entries of the two supplied
+words, for the formula $a_F(y,x)$. For instance sequence entries
+can be read using remainder coding with all division witnesses
+bounded by the supplied codes. Certificates include the tables and
+their bounds. Computing a certifying vertex from an actual legal
+node is primitive recursive jointly in $F$ and that node, since
+the checker is one \emph{fixed} primitive recursive algorithm.
+This does not require a universal primitive recursive evaluator.
+
+Arithmetic comprehension proves uniformly that $\WF(B_F)$ implies
+$\Min(a_F)$. From a nonempty set without a minimal member recursively
+take least-indexed successors; their words form an infinite branch.
+Append that fixed argument to Theorem~\ref{ref}. Call the result
+$C(F)$, a proof of $\Min(a_F)$.
+
+\begin{theorem}\label{test}
+Assume the external annotated seed comparison of \cite{seed}.
+There is a primitive recursive height $H(F)$ and a primitive recursive
+online digit assignment for all $P_e$ supplied with an $F$-proof
+of $W(\bar e)$. The height depends only on the finite list.
+For the stronger requirement of correctness in $\p$, it suffices
+to verify the annotated comparison on the particular family $C(F)$
+and on chains of the certifying vertices just described.
+\end{theorem}
+\begin{proof}
+Take the height and digit rules computed on $C(F),a_F$. For a
+header $(e,p)$ prepare the certifying vertex for the corresponding
+one-symbol word. Use that vertex as the initial member of the
+descending chain. Each genuine edge of $P_e$ under the header
+extends the word and hence supplies one comparison edge and one
+changed matrix digit. The header itself costs no move in this
+simulation of the attached tree. All input and output prefixes
+are computed by primitive recursion.
+
+For the second assertion take an arbitrary annotated $\Z$ proof of
+$W(\bar e)$. Extract its finite list of theory leaves $F$ and
+reinterpret the proof as one from $F$. Theory leaves cite list
+positions; the logical inferences are retained, with fixed
+weakening or universal instantiation for open premises.
+These syntax and trace operations obey their local verification
+equations by bounded checking and primitive recursion on the input
+code. Thus a single $\p$ derivation of the comparison assertion on
+the generated family composes with these operations to verify the
+resulting digit assignment on all such input proofs.
+For an individually specified primitive recursive tree outside
+the family $P_e$, use its fixed membership program and its
+certified accepting computations on legal nodes \cite{cert}.
+For the uniform statement across arbitrary machine indices use
+the trace presentation from the outset.
+\end{proof}
+
+On the consistency specialization, a putative contradiction proof
+from $F$ yields by explosion a header for the pathlessness of the
+constant-accept machine. Its infinite all-zero path has uniform
+primitive recursive trace codes. The unproved assertion in
+Theorem~\ref{test} would force all these scheduled moves to change.
+At present the proof of that assertion uses more than $\p$.
+
+\section{One computed height per prenex comprehension level}
+Let $P_n$ have set induction and comprehension for a prenex
+$\Pi^1_n$ matrix, with free parameters. Here a prenex matrix has at
+most $n$ alternating blocks of set quantifiers and an arbitrary
+arithmetic body. Shorter prefixes may be padded by vacuous
+quantifiers. This syntax convention is relevant to the following
+uniformity result.
+
+\begin{theorem}\label{levels}
+There is a primitive recursive assignment $n\mapsto F_n$ of finite
+lists of annotated $\Z$ axioms and a primitive recursive translation
+of each $P_n$ proof to a first-order proof of the same conclusion
+from $F_n$. In particular, under the annotated seed comparison,
+$H(F_n)$ suffices for all tree proofs at that level, with a digit
+assignment primitive recursive jointly in the level, the proof
+header and the finite input. No search for a successful height
+or reflection proof is required.
+\end{theorem}
+\begin{proof}
+Fix a finite background list $G$ of actual axioms used in fixed
+$\Z$ proofs of the following facts. For each oracle $A$ there
+exists a satisfaction set for all first-order arithmetic formulas
+with that oracle and numerical assignments. Use a fixed arithmetic
+predicate $\operatorname{ArSat}(A,H)$ expressing the compositional
+clauses, including the assignment and term-evaluation conventions.
+Existence follows in $\Z$ by arithmetical recursion along the
+natural numbers on formula depth (equivalently use the arithmetic
+$\omega$-jump). Also fix the ordinary number axioms, extensionality,
+set induction, and the elementary facts for coding finite numerical
+assignments, taking a section of a real, forming the empty real,
+and replacing one section by a given real. These last set operations
+are fixed arithmetic comprehension instances. The chosen proofs
+and their finite supports are constants of the construction.
+
+Build by primitive recursion on $n$ one formula
+\[
+ U_n(e,u,A,k)=
+ \forall Y_1\,\exists Y_2\cdots Q_nY_n\,\exists K,H\,
+ \bigl(\operatorname{Join}(K;A,Y_1,\ldots,Y_n)
+ \land \operatorname{ArSat}(K,H)
+ \land \operatorname{Accept}(H,e,u,k)\bigr).
+\]
+At $n=0$ omit the displayed set blocks. The join puts its listed
+reals in specified columns. $\operatorname{Accept}$ asks for the
+truth bit of arithmetic formula $e$ at the assignment with
+distinguished input $k$ and other numerical parameters coded by $u$.
+Put in $F_n$ the list $G$ and the one $\Z$ comprehension axiom
+for $k\mapsto U_n(e,u,A,k)$ with the indicated parameters. There
+is no requirement that this stronger axiom belong to $P_n$.
+
+Given an instance with matrix $\varphi$, pack its free set
+parameters in $A$. Pack the finite set tuple of block $j$ in
+$Y_j$. In the arithmetic body replace membership in a set
+variable by the corresponding query to the indicated column
+of $K$. Replace set equality by extensional equality of its
+columns. This syntactic transformation supplies the numeral $e$.
+From the fixed satisfaction clauses, construct by recursion on
+the arithmetic body its disquotation proof under all assignments
+and all $H$ satisfying $\operatorname{ArSat}(K,H)$. At an atom
+use term evaluation and the join equations, at a Boolean operation
+use its truth clause, and at a number quantifier update the
+numerical assignment. Even an arbitrarily long arithmetic body
+requires no new axiom in $F_n$.
+
+For a concrete finite tuple the section-replacement operation
+builds a code from the tuple one slot at a time, and the section
+operation recovers every indicated component from a code.
+Accordingly a universal block can range over one real coding the
+tuple, and an existential tuple can be packed on issuance and
+unpacked on use. These derivations involve only finitely many
+sets at a time and use no choice scheme. Applying the two block
+implications successively gives a proof of
+$U_n(\bar e,u,A,k)\leftrightarrow\varphi(k,\ldots)$ with the
+parameter packing equations. Instantiate the one comprehension
+axiom and rewrite to obtain the source comprehension instance.
+The other theory leaves already have their fixed proofs from $G$.
+Pasting these derivations at the leaves translates the original
+proof. Iteration over $n$, over the formula trees and over the
+finite blocks consists of primitive recursive syntax operations.
+Theorem~\ref{test} now applies. This argument does not transform
+arbitrary interleavings of number and set quantifiers to the
+stated prenex class at the same level.
+\end{proof}
+
+For $n\ge1$ the support can even be chosen inside the cumulative
+fragment itself. Use fixed $P_1$ proofs for $G$: arithmetical
+transfinite recursion along $\omega$, available in $P_1$, gives
+the arithmetic satisfaction sets \cite{simpson}. If the last
+block is existential use the displayed definition of $U_n$. If
+it is universal replace its last part by
+$\forall K,H[(\operatorname{Join}\land\operatorname{ArSat})
+\to\operatorname{Accept}]$. Correct $K,H$ exist, and disquotation
+on the supplied code gives the same truth value for every correct
+pair. Merging these quantifiers with the last block makes the
+matrix of the universal comprehension instance prenex $\Pi^1_n$.
+Unused blocks in the finitely many background axioms can be
+padded in a presentation that requires them. This is an effective
+use of finite axiomatization.
+
+In particular the tree with one header for each $P_n$ tree proof
+maps to the native history tree at the computed seed. Start the
+comparison at the certifying vertex for the empty word of $B_{F_n}$.
+On the header edge use the translated header, and continue on its
+tree. This consumes one changed digit per edge, including the
+header. By the rank computation for the universal tree in \cite{cert},
+its rank is $|P_n|_{\Pi^1_1}$. If $P_n$ proved termination of this
+seed, its own provably well-ordered root-inclusive history order
+would consequently have type at least $|P_n|_{\Pi^1_1}+1$.
+
+The computed height is an upper bound for simulation, with no
+assertion that it is the least possible one. Verifying finite
+matrix correctness on the particular proofs $C(F_n)$ in $\p$
+remains a separate requirement. A numerical level bound alone
+does not give that verification.
+
+\section{What a finite check can see}
+The address implementation takes \emph{both} base sorts to be
+numbers and uses $\mathrm{name}(i)=i$. In this implementation
+$\mathrm{NameFits}(Y,L)$ is equivalent to $Y\le L$.
+The earlier full-model implementation uses singleton names and
+gives a different predicate. Both implementations have higher-order
+families in the interpretation of formulas.
+
+The address predicate $\mathrm{RecipeFits}(f,L)$ requires a source
+recipe whose family agrees with $f$ \emph{on all arguments}, with
+all free set names within the bound. Even on numerical indices
+of primitive recursive callbacks this predicate has no general
+decision procedure. To see this, restrict to rank-zero families
+returning one of the two tags $\mathsf{bot},\mathsf{eqv}(0,0)$.
+The rank and readout equations in \cite{code} say that a
+rank-zero formula is falsum, an equality, or an atomic relation.
+Its outer readout constructor is therefore independent of its
+numerical argument. Both constant tags have closed recipes.
+On this two-tag class, fitting at bound zero is exactly constancy.
+It is $\Pi^0_1$-complete for syntactically primitive recursive
+callbacks. Given a machine, return $\mathsf{bot}$ on zero and
+return $\mathsf{eqv}(0,0)$ on $n+1$ just when its first halt occurs at
+step $n$. This bounded computation yields a primitive recursive
+index effectively and gives constancy precisely for nonhalting.
+The same example rules out testing an arbitrary supplied callback
+by finitely many applications: a single exceptional value outside
+the queries changes the answer.
+
+The accompanying Lean file \texttt{AddressAtomicRecipeAudit.lean}
+imports the address implementation's \texttt{AddressCompilerBounds}.
+Its theorem \texttt{switching\_fits\_iff} proves, at every budget,
+that the switched family has a recipe exactly when its flag is
+always false. The theorem \texttt{finite\_prefix} exhibits the
+two indistinguishable finite prefixes. The reduction from machine
+nonhalting uses ordinary bounded simulation; the file provides
+the corresponding parametric lemma.
+
+For a source-supplied rank-zero syntax tree the leading constructor,
+in contrast, is obtained by one syntax inspection. The argument
+above does not apply to a checker that carries the actual syntax
+and specializes it as callbacks are used. It rules out a proposed
+shortcut through arbitrary extensional families.
+
+\section{Equality and name bounds for source families}
+The earlier numerical-name paper \cite{address} decides conversion
+from two supplied syntax trees by polynomial substitution. It also
+proves the least-budget formula recalled below. Here the new input
+is a family with a promise of representability. We recover an actual
+presenting formula from two adaptive observations without being
+given either a syntax tree or a bound on its size.
+
+Here all statements concern the numerical-address package. A recipe
+is a formula with one distinguished free numerical argument and a
+finite assignment to its other free variables. Its family is its
+row and the function $n\mapsto\mathrm{readTy}(C,\eta[n])$.
+An observation reads the entire finite constructor tree, following
+both children of a procedure and giving a specified argument at
+every universal binder. It reads the \emph{formal} membership and
+equality payloads, including their sorts. It never evaluates their
+truth. Child rows are strictly smaller, so one observation at row
+$r$ has at most $2^{r+1}-1$ constructor visits.
+
+\begin{lemma}\label{poly}
+For any recipe the constructor tree and binder sorts are independent
+of all the variable arguments. On each root-to-leaf path, every
+scalar payload is a polynomial with nonnegative integer coefficients
+in those arguments. A set payload is either a captured constant or
+a single bound set argument.
+\end{lemma}
+\begin{proof}
+Use variable $X_0$ for the outer numerical argument and add a new
+variable at each binder on the path. Number terms use variables,
+zero, successor, addition and multiplication. Set terms use only
+variables. A captured assignment supplies constants of the indicated
+sorts. The atom clauses of $\mathrm{readTy}$ therefore have the
+claimed form. Negation, implication and the other connectives form
+fixed procedure trees from their children, possibly duplicating
+them. A universal binder adds a binder of its indicated sort. An
+existential adds fixed procedure constructors around a binder and
+the child. Induction proves the assertions, including agreement
+of the dependent row indices. In particular an equality of two set
+terms records the two addresses, even if they coincide.
+\end{proof}
+
+\begin{theorem}\label{two}
+With the promise that two supplied families have recipes, two
+observations of each suffice to decide their extensional equality,
+at any finite row.
+\end{theorem}
+\begin{proof}
+Compare the rows, then observe with outer argument and all binder
+arguments equal to 2. Disagreement already witnesses inequality.
+Let $M$ be the largest scalar payload observed, taking zero for
+an empty list. Set $B=D=M+2$. In the second observation, use
+\[
+                     X_j=B^{D^j}
+\]
+at argument position $j$, starting with the outer argument.
+On each path, any nonzero coefficient of a payload polynomial
+$p$ is at most $p(2,\ldots,2)\le M$. Every occurring exponent
+is less than $D$, since a monomial with exponent $k$ contributes
+at least $2^k$. The identically zero polynomial has no monomials.
+At the second assignment the monomial with exponent vector
+$(k_0,\ldots,k_l)$ contributes its coefficient at base-$B$
+place $\sum_j k_jD^j$. Distinct vectors give distinct places and
+the coefficients produce no carries. Equality of the second
+observations gives identical polynomials at every pair of
+corresponding leaves. By Lemma~\ref{poly} the trees agree under
+all choices at all binders. Induction up the constructor trees,
+with extensionality at a binder, gives equality of the families.
+Conversely equal families agree on both observations.
+\end{proof}
+
+\begin{theorem}\label{recover}
+Two adaptive observations of a single family promised to have a
+source recipe suffice to construct a recipe for that family of
+least possible name budget. Without an a priori bound on the
+syntax there is no finite nonadaptive set of probes that decides
+equality of such families, even at row zero.
+\end{theorem}
+\begin{proof}
+Read the skeleton and the scalar payloads at the two assignments
+in Theorem~\ref{two}. Expand each second payload in base $B$.
+A nonzero digit is the coefficient of a monomial; expand its
+place index in base $D$ to recover its exponent vector, padding
+to the local path length. The promise and Lemma~\ref{poly} ensure
+that a number payload uses only number variables. Write its
+polynomial as a term using zero, successor, sum and product.
+For a set payload the decoded polynomial is a constant address
+or a projection from a set binder. Represent each distinct
+constant set address by one free set slot, with that address as
+its assignment. Even a constant zero set address uses a set slot.
+Numbers require no captured slots.
+
+Rebuild falsum, equality and membership at the leaves. At a procedure
+form an implication of the reconstructed subformulas; at a binder
+form a universal quantifier of the observed sort. Readout of an
+implication is exactly the procedure on the two readouts, and
+readout of a universal is exactly the indicated binder. A raw
+formula readout has no continuation constructor. The rebuilt
+formula therefore has the original readout at every argument,
+including at quantifiers introduced by the readout of a different
+source connective. Its captured addresses are precisely the constant
+set payloads. A recipe presenting the same family must realize
+each such constant at the all-zero assignment. The maximum of
+these constants (zero if absent) is thus the minimum budget,
+as detailed in Theorem~\ref{support}.
+Moreover a presenting recipe must capture each decoded constant
+set address. An alternative set term is a free captured address or
+a bound set variable, and a bound variable takes more than one
+value. This proves necessity also for a constant address zero.
+Thus the reconstructed recipe uses the fewest distinct captured
+addresses, with no unused slots.
+
+For the lower bound fix a finite set $S$ of numerical arguments
+at row zero. Split the integer polynomial
+$\prod_{s\in S}(X-s)$ into $P-Q$ by its positive and negative
+coefficients. The distinct natural-coefficient polynomials $P,Q$
+give two source families
+$n\mapsto\mathsf{mem}(P(n),0)$ and
+$n\mapsto\mathsf{mem}(Q(n),0)$ that agree on every prescribed
+probe. Both use one free set slot of address zero.
+\end{proof}
+
+\begin{theorem}\label{support}
+For a family $f$ promised to have some recipe, its least
+$\mathrm{RecipeFits}$ bound is the largest \emph{set} payload in
+the observation with every argument zero. Use zero when there are
+no such payloads. If one recipe $s$ for $f$ is supplied, an explicit
+witness at any admissible bound $L$ is obtained by replacing every
+captured set assignment above $L$ by zero in $s$.
+\end{theorem}
+\begin{proof}
+Write $m$ for this observed maximum. In a recipe fitting $L$,
+each captured set value is at most $L$; every bound set argument
+of this observation is zero. Lemma~\ref{poly} gives $m\le L$.
+Conversely, in the supplied recipe every captured set value
+\emph{used in a set payload} occurs unchanged on the corresponding
+zero-observation path. Thus each such value is at most $m$.
+Changing captured values above $L\ge m$ affects no leaf under
+any assignment: set variables cannot occur in numeric terms, and
+the constructor tree does not branch on a set's value. The clipped
+recipe gives $f$ and all its captured set assignments fit $L$.
+\end{proof}
+
+There is a recursion-theoretic consequence for a larger input class.
+Present a family by its row and a syntactically primitive recursive
+program answering finite constructor observations. A query includes
+the outer number and the path of procedure-child selections and
+binder arguments. Use a separate response for an invalid path;
+work on valid graded presentations. Then recipe recognition at a
+given budget is $\Pi^0_1$ on these presentations, uniformly in the
+finite row. To semidecide failure, attempt reconstruction by the
+two observations above, rejecting impossible constructor, sort or
+polynomial data. Reject a reconstructed formula whose least budget
+exceeds the given bound. Otherwise enumerate all finite queries
+and compare their answers with that formula. Any discrepancy
+rejects. If none occurs, finite row induction gives full extensional
+equality with the candidate. If a fitting source recipe exists,
+the reconstruction theorem guarantees that no rejection occurs.
+This argument needs only a recursive evaluator for the supplied
+codes. Together with the row-zero reduction above this
+yields $\Pi^0_1$-completeness. Hardness persists at rows $2k$ by
+wrapping the switched row-zero outputs in $k$ numerical universal
+binders and probing each at zero. This classification concerns
+total observation interfaces; it does not decide totality of a
+proposed machine implementing such an interface.
+
+Both procedures are primitive recursive on source syntax and
+numerical assignments. One may traverse the formula tree, expand
+the finite procedure templates, and evaluate terms by primitive
+recursion. Bounds on intermediate codes follow by iterating a
+majorant of the fixed local operations for the finite syntax
+depth. With a callback supplied as an oracle the bounds above
+count observations; they impose no time bound on one opaque
+application. In particular they cannot be substituted for an
+evaluator of arbitrary primitive recursive program indices in $\p$.
+The independent Lean file \texttt{AddressPolynomialProbe.lean}
+checks the one-variable base-evaluation core. The multivariable
+coding argument is given above.
+The file \texttt{AddressRecipeSupport.lean} connects the existing
+least-budget theorem to the actual \texttt{RecipeFits} predicate
+and checks the clipping witness at every row.
+
+The declaration directory of the upstream compiler stores recipes.
+Copying a stored recipe changes its captured assignment, and
+\texttt{Recipe.family\_rename} identifies its new family. Thus
+comparison and name budgeting for two such entries have a
+syntax-directed arithmetic implementation even after these copies.
+This conclusion uses the source invariant on both entries.
+It does not license application of Theorem~\ref{two} to an arbitrary
+function passed to an allocation continuation.
+
+There is also a direct use for reconstruction. At
+\texttt{AddressCompilerBounds.sourceAtBound} the typed invariant
+supplies existence of a bounded recipe for the new family. Given
+constructor observations, use Theorem~\ref{recover} to select an
+actual recipe without choosing from that existential proof.
+The selected recipe has the same family and a no-larger name
+budget, so the vacancy and earlier-name side conditions at the
+given column still apply. A numerical executor must also track
+reserved names and the current column bound. Reconstruction
+does not furnish an instantiation routine for a stored callable
+body or a progress proof for the subsequent linked state.
+For a supplied recipe the Lean definition
+\texttt{AddressRecipeSupport.sourceAtOfRecipe} already returns
+the actual installation record, with the clipped recipe as its
+data. Its axiom audit reports \texttt{propext} and \texttt{Quot.sound}.
+
+\section{Remaining verification}
+In the address source, \texttt{AddressBudgetRanks.ranks} takes its
+bounded digit list from \texttt{budget\_ok} and
+\texttt{AddressNativeHistories.finiteHistory}. The latter repeatedly
+advances a linked state with callback and typing invariants. Once a
+list of $t$ changed digits below the prescribed primitive recursive
+caps is known to exist, its existence is a bounded arithmetic test:
+enumerate the finite product of the digit intervals and replay each
+word. The subsequent scheduling lemma converts a successful witness
+to the prescribed online digits. Bounded search gives no proof that
+the test succeeds on all legal instances of $C(F)$. That implication
+is the remaining proof obligation for this route.
+
+\begin{thebibliography}{9}
+\bibitem{ts} A. S. Troelstra and H. Schwichtenberg,
+\emph{Basic Proof Theory}, 2nd ed., Cambridge, 2000, chapters on
+cut elimination and the subformula property.
+\bibitem{cert}\emph{The height required to certify a Bashicu reduction},
+companion paper, section on test trees for comprehension fragments.
+\bibitem{simpson} S. G. Simpson, \emph{Subsystems of Second Order
+Arithmetic}, second edition, Cambridge, 2009, Sections I.5 and I.11.
+\bibitem{address}\emph{Numerical predicate names in a Bashicu reduction
+of second-order proofs}, companion paper, sections on conversion
+of declarations and their allocation bound.
+\bibitem{seed}\emph{Uniform seed selection for proofs in second-order
+arithmetic}, companion paper, Theorem 1.
+\bibitem{code} Local source modules \texttt{BM4Addresses},
+\texttt{AddressCompilerBounds}, \texttt{AddressNativeHistories},
+\texttt{AddressBudgetRanks} and the upstream
+\texttt{Z2BM4.Source.IntrinsicQuantified} of A. P. Goucher's
+\href{https://github.com/apgoucher/z2_eq_bm4}{Bashicu formalization}.
+\end{thebibliography}
+\end{document}

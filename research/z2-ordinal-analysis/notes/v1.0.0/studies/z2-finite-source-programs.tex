@@ -1,0 +1,205 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Emit}{Emit}
+\DeclareMathOperator{\Read}{Read}
+\DeclareMathOperator{\Runs}{Runs}
+\DeclareMathOperator{\Num}{num}
+\newcommand{\PRA}{\mathsf{PRA}}
+\title{Finite programs for arbitrary proofs of second-order arithmetic}
+\date{}
+\begin{document}
+\begin{abstract}
+Every proof in the two-sorted Hilbert calculus for \(Z_2\) determines
+a finite program and an exact bound for its compiled code. The same
+program applies at every assignment and continuation. Each comprehension
+site carries its own formula, from which the current parameters determine
+the family used to store and retrieve a witness. For induction the program
+describes a batch of callbacks whose size is the input numeral. We state
+the precise connection with numerical source codes and native copies,
+and identify the additional invariant needed for a descent proof in
+primitive recursive arithmetic.
+\end{abstract}
+\maketitle
+
+Let \(F\) be a finite list of number and set sorts, and
+\(\pi\) a finite Hilbert proof in context \(F\). The source syntax
+includes the equality axioms, modus ponens, generalization,
+strengthening and simultaneous free substitution. Its theory axioms
+include extensionality, set induction and the full comprehension
+scheme. Let \(N\pi\) be the equality translation and normalization
+used by the BM4 declaration compiler. Write \(g(\pi)\) for the
+producer bound and \(\Emit(\pi,\eta,k)\) for its command at assignment
+\(\eta\) and continuation \(k\), with any admissible ambient row and
+fuel bounds. Number values are natural numbers. In the compiler's
+descriptor structure a set value is an address name, also represented
+by a natural number.
+
+\begin{theorem}\label{main}
+There is a partial decoder on pairs \((F,e)\) with the following
+property. At every original proof number \(e=\Num(\pi)\) it returns
+a pair \((g,d)\). The datum \(d\) reads back to a finite block \(b\),
+\(g=g(\pi)\), and for every vector \(\nu\) of free values, assignment
+\(\eta\) agreeing with \(\nu\), and admissible continuation \(k\),
+\[
+                     \Runs(b,\nu,k,\Emit(\pi,\eta,k)).
+\]
+The assertion holds for arbitrary occurrences of number axioms,
+induction, comprehension and structural rules in the same proof.
+\end{theorem}
+
+The exact formal assertion is \texttt{AddressFamilyData.every\_proof}.
+The auxiliary family parameter of \(\Runs\) is universally quantified.
+At a comprehension site the interpretation uses the family determined
+by that site. No single family has to serve every occurrence of
+comprehension.
+
+\section{Interpretation of a block}
+
+A logical block contains schemata for numerical tests, calls, saves,
+generalizations and applications. Operands in the free values are
+finite expressions built from constants, variables, addition and
+multiplication. A substitution instruction contains a vector of such
+expressions. A schema instruction contains the finite sort context
+and the raw parse tree of its two-sorted formula. The remaining
+instructions select one of two branching arithmetic programs, select
+the induction program, introduce a quantified callback, or apply a
+proof to its argument. The data format replaces the map on a finite
+set of variable indices by its vector of values.
+The decoder verifies the formula against its two-sorted context.
+For every block \(b\), reading its data gives back \(b\)
+(\texttt{AddressFamilyData.read\_write}).
+
+A call specifies a kind, row, target slot, input and argument slots.
+A save specifies a kind, row, grade and capture slots in order,
+as well as a body and a continuation. The interpretation of a save
+requires the body to agree at every legal input. A fresh instruction
+at a comprehension site with formula \(\varphi(n,\vec a)\)
+uses the family
+\[
+     \bigl(\operatorname{rank}(\varphi),
+          \ n\longmapsto \operatorname{readTy}(\varphi,\vec a,n)\bigr).
+\]
+Here \(\operatorname{readTy}\) interprets formula syntax as a
+descriptor type. The family is reconstructed from the formula and
+assignment. The interpretation checks its identity at the corresponding
+fresh, pack and unpack commands. An induction batch has a separate
+interpretation giving its length, grade, indexed initializers, capture
+layout, forwarding bodies and delivery call.
+
+\begin{proof}[Proof of Theorem \ref{main}]
+First work on arbitrary normalized trees. At a logical axiom use
+the logical compiler. The number-axiom selector examines the
+sentence syntax. Nonzero, the two addition equations and the two
+multiplication equations have fixed programs. Injectivity compares
+the two input numerals. The predecessor program tests for zero
+and supplies the predecessor of a positive numeral. The arithmetic
+side condition on a normalized number leaf excludes extensionality,
+induction and comprehension from this case. This establishes
+exhaustivity using the actual constructors of the axiom predicate.
+
+At induction the code opens six ordinary saves and, on its batch
+branch, installs \(n\) callbacks of grade one. At index \(j<n\)
+the initializer is determined by the current set name and
+\(n-1-j\). At the end it calls the original consumer when \(n=0\)
+and the newest continuation when \(n>0\). This assertion follows
+by induction on the batch plan. In particular the zero-size case has
+a delivery call.
+
+At comprehension, the open schema agrees with the literal fresh,
+pack and unpack program at its own family. Universal closure over the
+parameters introduces one saved callback per parameter. Its input
+extends the vector at the indicated sort. The body rank determines
+the row, and the current producer bound determines the grade. An
+induction over the parameter context verifies the closed source
+axiom, including its continuation slot, in every ambient context.
+
+For modus ponens the first save captures the continuation and
+retains both premise programs. The inner save holds the argument
+continuation, and the subsequent call passes the argument slots
+to the implication. The two induction hypotheses identify the
+commands in the premises. Generalization runs its child at the
+extended assignment. Strengthening inserts the compiler's default
+value of the forgotten sort. Substitution evaluates every argument
+at the old assignment and resumes at the resulting vector. The
+typing casts in these rules preserve the continuation index.
+
+These clauses give the same producer bound as the original compiler
+at each constructor. They prove \texttt{AddressComprehensionCompiler.every\_tree}.
+The parser recovers \(\pi\) at \(\Num(\pi)\). Applying the theorem
+to \(N\pi\) and writing the resulting block as finite data proves
+the assertion for the original proof. No restriction on the leaves
+introduced by equality normalization is needed.
+\end{proof}
+
+\newpage
+\section{Copies and the remaining descent theorem}
+
+\begin{proposition}
+For each original proof number, a single decoded block computes the
+first request of every legal source dispatch and the first request
+of each immediately saved body at every legal input. These statements
+also hold after a native matrix copy. For a copied body the input is
+transported back along the copy's name permutation and the resulting
+request is transported forward.
+\end{proposition}
+\begin{proof}
+Project the first command from the interpretation. At applications
+use the outer and inner save clauses. At a generalization use the
+child at the supplied argument. The statement for a matrix copy follows
+from equivariance of command observation. The exact declarations are
+\texttt{AddressFamilyLiveCopy.every\_head} and
+\texttt{AddressFamilyLiveCopy.every\_saved}. The source root and the
+immediate ordinary-save case have an observed request. At a batch
+instruction the full description comes from the separate batch
+interpretation.
+\end{proof}
+
+This settles the existence of finite source programs on the whole
+compiler image. The primitive-recursiveness proofs currently cover
+specific numerical operations, including administrative proof entry
+and specialization. The uniform arithmetic verification of execution
+through a live heap requires a further theorem. For an accepted
+original proof and guard, one needs a numerical initial state and an
+invariant on the current matrix, pending input, remaining digit budget
+and code of the live memory. Inside \(\PRA\), initialization must
+establish the invariant, each admissible transition must preserve it
+while paying for the indicated strict expansions, and a legal empty
+input must have the required final verdict. In particular calls,
+copies and witness openings must recover the right stored program
+and captured values at every later use. The compositional implication
+from such an invariant to the serialized verdict is recorded in
+\texttt{AddressCheckedSegments.verdict\_of\_invariant}.
+The source interpretation in Theorem \ref{main} is proved in Lean's
+type theory. A derivation of the uniform initialization, progress
+and preservation assertions in \(\PRA\) remains open.
+
+One can state the outstanding assertion using only the scheduled
+digits of the serialized checker. Fix source and guard codes. Let
+\(I(w,t,M,m)\) be a Boolean predicate on remaining input \(w\),
+remaining digit list \(t\), raw matrix \(M\), and numerical memory
+\(m\). Let \(S(m,M,i)\) return an updated memory and the number of
+digits to spend on input \(i\). The two arithmetic assertions needed
+for this formulation are as follows.
+\begin{enumerate}
+\item For every legal input, the initial memory, the original digit
+schedule and the seed of the compiled height satisfy \(I\).
+\item On a configuration satisfying \(I\), a nonempty schedule
+requires a remaining input letter. At that letter \(S\) returns
+\((m',k)\). Running the native step checker on the first \(k\)
+scheduled digits gives matrix \(M'\) and a true success flag; the
+input tail, residual schedule, \(M'\) and \(m'\) satisfy \(I\).
+\end{enumerate}
+An empty schedule already satisfies the checker. Induction on the
+input list proves acceptance in this formulation; the Lean declaration
+is \texttt{AddressScheduledTransition.verdict\_of\_local}.
+To use it for the uniform theorem one must give \(I,S\), the initial
+memory, and derivations of both assertions with the source and history
+variables free. The finite data in Theorem~\ref{main} determine what
+a source instruction asks of the heap. A proof that the numerical
+heap meets those requests throughout the run would connect that data
+with the second assertion.
+\end{document}
