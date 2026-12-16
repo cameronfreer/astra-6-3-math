@@ -9,6 +9,12 @@ The joint paper gives two proposed relative independence proofs over ZFC. Its po
 
 ## How the question changed
 
+### 1–6 November 2026 · Finite sets of random coordinates
+
+The [November notebook](notes/scott_zfc_counterexample_goal_2026-11-01.md) asks whether a model of PA can code precisely the reals obtained from finitely many coordinates of a joint random extension. Theorem 66 gives a realization argument for a family built from an arithmetically closed ground Turing ideal of size at most $\aleph_1$. When the ideal consists of all ground reals, that size restriction leaves out grounds with larger continuum. Sections 104–110 explain why choosing one-variable types independently does not settle whether they admit compatible joint types in every finite arity.
+
+The notebook predates both counterexamples in v3. Its status reports concern that stage of the investigation. The December constructions use different families and do not settle the full random case by themselves.
+
 ### 28 November 2026 · Controlling individual traces
 
 The [first intersections draft](notes/standard_system_intersections_v1.tex) starts with a countable nonstandard model and uses a family of extensions indexed by sets of branches. An intersection law would give each coded real a least finite support. It lets one try to include specified reals while avoiding specified others. The [second](notes/standard_system_intersections_v2.tex), [third](notes/standard_system_intersections_v3.tex) and [fourth](notes/standard_system_intersections_v4.tex) versions preserve the successive formulations. In particular Theorem 10 of v4 uses a decoder. Generating a target from a hull and one further real leaves a serious question. Can the decoder be added while every trace stays inside the target? If it could always be added, Turing closure would finish the original problem.
@@ -53,9 +59,11 @@ An independent check should first reconstruct Lemma 7 with an arbitrary finite e
 
 ## Original documents and provenance
 
-This archive collects 60 substantive mathematical sources and one zero-byte placeholder from two working collections, including the four originals in the release ledger. The narrative above is a retrospective guide. Exploratory lemmas, proposed strengthenings and earlier verdicts retain their original scope. Dates use the text where given and otherwise the saved file date, so they do not establish an order of discovery within a day. V1, A1, V2 and X1 match the original byte digests in [Findings](../../scotts-problem/verification/Findings.md#provenance). Blank record cells indicate additional working files. The tagged package has its own manifest.
+This archive collects 61 substantive mathematical sources and one zero-byte placeholder from three working collections, including the four originals in the release ledger. The narrative above is a retrospective guide. Exploratory lemmas, proposed strengthenings and earlier verdicts retain their original scope. Dates use the text where given and otherwise the saved file date, so they do not establish an order of discovery within a day. V1, A1, V2 and X1 match the original byte digests in [Findings](../../scotts-problem/verification/Findings.md#provenance). Blank record cells indicate additional working files. The tagged package has its own manifest.
 
 The empty file [scott-uniformizer-descent.md](notes/scott-uniformizer-descent.md) is retained to document the surviving record. It contains no argument. The distinct [scott-tree-uniformization.md](notes/scott-tree-uniformization.md) is the substantive note on branch masks.
+
+The 16 December supplement to `scott-v3.0.0` adds the November notebook exactly as recovered. Its cross-references to an earlier full standard systems manuscript use the original relative filenames. Its numbering passes from §60 to §62, with Theorem 61 under §60. No separate working note for the two-automorphism argument in Lemma 7 was recovered. The proof appears in the [released paper](../../scotts-problem/paper/scott.pdf).
 
 Six copies have editorial changes only. Two attribution phrases were removed from the exponential integer part and standard cut notes. Three cross-directory links were made relative to this archive in the forest, prescribed-target and simultaneous-branch notes. The perfect-factor note now describes that location as the archive. The original hashes for those six are below. No missing conversations, external manuscripts or unseen intervening revisions have been reconstructed.
 
@@ -70,6 +78,7 @@ Six copies have editorial changes only. Two attribution phrases were removed fro
 
 | 2026 | Record | Document | Copy | SHA-256 of download |
 |---|---|---|---|---|
+| 11-01 |  | [scott_zfc_counterexample_goal_2026-11-01.md](notes/scott_zfc_counterexample_goal_2026-11-01.md) | original | `b5b6de7354586a17532afc7345fcba255a57400beb092c9146342e3457e7294c` |
 | 11-28 |  | [standard_system_intersections_v1.tex](notes/standard_system_intersections_v1.tex) | original | `51884a76b7a9e778e4ab4fc7af7d37917d44bc6dc060c98200fc7772b140d4c4` |
 | 11-28 |  | [standard_system_intersections_v2.tex](notes/standard_system_intersections_v2.tex) | original | `ad0ed7333f0d69c36e43465f917a46ce888eed0548cdbe95b020f665378f6b68` |
 | 11-28 |  | [standard_system_intersections_v3.tex](notes/standard_system_intersections_v3.tex) | original | `bf8c910369e15cd2accd35e5764a166e34bd378d9e16967b7176d29b8183539c` |
