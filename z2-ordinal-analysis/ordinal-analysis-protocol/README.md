@@ -1,6 +1,10 @@
 # Ordinal Analysis Protocol
 
-**Version 1.0 · A subject-specific extension of [Protocol A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md)**
+**Version 1.1 · 16 December 2026 · A subject-specific extension of [Protocol A, edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md)**
+
+[Start here](FIRST-PASS.md) · [22 tests](TESTS.md) · [Run sheet](RUN.md) · [Research handoff](HANDOFF.md) · [Worked example](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/z2-ordinal-analysis/verification/ORDINAL-ANALYSIS.md)
+
+Version 1.1 adds a cumulative research handoff to the release procedure. The mathematical tests and reporting profiles are unchanged. To adapt a 1.0 run, keep the old run and add the four report fields described in [the handoff guide](HANDOFF.md).
 
 Use this protocol to state, test and report an ordinal analysis of a recursively presented theory. The output is a list of proved implications with their bases and a precise public claim. A project can establish an exact ordinal and leave the consistency argument open. It can also prove a consistency reduction without determining the exact ordinal.
 
@@ -32,14 +36,16 @@ Arrows suggest a reading order. The reporting table below gives the actual prere
 3. Try the [negative controls](CONTROLS.md). Then trace the hardest inference on an actual example. A failure here can save months of verification of a weaker theorem.
 4. Work through [the tests](TESTS.md) in order. For each, record the exact statement, argument location, established inputs, and a check which could have failed. Record the first missing implication even if a different proof establishes the conclusion. Use [the consistency test](CONSISTENCY.md) for OA09 and OA10.
 5. Check the proof of every implication needed for the proposed wording. Run the computations and deliberate failures in the release instructions. Repeat affected tests after repairs. Complete the Protocol A release record with the resulting wording and the remaining limitations.
+6. Preserve the actual research as the argument develops. Follow [the handoff procedure](HANDOFF.md) to publish the cumulative evidence with the release, record gaps and test recovery. Include this check for every reporting profile. Keep the mathematical verdict and the status of the release distinct.
 
 The optional command `python3 audit.py init my-run.md` copies a blank form without overwriting an existing file. Run `python3 audit.py check my-run.md` to list omissions and `python3 audit.py check my-run.md --require full` for a full-suite report. Python 3.10 or later suffices. The command checks the record, never the mathematics. The same procedure works on paper.
 
 | Command or option | Result |
 |---|---|
-| `python3 audit.py selftest` | Tests a blank record, a synthetic completed record, five damaged records, the status rules and eight command-line cases. |
+| `python3 audit.py selftest` | Tests a blank record, a synthetic completed record, ten damaged records, the status rules and fourteen command-line cases. |
 | `check` with no profile | Exit 0 for a filled record, including one with open problems. |
 | `check --require` with one of `ordinal`, `reduction`, `gentzen`, `evidence`, `structural` or `full` | Exit 1 if the filled record lacks a required pass. The six names refer to the rows below in order. |
+| `check my-run.md --require full --release` | Additionally requires the handoff status `CHECKED`. A pending or missing handoff gives exit 1. A checked handoff needs links in both evidence fields. The software does not follow them. |
 | A malformed or incomplete run | Exit 2 for the record check. An unreadable file or an attempt to overwrite with `init` is an operating error (exit 1). |
 
 For instance, changing only OA10 from PASS to OPEN leaves the Gentzen verdict available and blocks the evidence verdict. Run the checker with both options on a copy of a completed form to see the distinction.
@@ -70,4 +76,4 @@ A relative theorem can pass as a relative theorem. For example one can prove the
 
 The defaults in the tests concern ordinary $\Pi^1_1$ ordinals and finitely coded deductions. For a stronger theory first specify its interpretation of numbers, reals and trees. A claim about arbitrary conclusions in the stronger language needs a separate reduction and a matching lower comparison. If the question changes, keep the old entry and add the new one. An ordinal, a functor on orders, and a reduction on proof terms have different types.
 
-A [worked application for full second-order arithmetic](https://github.com/elliotglazer/astra-6-3-math/blob/z2-ordinal-analysis-v1.1.0/z2-ordinal-analysis/verification/ORDINAL-ANALYSIS.md) is available in the host repository. No result from that project is needed to run the protocol.
+Compare the [original version 1.0 run](https://github.com/elliotglazer/astra-6-3-math/blob/79b939bcee618a1ecf38f9e77940d020ae1b3bb2/z2-ordinal-analysis/verification/ORDINAL-ANALYSIS.md) with the [updated record](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/z2-ordinal-analysis/verification/ORDINAL-ANALYSIS.md) and its [working notes](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/RESEARCH.md). The protocol can be used independently of every result from that project.

@@ -194,8 +194,10 @@ def check_record():
     driver = ROOT / "ordinal-analysis-protocol/audit.py"
     assessment = ROOT / "verification/ORDINAL-ANALYSIS.md"
     tool = runpy.run_path(str(driver))
-    states, errors = tool["inspect_run"](assessment.read_text(encoding="utf-8"))
+    body = assessment.read_text(encoding="utf-8")
+    states, errors = tool["inspect_run"](body)
     require(not errors, "record errors " + str(errors[:4]))
+    require(tool["handoff_status"](body) == "CHECKED", "handoff status must be CHECKED")
     missing = tool["missing"](states, "full")
     require(not missing, "run does not support the release wording " + str(missing))
     print("Protocol record complete. This checks the reported statuses, not their truth.")

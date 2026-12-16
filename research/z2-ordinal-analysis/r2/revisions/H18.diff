@@ -1,0 +1,460 @@
+--- H19.tex
++++ H18.tex
+@@ -101,2 +101 @@
+-the number of marked transitions along walks. Excluding plays
+-computable in the $k$th jump gives exactly $\Pi^0_{k+3}$ reflection.
++the number of marked transitions along walks.
+@@ -145,2 +144 @@
+-F & \hyperref[warrant]{Grounds for accepting the termination premise} & \pageref{warrant}\\
+-G & \hyperref[strategy]{How much information is needed to play?} & \pageref{strategy}
++F & \hyperref[warrant]{Grounds for accepting the termination premise} & \pageref{warrant}
+@@ -385,9 +382,0 @@
+-
+-There is a further distinction between supplying a primitive
+-recursive play and supplying a play by an arbitrary total
+-program. For each fixed $k\ge0$, exclusion of plays computable
+-using the $k$th jump of the empty set gives exactly
+-$\Pi^0_{k+3}$ reflection over $\A$. The same holds if only
+-the successive bounds on the digits must be computed and the
+-other choices are unrestricted. Appendix~\ref{strategy} gives
+-the two conversions and separates these levels.
+@@ -10998,2 +10987 @@
+-numbers as its number domain. In the internal assertion of $W_1$
+-this means its own $\omega$. A \emph{code} for a countable
++numbers as its number domain. A \emph{code} for a countable
+@@ -11169,16 +11156,0 @@
+-
+-We make the transfer to arithmetic explicit. In $W_1$
+-let number quantifiers range over its $\omega$, and set
+-quantifiers over sets contained in $\omega$. An arithmetical
+-formula with specified set parameters then has only bounded
+-quantifiers. Bounded separation supplies its comprehension
+-instance and set induction supplies number induction.
+-Consequently the implications proved in $\A$ apply to $J$
+-with this interpretation. Alternatively, for numerical
+-termination alone, a failed instance of $U$ gives a play
+-on the line table by the fixed primitive recursion of its
+-greedy moves. Collecting just its finite computations on
+-$\omega$ would suffice. For $W_2$ use the ordinary numbers
+-with at least arithmetical comprehension in addition to the
+-stated tree principles.
+-
+@@ -11196,418 +11167,0 @@
+-
+-\section{How much information is needed to play?}\label{strategy}
+-\newcommand{\TraceT}{\mathsf{Batch}}
+-\newcommand{\Jlev}{\mathsf{Play}}
+-\newcommand{\Blev}{\mathsf{Bound}}
+-\newcommand{\Rlev}{\mathsf{Reflect}}
+-\newcommand{\Jump}{\mathsf{H}}
+-
+-The distinction between a numerical termination principle and
+-arbitrary play has many intermediate cases. We keep the same
+-moves and vary the information available for choosing them.
+-In particular, the passage from primitive recursive plays to
+-plays computed by arbitrary total programs is already strict.
+-Allowing a program to prescribe only bounds on the digits,
+-with unrestricted play within these bounds, has exactly the
+-same cost as allowing it to prescribe the play itself.
+-
+-Use $T,H,U,A$ as in \eqref{unitbits}. Throughout this appendix
+-a start is a finite network with safe active table. For $\Z$
+-take all such starts. For $P_n$, with $n\ge1$ fixed, restrict
+-to active height at most $n+1$. In either case all parameters
+-of a start can be given as numbers. By
+-Theorem~\ref{table-reflection} and its simulations, unrestricted
+-termination in the indicated range is equivalent to $A$ over
+-$\A$. For the fragment the line of length $n+1$ suffices for
+-the reverse implication.
+-
+-\subsection{Bounds on digits}
+-
+-Let $u=(u_0,\ldots,u_{l-1})$ be a finite list. Say that a play
+-\emph{survives} $u$ if it makes $l$ moves, with digit at most
+-$u_j$ at step $j$, and ends nonempty. The existence of such
+-a play at a given start is a primitive recursive test. Use
+-the finite width calculation of Appendix~\ref{networks}
+-with $u_j$ in place of $x+j$.
+-
+-\begin{lemma}\label{envelope}
+-Let a start of width $m$ and active height $d$ survive $u$.
+-If $v$ of the same length is nondecreasing and dominates $u$
+-coordinatewise, the native play at digits $v$ from $K_m^d$
+-also ends nonempty. It lifts to a network play using just
+-a longest chain in the active table, with the same width
+-at each step and with digits bounded by $v$. Its start can
+-be taken to have the same width and height as the original
+-start. These are uniform finite implications in $\PRA$.
+-\end{lemma}
+-\begin{proof}
+-Use the upper simulation in Theorem~\ref{table-local} with
+-the complete triangle as cover. Replace each free step on
+-the cover by its nonempty native path. Before a positive
+-digit, the preparation uses at most ones, and the subsequent
+-truncations use zeros. This is Lemma~\ref{expose}. For
+-a deletion just take zero. The native time of the first
+-move for old step $j$ is at least $j$. Hence all digits
+-through native time $l-1$ obey the indicated bounds from
+-$v$. The resulting path has length at least $l$ and still
+-has a vertex, so its prefix of length $l$ ends nonempty.
+-
+-Run the prefix comparison of Section~\ref{digits} with $v$
+-in place of the linear budget. Whenever the positions agree
+-the next digit on the shorter computation is permitted at
+-the current, possibly later, time by monotonicity. Otherwise
+-the canonical move on the longer position retains the
+-proper prefix. If the canonical run emptied by time $l$,
+-the comparison at that time would be impossible. Lift the
+-canonical play by the chain of Lemma~\ref{table-height},
+-writing zero whenever a positive input forced a deletion.
+-Use all blanks at height zero. The chain is chosen once,
+-independently of the length. All computations for the
+-comparison are bounded by the supplied lists and by the
+-computed preparations.
+-\end{proof}
+-
+-The hypothesis on $v$ matters. Take the complete one-color
+-triangle of width three and the four budgets $1,0,0,0$.
+-The canonical copy uses the penultimate pivot and leaves
+-three vertices. Three deletions empty it. Pivoting instead
+-at the first vertex gives four vertices and a survivor.
+-For arbitrary budgets the running maximum is a valid
+-majorant. The comparison permits a change to a complete start. It
+-makes no claim about greedy play from the original network.
+-
+-\begin{theorem}\label{prim-plays}
+-Over $\PRA$ each of the following two schemas is equivalent
+-to $U$.
+-\begin{enumerate}
+-\item For each fixed primitive recursive $f(p,j)$, for all
+-starts and $p$ there is a length $l$ such that no play
+-survives $(f(p,j))_{j<l}$.
+-\item For each fixed primitive recursive $g(p,j)$, for all
+-starts and $p$ the successive outputs at $j=0,1,\ldots$
+-fail to give a perpetual play. An output specifies the
+-whole next move, including any choices of entries.
+-\end{enumerate}
+-One fixed instance of the second schema suffices.
+-\end{theorem}
+-\begin{proof}
+-From $U$ obtain all the appropriate linear clocks by
+-Lemma~\ref{trade}. In the first schema cover the network by
+-a complete triangle and apply Lemma~\ref{padding} to $f$.
+-For active height zero or empty width the result is immediate.
+-For $\Z$ use the seed one row taller than the active height.
+-For $P_n$ use the cover of height $n+1$ and the enlarged
+-width in Theorem~\ref{widththm}. In either case the length
+-bound from the clock excludes survival at that length, since
+-a surviving position admits a further deletion within the
+-next budget. The constants in the padding depend on the
+-definition of $f$, which is fixed. This proves the first
+-schema. It gives the second by taking the digit component
+-of $g$, with a default on malformed outputs.
+-
+-For the reverse use the line table, the prescribed start in
+-\eqref{unitbits} and the greedy play with that initial budget.
+-The complete move at time $j$ is primitive recursive in the
+-size and $j$, even on runs which empty earlier. The first
+-failure or empty position gives a successful time for the
+-bit. The same program handles all the sizes in the given
+-line of \eqref{unitbits}. We have not quantified over a
+-universal evaluator for primitive recursive definitions.
+-\end{proof}
+-
+-\subsection{Total programs}
+-
+-Take $\Jump_0=\varnothing$ and let $\Jump_{k+1}$ be the set of
+-indices halting at input zero with oracle $\Jump_k$. An oracle
+-instruction branches according to membership of a register value
+-in the specified set. For $k=0$ use ordinary programs, replacing
+-any such test by its negative answer. We work with each fixed
+-$k$ separately. For an index $a$ let $\TraceT_k(a)$ mean
+-\begin{quote}
+-For every $l$ there is a single finite list of halting traces
+-of program $a$ with oracle $\Jump_k$, one at each input $j<l$.
+-\end{quote}
+-Use a fixed arithmetical definition of oracle correctness at
+-each level. A trace must give the right answers at every query.
+-The empty list is permitted at $l=0$. Introduce three sentences.
+-\begin{description}
+-\item[$\Jlev_k$.] No index satisfying $\TraceT_k$ supplies
+-a perpetual play from any start in the indicated range.
+-\item[$\Blev_k$.] For every start and every index satisfying
+-$\TraceT_k$ some initial list of its outputs admits no survivor
+-from that start when used as digit bounds.
+-\item[$\Rlev_k$.] For every $a$,
+-$\TraceT_k(a)\to\Con(T+\TraceT_k(\bar a))$.
+-\end{description}
+-In the first two sentences the assertion about a perpetual play
+-or arbitrarily long survival uses only finite output lists,
+-one for each length. At each length require a list of correct
+-halting traces and use the resulting outputs. The outputs agree
+-on overlaps by determinism. In the third sentence the bar
+-indicates insertion of a numeral into the extra axiom.
+-
+-\begin{theorem}\label{rec-plays}
+-For each fixed $k\ge0$,
+-\[
+-        \A\vdash \Jlev_k\ \longleftrightarrow\
+-                     \Blev_k\ \longleftrightarrow\ \Rlev_k .
+-\]
+-For $k=0$ this holds over $\PRA$ with the displayed finite-list
+-formulation. It holds for ordinary total recursive programs
+-over first-order arithmetic with $\Sigma^0_1$ induction.
+-\end{theorem}
+-\begin{proof}
+-An infinite computed play gives its computed digit sequence.
+-In the other direction suppose arbitrarily long plays survive
+-the computed budgets. Take running maxima of the budgets.
+-By Lemma~\ref{envelope} a single canonical play on the complete
+-triangle is perpetual. Its realization on the selected chain
+-gives a program computing a perpetual play within the same
+-range of starts. For output $j$ it suffices to run the given
+-program through input $j$, form the maxima and compute $j+1$
+-moves. In particular this implication needs no algorithm for
+-choosing a branch in an arbitrary infinite finitely branching
+-tree. At $k=0$ the computations through any length $l$ can be
+-obtained together from the supplied list of length $l$, by
+-bounded loops and concatenation of the traces of fixed
+-primitive recursive routines. This proves the equivalence
+-of the first two assertions.
+-
+-Suppose a program supplies a perpetual play from a specified
+-start. Form a new program which on input $i$ requests its
+-first $i$ outputs and verifies the entire proposed play of
+-length $i$, halting only if it is legal and ends nonempty.
+-Use a permanent loop on failure. It satisfies $\TraceT_k$.
+-Given its index $a$, built from the program and start,
+-one can print a $T$ proof of $\neg\TraceT_k(\bar a)$.
+-Indeed $\TraceT_k(\bar a)$ would provide coherent legal
+-prefixes of all lengths. In $T$, arithmetic comprehension
+-with the fixed oracle definitions extracts the play.
+-The upper simulation of Theorem~\ref{table-local} transfers
+-it to a complete triangle. For $\Z$ use the first move from
+-a seed one row higher than the active height and the proof
+-printer of Theorem~\ref{prints}. For $P_n$ take the initial
+-cover at height $n+1$ and use Lemma~\ref{fragprint} at the
+-specified width. To pass to native moves use
+-Lemma~\ref{expose} with the finite graph computations.
+-Empty width is impossible. All other proof parts are fixed
+-arithmetic and logical templates with numeral parameters,
+-including the verification of the prefix checker by the
+-trace calculations of Section~\ref{sources}. Thus these
+-proofs give a checked contradiction with the extra axiom.
+-This proves $\Rlev_k\to\Jlev_k$.
+-
+-For the converse we need a particular presentation of an
+-arithmetical assertion by a tree. A path whose existence
+-alone follows by comprehension would not suffice. For the
+-fixed $k$ there is a primitive recursive construction of
+-$e(a)$ with both of the following properties.
+-\begin{enumerate}
+-\item $\A$ proves, uniformly in $a$, that $\TraceT_k(a)$
+-is equivalent to existence of a path through $\Tree_{e(a)}$.
+-\item Given $\TraceT_k(a)$, a path can be computed with
+-oracle $\Jump_k$. Its program is obtained uniformly from
+-$a$. For $k=0$ the finite trace assertion for this program,
+-including its legal outputs, holds already in $\PRA$ under
+-$\TraceT_0(a)$.
+-\end{enumerate}
+-
+-Here are the details. At coordinate $i$ supply the bits at
+-$i$ of $\Jump_1,\ldots,\Jump_k$ and a halting trace for
+-each positive bit, with the query answers written into it.
+-Also supply a halting trace for $a$ at input $i$. At length
+-$l$ verify the computations as finite records, with the
+-following conventions for the oracles.
+-\begin{itemize}
+-\item Queries to $\Jump_0$ must be answered negatively.
+-Check each other recorded query as soon as its argument
+-is below $l$, against the supplied bit of the appropriate
+-lower table, or of the top table for the program $a$.
+-Recheck the old computations at each longer prefix.
+-\item For a negative bit forbid a halting trace of code
+-at most $l$ all of whose oracle queries can already be
+-checked and are correct according to the present bits.
+-\end{itemize}
+-These tests are primitive recursive at fixed $k$. Impose
+-them at every prefix. Use the first tag of
+-Section~\ref{sources} with the fixed decision routine and
+-parameter $a$. Its extra acceptance traces are obtained
+-by the same fixed primitive recursive trace construction.
+-
+-On a branch the bits are correct in increasing order of
+-oracle level. A positive trace eventually has all its
+-finitely many queries checked, and a genuine halting
+-trace for a negative bit would eventually be forbidden.
+-This gives the claimed computations for $a$. Conversely
+-the true bits and actual traces supply a branch. To compute
+-them, a question about membership in $\Jump_i$ can be put
+-to $\Jump_{i+1}$ using an index which makes just that
+-query to $\Jump_i$ and halts exactly on a positive answer.
+-Iterate this reduction to the top oracle. For a positive
+-bit run the computation to its halt with the lower queries
+-answered in this way. Run $a$ likewise. Take the first halt
+-throughout. Arithmetical comprehension suffices both for
+-the finitely many jump sets and for the sequence of these
+-finite records.
+-
+-When $k=0$ there are no bit tables. For outputs through
+-length $l$, take the supplied batch of $l$ traces for $a$.
+-Truncate each at first halt. These traces provide the
+-successive records and also bound the computations of the
+-path program. For each requested prefix concatenate the
+-traces of the simulated runs with the fixed computations
+-on the trace codes and their acceptance records. A simulation
+-can store the current configuration and append it to a list
+-at each simulated instruction. The check at the next
+-instruction is the step equation and induction on the
+-supplied trace verifies the collected list. In particular
+-this construction of a batch of outputs uses no choice of
+-a variable finite number of unbounded witnesses in $\PRA$.
+-
+-Now a contradiction proof for $T+\TraceT_k(\bar a)$ gives
+-a $T$ proof of $\neg\TraceT_k(\bar a)$ and hence of
+-$W_{e(a)}$. The first property supplies the latter conversion
+-by a fixed proof with the numeral inserted. The proof contains
+-only the fixed amount of arithmetic comprehension just
+-described, in addition to the given deduction. If $\TraceT_k(a)$
+-holds, use the second property to compute the challenge.
+-Theorems~\ref{main} and~\ref{sharpthm}, respectively, convert
+-each next letter to a nonempty list of native moves. Include
+-the initial seed move in the first case. Realize these on
+-the line table of the requisite height as in
+-Theorem~\ref{table-local}. This gives a perpetual play from
+-an allowed start. For its first $l$ moves at most $l$ letters
+-are necessary. The primitive recursive label and path
+-operations on finite prefixes therefore preserve the batch
+-assertion at $k=0$. All proof checks here are the syntactic
+-ones of Sections~\ref{invariant}, \ref{printer} and
+-\ref{t-end}. This proves $\Jlev_k\to\Rlev_k$.
+-
+-For clarity, program transformations used with variable
+-indices have fixed routines for reading an instruction and
+-updating its simulated configuration. Hardwire the input
+-indices by increment prefixes, as for \eqref{qi-search}.
+-In the direction from a supplied batch, every repeated call
+-on input $j<l$ can reuse its $j$th trace. In the reverse
+-verification a successful check exhibits its tested records.
+-The finite verification is by induction on the stored lists.
+-This explains the $\PRA$ assertion when $k=0$. With
+-$\Sigma^0_1$ induction, ordinary totality gives a batch
+-by induction on existence of a list of traces through the
+-specified length. Projection proves the converse. The fixed
+-proof of this equivalence in $T$ also converts the two forms
+-of the added axiom under the proof predicate.
+-\end{proof}
+-
+-\subsection{Arithmetic reflection at each level}
+-
+-For a fixed $j$ let reflection on $\Pi^0_j$ denote the scheme,
+-one instance for each fixed formula $Q(z)$ of this class,
+-\[
+-          \forall z,p\,\big(\Prf_T(p,Q(\bar z))\to Q(z)\big).
+-\]
+-Tuples are allowed and a fixed primitive recursive matrix
+-can be specified by its definition. We use prenex number
+-blocks in the hierarchy, beginning universally.
+-
+-\begin{theorem}\label{strategy-strict}
+-Over $\A$, $K$ and $U$ are equivalent to reflection on
+-$\Pi^0_1$ and $\Pi^0_2$ respectively, and
+-$\Rlev_k$ is equivalent to reflection on
+-$\Pi^0_{k+3}$, for every fixed $k\ge0$. One has
+-\[
+-     A\ \Longrightarrow\ \cdots\ \Longrightarrow\
+-     \Rlev_{k+1}\ \Longrightarrow\ \Rlev_k\
+-       \Longrightarrow\ \cdots\ \Longrightarrow\
+-     \Rlev_0\ \Longrightarrow\ U\ \Longrightarrow\ K .
+-\]
+-Here $A$ implies each separate level. Each step from $U$
+-up through successive finite levels is strict in the
+-following sense. If $V$ is the lower assertion and $T+V$
+-is consistent, then $T+V$ does not prove the next one.
+-If $T+A$ is consistent, even all the finite levels together
+-cannot replace $A$ over $T$.
+-\end{theorem}
+-\begin{proof}
+-For $\Pi^0_1$, a failed instance provides a numerical
+-counterexample. Its fixed calculation and a specialization
+-of the alleged proof yield a contradiction proof as in
+-Appendix~\ref{qfti}. The reverse implication uses reflection
+-at $0=1$. For $\Pi^0_2$ use Corollary~\ref{unit-reflection}.
+-For each fixed matrix, hardwire the parameters into a
+-witness search. The trace proof in \eqref{qi-search} gives
+-a proof of totality from the proof under test and recovers
+-the witnesses from termination. Totality itself is $\Pi^0_2$.
+-
+-For fixed $k$, membership in $\Jump_k$ is $\Sigma^0_k$
+-when $k\ge1$. At the first step use an existential trace.
+-In the succeeding step the oracle answers use both signs
+-of the preceding test. A finite list of correct answers
+-admits both prenex forms one level higher, by padding and
+-combining the blocks. Bounded lists of witnesses at an
+-existential block can be collected by number induction. At a
+-universal block test all lists of challenges, projecting to
+-a single coordinate by filling the rest with zeros. This
+-gives the two directions of the finite conjunction rule,
+-including the empty list. Thus an existential quantifier
+-on a complete trace merges into the first block of the
+-existential form. The same argument on lists of traces
+-shows that $\TraceT_k(a)$ has a $\Pi^0_{k+2}$ form.
+-At $k=0$ it has an ordinary primitive recursive trace test.
+-
+-Conversely, for any fixed $\Pi^0_{k+2}$ formula $B(z)$,
+-there are indices $a(z)$ for which $\A$ proves
+-\[
+-                       B(z)\longleftrightarrow\TraceT_k(a(z)).
+-\]
+-Indeed write $B$ as $\forall x\exists y\,R(z,x,y)$
+-with at most $k$ further alternating blocks. Its remaining
+-test can be decided with $\Jump_k$. Starting at a primitive
+-recursive test, an existential block asks for halting of
+-a search using the preceding decision routine. A universal
+-block complements the answer for the search for a violation.
+-The input tuple is hardwired into the index of that search.
+-Each step has its trace proof in arithmetic with the defining
+-oracle equations. Run through $y$ on input $x$ until the
+-test succeeds. Arithmetic induction collects the first
+-successes for the finite batch. All indices are primitive
+-recursive functions of the numerical parameters. For these
+-fixed formulas the proofs of the two conversions can
+-therefore be instantiated on numerals with syntactic
+-verification in $\PRA$.
+-
+-It follows that $\Rlev_k$ is equivalent over $\A$ to the
+-scheme
+-\[
+-          \forall z\,(B(z)\to\Con(T+B(\bar z)))
+-                  \qquad (B\text{ of class }\Pi^0_{k+2}).
+-\]
+-For one implication use the index conversion and replace the
+-added axiom by the proved equivalent. For the other take
+-the form of $\TraceT_k$ just obtained. A failed instance of
+-a proved $\forall x\,\neg B(z,x)$ gives an $x$ witnessing
+-a violation of this scheme by specialization of the proof.
+-Conversely a contradiction with the extra axiom gives a
+-$T$ proof of $\neg B(\bar z)$, to which reflection applies
+-with a dummy initial universal if needed. This proves the
+-claimed equivalence.
+-
+-By Theorem~\ref{rec-plays}, $A$ implies each level since the
+-coherent outputs give a play by arithmetical comprehension.
+-The family of schemes is increasing. The case $k=0$ includes
+-reflection for totality, giving $U$. The sentence $U$ is
+-$\Pi^0_2$ and $\Rlev_k$ has a $\Pi^0_{k+3}$ form, since
+-inconsistency of a given one-axiom extension has an
+-existential proof witness. Hence the next assertion, together
+-with $V$, gives $\Con(T+V)$ by the displayed scheme. Apply
+-the diagonal argument of Theorem~\ref{separation-cost}.
+-The last statement follows from the argument there for
+-arbitrary sets of arithmetical consequences of $T+A$.
+-\end{proof}
+-
+-At the first level the exact finite test of
+-Theorem~\ref{price-identity} already gives an equational
+-reading of $U$. For the higher levels here, the trade
+-between computed budgets and computed plays is purely
+-combinatorial. The conversion of a proof to a play is used
+-to identify the strength of each level. There is no uniform
+-arithmetic truth predicate for all the levels in this argument.

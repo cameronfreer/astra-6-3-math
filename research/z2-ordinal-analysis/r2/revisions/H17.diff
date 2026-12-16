@@ -1,0 +1,414 @@
+--- H18.tex
++++ H17.tex
+@@ -99,3 +99,2 @@
+-by a finite transition table we classify termination and give
+-the exact maximal lengths at each width and budget in terms of
+-the number of marked transitions along walks.
++by a finite transition table we classify termination and compute
++the exact maximal lengths from the marked paths in the table.
+@@ -368,4 +367,2 @@
+-for pathlessness of trees (Appendix~\ref{calibration}). Allowing one correct
+-nonhalting equation at a time as an extra premise in the
+-certificate test raises its strength from consistency to
+-totality reflection. The distinction also applies to each $P_n$, with width as parameter.
++for pathlessness of trees (Appendix~\ref{calibration}). The
++distinction also applies to each $P_n$, with width as parameter.
+@@ -379,2 +376 @@
+-comprehension level. With no initial letters only deletions
+-are possible. Appendix~\ref{warrant} gives two
++comprehension level. Appendix~\ref{warrant} gives two
+@@ -2077,118 +2072,0 @@
+-
+-\subsection{A repeated use of the set just defined}\label{two-open}
+-
+-We spell out one execution in which a second use depends on the
+-first. Write $P,Q$ for set parameters. Use the formulas
+-\[
+-\begin{aligned}
+- B(P,Q)&=\nt{-}\big(P(0),\kc Q(0)\big),\\
+- C(x,Z)&=\nt y\big(Z(x+y),B(P,Q)\big),\\
+- D(x)&=\nt Z\big(\kc C(x,Z),C(x,Z)\big).
+-\end{aligned}
+-\]
+-Take the comprehension inference for $M(x)=Y(x)$ defined by
+-$D(x)$. Thus $Y$ is fresh. In the actual deduction take the same
+-set for the two parameter slots $P,Q$. They may both use $*$.
+-The bound set variable of $D$ is kept distinct from the two
+-slots and from the eigenvariable $Y$.
+-
+-Here is shorthand for a fragment of a sequent proof. In the
+-body of a proof, $f[p]\,u\,v$ uses the left rule on $f$ at
+-$p$, with right arguments proved by $u,v$. Omit the bracket
+-if there is no binder. An argument which is a variable uses
+-identity. An argument $\lambda[p]\,u\,v.\,L$ uses the right
+-rule and continues by $L$ on the new left occurrences. With a
+-single input use just one variable. Carry the same side context
+-in the premises, duplicating left occurrences by contraction
+-where needed. In this notation
+-\[
+- d_x=\lambda[Z]\,l\,c.\,l\,c,\qquad
+- r=\lambda p\,k.\,k\,p
+-\]
+-prove $D(x)$ and $B(P,P)$ respectively. The quantified parameter
+-of $d_x$ is instantiated \emph{at the set being defined} in the
+-uses below.
+-
+-Inside the premise of comprehension cut on $M(n)$. The first
+-premise uses $G[n]\,d_n\,(\lambda t.\,\mathrm{id}_t)$, where
+-$\mathrm{id}_t$ is identity into the new right $M(n)$.
+-In the other premise make two left occurrences $t_1,t_2$ of
+-$M(n)$ and use
+-\[
+-\begin{aligned}
+- & F[n]\,t_1\,(\lambda a.\,a[Y]\,L\,K),\\
+- L={}&\lambda c.\,G[n+s]\,d_{n+s}\,(\lambda w.\,c[s]\,w\,r),\\
+- K={}&\lambda[i]\,w\,q.\,
+-            F[n]\,t_2\,(\lambda a'.\,a'[Y]\,L_i\,K'),\\
+- L_i={}&\lambda c.\,c[i]\,w\,q,\\
+- K'={}&\lambda[j]\,v\,q'.\,E_j(v).
+-\end{aligned}
+-\]
+-Here $n,s$ are numbers and the expressions on the right
+-are inserted in their indicated scopes. In particular $L_i$
+-is in the scope of $i,w,q$. At $E_j(v)$ cut in the defining
+-equation $\operatorname{pred}(S(n+j))=n+j$. Use equality
+-replacement on $v:M(n+j)$ to finish with
+-\[
+-            F[\operatorname{pred}(S(n+j))]\,v\,
+-                          (\lambda a''.\,\pi_0),
+-\]
+-where $\pi_0$ is an arbitrary proof of the side conclusion,
+-weakened into this context. All uses of a right rule at a
+-binder take fresh variables before specialization.
+-
+-We trace this deduction using the actual operations. Write
+-$A_N$ for the allocation of $N$ cells, $I$ for invocation and
+-$O$ for opening. Each symbol denotes one step with a nonempty
+-native path. Comprehension uses $A_3$. Cut uses $A_1$.
+-A binary left application takes its two arguments in order,
+-using $A_1 I$ for a variable and $A_1 A_1 I$ for a right
+-abstraction, then $I$ to enter the head. A unary application
+-uses just the first argument sequence followed by $I$.
+-In addition a call of $G$ uses $A_1 I$ for packing and
+-delivery, and a call of $F$ uses $O I$ for opening and
+-delivery. The following are the successive interfaces.
+-\begin{enumerate}
+-\item $G[n]$ packs $d_n$. The identity invokes the cut
+-continuation with the token $t$. Contraction uses $A_0$,
+-giving two references to this same token.
+-\item $F[n]$ opens the first reference. The resulting $d_n$
+-takes $Y,L,K$. Its body passes $K$ to $L$. Thus $G[n+s]$
+-packs a new token $w$ at $n+s$, and $K$ is entered with
+-$i=s$, $w$, and $q=r$.
+-\item $F[n]$ opens the second reference. Its caller now
+-captures $i,w,q$. The second $d_n$ passes $K'$ to $L_i$.
+-Thus $K'$ receives $j=i$, $v=w$ and $q'=q$. The two
+-applications of $d_n$ have different saved arguments even
+-when $s=0$.
+-\item The equation cut uses $A_1$, the numerical initial
+-uses $I$ and equality replacement uses $A_0$. Grounding
+-gives the very same number $n+j$ on both sides. The last
+-opening uses the token returned through the earlier call,
+-and delivers a value of $D(n+j)$ before $\pi_0$.
+-\end{enumerate}
+-Each explicit exchange, weakening or additional contraction
+-in a list presentation inserts $A_0$ at that node. The trace
+-can occur on legal inputs. Take $\pi_0$ proving $W_e$ for
+-a machine accepting just words of length at most a fixed $l$.
+-The trace test of Section~\ref{sources} then has a branch of
+-length $l$ and none longer, as is verified by the length
+-test. Choose $l$ larger than the number of instructions
+-before entry into the weakened proof. This number depends
+-on the displayed rule pattern, including the chosen structural
+-rules, independently of the size of $\pi_0$.
+-
+-In this example $B,C,D$ have ranks $2,3,5$. The declaration
+-has rank seven, as does $F$, and $G$ has rank six. In an
+-opening, a payload of rank five stored only at the token need
+-not be available at the caller. The pivot of rank seven
+-transports the old rank-six caller into the new active position,
+-while the renaming carries the payload's data on internal
+-edges. In particular it fixes both earlier parameter slots,
+-even if they coincide. The second call specializes the bound
+-$Z$ at the \emph{original} $Y$ supplied by the caller. Replacing
+-this by the copy of the declaration would give the wrong type
+-for $w$. Lemmas~\ref{allocate}--\ref{opening} give the saved
+-or shortened reserve at every step. For each of $A_N,I,O$ the
+-strict inequality is the one in Lemma~\ref{local}, including
+-when the new active vertex has the old numerical index.
+@@ -8443,8 +8321 @@
+-the active table. The uniform comparison of finite deadlines in
+-Theorem~\ref{table-clock} is checked by
+-\texttt{NetworkClock}, including both the simulation by a
+-covering graph and the lift of a native play by a maximal chain.
+-Its hypothesis \texttt{MarkHeight} requires $h$ to be the
+-least strict bound on the number of marked portions. Splitting
+-a walk at its marks and concatenating walks with marks identify
+-this with the height used in the paper. The code considers nonempty graphs and
++the active table. The code considers nonempty graphs and
+@@ -8457,2 +8328,2 @@
+-the history comparisons, the translations of the deadline
+-comparison into reflection, its ordinal consequences, the calibration of consistency
++the history comparisons, the numerical and ordinal consequences
++of the table classification, the calibration of consistency
+@@ -9893,3 +9763,0 @@
+-The proof translation is primitive recursive, with its check
+-provable in $\PRA$. This holds also with an extra universally
+-closed equation on both sides.
+@@ -9941,6 +9809,2 @@
+-is a primitive recursion since the truth test of an open
+-formula is given by composition of the displayed terms.
+-In open arithmetic the alternative
+-$x=0\lor x=S(\operatorname{pred}(x))$ follows by open induction,
+-using the predecessor equation at successors. Thus both cases
+-of $C$ are available even when its argument is a compound term. Its defining cases are verified
++is a primitive recursion since the truth test of a fixed open
++formula is primitive recursive. Its defining cases are verified
+@@ -9949,4 +9813,3 @@
+-equation and $e(x,x)=0$. The displayed test equations may be included as
+-open axioms. Each is either a defining equation, a fixed
+-identity of $\mathcal Q$, or follows by the cases already
+-proved there. The induction for \eqref{firstfailure} uses
++equation and $e(x,x)=0$. The fixed test equations used here
++can also be included in open arithmetic since their translations
++were proved above. The induction for \eqref{firstfailure} uses
+@@ -9957,89 +9820,36 @@
+-Here is a syntactic passage from first-order proofs. Use the
+-number part of the logical rules \eqref{logic}, with the cumulative
+-convention of Section~\ref{finorm} and finite sets of signed
+-occurrences. An initial sequent contains an open sequent whose
+-disjunction (negating the antecedents) has a supplied open proof.
+-Allow arbitrary cuts. Adding side formulas and substituting terms
+-are admissible without increasing logical height. Freshen the
+-eigenvariables and use open substitution on leaf certificates.
+-An extra open axiom in this argument is allowed with all its
+-term instances.
+-
+-Translate a first-order derivation into these rules. Identity
+-expands to atomic identities by induction on the formula, applying
+-the right rule at a fresh variable and the left rule at that same
+-variable. For equality replacement derive the sequent transporting
+-the principal formula under the equation. At atoms this is open.
+-At a negative universal apply its right rule, instantiate the
+-opposite occurrence at the fresh variable and use the smaller
+-transports in the opposite direction. Cut with the transport
+-sequent. The zero, successor and defining axioms are open.
+-Prove the induction axiom from \eqref{firstfailure}. Assuming
+-the base and the universal step, instantiate the step at $g(t)$
+-to refute $\neg P(t)$, then generalize on $t$. The open leaf
+-needed here is \eqref{firstfailure} with the indicated
+-parameters. Take universal closures of axioms by the logical
+-rules. Weakening into the premises gives the cumulative convention.
+-Specialize the final universal closure at fresh variables by
+-logic and cut, so the end sequent is open.
+-
+-We give the cut calculation because a bound on the resulting
+-syntax is useful. Give a quantifier-free formula weight zero
+-and a formula containing a quantifier weight its logical depth.
+-Term substitution preserves the weight. Given proofs of
+-$\Gamma,+A$ and $\Delta,-A$ with all cut weights less than
+-$d$, where $A$ has weight $d>0$, make a proof of
+-$\Gamma,\Delta$ with the same strict bound. Recurse on the
+-sum of the two heights. If a removed sign already belongs to
+-its own side context, weaken that proof. At a leaf the open
+-certificate cannot need the removed sign. If a last rule
+-on either side is not principal on the indicated sign, pass the
+-operation to each premise on that side and restore the rule
+-over the enlarged context. This includes a last cut of
+-weight less than $d$. Retain in the premise context every
+-formula added by the rule even when it coincides with the sign
+-being removed. Take each eigenvariable fresh for the entire
+-other derivation.
+-
+-In the principal case write $A=\nt z(B_1,\ldots,B_j)$.
+-The positive rule has a premise with all $-B_i(w)$ added,
+-where $w$ is fresh. The negative rule adds $+B_i(v)$ in its
+-$i$th premise. The two principal signs are retained in these
+-premises. Apply the operation recursively to the positive
+-premise and the original negative derivation, and to the
+-original positive derivation and each negative premise.
+-With common context $\Gamma,\Delta$ the results have,
+-respectively, all $-B_i(w)$ and each separate $+B_i(v)$.
+-Now substitute $v$ for $w$ in the first result, and cut
+-successively on $B_i(v)$, weakening to common contexts.
+-Repeated components may be contracted. If there is no binder,
+-omit the substitution. All new cuts have weight less than $d$.
+-In particular no recursive call is made on a result of the
+-substitution or on a proof just obtained by a new cut.
+-
+-For each weight in descending order process the proof from
+-the leaves to the end. When the children have been processed,
+-use this operation at a cut of the current weight. What remains
+-has only open cuts. Read upwards from the open end sequent.
+-Every premise is open, since the retained principal formulas
+-are open and the cuts are open. The remaining proof gives an
+-open proof of the end disjunction by propositional logic.
+-Use the translation above to obtain the equation in $\mathcal Q$.
+-
+-All these operations are primitive recursive. For one application
+-of the two-proof operation, store the calls to depth at most the
+-sum of the input heights, with at most three children per call.
+-Renaming does not change this bound. Fill the results backwards,
+-checking contexts and the cut bound at each return. Substitution
+-and weakening here are ordinary traversals of proofs already
+-constructed. A pass makes one traversal of its input tree, and
+-the number of passes is bounded by the original maximum weight.
+-For the open translation, enumerate all truth cases of the
+-finitely many formula letters of a propositional inference.
+-Induction on each loop verifies the local proof checks and the
+-recorded end formulas. As in Lemma~\ref{template} these are
+-quantifier-free inductions on the tables of codes. In particular
+-$\PRA$ verifies the translation. It also works in the presence
+-of an additional universally closed equation, admitting the
+-corresponding free equation in $\mathcal Q$.
+-\end{proof}
++Suppose now that the open conclusion $B$ were underivable in
++this open calculus. Start with $\neg B$. Decide successively
++all equations between terms over countably many indeterminates,
++keeping every finite conjunction of the decisions and $\neg B$
++irrefutable in the open calculus. At each step one choice works,
++since two refutations yield the previous refutation by propositional
++logic. The resulting truth assignment makes every open theorem
++true and makes $B$ false. Indeed any violation has a finite
++propositional refutation using the decisions on just the
++equations involved. Quotient the terms by the equations declared
++true. Equality and substitution make this a structure for all
++the function symbols. Each assignment of finitely many parameters
++is represented by terms. All open theorems therefore hold for
++all assignments, as one sees by substituting the terms into
++the theorems.
++
++In this structure every quantifier-free induction axiom holds
++by \eqref{firstfailure}, since any failed instance with true
++base has an adjacent failure. The other first-order axioms
++already hold. In case the predecessor alternative is included,
++the formula $x=0\lor x=S(\operatorname{pred}(x))$ follows by
++open induction. Truth in this structure is preserved in a
++first-order proof. For a quantifier rule vary the assignment
++at its fresh variable, for a cut split on the truth value of
++the cut formula, and for equality use the quotient. The
++remaining propositional and structural rules preserve validity
++by their truth tables. The supposed first-order proof would
++now give $B$ at the assignment by the indeterminates, a
++contradiction. This establishes the lemma.
++\end{proof}
++
++The last argument is in the metatheory. It yields a finite
++derivation for any one specified equation by enumeration
++up to the first successful check. We do not use a bound on
++this search uniform in first-order proofs. The equation needed
++below is fixed before the input proof code is supplied.
+@@ -10086 +9896 @@
+-Apply Lemma~\ref{q-reduction} once. In the resulting $\mathcal Q$
++Use Lemma~\ref{q-reduction} once. In its fixed $\mathcal Q$
+@@ -10233,3 +10043,2 @@
+-implies consistency of an effectively axiomatized theory $S$
+-extending $T$, proving $U$ and satisfying the preceding
+-derivability conditions. Such an $S$ cannot be consistent. The same obstruction
++implies consistency of a theory $S$ extending $T$ and proving
++$U$. Such an $S$ cannot be consistent. The same obstruction
+@@ -10240,83 +10048,0 @@
+-
+-\subsection{Adding one identity}
+-
+-What happens if the equational calculus may use one extra true
+-identity? The choice of identity matters. There is a uniform
+-description of the increase from $K$ to $U$.
+-
+-Fix a primitive recursive term $d(z,u)$ and put
+-$R_z=\forall u\,(d(\bar z,u)=0)$ when used as a new axiom
+-with index $z$. In formulas quantifying over $z$ write $R_z$
+-for the same condition at the variable $z$. Let $K_d(z)$
+-exclude the same certificates as $K$, now allowing also the
+-equation $d(\bar z,u)=0$ in $\mathcal Q$, with $u$ free.
+-There is no test for truth of the new equation in checking a
+-certificate. The parameter $z$ may code a tuple.
+-
+-\begin{theorem}\label{price-identity}
+-For each fixed $d$,
+-\[
+-       \PRA\vdash\forall z\,
+-           \big(K_d(z)\longleftrightarrow\Con(T+R_z)\big).
+-\]
+-The two transformations of counterexamples are primitive
+-recursive with their checks uniform in $z$. In particular take
+-$d(\langle a,n\rangle,u)=0$ to test that machine $a$ on
+-input $n$ is still live at time $u$. Then
+-\begin{align*}
+- \PRA&\vdash U \longleftrightarrow
+-                     \forall z\,(R_z\to K_d(z)),\\
+- \A&\vdash A \longleftrightarrow
+-                     \forall e\,(\neg W_e\to\Con(T+\neg W_e)).
+-\end{align*}
+-\end{theorem}
+-\begin{proof}
+-Given a certificate, the reverse construction of
+-Theorem~\ref{finite-consistency} uses the new axiom and
+-universal instantiation at each extra line. In the forward
+-direction let $b(z,p)$ be zero on a contradiction proof for
+-$T+R_z$ and one otherwise. Make the proof of totality of
+-the search for a violation of $R_z$ as in \eqref{uplus}.
+-Use a program with a prefix loading $z$ and a fixed loop
+-testing $u=0,1,\ldots$ until it finds a nonzero value.
+-The prefix, the last test on a halting trace, and the proof
+-that a first success gives a trace are handled exactly as in
+-\eqref{qi-search}. In particular, the proof-code conversion
+-is uniform in $z$. From a trace of length $t$ at input zero
+-read the successful $u$ as $g(z,t)$, with a default when the
+-trace is absent. This is a bounded simulation.
+-
+-Take $i(z,p)$ from the numerical bound on the resulting proof
+-as in Theorem~\ref{finite-consistency}, again with positive
+-default. If $b(z,p)=0$ and $H(i(z,p),t)=1$, the machine has
+-halted by time $t$. Hence $d(z,g(z,t))\ne0$. Thus already
+-without an extra axiom $\PRA$ proves the identity
+-\[
+- C\big(b(z,p),C(d(z,g(z,t)),H(i(z,p),t),0),0\big)=0.
+-\]
+-Apply Lemma~\ref{q-reduction}. Specialize $z,p$ to numerals,
+-perform the fixed numeral computations, and use the new
+-identity at $g(\bar z,t)$. This produces the required
+-certificate with $t$ still free. In particular no use of
+-substitution has varied the fixed parameter of an extra axiom.
+-
+-For the liveness test, $U$ rules out every contradiction
+-proof for $T+R_z$ when $R_z$ holds, by the uniform search
+-argument. Conversely if $T$ proves totality of $a$ and
+-$R_{\langle a,n\rangle}$ holds, the proof and that axiom
+-give a contradiction by specialization to $n$. Apply
+-Corollary~\ref{unit-reflection}. For the last line, a
+-contradiction proof with the extra axiom $\neg W_e$ gives
+-a $T$ proof of $W_e$ by moving the axiom to the left and
+-using classical logic. Conversely such a proof contradicts
+-the extra axiom. Both operations are syntactic uniformly in
+-$e$. Apply the tree equivalence of the same corollary.
+-\end{proof}
+-
+-The first equivalence involving $U$ now speaks only of
+-numerical identities, finite computations and the copying
+-rule. It quantifies over correct nonhalting assertions for
+-one fixed simulation. There is no general truth predicate
+-for a variable vocabulary. Requiring exclusion after
+-\emph{arbitrary} extra identities would be false, since
+-$1=0$ makes every equation derivable by the two cases of $C$.
+@@ -10779 +10505 @@
+-after each move and truncate the result to any prefix.
++after each move and truncate any copy to a prefix.
+@@ -10969,13 +10695,4 @@
+-precisely what rules out this example. In particular the modified bit
+-at height one has a $\mathcal Q$ certificate of perpetual
+-running. For the budget $1+t$ at step $t$, write
+-$V(0)=0$, $V(t+1)=V(t)+t$. The width is $2+V(t)$ by induction.
+-The base has width two, and since this formula gives at least
+-two vertices the indicated pivot is always available at the
+-next step. Thus the modified bit is identically zero by
+-Lemma~\ref{q-reduction}. One can also check the final identity
+-directly. Use addition recurring on its left argument and
+-compare the width recursion starting at two with $S(S(V(t)))$.
+-Both have the same step $F(t,y)=y+t$. Uniqueness gives the
+-identity of widths, and the test for zero vanishes at every
+-successor.
++precisely what rules out this example. The modified bit
++has a $\mathcal Q$ certificate of perpetual running by
++induction on this width calculation and
++Lemma~\ref{q-reduction}.

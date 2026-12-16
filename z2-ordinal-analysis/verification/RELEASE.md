@@ -1,6 +1,12 @@
 # Release 1.1.0 · 16 December 2026
 
-**Protocol_A tracked author verification** under [edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md), 13 November 2026, with [Ordinal Analysis Protocol 1.0](../ordinal-analysis-protocol/README.md). This is an AI-generated research manuscript for expert review.
+**Protocol_A tracked author verification** under [edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md), 13 November 2026, with [Ordinal Analysis Protocol 1.0](https://github.com/elliotglazer/astra-6-3-math/blob/79b939bcee618a1ecf38f9e77940d020ae1b3bb2/z2-ordinal-analysis/ordinal-analysis-protocol/README.md). This is an AI-generated research manuscript for expert review.
+
+## Research handoff supplement · 16 December 2026
+
+The [original release record](https://github.com/elliotglazer/astra-6-3-math/blob/79b939bcee618a1ecf38f9e77940d020ae1b3bb2/z2-ordinal-analysis/verification/RELEASE.md) and [manifest](https://github.com/elliotglazer/astra-6-3-math/blob/79b939bcee618a1ecf38f9e77940d020ae1b3bb2/z2-ordinal-analysis/SHA256SUMS) describe H21 at the original tag. The [cumulative guide](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/RESEARCH.md) and [revision 2](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/r2/README.md) cover both Z₂ tags under the [amended Protocol A](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). The supplement tag is `z2-research-handoff-2026-12-16-r2`. The first supplement is retained at [its own revision](https://github.com/elliotglazer/astra-6-3-math/blob/2da8692860945fc275ce4ebacad759f5e14802f9/research/z2-ordinal-analysis/RESEARCH.md).
+
+[Protocol 1.1](../ordinal-analysis-protocol/README.md) adds the handoff fields to the [run](ORDINAL-ANALYSIS.md). The current [project manifest](../SHA256SUMS) covers those administrative and software changes. The [research manifest](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/SHA256SUMS) covers the working notes. This supplemental review checks the recovery, finite examples, links and records. It leaves both manuscripts, the mathematical findings and the declared scope of the earlier verification unchanged. No new independent or end-to-end proof check is claimed.
 
 ## R01 · Release identity
 
@@ -11,7 +17,7 @@
 | [Standalone TeX](../manuscript/Z2.tex), H21 | `10e09d65e7eee1462e164eef2b948f9d0825039c890ce53c414def90dc099559` |
 | [129-page PDF](../manuscript/Z2.pdf) | `81859ad49785a8ec460e51c373512aaa37378f86b60040ed69fd422d1a4df6f5` |
 
-The tagged [manifest](../SHA256SUMS) records every other file by exact bytes. The previous [1.0.0 record](https://github.com/elliotglazer/astra-6-3-math/blob/775506a0bfb42aa4d9f7fe3c3fe1c4beba93c7f5/z2-ordinal-analysis/verification/RELEASE.md) applies to H15. The [findings](FINDINGS.md) distinguish the revisions and retain that earlier disposition.
+The tagged [manifest](https://github.com/elliotglazer/astra-6-3-math/blob/79b939bcee618a1ecf38f9e77940d020ae1b3bb2/z2-ordinal-analysis/SHA256SUMS) records every other project file by exact bytes. The previous [1.0.0 record](https://github.com/elliotglazer/astra-6-3-math/blob/775506a0bfb42aa4d9f7fe3c3fe1c4beba93c7f5/z2-ordinal-analysis/verification/RELEASE.md) applies to H15. The [findings](FINDINGS.md) distinguish the revisions and retain that earlier disposition.
 
 ## R02 · Review scope and result
 

@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\PT}{PT}
+\newcommand{\PR}{\mathrm{PR}}
+\title{One-call clocks from bounded descending sequences}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A primitive recursive ranking of the live configurations of each provably
+total machine yields a single running-time bound per rank order. Its values
+are the heights, or alternatively the sizes, of finite trees of descending
+sequences with bounded entries. The change of numerical input is an additive
+constant. The argument isolates the two hypotheses required to apply this
+construction to second-order arithmetic or set theory.
+\end{abstract}
+
+Fix a deterministic register-machine convention with primitive recursive
+bounded simulation. Write $t_e(x)$ for the first halting time. For a theory
+$T$, let $\PT(T)$ consist of the unary functions computed by machines for
+which $T$ proves the existence of a first-halting trace on every input.
+Use the standard interpretation of arithmetic. Take $T$ to contain, or to
+interpret on its natural numbers and sets of natural numbers,
+$\mathsf{ACA}_0$. Assume the following.
+\begin{enumerate}
+\item The orders $(B_k,<_{k})$ have uniformly primitive recursive domains
+and comparisons on natural-number codes. They are externally well-founded.
+For each fixed standard $k$, $T$ proves that $B_k$ has no infinite descent.
+\item From a totality proof for the specified machine $e$ one obtains a
+fixed $k$ and a primitive recursive map $r(x,j)$. Whenever the first $m$
+configurations on input $x$ are nonhalting, the $m$ codes
+$r(x,0),\ldots,r(x,m-1)$ form a strictly descending sequence in $B_k$.
+\end{enumerate}
+The second hypothesis concerns the runtime of the very machine whose proof
+was supplied. Its contents must be established separately for each proposed
+application.
+
+For $u\in\mathbb N$, put $E_0(u)=u+1$,
+$E_{i+1}(u)=E_i^{\,u+1}(u+1)$, where the superscript denotes iteration,
+and $A(u)=E_u(u)$. PA proves that the evaluation of $A$ is total, by
+induction on $i$ and finite iteration at the successor step. The property
+we use is that every fixed primitive recursive $r$ admits a $K$ such that
+\[
+                   r(x,j)\le A(x+j+K)\qquad(x,j\in\mathbb N).
+\]
+Indeed, a structural induction bounds each primitive recursive function by
+$E_i(M+c)$ for some fixed $i,c$, where $M$ is the maximum argument.
+In a composition one raises the level to absorb a fixed finite number of
+iterations. In a primitive recursion one iterates a common increasing bound
+for the initial and step functions at most $M+1$ times, after raising its
+level to absorb their fixed shifts. Increasing $K$ absorbs $i,c$ and the
+finitely many small arguments. All these bounds use the natural-number
+codes of the specified presentation.
+
+Let $S_k(n)$ consist of the empty word and all finite words satisfying
+\[
+ a_0>_k a_1>_k\cdots>_k a_{m-1},\qquad
+             a_j\in B_k,\quad a_j\le A(n+j)\quad(j<m).
+\]
+Write $L_k(n)$ for the first empty layer (the root has depth zero) and
+$Q_k(n)$ for the number of nonroot words. These functions have a common
+algorithm: starting at the root, enumerate all children by the indicated
+finite bound, stopping at the first empty layer. Neither the machine being
+analyzed nor its ranking is an input to this algorithm.
+
+\begin{theorem}
+Under the two hypotheses, each fixed $L_k$ and $Q_k$ is provably total
+in $T$. For either choice $C=L,Q$ one has
+\[
+ \PT(T)=\{\,x\mapsto H(x,C_k(x+K)) :
+         k,K\in\mathbb N,\ H\text{ binary primitive recursive}\,\}.
+\]
+For each provably total machine $e$, one choice of $k,K$ gives
+$t_e(x)\le Q_k(x+K)$ and $t_e(x)<L_k(x+K)$ for every $x$.
+\end{theorem}
+\begin{proof}
+Fix $k$. Each layer is finite and computable in $T$. If all layers were
+nonempty, the root would have extensions of arbitrarily large length.
+Each node with this property has a child with the same property, by finite
+branching. Arithmetic comprehension and least-child selection give an
+infinite path, contradicting the assumed theorem of $T$ about $B_k$.
+Thus the layer algorithm halts, with a finite computation record for both
+outputs. This proves fixed-member totality internally.
+
+For the other direction, take $k,r$ from the proof for $e$ and choose
+$K$ as above. For any $m$ nonhalting steps, the first $m$ ranks form a
+word in $S_k(x+K)$. Well-foundedness rules out an infinite run. Taking
+$m=t_e(x)$ gives a word of that length, with $m$ distinct nonroot
+prefixes. This proves both inequalities, including the case $m=0$.
+Take $H$ to simulate $e$ for the supplied number of steps with halt
+absorbing and then read its output register. Conversely $T$ proves
+totality of a program that shifts the input, computes its one fixed clock
+and applies $H$. These proofs also give equality with primitive recursive
+closure under finitely many fixed clocks of either family.
+\end{proof}
+
+\begin{corollary}
+For either family $C$, the ordinary recursive function
+$D(n)=1+\max_{k,c\le n} C_k(n+c)$ eventually exceeds every member of
+$\PT(T)$, for the unit-increment register convention.
+\end{corollary}
+\begin{proof}
+For a given $f\in\PT(T)$, choose a provably total machine for $f$
+that copies its result into a fresh zero register by unit increments.
+$T$ verifies the extra finite loop, and the new machine takes at least
+$f(n)$ steps. Its fixed $k,K$ give $f(n)\le C_k(n+K)$, so $D(n)>f(n)$
+for $n\ge\max(k,K)$. Consequently $T$ cannot prove totality of the
+displayed clock algorithm uniformly in $k,n$.
+\end{proof}
+
+\paragraph{Application.}
+For the $Z_2$ manuscript the inputs to the theorem are the
+fixed-block well-ordering proofs and the live-step direction of its
+machine-index characterization. The same implication applies to the
+proposed ZF blocks if their corresponding lemmas hold.
+The length construction uses only comparison of codes and a numerical
+bound on entries. The choice of codes matters. Any formula or model
+tests used by block comparison still enter the computation.
+The theorem supplies neither well-foundedness nor a ranking for a new
+proof rule such as Replacement.

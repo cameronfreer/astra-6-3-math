@@ -1,0 +1,16 @@
+# From comparison tests to finite towers
+
+[Revision 2](../README.md) · [Original paper under study](https://arxiv.org/abs/2311.12459v4) · [Inventory of numbered results](arai-2311.12459v4-audit/inventory.csv) · [Corrections in the Z₂ project](../../../../z2-ordinal-analysis/verification/FINDINGS.md)
+
+The project began by examining whether the comparison specified in version 4 of Arai's *An ordinal analysis of Π_N-Collection* gives the intended notation and whether the reduction works with it. These are our historical research notes. They include proposed repairs, conditional arguments and abandoned attempts. Claims of success or failure inside them are provisional. Use Appendix B, C49, F16 and S09 of the Z₂ release for the much narrower checked comparison.
+
+**Important scope correction.** The singleton example is on a wider domain than the special functions. The second example concerns special functions with a common last entry. Lifting either to the final collapse terms would require the side conditions in Definition 3.35(5e). The notes supply no such conclusion in the Z₂ release. The positive analysis of Z₂ uses a different order.
+
+## Follow the arguments
+
+1. The [1 December snapshot](HANDOFF.md) points to the [section audit](arai-2311.12459v4-audit/Audit.md). Compare the formation conditions in [the term calculation](arai-2311.12459v4-audit/Section-3-terms.md) with [the label repair](arai-2311.12459v4-audit/Label-repair.md). The [threshold test](arai-2311.12459v4-audit/Threshold-rank.md), [total projections](arai-2311.12459v4-audit/Total-degree-projections.md) and [limit coordinates](arai-2311.12459v4-audit/Limit-coordinate-reduction.md) study possible replacements.
+2. The [calculus changes](arai-2311.12459v4-audit/Calculus-repair.md) assume suitable ordinal arithmetic. Check the [capping cut](arai-2311.12459v4-audit/Capping-cut.md) and [controlled reflection](arai-2311.12459v4-audit/Controlled-ordinal-subset-reflection.md) separately. [Three unfinished arguments](Last-session.md) record the remaining gap about witnesses and branches. No completed upper bound for the repaired calculus is asserted here.
+3. For an independent route to the ordinary ordinal, start with [finite relative model towers](arai-2311.12459v4-audit/Pi12-CA0-finite-tower-order.md) for Π¹₂ comprehension. The [audit of the model input](arai-2311.12459v4-audit/Pi12-CA0-finite-model-audit.md) and [self-audit of W](arai-2311.12459v4-audit/Pi12-CA0-W-self-audit.md) separate external ordinal equality from a uniform stepwise proof reduction.
+4. For the move to full comprehension see the [four H0 texts](../../notes/v1.0.0/early), [original H0 package](../revisions/H0.zip) and [3 December record and matrix comparison](record-and-matrix.md). The latter discusses what an equality of suprema leaves open about effective translations.
+
+The collection contains 126 audit and repair notes and three finite-tower papers in [the original working directory](arai-2311.12459v4-audit), plus the dated guide extract, three final sketches in one file and the record comparison. The directory also contains a list of result identifiers and links to the pinned source. No third-party paper is reproduced. See [provenance](../SOURCES.tsv) for text normalization and excerpt coordinates.

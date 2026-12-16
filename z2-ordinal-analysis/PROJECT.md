@@ -1,5 +1,7 @@
 # Project Z2 · An ordinal analysis of full second-order arithmetic
 
+**Scope addendum, 16 December 2026.** The original agreement below is for the manuscript tag. The later [research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md) is addressed by [the Z₂ supplement](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/r2/README.md) in the same repository, covering v1.0.0 and v1.1.0. [Protocol 1.1](ordinal-analysis-protocol/README.md) and the [updated run](verification/ORDINAL-ANALYSIS.md) add release documentation. The mathematical scope remains that of the tagged paper.
+
 This is the scope agreement for version 1.1.0. The proofs are in [the manuscript](manuscript/Z2.tex). The release follows [Protocol_A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md), Git blob `42379bdda79deed243db5dde53907128d4e5a497`. [Release record](verification/RELEASE.md).
 
 ## Objects and conventions

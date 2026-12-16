@@ -1,0 +1,20 @@
+# Finite copying and the ordinals of comprehension
+
+**Mathematical review draft, December 2026**
+
+Read [the manuscript](paper/z2-ordinal-analysis.pdf) or use its [source](paper/z2-ordinal-analysis.tex). The PDF has bookmarks. Both the paper and the [independent review guide](paper/ordinal-analysis-claim-map.pdf) compile with pdfLaTeX. Run it three times for the paper. The [first page of the guide](paper/ordinal-analysis-claim-map.png) is a standalone claim diagram.
+
+## What to check first
+
+1. **Finite rule and ordinal.** Check the example in §1, the crossing rule and exposure of an arbitrary pivot in §2, the independent fixed-height argument in §3, and the extra-vertex construction for histories in §4. The ordinary equality for the generated matrix order is a prior result of Goucher. Distinguish the new order on all finite histories from the established generated order and from the ordinal rank of a position.
+2. **Uniform reduction.** Trace one arbitrary cut, one numerical induction and both directions of comprehension in §§5–8. In Lemma 6.4 the parameters stay fixed, the payload is copied and the caller may lie after the token. In §8 no invariant is supplied as an input. Check whether each step test has the stated primitive recursive bound. The consistency result applies to the selected reduction and makes no assertion that every cut strategy terminates.
+3. **Consequences.** In §§9–11 check the particular computation index in (10.2), the distinction between a clock and its absolute deadline, and the proof-code construction for each fixed height. Neither a uniform soundness principle nor an oracle for arithmetic truth is a premise of the conditional PRA calculation.
+4. **Comprehension levels.** In §§12–16 the central lower bound is Theorem 12.1. Check persistence on arbitrary future inputs in Lemma 13.6, the actual copied graph in Lemma 14.6, and the certified-tree coding, quantifier count and scheduled closure in §15. Is every step internal to the claimed subsystem? The opposite inequality in §16 invokes the independent upper bound of hzy. Failure of this new lower-bound argument would leave the unrestricted analysis separate.
+5. **Boundaries.** Section 17 describes what was checked in Lean. The statements about PRA derivability and the fixed-fragment internal coding require mathematical review. Appendix A concerns a local comparison in Arai v4 and does not assert a cycle among the final collapse terms.
+
+## Files for verification
+
+* [Pivot](Pivot/README.md) is the standalone Lean 4.33.0 project. It requires only Lean core and a Python interpreter. From this folder run `python Pivot/check.py --lean /path/to/lean --build /path/to/new-build`. The dependency ordering starts from a byte-identical copy of the referenced BM4 module. Its license and notice accompany it.
+* [Ordinal](Ordinal/README.md) uses Lean 4.33.0-rc1 with the separately built upstream projects and Mathlib. It reuses a subset of Pivot. Counts from these builds overlap. The directory contains the exact dependency revisions and reproduction instructions.
+* [Axiom reports](logs/axiom-reports.tsv) index the declarations printed in the saved build logs. Empty log files mean no diagnostics. Files named build-order.txt identify the relevant modules. The checked reports are restricted to propext, Classical.choice and Quot.sound or a subset. Build logs are evidence about the supplied compilation. A fresh build independently checks the sources.
+* SHA256SUMS records every other file in this archive. It can be checked by `sha256sum -c SHA256SUMS` in an extracted directory where that command is available.

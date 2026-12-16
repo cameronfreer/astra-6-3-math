@@ -1,0 +1,23 @@
+# The degree orders with a varying alphabet
+
+Let A be a linear order of free strongly critical letters, and adjoin a distinguished greatest letter I. Use the ordinary Veblen term order Γ(A+1). Let D(A) be its hereditary shifted degree suborder. Let P(A) be its ordinary initial segment below the term φ_I(1). These are numerical order constructions, taking relabellings of the free letters as their maps. They do not use the truth of a well-foundedness statement.
+
+The [hereditary-domain embedding](Order-type-of-hereditary-degrees.md) is natural in A. The tests for being a base-I monomial, for exact divisibility of an ordinary Veblen argument by I, and for being below the fixed endpoint commute with relabellings by the [floor and division calculations](Total-degree-projections.md). The embedding fixes the ordinary terms through I and replaces a high canonical principal φ_j(v) by φ_j(I·F(v)). This uses only constructors that commute with relabellings, with the same syntactic cases. Thus the two embeddings
+
+    D(A) → P(A)       (inclusion),       P(A) → D(A)       (F)
+
+work also for finite input diagrams. Each particular finite comparison can be checked over the finite ordered set of its occurring letters; interpreting that finite set as strongly critical ordinals justifies the order calculation also when the original input order is ill-founded.
+
+Both maps preserve exact variable support. For F, the formula introduces no variable letter. To see that none can disappear, suppose a letter occurs in x and is absent in F(x). Restrict to the finite support and split that letter into two consecutive possible images in a larger alphabet, fixing the images of the other letters and I. The two copies of x are distinct ordinary normal terms, while the copies of F(x) would coincide. Naturality contradicts injectivity of F on the larger alphabet. The usual range condition follows for D(A): if a hereditary code in the target has its support in the embedding range, pull back its finite ordinary normal form and use invariance of the hereditary test. The condition for P(A) follows by comparison with its fixed endpoint. Both constructions therefore provide supported ambient orders for the [path construction](First-limit-stable-boundary.md). This support is that of the scalar code. A complete label can have additional field letters erased by its scalar rank; those must still be retained where the path constructor requires them.
+
+Mutual supported embeddings are also sufficient for transporting the corresponding *bare* Bachmann–Howard orders. Given such a natural embedding T→U, replace the full-support coefficient σ at each finite node of ϑ(T) by its image in U on the very same finite argument list, recursively translating the arguments. Full support ensures the translated node is admitted. On a pair of nodes the coefficient comparisons take place on the ordered union of the two child lists. Its finite embedding maps commute with the given transformation. The other comparisons are between a child and an opposing node, and are handled by the induction on paired term sizes. This gives ϑ(T)→ϑ(U). It does not identify any of Arai's Mahlo classes from the order type of its degree sort. [Freund, Definition 4.1](https://arxiv.org/html/1809.06774v3#S4)
+
+## A spare degree letter
+
+There is an exact simplification if an ambient bounding order can use one further distinguished letter J above I. Every ordinary Veblen term over A+I is below J, by strong criticality, and hence is a permitted single coefficient in base J. Inclusion using its *same ordinary code* supplies an exact-support order embedding
+
+    Γ(A+1) → D(A+2).
+
+For m≥1 take successive formal markers I₁,…,Iₘ and let D_m use Iₘ as its base. The ordinary-code inclusions satisfy D_m(A)⊂Γ(A+m)⊂D_{m+1}(A). The two increasing unions over standard finite m coincide with Γ(A+ω), because an ordinary term uses only finitely many markers. No term in these inclusions is tested for provability. Equivalently, on a well-order A of type α, interpreting its letters as the first α strongly critical ordinals and its next one as Γ_α realizes the fixed-base hereditary order type φ_{Γ_α}(1) and full ordinary degree order type Γ_{α+1}. [Freund and Rathjen, Veblen term system over an order](https://doi.org/10.1007/s00029-023-00879-2)
+
+Here the extra symbols are free degree markers in a bounding order. The shift and rank at I still use I even when their values are stored below J. Reinterpreting the input as a Mahlo label at base J recomputes its shift using J and need not preserve its reflection tests. Likewise the paper's transition from stability level N to N+1 involves new proof rules and hulls. The equality of the numerical unions alone does not give that transition.

@@ -49,4 +49,6 @@ Suppose the terms in block $p$ are the nodes of the tree in the conclusion of pr
 
 ## Hand the result to another researcher
 
+Follow the [research handoff procedure](HANDOFF.md) from the first working draft. Retain the mathematical argument for a failed attempt as well as its repair. Publish the available working notes and a versioned guide with the release. Record any gaps in the [run sheet](RUN.md).
+
 Give the exact revision, one link to the completed run, the release record and instructions for rerunning the checks. In the public sentence state the theory, consequence class, presentation, bases and any prior warrant. Say which part would still be missing under a stronger reading. For instance, a result about the recursive orders provably well-founded in a set theory leaves its general set-existence consequences to be investigated.

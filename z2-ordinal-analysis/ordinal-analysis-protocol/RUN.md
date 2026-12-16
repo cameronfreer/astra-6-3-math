@@ -179,3 +179,7 @@ Copy and replace every bracketed prompt. Keep each field on one line. Use a link
 * **Consistency verdict** [what follows in which base and who would grant the warrant]
 * **Verification boundary** [theorems on paper, automated checks and any outside review]
 * **Release evidence** [sources, computations, findings, version, hashes and Protocol A record]
+* **Handoff status** PENDING
+* **Research handoff** [link the guide at the covered revision or describe the search]
+* **Research material** [link a substantive note or a documented gap and name the manifest or immutable revision]
+* **Coverage and gaps** [covered versions, originals, edits, corrections, lost or restricted sources, effect and continuation test]

@@ -22,6 +22,8 @@ PROFILES = {
     "full": ALL,
 }
 STATES = {"PASS", "OPEN", "CONDITIONAL", "FAIL"}
+HANDOFF = {"CHECKED", "PENDING", "MISSING"}
+LINK = re.compile(r"\[[^\]\n]+\]\((?:https?://[^\s)/]+/[^\s)]+|[a-zA-Z0-9_./-]+\.[a-zA-Z0-9]+)(?:#[^\s)]+)?\)")
 ROW = re.compile(r"^\* \*\*([^*\n]+)\*\* (.+)$", re.MULTILINE)
 HEADER = re.compile(r"^#{2,3} .+$", re.MULTILINE)
 
@@ -40,7 +42,8 @@ def inspect_run(body: str) -> tuple[dict[int, str], list[str]]:
     scope = ["Project", "Protocol", "Claims sought", "Language", "Ordinal convention", "Bases",
              "Notation", "Challenges", "Hard inference", "Prior warrant", "Controls"]
     report = ["Strongest claim", "Missing implication", "Consistency verdict",
-              "Verification boundary", "Release evidence"]
+              "Verification boundary", "Release evidence", "Handoff status",
+              "Research handoff", "Research material", "Coverage and gaps"]
     tests = ["Status", "Statement", "Evidence", "Probe"]
     fields = [[k for k, _ in ROW.findall(s)] for _, s in template]
     if (fields != [scope, [], *([tests] * len(ids)), report]
@@ -66,7 +69,21 @@ def inspect_run(body: str) -> tuple[dict[int, str], list[str]]:
                 errors.append(f"{name} has unknown status {status!r}.")
             else:
                 states[k - 1] = status
+        if name == "## Report":
+            entries = dict(fields)
+            status = entries["Handoff status"].strip()
+            if status not in HANDOFF:
+                errors.append(f"Unknown handoff status {status!r}.")
+            if status == "CHECKED":
+                for key in ("Research handoff", "Research material"):
+                    if not LINK.search(entries[key]):
+                        errors.append(f"CHECKED requires a Markdown link in {key}.")
     return states, errors
+
+
+def handoff_status(body: str) -> str:
+    """Read the reported status after inspect_run has accepted the form."""
+    return dict(ROW.findall(split_sections(body)[-1][1]))["Handoff status"].strip()
 
 
 def missing(states: dict[int, str], profile: str) -> list[str]:
@@ -80,8 +97,11 @@ def selftest() -> None:
 
     form = (HERE / "RUN.md").read_text(encoding="utf-8")
     require(bool(inspect_run(form)[1]), "Accepted blank prompts")
+    fixture = {"Status": "PASS", "Handoff status": "CHECKED",
+               "Research handoff": "[guide](RESEARCH.md)",
+               "Research material": "[source](notes/argument.tex) in SHA256SUMS"}
     dummy = ROW.sub(lambda m: f"* **{m[1]}** " +
-                    ("PASS" if m[1] == "Status" else "synthetic input"), form)
+                    fixture.get(m[1], "synthetic input"), form)
     states, errors = inspect_run(dummy)
     require(not errors and not missing(states, "full"), "Full fixture failed")
     descriptions = (HERE / "TESTS.md").read_text(encoding="utf-8")
@@ -97,7 +117,12 @@ def selftest() -> None:
                 dummy.replace("**Status** PASS", "**Status** POSSIBLE", 1),
                 dummy.replace("* **Evidence** synthetic input", "", 1),
                 dummy.replace("## Report", "## Other", 1),
-                dummy.replace("* **Probe**", "* **Probe** duplicate\n* **Probe**", 1)]:
+                dummy.replace("* **Probe**", "* **Probe** duplicate\n* **Probe**", 1),
+                dummy.replace("**Handoff status** CHECKED", "**Handoff status** PASS"),
+                dummy.replace("[guide](RESEARCH.md)", "available on request"),
+                dummy.replace("[source](notes/argument.tex)", "summary only"),
+                dummy.replace("* **Coverage and gaps** synthetic input", ""),
+                dummy.replace("**Coverage and gaps** synthetic input", "**Coverage and gaps**  ")]:
         require(bool(inspect_run(bad)[1]), "Accepted damaged record")
     require(missing({**states, 10: "OPEN"}, "evidence") == ["OA10"], "Missing warrant")
     require(not missing({**states, 10: "OPEN"}, "gentzen"), "Conflated warrant with reduction")
@@ -116,6 +141,11 @@ def selftest() -> None:
         invoke(1, "init")
         require(sheet.read_text(encoding="utf-8") == dummy, "Overwrote a record")
         invoke(0, "check", "--require", "full")
+        invoke(0, "check", "--require", "full", "--release")
+        for status in ("PENDING", "MISSING"):
+            sheet.write_text(dummy.replace("CHECKED", status), encoding="utf-8")
+            invoke(0, "check", "--require", "full")
+            invoke(1, "check", "--require", "full", "--release")
         cut = dummy.index("### OA10")
         partial = dummy[:cut] + dummy[cut:].replace("**Status** PASS", "**Status** OPEN", 1)
         sheet.write_text(partial, encoding="utf-8-sig")
@@ -123,8 +153,9 @@ def selftest() -> None:
         invoke(0, "check", "--require", "gentzen")
         invoke(1, "check", "--require", "evidence")
         invoke(1, "check", "--require", "full")
-    print("Eight command-line checks OK, including refusal to overwrite an existing file.")
-    print("Record checks OK. Blank form and five damaged forms rejected.")
+        invoke(1, "check", "--require", "full", "--release")
+    print("Fourteen command-line checks OK, including a missing or pending handoff.")
+    print("Record checks OK. Blank form and ten damaged forms rejected.")
     print("All 22 single-test downgrades checked with three statuses and six profiles.")
     print("A synthetic all-PASS record is accepted. This is not a proof check.")
 
@@ -136,6 +167,8 @@ def main() -> int:
     check = commands.add_parser("check", help="Read a completed run sheet")
     check.add_argument("file", type=Path)
     check.add_argument("--require", choices=tuple(PROFILES))
+    check.add_argument("--release", action="store_true",
+                       help="Also require a handoff reported as CHECKED")
     commands.add_parser("selftest", help="Exercise positive and negative fixtures")
     args = parser.parse_args()
     if args.action == "init":
@@ -146,17 +179,23 @@ def main() -> int:
     if args.action == "selftest":
         selftest()
         return 0
-    states, errors = inspect_run(args.file.read_text(encoding="utf-8-sig"))
+    body = args.file.read_text(encoding="utf-8-sig")
+    states, errors = inspect_run(body)
     if errors:
         print(f"{len(errors)} errors. First 10 follow.", file=sys.stderr)
         for line in errors[:10]:
             print(line, file=sys.stderr)
         return 2
     print("Record complete. Author statuses only. No proof or evidence was validated.")
+    status = handoff_status(body)
+    print("Reported handoff", status)
     print(", ".join(f"{name} {n}" for name, n in sorted(Counter(states.values()).items())))
     for profile in PROFILES:
         gap = missing(states, profile)
         print(profile, "missing " + ", ".join(gap) if gap else "listed as covered")
+    if args.release and status != "CHECKED":
+        print("Release check needs a CHECKED handoff.", file=sys.stderr)
+        return 1
     return int(bool(args.require and missing(states, args.require)))
 
 

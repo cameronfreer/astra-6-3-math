@@ -2,9 +2,13 @@
 
 [**Read the paper**](manuscript/Z2.pdf) · [Standalone TeX](manuscript/Z2.tex) · [Verification record](verification/RELEASE.md)
 
-[**Ordinal Analysis Protocol**](ordinal-analysis-protocol/README.md) · [First pass for another theory](ordinal-analysis-protocol/FIRST-PASS.md) · [Worked Z₂ audit](verification/ORDINAL-ANALYSIS.md)
+[**Ordinal Analysis Protocol 1.1**](ordinal-analysis-protocol/README.md) · [First pass for another theory](ordinal-analysis-protocol/FIRST-PASS.md) · [Worked Z₂ audit](verification/ORDINAL-ANALYSIS.md)
+
+[**Cumulative research handoff**](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/RESEARCH.md) · [Recovered notes and revisions](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/r2/README.md) · [Recovery script](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/r2/replay.py)
 
 **v1.1.0 · 16 December 2026 · Research manuscript for review**
+
+The [16 December Protocol A amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md#publish-the-cumulative-research-handoff) is covered by research supplement `z2-research-handoff-2026-12-16-r2` for manuscript versions 1.0.0 and 1.1.0. It preserves the original tags. The [research handoff procedure](ordinal-analysis-protocol/HANDOFF.md) and the updated checker are portable parts of protocol 1.1.
 
 How much of a combinatorial well-order does a single proof require? The starting objects are finite triangles of natural numbers. A move deletes the last vertex or replaces a final portion by consecutive copies of a block. A minimum rule sets the entries between copies. The choices, legal histories and comparison can all be specified before a language of arithmetic is chosen.
 
@@ -59,7 +63,7 @@ Copy [the protocol directory](ordinal-analysis-protocol) to a separate location 
 Use these commands from this directory. The first two require only Python. The last also requires pdfLaTeX and Poppler.
 
 ```sh
-python -B ordinal-analysis-protocol/audit.py check verification/ORDINAL-ANALYSIS.md --require full
+python -B ordinal-analysis-protocol/audit.py check verification/ORDINAL-ANALYSIS.md --require full --release
 python -B verification/check.py --negative --examples
 python -B verification/check.py --negative --examples --rebuild
 ```

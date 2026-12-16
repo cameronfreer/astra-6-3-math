@@ -1,0 +1,359 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=.87in,bottom=.83in,left=.81in,right=.81in,headheight=23pt,headsep=18pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,urlcolor=tealink,linkcolor=tealink,pdftitle={What does an ordinal analysis establish? A referee's guide}]{hyperref}
+\definecolor{ink}{HTML}{182F41}
+\definecolor{tealink}{HTML}{075D59}
+\definecolor{steel}{HTML}{365A76}
+\definecolor{oak}{HTML}{874419}
+\definecolor{hint}{HTML}{4A6171}
+\definecolor{linecol}{HTML}{AEC2C6}
+\definecolor{sea}{HTML}{E5F4EF}
+\definecolor{fog}{HTML}{EDF2F7}
+\definecolor{sand}{HTML}{FCF0E3}
+\color{ink}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength\emergencystretch{1em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{tealink}\bfseries PROOF THEORY\quad\textcolor{linecol}{/}\quad REFEREE'S GUIDE}
+\fancyhead[R]{\sffamily\small\color{hint}\running}
+\fancyfoot[L]{\sffamily\small\color{hint}Ordinal analysis\enspace\textperiodcentered\enspace A proposed review standard}
+\fancyfoot[R]{\sffamily\small\bfseries\color{tealink}\thepage\enspace\textcolor{linecol}{/}\enspace5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linecol}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linecol}\leaders\hrule height .55pt\hfill}}
+\newcommand{\running}{Claims and dependencies}
+\newcommand{\tit}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont#1\par}}
+\newcommand{\hd}[1]{\par\addvspace{9pt}{\sffamily\large\bfseries\color{tealink}#1\par}\nobreak}
+\newcommand{\test}[1]{\textsf{\textbf{\color{oak}#1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{steel}#1}}}
+\newcommand{\A}{\mathsf{ACA}_0}
+\newcommand{\B}{\mathsf{PRA}}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\tp}{\operatorname{otp}}
+\newcommand{\KB}{\operatorname{KB}}
+\newcommand{\ord}{|T|_{\Pi^1_1}}
+\newcommand{\seg}{O{\upharpoonright}c}
+\newcommand{\prf}{\operatorname{Prf}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\tree}{U_e}
+\newcommand{\bl}{\leavevmode\leaders\hrule height .45pt\hfill\kern0pt}
+\begin{document}
+\tit{What does an ordinal analysis establish?}
+Choose the conclusion first. The blue route computes an ordinal. The green route
+extracts a reduction. The amber questions ask what explains the ordinal's structure.
+The first fork sets two tasks. Below it, arrows carry results into arguments, with the hypotheses on page 2.
+
+\begin{center}
+\vspace{-6pt}
+\makebox[\linewidth][c]{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+ box/.style={rectangle,rounded corners=2.5pt,align=left,inner sep=0pt,outer sep=0pt,
+ anchor=north west,font=\small},
+ arrow/.style={-{Latex[length=2mm,width=1.4mm]},line width=.8pt,draw=hint},
+ bar/.style={line width=.8pt,draw=hint}]
+\newcommand{\panel}[8]{\node[box,fill=#5] (#1) at (#2,#3)
+ {\begin{minipage}[c][#4cm][c]{#6cm}
+ \leftskip=8pt\rightskip=8pt\raggedright
+ \setlength{\leftskip}{8pt}\setlength{\rightskip}{8pt plus 1fil}
+ \textsf{\bfseries #7}\par\vspace{2pt}#8
+ \end{minipage}};}
+\panel{setup}{0}{0}{1.51}{ink}{17.35}{\color{white}0\quad Specify the claim}
+ {\color{white}Which theory $T$, proof system and interpretation? What weak base checks the reduction? Which metatheory proves well-foundedness? Which conclusions are covered?}
+\panel{order}{0}{-1.95}{1.60}{fog}{17.35}{\color{steel}O\quad A notation with a verified order}
+ {Can we recognize terms and compare them effectively? Is linearity proved?
+ Where is well-foundedness established, and on what assumptions? Write $\alpha=\tp(O)$.}
+\draw[arrow] (setup.south)--(order.north);
+\panel{lower}{0}{-4.08}{2.12}{fog}{8.46}{\color{steel}L\quad Lower bound \(\alpha\le\ord\)}
+ {Does $T$ verify cofinally large examples?
+ For a stronger result, use the actual cuts of $O$ that the reduction needs.}
+\panel{reduct}{8.89}{-4.08}{2.12}{sea}{8.46}{\color{tealink}R\quad Uniform tree reduction}
+ {Does each proof of pathlessness fix a bound?
+ Does a weak base verify labels and strict descent for \emph{every} legal next move?}
+\draw[bar] (order.south)--++(0,-.24) coordinate (fork);
+\draw[arrow] (fork)-|(lower.north);
+\draw[arrow] (fork)-|(reduct.north);
+\panel{upper}{0}{-6.85}{1.94}{fog}{8.46}{\color{steel}U\quad Upper bound \(\ord\le\alpha\)}
+ {Can every $T$-provable well-order be bounded by $\alpha$? Apply R to its descending sequences, or give a direct bound.}
+\panel{con}{8.89}{-6.85}{1.94}{sea}{8.46}{\color{tealink}G\quad Gentzen consistency argument}
+ {Does a contradiction proof force an infinite descent? Check the infinite unary path, or give a direct progress argument.}
+\draw[arrow] (reduct.south)--(con.north);
+\draw[arrow] (9.27,-6.2) -- (9.27,-6.50) -- (8.08,-6.50) -- (8.08,-6.85);
+\panel{exact}{0}{-9.40}{1.76}{fog}{8.46}{\color{steel}L + U\quad Exact ordinary ordinal}
+ {Both inequalities give $\alpha=\ord$.
+ This is a statement about order types.}
+\panel{cons}{8.89}{-9.40}{1.76}{sea}{8.46}{\color{tealink}R + actual cuts\quad Conservation}
+ {With the translations on page 2, the cut theory and $T$ prove the same $\Pi^1_1$ sentences.}
+\draw[arrow] (upper.south) --(exact.north);
+\draw[arrow] (lower.west) --++(-.15,0) |- (exact.west);
+\draw[arrow] (reduct.east) --++(.15,0) |- (cons.east);
+\panel{stand}{0}{-11.61}{2.16}{sand}{17.35}{\color{oak}S\quad A separate test of explanatory content}
+ {Can the rules be stated without $T$'s proofs, formulas or truth predicate? Which operation in
+ the notation corresponds to admitting a stronger inference? Can one prove a strict change in
+ rank, termination strength or growth when it is added?}
+\end{tikzpicture}}
+\vspace{-6pt}
+\end{center}
+
+\key{Suggested threshold for a strong public claim.}
+For a \emph{combinatorial Gentzen-style analysis of the ordinary ordinal of $T$},
+ask for O, L, U, R, G and a substantive answer to S. An equivalent local
+reduction can replace R if it yields the advertised bounds and progress.
+This is one sufficient standard.\par
+
+\test{Where to stop.} If only O, L and U are established, report the exact ordinal. With G alone, report a relative consistency proof. A classification of provably total functions, a normalization theorem and a higher-type analysis each require further evidence.
+
+\smallskip
+{\sffamily\small\color{hint}2\enspace Proof obligations\qquad 3\enspace Counterexamples\qquad
+ 4\enspace Stronger conclusions\qquad 5\enspace Review sheet}
+
+\newpage
+\renewcommand{\running}{Proof obligations}
+\tit{What the arrows require}
+\key{Conventions.} Use a recursively axiomatized theory $T$ with a fixed interpretation
+of $\A$ (arithmetical comprehension). Write $T\vdash\varphi$ for provability
+under this interpretation. Fix a primitive recursive proof checker, attaching certificates
+for enumerated axioms when necessary. In the external metatheory assume
+$\Pi^1_1$-soundness or derive it for the conclusions at issue. State any stronger
+assumption separately. The ordinary invariant here is
+\[
+ \ord=\sup\{\,\tp(D): D\text{ a primitive recursive linear order and }
+                              T\vdash\WO(D)\,\}.
+\]
+$\WO$ includes linearity and absence of infinite descent. Subsets of $\mathbb N$ may
+be domains. A change of presentation demands a comparison theorem. In particular,
+if machine indices are used, specify how totality is certified.
+
+\hd{1\quad What would a verifier check?}
+Use rooted trees $U_e$ of finite sequences. Fix a \emph{uniform} primitive recursive test
+for membership, for example by including finite computation records in nodes. Require
+verified conversions from all needed tree tests, including descending-sequence trees.
+Let $\WF(U_e)$ say that no infinite path exists. A strong version of R gives
+primitive recursive functions $s,L$ with the following numerical theorem in
+$\B$ (primitive recursive arithmetic). Whenever
+$\prf_T(\pi,\ulcorner\WF(U_e)\urcorner)$ and $c=s(\pi,e)$,
+\[
+ \begin{split}
+ &c\in O,\qquad \bigl(u\in U_e\ \Longrightarrow\ L(\pi,e,u)\in\seg\bigr),\\[-2pt]
+ &u^\frown i\in U_e\ \Longrightarrow\
+                L(\pi,e,u^\frown i)<_O L(\pi,e,u).
+ \end{split}
+\]
+Here $\seg=\{a\in O:a<_O c\}$. The conclusion code is a function of $e$.
+The proof of the invariant must start with the numerical proof and node.
+An oracle supplying a valid run, a correct model or a future branch changes R.
+
+\hd{2\quad Why does this bound the ordinal and prove consistency?}
+\key{R gives U.} The tree of finite descending sequences in $D$ has root rank
+$\tp(D)$. A node ending at $d$ has rank $\tp(D{\upharpoonright}d)$, by induction
+on $d$. If computation records are used, each legal extension must lift over the
+records already chosen. Induction bounds each node rank by the position of its
+label. Thus $\tp(D)<\alpha$. For L it suffices to prove $\WO(\seg)$ in $T$
+for cuts whose types have supremum $\alpha$. Check the supremum explicitly.
+
+\key{R gives G.} In the weak base, transform a contradiction proof by explosion into
+a proof of $\WF(\{0^n:n\in\NN\})$. The labels of $0^n$ descend for all $n$.
+Hence $\A+\WO(O)\vdash\Con(T)$. A finer claim over $\B$ should specify the
+induction or no-descent principle used for this sequence.
+
+\test{Check for circularity.} One may prove the conditional consistency implication
+without assuming $T$ sound. If the only argument for $\WO(O)$ already assumes
+soundness of $T$, disclose this dependency before claiming an independent proof.
+
+\hd{3\quad What turns a bound into conservation?}
+Assume $\A$ proves the required normal forms for closed $\Pi^1_1$ sentences
+and verifies the tree and labeling conversions. Each $T$-proof now uses one
+specific cut. A path would give a descent in it. If $T$ proves \emph{each} selected
+cut axiom, then $\A+\{\WO(\seg):c\text{ selected}\}$ and $T$ agree on
+those sentences. This argument requires neither their universal closure in $T$
+nor an external well-foundedness assumption for the syntactic comparison.
+
+\newpage
+\renewcommand{\running}{Two counterexamples}
+\tit{Two ways to pass the wrong test}
+
+\hd{A\quad An exact order made from proofs}
+Assume $T$ is $\Pi^1_1$-sound. Use the uniform tree family of page 2, with
+the stated coverage and a fixed index for the unary tree. At position $i$ decode
+a pair $(\pi,e)$. Put
+\[
+  E_T=\sum_{i<\omega} B_i,\qquad
+  B_i=
+  \begin{cases}
+   \KB(U_e)+1 & \text{if }\prf_T(\pi,\ulcorner\WF(U_e)\urcorner),\\
+   1 &\text{otherwise}.
+  \end{cases}
+\]
+In the Kleene--Brouwer order, extensions precede prefixes and the first differing
+digits are compared in the natural order. Membership and comparison are
+primitive recursive. The added point is the top of its block.
+
+\key{Both bounds hold.} Every accepted tree is pathless. Over $\A$ pathlessness
+gives well-ordering of the Kleene--Brouwer order. Indeed, along a hypothetical
+infinite descent the first digit eventually stabilizes, then the next, and so on,
+apart from a possible visit to the current prefix. Arithmetical comprehension
+collects the stabilized prefixes into a path. Each \emph{fixed} finite sum of
+blocks is therefore provably well-ordered in $T$, by finitely many numerical
+checks and the proofs in those blocks. Its type is at most $\ord$. Taking the
+supremum gives $\tp(E_T)\le\ord$. Conversely every $T$-provable well-order
+yields a descending-sequence tree in a block. Its root rank gives the other
+inequality by page 2.
+
+\key{Even R holds.} From $(\pi,e)$ select the added top and label $u$ by
+$(i,u)$ in that block. Extension decreases the label by definition. All these
+facts about finite codes are primitive recursive and verifiable in $\B$ with
+the given coding. The cut axioms are available too. Well-foundedness of the
+whole sum amounts to the assertion that every accepted tree is pathless.
+
+\test{Discriminating question.} If all references to the proof checker were
+erased, what independent operation would remain to account for the strength of
+$T$? Replacing the checker by tiles that simulate its execution leaves this
+question unanswered. The issue is the construction's dependence on provability,
+even when the comparison algorithm is elementary.
+
+\hd{B\quad A copy of \(\omega\) whose well-ordering is unprovable}
+Let $T$ be consistent and satisfy the hypotheses of the second incompleteness
+theorem. For $m<n$, keep $m\prec n$ if there is no proof of contradiction
+of code at most $m$. Otherwise put $n\prec m$. This primitive recursive
+linear order is the usual order up to the first such proof, followed, if a proof
+exists, by a reverse tail. Externally it is exactly $\omega$.
+
+In $T$, any contradiction proof of code $p$ would give the descent
+$p,p+1,p+2,\ldots$ in $\prec$. Consequently
+\[T\vdash\WO({\prec})\to\Con(T),\qquad T\nvdash\WO({\prec}).\]
+ An external type comparison alone cannot supply
+the cut axiom used on page 2.
+
+\test{Discriminating question.} Is the comparison needed inside the base or
+inside $T$ actually proved there for these presentations?
+
+\newpage
+\renewcommand{\running}{Stronger conclusions}
+\tit{Which stronger result is on offer?}
+
+\hd{Structural explanation\quad\textnormal{What makes the notation grow?}}
+\key{Presentation.} Give the grammar, comparison, constructors and elementary
+transformations first. If the formulas of $T$ receive different code numbers,
+do the same terms and levels survive? A finite support of formulas can cure
+sensitivity to numbering while retaining a dependence on syntax. Say precisely
+which dependence remains.
+
+\key{Mechanism.} Choose independently motivated fragments $T_n$ and structural
+levels $O_h$. Predict which operation realizes a logical increase. Prove how a
+single use changes a bound, how repetition behaves and why a weaker level
+cannot suffice. A theorem such as
+\[
+ |T_n|_{\Pi^1_1}=\tp(O_{h(n)})<\tp(O_{h(n)+1})
+\]
+is especially persuasive when both hierarchies and their interaction are given
+independently of a proof enumeration. Another route is an intrinsic comparison
+with a known structural system that respects the proposed operations. Requiring
+a particular symbolism would prejudge the answer.
+
+\test{Example for $Z_2$.} In a matrix proposal, ask how a new row permits copying
+that lower rows cannot sustain. Can one bound proofs at a fixed comprehension
+level, then prove termination cofinally at that same height? Separately, which
+\emph{individual} starting matrices are provably terminating in that fragment?
+Equality of the two suprema alone answers only the first kind of question.
+
+\hd{Computation\quad\textnormal{Exactly which functions?}}
+Define a class $\mathcal F(O)$ of programs or functions without mentioning $T$.
+For a two-sided \emph{extensional} theorem require
+\[
+ f\in\mathcal F(O)\quad\Longleftrightarrow\quad
+ \exists e\,\bigl(\varphi_e=f\ \land\ T\vdash\operatorname{Tot}(\bar e)\bigr).
+\]
+Specify the machine, input conventions and external soundness assumptions.
+For extraction, turn an arbitrary totality proof into a bound on live
+computations, and show that the class can recover the output from that bound.
+For realization, prove in $T$ that each fixed construction has a total index.
+An externally faster bound alone proves neither direction. A theorem about a
+\emph{prescribed} $e$ needs an internal argument for the actual machine.
+
+\hd{Normalization and higher types\quad\textnormal{What is controlled?}}
+\key{Proof normalization.} Are reductions on derivations defined, with
+eigenvariable and substitution conditions? Does every reducible state have
+a selected successor? Which cuts disappear in a terminal state? Termination
+of one strategy and termination of every strategy are different assertions.
+A labeled tree of challenges alone does not exhibit cut elimination.
+
+\key{Higher-type strength.} Fix an explicit class beyond $\Pi^1_1$, its
+parameters and its comparison notion. For a dilator claim, what is the
+operation on orders and embeddings? Does it have the required structural
+properties, and which provable functors factor through it? A claim about a
+ptyx needs its own input and output categories and comparison theorem.
+A single recursive ordinal does not specify either operation.
+
+\key{Verification.} For each result mark the exact assumptions, external
+theorems, checked declarations and paper arguments. A theorem in a strong
+metatheory about a typed object need not certify a uniform numerical theorem
+in $\B$.
+
+\newpage
+\renewcommand{\running}{Review sheet}
+\tit{A decision sheet for \(Z_3\), ZF or a new theory}
+
+\key{Claim under review}\quad\bl\par
+\key{Theory and calculus}\quad\bl\par
+\key{Conclusion class and interpretation}\quad\bl\par
+\key{Finite base, set base and external assumptions}\quad\bl
+
+\hd{Try the hardest inference first}
+\key{Third-order arithmetic.} Which objects range over numbers, sets of
+numbers and collections of sets? Which comprehension, induction, extensionality
+and choice principles are present? Trace one impredicative collection witness
+through a cut, duplicate it, then query the second copy on a fresh set
+depending on the first answer. Check equality transport and parameter
+dependence. If all conclusions are about recursive well-orders, record that scope.
+
+\key{ZF.} Specify the interpretation of arithmetic and reals, including the
+well-ordering formula. Try a Replacement instance whose totality and uniqueness
+proof uses Replacement again. Transport the output by equality and use it twice
+under different parameters. What handles arbitrary unbounded formulas,
+Foundation and Infinity? Follow the chosen strategy through the new cuts to a
+strict decrease. Check progress at an empty sequent, and account for any use
+of Choice or an externally supplied rank. For a semantic proof demand the
+corresponding closure argument instead of a cut trace.
+
+\hd{Write down the evidence}
+Record the theorem or page and its assumptions. Use \emph{open} for a missing argument,
+\emph{conditional} for an undischarged premise and \emph{outside scope} for an unclaimed result.
+
+\vspace{1pt}
+{\renewcommand{\arraystretch}{1.77}\setlength\tabcolsep{0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.44\linewidth}p{.32\linewidth}p{.19\linewidth}}
+\toprule
+\key{Obligation}&\key{Location and base}&\key{Status}\\
+\midrule
+O\quad Rules and well-foundedness&&\\\hline
+L\quad Cofinal lower bound and actual cuts&&\\\hline
+U\quad Bound for arbitrary proofs&&\\\hline
+R\quad Uniform reduction and hard case&&\\\hline
+G\quad Consistency and progress&&\\\hline
+S\quad Independent structural theorem&&\\\hline
+Additional advertised conclusion&&\\
+\bottomrule
+\end{tabular*}}
+
+\smallskip
+\test{Strongest defensible sentence}\quad\bl\par
+\test{First missing implication}\quad\bl
+
+\medskip
+{\small\color{hint}\key{Background.}
+For the ordinary invariant and normal forms see
+J.~Walsh, \href{https://arxiv.org/pdf/2209.09765}{\emph{Characterizations of ordinal analysis}},
+especially Theorems 1.12 and 3.1.
+For the broader program see M.~Rathjen,
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2006.2/ICM2006.2.ocr.pdf\#page=55}{\emph{The art of ordinal analysis}}.
+For higher-type comparisons see J.~P.~Aguilera and F.~Pakhomov,
+\href{https://arxiv.org/abs/2109.11652}{\emph{The $\Pi^1_2$ consequences of a theory}}.
+The threshold on page 1 is a proposed convention for evaluating a specific claim.\par}
+\end{document}

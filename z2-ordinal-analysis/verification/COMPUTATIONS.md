@@ -170,13 +170,28 @@ The [equation checker](identity.py) uses the fragment of the calculus of D.2 nee
 
 ## E09 · Protocol and release verification
 
+### Handoff supplement · 16 December 2026
+
+The tagged [E09 record](https://github.com/elliotglazer/astra-6-3-math/blob/79b939bcee618a1ecf38f9e77940d020ae1b3bb2/z2-ordinal-analysis/verification/COMPUTATIONS.md) used [the 1.0 checker](https://github.com/elliotglazer/astra-6-3-math/blob/79b939bcee618a1ecf38f9e77940d020ae1b3bb2/z2-ordinal-analysis/ordinal-analysis-protocol/audit.py). The supplemental [1.1 checker](../ordinal-analysis-protocol/audit.py) adds four handoff fields. Its self-test includes ten damaged records, fourteen command-line checks and the same 396 changes of test status and profile. A reported pending or missing handoff still permits an assessment of the mathematical profile. With `--release` either status gives exit 1. The software checks the two link fields syntactically. Inspect the [guide](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/RESEARCH.md), [notes](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/r2/README.md) and [example results](https://github.com/elliotglazer/astra-6-3-math/blob/z2-research-handoff-2026-12-16-r2/research/z2-ordinal-analysis/r2/examples/README.md) separately.
+
+From the repository root at `z2-research-handoff-2026-12-16-r2` the following commands check the two inventories, the history and the supplemental record. The historical material has a separate manifest. The first command requires the original Git tags.
+
+```sh
+python3 -B research/verify.py --tags
+python3 -B research/z2-ordinal-analysis/r2/replay.py
+python3 -B z2-ordinal-analysis/verification/check.py --negative --examples
+python3 -B z2-ordinal-analysis/ordinal-analysis-protocol/audit.py check z2-ordinal-analysis/verification/ORDINAL-ANALYSIS.md --require full --release
+```
+
+### Original release checks
+
 ```sh
 python -B ordinal-analysis-protocol/audit.py selftest
 python -B ordinal-analysis-protocol/audit.py check verification/ORDINAL-ANALYSIS.md --require full
 python -B verification/check.py --negative --examples --rebuild
 ```
 
-The [portable checker](../ordinal-analysis-protocol/audit.py) checks fields and profile membership. Its synthetic tests reject the blank form and five corruptions. They change each of the 22 statuses in turn to each nonpassing status, checking all six profiles. The command-line tests also exercise initialization, rejection of an unfilled form and refusal to overwrite. With just OA10 open a record can support the Gentzen wording but cannot support the evidence or full wording. The [completed run](ORDINAL-ANALYSIS.md) has 22 author passes at their specified scopes. No statement is verified by counting these passes.
+The [original portable checker](https://github.com/elliotglazer/astra-6-3-math/blob/79b939bcee618a1ecf38f9e77940d020ae1b3bb2/z2-ordinal-analysis/ordinal-analysis-protocol/audit.py) checked fields and profile membership. Its synthetic tests rejected the blank form and five corruptions. They changed each of the 22 statuses in turn to each nonpassing status, checking all six profiles. The command-line tests also exercised initialization, rejection of an unfilled form and refusal to overwrite. With just OA10 open a record can support the Gentzen wording but cannot support the evidence or full wording. The [original run](https://github.com/elliotglazer/astra-6-3-math/blob/79b939bcee618a1ecf38f9e77940d020ae1b3bb2/z2-ordinal-analysis/verification/ORDINAL-ANALYSIS.md) has 22 author passes at their specified scopes. No statement is verified by counting these passes.
 
 This version repeats E02–E04 against the archived reports and includes the new build in E07. The file checker now includes the isolated graph report and the twelve dependency summaries. Two additional deliberate failures substitute a wrong isolated input and remove the closing report line. It checks local links, entry numbering, manuscript file hashes and the six profiles required by the reported statuses. The eleven rejection tests are separate from E08 and the protocol self-test.
 

@@ -1,0 +1,58 @@
+# Quantifier-free transfinite induction in an ordinal analysis of Z₂
+
+Local research supplement, 15 December 2026. This AI-generated note and its checks are separate from [the manuscript at v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/775506a0bfb42aa4d9f7fe3c3fe1c4beba93c7f5/z2-ordinal-analysis). No public release of the supplement or independent review is implied.
+
+Read the PDF or its standalone TeX source first. The reduction criterion comes from [Rathjen and Sieg, Definitions 1.3 and 3.4](https://plato.stanford.edu/entries/proof-theory/). The paper credits [A. P. Goucher](https://github.com/apgoucher/z2_eq_bm4/tree/fd800eccc0d345f9d23dddbe86781d92c0de86b0) for the BM4 ordinal equality. The calibration of individual comprehension fragments by [hzy](https://github.com/hzyhhzy/proof-theoretic-ordinal-results/tree/837d7d02f96a1955b1a72ae97658fa267fb45a3b/bms-bounds) is independent of this argument.
+
+## Scope of the check
+
+The new observation is a bounded test for a live occurrence on a greedy run. At time j, a copying step produces at least j + 1 columns. Thus even when deletions obscure the time of the current occurrence, a continuing run soon reaches another occurrence visible by bounded search. The predicate uses the matrix and two numerical parameters. There are no formulas or proofs in the test.
+
+The two Lean files verify the matrix equivalences in Lemma 2 externally. The definitions in the archive have no additional standing hypotheses. The files use the actual ordered arrays and expansion function of the pinned Pivot development. They do not formalize PRA syntax, the history case, Theorem 1, or the proof that a claim is provable in PRA. In particular, the mathematical induction principle in Lean is a proposition about the standard natural numbers. It does not by itself establish any conservation theorem.
+
+| Lemma 2 | Lean realization |
+| --- | --- |
+| Canonical sequence at h, input x and time j | `Matrix.play (seed h) (linear x j)` |
+| Occurrence test on M | `marked h x M` checks times 0 through M.length inclusive and excludes the empty matrix |
+| Predicate P | The Boolean test equals false |
+| Endpoint of the fixed cut | `seed (h+1)` |
+| Strict predecessor | `Matrix.Earlier` requires generated terms and strict padded lexicographic comparison |
+| A whole domain | `Matrix.Generated` with h as a parameter, h = 0 marks nothing |
+| Finite width estimate | `FiniteCopy.CopyInduction.visible_within` |
+| Fixed and unrestricted equivalences | `FiniteCopy.CopyInduction.fixed_cut` and `FiniteCopy.CopyInduction.whole_order` |
+
+All added binders of the two equivalences are accounted for below. Parameters internal to the displayed formulas are included. This is an author check. It carries no independent statement-audit certification.
+
+| Statement | Binder or hypothesis | Class | Reason |
+| --- | --- | --- | --- |
+| Fixed | h | TYPING | Externally fixed natural height, quantified in Lean |
+| Fixed | 1 ≤ h | SOURCE | Lemma 2 uses positive heights |
+| Fixed | x, t | SOURCE | Universal input and existential empty time |
+| Fixed | M, N, domain predicates, comparison and progressiveness | SOURCE | Expanded induction of §1 over the strict segment |
+| Whole | h, positivity on the left | SOURCE | Universal assertion restricted to positive heights |
+| Whole | h on the right, x, t | SOURCE | Variable parameters and the existential time, including vacuous h = 0 on the right |
+| Whole | M, N, domain predicates, comparison and progressiveness | SOURCE | Expanded induction of §1 on the generated domain |
+
+Neither equivalence assumes well-foundedness, termination, reflection or proof reduction. The release also permits a height-zero seed in its existential definition of generated matrices. This seed consists of two empty columns and is generated from the height-one seed at digit one. The proof uses membership on the given plays. Decidability and the primitive recursive field test are the mathematical results in §2 of the manuscript.
+
+`CheckInduction.lean` expands both statements in independent type ascriptions and checks the characterization of the executable Boolean test. It traverses the checked Lean types and proof terms. It requires the width lemma, the splice length calculation, strict transitivity and the reference expansion. It rejects dependencies on the prior greedy totality theorem, matrix well-foundedness, the graph well-foundedness and section theorems, and two related accessibility results. The scan is specific to these declarations. The complete recorded project dependency lists are in `dependencies.txt`.
+
+## Reproduction
+
+Use Python 3.10 or later, the Lean 4.33.0 **release** binary, and a checkout of the pinned repository. A direct Lean binary is preferable to a toolchain selector. The replay reads only the Pivot sources it needs and their manifest. The designated build directory must be new or empty.
+
+```text
+python replay_induction.py PATH_TO_REPO/z2-ordinal-analysis NEW_BUILD_DIR --lean PATH_TO_LEAN_BINARY
+```
+
+The script checks the pinned manifest digest, source digests and Lean version, then compiles 56 imported modules and both local files. The checking file also writes the project dependencies into its log. The clean run is recorded in `replay.txt`. To rebuild the PDF, run pdfLaTeX three times on the TeX file with ordinary cross-reference processing.
+
+## Manuscript dependencies for readers
+
+* The two inequalities for the ordinary ordinal and the external well-foundedness argument are in §§2–4 and §§5–9 of the manuscript.
+* The argument for arbitrary proper cuts can use the finite proof labels of Theorem 1.4 and the separation construction of Lemma 4.3. No analysis of the clock growth rate is needed for that route.
+* Reduction to one fixed copying predicate per height uses the uniform numerical bound of Theorem 10.2.
+* Individual fixed-height proofs in Theorem 3.1 suffice for reverse inclusion of consequences. The uniform proof-code assertion in the supplement relies on the printer of Theorem 11.2 as well as the syntactic constructions in §§4–5 of the supplement.
+* In the other direction the single unrestricted instance belongs to the reflection argument. Substituting this for the externally indexed proper cuts would change the statement.
+
+The main theorem is a paper argument conditional on the specified results in the manuscript. The formalization concerns the new matrix lemma. A reader checking the main claim should test the source calculus against ordinary full second-order arithmetic, read the local preservation and parameter substitution arguments in §§5–8, and check that the endpoint formulas in §§3 and 11 can be printed without a truth predicate or a uniform internal well-ordering principle.
