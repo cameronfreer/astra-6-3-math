@@ -1,0 +1,308 @@
+"""Arithmetic checks and small examples for 'Unit steps and short arcs on rotated planar grids'.
+
+Run with Python 3.10 or later. No third-party libraries are required.
+The checks do not certify the remaining colouring inequality or construct W.
+"""
+from fractions import Fraction as F
+from itertools import combinations, product
+
+
+def avg(values):
+    values = list(values)
+    return sum(values, F(0)) / len(values)
+
+
+def parameters(e, a):
+    s, b = 3*e + 64, 12*a + 42
+    m, B = s + b, 1 << b
+    n, w = 1 << (11 + 4*a), 1 << (12 + 4*a)  # w = 1/omega
+    M = 1 << (30 + 8*a)
+    J = (1 << 40) * B**4 * m**2 * w**2
+    assert 2*J == (1 << (233 + 56*a))*m**2
+    gamma_inv = 16*w*w
+    assert M == 4*gamma_inv and 2*n*4*gamma_inv == B
+    delta = F(1, 1 << a)
+    # The two real Gram sums and their diagonal terms.
+    first = n*n*delta**2/8 - F(n, 2)
+    assert first >= n*n*delta**2/16
+    assert first**2/(8*n) - F(n*n, 2) >= F(n**3, w)
+    # All quantities with "bits" in the name are logarithmic upper bounds.
+    p_bits = 450*m + 13*m*M + 400*1004*m*m
+    assert p_bits <= (1 << 20)*m*m*B
+    Q_bits = 200*m + (1 << 24)*B**3*m*m + 2*p_bits + 40*m*M**3 + 35*B**3*m*m
+    assert Q_bits <= (1 << 25)*B**3*m*m
+    G_bits = 13 + 13*m*M + 2*n*Q_bits + 12 + 4*a
+    assert G_bits <= (1 << 26)*B**4*m*m
+    assert 32*w*w*(2*G_bits + 2*(11+4*a) + 2) < J-1
+    assert 100*m + 2*n*J + p_bits + n*J*Q_bits < J**3
+    assert 2*m < J and 2*(2*(J**3 + 2)).bit_length() < J
+    # Check the angular, phase and rounding margins without generating any shifts.
+    assert (4*n*J).bit_length() + m < 90*m  # even with 2^m blocks
+    assert 4 + 30 + 8*a + s + 1 + a + 7 < 6*m
+    hc_log = 4 + 2*(11+4*a) + 300*m
+    assert 7 + hc_log + a + 7 < 400*m
+    assert 4 + hc_log + a + 7 < 450*m
+    assert 2*(3 + s + 1 + a + 5) < hc_log
+    return 2*J
+
+
+def margins():
+    # Normalize M_0 and errors by epsilon. The lower bound on the ratio
+    # is smallest when M_0/epsilon is at its minimum.
+    base = F(31, 32)
+    projection, strip = F(1, 2**15), F(1, 2**13)
+    Z = base/25 - projection
+    L2 = base/5 + projection + strip
+    rho = F(3, 16)
+    assert F(99, 100)*Z > F(1, 27)
+    assert Z > rho*L2
+    assert Z - F(3, 20)*L2 > F(7, 800)
+    assert F(9, 64) < F(3, 20)
+    tau = F(3, 32)
+    assert Z - 2*tau*L2 == F(31, 12800) - F(19, 16)*projection - tau*2*strip
+    assert F(99, 100)*(Z - 2*tau*L2) - F(1, 2**23) > F(1, 512)
+    assert F(9, 2**22)/tau**2 == F(1, 4096)
+    assert (F(17, 6)+F(1, 2**20))**2 < 9 and F(17, 6)**2 > 8
+    assert 27 < 2**5 and F(2**22, 6) > 2**19
+    remainder = rho - F(9, 1024) - F(1, 18)
+    assert remainder > 0 and remainder**2 > F(1, 4*18)
+    assert 27*rho < 8 and rho*rho/2 == F(9, 512)
+    assert F(8, 1 << 22)/(rho*rho/2) == F(1, 9216)
+    for a, digits in [(3, 133), (7, 200), (12, 285), (22, 453)]:
+        top = parameters(259025, a)
+        assert 10**(digits-1) <= top < 10**digits
+        print(f"a={a:2}: 2J has {digits} digits; starts {str(top)[:8]}")
+    for e, a in product([0, 1, 15, 259025], [3, 4, 7, 22, 50]):
+        parameters(e, a)
+
+
+def chebyshev():
+    # Use the exact rotation (3+4i)/5 for a finite test of both differences.
+    rot = [(F(1), F(0))]
+    for _ in range(32):
+        x, y = rot[-1]
+        rot.append(((3*x - 4*y)/5, (4*x + 3*y)/5))
+    for l, r in product(range(1, 17), repeat=2):
+        t = 2*(rot[l+r][0] - rot[abs(l-r)][0])
+        assert t == -4*rot[l][1]*rot[r][1]
+        assert (t*5**(l+r)).denominator == 1
+    # Determinant and barycentric coordinates in the rational list.
+    N = 128
+    for indices in combinations(range(11), 3):
+        z = [(F(N*N-j*j, N*N+j*j), F(2*N*j, N*N+j*j)) for j in indices]
+        (x, y), (r, s), (u, v) = z
+        det = (x-u)*(s-v) - (y-v)*(r-u)
+        full = abs(det)
+        for j in indices:
+            full *= N*N + j*j
+        assert full.denominator == 1 and full > 0
+        for a, b in [(1, 0), (0, 1)]:
+            c = ((s-v)*a - (r-u)*b)/det
+            d = ((x-u)*b - (y-v)*a)/det
+            assert (full*c).denominator == (full*d).denominator == 1
+            assert c*x + d*r - (c+d)*u == a
+            assert c*y + d*s - (c+d)*v == b
+
+
+def parity():
+    # Enumerate all interval families on seven indices.
+    n = 7
+    intervals = [(s, l) for s in range(n) for l in range(1, min(s, n-1-s)+1)]
+    for mask in range(1 << len(intervals)):
+        family = [z for k, z in enumerate(intervals) if mask & (1 << k)]
+        closed = {s for s, _ in family}
+        while True:
+            new = {2*s-h for s, l in family for h in closed if abs(s-h) < l}
+            if new <= closed:
+                break
+            closed.update(new)
+        def key(h):
+            return h % 2, sum(x <= h for x in closed) % 2
+        for s, l in family:
+            assert sum(s-l < h < s+l for h in closed) % 2 == 1
+            if not {s-l, s+l} & closed:
+                assert key(s-l) != key(s+l)
+
+
+def walks():
+    # A finite test of the proof identities. K may be nonsymmetric.
+    # A state is (point, sign); on a minus step the matrix is transposed.
+    n = 5
+    states = list(product(range(n), range(2)))
+    blocks = list(product(range(2), repeat=2))
+    for labels in product(range(2), repeat=n):
+        one = {f: [F(1)]*(2*n) for f in blocks}
+        def step(f, v):
+            out = []
+            for x, sign in states:
+                total = F(0)
+                for z in (1 + f[0], 2 + f[1], -1):
+                    y = x + (1 - 2*sign)*z
+                    if 0 <= y < n and labels[x] == labels[y]:
+                        total += v[2*y + 1-sign]/3
+                out.append(total)
+            return out
+        u, qs = one, [F(1)]
+        for t in range(1, 6):
+            u = {f: step(f, u[f]) for f in blocks}
+            q = avg(y*y for f in blocks for y in u[f])
+            doubled = u
+            for _ in range(t):
+                doubled = {f: step(f, doubled[f]) for f in blocks}
+            assert q == avg(y for f in blocks for y in doubled[f])
+            qs.append(q)
+            if t >= 2:
+                assert qs[t-1]**2 <= qs[t]*qs[t-2]
+            for j in range(2):
+                pair = avg(u[f][x]*u[g][x] for f in blocks for g in blocks
+                           if f[1-j] == g[1-j] for x in range(2*n))
+                cond = avg(avg(u[f][x] for f in blocks if f[1-j] == h)**2
+                           for h in range(2) for x in range(2*n))
+                assert pair == cond and 0 <= pair <= q
+
+
+def weighted_information():
+    # Verify the information estimate without taking logarithms. The matrix
+    # inner products in this example use counting measure. Uniform f, one label.
+    matrices = (
+        ((2, 0, 1), (1, 1, 0), (0, 2, 2)),
+        ((0, 1, 1), (1, 0, 1), (1, 1, 0)),
+        ((1, 1, 0), (2, 1, 0), (0, 0, 2)),
+    )
+    indices = range(3)
+    for seed in range(18):
+        g = [[(1+i+seed*(j+1)) % 4 for j in indices] for i in indices]
+        h = [[(2+j+seed*(i+1)) % 3 for j in indices] for i in indices]
+        ng = sum(v*v for row in g for v in row)
+        nh = sum(v*v for row in h for v in row)
+        mass = {(f, x, y): g[f][x]*matrices[f][x][y]*h[f][y]
+                for f, x, y in product(indices, repeat=3)}
+        z = sum(mass.values())
+        assert z and ng and nh
+        # Entropy in the hypothesis, exponentiated after multiplying by z.
+        def power(endpoint):
+            a = {(f, x): sum(m for k, m in mass.items()
+                             if k[0] == f and k[endpoint] == x)
+                 for f, x in product(indices, repeat=2)}
+            total = [sum(a[f, x] for f in indices) for x in indices]
+            value = F(1)
+            for (f, x), m in a.items():
+                if m:
+                    value *= F(3*m, total[x])**m
+            return value, total
+        px, X = power(1)
+        py, Y = power(2)
+        # Round each square root down. The simultaneous-endpoint test in
+        # Lemma 8 already suffices as a lower bound for the matrix norm.
+        from math import isqrt
+        scale = 10**9
+        test = F(sum(matrices[f][x][y]*isqrt(X[x]*Y[y]*scale**2)
+                     for f, x, y in product(indices, repeat=3)), 3*z*scale)
+        assert test**(2*z)*px*py >= F(z*z, ng*nh)**z
+
+
+
+def concentration():
+    # For the example in Section 9 use only the bit lengths.
+    e, a = 259025, 22
+    s, b = 3*e + 64, 12*a + 42
+    l, n = e + 3, 1 << (11+4*a)
+    assert n == 2**99
+    assert F(99, 500) - F(1, 16) > F(1, 10)
+    # 5^(-l) <= 2^(-2l). Each term of b_* is below 1/(32*d*n^2).
+    assert 2*l > 5 + e + 198
+    assert 2*(l+1).bit_length() + s + 5 + 5 + e + 198 < 450*(s+b)
+    assert F(6, n) < F(1, 1 << 96)
+    # Toy exponent sums. Verify the resampling factor for all choices of
+    # the preferred value and the block, including endpoints.
+    n, d = 4, 4
+    for h in range(d*(n-1)+1):
+        good = [f for f in product(range(n), repeat=d) if sum(f) == h]
+        for j in range(d):
+            assert sum(sum(f) - f[j] + v == h for f in good
+                       for v in range(n)) == len(good)
+
+
+def heights():
+    from math import gcd
+    for n in range(32, 129):
+        j = n - 1 if n % 2 == 0 else n - 2
+        assert (n-1)**(2*(j-1)) > 2**n
+    for num in range(-80, 81):
+        x = F(num, 23)
+        assert 4*x*x*abs(x*x-1) <= max(1, abs(x))**6
+    # Degree two norm polynomial of a corner coordinate (C + D0*sqrt(7))/D.
+    for D0 in (6, 15, 55):
+        D = D0**5
+        R = D * 100000
+        C = R-D0+1
+        constant = C*C - 7*D0*D0
+        assert gcd(D*D, constant) == 1 and 4*constant > R*R
+
+
+def surviving_pair(matrix, permitted, threshold=F(3, 32), reverse=False):
+    """Largest pair of retained endpoint sets for a fixed label."""
+    left, right = set(permitted), set(permitted)
+    while True:
+        choices = [(0, x) for x in left if sum(matrix[x][y] for y in right) < threshold]
+        choices += [(1, y) for y in right if sum(matrix[x][y] for x in left) < threshold]
+        if not choices:
+            return left, right
+        side, z = choices[-1 if reverse else 0]
+        (left, right)[side].remove(z)
+
+
+def overlap(pairs):
+    """Return (H,N) for a uniform list of pairs, counting both sides."""
+    N = avg(len(a) + len(b) for a, b in pairs)
+    H = avg(len(a & c) + len(b & d) for a, b in pairs for c, d in pairs)
+    return H, N
+
+
+def cores():
+    # Validate order independence, the charge to the two inputs and
+    # maximality against exhaustive tests on small substochastic matrices.
+    n = 3
+    tau = F(3, 32)
+    subsets = [set(i for i in range(n) if mask & (1 << i)) for mask in range(1 << n)]
+    g, h = [F(1), F(2, 3), F(1, 5)], [F(1, 3), F(1), F(1, 7)]
+    for seed in range(27):
+        m = [[F(((seed+2*x+3*y)**2+5*x*y+seed*y) % 6, 32)
+              for y in range(n)] for x in range(n)]
+        for allowed in subsets:
+            a, b = surviving_pair(m, allowed)
+            assert (a, b) == surviving_pair(m, allowed, reverse=True)
+            assert all(sum(m[x][y] for y in b) >= tau for x in a)
+            assert all(sum(m[x][y] for x in a) >= tau for y in b)
+            def score(A, B):
+                return sum(g[x]*h[y]*m[x][y] for x in A for y in B)
+            assert score(allowed, allowed) - score(a, b) <= tau*sum(g[x]+h[x] for x in allowed)
+            for X in subsets:
+                for Y in subsets:
+                    if not (X | Y) <= allowed:
+                        continue
+                    if all(sum(m[x][y] for y in Y) >= tau for x in X) and all(
+                            sum(m[x][y] for x in X) >= tau for y in Y):
+                        assert X <= a and Y <= b
+    # Equality survives. A strict inequality in the other direction is removed.
+    assert surviving_pair([[tau]], {0}) == ({0}, {0})
+    assert surviving_pair([[tau-F(1, 2048)]], {0}) == (set(), set())
+    # Nonempty individual sets alone need not have large repeat survival.
+    H, N = overlap([({i}, {i}) for i in range(13)])
+    assert H/N == F(1, 13)
+    H, N = overlap([({0}, {0})]*13)
+    assert H/N == 1
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled.")
+    margins()
+    chebyshev()
+    parity()
+    walks()
+    weighted_information()
+    concentration()
+    heights()
+    cores()
+    print("All checks passed. The averaged norm lower bound remains open.")

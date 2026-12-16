@@ -1,0 +1,98 @@
+# Finite character averages, author-side check
+
+## Scope and conclusion
+
+I found no outstanding mathematical obstruction in §§2–4 of the supplied draft. This check concerns the lemma on the denominator, the exact fit on a rational subgroup, the two successive differences proposition, and the requested **planar** parameter substitutions. The version read ends after the proposition. It does not contain the downstream graph construction. The new higher-dimensional fit is discussed separately below. All files read are local. No release file was edited.
+
+|Source|SHA-256|
+|---|---|
+|work/ams-phases-draft.tex|3e2a6451ffd8626529cb01ce505545b7a18b7a0ee7cce284bb3e7cfa894aafc0|
+|releases/v1.1.0/radicals.tex|d0d4ec195577f942403edd09a8a9c6152f4707c666031f7f35367385d9ef345a|
+|releases/v1.7.0/rank.tex|f02e97fa2ee5237d2f15ac47daf3632ba8fe7d626a6c33b31b7eca4b876f21df|
+|work/ams-phases.py|75988c6f3ff85c538df4a6d90aae986123d1181a162f2bc36eb7cb32d837eb56|
+
+The companion on radicals supplies the bounded-variable tail (§4.1), the mean value inequality (§4.2) and the prime-field polynomial estimate (§4.4). I checked those proofs and their hypotheses at the points of use. Its §4.3 gives the earlier descent template. The rank paper §§3–4 is a comparison for the change of fit. Its admissibility and rank hypotheses are not invoked.
+
+## Denominator, lines 71–131
+
+* In the finite mean value bound the choice $R=r=B$, $t=4B^2$ attains the allowed endpoint and gives $s=tr=4B^3$. Its extra logarithmic cost is at most $2B^{12}e^{-4B}<1$ with the stated upper limit on $L$. Translating the interval preserves each equation by the binomial theorem, including the constant term because the two lists have equal lengths. Padding through degree $B$ is legitimate even if the original polynomial has smaller degree.
+* Every power-sum difference lies strictly inside the grid modulus. The smallest radius times the grid denominator exceeds one, so even a translated box straddling the torus seam has at least the claimed grid mass. The shift loss is at most $1/(2B^3)$ and the box loss at most $2\pi/(100B^3)$. Counting disjoint boxes uses only the weaker lower bound $1/B^3$. Two shifts assigned to the same box differ by at most four radii in each coordinate.
+* The spacing argument allows multiple windings. For $p\le2/\sigma$, $\sigma L/p\ge8$. The two terms $4rL/p$ and $2$ each consume at most one quarter of $\sigma L/p$. This leaves $\tau\le8rp/(\sigma L)\le16r/(\sigma^2L)$. The descent removes at most $B$ higher terms, each with binomial coefficient at most $2^B$. The new multiplier grows by at most $2B/\sigma$, covered by the update of $U$. The update also covers $16\cdot2^{2B}/\sigma^2$ for the new error. The replay checks the size of $U$, the allowable radius at every step using $j\ge1$, and the linear remainder after summation by parts. For a zero geometric denominator the coefficient is already fitted.
+* After simultaneous reduction a unit nonconstant coefficient survives at every prime dividing $q$. On a block of length $q$ the residual derivative is at most $B^2 C/(q L)$, so the exponential variation plus the incomplete block is bounded by $16B^2C/L<B^{-3}$. CRT idempotents multiply the numerator by units locally. The complete modulus is a product of numbers at most one, hence each factor is at least $B^{-3}$. For $p>B^8$, the prime-field bound applies since the reduced degree is positive and below $p$. At higher powers the derivative then has degree at most $B-1$ and is nonzero modulo $p$.
+* For arbitrary $p$ the shift by $p^{a-b}$ has no quadratic remainder modulo $p^a$ when $b=\lfloor a/2\rfloor$. The fraction of roots of the derivative modulo $p^b$ is at least $B^{-3}$, even if the derivative is identically zero modulo $p$. When $b\ge c$ the roots occupy at least $p^c/B^3\ge B$ classes modulo $p^c$. Interpolate the derivative, of degree at most $B-1$, on any such $B$ representatives. The valuations of its coefficients are at least $b-(B-1)c$ since the numerators of the Lagrange polynomials are integral. A coefficient $i a_i$ times a unit has valuation at most $\log_2 B$. Thus $a\le2B(1+4\lceil\log_2 B\rceil)+2\lceil\log_2 B\rceil+1\le16B\lceil\log_2 B\rceil$. The case $b<c$ is immediate. This is sufficient for $q\mid W$ even using only one occurrence of each prime in the factorial.
+
+## Rational line, lines 133–185
+
+The list is chosen once for all pairs and all phases. The single grid variable represents $\omega(1/Q^D)$ for the particular degree under consideration. No consistency between the choices of representatives for distinct degrees is needed. Integer frequencies have modulus at most $4Q^B$. The scalar tail applies to each real or imaginary coordinate, with the same indices used for every test. The grid loss is at most $\beta/4$ in addition to the sum $\beta/2$ of the coordinate errors. The successful search uses exact comparisons at roots of unity, independently of the later real phase.
+
+The important divisibility is $d_0 m\mid L$ for $m=2^Dq$, not just separate divisibility by $d_0$ and $m$. This follows for arbitrary common prime factors because $L$ contains the product $d_0 W 2^B$. Therefore
+\[
+ \theta Q/d_0-\lambda/(d_0Q^{D-1})=zQ/(d_0m)\in\mathbb Z.
+\]
+All sites $2T_l(t_j)y$ for $y\in d_0^{-1}\mathbb Z$ and $l<D$ belong to the indicated subgroup. This uses the last allowed degree $D-1$. No assertion of agreement at degree $D$ is necessary.
+
+In every residue modulo $m$, each point lies in a different interval of the equal partition of mesh $m/Q$, since $m\mid L$. The phases coming from $z I_P(k)/m$ are constant on each residue. Thus the full mean is at most the common integral modulus plus the uniform discretization error, with no assumption on relative phases of different residues. The trigonometric bounds use $a,b\le B/2$ and $\phi\le\pi/(8B)$. In the integration by parts argument $P''$ is nonzero since $D\ge2$, including $a=b=1$. Splitting at its real zeros gives at most $B$ intervals. Positivity of $P'$ makes the endpoint and variation bound valid on each.
+
+An optional simplification dispenses with the splitting. In
+\[
+ P'(\cos\phi)=4\left(a\cos(a\phi)\frac{\sin(b\phi)}{\sin\phi}
+                 + b\cos(b\phi)\frac{\sin(a\phi)}{\sin\phi}\right)
+\]
+write each sine quotient as $\sum_{h=0}^{j-1}\cos((j-1-2h)\phi)$ for $j=a,b$. On the short arc every summand and both cosine factors are nonnegative and increasing as functions of $t=\cos\phi$. One integration by parts suffices. The existing estimate already gives $|\lambda|\le (128/3) B^6\le B^8$.
+
+## Progression, reflections and the two chords, lines 187–328
+
+The conditioning on the other exponents is done afresh for each fixed $j$. The sets of successful choices need not overlap. The inner products are squared moduli, so deleting terms in a rectangle of indices cannot increase the sum. Maximizing over integer progressions gives the subprogression bound even across residue classes. A singleton has duplicate descriptions but only one relevant sum for each position. The constants projection gives $N\ge\alpha^{32}n$ and $S\ge\alpha N$ separately. In particular $N\alpha^4\ge2^{62}$, sufficient for every rounding and diagonal loss.
+
+The reflection orbit requires both parity cosets modulo $2g$. Composing with the reflection at zero generates all translations by multiples of $2g$ modulo $2L_1$ by Bézout. Some strong position is an odd multiple of $g$ since the gcd after division by $g$ is one. The folded orbit therefore contains every required class. Each realization of a prescribed reflection uses a representative of either sign, followed by at most two endpoint reflections. Occupied positions beyond the endpoints fold back by alternately reflecting at the nearer endpoint, reducing distance to the interval until inside. The reverse path is allowed. Deleting loops keeps the path in the given interval of $4l_0+1$ integers. Intermediate powers outside the original progression are essential. The characters are defined there. A single strong point has no other occupied positions in its block. An empty block has none.
+
+For a shorter realization of each reflection, starting from $x\in[0,L_1]$ use $x$ itself when the sign is positive. For the negative sign reflect at $0$ when $x+s\le L_1$ and at $L_1$ otherwise. This gives $-x$ or $2L_1-x$ as needed modulo $2L_1$, at distance at most $L_1$ from the prescribed center $s$. The result of reflecting at $s$ lies in $[-L_1,2L_1]$ and takes at most one endpoint reflection to fold back. The existing larger radius also works.
+
+For the first discard, $w_g=0$ at and beyond $13$. The block estimate uses $128g/N\le2^{-40}$ only through $g=12$, using the whole block afterward. The script checks each supplied decimal ceiling. **The table can be replaced by the following passage.**
+
+> For $g\le12$ put $x=g^{1/32}$. Then
+> \[
+>   g^{-15/16}-w_g\le (x-1)(1+x^{-31}).
+> \]
+> The right side increases for $x\ge1$, since $x^{32}-30x+31\ge2x$ by Bernoulli's inequality. Its value at $x=12^{1/32}<13/12$ is less than $(1+13/144)/12<3/32$.
+
+The near-diagonal discard uses at most $3\cdot48$ equal-parity bin pairs. For one midpoint block, $D'=2048g$ and $D'/N\le1/512$. For each first-index progression the opposite residue is fixed modulo $2g$ and its allowed interval has length at most $17N/1024$. The product bound is $1.002\cdot17.002<17.1$. The normalized cost constant satisfies $128^{32}(17.1)^{31}\le1.58^{32}2048^{30}$. The two discards together cost at most $90781/200000$. Symmetry leaves at least $1/64$ of $S^2$ after choosing the order, and zero endpoints may be removed for free.
+
+For the second difference the involution must use modulus $2g$. Its two fixed classes are exactly the classes in the first occupied-midpoint discard. The two sides plus parity suffice. The midpoint of equal-parity positions in the same block remains in that block. In empty blocks use parity alone. Each $d$ corresponds to an index separation, giving at most $N$ choices regardless of $q$. The projection gives $2^{-21}\alpha^4 N^3$ before diagonals. For distinct positions $q|k-l|/2$ is a positive integer and the sign of $k-l$ is harmless by quarter-turn invariance. The true first identity is the imaginary chord, followed by $x_dx_r=-P_{d,r}$. For fixed $A(c),d,r$, the two possible orders of $k,l$ exhaust all multiplicity since $A$ is injective on indices, even when powers themselves coincide. As $d\ge m$, failure of $G_m$ implies failure of $G_{d+r}$. After subtracting diagonals and dividing by two, the probability and size factors give $2^{-23}\alpha^{4+1+3\cdot32}\ge\rho$.
+
+**Change of fit space.** The proof through §4 also works when the set of tested vectors is represented in two real embeddings of a quadratic coordinate field. It needs the character on the additive ambient space containing all rotated arguments, and the fit only on the displayed test vectors. For a rational $t_j$, multiplication by $2T_l(t_j)$ acts by the same rational scalar on both embeddings, with operator norm at most two. The reflecting form on the represented space is this scalar times the central form minus the incoming form. Its norm increases by at most $2H$ as before. This does not require that $b_j$ preserve the rational coordinate field. If the radicand is square, use the actual rational span or the diagonal of the two copies. An identification with a four-dimensional rational vector space then needs separate qualification. This compatibility observation does not establish the later simultaneous fit or the height and graph estimates for all dimensions.
+
+## Parameter arithmetic supplied for the plane
+
+For integer $u\ge1$, $\alpha=2^{-21}u^{-2}$, $n=2^{818}u^{72}$, $B=2^{819}u^{72}$, $\rho=2^{-2145}u^{-202}$, $M=2^{2155}u^{202}$ and $\epsilon_0=2^{-2441}u^{-216}<\rho/4$. Thus $2/M+\epsilon_0<\rho$. With the requested ceiling rules $2^{17}u^2\le p<2^{18}u^2$ and $90u<T\le91u$. Taking $H=256pM^8B^8$ gives $16nH<2^{24640}u^{2266}\le B^{32}\le B^{40}$. Also $Z=2^{765}J$, and $\log_2 Z=3089777051651472<2^{52}$ at the specified $u=2^{2524327656534+32}$. Hence an order bound $2^{2^Z}$ would imply $E_4(52)$. The rate is $1847/2560>25/36\ge\ln2$ from the series $2\operatorname{atanh}(1/3)$.
+
+A point to retain when implementing the denominator budget is that the old unrestricted quadruple count $M^4$ grows faster than $B^{10}$. In the planar argument, if more than $2M$ ordered pairs succeed then one source has at least three targets. Remove the diagonal if present. Two distinct remaining chords from that source are independent since a line meets the unit circle at most twice. Thus one may budget only triples, $M^3$. Denominators of independent factors of $w/z$ and the inverse basis may be pooled separately before taking a common multiple. This observation concerns the planar basis and does not assert the corresponding rank in two embeddings.
+
+## Replay and scope of diagnostics
+
+I ran the following from the shared workspace in PowerShell with the local CPython 3.12.14 interpreter. All three exited zero with identical output. No package or network access is needed.
+
+~~~powershell
+$python = 'python'
+& $python -I -B work/ams-phases.py
+& $python -I -B -O work/ams-phases.py
+& $python -I -B -OO work/ams-phases.py
+~~~
+
+~~~text
+denominator, rational line, progression OK; discard <= 90781/200000
+diagnostics: prime shifts 17280 lower sites 480 chords 3600
+reflection sets 4094 targets 38653 max steps 9
+same-side pairs 80656 groups 23655 double triples 11652
+16 n H < 2^24640 u^2266; rate 1847/2560 > 25/36
+log2 Z 3089777051651472 < 2^52; E4(52)
+negative controls 17 OK
+~~~
+
+The scalar replay uses integer and rational comparisons, including raising positive quantities to integer powers and comparing exponents of large powers of two. For uniform estimates it divides by the leading power of $B$, then bounds every nonincreasing term at $B=2^{256}$. The bound $\lceil\log_2 B\rceil^2\le2^{-200}B$ follows by induction on the ceiling. A separate in-memory AST instrumentation checked that all 48 executed true divisions in the replay have a Fraction operand.
+
+Finite diagnostics cover prime-power linearization for even and odd exponents, exact lower-degree fits, signed rational rotations, every strong subset through block length eleven, involutions through modulus parameter 24 and a complete toy grouping at $N=769$. The 17 invalid controls must fail with specified messages. They include rounding the half exponent upward, dropping divisibility, restricting paths to the block, dropping the odd seed, halving the modulus, and tightening several numerical thresholds beyond the estimates. For example, with strong positions $0,1$ in a block of length four the target $3$ cannot be reached without leaving the block. These examples do not prove any universal statement. The program does not search for the empirical list, sample the actual astronomical progressions or construct a graph.
+
+## Active UTC time
+
+2026-12-13. Mathematical derivation 157 s (01:53:03–01:54:56, 01:57:27–01:58:11). Source review, replay and checks 83 s (01:52:17–01:53:03, 01:57:16–01:57:27, 01:58:11–01:58:31, 01:59:26–01:59:32). Script and report assembly 213 s (01:54:56–01:57:16, 01:58:31–01:59:26, 01:59:32–01:59:50). Total 453 s. No release activity.

@@ -1,0 +1,13 @@
+import hn_transport as h, time
+start=time.monotonic()
+a,b,q=3,4,5
+t=h.POWER
+u=1<<t
+p=(1<<25)*u*u
+x=(a*p+q//2)//q
+y=(b*p+q//2)//q
+print("bit lengths",x.bit_length(),y.bit_length(),flush=True)
+j,l=h.direct(u,x,y)
+d=h.ray(t,a,b,q,expand=True)
+print(j,l,h.fingerprint(j<<l), round(time.monotonic()-start,3),flush=True)
+h.require(d['mantissa']==j and d['shift_bits']==l and d['expanded']['m']==h.fingerprint(j<<l),'mismatch')

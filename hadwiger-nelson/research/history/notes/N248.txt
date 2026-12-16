@@ -1,0 +1,190 @@
+# Cross-check of Colour distributions on finite distance graphs
+
+Author-side review of the 533-line draft `work/ams-profiles-body.tex`, SHA-256 `42a709d3c03cc291e18b330489fe7048b1ff0530bddba67000da1d2028550c73`, 43,051 bytes. The line numbers and original constants below refer to this digest. I found **no blocking mathematical defect** in this version. I verified both implications in the duality, the simultaneous vector quantifiers and the signed numerical example. The refinements below are additional results. They require the supplementary arguments given here if adopted.
+
+The two most useful improvements are dual attainment with a coefficient bound and a reduction from $2^{39}$ to $2^{20}$ in the signed example. The latter can be obtained by a joint estimate for the three distances and the symmetric Grothendieck inequality. A simpler estimate using only the sign proof already present gives $2^{27}$, or $2^{22}$ with the joint estimate. No change to a manuscript or repository has been made in this review.
+
+## Sources and exact use
+
+Each dependency was compared against the named public tag, by Git blob as well as the statement and relevant proof.
+
+| Source | Local SHA-256 | Tagged Git blob |
+| --- | --- | --- |
+| [Finite rotation averages for arbitrary real distances](https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/releases/v1.4.0/real.tex) | `d4925610da8a46d61083f6829cc0a0bb2a4e966edf80cbabab4cdb492d56c037` | `608eaf3f936e7a2920a94100aca14348bf2c42f8` |
+| [Finite rotation averages with bounds uniform in the ratios of lengths](https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/releases/v1.6.0/branches.tex) | `fdff5b8db93580e20f5c3bf4b926e60147adc94af979455f46e12ad0e2f8a625` | `e3bde5a387667fcd4706c0189623d4565aa06cc6` |
+| [Sparse unit-distance graphs and the probabilistic Hadwiger–Nelson problem](https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/releases/v1.2.0/sparse.tex) | `cf685fd0b573427bbe4b63d1f719b20bd3345145fa65e5000b8f932705387b0c` | `d1b7ba071c40dd0f54d2621c1d27afba7ae1cf32` |
+| [Unit-distance graphs from finite Fourier certificates](https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/radicals.tex) | `d0d4ec195577f942403edd09a8a9c6152f4707c666031f7f35367385d9ef345a` | `deecfe5d51bbfcaa746866e23519e992118ed0fd` |
+
+* **FR.** Theorem 1, (1)–(3) matches the initial model including the common distribution of maps for all distances and all finite-dimensional vector assignments, rational point weights, unnormalized exact length weights, and the field and grid bounds. The needed extra support property comes from §§6.1–6.3, lines 554, 580–582, 625–635. Each retained $Y_{jl}$ has square exceeding one and the completed step has horizontal norm $Y_{jl}/p$. Zeroed and subsequently rounded terms create no vertical positive-weight pair. Formula (35), lines 606–610, is the required set of $2b+n-2$ generators, even after identifying coincident numerical points. The theorem statement alone would not certify either of these last two details.
+* **BR.** Theorem 10 is the directional trace-norm analogue. Its ordered matrix uses terminal colour as row, transposing the present convention. The estimates are unaffected, since transposition exchanges the two vector families and $P_f(-v)=P_f(v)^t$. Its §8.2 and §8.3 supply the placement and sign-selection precedents. Its first-degree sign calculation uses one factor of signs and one nonlinear factor. For arbitrary vector scores one needs the additional remainder estimate in the new proof, as checked below. The height computation uses BR §7.1, lines 655–663.
+* **Sparse.** Theorem 1 and §§4–5 give the single-length monochromatic comparison and the placement, Bernoulli selection and high-degree deletion techniques. I did not assume that agreement or that earlier selection automatically controls all matrices. The new paper proves all required estimates separately. In particular it uses all pairs of sign functions, all bounded-palette zero-one scores and a one-sided estimate.
+* **RG.** §2.1, immediately before (18)–(19), lines 217–235, gives a finite algebraic rotation law matching every projection moment up to any specified degree, uniformly in the projected vector. The degree symbol $D$ there can be set to $nJ$ here. The moment identities hold for real vectors by polynomial identity. §1.2, lines 133–141, supplies exactly the stated bounds on the spherical transform. Appendix A is used for arithmetic on algebraic input. These facts and FR are inputs to this check. I have not claimed a fresh audit of the entire earlier inverse theorem.
+* [James Davies, Theorem 1.1](https://arxiv.org/html/2610.12301v1) has the finite rational-square and dimension restrictions used in the historical paragraph. Benjamin Przybocki's finite rotation and translation argument is identified by FR §1 and by the published [source record, FL-S1](https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/verification/distances.md), with no new use of his unpublished numerical estimates here.
+* [David Karger, Rajeev Motwani and Madhu Sudan, Definitions 2.1 and 8.1](https://arxiv.org/pdf/cs/9812008v1) give the stated inequality and equality conventions. Restriction to $q\ge2$ is harmless for these graphs with edges. [Fernando Mário de Oliveira Filho and Frank Vallentin, Theorem 1.1](https://ir.cwi.nl/pub/17059/17059D.pdf#page=2) has unrestricted real signs, the lower bound one on the sum of the coefficients and the same radial inequality after changing the frequency variable by $2\pi$. The interpretation as a vector parameter is proved separately in the draft.
+
+## Application checks and adversarial cases
+
+### The two comparisons
+
+1. **The common periodic table.** A shift changes the terminal cell with probability at most $p\sum_i|v_i-v_i'|$. The factor two in sum norm is required. Scaling independent binomials to $[-1,1]^n$ gives total variance at most $n/J$, hence the Bernstein error $2pnM/\sqrt J$. Two errors give $1/(1024t^2)$. A degree $J$ polynomial separately in all coordinates has total degree at most $nJ$. The probability-vector variance of $B^n$ independent samples is bounded by $B^{-n}$ after summing over entries, so a factor $k$ covers the $k^2$ ordered outcomes. Summing over the net and the unary law costs at most $1/(1024t^2)$ since $n\ge2$. Rounding towards zero stays in the ball. Extending the same sample to every displacement costs $4pn/q$.
+2. **Volume factors.** A periodic block crossing costs $2nM/A$ in sum norm. The rotated block is a cube, and any omitted point lies within $\sqrt n T$ of one of its faces. Inside complete period cubes the rounding displacement is at most $\sqrt n/q$, so the union of bad grid strips has relative volume at most $2np\sqrt n/q$. Both endpoints in the final torus are uniform separately, and another factor two for the joint law explains the multiplier four. Crude upper bounds $1/n,1/\sqrt n\le1$ give a total at most $(32+4+2+12+8)/(2^{14}t^2)<1/(256t^2)$, with room to spare. Under the usual probability convention total variation is half the sum norm. A net union bound for each matrix entry in isolation would have introduced a needless dimension loss.
+3. **The two matrix norms.** Every operator contraction has rows of norm at most one, so its linear functional is tested in $\|\cdot\|_{\rm H}$. Conversely every scalar product tested there has modulus at most one, giving $\|Z\|_*\le\|Z\|_{\rm H}\le\|Z\|_1$. The row factorization of the entrywise sign matrix gives $\|Z\|_1\le\sqrt{k}\|Z\|_{\rm H}$. One cannot discard the palette restriction in the claimed strong estimates merely from the Hilbert-space norm comparison.
+4. **Polarization.** The two maps $(U+V)/2,(U-V)/2$ have norm at most one. Subtraction gives $(\langle U(x),V(z)\rangle+\langle U(z),V(x)\rangle)/2$ on an unordered edge. The original spherical law is symmetric, and averaging opposite orientations gives an exactly matching score. The two absolute errors add. The unit assignment bounds the missing mass by $1/(8u)$, which is exactly the additional normalization cost even for signed scores. Thus $3/(8u)$ is valid. The arbitrary palette estimate is independent of the ambient dimension. The same table works for all scores.
+5. **Uniform vertex law.** With $J=(512D_0Nt^2)^2$ the competing exponents in the growth argument are $J/(128t^2)$ and at most $4D_0\sqrt J$. The former is $N$ times the latter upper bound. Here $1+(J+1)N\le 3J^{3/2}$ and $\log_2(3J^{3/2})\le4\sqrt J$ for these $J$. The maps $w\mapsto w+R_\ell v$ are injections into $W$ even if points have several names. The uniform distribution on each image differs from uniform on $W$ by exactly $2(1-|W(a)|/|W|)\le2\zeta$ in sum norm. This is why slowly growing *sets of points* are required. Weighting coefficient tuples uniformly instead would generally be wrong.
+6. **No edge multiplicity.** Each original positive-weight edge has nonzero horizontal displacement. Its images under the $s$ rotations have distinct horizontal differences modulo sign since the angles are distinct in $[0,\pi/2)$. Once the image pair and rotation are fixed the midpoint determines a unique translation. Thus the sum of its contributions to a given pair is at most its weight. At a vertex at most two translations per rotation are possible for that edge. Summing proves $q_e\le1$ and incident mass at most $2s$. The lower bound $Q\ge s m_0/(1+\zeta)$, stronger than the stated $s m_0/2$, follows from growth. The generator $e_1$ and the grid formula ensure $m_0\ge N\ge K^2$. The copies used in the reverse direction are disjoint because their translation step is four times an upper bound for the radius.
+7. **Selection and relative cost.** For $|a|\le1$ the centered Bernoulli moment estimate costs $\lambda^2q_e$. For nonnegative $a\le1$, concavity of $1-\exp(-a/2)$ gives a lower bound $a/3$. With the proposed negative moment this gives the factor $2/3$ and the subtraction $Q/t^2$. The sign and zero-one test counts are covered by $5K^{2m_0}$ since $m_0\ge K^2$. For the degree, $\mathbb E[Z_x e^{Z_x}]$ is at most $2se\exp(2s(e-1))$. The sum of degrees of trimmed vertices is an upper bound on the deleted edges. No incorrect independence assumption across vertices enters here. After deleting edges and normalizing, a bounded score changes by at most $2(1/t+1/t^2)$ from its target. For two probability matrices the signed difference has mass zero and its sum norm is twice the maximal zero-one test. This accounts for $5/t$. For nonnegative tests division by the count upper bound gives $(1+1/t)\mathcal B[A]\ge(2/3)\mathcal P[A]-2/t^2$, which implies the claimed lower bound also when the right side is negative. Padding unused labels gives the conclusion for every $k\le K$.
+8. **Sign to vector extension.** The same independent signs must be used in $T(u)$ and $T(v)$. Orthogonality of the squarefree sign monomials kills the unequal subsets. For an identical odd subset the two alternating signs multiply to one. The squared norm of the higher-order vector is at most $\sum_{\ell\ge3}1/\ell!=e-5/2<1/4$. Each such vector has norm below $1/2$. Although its coordinates are indexed by all larger subsets, the defining supremum permits this dimension and can always be compressed to the span of the at most $2k$ relevant vectors. Thus $H\le eD_1+H/4$ and $H\le4D_1$. The argument does not confuse a test by a contraction with a test by an arbitrary Gram matrix, whose operator norm can grow with the palette.
+9. **Quantifier order.** All the graphs are chosen before any palette, graph colouring, cost or family of vectors. Sampling each graph separately creates no conflict because the radii are distinct. The *same* random placement, pullback and map $\phi$ feed every radius. The block construction acts once on this distribution. The mean error is at most $(1/32+1/8)t^{-2}$. The one-sided loss is $(2+3/16+1/16)t^{-2}<3t^{-2}$. The Hilbert loss is less than $12/t+(7/32)t^{-2}<13/t$. The sum-norm loss for $k\le K$ is less than $5/t+(1/2)t^{-2}<6/t$. Mixing before sampling, and restricting to a uniformly chosen identical copy of the graph, preserve all three assertions. A label for every vertex is allowed in (i), even though this use would fail in (ii)'s deterministic approximation for unrestricted palettes.
+10. **Reverse direction.** A fixed colouring yields a joint distribution of colourings of any finite model by a common rotation and translation. Its unary mean is exact. The quadrature gives arbitrarily small errors for finitely many directed displacements. The hull is closed since it is the image of a finite simplex. Sampling $\ell=4(r+1)^2K^2t^4$ independent copies costs at most $(r+1)k/\sqrt\ell\le1/(2t^2)$ in total expected sum norm for $k\le K$. This is an existence proof for the individual colouring, with no union over all choices of target law. An asymmetric three-cycle of colours on consecutive unit strips illustrates why only the spherical law is asserted in this direction. At a displacement of one strip its ordered law is far from symmetric.
+11. **Positive gap.** $t=16\lceil\sqrt w\rceil$ gives cost at least $(1/2-3/256)/w=125/(256w)>31/(64w)$. Also $t^2\le1024w$ makes $8s\le2^{20}w\lceil\log_2 K\rceil$. These proportions apply to selected edges only.
+
+### Arithmetic and spectrum
+
+* **Descriptions.** FR (24),(26) are at lines 396 and 416. At most $R^{443}$ bases occur for each pair since the auxiliary $J$ of FR is at most $R^3$. The number of actual distinct roots is at most $r(1+(pM)^2)+18r(pM)^4R^{443}<h$ by sharing the bases irrespective of their exponent choices. The very large number of product rotations is not the number of roots. FR §6.4 gives $p\le X^8$, $N\le X^{12}$, $\log_2 b\le R^{450}$, and the path and literal estimates per rotation. The extra generators, integer range and copies satisfy lines 323–333 even with repetitions. In particular the logarithm of the order is below $2^h$, while the stated bound uses $H=h^4$. The maximum path in the balanced arithmetic circuit is below $h^2$. Inversion in the full field uses a field norm and the other conjugates of the numerator, with multiplicities. The conjugate and denominator bound at the next step is at most $W^{D'+3}$, including the square-root operation $\sqrt{ab}/b$. The integer polynomial $\mathrm{minpol}_a(bX)$ has coefficients bounded by $(2W)^{D'}$, and the nonzero integral discriminant before rescaling gives the quoted separation. The endpoints have enough extra bits, including for a mesh root. If desired, explicitly say the degree $D_*$ can be taken for $\mathbb Q(d_1,\dots,d_r)$. For $n>2$ the same root count includes all $Y_{j0}=pd_j$, so it also covers starting over the squared-length field when denominators and conjugate bounds are given on the lengths.
+* **Arithmetic scope.** Equality of evaluated real sums is arithmetical in Cauchy names, sufficient for the finite quotients in $\mathsf{ACA}_0$. The conditional support and literal bounds are not a claim of a decision procedure on finite prefixes. Polynomial moment matching, finite nets and hyperplane grid approximations supply the stated arithmetical comparisons. Clear positive margins allow strict certification in the finite examples. The general Lebesgue approximation is expressly separated.
+* **Spectrum and the parameter at infinity.** A single periodic grid table picked from the distinct-vertex colouring works for every unit-vector assignment on that graph. The two families of score vectors may be chosen identically, making the tested score its Gram matrix. Fourier expansion on the torus with angular frequency $2\pi\nu/T'$ gives precisely $\Gamma(|\nu|/T')$ with total squared coefficient mass one. The Fejér argument is valid since the product kernel concentrates and the squared translation error tends uniformly to zero with the shift. Missing mass of the approximants may go to zero in score space, namely $\Gamma(\infty)$. No assumption on the regularity of an unknown assignment on all of $\mathbb R^n$ enters this proof. In the opposite inclusion real sine and cosine pairs have the claimed scalar products at every pair. A Hilbert space with an uncountable orthonormal family works in the stated convention, though the strengthening below removes even this device.
+* **Both vector minima.** A finite proper periodic cube colouring exists because the mesh can be chosen with diameter below the least distance and the period larger than the largest plus two. The simplex representation puts a strictly negative constant vector in $\mathcal C$. The minima thus belong to $[-1,0)$. The function $1-1/a$ is increasing there. For any threshold below the relevant minimum, the disjoint closed target and compact $\mathcal C$ have positive maximum-norm distance. A single sufficiently large $t$ excludes the whole target on the finite graph, and compactness of its Gram matrices also controls the equality-only parameter. No direction-dependent target is being inferred from a mean in the upper-bound direction. That direction uses the exact sphere-function realization.
+* **Signed dual.** At the lower bound in the second case one has $0\le z_0+\sum z_j x_j\le z_0+\alpha\sum z_j$, since the coefficients are nonnegative and $x_j\le\alpha$. In the first case evaluating at $\beta\mathbf1$ works without this sign restriction. In either case $\gamma<0$ and $\sum z_j\ge1-z_0$ give $0\le z_0+\gamma(1-z_0)$. In the converse proof, $a\sum_j y_j<0$ implies $\sum_j y_j>0$ since $a<0$. This validates the normalization even for mixed signs. The upper bound $b\le\gamma$ follows from the same two tests. Therefore the unrestricted program gives $1/\chi_{sv}$ and its nonnegative restriction $1/\chi_v$, in that order.
+* **Original three-length computation.** With Python 3.12.14 and exact fractions I evaluated the Horner recurrence and independently the direct 49-term sum at all three arguments of all 193 grid nodes. The error $24^{98}/99!$ is below $1.953\cdot10^{-21}$. The maximum of the three primal values is approximately $-0.16989512610002947$. The normalized grid minimum is $-0.138319455580834\ldots$ at $41/64$. The signed polynomial error is at most $(26/10)10^{-16}$. Even the rounded lower bound $-277/2000-44/(8\cdot64^2)-(26/10)10^{-16}$ exceeds $-0.14$. The tail bound is $211/1680$. The algebra in the raw integer check $200a[i]>-277$ accounts for the factor ten. The original separation is exactly $1/910>13/2^{14}$, and $8s=2^{39}$. The same graph witnesses both inequalities since the global vector assignment restricts and only the strict parameter needs exclusion.
+
+## Additional proof of attainment and quantitative interior
+
+The following insertion uses only the existing Fourier proof. It upgrades both dual infima to minima and gives explicit bounds for optimal coefficients.
+
+Let $\eta$ be the minimum of all lengths and all nonzero absolute differences of lengths. Choose $a=1/p>0$ with $(\sqrt n+1)a<\eta$ and a period $T>2M+4$. For each $j$ let $b_j$ be the nearest multiple of $a$ to $d_j$. Put $A=[0,a)^n$ and $B=A+b_j e_1$ on this torus. Apply the Fourier formula to $(1_A\pm1_B)/\sqrt{2|A|/T^n}$, where $|A|$ is ordinary volume. The proof of that formula only needs bounded grid functions of normalized mean square one. Equivalently one can rescale the scalar table in its Fejér argument.
+
+At any tested radius the two same-cube terms vanish. The two cross terms vanish except for $d_j$, by $|b_j-d_j|\le a/2$ and the choice of $a$, and no periodic translate interferes. At $d_j$ a direction within $\rho=a/(4M)$ of $e_1$ gives overlap at least $(a/4)^n$, since each coordinate displacement differs from $b_j e_1$ by at most $3a/4$. The opposite cap gives the reverse term. The probability of either cap separately is at least $(\rho/4)^n$, by taking the radial projection of the ball of radius $\rho/4$ about $(1-\rho/4)e_1$ inside the unit ball. Hence both $c_j e_j$ and $-c_j e_j$ belong to $\mathcal C$ for some $c_j\ge(a/(64M))^n=:c$. In particular $0$ is interior and $c$ times the unit ball of sum norm is contained in $\mathcal C$.
+
+Every feasible dual point with $z_0\le1$ therefore has $0\le z_0\le1$ and $|z_j|\le1/c$. This restricted set is closed and nonempty by $(1,0,\ldots,0)$. Thus both infima are attained. Even without the cube argument, every point of $\mathcal C$ admits a finite-frequency representation. A minimizer $\beta\mathbf1$ needs no mass at infinity, and it and $\Gamma(0)=\mathbf1$ span zero by convex combination. Replace any mass at infinity by this finite representation of zero. Thus the realization on all of $\mathbb R^n$ can always be chosen continuous into a finite direct sum of the sphere function spaces.
+
+
+## Improved degree and error constants
+
+These are optional insertions. The universal estimate and the example-specific argument are independent. Both use the stronger consequence
+\[
+ Q\ge s m_0/(1+\zeta)\ge255 m_0t^2,\qquad
+ m_0\ge N\ge2^{22}t^6
+\]
+of the original growth bound, $K\ge4$ and the grid formula. The original proof's use of $Q\ge s m_0/2$ is valid for its own constants.
+
+### A short change to the general statement
+
+For the $4^{m_0}$ sign tests, take $\lambda=\pm1/(12t)$ and threshold $Q/(6t)$ in the existing exponential bound. The total sign failure is at most $2\cdot4^{m_0}\exp(-Q/(144t^2))<1/4$. Include the constant one among these signs. Keep the original colour and relative tests, and allow deletion of at most $Q/t^2$ edges. Both these other failure bounds are still below $1/4$. The sign errors after normalization are at most $2(1/(6t)+1/t^2)$. The general Hilbert error can therefore be decreased to
+\[
+ \frac4{3t}+\frac{8+7/32}{t^2}<\frac2t .
+\]
+No change to palette, $s$, degree, grid scale, sum norm or one-sided cost is needed. With the original certificate this permits $t=2^{11}$ and $8s=2^{33}$. With the replacement below it permits $t=2^{10}$ and $8s=2^{31}$.
+
+### A stronger general constant
+
+For the same sign tests take $\lambda=\pm1/(8t)$ and threshold $Q/(8t)$. On $|v|\le1/16$ one has $e^v\le1+v+(3/5)v^2$ by Taylor's estimate. The exponential bound improves to $\exp((3/5)\lambda^2 Q)$. Thus the total sign failure probability is at most
+\[
+ 2\cdot4^{m_0}\exp(-Q/(160t^2))<1/4
+\]
+because $255/160>3/2>\log 4$. Keep the original colour and relative tests, with failure below $1/4$. Separately require the untrimmed count to be within $Q/(16t^2)$ of $Q$, by the original moment bound at $\lambda=\pm1/(32t^2)$. Failure costs at most $2\exp(-Q/(1024t^4))<1/4$. The degree tail in the draft implies probability at most $192t^2 e^{-4s}<1/4$ of having to delete over $Q/(16t^2)$ edges.
+
+Changing the numerator loses at most $1/(16t^2)$ after division by $Q$. Changing the divisor loses at most $2/(16t^2)$ since the numerator in absolute value is bounded by the new edge count. The normalized sign error is therefore at most $1/(8t)+3/(16t^2)$. Apply the existing factor four and include the two other errors to give
+\[
+ \frac1{2t}+\frac{3/4+7/32}{t^2}
+ \le \frac{287}{512t}<\frac9{16t}.
+\]
+Keep the old bounds for colour and relative tests. With the replacement certificate at mesh $1/64$ this permits $t=2^8$, $K=4$, $8s=2^{27}$.
+
+There is also a general degree saving, independent of the error constant. The following degree calculation with threshold $5s/2$ applies to every separate selection. For the strengthened general constant replace the probability $192t^2e^{-4s}$ by $48(1+\zeta)t^2e^{-s/40}<1/4$. Thus the general bound $8s$ can be decreased to $5s/2$ at the same time. It would require updating the degree consequences or leaving them stated as looser corollaries.
+
+### A better three-length certificate
+
+Preserve the single-frequency primal check and use
+\[
+ F(x)=\big(15S(6x)-14S(7x)+15S(8x)\big)/16 .
+\]
+For $x\ge3$ the absolute bound is $(15/6+14/7+15/8)/48=17/128$. For $x\in[0,3]$ take the same $P$ as in the draft. Now $|F''|\le(15\cdot36+14\cdot49+15\cdot64)/48=1093/24<46$. The replacement rational comparisons are given here for both useful meshes.
+
+    for m in (64,128):
+        for i in range(3*m + 1):
+            z = Fraction(i,m)
+            a[i] = 15*P(6*z) - 14*P(7*z) + 15*P(8*z)
+            check 1000*a[i] > -2161
+        check min(a) == a[41*m//64]
+
+I evaluated both loops with exact fractions, reinitializing the vector for each $m$. The two minima before division by $16$ are the same, approximately $-2.160507759077399$. The lower bounds follow from
+\[
+ F(x)>-\frac{2161}{16000}-\frac{46}{8m^2}-\frac{44}{16}10^{-16}
+\]
+on $[0,3]$, together with the tail. They give respectively $F>-273/2000$ and $F>-271/2000$. Thus for
+\[
+ c=(15,-14,15)/44,\qquad v\in\mathcal C,\qquad a\le-1/7
+\]
+the value $c\cdot(v-a\mathbf1)$ is at least $89/38500>9/4096$ using the first comparison, or at least
+\[
+ \delta=(1/7-271/2000)\frac4{11}=\frac{103}{38500}
+\]
+using the second. The normalization here is by $\|c\|_1=1$. Its sum is $4/11$. The full-space conclusion is now $\chi_{sv}>1+2000/271$ by the unit-sum normalization in $F$. The separation applies uniformly to all $a\le-1/7$.
+
+### A joint selection proof with fewer than $2^{20}$ neighbours per distance
+
+Here is the stronger example-specific result. Use the second mesh above and keep $K=4,L=1,M=8,n=3$. Set $t=40$ and $s=256t^2=409600$. Work on $W$, using the three original probability matrices $\mathcal P_j$ and their unnormalized weights $q_{j,e}$. Their mass $Q$ is the same for all $j$. Select edges by Bernoulli variables $X_{j,e}$ independently across all lengths and edges. For each sign function $\sigma$ on the vertices, use the single quadratic test
+\[
+ Y_\sigma=\sum_{j,e=\{x,y\}} c_j (X_{j,e}-q_{j,e})\sigma_x\sigma_y.
+\]
+This is one signed functional of the three lists. Concentrating it suffices for this obstruction. For $\lambda=\pm1/(8t)$, use $e^v\le1+v+(51/100)v^2$ on $|v|\le1/128$, for instance by $e^{1/128}/2\le64/127<51/100$ in Taylor's estimate. Then
+\[
+ \mathbb E e^{\lambda Y_\sigma}
+ \le \exp\!\left(\frac{51}{100}\lambda^2Q\sum_j c_j^2\right),\qquad
+ \sum_jc_j^2=646/1936 .
+\]
+At threshold $7Q/(160t)$ the probability of any sign failure is at most
+\[
+ 2\cdot2^{m_0}
+ \exp\!\left[-\frac{Q}{t^2}
+ \left(\frac7{1280}-\frac{51}{100}\frac{646}{1936\cdot64}\right)\right]<1/8.
+\]
+Indeed $255$ times the bracket is greater than $71/100$ and $\log 2<7/10$. Here the number of tests is $2^{m_0}$, since we will only need a Gram matrix.
+
+For each length require the raw count to differ from $Q$ by at most $Q/(256t^2)$. At $\lambda=\pm1/(512t^2)$ the probability any count fails is at most $6\exp(-Q/(4\cdot256^2t^4))<1/8$. At each length delete every edge incident to a vertex of degree above $5s/2$. If $Z$ is its raw degree, the same derivative-of-moment estimate as in the draft gives
+\[
+ \mathbb E Z1_{\{Z>5s/2\}}\le
+  2s e^{1/8}\exp\!\left(2s(e^{1/8}-1)-5s/16\right)
+  \le 3s e^{-s/40},
+\]
+since $e^{1/8}\le8/7$ and $2/7-5/16<-1/40$. The probability of deleting over $Q/(256t^2)$ edges at any of the three lengths is at most
+$9\cdot256(1+\zeta)t^2e^{-s/40}<1/8$. Thus one outcome satisfies all requirements, with positive remaining counts. For its ordered uniform edge matrices $\mathcal B_j$ put
+\[
+ Z_*=\sum_j c_j(\mathcal B_j-\mathcal P_j).
+\]
+Deleting edges from the numerator and changing each divisor cost at most $1/(256t^2)$ and $2/(256t^2)$ in total, respectively, using $\sum |c_j|=1$. Hence
+\[
+ \max_\sigma|Z_*[\sigma\sigma^t]|\le 7/(160t)+3/(256t^2).
+\]
+There is no concentration assertion after deleting edges. It is a deterministic bound for the successful outcome.
+
+For a real unit-vector Gram matrix $G$, the following special case of the symmetric Grothendieck inequality suffices. See [Shmuel Friedland and Lek-Heng Lim, Theorem 4.3](https://arxiv.org/pdf/2003.07345#page=21). Here is a proof for exactly the needed constant. Choose a common uniform point $w$ in the unit ball of the span of the vectors and put $\epsilon_x=\operatorname{sgn}\langle u_x,w\rangle$. By the angular measure of the two opposite sectors where the signs differ, $T_{xy}=\mathbb E\epsilon_x\epsilon_y=(2/\pi)\arcsin G_{xy}$, including parallel and antiparallel vectors. Every positive entrywise integer power of $T$ is an average of sign matrices $\sigma\sigma^t$ by taking products of independent such signs. Expand $\sin((\pi/2)T)$ entrywise and sum absolute coefficients. Thus
+\[
+ |Z_*[G]|\le\sinh(\pi/2)\max_\sigma |Z_*[\sigma\sigma^t]|
+ \le\frac73\max_\sigma |Z_*[\sigma\sigma^t]|.
+\]
+The scalar comparison follows from $\pi<22/7$ and bounding the series of $\sinh(11/7)$ from degree $11$ onwards by twice that term, giving an upper bound below $2.30289$. This proof also permits a finite treatment. Work in dimension at most $m_0$, use inner and outer grids as for the planes in the draft, and bound the omitted spherical shell by the difference between the volumes of concentric balls of radii $1\pm\varepsilon$. There are finitely many sign regions and the hyperplanes have unit normals. The power series has an explicit factorial tail. The sign selection itself uses only rational tests.
+
+Finally pull the given unit assignment back through the common random placement and $\phi$. Its joint list of expected periodic spherical scores is a point $v\in\mathcal C$ by convexity and the Fourier formula. With distinct vertex labels the polarization lemma bounds $|v_j-\mathcal P_j[G]|$ by $3/(8u)=3/(32t^2)$. Already the original inner-product comparison followed by normalization suffices. No angular approximation cost is needed as we only compare integrated means. If the assignment has product $a\le-1/7$ on every selected edge, the uniform edge score is $a$ at all lengths. Consequently
+\[
+ \frac{103}{38500}\le |c\cdot(v-a\mathbf1)|
+ \le\frac73\left(\frac7{160t}+\frac3{256t^2}\right)+\frac3{32t^2}
+ =0.00262776692708\ldots <\frac{103}{38500},
+\]
+a contradiction. Restriction of the full-space assignment gives $\chi_v<7$ on this same graph. Compactness of the finite Gram matrices gives $\chi_{sv}>8$. Its maximum degree per length is at most $5s/2=1{,}024{,}000<2^{20}$. The order and coordinate bounds of the draft apply at $t=40$, using just one copy of $W$.
+
+If the graph is also required to meet all the original approximation assertions simultaneously, impose the original sign-pair and colour tests at each length along with these new tests, before deletion. Each original failure bound $5K^{2m_0}\exp(-sm_0/(8t^2))$ is below $1/16$ at $K=4$. Their total is below $3/16$. The strengthened deletion bounds suffice for the original arithmetic. Make the usual identical copies at the end. The strict obstruction then holds by restriction to one copy.
+
+A shorter alternative avoids angular integration. Keep the joint argument and $t=67$ but use the draft's proof with the same family on both sides. For the symmetric zero-diagonal $Z_*$, a quadratic form on the cube $[-1,1]^{m_0}$ is bounded by its maximum absolute value on signs because each coordinate enters affinely. The same $eD+H/4$ argument with $H$ now the supremum over one family of unit-ball vectors gives a factor $4$. The error above becomes $0.00264326687458\ldots<103/38500$. The maximum degree per length is $2{,}872{,}960<2^{22}$. This option keeps the argument entirely within the finite sign calculus already in the draft.
+
+## Scope and elapsed time
+
+This report concerns the initial draft with the digest at its head. I did not edit the manuscript, integrate the optional results, execute a check of later revisions or publish files. All scalar tests described above were performed in memory using Python 3.12.14 exact fractions and independent power sums where indicated. The astronomical finite graphs were not enumerated.
+
+UTC on 2026-12-12, from 23:42:00 through 23:53:10 inclusive of analysis and writing, measured to report preparation. Total elapsed 670 seconds, allocated once across the three activities.
+
+| Activity | Intervals in UTC | Seconds |
+| --- | --- | ---: |
+| Mathematical work and stress tests | 23:43:19–23:45:03, 23:45:10–23:47:40, 23:48:10–23:48:36, 23:51:23–23:52:00 | 317 |
+| Source, application and arithmetic review | 23:42:00–23:43:19, 23:45:03–23:45:10, 23:47:40–23:48:10, 23:48:36–23:49:00, 23:52:47–23:53:02 | 155 |
+| Report assembly | 23:49:00–23:51:23, 23:52:00–23:52:47, 23:53:02–23:53:10 | 198 |

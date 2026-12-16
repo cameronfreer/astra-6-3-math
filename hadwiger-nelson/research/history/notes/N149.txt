@@ -1,0 +1,655 @@
+\section{An obstruction for arcs up to order $\sqrt\tau$}\label{fs:sect}
+
+We work in one plane. The assignment of vertices to cells is arbitrary,
+subject only to the prescribed masses. In the notation of
+\eqref{ln:unjoined}, let $T\ge32$, let $T/\tau$ be an integer, and
+let the angular tests be on a finite partition of the circle into
+intervals of positive lengths at most $H$.
+
+\begin{theorem}\label{fs:main}
+Suppose
+\[
+  0<\tau\le 2^{-1024},\qquad H\le2^{-38}\sqrt\tau .
+\]
+If the graph admits a planar realization with unit edges, then some
+arc and some unjoined sets violate \eqref{ln:unjoined} with
+\[
+      \delta=1/50,\qquad \eta=2^{-70}\tau^{3/2}/T^2 .
+\]
+In particular the norm test \eqref{ln:norm} at $1/50$ is impossible.
+\end{theorem}
+
+The issue when $H\gg\tau$ is that no single cell at the second end
+need receive much probability. We average in the direction perpendicular
+to a given unit vector. For most positions and directions the resulting
+probabilities of individual image points change very little on a much
+shorter transverse interval. A narrow strip first gives a large atom.
+On a wider strip a random selection on the unit circle about this atom
+lets us use just the mean square variation of the individual probabilities.
+We then use a finite configuration forcing two images to coincide.
+
+Throughout the proof suppose the asserted tests all hold. Use
+\[
+ \begin{gathered}
+       s=2^{-13}\sqrt\tau,\qquad D_1=2^{-10}s,\qquad
+       L=2^{-7}D_1,\qquad W=2^{32}\tau,\qquad
+       \kappa=56/125,\\
+       q=\tau^2/T^2,\qquad \eta=2^{-40}L\tau/T^2 .
+ \end{gathered}
+\]
+In particular $H\le2^{-8}L$ and $W/L\le2^{-436}$. Write $u^\perp$
+for the positive right-angle turn of a unit vector $u$ and $R_\theta$
+for rotation by $\theta$ radians. With $p$ in a cell of centre $c_i$
+let $f(p)$ be the probability vector on the finite image of the graph
+obtained by conditioning on that cell and applying the realization.
+We call a draw from this law the image at $p$. Use conditionally
+independent draws at different indices, even if their positions coincide.
+
+\subsection{Mean square variation under a normal shift}
+
+Adjoin a scalar component to form $F=(f,1)$. On each cell let
+\[
+   G(p)=2^{20}F(p)\,1_{\{|p-c_i|_\infty\le2^{-11}\tau\}} .
+\]
+Then $G-F$ has mean zero on each cell. For this subsection only use
+translations on the torus of side $T$. Write
+\[
+   J_uF(x)=\frac1L\int_{-L/2}^{L/2}F(x+t u^\perp)\,dt
+\]
+and use $\operatorname{av}_{r}$ to denote the mean over $b\in[-r/2,r/2]$.
+Define
+\begin{align*}
+ V(x,u)={}&\operatorname{av}_{W}
+       |J_uF(x+bu)-J_uF(x)|^2\\
+ &+\left|\operatorname{av}_{\kappa\tau}J_uG(x+bu)-J_uF(x)\right|^2 ,
+\end{align*}
+using Euclidean norms including the scalar component. Call $(x,u)$
+regular if $V(x,u)\le2^{-44}$.
+
+\begin{lemma}\label{fs:reg}
+For independent uniform $x$ and $u$ on the torus and the unit circle,
+\[
+              \Pr\{(x,u)\text{ is not regular}\}
+                         \le 2^{129}\sqrt\tau .
+\]
+\end{lemma}
+
+\begin{proof}
+At frequency $\xi\ne0$ in turns per unit length the multiplier $m_u$
+of $J_u$ satisfies
+\[
+  |m_u(\xi)|\le\min(1,(\pi L|\xi\cdot u^\perp|)^{-1}),\qquad
+  \mathbb E_u |m_u(\xi)|^2\le4/(L|\xi|).
+\]
+Indeed $\Pr\{|\xi\cdot u^\perp|\le t|\xi|\}\le t$ for $0\le t\le1$
+by the arcsine formula. Split at $1/(L|\xi|)$ and sum over successive
+doublings of the ratio $|\xi\cdot u^\perp|/|\xi|$. Since the squared
+multiplier of the shift difference is at most $16|b||\xi|$,
+Parseval gives
+\[
+ \mathbb E_{x,u}|J_uF(x+bu)-J_uF(x)|^2
+                                  \le 64 |b|\,\|F\|_2^2/L .
+\]
+Here $\|F\|_2^2\le2$ with normalized volume.
+
+Put $D_0=G-F$. Its squared norm is at most $2^{21}$. We have
+\[
+       \sum_{\xi\ne0}\frac{|\widehat D_0(\xi)|^2}{4\pi^2|\xi|^2}
+                               \le\tau^2\|D_0\|_2^2 .
+\]
+Indeed its pairing with a trigonometric polynomial $g$ is unchanged
+on subtracting the cell means of $g$, so is bounded by
+$\tau\|D_0\|_2\|\nabla g\|_2$ by the projection estimate used in
+Lemma~\ref{ln:smooth}. Use finite Fourier sums with coefficients
+$\widehat D_0(\xi)/(4\pi^2|\xi|^2)$ and pass to the limit. Hence by
+Cauchy--Schwarz
+\[
+        \mathbb E_{x,u}|J_uD_0(x)|^2
+          \le\frac{8\pi\tau}L\|D_0\|_2^2 .
+\]
+Applying Jensen's inequality to the second average in $V$ and
+splitting $G=F+D_0$ now gives $\mathbb EV\le2^{41}\tau/L$.
+Markov's inequality proves the assertion.
+\end{proof}
+
+\subsection{Two rectangles and their image laws}
+
+Fix $x,u$ and set $y=x+u+\ell u^\perp$ where $|\ell|\le 2s$.
+Assume $x,y\in[1,T-1]^2$ and both $(x,u),(y,u)$ regular.
+Define probability vectors
+\[
+ P_b=J_uf(x+bu),\qquad Q_b=J_uf(y+bu),\qquad
+ P=\operatorname{av}_{W}P_b,\qquad Q=\operatorname{av}_{W}Q_b,
+ \qquad \Gamma=\operatorname{av}_{W}(P_b\otimes Q_b).
+\]
+Thus the points in the two rectangles have the same normal parameter
+$b$ and independent tangential parameters. We shall prove
+\begin{equation}\label{fs:goal}
+                   \Gamma\{(p,p'):|p-p'|\ne1\}<47/5000 .
+\end{equation}
+The regularity hypothesis gives
+\begin{equation}\label{fs:var}
+  \operatorname{av}_{W}|P_b-P|^2\le 2^{-44},\qquad
+  \operatorname{av}_{W}|Q_b-Q|^2\le 2^{-44}.
+\end{equation}
+
+We first obtain an atom in one of the marginal laws. Let
+$P^\sharp,Q^\sharp$ consist of the image components of
+$\operatorname{av}_{\kappa\tau}J_uG(x+bu)$ and its analogue at $y$.
+Each total mass differs from one by at most $2^{-22}$ by the scalar
+component of regularity. Each vector differs from the corresponding
+$P,Q$ in Euclidean norm by at most $2^{-21}$.
+To describe $P^\sharp$, put $K=\kappa L/\tau$ and let $w_i$ be the
+fraction of the small square
+$|p-c_i|_\infty\le2^{-11}\tau$ inside the rectangle of normal width
+$\kappa\tau$ and tangential length $L$ about $x$. Thus
+\[
+                    P^\sharp=K^{-1}\sum_iw_i f(c_i).
+\]
+Use weights $w'_j$ at $y$ for $Q^\sharp$.
+
+For $w_i w'_j>0$ we have
+\[
+  |(c_j-c_i-u)\cdot u|\le .45\tau,\qquad
+  |(c_j-c_i)\cdot u^\perp-\ell|\le L+.002\tau .
+\]
+Put $\Lambda(v)=(1-|v_1|)_+(1-|v_2|)_+$.
+For
+$I=[\ell-L-4\tau,\ell+L+4\tau]$ we claim
+\begin{equation}\label{fs:tent}
+      \int_I\Lambda((c_j-c_i-R_\theta u)/\tau)\,d\theta\ge .489\tau .
+\end{equation}
+In fact replace $R_\theta u$ by $u+\theta u^\perp$. After division
+by $\tau$ the resulting integral is
+$\int_{\mathbb R}\Lambda(du+t u^\perp)\,dt$ at some $|d|\le .45$,
+since the entire support is included. This is the density at $d$ of
+$aX+bY$ where $a\ge b\ge0$ are the absolute components of $u$ in
+decreasing order and $X,Y$ are independent with density $(1-|v|)_+$.
+By symmetry take $d\ge0$. The density is bounded below by
+\[
+       \frac1a-\frac{\mathbb E|d-bY|}{a^2},\qquad
+       \mathbb E|d-bY|=d+\frac{(b-d)_+^3}{3b^2}\le .462 ,
+\]
+with the correction taken as zero at $b=0$. The expectation is increasing
+in $d,b$ and the estimate follows at $d=.45$, $b\le.708$.
+The concave quadratic $z-.462z^2$ exceeds $.49$ at both endpoints of
+$[1,\sqrt2]$. Finally, $|\theta|\le3s$ on $I$, so the Taylor replacement
+costs at most $5s^2$ in position. Both integrands vanish unless
+$|\theta-(c_j-c_i)\cdot u^\perp|\le2\tau$. The bound
+$4\sqrt2\cdot5s^2/\tau<.001$ on the normalized error proves
+\eqref{fs:tent}.
+
+Consider sets of image points $A,C$ with no unit distance across them.
+Test their preimages with vertex weights $w_i,w'_j$ at the two ends.
+The cut inequality applies also to functions in $[0,1]$ with unjoined
+supports, with their masses interpreted as integrals, by integrating
+the superlevel inequalities and using Cauchy--Schwarz. Use all arcs
+meeting $I$, measuring angles from $u$. On each such arc retain only
+the first and second cells that occur in a pair of positive weights
+with
+\[
+              |\theta-(c_j-c_i)\cdot u^\perp|\le2\tau
+\]
+for some $\theta$ in the intersection of the arc with $I$.
+For a fixed cell at either end the total length of arcs in which it
+is retained is at most $L+6\tau+2H\le1.008L$, by the range of the
+other tangential coordinate. The total length of arcs used is at most
+$3L$. Sum the cut inequalities after multiplying by arc lengths.
+The integrated contribution of the indicated cell pair over $I$ is
+at least $.489q\tau$ times the product of the two weighted conditional
+fractions, by \eqref{fs:tent}. No such contribution has been removed.
+Cauchy--Schwarz over the arcs therefore gives, for
+$z_0=\sqrt{P^\sharp(A)Q^\sharp(C)}$,
+\[
+      .489 q\tau K^2 z_0^2
+         \le1.008 L\delta q K z_0+3L\eta,\qquad
+      .489\kappa z_0^2
+         \le1.008\delta z_0+3\cdot2^{-40}/\kappa .
+\]
+In particular $z_0<.093$. Upon normalization the two measures are
+$3/32$-linked, since $.093/(1-2^{-22})<3/32$.
+The first step of the proof of Lemma~\ref{lc:three} shows that one
+normalized measure has an atom of mass at least $1/6$.
+Consequently $P$ or $Q$ has an atom of mass at least $.16$.
+
+\subsection{A selection on one circle}
+
+Put $\delta_*=1.016\delta$. We next show that for image sets $A,C$ without a unit distance across,
+\begin{equation}\label{fs:cut}
+              \Gamma(A\times C)
+                 \le\delta_*\sqrt{P(A)Q(C)}+2^{-17}.
+\end{equation}
+Write $D_x,D_y$ for the two rectangles of normal width $W$ and
+tangential length $L$. In $WL^2\Gamma(A\times C)$ we integrate over
+$p\in D_x$, $\theta\in[\ell-L,\ell+L]$, retaining
+$p'=p+u+\theta u^\perp\in D_y$ and using the integrand
+$f(p)(A)f(p')(C)$. This is the change of variables from the second
+tangential coordinate to $\theta$, of Jacobian one.
+
+For each arc meeting the interval of integration, restrict the tested
+preimages to the cells containing first and second points of such
+pairs with $\theta$ in the arc. The cut test uses $p+R_\theta u$
+in place of $p'$. Their cells agree unless $p'$ is within $5s^2$ of
+a grid boundary. For each $\theta$ the area thereby lost is at most
+\[
+                 20(s^2/\tau)(W+3\tau)(L+3\tau).
+\]
+Indeed the cells meeting $D_y$ fit in the rectangle enlarged by
+$3\tau$ in both side lengths, and the fraction lost in a cell is at
+most $20s^2/\tau$. Accounting for the integration length $2L$ and
+dividing by $WL^2$, the loss is less than $2^{-18}$.
+
+A cell is retained on arcs of total length at most
+$L+2\tau+2H\le1.016L$, using the tangential projection of that
+cell. The total area of cells meeting either one of the rectangles
+exceeds the area of that rectangle by at most $2^{-29}WL$. Multiplying
+the cut inequalities by arc lengths, adding and using Cauchy--Schwarz
+as before gives
+\[
+ \Gamma(A\times C)\le
+  \delta_*(1+2^{-29})\sqrt{(P(A)+2^{-29})(Q(C)+2^{-29})}
+        +3\eta T^2/(WL)+2^{-18}.
+\]
+Since $\sqrt{(a+e)(b+e)}\le\sqrt{ab}+\sqrt{2e+e^2}$ for $a,b\in[0,1]$,
+this proves \eqref{fs:cut}.
+
+Interchange the ends if necessary, using just \eqref{fs:cut} and
+\eqref{fs:var} from now on. Suppose $P$ has an atom $p_0$ of mass
+$p\ge .16$. Write $C_0$ for its unit circle and $n=Q(C_0^c)$.
+The cut $\{p_0\},C_0^c$ gives
+\[
+                    pn\le\delta_*\sqrt{pn}+2^{-17}+2^{-22},
+                    \qquad n<1/320 .
+\]
+Here the last error in the first inequality follows by replacing
+$P_b(\{p_0\})$ by $p$ in the integral using \eqref{fs:var}.
+
+Select each image point on $C_0$ independently with probability $1/3$,
+obtaining a set $C$. Take $A$ to consist of the image points other
+than $p_0$ having no unit neighbour in $C$. Put $Z=\mathbb E[P(A)Q(C)]$
+for this selection. We claim
+\begin{equation}\label{fs:cov}
+        Z\le \mathbb E\Gamma(A\times C)+n/3+2^{-22}.
+\end{equation}
+Indeed the difference is the expectation of
+$\operatorname{av}_W P_b(A)(Q(C)-Q_b(C))$. In the factor in parentheses
+write each Bernoulli variable as its mean plus its centred part.
+The mean contributes $(Q_b(C_0^c)-n)/3$, so after multiplication
+and averaging its upper contribution is at most $n/3$. The expected
+absolute value of the centred sum for fixed $b$ is at most
+$|Q_b-Q|$ by independence and Cauchy--Schwarz. Since $P_b(A)\le1$,
+\eqref{fs:var} proves \eqref{fs:cov}. This step avoids any assumption
+of small total variation of the image distributions.
+
+By \eqref{fs:cut} and \eqref{fs:cov},
+\[
+   Z\le\delta_*\sqrt Z+2^{-17}+n/3+2^{-22},\qquad Z<1/500 .
+\]
+Every pair at distance different from one with second point on $C_0$
+has first point different from $p_0$. That first point has at most
+two unit neighbours on $C_0$, so the pair belongs to $A\times C$ with
+probability at least $4/27$. The desired left side of \eqref{fs:goal}
+is therefore at most
+\[
+       n+\tfrac{27}4\mathbb E\Gamma(A\times C)
+          \le n+\tfrac{27}4(\delta_*\sqrt Z+2^{-17})<47/5000 .
+\]
+
+\subsection{Concentration on squares}
+
+Use the configuration with $21$ edges in Section~\ref{fr:sec}. Recall
+that it has $12$ indices, with a midpoint $P$ between two opposite
+unit vectors and a second index $P'$ joined to those two vectors.
+Any assignment satisfying the $21$ prescribed distances has the same
+image at $P$ and $P'$.
+
+Call $z\in[5,T-5]^2$ good if the law of the image at a uniform point
+of the axis-parallel square $Q_z$ of side $s$ about $z$ has an atom
+of mass at least $3/4$.
+We prove
+\begin{equation}\label{fs:bad}
+        T^{-2}|\{z\in[5,T-5]^2:z\text{ is not good}\}|
+                         \le 2^{144}\sqrt\tau .
+\end{equation}
+
+Choose two independent uniform points $p,p+a$ of $Q_z$. Thus in the
+variables $p,a$ the density is $s^{-4}$ on
+\[
+         a\in[-s,s]^2,\qquad p\in R_{z,a}=Q_z\cap(Q_z-a).
+\]
+Except on the null set $a=0$, orient the initial configuration with
+its two opposite unit vectors perpendicular to $a$, using the positive
+right-angle turn of $a/|a|$ for the first of them. Keep the same
+orientation convention, including the choice of rotations for the two
+diamonds, for every $a$. Rotate the configuration other than $P'$ through
+an independent uniform angle $t\in[-D_1,D_1]$, translate it by $p$,
+and use $p+a$ for $P'$. Draw images at all indices.
+
+Fix an edge and direct it from $P'$ if incident with that index.
+The two positions can be written
+\[
+     p_1=p+w(t),\qquad p_2=p_1+R_tu+\ell_0u^\perp ,
+\]
+where $u$ is a fixed rotation of $a/|a|$ for this edge.
+Here $|w(t)-w(0)|\le3D_1$, $|w(0)|\le3$, and $\ell_0=0$
+except for the edges starting at $P'$, where $w(t)=a$ and
+$\ell_0u^\perp=-a$. In estimating the failure probability replace
+$p_2$ by
+\[
+                 p_1+u+(\ell_0+t)u^\perp .
+\]
+The cell can change with probability less than $2^{-35}$ in the
+experiment for a fixed $z$. Indeed for fixed $a,t$ the displacement
+error has norm at most $D_1^2/2$. Enlarge the starting rectangle to
+$Q_z$ and count the strips along grid boundaries in both coordinates,
+as in the proof of Theorem~\ref{fr:main}. With measure $dp/s^2$ the
+loss is at most $2D_1^2/\tau$. The mass of $[-s,s]^2$ for $da/s^2$
+is four.
+
+We detail the averaging needed to use \eqref{fs:goal} on these edges.
+At fixed $z,a$ change variables from $p,t$ to the three coordinates
+\[
+         r=p_1\cdot u,\quad v=p_1\cdot u^\perp,\quad
+                         v'=v+\ell_0+t .
+\]
+This preserves volume, by translating $p$ for each $t$ and then
+replacing $t$ by $v'$. The two positions after linearization are
+$ru+vu^\perp$ and $(r+1)u+v'u^\perp$. Average over rectangular boxes
+in $r,v,v'$ of respective side lengths $W,L,L$. For a box with centre
+$r_0,v_0,v'_0$ put $x=r_0u+v_0u^\perp$ and $\ell=v'_0-v_0$.
+Its mean probability of failure is exactly the left side of
+\eqref{fs:goal}.
+
+For an upper bound on the original integral of this nonnegative
+probability we may integrate the box means over all centres with
+\begin{equation}\label{fs:enlarge}
+   x\in R_{z,a}+w(0)+[-4D_1,4D_1]^2,\qquad
+                    |\ell-\ell_0|\le D_1+L .
+\end{equation}
+Indeed every triple $r,v,v'$ in the original region is covered by
+boxes whose centres have total volume $WL^2$, all inside this
+enlargement. Use Fubini and $dx\,d\ell=dr_0\,dv_0\,dv'_0$.
+Throughout it $|\ell|\le2s$ and $x,y=x+u+\ell u^\perp$ are in
+$[1,T-1]^2$, using the initial radius bound $1+\sqrt3$ of the
+configuration. In the measure
+\[
+                     \frac{da}{s^2}\,\frac{dx\,d\ell}{2D_1s^2}
+\]
+the total volume of \eqref{fs:enlarge}, integrated over the possible
+$a$, is
+\[
+                    (1+L/D_1)(1+16D_1/s)^2<1.04 ,
+\]
+by the side lengths $s-|a_i|$ of $R_{z,a}$.
+
+Let $B_e(z)$ be the measure in this enlargement, for the edge $e$,
+of centres for which $(x,u)$ or $(y,u)$ is not regular. We have
+\begin{equation}\label{fs:bev}
+          T^{-2}\int_{[5,T-5]^2}B_e(z)\,dz\le16\cdot2^{129}\sqrt\tau .
+\end{equation}
+In fact for fixed $a$, fixed $x-z$ and $\ell$, both $x$ and $y$
+are translates of $z$. Integrating each exceptional indicator over
+$z$ is bounded by its integral on the torus for this $u$. The volume
+for $x-z,\ell$ including the normalization is at most
+$(1+L/D_1)(1+8D_1/s)^2<1.04$. The distribution of $u$ from $da/s^2$
+has density at most $2\pi$ relative to uniform angular probability,
+by enlarging the square of possible $a$ to the disk of radius $\sqrt2s$.
+This proves \eqref{fs:bev} by Lemma~\ref{fs:reg} separately at both ends.
+In particular we did not need a bound uniform in the direction at a
+fixed centre.
+
+A union bound over the edges shows that the probability of different
+images at $p,p+a$ is at most
+\[
+                21(1.04\cdot47/5000+2^{-35})+\sum_e B_e(z) .
+\]
+If $z$ is not good, this probability is greater than $1/4$, since the
+agreement probability is the sum of squared atom masses of the image
+law on $Q_z$. Consequently $\sum_e B_e(z)>1/32$ at such $z$.
+Using \eqref{fs:bev} proves \eqref{fs:bad}.
+
+\subsection{Passing to a longer displacement}
+
+At each good centre $z$ let $a_z$ denote the unique atom of mass at
+least $3/4$. For two such centres $z,z'$ we claim
+\begin{equation}\label{fs:exact}
+           \big||z-z'|-1\big|\le s/8 \quad\Longrightarrow\quad
+                                 |a_z-a_{z'}|=1 .
+\end{equation}
+Choose an arc containing the direction of $z'-z$ in its closure.
+For each step on the arc the translation of $Q_z$ overlaps $Q_{z'}$
+on at least a fraction $1-\sqrt2(1/8+H/s)>4/5$ of its area.
+Use the preimages of the two atoms restricted to cells meeting the
+respective squares. Their pairing is at least
+$(4/5-1/4-1/4)s^2/T^2$ by subtracting both exceptional masses. If
+the two atoms were at distance different from one, the cut test
+would bound this by $\delta(s+2\tau)^2/T^2+\eta$, a contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{fs:main}]
+Let $N=\lceil4/\sqrt s\rceil\le2^{13}\tau^{-1/4}$ and let $e_2$ be
+the vertical unit vector. At each of
+$z+j e_2/N$, $0\le j<N$, place the configuration used above with
+that point at $P$, with the two opposite vectors horizontal and
+with $P'$ at $z+(j+1)e_2/N$. The two prescribed distances from $P'$
+differ from one by at most $1/(2N^2)<s/8$ and all other prescribed
+distances equal one.
+
+Take $z$ in $[8,T-8]^2$. All the centres just specified are in
+$[5,T-5]^2$. To see the upper vertical bound even at the last step,
+note that the tips about which we rotate the two diamonds are
+horizontal from $P$, so every offset has vertical component at most
+$\sqrt3$ in absolute value. The possible $z$ occupy a fraction at
+least $1/4$ of the full box. Those where any of the at most $12N$
+centres is not good occupy at most
+\[
+              12N\,2^{144}\sqrt\tau <1/4
+\]
+of the full box by \eqref{fs:bad}. Thus some $z$ has all centres good.
+By \eqref{fs:exact} the atoms realize all the prescribed distances
+exactly. The midpoint constraint gives $a_z=a_{z+e_2}$. Applying
+\eqref{fs:exact} to these two centres contradicts this equality.
+\end{proof}
+
+\section{The norm test on a product of two planes}\label{ft:prod}
+
+In this section $D=[0,T)^4$ contains two planes and every step consists
+of a unit vector in each. The two angular partitions may differ and all
+their products are used. The realization of the graph still takes
+values in just one plane.
+
+\begin{theorem}\label{ft:main}
+Suppose $T\ge32$, $T/\tau$ is integral, $\tau\le2^{-1024}$ and both
+angular partitions have maximum length at most $2^{-38}\sqrt\tau$.
+For an arbitrary balanced assignment admitting a planar realization
+with unit edges, the norm test \eqref{ln:norm} at $1/50$ is impossible.
+In fact some angular box admits nonnegative functions $a,c$ on the
+vertices with unjoined supports and
+\begin{equation}\label{ft:weighted}
+  \langle\mathcal I a,S_B\mathcal I c\rangle>
+       \tfrac1{50}\|a\|_2\|c\|_2+
+       2^{-100}\frac{\tau^3}{T^4}\|a\|_\infty\|c\|_\infty .
+\end{equation}
+\end{theorem}
+
+The functions used in \eqref{ft:weighted} need not be indicators.
+This is important in passing from one plane to two. The norm test
+would imply the reverse inequality even without the last term by
+Cauchy--Schwarz and nonnegativity of the surplus.
+
+\begin{proof}
+Assume the reverse weak inequalities in \eqref{ft:weighted}. Use
+$s,D_1,L,W$ from Section~\ref{fs:sect} and put
+\[
+           q=\tau^4/T^4,\qquad K=(L/(2\tau))^2,\qquad
+           \eta=2^{-40}(L\tau)^2/T^4 .
+\]
+We give the changes to that proof in detail. A direction $u=(u_1,u_2)$
+consists of two unit vectors, uniform independently when randomized.
+Use normal and tangential coordinates separately in each plane. Thus
+$J_u$ now averages on the product of the two tangential intervals,
+and the average of width $W$ is over both normal coordinates.
+
+Replace the micro-square field by
+\[
+       G(p)=F(p)\prod_{j=1}^2
+               4\Lambda\big(2(p_j-c_{ij})/\tau\big)
+\]
+on the cell of centre $c_i=(c_{i1},c_{i2})$, where
+$\Lambda(v)=(1-|v_1|)_+(1-|v_2|)_+$.
+In $V$ replace $\operatorname{av}_{\kappa\tau}J_uG(x+bu)$ by
+$J_uG(x)$. The bound of Lemma~\ref{fs:reg} is unchanged.
+Indeed $G-F$ has zero integral on every cell and squared norm at most
+$32$, since the scalar multiplier has mean one and is at most $16$.
+The mean squared Fourier multiplier of $J_u$ is at most
+$4\sqrt2/(L|\xi|)$ by using a planar component of frequency norm at
+least $|\xi|/\sqrt2$. The length of a normal shift is at most
+$W/\sqrt2$. The proof of that lemma therefore gives
+\[
+          \mathbb EV\le 128W/L+8\pi\sqrt2\cdot32\tau/L
+                            \le2^{41}\tau/L .
+\]
+
+Take $x,y$ as in the two-rectangle argument with
+$y_j=x_j+u_j+\ell_j u_j^\perp$, $|\ell_j|\le2s$. Use $P,Q,\Gamma$
+as there with the indicated product averages and assume both ends
+regular. The measures $P^\sharp,Q^\sharp$ are now the image
+components of $J_uG$ at the two ends. The scalar and vector error
+bounds $2^{-22}$ and $2^{-21}$ are unchanged.
+
+\medskip
+\noindent\emph{A weighted comparison on the narrow strips.}
+For a single planar unit vector $v$ put
+\[
+           M_v(d)=\int_{\mathbb R}\Lambda(dv+t v^\perp)\,dt .
+\]
+This even function is bounded by $2\sqrt2$ and satisfies
+\begin{equation}\label{ft:log}
+          M_v(d-d')\ge \sqrt{M_v(2d)M_v(2d')} .
+\end{equation}
+For completeness, the integrand as a function of $(d,t)$ is
+log-concave, since each tent factor is log-concave. For the two slices
+at $2d,-2d'$ suppose both integrals positive and normalize the slices
+to probability densities $g,h$. On the interiors of their interval
+supports the increasing map $R$ equating the two distribution functions
+is differentiable and satisfies $R'=g/(h\circ R)$. In the middle
+slice integrate over $t=(r+R(r))/2$. After division by the geometric
+mean of the original integrals, log-concavity bounds this integral
+below by
+\[
+               \int\sqrt{g(r)h(R(r))}\,(1+R'(r))/2\,dr
+                      \ge\int g(r)\,dr=1 .
+\]
+This proves \eqref{ft:log}, including zero integrals by nonnegativity.
+
+Write $P^\sharp=K^{-1}\sum_i w_i f(c_i)$. Here $w_i=w_{i1}w_{i2}$
+is obtained by integrating the two tents. In component $j$ divide the
+integral of $4\Lambda$ along the tangential segment by $2\tau$.
+Changing variables gives
+\[
+         0\le w_{ij}\le M_{u_j}(2d_{ij}),\qquad
+         d_{ij}=(c_{ij}-x_j)\cdot u_j/\tau .
+\]
+If $w_{ij}>0$, the absolute normal and tangential distances of
+$c_{ij}$ from $x_j$ are at most $\tau/\sqrt2$ and $L/2+\tau/\sqrt2$,
+respectively. The corresponding cells fit in a rectangle of sides
+$4\tau,L+3\tau$. There are at most $5L/\tau$ such planar cells,
+hence at most $100K$ product cells of positive weight.
+Use $w'_k,d'_{kj}$ at the other end.
+
+Consider $w_iw'_k>0$. For each component integrate the cell overlap
+tent over $I_j=[\ell_j-L-4\tau,\ell_j+L+4\tau]$ in angular coordinates
+relative to $u_j$. The same computation as in \eqref{fs:tent}, now
+using \eqref{ft:log}, shows that after division by $\tau$ the result
+is at least
+\[
+  M_{u_j}(d'_{kj}-d_{ij})-2^{-21}
+                      \ge\sqrt{w_{ij}w'_{kj}}-2^{-21}.
+\]
+Indeed the complete linearized support lies in $I_j$ by the above
+tangential bounds and $4\sqrt2\cdot5s^2/\tau<2^{-21}$. By
+nonnegativity and the upper bound $3$ for each square root, the
+product of the normalized integrals is at least
+$\sqrt{w_iw'_k}-6\cdot2^{-21}$.
+
+For image sets $A,C$ with no unit distance across use as test functions
+the two preimage indicators multiplied by $\sqrt{w_i},\sqrt{w'_k}$.
+Retain cells separately on each box by the same active restrictions
+as in the proof of \eqref{fs:tent} in each plane. A given cell is
+retained on boxes of total angular area at most $(1.008L)^2$, since in
+each plane the interval of possible angles has length at most
+$L+6\tau$ before adding the two end arcs. The total area tested is at
+most $9L^2$. Put $z_0=\sqrt{P^\sharp(A)Q^\sharp(C)}$. The integrated
+lower bound for the pairing is
+\[
+              q\tau^2K^2(z_0^2-600\cdot2^{-21}z_0).
+\]
+For the error term here use
+$\sum_i\sqrt{w_i}f(c_i)(A)\le10K\sqrt{P^\sharp(A)}$
+by Cauchy--Schwarz and the cell count, and likewise at the other end.
+In the upper bound from \eqref{ft:weighted}, the squares of the
+weights of the two functions give exactly $w_i,w'_k$. The product
+of their supremum norms is at most nine. Cauchy--Schwarz over boxes
+gives the upper bound
+\[
+             \delta q K(1.008L)^2 z_0+81L^2\eta ,
+                 \qquad \delta=1/50 .
+\]
+Consequently
+\[
+ z_0^2\le(4\delta(1.008)^2+600\cdot2^{-21})z_0+1296\cdot2^{-40},
+ \qquad z_0<.082 .
+\]
+The normalized measures are again $3/32$-linked and give an atom of
+mass at least $.16$ in $P$ or $Q$.
+
+\medskip
+\noindent\emph{The wider rectangles.}
+Use indicators in \eqref{ft:weighted}. In deriving \eqref{fs:cut},
+the relative excess volume from whole cells and the relative excess
+angular area for a fixed cell are at most
+\[
+ [(1+3\tau/W)(1+3\tau/L)]^2-1,\qquad
+ [1+2\tau/L+2H/L]^2-1 ,
+\]
+bounded by $2^{-29}$ and $.016$, respectively. The change of cells from angular linearization
+costs at most $4\cdot40(s^2/\tau)(1+2^{-29})<2^{-18}$ after
+normalization, using four spatial coordinates and two angular
+intervals of length $2L$. The additive cost is at most
+$9\eta T^4/(WL)^2$. Thus \eqref{fs:cut} still holds with error
+$2^{-17}$ and $\delta_*=1.016\delta$. The proof from \eqref{fs:var} and \eqref{fs:cut} through
+the random selection on the unit circle uses the planarity of the
+\emph{image} only, so \eqref{fs:goal} follows unchanged.
+
+\medskip
+\noindent\emph{Two uses of the midpoint configuration.}
+Use two independent copies of the experiment with $p,p+a$ in the two
+planes, pairing the same indices across planes and drawing each
+index's image from its product cell. Each prescribed edge has the
+same form as before in both planes, with independent choices of the
+two small rotations. The linearization error is at most
+$4^2\cdot4D_1^2/\tau<2^{-35}$. The cover by boxes in the three
+coordinates per plane is a product, so the total volume factor in
+\eqref{fs:enlarge} is less than $1.04^2$. In estimating
+\eqref{fs:bev} the two angular densities give a factor $(2\pi)^2$,
+and $2\cdot1.04^2(2\pi)^2<128$. The two ends are still translates
+of the common centre $z$ for fixed relative coordinates. Thus
+\[
+       T^{-4}\int_{[5,T-5]^4}B_e(z)\,dz\le128\cdot2^{129}\sqrt\tau .
+\]
+As $21(1.04^2\cdot47/5000+2^{-35})+1/32<1/4$, the fraction of the full box
+occupied by centres in $[5,T-5]^4$ that fail to have an atom of
+mass at least $3/4$ in the side-$s$ cube is at most
+$32\cdot21\cdot128\cdot2^{129}\sqrt\tau<2^{146}\sqrt\tau$.
+
+Given two good centres at distances within $s/8$ of one in both
+planes, use the box of the two directions in the proof of
+\eqref{fs:exact}. The cube overlap fraction exceeds $(4/5)^2$.
+After subtracting $1/4+1/4$ this still exceeds
+$\delta(1+2\tau/s)^4+\eta T^4/s^4$. Thus the two atoms have unit
+distance in the realization. Finally use the chain of $N$ configurations
+from Theorem~\ref{fs:main} in both planes, moving vertically at the
+same time in each. The initial region $[8,T-8]^4$ occupies at least
+$1/16$ of the full volume, and $12N\cdot2^{146}\sqrt\tau<1/16$.
+A translate with every centre good gives the same equality and unit
+distance contradiction.
+\end{proof}

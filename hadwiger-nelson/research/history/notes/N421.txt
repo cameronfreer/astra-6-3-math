@@ -1,0 +1,700 @@
+\title[Local tests for unit distances]{Local tests for transferring colour obstructions to unit-distance graphs}
+
+\begin{abstract}
+Let $\mu_k$ be the infimum of the probability of agreement at a uniform unit displacement in a periodic grid colouring of the plane with $k$ colours. We give a finite criterion for transferring a bound $\mu_k\ge2^{-e}$ to a graph. It uses a separate comparison on each short arc, with operator norm error at most $1/(2k^2)$ for normalized arc averages. The error is independent of $e$ and of the number of real planes in a product construction. The proof restricts the comparison on each arc to the possible sites of agreement of two majority colours. We also give a rational test using only sets with no edges between them, and consider the effect of discrete auxiliary coordinates. We construct finite local transitions with two different denominator valuations and prove an obstruction to realizing a product of these transitions by global algebraic points. For independent, uniformly distributed nonzero residues with rare poles, the two-sided local comparison with nonnegative edge matrices already forces order doubly exponential in a power of $2^e$. The transfer criterion leaves open the construction of graphs with these estimates outside this class.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A periodic grid colouring is a labelling of the half-open squares of side $1/p$ in the coordinate grid of $\mathbb R^2$, repeated with period $T$ in each coordinate, where $p,T$ are positive integers. Write $\mu_k$ for the infimum, over these colourings with $k$ labels, of the probability that $x$ and $x+y$ have the same label. Here $x$ is uniform modulo the periods and $y$ is independent and uniform on the unit circle.
+
+Benjamin Przybocki \cite[\S1 and Appendix~A]{Prz} used rotation averages and translated grids to construct a finite six-chromatic unit-distance graph. For $k\ge2$ one can start from a labelled Fourier certificate of normalized gap at least $2^{-e}$. In the simplex normalization of \cite[Proposition~5]{RG} this gives $\mu_k\ge2^{-e}$. The same conclusion holds for the matrix normalization in \cite[\S9]{PC}, taking the sole length to be one, the cost matrix to be the identity and the gap to be $g/a$. The transfer in \cite[Theorem~1]{PC} uses a global comparison of characters with accuracy proportional to the gap. Here we ask which local estimates would suffice with a coarser accuracy. The result is conditional on the local estimates. In particular the proof by itself gives no new unconditional bound on the size of a six-chromatic graph.
+
+There are two issues with localization. The first is that an agreement may be very rare. An estimate of constant accuracy for each arc cannot merely be integrated over directions. We choose a colour in each of a set of coarse cells and restrict the errors to the regions where these choices may agree. The second is the presence of several real planes, for instance at the real embeddings of a number field. Counting rectangles of possible contacts by size alone could introduce an exponential dependence on the number of planes. We use the actual probability of a contact. The product of independent circle measures then causes no loss in the error allowed for a single normalized comparison.
+
+Proposition~\ref{ln:bias} constructs finite auxiliary transitions with varying valuations at split primes and a uniform comparison for their products. Lemma~\ref{ln:field} gives number fields with the required large residue cardinalities. A separate issue is the simultaneous realization of the finite and real projections. In Proposition~\ref{ln:restriction} we prove a necessary condition involving the denominators of adjacent algebraic points when the real coordinates used in the comparison are all the embeddings of a totally real field. Theorem~\ref{ln:entropy} gives a double exponential lower bound for a different class defined by independence of the denominator residues at a random vertex. The map to real cells in that result can be arbitrary. Corollary~\ref{ln:depend} allows a bounded change in the law of the residues.
+
+\section{The local operator criterion}
+
+Use integers $k,d\ge1$, $e\ge0$, and put
+\begin{equation}\label{ln:param}
+ \begin{aligned}
+ \epsilon&=2^{-e},& b&=\lceil\log_2 k\rceil,& m&=\lceil\log_2 d\rceil,\\
+ T&=2^{e+m+6},& r&=2^{-2(e+2b+m+16)},&
+               h&=2^{-e-m-10}r .
+ \end{aligned}
+\end{equation}
+The domain $D=[0,T)^{2d}$ consists of $d$ real planes restricted to a box. Use volume divided by $T^{2d}$ on this box. Let $\mathcal Q_s$ be its partition into half-open cubes of side $s$ in the coordinate grid, for any dyadic power $s$ dividing $T$. We use the coarse and fine cells of sides $r,h$ from \eqref{ln:param}, respectively.
+
+For a tuple of angles $t$ write
+\[
+         W(t)=(U(t_1),\ldots,U(t_d)),\qquad U(v)=(\cos v,\sin v).
+\]
+Define $Sg(x)=\mathbb E_t g(x+W(t))$, where the angles are independent uniform on a full turn and functions on $D$ are extended by zero. In particular there is no wrapping in $S$. Partition each angular circle into $8/h$ equal half-open arcs starting at zero and use the resulting product boxes $B$. Write $S_B$ for the same operator conditional on $t\in B$, using probability one in that box. We have
+\begin{equation}\label{ln:arc}
+ S=\mathbb E_B S_B,\qquad
+           \|W(t)-W(t')\|_\infty\le h\quad(t,t'\in B),
+\end{equation}
+with all boxes equally likely.
+
+Let $G$ be a finite simple graph with vertex set $V$ and a strictly positive probability $\lambda$ on $V$. Give each vertex a fine cell so the mass there is $(h/T)^{2d}$ in every cell. Write $V_Q$ for the vertices in any fine or coarse cell $Q$. Define $\mathcal I:L^2(V,\lambda)\to L^2(D)$ by taking conditional means on the fine cells and extending as constants there. It is a contraction by Jensen's inequality. Its adjoint puts at each vertex the mean on its fine cell. Matrices act by $(Af)(v)=\sum_w A_{vw}f(w)$, so that $\lambda$ enters in the inner product. A matrix is supported on edges if it vanishes at every ordered pair that is not an edge.
+
+\begin{theorem}\label{ln:main}
+Suppose $\mu_k\ge\epsilon$. For every angular box $B$ suppose there is a real matrix $A_B$ supported on edges and an entrywise nonnegative matrix $R_B$ such that
+\begin{equation}\label{ln:norm}
+       \|\mathcal I^*S_B\mathcal I+R_B-A_B\|_{2\to2}
+                               \le\delta,\qquad \delta=\frac1{2k^2}.
+\end{equation}
+Then $\chi(G)>k$. More precisely, for every labelling $c:V\to\{1,\ldots,k\}$ one has
+\begin{equation}\label{ln:weighted}
+  \mathbb E_B\sum_{v,w:\,c(v)=c(w)} \lambda(v)(A_B)_{vw,+}
+                                     \ \ge\ \frac{\epsilon}{3k^2},
+\end{equation}
+where $z_+=\max(z,0)$. Neither symmetry nor positivity of $A_B$ is required.
+\end{theorem}
+
+There is no assumption relating the map to the cells to any geometric realization of $G$. In particular, if the vertices are mapped to algebraic points of the plane so that each edge has length one, the image requires more than $k$ colours. Indeed any proper colouring of the image would pull back to one of $G$. This allows coincidences of nonadjacent vertices and gives an obstruction on at most $|V|$ vertices. Adding all unit pairs and taking a minimal induced subgraph still requiring more than $k$ colours gives chromatic number exactly $k+1$, by deleting and then restoring one vertex. The weights in \eqref{ln:weighted} can instead be summed on unordered edges and normalized by their total mass. For example, if $R_B=0$ and $A_B$ is nonnegative, its operator norm is at most $1+\delta$, so the total mass is at most $1+\delta$.
+
+\subsection{A product of circle measures}
+
+\begin{lemma}\label{ln:product}
+Any labelling by $k$ colours on the coarse cells of $D$, with indicator functions $m_i$, satisfies
+\[
+               M:=\sum_{i=1}^k\langle m_i,S m_i\rangle
+                                     \ge\mu_k-2d/T.
+\]
+\end{lemma}
+
+\begin{proof}
+Extend the labelling periodically with periods $T$. Choose a uniform translation $X$ modulo these periods in the product, and independent uniform planar rotations $O_1,\ldots,O_d$. Pull the labelling back to the plane by
+\[
+                  z\longmapsto X+(O_1 z,\ldots,O_d z).
+\]
+On a square $[0,L)^2$, with $L$ an integer larger than two, this is a finite polygonal partition up to line segments. On periodizing that square the agreement probability is at least $\mu_k$, since the partition can be approximated in area by grid colourings. Indeed only cells meeting a boundary line segment need be lost, and both endpoints in the periodic square have uniform marginals. Without periodizing the square, using the pullback on the whole plane and starting uniformly on the square, the change is at most $2/L$. Now average over $X$ and all rotations. Given the starting point and unit direction in the plane, the image modulo the periods is uniform by $X$, independently of the image directions, which are independent uniform by the rotations. Thus the periodic product agreement is at least $\mu_k-2/L$ for every such $L$. Let $L$ increase and remove wrapping in the product, at a cost of at most $2d/T$ by the union bound over coordinates.
+\end{proof}
+
+\subsection{A projection estimate}
+
+Write $P_r$ for averaging on the coarse cells. We give details of the Fourier estimate to keep the dependence on the number of factors explicit.
+
+\begin{lemma}\label{ln:smooth}
+If $g_i\ge0$ are finitely many rectangular step functions on $D$ and $\sum_i g_i\le1$, then
+\[
+    \left|\sum_i\langle P_r g_i,S P_r g_i\rangle
+                         -\sum_i\langle g_i,S g_i\rangle\right|
+                    \le512 d^{1/4}\sqrt r.
+\]
+\end{lemma}
+
+\begin{proof}
+Extend by zero to the torus of side $2T$, represented in $[-T/2,3T/2)^{2d}$ with measure $dx/T^{2d}$. Extend the partition by the same grid and take the circle convolutions there. This preserves both pairings.
+
+A circle integral at a frequency of norm $v>0$ in turns has modulus at most $\min(1,32/\sqrt v)$. For $v\ge1$ rotate the angle so the phase in turns is $v\cos t$. Remove the parts within $v^{-1/2}$ of $0,\pi$ modulo $2\pi$. On the remainder divide into at most six intervals where the derivative has constant sign and is monotone. Its absolute value is at least $2\sqrt v/\pi$. Integration by parts with the reciprocal derivative bounds each integral before normalization by $3/(4\sqrt v)$, and the removed length is at most $4/\sqrt v$.
+
+At a nonzero frequency $\xi\in(2T)^{-1}\mathbb Z^{2d}$ one of the planar components has norm at least $|\xi|/\sqrt d$. The multiplier of $S$ is a product and therefore has modulus at most $32 d^{1/4}/\sqrt{|\xi|}$. On frequencies above $1/r$ this gives
+\[
+                    \|(I-P_r)S\|\le32 d^{1/4}\sqrt r.
+\]
+On the remaining frequencies $\|\nabla S\|\le64\pi d^{1/4}/\sqrt r$ by Parseval. The estimate $\|f-P_r f\|_2\le r\|\nabla f\|_2$ follows by Cauchy--Schwarz on each coordinate interval and the orthogonality of the successive projection differences. Thus the unrestricted operator norm of $(I-P_r)S$ is at most $256d^{1/4}\sqrt r$. The energy difference for $g_i$ is, up to sign, the pairing of $g_i-P_rg_i$ with $S(g_i+P_rg_i)$, by symmetry. Insert $I-P_r$ on this last factor and sum by Cauchy--Schwarz using $\sum_i\|g_i\|_2^2\le1$.
+\end{proof}
+
+\subsection{Restricting the two inputs}
+
+\begin{proof}[Proof of Theorem~\ref{ln:main}]
+Fix the labelling $c$ and choose in each coarse cell $Q$ an index $i_Q$ of maximal mass in $V_Q$. Write $D_i$ for the union of cells choosing $i$, and $m_i=1_{D_i}$. Use $M$ as in Lemma~\ref{ln:product}. On $D$ set
+\[
+                        g_i=m_i\,\mathcal I1_{\{c=i\}}.
+\]
+We have $\sum_i g_i\le1$ and $P_r g_i\ge m_i/k$. Since $S$ preserves nonnegativity, Lemma~\ref{ln:smooth} gives
+\begin{equation}\label{ln:energy}
+                    \sum_i\langle g_i,Sg_i\rangle
+                         \ge M/k^2-512d^{1/4}\sqrt r .
+\end{equation}
+
+Fix an angular box $B$ and write $M_B=\sum_i\langle m_i,S_Bm_i\rangle$. For each $i$ take the pairs $x,y\in D_i$ for which $y=x+W(t)$ for some $t\in B$. Let $E_{i,B}$ be the union of the entire fine cells containing a first endpoint of such a pair and $F_{i,B}$ the corresponding union for the second endpoints. Both are contained in $D_i$. If $|E|$ denotes volume divided by $T^{2d}$, we have
+\begin{equation}\label{ln:active}
+       \sum_i |E_{i,B}|\le M_B+8dh/r,\qquad
+       \sum_i |F_{i,B}|\le M_B+8dh/r.
+\end{equation}
+Indeed for every $x\in E_{i,B}$ and every $t\in B$, $x+W(t)$ is within sup distance $2h$ of $D_i$, by \eqref{ln:arc} and the fine cell diameter in that norm. If it does not belong to $D_i$, some coordinate is within $2h$ of $r\mathbb Z$, including when the point leaves $D$. For fixed $t$, a uniform $x\in D$ has probability at most $8dh/r$ of this boundary event by the union bound. The sets $E_{i,B}$ are disjoint as $i$ varies. Average in $t$, and for the other bound reverse the displacement.
+
+Let $a_{i,B}$ indicate vertices labelled $i$ with cell in $E_{i,B}$, and $b_{i,B}$ indicate those in $F_{i,B}$. By the choice of these regions,
+\[
+     \langle g_i,S_B g_i\rangle
+                 =\langle\mathcal I a_{i,B}, S_B\mathcal I b_{i,B}\rangle .
+\]
+Apply \eqref{ln:norm} on these two inputs, discarding the nonnegative pairing with $R_B$. The total operator error for the box is bounded by
+\[
+     \delta\sum_i\|a_{i,B}\|_2\|b_{i,B}\|_2
+                        \le \delta(M_B+8dh/r)
+\]
+by Cauchy--Schwarz and \eqref{ln:active}. The remaining terms $\langle a_{i,B},A_B b_{i,B}\rangle$ are bounded above in sum by the monochromatic mass with positive parts in \eqref{ln:weighted} for this box. Since $\mathbb E_B M_B=M$, averaging and applying \eqref{ln:energy} give the lower bound
+\[
+                 (k^{-2}-\delta)(\mu_k-2d/T)
+                         -512 d^{1/4}\sqrt r -8\delta dh/r.
+\]
+The three error bounds $2d/T\le\epsilon/32$, $512 d^{1/4}\sqrt r\le\epsilon/(128k^2)$ and $8dh/r\le\epsilon/128$ prove \eqref{ln:weighted}. All summands vanish in a proper colouring, which is impossible.
+\end{proof}
+
+\begin{remark}
+For the chromatic conclusion, \eqref{ln:norm} may be replaced by
+\[
+   \langle\mathcal I1_A,S_B\mathcal I1_C\rangle
+                    \le\delta\sqrt{\lambda(A)\lambda(C)}
+\]
+for every pair of unjoined vertex sets $A,C$, meaning there is no edge from one to the other. Indeed the sets used for each pairing in a proper colouring are unjoined. There is also a version permitting an additive error $\eta$ on the right for each such test. It suffices that $k\eta<\epsilon/(3k^2)$, as this error is averaged in $B$.
+\end{remark}
+
+\section{Finite tests and size}
+
+There is a finite algebraic sufficient test for \eqref{ln:norm}. In each angular interval take the midpoints of $J$ equal subintervals and use the product of the uniform measures on these lists to define $S'_B$. Then
+\begin{equation}\label{ln:quad}
+               \|\mathcal I^*(S_B-S'_B)\mathcal I\|_{2\to2}
+                                      \le 4d/J.
+\end{equation}
+In fact for a single translation, the compression to fine cell constants is an average of grid translations, obtained by rounding the displacement divided by $h$ with independent uniform offsets in $[0,1)$ before taking floors. This follows by integrating the starting point over its cell, and a shift outside $D$ has value zero. Each discrete translation is a contraction. Couple an angle with the midpoint of its subinterval. Each coordinate of the displacement changes by at most $h/J$. Using the same offsets, the chance that a rounded coordinate changes is at most $1/J$, hence the chance that any changes is at most $2d/J$. The norm of a difference of two contractions is at most two. Averaging proves \eqref{ln:quad}. Thus it suffices to use $J\ge16dk^2$ and error $1/(4k^2)$ in the matrix test with $S'_B$. For rational or real algebraic input data, all these comparisons are algebraic since the angles are rational multiples of a turn. The weighted operator norms can for instance be checked by conjugating by the diagonal matrix of square roots of the vertex masses and testing positive semidefiniteness.
+
+There is also an entirely rational sufficient test for the chromatic conclusion when the vertex masses are rational. Take $J=32dk^2$ and at each product of midpoints approximate every coordinate of the displacement by a rational within $h/J$. The midpoints give algebraic coordinates, so this is a finite operation. Use the resulting rounded grid translations with their rational probabilities to define $T_B$ on the fine cell constants, including zero outside $D$. The same coupling bounds the compressed error by $8d/J\le1/(4k^2)$. Test for all unjoined $A,C$ and every $B$ that
+\[
+            \langle\mathcal I1_A,T_B\mathcal I1_C\rangle^2
+                     \le \frac{\lambda(A)\lambda(C)}{16 k^4}.
+\]
+All the tests are rational. Taking square roots and adding the error from rounding gives the unjoined-set criterion.
+
+The numbers of fine cells and angular boxes are respectively
+\begin{equation}\label{ln:size}
+         2^{2d(4e+4b+4m+48)},\qquad
+         2^{d(3e+4b+3m+45)} .
+\end{equation}
+Both are polynomial in $k,2^e$ for fixed $d$. If there are at most $N$ vertices per fine cell, the resulting conditional order bound is $N$ times the first number in \eqref{ln:size}. For example let $k=5$ and $e=907153079000$, corresponding to the strict input in \cite[Theorem~1]{EN}. To see the periodic implication directly, restrict a periodic table to a uniformly translated square of area $2^{26}$. The cited lower bound $2^{-907153078974}$ concerns pairs with both endpoints in that square. Allowing every unit step from the square and averaging over translations gives the desired inequality after division by its area. For $1\le d\le256$ the exponent of the first number is less than $2^{52}$. Even $N\le2^{2^{16e}}$ would then give fewer than $2^{2^{2^{65536}}}$ vertices. This implication presupposes a graph satisfying the local criterion.
+
+\begin{example}
+Take one vertex of equal mass per fine cell. Join two cells if their closures contain a pair whose difference is $W(t)$ for some $t$. This finite graph satisfies \eqref{ln:norm} with error zero, taking $A_B=\mathcal I^*S_B\mathcal I$ and $R_B=0$. For a fixed angular box each row of $A_B$ has at most $3^{2d}$ nonzero entries. Indeed in each coordinate the starting interval has length $h$ and the step ranges over an interval of length less than $h$. The cells at the two ends of an edge must be distinct since $\sqrt2 h<1$. Their centres in each planar factor have distance within $\sqrt2 h$ of one. The graph thus gives a small finite comparison problem at nearly unit lengths. The centre assignment itself need not give unit edges.
+\end{example}
+
+\subsection{Finite interpretation of the transfer}
+
+For rational or algebraic input and the sufficient tests just given, the transfer in Theorem~\ref{ln:main} uses only elementary finite arguments and limits available in $\mathrm{ACA}_0$. One can use the lower bound for each periodic grid table as the hypothesis, with no need to select a table attaining an infimum. In Lemma~\ref{ln:product} the pullback boundaries in a fixed square are segments on finitely many lines, each cutting at most the diagonal length from the square. A mesh of width $a$ loses at most the sum of the areas of the strips of width $4a$ about them. The averaging identities can also be obtained by finite meshes. Perturbations of positions or step vectors by at most $a$ in sup norm can change a cell label only in coordinate strips of half-width $a$ about the grid boundaries. Under uniform translation the union of these strips has probability at most $4da/r$ per endpoint. The translations and rotations range over bounded boxes, and the elementary bound $|U(t)-U(t')|\le |t-t'|$ gives the corresponding position errors. Thus the averages can be evaluated with arbitrarily small rational errors before taking $L$ large.
+
+In Lemma~\ref{ln:smooth} the Fourier calculation can first be made for trigonometric polynomials. In each coordinate of the enlarged torus, rescaled to period one, use convolution with
+\[
+                   F_N(t)=N^{-1}\left|\sum_{\ell=0}^{N-1}
+                                  \exp(2\pi\mathrm i\ell t)\right|^2.
+\]
+This has integral one by finite orthogonality and is at most $1/(4Na^2)$ at circle distance at least $a$ from zero, for $0<a<1/2$, by summing the geometric series. The product convolution approximates any of the bounded step functions in squared norm. Indeed outside the small shifts use the tail bound and inside use the volume of strips at the finitely many cell boundaries, by Jensen's inequality. Take $a$ small first and then $N$ large. Both the averaging operators and the projections are contractions. These arguments justify the estimates at the indicated finite inputs. They do not provide a search bound for a graph satisfying the local tests.
+
+\section{Auxiliary coordinates}
+
+\subsection{Retaining a component}
+
+Let $Y$ be a finite set with uniform probability. Give each vertex both a fine cell and a member of $Y$, with the product of the prescribed masses on the two coordinates. Let $\mathcal J$ be the analogue of $\mathcal I$ taking conditional means on the resulting bins, with values in $L^2(D\times Y)$. For a nonempty $C\subseteq Y$ write $\Pi_C$ for uniform averaging on $C$, with both input and output restricted to $C$.
+
+\begin{proposition}\label{ln:aux}
+For each angular box $B$ suppose a matrix $A_B$ supported on edges satisfies
+\begin{equation}\label{ln:auxnorm}
+       \|A_B-\mathcal J^*(S_B\otimes K_B)\mathcal J\|\le\eta
+\end{equation}
+for a real matrix $K_B$ on $Y$. Suppose there is one nonempty $C\subseteq Y$ such that for every $B$ the compression of $K_B$ to $C$ has the form
+\[
+                \theta_B(\Pi_C+Z_B)+L_B,\qquad \theta_B\ge\theta>0,
+\]
+where $\|Z_B\|\le\zeta$ and $L_B$ is entrywise nonnegative. If
+\begin{equation}\label{ln:split}
+                         \eta/\theta+\zeta\le1/(2k^2),
+\end{equation}
+then $\mu_k\ge\epsilon$ implies $\chi(G)>k$.
+\end{proposition}
+
+\begin{proof}
+Restrict to the vertices with second coordinate in $C$ and renormalize their probabilities. Each fine cell has the same mass as before. The compression of the operator difference in \eqref{ln:auxnorm} retains its norm bound since the renormalization is by a common factor. For the compressed $\mathcal J$, averaging over $C$ gives precisely the new $\mathcal I$. Divide the edge matrix by $\theta_B$. The term $L_B/\theta_B$ gives an entrywise nonnegative matrix after compression, and the term $Z_B$ costs at most $\zeta$, since $S_B$ and conditional means are contractions. Apply Theorem~\ref{ln:main} with \eqref{ln:split}.
+\end{proof}
+
+For instance $K_B$ may be a mixture of stochastic matrices preserving different partitions of $Y$. It suffices that one component, of mass at least $\theta$ in every box, preserves a fixed block $C$ and on that block differs from uniform averaging in operator norm by at most $\zeta$. There is no accuracy requirement on the other components except entrywise nonnegativity. This application permits full retention of one coordinate when others are refreshed.
+
+\subsection{A finite estimate at split primes}
+
+We give a uniform calculation for some of the components in Proposition~\ref{ln:aux}. Let $R$ be a finite commutative local ring whose ideals are the powers of its maximal ideal $(\pi)$, with $\pi^a=0$, $\pi^{a-1}\ne0$ and residue field of size $q$. This includes $a=1$, a field, with $\pi=0$. On the additive group $R^2$ use convolution by the law of
+\begin{equation}\label{ln:unit}
+                    (u,u^{-1}),\qquad u\ \text{uniform in } R^\times .
+\end{equation}
+
+\begin{lemma}\label{ln:localring}
+The norm of this convolution minus uniform averaging is at most $3q^{-1/4}$. For a product of independent laws of the form \eqref{ln:unit} the error is at most $3(\min q)^{-1/4}$, independently of the number of factors.
+\end{lemma}
+
+\begin{proof}
+The additive characters are an orthonormal basis in uniform probability, by the finite abelian group decomposition and summation of geometric series. It suffices to bound the mean of $\chi(u)\psi(u^{-1})$ when at least one character is nontrivial. First take a field. Write the mean as $F(\chi,\psi)$. By orthogonality
+\[
+ \sum_{\chi,\psi}|F(\chi,\psi)|^4
+                      =\frac{q^2}{(q-1)^4}\,\mathcal N ,
+\]
+where $\mathcal N$ counts ordered quadruples of nonzero elements satisfying
+\[
+       x+y=z+w,\qquad x^{-1}+y^{-1}=z^{-1}+w^{-1}.
+\]
+If the common sum is zero there are $(q-1)^2$ choices. Otherwise $xy=zw$, with at most two choices of $(z,w)$ for each $(x,y)$. Thus $\mathcal N\le3(q-1)^2$. Substituting $cu$ for $u$ with $c\ne0$ preserves the mean and produces $q-1$ distinct character pairs from each nontrivial pair. Distinctness follows since the difference of two distinct scalars is invertible, and similarly for their inverses. Hence
+\[
+               |F(\chi,\psi)|^4\le 3q^2/(q-1)^3\le24/q .
+\]
+
+In the ring case pass to the least quotient $R/(\pi^j)$ through which both characters factor, thus making $j$ as small as possible. The pushforward on units is uniform. If $j>1$, put $\rho=\pi^{j-1}$ in this quotient and write $\bar u$ for a residue. Average also under the permutations $u\mapsto u+\rho z$, where $z$ varies over lifts of the residue field. We have $\rho^2=0$, so the inverse changes by $-\rho z u^{-2}$. The added character on $z$ is
+\[
+                 \chi(\rho z)\,\psi(-\rho z\bar u^{-2}).
+\]
+At least one of $z\mapsto\chi(\rho z),\psi(\rho z)$ is nontrivial by minimality of $j$. Hence this character can be identically one for at most two values of $\bar u$. Indeed if the second character is nontrivial the scalar $\bar u^{-2}$ is uniquely determined if it exists at all, by the same invertibility argument. In characteristic two there is at most one square root. The original mean is therefore bounded by $2/(q-1)$ and by one. This proves the claimed estimate. Product multipliers have at least one nontrivial factor, and all the others have modulus at most one.
+\end{proof}
+
+As an example, take a discrete valuation ring $\mathcal O$ with uniformizer $\pi$ and finite residue field. On the factors of a split norm equation $xy=1$ fix valuations $t,-t$. The additive groups of the two slots are truncated to
+\[
+ \frac{\pi^t\mathcal O}{\pi^{t+a}\mathcal O}
+             \ \times\
+ \frac{\pi^{-t}\mathcal O}{\pi^{-t+a}\mathcal O}.
+\]
+These have the displayed coordinates in \eqref{ln:unit} on dividing out the respective powers of $\pi$, with $R=\mathcal O/(\pi^a)$. A product of the resulting uniform unit laws satisfies the bound for $Z_B$ on the whole product or on a coset carrying a translated copy of this transition. Residue cardinalities at least $(12 k^2)^4$ give $\zeta\le 1/(4k^2)$. In particular \eqref{ln:split} then permits $\eta=\theta/(4k^2)$. The calculation concerns a specified distribution in finite rings. It does not assert equidistribution of algebraic directions on those rings.
+
+\subsection{Varying the valuations}
+
+Averaging over different valuations need not give uniform averaging on the largest rectangle. For example take vertices at a split prime with both coordinates in $\pi^{-1}\mathcal O$. Reduce the two coordinates after multiplication by $\pi$ to the residue field. An increment $(x,y)$ with $xy=1$ preserves at least one reduced coordinate, since $(\pi x)(\pi y)$ vanishes on reduction. If the two reduced coordinates are jointly uniform, choose disjoint sets $L,H$ of $\lfloor q/2\rfloor$ residue classes each. The two rectangles $L\times L$ and $H\times H$ are unjoined. A transition supported on the allowed increments then differs in operator norm from uniform averaging by at least $\lfloor q/2\rfloor^2/q^2$, by testing on their indicators.
+
+There is a way to allow varying valuations at the level of the finite rings. It uses nonuniform probabilities on the vertices. For the same $\mathcal O,\pi,q$ take $a\ge1$ and the additive group
+\[
+        Y=\frac{\pi^{-1}\mathcal O}{\pi^a\mathcal O}
+                    \times \frac{\mathcal O}{\pi^a\mathcal O}.
+\]
+Write $Y_0$ for the subset where the first coordinate is integral and $Y_1$ for the rest. Put uniform probability within each part, with total probabilities $1-p,p$, respectively, where $0<p\le1/2$.
+
+\begin{proposition}\label{ln:bias}
+For each $0\le\gamma\le p$ there is a reversible transition on $Y$ with this stationary law, using only reductions of increments $(x,x^{-1})$ of valuations $(0,0)$ or $(-1,1)$. The second alternative has probability $2p(1-\gamma)$, and both endpoints are in $Y_1$ with probability $p\gamma$. In particular for $\gamma=p$ the two indicators of membership in $Y_1$ are independent. In the stationary norm the difference from averaging has operator norm at most
+\begin{equation}\label{ln:biasbound}
+                    3q^{-1/4}+\sqrt{p/(1-p)}+p/(1-p).
+\end{equation}
+Independent products satisfy the maximum of the corresponding error bounds.
+\end{proposition}
+
+\begin{proof}
+Use a symmetric joint probability on the two endpoints. With mass $1-2p+p\gamma$ start uniformly on $Y_0$ and use the transition of Lemma~\ref{ln:localring} there. Symmetry follows by negating the unit. With mass $p(1-\gamma)$ start uniformly on $Y_0$ and add
+\[
+                           (\pi^{-1}u,\pi u^{-1}),
+\]
+using a uniform unit modulo $\pi^{a+1}$. The result is uniform on $Y_1$. Indeed the leading nonintegral digit is uniform nonzero, and conditional on this digit the independent uniform starting point translates to the entire specified coset. Give the reverse of this second experiment mass $p(1-\gamma)$ also. With the remaining mass $p\gamma$ start uniformly on $Y_1$ and add the integral increment from the first experiment. This last transition preserves each coset of $Y_0$ in $Y_1$. The two marginals agree with the required law and the conditional transition is reversible.
+
+Identify the stationary space with the orthogonal sum of the spaces with uniform probability on $Y_0,Y_1$, by multiplying the functions there by $\sqrt{1-p},\sqrt p$. Write $\Pi_{ij}$ for the map taking the uniform mean on $Y_j$ to a constant on $Y_i$. The transition becomes
+\[
+        \begin{pmatrix}
+        \dfrac{1-2p+p\gamma}{1-p}\,K_0 &
+                  (1-\gamma)\sqrt{\dfrac p{1-p}}\,B\\
+        (1-\gamma)\sqrt{\dfrac p{1-p}}\,B^* & \gamma K_1
+        \end{pmatrix},
+\]
+where $K_0,K_1$ are the integral transitions and $B$ is the conditional averaging operator for the second experiment. All preserve constants and their adjoints do also. On the two-dimensional space of functions constant on each part, the eigenvalues are $1$ and $(\gamma-p)/(1-p)$, the first on the stationary constant. On its orthogonal complement the top diagonal block has norm at most $3q^{-1/4}$ by Lemma~\ref{ln:localring}. Both off-diagonal blocks together cost at most $\sqrt{p/(1-p)}$ since $B$ is a contraction, and the bottom diagonal block has norm at most $\gamma$. Subtracting stationary averaging proves \eqref{ln:biasbound}. For the product, split every coordinate space into constants and their orthogonal complement. Each nonconstant tensor summand has at least one factor on which the corresponding transition contracts by the asserted error bound, and no factor has norm above one.
+\end{proof}
+
+Proposition~\ref{ln:aux} holds unchanged with an arbitrary strictly positive probability on $Y$, using conditional probability on $C$ and the associated norms. For instance, with $q\ge (24 k^2)^4$ and $p\le 2^{-12} k^{-4}$ in each factor, \eqref{ln:biasbound} is below $1/(4k^2)$. Taking $C=Y$ permits independent changes of the valuations at all these places. Matching the product law by one set of actual algebraic increments is a further requirement.
+
+\subsection{The residue cardinalities}
+
+For clarity we record that large residue cardinalities at all finite places are compatible with fixed degree when $k$ is fixed. For $k=5$ the field below has degree at most $128$.
+
+\begin{lemma}\label{ln:field}
+For an integer $k\ge1$ put $Q_0=(24k^2)^4$ and let $f$ be the least power of two at least $\log_2 Q_0$. There is an explicitly constructible totally real field $K$ of degree at most $2f$ whose residue fields have sizes at least $Q_0$. The equation $X^2=-1$ has a solution in the completion at every place over a rational prime $\ell\le Q_0$.
+\end{lemma}
+
+\begin{proof}
+For each such prime choose a monic irreducible polynomial of degree $f$ modulo $\ell$. To see existence, the roots of $X^{\ell^f}-X$ in a splitting field form a field of size $\ell^f$, by the Frobenius identity and separability. Pick one outside the at most $\ell^{f/2}$ roots of $X^{\ell^{f/2}}-X$. Its degree divides $f$ by the tower law and must equal $f$ since every proper divisor divides $f/2$. The polynomial choices can be made by finite trial.
+
+Put $W=\prod_{\ell\le Q_0}\ell$, over primes. Use the Chinese remainder theorem to adjust the coefficients below the leading term of
+\[
+                              \prod_{j=1}^f(X-jM)
+\]
+by integers in $[0,W)$ to give these polynomials on reduction. Here $M$ is an integer greater than $4^f W f(f+1)^{f-1}$. On dividing the adjusted polynomial at $X=Mt$ by $M^f$, the perturbation is smaller than $4^{-f}$ at each $t=j\pm1/4$. At these points the original normalized polynomial has modulus at least $4^{-f}$, with opposite signs on either side of $j$. The adjusted polynomial has $f$ real roots, and is irreducible by reduction modulo two.
+
+Adjoin one root and then $\sqrt7$ to $\mathbb Q$. In every residue field over $\ell\le Q_0$ the integral root generates a copy of the field of order $\ell^f$. Larger rational primes already give the required size. For odd $\ell\le Q_0$ the field of order $\ell^f$ contains a root of $X^2+1$, since $f$ is even. One can see this directly by taking a root in the quadratic field if necessary and using $X^{\ell^f}=X$. It lifts successively through all powers of the maximal ideal by the invertible derivative. At two, $-7$ has a square root in $\mathbb Q_2$ since $-7\equiv1\bmod8$. Given an odd solution modulo $2^j$, $j\ge3$, add either zero or $2^{j-1}$ to solve modulo $2^{j+1}$. The resulting Cauchy sequence has the required limit. Divide $\sqrt7$ by that root to get a square root of $-1$. For five labels, $2^{36}<(24\cdot25)^4<2^{37}$, so $f=64$.
+\end{proof}
+
+\section{A restriction from the global denominators}
+
+In this section $K$ is any totally real number field of degree $d$ and $L=K(\mathrm i)$. Write $\bar z$ for conjugation over $K$ and $\sigma_1,\ldots,\sigma_d$ for the embeddings of $L$ fixing $\mathrm i$. A direction $u\in L$ at one embedding satisfies $u\bar u=1$ identically and hence has modulus one at all embeddings. For $z\in L$ use its denominator ideal $\mathfrak d(z)$ in the ring of integers, with exponents
+\[
+      a_{\mathfrak p}(z)=\max(0,-v_{\mathfrak p}(z)),\qquad
+      H(z)=N\mathfrak d(z),\qquad
+      g(z,y)=N\gcd(\mathfrak d(z),\mathfrak d(y)).
+\]
+Here $v_{\mathfrak p}$ is the integer exponent at a nonzero prime ideal, with $v_{\mathfrak p}(0)=+\infty$, and $N$ is ideal norm. The gcd uses the minimum exponents.
+
+We recall the elementary ideal facts used in the calculation. The ring of integers $\mathcal O_L$ is a full lattice. Indeed a rational basis may be scaled to consist of integral elements, and the ring lies in the trace dual of the lattice on this basis by integrality of traces and nondegeneracy of the trace pairing. Nondegeneracy follows by pairing $z\ne0$ with $z^{-1}$. Thus ideals are finitely generated and nonzero ideals have finite quotient, since multiplication by a nonzero element has nonzero determinant. In particular nonzero prime ideals are maximal. Every nonzero proper ideal contains a product of nonzero primes. Indeed a maximal counterexample by inclusion cannot be prime, and adjoining either of two elements outside it whose product belongs to it gives two larger ideals whose product is contained in it.
+
+For a nonzero prime $\mathfrak p$, the fractional ideal $\mathfrak p^{-1}=\{x:x\mathfrak p\subseteq\mathcal O_L\}$ properly contains the ring. In fact take a nonzero $a\in\mathfrak p$ and a shortest product of primes contained in $(a)$. One factor must equal $\mathfrak p$ by primality and maximality. Divide an element of the remaining product outside $(a)$ by $a$. Also $\mathfrak p\mathfrak p^{-1}=\mathcal O_L$, since otherwise equality with $\mathfrak p$ would make every element of $\mathfrak p^{-1}$ preserve its lattice and hence be integral by the characteristic polynomial. For any nonzero proper ideal contained in $\mathfrak p$, multiplication by $\mathfrak p^{-1}$ likewise gives a strictly larger integral ideal. Iterating gives factorization into primes, unique by primality and cancellation. The usual valuation inequality for sums follows by containment, with equality for distinct valuations. Finally each $\mathfrak p^j/\mathfrak p^{j+1}$ is one-dimensional over the residue field, since there is no intermediate ideal by factorization. The Chinese remainder theorem gives multiplicativity of indices. Consequently for nonzero $z$,
+\[
+       \prod_{\mathfrak p}(N\mathfrak p)^{v_{\mathfrak p}(z)}
+             = |N_{L/\mathbb Q}(z)|=\prod_{j=1}^d |\sigma_j z|^2,
+\]
+by the determinant of multiplication, clearing denominators if needed.
+
+Fixing all finite valuations of a direction leaves only finitely many choices. Indeed the ratio of two such directions is an integral unit all of whose conjugates have modulus one. All powers of this ratio have the same property, and only finitely many elements of the integral lattice have all conjugates bounded by one. The ratio is therefore a root of unity. The next lemma allows the valuations to vary.
+
+\begin{lemma}\label{ln:den}
+Let $G_0\ge1$. For any $z\in L$ the number of unit neighbours $y\in L$ with $H(y)\le H(z)$ and $g(z,y)\le G_0$ is at most
+\begin{equation}\label{ln:pack}
+                   12^d G_0 \left(1+\frac{\log_2 G_0}{d}\right)^{2d}.
+\end{equation}
+For $G_0=1$ the bound $6^d$ suffices.
+\end{lemma}
+
+\begin{proof}
+For $y$ as above put $u=y-z$. For each pair of distinct conjugate prime ideals $\mathfrak p,\bar{\mathfrak p}$ let $a,a'$ be the two exponents in $\mathfrak d(z)$ and $b,b'$ the corresponding exponents in $\mathfrak d(y)$. Use the same order of the primes for all $y$. Write
+\[
+       A=a+a',\qquad c=\min(a,b)+\min(a',b'),\qquad
+       t=v_{\mathfrak p}(u)=-v_{\bar{\mathfrak p}}(u).
+\]
+If $A>0$, record one of the following alternatives and the indicated integer.
+\begin{enumerate}
+\item If $t\le-a$, record $\min(a,b)$. In this case $b'=a'$.
+\item If $t\ge a'$, record $\min(a',b')$. Here $b=a$.
+\item If $-a<t<a'$, record $t$. Here $b=a$, $b'=a'$.
+\end{enumerate}
+The assertions on the exponents follow from $y=z+u$ and the inequality for valuations, including when $a$ or $a'$ vanishes. These records determine $c$ at each pair. At a prime fixed by conjugation the direction has valuation zero, hence the denominator exponents of $z$ and $y$ are equal. This completes the finite record for $y$.
+
+Suppose $y_1,y_2$ are distinct and have the same record. Use subscripts for the corresponding data. For $\Delta=y_1-y_2=u_1-u_2$ we have
+\begin{equation}\label{ln:delta}
+                          \Delta=-u_1u_2\overline\Delta .
+\end{equation}
+At each conjugate pair we claim
+\begin{equation}\label{ln:det}
+       v_{\mathfrak p}(\Delta)+v_{\bar{\mathfrak p}}(\Delta)
+          \ge 2A-(b_1+b'_1+b_2+b'_2).
+\end{equation}
+For $A=0$ this follows from $\Delta=y_1-y_2$. In the third alternative the two directions have the same valuation $t$ and the sum on the left is at least $t-t=0$, as required. Treat the first alternative, the second then following by exchanging the primes. If the common recorded integer is $b<a$ then $b_1=b_2=b$. By \eqref{ln:delta} the left side is
+\[
+                    2v_{\mathfrak p}(\Delta)-t_1-t_2\ge2a-2b .
+\]
+If the recorded integer is $a$, then $b_i=-t_i\ge a$, since equality $t_i=-a$ with any decrease of the denominator below $a$ has been excluded. The two valuations on the left of \eqref{ln:det} are bounded below by $-\max(b_1,b_2)$ and $\min(b_1,b_2)$, using $\Delta=u_1-u_2$. Their sum is at least $2a-b_1-b_2$. In either case $b'_1=b'_2=a'$, proving the claim.
+
+At a prime fixed by conjugation the difference of two directions is integral. Using equal norms of conjugate primes, multiplication of the local bounds yields
+\[
+                 |N_{L/\mathbb Q}(\Delta)|
+                      \ge \frac{H(z)^2}{H(y_1)H(y_2)}\ge1.
+\]
+In particular there are at most $6^d$ directions for each record. Indeed divide each angular circle into six half-open arcs of equal length. Two directions in the same product box would have $|\sigma_j\Delta|<1$ for all $j$.
+
+It remains to count the records. At a pair with $A>0$ and $q=N\mathfrak p=N\bar{\mathfrak p}$, count the alternatives with weight $x^c$ for $0<x<1$. The total is at most
+\[
+       \sum_{j=a'}^A x^j+\sum_{j=a}^A x^j+(A-1)x^A
+                        \le (1-x)^{-2}.
+\]
+Indeed the coefficient at $x^A$ is $A+1$, that at $x^0$ is at most one, and all intermediate coefficients are at most two. In particular $g=1$ permits at most one record. For $G_0>1$ choose $\lambda>1$ and take $x=q^{-\lambda}$. The product of the weights over these pairs is at least $G_0^{-\lambda}$ for every admissible record, since the omitted primes can only increase $g$. Thus the number of records is at most
+\[
+     G_0^\lambda \prod_{\mathfrak p}(1-(N\mathfrak p)^{-\lambda})^{-1}
+        \le G_0^\lambda
+                 \left(1+\frac1{\lambda-1}\right)^{2d}.
+\]
+Only a finite product over both primes of the recorded pairs is needed. At most $2d$ prime ideals lie over any rational prime $\ell$, by the norm of $(\ell)$, and their norms are at least $\ell$. Bound by the $2d$-th power of $\sum_{j\ge1}j^{-\lambda}$ by unique integer factorization and apply the integral test. Finally take $\lambda=1+d/\log_2 G_0$. Then $G_0^\lambda=2^dG_0$, giving \eqref{ln:pack}.
+\end{proof}
+
+In particular, every finite unit-distance graph on $L$ with $g(z,y)\le G_0$ on every edge has chromatic number at most one plus \eqref{ln:pack}. Colour greedily in order of nondecreasing $H$, since all earlier neighbours are included in the count.
+
+The following obstruction applies to a specific choice of cell map. We impose no lower bound on $\mu_k$ in it.
+
+\begin{proposition}\label{ln:restriction}
+Suppose the vertices of $G$ are distinct points of $L$, its edges are unit pairs, and each vertex $z$ is assigned the fine cell containing $(\sigma_j z)_{j=1}^d\in D$. Suppose the balance condition of Theorem~\ref{ln:main} and \eqref{ln:norm} hold. Put
+\[
+             s=2^{m+8}h,\qquad
+ G_0=\frac{(96s)^{-d}}{16(1+\log_2(1/s))^{2d}}.
+\]
+Then vertices of $\lambda$-mass at least $5/32$ have a unit neighbour $y$ with $H(y)\le H(z)$ and $g(z,y)>G_0$. In particular the same lower bound holds for the mass on $H(z)>G_0$.
+\end{proposition}
+
+\begin{proof}
+Order the vertices by nondecreasing $H$, resolving ties arbitrarily. For each angular box $B$ round the displacement of its centre to a vector $v_B\in h\mathbb Z^{2d}$ by nearest coordinates. By \eqref{ln:arc}, $\|v_B-W(t)\|_\infty\le 2h$ on $B$. For sign $\pm$, let $P_\pm(B)$ consist of the vertices $z$ having some earlier neighbour $y$ with
+\begin{equation}\label{ln:earlier}
+          \left\|(\sigma_j(y-z))_{j=1}^d \mp v_B\right\|_\infty\le2s .
+\end{equation}
+For every cell $Q$ of side $s$ in $D$, take
+\[
+      A_Q=V_Q\setminus P_+(B),\qquad
+      C_Q=V_{D\cap(Q+v_B)}\setminus P_-(B).
+\]
+The notation $V_E$ here includes all vertices of the fine cells in a union $E$ of such cells. The regions used here are such unions since $s$ is a multiple of $h$ and $v_B$ is on the fine grid. An edge between $A_Q,C_Q$ would satisfy \eqref{ln:earlier} at its later endpoint, which is excluded. Applying \eqref{ln:norm} and summing the unjoined-set bounds gives
+\[
+                   \sum_Q\langle\mathcal I1_{A_Q},
+                                    S_B\mathcal I1_{C_Q}\rangle\le\delta
+\]
+by Cauchy--Schwarz, since each of the two families is disjoint.
+
+Before the exclusions, the same sum is at least $1-2d/T-8dh/s$. In fact for a uniform starting point $x\in D$, leaving $D$ by the unit steps costs at most $2d/T$. Also $x+W(t)-v_B$ lies in the same cell of side $s$ as $x$ unless some coordinate is within $2h$ of $s\mathbb Z$. This latter event costs at most $8dh/s$. Removing the excluded vertices reduces the sum by at most $\lambda(P_+(B))+\lambda(P_-(B))$, since the two marginals of the compressed transition are bounded by the reference probabilities. As $2d/T,8dh/s\le 1/32$ and $\delta\le1/2$, this proves
+\[
+                  \lambda(P_+(B))+\lambda(P_-(B))\ge7/16.
+\]
+
+Now choose $z,B$ and the sign independently by $\lambda$, uniform angular boxes and a fair sign. The probability that \eqref{ln:earlier} occurs at some earlier neighbour is at least $7/32$. For fixed $z,y$ and a given sign, whenever \eqref{ln:earlier} holds, all $t\in B$ have $W(t)$ within sup distance $4s$ of the signed displacement. In each planar coordinate the chord distance is then at most $4\sqrt2\,s$ and the angular probability is at most $8s$ by the chord bound. The probability over $B$ is therefore at most $(8s)^d$. Write $l=\log_2(1/s)=3e+4b+2m+34$. Since $l\ge34$, $2^l\ge16\cdot96(1+l)^2$, so $G_0\ge1$. Also $\log_2 G_0\le dl$. Lemma~\ref{ln:den} shows that the probability of any such earlier neighbour with $g(z,y)\le G_0$ is at most
+\[
+                      (96s)^d G_0(1+l)^{2d}=1/16 .
+\]
+This leaves probability at least $5/32$ as claimed.
+\end{proof}
+
+Thus even when the hypotheses on a product of finite local rings are favourable, an assignment by all real embeddings requires substantial common denominators. In particular, a construction using only edges with coprime denominator ideals cannot satisfy \eqref{ln:norm} with this assignment. For example, suppose the only possible denominator primes of the vertices are represented by the first slots in Proposition~\ref{ln:bias}, each exponent at most one, and the map to $Y$ records their actual reductions. With $\gamma=0$ in every factor the support of the product transition forbids both endpoints from having the same denominator prime. Thus using only those edges fails the real comparison despite the local operator bounds. With $\gamma=p$ the support allows shared primes. The obstruction concerns the local comparison. It gives no lower bound on the size of arbitrary unit-distance graphs of prescribed chromatic number.
+
+\section{An entropy bound for independent denominator residues}
+
+A stronger obstruction applies to a product model for the denominators. This time the map from the vertices to the fine cells can be arbitrary. Write $\mathcal O=\mathcal O_L$. For a prime ideal $\mathfrak p$, the additive quotient $\mathfrak p^{-1}/\mathcal O$ has size $N\mathfrak p$. For any finite list of distinct primes $\mathfrak p_j$ there is a direct sum decomposition
+\[
+   \left(\prod_j\mathfrak p_j\right)^{-1}\big/\mathcal O
+                  =\bigoplus_j \mathfrak p_j^{-1}/\mathcal O .
+\]
+Indeed a sum of representatives is integral only if each is, by considering their individual valuations. Equality of orders follows by multiplying numerator and denominator lattices by a common clearing integer and using multiplicativity of indices. Write $\xi_j(z)$ for the component of $z$ modulo $\mathcal O$ on this summand. It is nonzero exactly when $z$ has a pole at $\mathfrak p_j$, that is, its denominator ideal involves $\mathfrak p_j$.
+
+\begin{theorem}\label{ln:entropy}
+Suppose $k\ge2$ and the vertices of $G$ are distinct elements of $L$, with all edges of length one. Assume the balance condition on the fine cells and \eqref{ln:norm} with $R_B=0$ and all $A_B$ entrywise nonnegative. Suppose there are finitely many distinct primes $\mathfrak p_j$ of $\mathcal O$, with none equal to any of the $\overline{\mathfrak p_i}$, such that all denominator ideals divide $\prod_j\mathfrak p_j$. Make the following assumptions on a vertex of law $\lambda$.
+\begin{enumerate}
+\item The components $\xi_j$ are independent.
+\item Each $\xi_j$ is nonzero with probability $0<p_j\le 2^{-16}$ and conditional on this event is uniform on the nonzero elements of its quotient.
+\end{enumerate}
+Then
+\begin{equation}\label{ln:lower}
+               \log_2\log_2\log_2 |V|\ \ge\ e/24-3.
+\end{equation}
+There is a second conclusion for $k\ge5$. If $0<p_j\le1/2$ in place of $0<p_j\le2^{-16}$, then
+\begin{equation}\label{ln:broad}
+      \log_2\log_2\log_2 |V|\ \ge\ (e-15m-6000)/1920 .
+\end{equation}
+Neither assertion requires independence of the components from the cell of the vertex.
+\end{theorem}
+
+Thus in the first assertion a gap parameter $u=2^e$ would require at least $2^{2^{u^{1/24}/8}}$ vertices for this model. When $e=907153079000$ the right side of \eqref{ln:lower} exceeds $65536$. For $d\le256$ even the right side of \eqref{ln:broad} exceeds $65536$. This precludes $|V|\le2^{2^{2^{65536}}}$ under the stated assumptions. The lower bound requires no actual inequality on $\mu_k$. It concerns the approximation itself.
+
+We give the proof in detail. In this section all logarithms in entropy expressions are to base two, with $\ln$ denoting the natural logarithm. For a finite random variable $X$ write $\mathsf H(X)$ for its entropy, with $0\log 0=0$, and use $\mathsf H(X\mid Y)$ for mean conditional entropy. Relative entropy is
+\[
+       \mathsf D(P\Vert Q)=\sum_x P(x)\log\frac{P(x)}{Q(x)}
+\]
+when $P$ is supported on the support of $Q$, and mutual information is $\mathsf I(X;Y)=\mathsf H(X)-\mathsf H(X\mid Y)$. We recall the facts needed below. Factoring joint probabilities as products of conditional probabilities and expanding logarithms gives the chain rule for both entropy and relative entropy, the latter with conditional terms averaged in the first law. Relative entropy is nonnegative by $\ln t\le t-1$, so projection cannot increase it. The relative entropy of a joint law against the product of its marginals is the sum of marginal entropies minus joint entropy. For two variables it equals the mutual information. These identities give subadditivity, its conditional version by averaging, and the fact that conditioning reduces entropy. Comparison with a uniform law bounds entropy by the logarithm of the number of possibilities.
+
+\subsection{A random edge with many possible directions}
+
+Use $s=2^{m+8}h$ and the rounded shifts $v_B$ from Proposition~\ref{ln:restriction}, choosing opposite roundings for opposite boxes. Let $B$ be uniform. For each $B$ take the edge weights $\lambda(v)(A_B)_{vw}$ but keep only pairs whose assigned cells lie in $Q$ and $Q+v_B$, respectively, for some cell $Q$ of side $s$ in $D$. As before intersect the translated cell with $D$. The retained mass $t_B$ satisfies
+\[
+             t_B\ge1-2d/T-8dh/s-\delta\ge13/16.
+\]
+Indeed the first two losses are the same boundary events as in the proof of Proposition~\ref{ln:restriction}. The matrix error costs at most $\delta$ by summing over disjoint input and output bins and using Cauchy--Schwarz. Here $\delta\le1/8$.
+
+Normalize by $t_B$. With probability $1/2$ reverse the edge and replace its angular box by the opposite one. Denote the resulting edge by $(Z,Z')$ and the resulting box again by $B$. The vertex marginals coincide, with common law $\rho$, and $B$ is still uniform. The conditional law of $Z$ given $B$ has density against $\lambda$ of $L^2$ norm at most
+\[
+                            \frac{1+\delta}{13/16}\le\frac{18}{13}.
+\]
+In fact before restriction the two marginal densities are $A_B1$ and $A_B^*1$, each of norm at most $1+\delta$. Restriction only decreases each pointwise since the matrices are nonnegative. The final conditioning is an equal mixture from opposite boxes. By concavity of the logarithm, the relative entropy of a law with density $f$ against $\lambda$ is at most $\log\sum_v\lambda(v) f(v)^2$. Thus
+\begin{equation}\label{ln:kl}
+       \mathsf D(\rho\Vert\lambda)+\mathsf I(B;Z)
+          = \mathbb E_B\,\mathsf D(\mathcal L(Z\mid B)\Vert\lambda)<1,
+\end{equation}
+since $(18/13)^2<2$. Here $\mathcal L$ denotes law.
+
+Write $U=Z'-Z$ in the field. Given $Z,U$ both vertices and hence both assigned cells are determined. Their centres differ by a vector within sup distance $s$ of $v_B$. Every $W(t)$ for $t\in B$ is therefore within sup distance $2s$ of this difference. In each planar factor, if there is any such unit direction, the chord distance from it to every other one is at most $4\sqrt2 s$. Hence the fraction of possible boxes is at most $(8s)^d$. Since the total number of boxes is $(8/h)^d$, this gives
+\begin{equation}\label{ln:angle}
+            \mathsf H(B\mid Z,U)\le d\log(64s/h)=d(m+14).
+\end{equation}
+
+
+\subsection{Recovering the principal parts}
+
+Put $q_j=N\mathfrak p_j$ and write $X_j=1_{\xi_j(Z)\ne0}$, $Y_j=1_{\xi_j(Z')\ne0}$. Let $X,Y,\xi$ denote the respective vectors, with $\xi=\xi(Z)$. Set
+\[
+       a_j=\Pr(X_j=1)=\Pr(Y_j=1),\qquad
+       v_j=\Pr(X_j=Y_j=1),\qquad w_j=a_j-v_j.
+\]
+In the reference distribution from $\lambda$, conditional on the indicator pattern, the components at its nonzero positions are independent and uniform nonzero. The conditional entropy under the random edge law can decrease by at most the divergence cost in \eqref{ln:kl}. Indeed projection to $(X,\xi)$ and the chain rule bound the mean conditional divergence against these uniform laws by one. This gives
+\begin{equation}\label{ln:residue}
+       \mathsf H(\xi\mid X)\ge\sum_j a_j\log(q_j-1)-1.
+\end{equation}
+
+Given $X,Y$, a pole of $U$ is forced wherever the indicators differ and is excluded when both vanish. Where both equal one a single bit decides whether $U$ has a pole. No other prime can divide its denominator. As $U\overline U=1$, the entire list of valuations is then known. There are at most $6^d$ choices for a direction with those valuations. Indeed the ratio to any one choice is an integral unit with all conjugates of modulus one. Two distinct such ratios have difference of absolute norm at least one and cannot lie in the same box of the partition into six arcs at each embedding. Thus
+\[
+                \mathsf H(U\mid X,Y)\le \sum_j v_j+3d .
+\]
+At every prime where $X_j=1$ and $Y_j=0$ we can recover $\xi_j(Z)=-\xi_j(U)$. It follows that
+\[
+             \mathsf H(\xi\mid X,Y,U)\le\sum_j v_j\log(q_j-1).
+\]
+Now use $\mathsf H(U\mid Z)\le\mathsf H(Y,U,\xi\mid X)-\mathsf H(\xi\mid X)$ since $X,\xi$ are functions of $Z$. Combining this with \eqref{ln:residue}, $\mathsf H(Y\mid X)\le\sum_j\mathsf H(Y_j\mid X_j)$, \eqref{ln:angle} and $\mathsf I(B;Z)<1$ gives
+\begin{equation}\label{ln:budget}
+ \begin{aligned}
+  \mathsf H(B)&\le 2+d(m+17)\\
+      &\quad+\sum_j\left(\mathsf H(Y_j\mid X_j)+v_j
+                                           -w_j\log(q_j-1)\right).
+ \end{aligned}
+\end{equation}
+
+\subsection{Controlling the shared primes for rare poles}
+
+First assume $p_j\le2^{-16}$.
+
+Let $D_j$ be the relative entropy of the Bernoulli law of parameter $a_j$ against that of parameter $p_j$. Let $I_j$ be the mutual information, under the original law $\lambda$, between the $j$-th pole indicator and the fine cell. Independence of the indicators under $\lambda$ gives
+\begin{equation}\label{ln:total}
+              \sum_j D_j<1,\qquad
+              \sum_j I_j\le\log|\mathcal Q_h|.
+\end{equation}
+For the first inequality, project \eqref{ln:kl} to the vector of indicators. Relative entropy against a product law is at least the sum of the marginal relative entropies, by subadditivity. For the second inequality, joint indicator entropy under $\lambda$ is the sum of the marginal entropies, while the joint entropy conditional on the cell is at most the sum of the conditional marginal entropies. Subtract and bound by the entropy of the cell.
+
+Write $D(t\Vert p)$ for binary relative entropy. For $0<p\le2^{-16}$ we use
+\begin{equation}\label{ln:binary}
+       p\le \tfrac32 t+12D(t\Vert p),\qquad
+       t^2\le t/64+D(t\Vert p)/14\qquad (0\le t\le1).
+\end{equation}
+Indeed $D(t\Vert p)\ge(t\ln(t/p)+p-t)/\ln2$ by the logarithm inequality. At $t\le2p/3$ this lower bound is at least $p(1-2\ln(3/2))/(3\ln2)>p/12$. For instance $\ln(3/2)<41/100$ and $\ln2<7/10$ by summing the first five terms of the exponential series. For $1/64\le t\le1$ the same lower bound is at least $t(16+\log t-1/\ln2)\ge14t^2$. The last inequality follows by concavity of $16+\log t-1/\ln2-14t$ and positivity at both endpoints, using $\ln2>2/3$ by integrating $1/x$ on $[1,2]$. These ranges suffice for \eqref{ln:binary}.
+
+For the $j$-th indicator on $V$ let $f_j$ be its conditional mean on fine cells. Under normalized volume its mean is $p_j$ and the mean of $D(f_j\Vert p_j)$ is $I_j$. Consequently
+\[
+                         \|f_j\|_2^2\le p_j/64+I_j/14 .
+\]
+By nonnegativity we may drop the restriction to paired cells when bounding the probability of both endpoints having this pole. Apply \eqref{ln:norm} on the two copies of the indicator, and use the contraction of $S_B$. Since reversal has no effect on the event, we get
+\begin{equation}\label{ln:shared}
+  v_j\le\frac{16}{13}(\|f_j\|_2^2+\delta p_j)
+           \le \frac9{52}p_j+\frac8{91}I_j .
+\end{equation}
+Inserting $p_j\le 3a_j/2+12D_j$ and $a_j=w_j+v_j$ yields
+\[
+                 v_j\le\frac{27}{77}w_j+\frac{216}{77}D_j
+                                         +\frac{64}{539}I_j .
+\]
+Let $h_2(t)$ be binary entropy. Since $p_j>0$ but $a_j$ may vanish, interpret zero-weighted conditional terms as zero. We have
+\[
+ \begin{aligned}
+ \mathsf H(Y_j\mid X_j)+v_j
+    &\le (1-a_j)h_2\left(\frac{w_j}{1-a_j}\right)+a_j+v_j\\
+    &\le (1-a_j)h_2\left(\frac{w_j}{1-a_j}\right)
+                                  +2w_j+6D_j+\tfrac14 I_j .
+ \end{aligned}
+\]
+Here the first term is the contribution from $X_j=0$ and the second line uses $a_j+v_j=w_j+2v_j$. For $z>0$ one has $h_2(x)+x\log z\le\log(1+z)$ by comparison with the Bernoulli law of parameter $z/(1+z)$. With $z=4/(q_j-1)$ this gives
+\[
+ \begin{aligned}
+  \mathsf H(Y_j\mid X_j)+v_j-w_j\log(q_j-1)
+     &\le \log\left(1+\frac4{q_j-1}\right)+6D_j+\tfrac14I_j\\
+     &\le 12/q_j+6D_j+\tfrac14I_j .
+ \end{aligned}
+\]
+Use \eqref{ln:total} in \eqref{ln:budget} and subtract a quarter of $\log|\mathcal Q_h|$. By \eqref{ln:size}, $\mathsf H(B)-\tfrac14\log|\mathcal Q_h|=d(e+2b+m+21)$, so
+\begin{equation}\label{ln:primes}
+                    d(e+2b+4)\le8+12\sum_j 1/q_j .
+\end{equation}
+
+\subsection{The number of vertices}
+
+\begin{proof}[Proof of \eqref{ln:lower}]
+Every tuple of residues occurs by the product assumption. Hence $\prod_j q_j\le |V|$. Put $L_0=\log|V|$, which is at least four by the fine cell balance. There are at most $L_0$ listed primes, so $q_j>L_0$ contributes at most one in total to the sum in \eqref{ln:primes}. Over each rational prime $\ell$ there are at most $d$ listed primes because their conjugates are distinct from the list. As $q_j\ge\ell$ for a prime over $\ell$,
+\[
+           \sum_j 1/q_j\le1+d\sum_{\ell\le L_0}1/\ell
+                        \le1+d(4+2\log\log L_0),
+\]
+where the middle sum is over rational primes. Indeed those in $(n,2n]$ for $n=2^i$, $i\ge1$, divide $\binom{2n}{n}\le4^n$ in product, so the sum of reciprocals in that interval is at most $2/i$. Include the prime two and sum through $i=\lceil\log L_0\rceil-1$, using the harmonic sum bound $1+\ln(\log L_0)$.
+
+Inserting this in \eqref{ln:primes} gives $e+2b+4\le20/d+48+24\log\log L_0$, which implies \eqref{ln:lower}.
+\end{proof}
+
+\subsection{Pole probabilities up to one half}
+
+\begin{proof}[Proof of \eqref{ln:broad}]
+The argument through \eqref{ln:budget} was independent of the upper bound on $p_j$. To allow larger probabilities, we estimate the information cost of the shared primes on a coarser grid, using the angular average of the transitions before bounding their contributions.
+
+Take
+\[
+                            r_*=2^{-2(m+16)} .
+\]
+Use $I_j^*$ for the mutual information under $\lambda$ between the $j$-th pole indicator and its cell at side $r_*$. As in \eqref{ln:total},
+\[
+                  \sum_j D_j<1,\qquad
+                  \sum_j I_j^*\le2d(e+3m+38).
+\]
+The binary bounds used now are
+\begin{equation}\label{ln:binary2}
+ \begin{aligned}
+           p&\le(11/10)t+200D(t\Vert p),\\
+           (t-p)^2&\le(7/20) D(t\Vert p).
+ \end{aligned}
+\end{equation}
+Indeed as a function of $t$ the divergence has minimum zero at $p$ and second derivative $1/(t(1-t)\ln2)\ge4/\ln2$. On $0<t\le p$ this derivative is at least $1/(p\ln2)$, so at $t\le10p/11$ the divergence is at least $p/(242\ln2)>p/200$. Endpoints follow by continuity.
+
+With $f_j$ as above let $F_j=P_{r_*}f_j$. This is the coarse conditional mean of the indicator. Hence $\|F_j\|_2^2\le p_j^2+(7/20)I_j^*$ by \eqref{ln:binary2}. As $k\ge5$ we have $\delta\le1/50$ and $t_B\ge9/10$ for every $B$. Drop the restriction to paired cells as in \eqref{ln:shared} and average over $B$. This time retain the pairing with $S$ to obtain
+\[
+                     v_j\le\frac{10}{9}
+                           (\langle f_j,S f_j\rangle+\delta p_j).
+\]
+The proof of Lemma~\ref{ln:smooth} at scale $r_*$ bounds the difference of the energies of $f_j,F_j$ by
+\[
+          512 d^{1/4}\sqrt{r_*}\|f_j\|_2^2\le p_j/128 .
+\]
+We obtain
+\[
+                  v_j\le\tfrac35 p_j+\tfrac25 I_j^*
+\]
+using $p_j\le1/2$. By \eqref{ln:binary2} and $a_j=w_j+v_j$ this implies
+\[
+                 v_j\le\frac{33}{17}w_j+\frac{6000}{17}D_j
+                                       +\frac{20}{17}I_j^* .
+\]
+The binary entropy satisfies $h_2(x)\le4(1-x)+x/10$, by comparison with parameter $15/16$ and $(16/15)^{10}<2$. Thus
+\[
+     a_j h_2(v_j/a_j)+v_j \le 4w_j+\tfrac{11}{10}v_j
+                            \le 7w_j+390D_j+\tfrac{13}{10} I_j^* .
+\]
+For the part conditional on $X_j=0$ use $z=128/(q_j-1)$ in the earlier entropy bound, so $\log(1+z)\le384/q_j$. Substituting the estimates in \eqref{ln:budget} gives
+\[
+  \mathsf H(B)\le392+d(m+17)+\tfrac{13}5d(e+3m+38)
+                                                +384\sum_j 1/q_j .
+\]
+Write $\Lambda=\log\log\log |V|$. The same prime sum estimate as before gives
+\[
+ \tfrac25 e+4b-\tfrac{29}5 m-\tfrac{354}5
+                                 \le776/d+1536+768\Lambda .
+\]
+This implies \eqref{ln:broad}.
+\end{proof}
+
+\subsection{Dependence between residues}
+
+We can quantify a departure from the product law. Use the actual probabilities $p_j=\Pr_\lambda(\xi_j\ne0)$, and let $P$ be the law of $\xi$ under $\lambda$. Let $P_0$ denote the product law which assigns these probabilities to nonzero residues, uniformly conditional on being nonzero. Suppose
+\[
+          P(x)\le 2^\tau P_0(x)\quad\text{for all tuples }x,
+   \qquad L_*=\max\left\{\log|V|,\ \sum_j\log q_j\right\},
+\]
+with $\tau\ge0$. This condition allows some residue tuples to be absent.
+
+\begin{corollary}\label{ln:depend}
+With the other hypotheses of Theorem~\ref{ln:entropy}, replacing the product assumptions by the preceding inequality, one has
+\[
+ \begin{aligned}
+    \log\log L_*&\ge e/24-3-\tau/(3d)
+                       &&(k\ge2,\ p_j\le2^{-16}),\\
+    \log\log L_*&\ge (e-15m-6000-1000\tau/d)/1920
+                       &&(k\ge5,\ p_j\le1/2).
+ \end{aligned}
+\]
+\end{corollary}
+
+\begin{proof}
+Projecting \eqref{ln:kl} to the residues bounds the divergence of their law at $Z$ against $P_0$ by $1+\tau$, by inserting the ratio $P/P_0$. Thus \eqref{ln:residue} loses an additional $\tau$ and $\sum_jD_j\le1+\tau$. Also $\mathsf D(P\Vert P_0)\le\tau$. Project this to the pole indicators. Since the reference indicator marginals are the actual ones under $\lambda$, the sum of marginal entropies of the indicators exceeds their joint entropy by at most $\tau$. Hence in either grid the bound on the sum of the $I_j$ or $I_j^*$ increases by at most $\tau$. All single-indicator calculations still hold. In \eqref{ln:primes} the right side increases by at most $(1+6+1/4)\tau\le8\tau$. In the larger probability range the upper bound for $\mathsf H(B)$ increases by at most $(1+390+13/10)\tau\le400\tau$. Finally the prime sum estimate applies with $L_*$ in place of $L_0$ by definition. These changes give the two stated inequalities.
+\end{proof}
+
+Here $\sum_j\log q_j$ is the logarithm of the norm of a common denominator ideal. Thus the corollary controls a combination of the order and the arithmetic cost even without full support of the residue law.
+
+The bound allows dependence between the choices of the two endpoints of an edge. The product assumption in Theorem~\ref{ln:entropy} concerns a single vertex. The assumptions on the denominators can fail for a uniform box in a number field, and signed edge matrices or an auxiliary nonnegative term in \eqref{ln:norm} need not satisfy the probability estimates above. The result therefore leaves open a smaller absolute transfer bound. Repeated representatives in the transfer criterion require particular care. If a field point represents up to $M_0$ distinct vertices, then given $Z,U$ there are up to $M_0$ possible terminal cells. In the proof of \eqref{ln:angle} this costs the extra term $\log M_0$, which must also be added on the right of \eqref{ln:budget}. The injectivity assumption in Theorem~\ref{ln:entropy} avoids this cost.
+
+\begin{thebibliography}{99}
+
+\bibitem{Prz}
+Benjamin Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+unpublished manuscript, 2026.
+
+\bibitem{RG}
+\emph{Unit-distance graphs from finite Fourier certificates},
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/radicals.pdf}{companion paper}, 2026.
+
+\bibitem{PC}
+\emph{Finite character averages and multiquadratic unit-distance graphs},
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/releases/v1.8.0/phases.pdf}{companion paper}, 2026.
+
+\bibitem{EN}
+\emph{Entropy and a finite obstruction to five-colourings of the plane},
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/entropy.pdf}{companion paper}, 2026.
+
+\end{thebibliography}

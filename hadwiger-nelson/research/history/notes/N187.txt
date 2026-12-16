@@ -1,0 +1,27 @@
+# Tangent calculation, author-side cross-check
+
+**TT1.** I checked the proposed insertion in ams-tangent.tex at SHA-256 5d643bbcc6acfb7a81eff8cd61cef12f8d602e697413e4870d24ad6a360d6cc3, against the tight article at fcd315a887949728ee34eeb8b37b6f54778d2f51511bd9b135db7435a9ed03eb and Packing §8.3. The intentional fragment following the radial estimate is context only. This is a supplementary author-side mathematical check of the substitution, independent of any later implementation.
+
+**TT2.** For $p\ge2^{25}$ the annulus condition is equivalent to the printed integer inequality by squaring the positive radial endpoints. In particular $w$ never vanishes. At positive mass $|pe(t)-w|\le\sqrt2$ implies the longitudinal sign is positive, with transverse component bounded by $\sqrt2/p$. The interval of length $4/p$ covers all contributing angles modulo a full turn. On setting $l=|w|$, the error in the radial substitution is exactly $(p-l)^2(2p+l)/(2p^2)$ and the transverse substitution costs at most $2\sqrt2/p$. Together with the Taylor error the coefficient is below $2+3+\sqrt2/p+2\sqrt2<8$. After the tent Lipschitz estimate and integration, $8D'/p^2=1/u$. This strict error and $2\pi c<1$ justify both integer clipping and subtraction of one, including $u=1$. Truncation of an integer of $L>24$ bits loses less than $2^{L-24}$, hence less than fraction $2^{-23}$. Combining with the Machin deficit gives the relative and absolute errors claimed. The masses are symmetric, at most $2/p$, and yield $m_w\le2^{23}u$. Six interior cuts suffice, with repeated roots, constant coordinates and identically vanishing segments allowed. Integrating the two affine interpolants gives precisely the displayed four-term numerator. Fixed expression depth implies the stated bit lengths with no reduction of fractions necessary.
+
+**TT3.** Make $t\in\mathbb Z_{\ge0}$ explicit in the stabilization corollary. Binary scaling then preserves all admissible dyadics. If $uB_-$ is an integer it has an admissible nonnegative shift by absorbing any denominator into the mantissa. Since $|x_w-uB|<2/u$ the test indeed puts the chosen integer between $uB_-$ and $uB$ as needed. This qualification matters. For $n=(1,0)$ and $b=0$ the limiting integral is one and $B=683565275/1024$, with predecessor $10680707/16$. Allowing $u=192=2^{\log_2 192}$ with nonintegral exponent, the stated inequalities hold with $u(B-B_-)=5.0625$. However $uB_-=128168484$ while the actual output is $128168488$. This qualification has no effect on the universal integer-weight proposition or the graph application.
+
+**TT4.** For the insertion into the certificate, positivity retains the boundary upper bound and multiplier estimate. The lower bound $a\pi_w-3/D'$ with $a=1-2^{-22}$ may be summed on agreeing pairs, charging each displacement at most area $M$. The $38p$ shell bound then gives the total loss coefficient $115\cdot2^{-22}<29\cdot2^{-20}$. All later margins and graph parameters remain valid.
+
+The following exact scalar checks reproduce the arithmetic behind the potential boundary cases under CPython 3.12.16.
+
+    from fractions import Fraction as F
+    def A(x,n):
+        return sum(F((-1)**j,(2*j+1)*x**(2*j+1)) for j in range(n))
+    lo = 16*A(5,8)-4*A(239,9)
+    hi = 16*A(5,9)-4*A(239,8)
+    c = F(683565275,2**32)
+    print(1-F(1,2**29)<2*lo*c<2*hi*c<1)
+    B=2**22*c
+    j=int(16*B)
+    u=192
+    print(j,u*j//16,(int(B*u)-1)>>3<<3)
+
+Output is True, then 10680707 128168484 128168488.
+
+UTC 13 December 2026, 05:36:29–05:36:48 source comparison and mathematical review, 19 s. 05:36:48–05:36:55 arithmetic and counterexample, 7 s mathematics. 05:36:55–05:37:17 documentation, 22 s assembly. Total 48 s.

@@ -1,0 +1,462 @@
+# A line estimate on the real embeddings and a double exponential transfer
+
+This draft uses [the short polynomial estimate](hn-short-line.md) §§1–2, [the progression argument](hn-word-progression.md), and the [two-coordinate reduction](../outputs/hadwiger-nelson-slices.md). Its line estimate uses integer directions on the power basis of a single real algebra, an extra long sampling variable and polynomial interpolation. An algebra with several components is useful when two square roots need not generate disjoint fields.
+
+## 1. Statement
+
+Put $E_0(x)=x$, $E_{j+1}(x)=2^{E_j(x)}$ and take integers $n\ge2$, $u\ge1$. Let
+
+$$
+ X=65536+16n+u,\qquad Z=X^{2^{64}},\qquad
+ I=2^{\lfloor Z/8\rfloor},\qquad h_*=X^{2^{60}}.
+ \tag{WI1}
+$$
+
+Use $p,T,N,D$ from (Y2), the programs $\mathcal C_I$ from (K2) and the common-prefix sum sets $\mathcal S_{h_*}$ from [the branching proof](../outputs/hadwiger-nelson-branches.md), §5. For every $k\ge2$ with $\mu_{n,k}\ge1/u$ the unit-distance graph on
+
+$$
+ \mathcal S_{h_*}^2\times D^{n-2}
+ \ \subseteq\ \mathcal C_I^2\times D^{n-2}
+ \tag{WI2}
+$$
+
+has chromatic number greater than $k$. Both graphs have at most $E_2(Z)$ vertices. The smaller graph has coordinate degrees at most $E_1(Z)$ and integer polynomial heights and dyadic isolating data at most $E_2(Z)$. The larger graph has the corresponding bounds $E_2(Z)$ and $E_3(Z)$. A subset of the smaller graph carries the simultaneous weighted estimate (Y5). For a strict [labelled certificate](../outputs/hadwiger-nelson-quantitative.md) use $u=\lceil ka/((k-1)g)\rceil$ as in (Y4). The proof is uniform in $\mathsf{ACA}_0$.
+
+The sampler used below gives a common ordinary frequency mixture for a **pair** of horizontal probes at a time. Each character may have a different mixture on a different pair. This suffices in (Y9). The common choice of actual rotations for all the pairs is important.
+
+## 2. Real algebra and parameters for the line estimate
+
+Here $B\ge2^{16}$ is an integer, $2\le D_0\le B$, $0<\varepsilon,\delta'<1$, $16/\varepsilon,1/\delta'\le B$. Write $\log$ for the base two logarithm. Let $\mathcal A=\mathbb Q[\tau]$ be the quotient by a monic integer polynomial of degree $1\le h\le B$ with distinct real roots $\tau_0,\ldots,\tau_{h-1}$. More explicitly take the polynomial ring in one variable and let $\tau$ be that variable modulo the polynomial. It suffices that
+
+$$
+ \max_i|\tau_i|,\quad \max_{i\ne j}|\tau_i-\tau_j|^{-1}
+ \ \le\ 2^{B^{100}}.
+$$
+
+The second condition is empty when $h=1$. Write $x_i$ for evaluation in the $i$-th component, with $x_0$ the physical value. The integer lattice $\mathcal O=\mathbb Z[\tau]$ is closed under multiplication. In the real scalar extension the components give independent coordinates by the invertible Vandermonde matrix. This includes the case of a totally real number field with a chosen integral generator and a specified real embedding.
+
+Take a list $\mathcal X$ in $\mathcal A$ and a positive integer $d_X$ with
+
+$$
+ d_X\mathcal X\subset\mathcal O,\qquad
+ d_X,\ \max_{x\in\mathcal X,\,i}|x_i|\le2^{B^{100}}.
+ \tag{WI3}
+$$
+
+Use any at most $B^2$ integer polynomials $P$ with $2\le D=\deg P\le D_0$, leading coefficient $c_D=2^D$ and sum of absolute coefficients at most $4\cdot 3^D$. We write $P(t)=\sum_r c_r t^r$. Set
+
+$$
+ \begin{aligned}
+ A&=64D_0^2,& C&=2^{2B^{10}},& W&=((B^4)!)^{2B^{10}},&
+ H_0&= C A^{D_0},\\
+ J&=B^6,&
+ F_*&=W(2^{D_0}D_0!)^{D_0+1},&
+ F&=F_*(2B)!(J!)^{h^2},\\
+ R_0&=2^{B^{300}},&
+ L&=d_X F\,2^{B^{400}},&
+ Q&=R_0 L .
+ \end{aligned}
+ \tag{WI4}
+$$
+
+In particular $H_0$ is fixed without seeing $\mathcal X$. There is a list of $t_\ell\in\mathcal A$ of length at most $B^{440}$ with physical values in $[1-2/A,1-1/A)$ and the following property. Given any additive phase $\omega:\mathcal A\to\mathbb R/\mathbb Z$ and one of the polynomials, if
+
+$$
+ \left|\mathbb E_\ell e(\omega(P(t_\ell)))\right|\ge\varepsilon,
+ \tag{WI5}
+$$
+
+then there is a single $|\lambda|\le H_0$ with
+
+$$
+ \|\omega(y)-\lambda y_0\|<\delta'
+ \quad\text{for all } y\in
+ \mathcal X\ \cup\
+ \bigcup_{\ell}\bigcup_{0\le m\le D-2}2T_m(t_\ell)\mathcal X .
+ \tag{WI6}
+$$
+
+Here $e(v)=\exp(2\pi\mathrm i v)$, $\|v\|$ denotes distance to the integers and $T_m$ is the Chebyshev polynomial. Recovering every index $\ell$ is essential for applying (WP5). There is no requirement that the character be linear over the reals on the components.
+
+### 2.1. The full law and its empirical sample
+
+Choose independent uniform integers
+
+$$
+ 1\le j\le J,\qquad 0\le n'<Q,\qquad 0\le k<L.
+$$
+
+Set
+
+$$
+ v(j)=\sum_{i=0}^{h-1}\tau^i j^i,\quad
+ p'=(A-2)L+\lceil -n' v(j)_0\rceil,\quad
+ w=n'v(j)+p',\quad t=\frac{w+k}{AL}.
+ \tag{WI7}
+$$
+
+The correction makes $(A-2)L\le w_0<(A-2)L+1$ and gives the required range for $t_0$. The other components can be much larger.
+
+We give details of the size margins for later use. A Vandermonde matrix on at most $B$ of the given roots has inverse entries at most $2^{B^{104}}$, by the coefficient sums of the Lagrange polynomials $\prod_{j\ne i}(x-\tau_j)/(\tau_i-\tau_j)$. The same bound applies to every subset. We have
+
+$$
+ \log F\le B^{18},\qquad B^{400}\le\log L\le2B^{400},\qquad
+ \max_i |v(j)_i|\le2^{B^{103}},\qquad
+ |p'|,\ \max_i|w_i|\le2^{B^{105}}Q .
+ \tag{WI8}
+$$
+
+The factorial bound follows from $\log(a!)\le a\log a$ and $\log W<B^{16}$. Each $w^s$ for $1\le s\le B$ has power basis coefficients bounded by $2^{B^{108}}Q^s$ by interpolation. Also $\max_i|t_i|\le2^{B^{106}}R_0$.
+
+For each polynomial the vector of coefficients of $(AL)^D P(t)$ on this basis is integral. Concatenate the vectors over all polynomials. The dimension is at most $B^3$ and the sum of absolute values at most $2^{B^{420}}$ by (WI8), the polynomial coefficient bound and interpolation. Apply (BB3)–(BB4) with these parameters and tolerance $\varepsilon/4$. This gives an empirical list of at most $B^{440}$ triples in (WI7) approximating every torus character on the concatenated vectors to within $\varepsilon/4$. For each polynomial choose the relevant block of frequencies $\omega(\tau^i/(AL)^D)$ and set all other frequencies to zero. Thus (WI5) implies the full mean has modulus at least $3\varepsilon/4\ge12/B$.
+
+Call $(j,n')$ successful if the full average in $k$ has modulus at least $2/B$. Call $j$ successful if at least $Q/B$ values of $n'$ succeed. At least $J/B$ values of $j$ succeed. Otherwise, the triangle inequality bounds the full modulus by $2/B+1/B+1/B$.
+
+### 2.2. Simultaneous triangular elimination
+
+Use (SL2) at length $L$ of (WI4). Its argument applies unchanged in the interval $B^{20}\le\log L\le B^{1000}$. In the packing step use the padded degree $B$, $s=4B^3$ and the frequency grid of (CC5), retaining all coordinates in the boxes, then projecting the cluster onto the coefficients needed in (SL3). The residual exponent costs at most $B^{1002}\exp(-4B)<1$ for $B\ge2^{16}$. All other length conditions in (SL3)–(SL5) only use the lower bound. This gives (SL2) with exactly $C,W$ of (WI4) for any integer length in this interval.
+
+For each successful $(j,n')$ the coefficient of $k^a$ in the phase, read modulo one, is
+
+$$
+ \alpha_a=\sum_{r=a}^D c_r\binom ra (AL)^{D-r}
+       \omega(w^{r-a}Z_D),\qquad Z_D=(AL)^{-D}.
+ \tag{WI9}
+$$
+
+The leading coefficient is common to every success. Take $\theta$ the centred representative of $W c_D\omega(Z_D)$, so $|\theta|\le WC/L^D$. Subtract the physical linear phase
+
+$$
+ \lambda=\frac{\theta}{W c_D Z_D},\qquad
+ \omega'(x)=\omega(x)-\lambda x_0 .
+$$
+
+Then $|\lambda|\le H_0$ and $Wc_D\omega'(Z_D)=0$ modulo one. Replacing $\omega$ in (WI9) by $\omega'$ gives coefficients $\alpha'_a$ with
+
+$$
+ \|W\alpha'_a\|\le U/L^a\quad(1\le a\le D),
+ \qquad U=2^{B^{20}} .
+$$
+
+Indeed the physical coefficient subtracted before multiplication by $W$ has modulus at most $H_0\cdot4\cdot 6^D/(AL)^a$, since $|w_0|\le AL$.
+
+For $s=0,\ldots,D-1$ set $m_s=c_D\binom Ds$ and $F_s=W\prod_{i=0}^s m_i$. We claim
+
+$$
+ \|F_s\,\omega'(w^s Z_D)\|\le U^{2s+1}/L^{D-s}.
+ \tag{WI10}
+$$
+
+The first case vanishes. For $a=D-s$ multiply $W\alpha'_a$ by $\prod_{i<s}m_i$. This gives the claimed phase plus terms of indices $i=r-a<s$, with a multiple of $F_i$ in each. The absolute multiplier beyond $F_i$ is at most $U L^{s-i}$ since $\prod_{i<s}m_i$, the binomial and polynomial coefficients and $A^D$ together are below $U$. Thus each old error costs at most $U^{2s}/L^{D-s}$. The newly multiplied error costs at most $U^2/L^{D-s}$. Adding at most $B+1$ terms gives (WI10). Every $F_s$ divides $F_*$ because each $\binom Ds$ divides $D_0!$. Hence for either $F'=F_*$ or $F'=F$ and every success,
+
+$$
+ \|F'\omega'(w^s Z_D)\|
+ \le 2^{B^{24}}/L^{D-s}\qquad(0\le s\le D-1).
+ \tag{WI11}
+$$
+
+### 2.3. From modular to ordinary bounds
+
+For $s=1$ the integral shift $p'$ vanishes after multiplication by $F_*$ since $W c_D\omega'(Z_D)=0$. Hence for each successful $j$,
+
+$$
+ \|n' F_* \omega'(v(j) Z_D)\|
+ \le 2^{B^{24}}/L^{D-1}
+$$
+
+holds for at least $Q/B$ integers $n'\in[0,Q)$. Apply the elementary spacing estimate (SL4) at length $Q$ and density $1/B$, with radius $2^{B^{24}}/L^{D-1}<1/(16B)$. Some positive multiplier at most $2B$ makes $\|F_*\omega'(v(j) Z_D)\|$ after multiplication at most $16 B^2 2^{B^{24}}/(QL^{D-1})$. Multiply up to the common factor $(2B)!$.
+
+Use any $h$ successful $j$'s. The determinant of their matrix of powers $1,j,\ldots,j^{h-1}$ is a nonzero integer dividing $(J!)^{h^2}$ up to sign, by the product formula for the Vandermonde determinant. Each cofactor is at most $h! J^{h^2}$. Applying the integer adjugate and then the missing multiple of this determinant gives
+
+$$
+ \|F\omega'(\tau^i Z_D)\|
+ \le \frac{2^{B^{28}}}{Q L^{D-1}}\qquad(0\le i<h).
+ \tag{WI12}
+$$
+
+In particular this calculation never divides a phase modulo one.
+
+Let $\mathcal L$ denote the real linear form on the scalar extension of $\mathcal A$ whose values on $1,\tau,\ldots,\tau^{h-1}$ are the centred lifts on the left of (WI12). We have $\mathcal L(1)=0$, and
+
+$$
+ \mathcal L(x)\equiv F\omega'(x Z_D)\pmod 1\qquad(x\in\mathcal O).
+$$
+
+By the power basis bound following (WI8) and (WI12), for $1\le s\le D-1$,
+
+$$
+ |\mathcal L(w^s)|
+ \le \frac{2^{B^{110}} Q^{s-1}}{L^{D-1}}
+ \le \frac{2^{B^{110}}R_0^{D-2}}{L}<\tfrac12 .
+$$
+
+This is where the lower bound on $L$ relative to the long sampling factor $R_0$ is needed. Thus on successful pairs the modular estimate (WI11) yields the ordinary estimate
+
+$$
+ |\mathcal L(w^s)|\le 2^{B^{24}}/L^{D-s}
+ \qquad(0\le s\le D-1).
+ \tag{WI13}
+$$
+
+Fix $s=D-1$. For each successful $j$ take a successful $n'\ge Q/(2B)$, available by counting. In the real algebra, $w-w_0\,1=n'(v(j)-v(j)_0\,1)$. By expanding its $s$-th power in (WI13), using $|w_0|\le AL$, and dividing by $(n')^s$ we get
+
+$$
+ |\mathcal L((v(j)-v(j)_0\,1)^s)|
+ \le \frac{2^{B^{30}}}{Q^s L}.
+ \tag{WI14}
+$$
+
+The expansion here uses the real linear form only after its lifts have been justified.
+
+### 2.4. Separating the other real components
+
+Write $\mathcal L(x)=\sum_{i=0}^{h-1} a_i x_i$ in component coordinates. Then $\sum_i a_i=0$. If $h=1$ the form is zero and the next bound is immediate. For $h\ge2$ the polynomial
+
+$$
+ V(Y)=\sum_{i=1}^{h-1}a_i
+ \left(\sum_{b=0}^{h-1}(\tau_i^b-\tau_0^b)Y^b\right)^s
+$$
+
+has degree at most $s(h-1)\le B^2$. By (WI14) it has absolute value at most $2^{B^{30}}/(Q^sL)$ on at least $J/B=B^5$ distinct integers from $[1,J]$. Interpolation at any $s(h-1)+1$ of them costs at most $(B^2+1)(1+J)^{B^2}$ in the coefficient bound, since the denominator products have absolute value at least one.
+
+For each $i>0$ the inner polynomial agrees modulo $Y^h$ with
+
+$$
+ \frac{Y(\tau_i-\tau_0)}{(1-Y\tau_i)(1-Y\tau_0)} .
+$$
+
+Both series begin at degree one. Raising to the power $s$ therefore gives agreement modulo $Y^{s+h-1}$. For $0\le r\le h-2$ the coefficient of degree $s+r$ in $(1-Y\tau_0)^s V(Y)$ equals
+
+$$
+ \binom{s+r-1}{r}\sum_{i=1}^{h-1}
+       a_i(\tau_i-\tau_0)^s\tau_i^r .
+$$
+
+The displayed binomial comes from multiplying $s$ geometric series. Use the inverse Vandermonde bound of §2.1 on the $h-1$ nonphysical roots, divide by the gaps to the power $s$, and use the zero sum for $a_0$. We obtain
+
+$$
+ \max_i |a_i|\le \frac{2^{B^{120}}}{Q^{D-1}L}.
+ \tag{WI15}
+$$
+
+Indeed multiplication by $(1-Y\tau_0)^s$ and division by any gap power cost separately at most $2^{B^{103}}$, and the inverse entries are bounded by $2^{B^{104}}$.
+
+For every $y$ listed in (WI6), including tests involving unsuccessful triples, $y^*=(AL)^D y/F$ lies in $\mathcal O$. In fact $(AL)^m 2T_m(t_\ell)$ is integral in the power basis and $L$ is divisible by $F d_X$, with $m\le D-2$. Also
+
+$$
+ \max_i |y_i|\le 2^{B^{110}}R_0^{D-2}
+$$
+
+by (WI8), (WI3) and the absolute coefficient sum bound $2\cdot 3^m$ from the Chebyshev recurrence. Consequently
+
+$$
+ \|\omega'(y)\|\le |\mathcal L(y^*)|
+ \le \frac{2^{B^{125}}L^D R_0^{D-2}}{Q^{D-1}L}
+ = \frac{2^{B^{125}}}{R_0}<\delta' .
+$$
+
+This proves (WI6). The difference of one power between $s=D-1$ and the largest tested $m=D-2$ pays for all constants. The case $D=2$ includes the unscaled references and their doubles.
+
+## 3. The planar sampler for one pair
+
+For fixed $n,u$ let $p$ be as in (Y2). Consider one pair
+
+$$
+ z_1=(a+\mathrm i b)/p,\qquad z_2=\sqrt m/p,\qquad
+ |a|,|b|\le p,\quad (a,b)\ne(0,0),\quad 1\le m\le p^2
+ \tag{WI16}
+$$
+
+with integral $a,b,m$. This $m$ is independent of the probe order used in (WI6). Take parameters
+
+$$
+ \begin{aligned}
+ \eta&=1/(256u),& a_*&=\eta/4,& \alpha&=a_*^2/2,\\
+ n_0&=2^{62}\alpha^{-(2^{40}+8)},&
+ D_0&=2n_0,& \rho&=2^{-56}\alpha^{9+3\cdot 2^{40}},\\
+ \Delta&=\eta/(1024n_0),&\delta'&=\Delta/32,&
+ \varepsilon&=\rho/32 .
+ \end{aligned}
+ \tag{WI17}
+$$
+
+Let $M$ be the least power of two at least $1024/\rho$ and $\mathcal U$ all $M$-th roots of unity. Take $B$ the least integer at least $\max(2^{16},p,D_0,M,16/\varepsilon,1/\delta')$. The cap $H_0$ of (WI4) is now available. Set
+
+$$
+ H=64p M^4(H_0+1),\qquad H_c=16n_0 H.
+ \tag{WI18}
+$$
+
+We have $B\le X^{2^{50}}$ since $\alpha^{-1}=2^{21}u^2\le X^4$ and $p\le X^{10}$. Also $\log(H_c+1)\le B^{12}$ by (WI4).
+
+### 3.1. Preliminary rotations with rational coordinates
+
+Use (SL12) with the cap $H_c$ and the same $u$. It provides at most $B^{16}$ rotations giving joint quadrature error at most $2/(1024u)$ for $e(\xi(Sz))$, $|z|\le2$, $\|\xi\|_{\mathrm{op}}\le H_c$. Here $\xi$ is any ordinary real linear form on the plane. Indeed the full dyadic order is the least power of two at least $2^{17}u(H_c+1)$, the frequency grid has at most $3+\lceil 2^{22}uH_c\rceil$ points per side, and (SL12) bounds the required sample count by $B^{16}$.
+
+Replace each selected rotation by a rational rotation. Use one of the two charts
+
+$$
+ S(x)=\pm\frac{1-x^2+2\mathrm i x}{1+x^2},\qquad |x|\le1 ,
+$$
+
+which cover the circle and have derivative of modulus at most two. Round $x$ to the nearest point of the uniform grid of mesh $1/G$ in this interval, where $G=\lceil 2^{20}u(H_c+1)\rceil$. This adds at most $8\pi H_c/G<1/(1024u)$ in the exponential mean. All coordinates have integer numerators and denominators bounded in magnitude by $2G^2\le2^{B^{14}}$. Thus the rational list $\mathcal S$ satisfies
+
+$$
+ \left|\mathbb E_{S\in\mathcal S}e(\xi(Sz))-
+ \Omega_2(\|\xi\|_{\mathrm{op}}|z|)\right|
+ <3/(1024u) .
+ \tag{WI19}
+$$
+
+Use the tag-closed set $\mathcal B=\{vSz_i:v\in\mathcal U,\,S\in\mathcal S,\,i=1,2\}$. Its size is at most $B^{18}$.
+
+### 3.2. A real algebra containing all reference coordinates
+
+For the pair (WI16) use the rational algebra with commuting generators $T,Y$ satisfying
+
+$$
+ 2T_{M/4}(T/2)=0,\qquad Y^2=m .
+ \tag{WI20}
+$$
+
+The first is monic integral in $T$ by the doubled Chebyshev recurrence. Its roots are $2\cos(2\pi j/M)$ with $j$ odd and $1\le j<M/2$. The algebra has the basis $T^iY^j$, $0\le i<M/4$, $0\le j<2$, and evaluation at all pairs of roots gives the real scalar extension as a product by interpolation. This holds also for square $m$. Use the physical component $T=2\cos(2\pi/M), Y=\sqrt m$. The tag with physical angle $2\pi/M$ is represented in the complexification by
+
+$$
+ T/2+\mathrm i T_{M/4-1}(T/2).
+$$
+
+At any other component its angle is $\pm 2\pi j/M$ for odd $j$, since the imaginary part is $\sin(j\pi/2)\sin(2\pi j/M)$. Its powers therefore give distinct tags of order $M$ in every component.
+
+Put $\tau=T+8Y$. Its $h=M/2$ evaluations are all distinct. The two signs of $Y$ separate by at least $16\sqrt m-4\ge12$. For a fixed sign the difference of two cosine values for $T$ has modulus at least $1/M^2$ by the product-of-sines identity and $\sin(\pi/M)\ge2/M$. Each evaluation has modulus at most $10p$. Multiplication by $\tau$ has an integer matrix on the given monomial basis, and its monic characteristic polynomial is the product over the distinct evaluations. Vandermonde invertibility proves that $1,\tau,\ldots,\tau^{h-1}$ span the rational algebra. Thus it has the form required in §2, even if some rational algebraic relations on the physical component fail in another component. Every actual additive character used below is pulled back by physical evaluation.
+
+For each $z\in\mathcal B$ make a list of descendants starting with $\mathcal B/z$. For each $y\in\mathcal B/z$ and each ordered pair $v_1\ne v_2$ of tags add
+
+$$
+ \frac{v_2 y}{v_2-v_1},\qquad -\frac{v_1 y}{v_2-v_1}.
+ \tag{WI21}
+$$
+
+For each descendant $y$ and each ordered triple of distinct tags $u_0,u_1,u_2$ put in $\mathcal X$ both real coordinates $x,x'$ solving
+
+$$
+ y=(u_1-u_0)x+(u_2-u_0)x'.
+ \tag{WI22}
+$$
+
+Use the union of these lists for **all** $z$. All divisions are well-defined componentwise. The radii of the pair in every component are unchanged. Distinct tags are separated by at least $4/M$, and the determinant of the two chord vectors in (WI22) has absolute value equal to half the product of the three chord lengths by the sine formula, hence at least $M^{-3}$. In particular all components of the entries of $\mathcal X$ have modulus at most $16pM^4$.
+
+Here is a denominator check for (WI3). On the monomial basis in (WI20), represent a real element by its multiplication matrix and a complex element by the corresponding two by two real block matrix. An element itself is recovered by acting on the vector for one.
+
+* The matrices of $T,Y,\tau$ have integer entries bounded by $2^{B^2}$ by the doubled recurrence and $m\le p^2$. The matrix taking power basis vectors of $\tau$ to the monomial basis has columns obtained by at most $h$ such multiplications. Its nonzero determinant has absolute value below $2^{B^6}$ by expansion. Its absolute value clears the change from integral monomial coefficients to integral coefficients on the power basis.
+* The tag matrices have a common denominator two and numerator entries below $2^{B^6}$ in absolute value. In fact the real and imaginary parts of the $j$-th power at the physical component are $T_j(T/2)$ and $T_{|M/4-j|}(T/2)$, and the same polynomial formulas hold at every component by the sign calculation above. Use the doubled recurrence through index $M$ on the matrix of $T$. Thus each member of $\mathcal B$ has a matrix with a common denominator for its entries and numerator entries all bounded in magnitude by $2^{B^{20}}$, by §3.1 and (WI16).
+* For any one matrix of dimension at most $2h$ with a common denominator and numerators bounded by $2^{B^a}$, $a\ge 6$, the inverse when defined has a common denominator and numerators bounded by $2^{B^{a+2}}$. This follows by applying the adjugate formula to its numerator matrix. Products, sums or differences of two such matrices cost at most the same increase by using product denominators. The matrix of the map in (WI22) can be formed directly with tag denominator two. A single real entry in $\mathcal X$ therefore needs fewer than ten successive such increases from $a=20$, by taking a quotient of two members of $\mathcal B$, optionally multiplying by one of the two factors in (WI21), and solving (WI22).
+
+There are at most $2|\mathcal B|^2(1+2M^2)M^3\le B^{44}$ entries. Multiplying their individual denominators by one another and then by the absolute change-of-basis determinant gives $d_X\le 2^{B^{90}}$. This verifies (WI3).
+
+### 3.3. The strong predicates and the tag count
+
+Apply §2 to this $\mathcal X$ and the polynomials
+
+$$
+ P_{d,r}=2(T_{d+r}-T_{|d-r|}),\qquad 1\le d,r\le n_0.
+$$
+
+Their number is at most $B^2$, their degrees $D=d+r$ lie in $[2,D_0]$, their leading coefficients are $2^D$ and their absolute coefficient sums are at most $4\cdot3^D$. The latter follows from the Chebyshev recurrence. Use physical values for all rotations, writing $t_{\ell,0}$ for the physical component of $t_\ell$. Set
+
+$$
+ b_\ell=t_{\ell,0}+\mathrm i\sqrt{1-t_{\ell,0}^2},
+ \qquad R=\prod_\ell b_\ell^{j_\ell},
+ \qquad 0\le j_\ell<n_0
+ \tag{WI23}
+$$
+
+with independent uniform exponents.
+
+For each additive plane character $\chi$ use the weak good predicate of (WP1)–(WP3) on $\mathcal B$ with parameters $\Delta,H$. Thus a weak fit has tolerance $16n_0\Delta$ in turns and cap $H_c$. Use the strong predicate $G_D$ with tolerance $\Delta$ and cap $H$ on
+
+$$
+ \mathcal B\ \cup\
+ \bigcup_\ell\bigcup_{0\le j\le D-2}2T_j(t_{\ell,0})\mathcal B .
+ \tag{WI24}
+$$
+
+These predicates are nested. The loss of the final order from (WP3) is allowed in (WP5). In the propagation step (WP10) the largest order used is at most $5ql$ where $l\le 2N'/4096$ is the block length and $N'\ge2^{62}$ is the length of the selected progression. Thus $5ql\le10qN'/4096\le\lceil qN'/256\rceil-2$. This is the only place the order range of the strong probes enters. In particular no use of (WI6) beyond degree minus two is required.
+
+Fix $R,z,d,r$ with $z\in\mathcal B$, $D=d+r$, and suppose $\chi_R$ fails $G_D$. Here $\chi_R(x)=\chi(Rx)$. For tags $u',v$ consider the additive character on $\mathcal A$ given by
+
+$$
+ x\longmapsto\chi_R(z u'(1-v)x_0).
+$$
+
+Call the tag pair successful if its modulus in (WI5) is at least $\varepsilon$. By (WI6) each success gives a slope of absolute value at most $H_0$ fitting all the indicated real probes to error below $\Delta/32$.
+
+Suppose at fixed $v$ there are three distinct successful first tags $u_0,u_1,u_2$, with slopes $\lambda_0,\lambda_1,\lambda_2$. Then $y\mapsto \chi_R(z(1-v)y)$ is fitted on every descendant and its multiples in (WI24) by one ordinary linear form. Its values on the two chords in (WI22) are $\lambda_1-\lambda_0,\lambda_2-\lambda_0$. Indeed apply the four fits to $x,x'$ in that equation or to both multiplied by the same $2T_j(t_{\ell,0})$. The total error is below $4\Delta/32$, and the norm is at most $16M^3 H_0$ since the inverse chord matrix has entries of modulus at most $2M^3$.
+
+If two distinct $v_1,v_2$ have this property, compose the two forms with the respective factors of (WI21) and add. The identity
+
+$$
+ (1-v_1)\frac{v_2}{v_2-v_1}
+ -(1-v_2)\frac{v_1}{v_2-v_1}=1
+$$
+
+gives a fit for $y\mapsto\chi_R(zy)$ on $\mathcal B/z$ and its indicated multiples. Both factors have modulus at most $M$. Finally compose with division by $z$, of operator norm at most $p$. This gives a single fit on (WI24) with norm at most $32pM^4 H_0$ and error below $\Delta/4$, contradicting the failure of $G_D$.
+
+Hence at most one $v$ admits three or more successful $u'$'s. At most $3/M$ of all tag pairs succeed, including $v=1$. For $K_R(w)=|\mathbb E_{u'\in\mathcal U}\chi_R(z u' w)|^2$, expand the two tags as $u'$ and $u'v$. We obtain
+
+$$
+ \mathbb E_\ell K_R(P_{d,r}(t_{\ell,0}))
+ \ \le\ 3/M+\varepsilon<\rho
+ \qquad\text{whenever }\chi_R\notin G_{d+r}.
+ \tag{WI25}
+$$
+
+### 3.4. Finishing the pair
+
+Write $E$ for the failure of the weak fit. If for any $z\in\mathcal B$ we had
+
+$$
+ \left|\mathbb E_{R,u'}1_E(\chi_R)\chi_R(u'z)\right|\ge a_* ,
+$$
+
+then (WP4) would follow by Cauchy–Schwarz, since $2\alpha=a_*^2$. By (WP5), with the shorter range justified after (WI24), for every target index $\ell$,
+
+$$
+ \mathbb E_{R,d,r}1_{\neg G_{d+r}}(\chi_R)
+ K_R(P_{d,r}(t_{\ell,0}))\ge\rho .
+$$
+
+Averaging over $\ell$ contradicts (WI25), since $R,d,r$ can all be frozen when using that estimate. This establishes the strict discarded bound simultaneously for every $z$.
+
+For each weakly good $R$ choose one fitting form $\xi_R$ of norm at most $H_c$. Keep it at its original probability and discard the other outcomes. For $z=z_1,z_2$, average the preceding discarded bound at $Sz$, and on good outcomes use the fit at $u'Sz\in\mathcal B$. The phase error contributes at most $2\pi\,16n_0\Delta$. By (WI19) applied to $\xi_R$ composed with $u'$, the rotations $U=Ru'S$ with the three choices independent satisfy
+
+$$
+ \left|\mathbb E_U\chi(U z)-
+ \sum_{R\ \mathrm{good}}\Pr(R)\,
+      \Omega_2(\|\xi_R\|_{\mathrm{op}} |z|)\right|
+ < a_*+2\pi\,16n_0\Delta+3/(1024u)<1/(128u).
+ \tag{WI26}
+$$
+
+The sum may be taken over word outcomes with multiplicity. This is the required pair form of (Y6).
+
+## 4. Assembly and description bounds
+
+Take an independent copy of (WI26) for every pair (WI16) and use the product of all the resulting rotations, written as a uniform list $U_1,\ldots,U_b$ including repetitions. There are at most $(2p+1)^2p^2\le 10p^4$ pairs. In checking (Y9) for one rounded step with $h\ne0$, $|v|<1$, use the pair $z_1=h$, $z_2=z_v$, since $p^2(1-|v|^2)$ is an integer in $[1,p^2]$. Freeze every other pair's rotation. The plane rotations commute, so their product precomposes the given horizontal character. Apply (WI26) to that character and this one pair. The common factor from the vertical step has modulus one. This proves (Y9) at the stated error after averaging over all other rotations. The argument works for each character on the full group of physical tests by the extension in §3.2 of the main proof.
+
+Use (Y7)–(Y14) without further changes. In particular the quadrature in (Y11) is a finite sphere quadrature in the full dimension, and (Y12) controls the short horizontal projections. Thus (Y13) with the present list has the claimed chromatic and weighted conclusions. Individual values of $m$ in (WI16) need only give the line estimate for their own sampler. No product of the dimensions of their real algebras occurs in the word count.
+
+Here are explicit size estimates. The $B$ of (WI17) is common to all pairs. The number of targets per pair is at most $B^{440}$, the tag count at most $B$ and the number of preliminary rotations at most $B^{16}$. Hence
+
+$$
+ \log b\le10p^4\big(B^{440}\log n_0+17\log B\big)
+ \le B^{450}.
+ \tag{WI27}
+$$
+
+All generators, tags and preliminary rotations can be made by a common program of length at most $B^{960}$. To check this directly, in (WI7) the binary lengths of $p',n',j,k,L,A$ are below $B^{405}$ by (WI8), and the integers can be made by at most $3B^{405}$ field operations each. The physical $\tau$ needs only a dyadic half-angle construction and $\sqrt m$. Horner evaluation of $v(j)$ needs fewer than $4B$ additional operations when $\tau j$ is available. A selected $t_{\ell,0}$ and the generator of (WI23) therefore use at most $B^{410}$ operations including all needed integer literals and square roots. The tag list uses half angles and multiplication and fits $B^4$ operations per pair. Each preliminary rotation uses at most $B^{16}$ operations from its rational entries. The total is bounded by $10p^4(B^{440}B^{410}+B^4+B^{32})\le B^{960}$. The search for the empirical indices can take longer.
+
+From these common registers every summand of a horizontal coordinate in (Y13) needs at most $B^{960}$ further field operations without square roots, by powering, complex multiplication and the grid integers. As $B\le X^{2^{50}}$, we have $B^{960}\le h_*$ and $b\le2^{h_*}$. Thus (Y13) is contained in the first set of (WI2). The second inclusion follows from $h_*+(h_*+1)2^{h_*}\le2^{2h_*}\le I$.
+
+Finally (K12) and §6 of the [compass proof](../outputs/hadwiger-nelson-compass.md) give the claims for the larger graph using $I^6\le E_1(Z)$. For the first graph use §5.2 of the branching proof and $12h_*^3\le Z$. The field degree is at most $2^{h_*}$ and the height and endpoint bounds are at most $2^{2^{12h_*^3}}$. The last $n-2$ coordinates use only (Y2).
+
+All choices here are finite, with an empirical list given by the strict enclosure search of (BB3) and (SL12). The new line estimate uses integer lattice operations, real interpolation and finite linear forms. The extremum in (WP8) compares finitely many real numbers arithmetically. These arguments use the same arithmetical comprehension as (Y6)–(Y14).

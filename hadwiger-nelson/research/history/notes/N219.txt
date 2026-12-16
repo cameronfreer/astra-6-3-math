@@ -1,0 +1,66 @@
+# Finite estimates for the distance applications
+
+The three requested groups of calculations in *Finite Euclidean Ramsey sets and lacunary distance graphs* reproduce the printed numbers. I found no need to change the manuscript. This is an author-side arithmetic check. The analytic implications and the conversion into graphs remain paper arguments. The planar dual in §6.1 has its own checker, hn_g29.py. Here only its resulting constants \(1000000018/4000716307\) and \(77000\) are used.
+
+## Files and execution
+
+SHA-256 digests refer to LF bytes including the terminal newline.
+
+| File or data | SHA-256 |
+| --- | --- |
+| tmp/pdfs/ams-distances.tex | 7da8912bbb0e348533d67d4f7163823ce400f40e22c43f2a4fbaa08078b695fe |
+| work/hn_distances.py | 0c2a00c20731055cc8383344387f45ce973175c279381d3c7bdba944589866b4 |
+| work/test_hn_distances.py | 3657f6fcd650540963d9de6eb4e9d819c4f6542f286c860a3e56abc3b3fea491 |
+| Checker stdout | 781afc8f088e2f812827824546441d32518328c85462cd2bc329824669d6ff89 |
+
+The two Python files may be placed together in any directory. They use only the Python 3.9+ standard library. From the workspace root, the exact PowerShell invocations for replay on this machine are
+
+~~~powershell
+$py = 'python'
+$env:PYTHONHASHSEED = '17'
+& $py -B work/hn_distances.py
+& $py -B -m unittest discover -s work -p test_hn_distances.py -v
+$env:PYTHONHASHSEED = '803'
+& $py -B -O work/hn_distances.py
+& $py -B -O -m unittest discover -s work -p test_hn_distances.py -v
+~~~
+
+For a copy in scripts/ the corresponding portable commands are
+
+~~~text
+python -B -O scripts/hn_distances.py
+python -B -O -m unittest discover -s scripts -p test_hn_distances.py -v
+~~~
+
+I ran both optimization modes with CPython 3.12.14 on Windows. Both source files also parsed using the Python 3.9 grammar. I did not run a 3.9 interpreter. All four runs exited successfully. The two checker outputs were byte-identical before normalizing line endings. Final parallel replay took about 9.5 s for both checker runs and 3.9 s for both test runs. The verifier uses integer arithmetic, integer square root and Fraction. Failed comparisons raise ArithmeticError explicitly. There are no Python assert statements or floating-point literals in the checker.
+
+## What the verifier recomputes
+
+* **Common estimates.** Integer Horner evaluation at \(j/d\) uses the term denominator \(2l(n+2l-2)d^2\) at step \(l\), for \(n=1,2,3\). I checked the signs and monotonicity of the omitted alternating tails, the energy and derivative bounds at 32, and the comparison with \(9(\cos x+\sin x)/16\). Directed rounding uses floor division even for negative values.
+* **§3.** The checker reflects the 90 displayed integers, inserts \(-489\) on each of the two distinguished pairs in the doubled array, and checks all 171 unordered pairs including the diagonal. It derives the radial sums and repeats the 633-interval radial sign test at 634 distinct nodes and the fourth-root tail bound. A radial computation is insensitive to splitting the unit coefficient asymmetrically. The half-turn check is needed for the localization step. Enumeration of \(2^{18}\) masks gives 33 unit pairs, 1,278 independent subsets, 751 admissible subsets and minimum admissible score 1.
+* **Disk of radius 100.** For each independent set the code expands the signed polynomial by multiplication in \(tc,t\sqrt3s,z\). It checks cancellation of the constant and first-order terms and uses the thirteen remaining coefficient lists for both signs of \(1-a^2\). For each of 256, 32 and 32 subintervals the two angular endpoint minima are computed separately. With \(m=200\cdot256\), the signed bounds are computed as integers over the common denominator \(64\cdot399^8m^8\) and the radial sums use \(128\cdot399^8m^{10}\). The three floors at scale \(10^6\) are \(9282,-2250,-3040\). Their normalized sum \(3992/10^6\) exceeds \(1/300\). The sign of the radial error, containment, localization error \(6\cdot6199/2^{24}<1/300\), and movement of the centre into the open disk are checked.
+* **§4.** All 18 ratios in both dimensions give the 36 printed floors. The code rounds the moment sums through term 121 and rounds the planar square roots down, then computes the envelope by exact rational recursion. It uses the analytic tail also at \(qj=4096\). The minimum floor of \(10^7\) times the gap is 667 at \(n=2,q=256\), greater than the required 500.
+* **§5.** Machin brackets, alternating sums through index 29 and 90 rounds on all 4,096 phase cells give minima \(-45850879,-37766521\). All 257 nodes on \([1,2]\) are used for the prefix and final tail estimates. The floors in hundredths are \((331,280,309,270,284,8)\) and \((173,140,177,144,120,112,9)\). The checker includes the far tail, the negative shift by six, the error at 32 and both exponent comparisons.
+* **§6.2.** Computation in \(\mathbb Z[\phi]\) gives 30 unit chords, counts \((1,12,36,20)\) and the edge penalty on all 4,096 subsets. The radius is bracketed by squaring. At all 16,385 nodes the two positive terms use lower sums and the negative term uses an upper sum rounded down plus one rounding unit. The minimum equals \(-0.00195892571896\) at index 2381. Tail, interpolation and argument errors leave the required margin, giving \(701/4428\) and \(203090/701<290\).
+* **Both separations.** The plane uses 317 in place of \(\sqrt{10^5}\). The code checks the two intervals for \(B\), the denominators and the recurrence for \(Z_0\) with that majorant or the exact spatial length. The floors of \(10^9[1-vm-C(Z_0+\xi)]\) are 4086 and 127859 at ratios \(10^{26}\) and \(10^{11}\), exceeding 4000 and 100000 respectively.
+
+## Additional checks
+
+A separate one-time extraction from the specified TeX bytes compared the displayed strip and radial arrays, both halves of Table 1, all gap and disk floors, phase minima and prefix floors, spatial coefficients, lower radius, profile minimum and both separation rows with the Python constants. No external data file or TeX parser is needed at run time.
+
+All 34 unit tests passed in both modes. They include direct moment recurrence, polynomial and angular checks, and a separate enumeration by column. At five rational points on the inner and outer ranges, that enumeration compares the original localized expression against the affine lower bound on every independent subset, for 6,390 direct comparisons. This is additional evidence on top of the complete interval calculation. Rejection tests include an asymmetric unit split, changed diagonal and radial coefficients, missing endpoints and rows, a cell crossing the sign change, negative truncation in place of floor, wrong series side, a raised planar weight of 3.011 at ratio 256, bad phase and prefix data, a displaced radius or grid minimum, an inadequate interpolation margin, an inexact separation input and smaller separation ratios in each dimension.
+
+## Additional elapsed time on 2026-12-12 UTC
+
+| UTC interval | Seconds | Work |
+| --- | ---: | --- |
+| 18:38:48–18:39:22 | 34 | Manuscript and existing checker review |
+| 18:39:22–18:43:05 | 223 | Implementation and first local runs |
+| 18:43:05–18:45:18 | 133 | First complete run, review and session transition |
+| 18:45:18–18:47:28 | 130 | Input checks, negative tests and inspection |
+| 18:47:28–18:47:58 | 30 | Source extraction and paired replay |
+| 18:47:58–18:48:49 | 51 | Independent localized inequality test |
+| 18:48:49–18:49:23 | 34 | Final source and execution checks |
+| 18:49:23–18:50:14 | 51 | Replay notes and digests |
+
+Total elapsed time was 686 seconds, comprising 404 seconds for the checker and tests, 231 seconds for source review and replay including a session transition, and 51 seconds for documentation. No repository edits or publication occurred.

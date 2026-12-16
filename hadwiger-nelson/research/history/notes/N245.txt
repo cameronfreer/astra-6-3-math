@@ -1,0 +1,550 @@
+"""Exact scalar replay for finite character averages in the plane.
+
+Python 3.11+, standard library, no arguments. Sections 2-4 and the parameter
+substitutions of the planar transfer. Arithmetic is integral or rational.
+Large powers are compared using their exponents. Small modular, chord and
+reflection examples are diagnostics, independent of the universal proofs.
+"""
+
+from collections import Counter, defaultdict, deque
+from fractions import Fraction as F
+from itertools import combinations, product
+from math import comb, gcd, isqrt
+from typing import NamedTuple
+
+
+def check(ok, why):
+    if not ok:
+        raise ArithmeticError(why)
+
+
+def rejects(why, function, *args):
+    """The invalid input has to fail for the specified reason."""
+    try:
+        function(*args)
+    except ArithmeticError as error:
+        if str(error) != why:
+            raise
+    else:
+        raise ArithmeticError("unrejected control " + why)
+
+
+B0 = 1 << 256
+B_LOG_RATIO = F(1, 1 << 200)
+
+
+def dominates(label, c, d, *terms):
+    """Check c B^d > sum a B^j uniformly on B >= B0.
+
+    After division by B^d every nonnegative summand decreases or is
+    constant. In logarithmic bounds we may use ceil(log2 B) <= B.
+    """
+    check(c > 0 and all(a >= 0 and 0 <= j <= d for a, j in terms),
+          "majorant degrees")
+    check(c*B0**d > sum(a*B0**j for a, j in terms), label)
+
+
+def denominator(cap=6, prime_cut=8, power_factor=16):
+    """Section 2. Put b = ceil(log2 B). Then b^2 <= 2^-200 B.
+
+    The latter follows from B > 2^(b-1) and (b+1)^2 <= 2 b^2 for b >= 256.
+    Use 2 < e and pi < 4 throughout.
+    """
+    check(B0 >= 2**16 and 256**2 <= B_LOG_RATIO*2**255
+          and 257**2 <= 2*256**2, "base logarithm")
+    dominates("linear case", cap, 9, (3, 1))
+    # R = r = B, t = 4 B^2, s = 4 B^3 in the companion mean value bound.
+    dominates("2 B^12 exp(-4B)", 4, 1, (1, 0), (12*B_LOG_RATIO, 1))
+    dominates("mean value constant", 6, 7, (4, 7), (1, 5), (1, 0))
+    # Grid denominator 2^14 B^6 L^(B+1). Test aliasing and smallest box.
+    dominates("power sums on grid", 2**14, 6, (8, 3), (100, 4))
+    check(4-F(2, 4) >= 3 and 3-F(8, 100) >= 1,
+          "translation and box losses")
+    dominates("packing", 1, 8, (6, 7), (24, 4), (7, 1), (4, 2))
+    check(F(1, 4) >= F(1, 8) and F(4, 100) <= 1, "common shift class")
+
+    # log2(1/sigma) <= B^8+3 B+3. With p <= 2/sigma, sigma L/p >= 8.
+    sigma = ((1, 8), (3, 1), (3, 0))
+    dominates("spacing length", 1, 10, (4, 0), *sigma, *sigma)
+    check(16//2 >= 8 and F(4, 16)+F(2, 8) <= F(1, 2)
+          and 4*2*2 == 16, "spacing rearrangement")
+    # 1 + B 2^B <= 2^(2B) from 1+B <= 2^B.
+    check(B0 >= 4, "spacing step")
+    dominates("old bounds in descent", 3, 1, (1, 0), (1, 1))
+    # B updates by 2^(3B) sigma^-2.
+    dominates("descent size", 4, 9, (3, 2), (2, 9), (6, 2), (6, 1))
+    dominates("spacing radius", 1, 10, (2, 1), (4, 9), (4, 0), *sigma)
+    # B^3 (q + 2 pi B U) < 16 B^4 U. The block loss is at most 16 B^2 C/L.
+    dominates("linear remainder", cap, 9, (4, 9), (4, 1), (4, 0))
+    dominates("complete sum", 1, 10, (cap, 9), (5, 1), (4, 0))
+
+    # For p > B^prime_cut the degree is < p and both prime estimates
+    # are strictly below B^-3. For smaller p, c <= 1+4b.
+    check(prime_cut >= 2*(3+1) and prime_cut >= 3+1, "prime cutoff")
+    check(4-3 >= 1, "interpolation nodes")
+    # a <= 2 B(1+4b) + 2b + 1 <= 13 B b.
+    check(2*(1+4)+2+1 <= power_factor, "prime power cutoff")
+
+
+def rational_line(list_power=17, slope_power=8):
+    """Section 3. Estimate log2 W, L, Q and the empirical error."""
+    check(16*8*B_LOG_RATIO < F(1, 4), "log W")
+    dominates("log L", 2, 10, (F(1, 4)+F(1, 4)+1, 10), (1, 1))
+    dominates("log Q", 3, 10, (2, 10), (6, 0), (2, 1))
+    check(2**16 < B0**3 and 2**15 >= 4, "line tolerances")
+    # D_g <= 2^9 Q^B B^3, even after rounding.
+    check(64*5+1 <= 2**9, "grid rounding")
+    dominates("log grid", 4, 11, (9, 0), (3, 11), (3, 1))
+    # Independent bounded real samples. At t=beta/16 the two terms
+    # t beta/4 - 2 t^2 give beta^2/128, with the same bound for either sign.
+    check(F(1, 16*4)-F(2, 16**2) == F(1, 128), "scalar tail")
+    check((2**15)**2//128 == 2**23 and list_power-6 >= 11, "sample exponent")
+    dominates("union bound", 2**23, 11, (2, 0), (2, 1), (4, 11))
+    check(2*2*4 <= 16 and F(2, 4)+F(16, 64) < 1,
+          "interpolation of grid means")
+
+    # A = 64 B^2. 1-cos(phi) >= 2 phi^2/pi^2 implies a phi,b phi <= pi/16.
+    check(8**2 == 64 and 2*8 >= 16, "angular radius")
+    check(F(4, 16)**2/2 <= F(1, 2) and F(4, 16)**2/6 <= F(1, 2),
+          "sine and cosine lower bounds")
+    check(4*2*F(1, 2)**2 >= 2 and 4*2*2 <= 16, "derivative bounds")
+    # 32 pi B^2 |lambda| m / Q, with |lambda| <= C A^B and m <= 2^B C.
+    check(2*16 == 32 and 32*4 == 2**7, "mesh Lipschitz constant")
+    dominates("integral mesh", 1, 10, (7, 0), (5, 1), (12, 9),
+              (6, 1), (2, 2), (1, 1))
+    # Two endpoint terms and at most one full variation on each
+    # interval of monotonicity of 1/P'. Use 1/P' <= 1/2 and 2 pi >= 1.
+    check(F(3, 2) <= 2, "integration by parts")
+    check(slope_power >= 6 and 2*64 <= 3*B0**(slope_power-6),
+          "ordinary slope")
+
+
+def evaluate(poly, x):
+    result = 0
+    for coefficient in reversed(poly):
+        result = result*x + coefficient
+    return result
+
+
+def local_shifts(p, a, poly, b):
+    """Compare all lifted residues against the linear Taylor term."""
+    modulus, step = p**a, p**(a-b)
+    derivative = [i*y for i, y in enumerate(poly)][1:]
+    for x in range(step):
+        base, slope = evaluate(poly, x), evaluate(derivative, x)
+        for h in range(0, modulus, step):
+            check((evaluate(poly, x+h)-base-h*slope) % modulus == 0,
+                  "nonlinear prime power shift")
+    return modulus
+
+
+def check_prime_powers():
+    count = 0
+    for p, a in product((2, 3, 5), range(2, 6)):
+        # Include x^p and x^p+p x, whose derivatives vanish modulo p.
+        for poly in ((0, 0, 1), (1, -4, 1, 5), (0,)*p+(1,),
+                     (0, p)+(0,)*(p-2)+(1,)):
+            count += local_shifts(p, a, poly, a//2)
+    return count
+
+
+def chebyshev(degree):
+    polys = [(1,), (0, 1)]
+    for j in range(2, degree+1):
+        prior = polys[j-2]+(0, 0)
+        twice = (0,)+tuple(2*v for v in polys[j-1])
+        polys.append(tuple(x-y for x, y in zip(twice, prior, strict=True)))
+    return polys
+
+
+def polynomial(ts, a, b):
+    lower = ts[abs(a-b)]+(0,)*(2*min(a, b))
+    return tuple(2*(x-y) for x, y in zip(ts[a+b], lower, strict=True))
+
+
+def exact_fit(d0, Q, degree, theta, slope):
+    check(Q % d0 == 0, "divisibility by d0")
+    check((theta*(Q//d0)-slope/F(d0*Q**(degree-1))) % 1 == 0,
+          "subgroup fit")
+
+
+def check_subgroups():
+    """Small integers test the algebra only, including the degree D-1 site."""
+    n, d0, q, slope = 4, 3, 5, F(-11, 7)
+    A = 64*(2*n)**2
+    ts = chebyshev(2*n)
+    count = 0
+    for a, b in product(range(1, n+1), repeat=2):
+        D = a+b
+        poly = polynomial(ts, a, b)
+        check(len(poly) == D+1 and poly[D] == 2**D, "leading coefficient")
+        m = q*poly[D]
+        L = 2*d0*m
+        Q, shift = A*L, (A-2)*L
+        # I(k) = Q^D P((shift + k)/Q).
+        lift = [sum(poly[j]*Q**(D-j)*comb(j, i)*shift**(j-i)
+                    for j in range(i, D+1)) for i in range(D+1)]
+        check(lift[D] == 2**D and L % (d0*m) == 0, "integral lift")
+        theta = F(7, m)+slope/Q**D
+        exact_fit(d0, Q, D, theta, slope)
+        for k in (0, 1, m-1, L-m-1, L-m, L-1):
+            t, value = F(shift+k, Q), evaluate(lift, k)
+            check(1-F(2, A) <= t < 1-F(1, A), "cosine endpoints")
+            check(value == Q**D*evaluate(poly, t) and abs(value) <= 4*Q**D,
+                  "homogeneous identity")
+            check((value-evaluate(lift, k+m)) % m == 0, "residue split")
+            check(theta*value == F(7*value, m)+slope*evaluate(poly, t),
+                  "residual ordinary phase")
+            for j in range(D):
+                y = F(-13, d0)*2*evaluate(ts[j], t)
+                check((y*d0*Q**(D-1)) % 1 == 0, "lower degree lattice")
+                check((theta*(y*Q**D)-slope*y) % 1 == 0, "lower degree fit")
+                count += 1
+    return count
+
+
+def multiply(z, w):
+    a, b = z
+    c, d = w
+    return a*c-b*d, a*d+b*c
+
+
+def difference(z, w):
+    return z[0]-w[0], z[1]-w[1]
+
+
+def check_chords():
+    """Gaussian rational rotations, including degeneracies and negative powers."""
+    count = 0
+    ts = chebyshev(80)
+    rotations = [(1, 0), (-1, 0), (0, 1), (0, -1),
+                 (F(3, 5), F(4, 5)), (F(-5, 13), F(-12, 13))]
+    for base in rotations:
+        t, y = base
+        check(t*t+y*y == 1, "unit rotation")
+        powers = {0: (1, 0)}
+        for h in range(1, 81):
+            x1, y1 = powers[h] = multiply(powers[h-1], base)
+            powers[-h] = (x1, -y1)
+            check(x1 == evaluate(ts[h], t), "cosine recurrence")
+        for q, s, i in product((1, 2, 3), range(5), range(-5, 11)):
+            center, delta = 1+q*s, q*(i-s)
+            z, w = powers[center+delta], powers[center-delta]
+            check((z[0]+w[0], z[1]+w[1])
+                  == multiply(powers[center], (2*evaluate(ts[abs(delta)], t), 0)),
+                  "reflection identity")
+            count += 1
+        for q, d, k, l in product((1, 2, 3), range(1, 6), range(8), range(8)):
+            if k == l or (k-l) % 2:
+                continue
+            r, c = q*abs(k-l)//2, (k+l)//2
+            a, b, mid = 1+q*k, 1+q*l, 1+q*c
+            x, z = 2*powers[d][1], 2*powers[r][1]
+            P = evaluate(polynomial(ts, d, r), t)
+            sign = 1 if k > l else -1
+            check(x*z == -P, "chord product")
+            check(difference(powers[a+d], powers[a-d])
+                  == multiply(powers[a], (0, x)), "first chord")
+            check(multiply((x, 0), difference(powers[a], powers[b]))
+                  == multiply(powers[mid], (0, -sign*P)), "second chord")
+            count += 1
+    return count
+
+
+GROOTS = (100000, 102190, 103493, 104428, 105159, 105759,
+          106270, 106715, 107108, 107461, 107782, 108075)
+NU = F(31, 32)
+LOSS = F(3, 32)
+MEAN = F(141, 1000)
+NEAR = F(82, 1000)
+COST = F(158, 100)
+
+
+def progression(mean=MEAN, near=NEAR, cost=COST, roots=GROOTS):
+    """Section 4. Fractional powers are cleared by positive integer powers."""
+    check(1-NU == F(1, 32) and 36-32 == 4, "selected progression")
+    # N >= 2^62 alpha^-4, q(N-1) < n. Use q >= 1 and N >= N0.
+    N0 = 2**62
+    check(N0*(F(1, 48)-F(2, 128)) > 4, "strong threshold margin")
+    check(N0 <= 2*(N0-1) and F(2, 48)+1 <= 2, "strong threshold range")
+    check(1+8*(F(N0, 128)+1) <= 16*N0, "propagated norm")
+    slack = F(1, 2**40)
+    check(F(128*12, N0) <= slack, "block length rounding")
+    # If the average w were >= mean, the triangle inequality would fail.
+    check(128*((1+slack)*(1-mean))**32 < 1, "mean modulus loss")
+    check(13**31 < 12**32 and 1 < 13**15*LOSS**16, "large moduli")
+    check(len(roots) == 12, "table size")
+    for g, ceiling in enumerate(roots, 1):
+        x = F(ceiling, 10**5)
+        check(x**32 >= g, "root rounding")
+        check(x*x+(g-1)*x <= g*(1+LOSS), "modulus loss")
+    # Optional alternative. (x-1)(1+x^-31) increases for x >= 1
+    # since x^32 - 30x + 31 >= 2x. For g <= 12 use x <= 13/12.
+    bound = F(13, 12)
+    check(bound**32 > 12 and 32-30 == 2 and 1-32+31 == 0
+          and (bound-1)*(1+bound/12) < LOSS, "table-free estimate")
+
+    check(1+F(48, N0) < F(101, 100), "short bin rounding")
+    check(near > 0 and (3*48)**16 * F(101, 4800)**31 < near**16, "near diagonal")
+    # D' = 2048g. For g <= N/2^20, D'/N <= 1/512.
+    rounding = F(2, 1000)
+    length = 2*1024//128+1
+    product_limit = F(171, 10)
+    check(F(2048, 2**20) <= rounding and length == 17
+          and (1+rounding)*(length+rounding) <= product_limit,
+          "midpoint product")
+    check(1-2*NU == F(-15, 16) and
+          128**32 * product_limit**31 <= cost**32 * 2048**30,
+          "midpoint factor")
+    rare = F(1, 1000)
+    check(128*(1+2**20) < rare*N0, "large modulus discard")
+    discarded = near+cost*(mean+LOSS)+rare
+    check(discarded < F(46, 100) and (F(1, 2)-discarded)/2 >= F(1, 64),
+          "first surviving mass")
+    # At most N choices of d, 128 blocks, two parities and two sides.
+    check(128*2*2 == 512 and 64**2*512 == 2**21, "group projection")
+    check(N0 >= 2**22 and F(1, 2**22)/2 >= F(1, 2**24)
+          and 4+3*32+1 == 101, "diagonals and multiplicity")
+    return discarded
+
+
+def reflection(width, strong, restrict=False, one_seed=False):
+    """Exhaust the permitted paths, translated so the first center is zero."""
+    if not strong:
+        return 0, 0
+    start = min(strong)
+    centers = tuple(s-start for s in strong)
+    # For singleton sets take a modulus larger than the entire block.
+    g = gcd(*centers) if len(strong) > 1 else 128*width
+    block = range(-start, width-start)
+    targets = {i for i in block if i % g == 0}
+    interval = block if restrict else range(-width, 3*width+1)
+    dist = {s: 0 for s in ((0,) if one_seed else centers)}
+    pending = deque(dist)
+    while pending:
+        i = pending.popleft()
+        for s in centers:
+            j = 2*s-i
+            if j in interval and j not in dist and abs(i-s) <= 2*width:
+                dist[j] = dist[i]+1
+                pending.append(j)
+    check(set(dist).intersection(block) == targets, "reflection coverage")
+    longest = max(dist[i] for i in targets)
+    check(longest <= 4*width, "reflection length")
+    if len(strong) > 1:
+        check(any((s//g) % 2 for s in centers), "odd seed")
+        # Follow the actual folding rule after each residue reflection.
+        L = max(centers)
+        for x, s in product(range(-L, L+1), centers):
+            value = 2*s-x
+            check(-L <= value <= 3*L, "unfolded range")
+            for _ in range(2):
+                if 0 <= value <= L:
+                    break
+                endpoint = L if value > L else 0
+                check(abs(value-endpoint) <= 2*L, "folding radius")
+                value = 2*endpoint-value
+            check(0 <= value <= L and any((value-sign*(2*s-x)) % (2*L) == 0
+                  for sign in (1, -1)), "representative up to sign")
+    return len(targets), longest
+
+
+def check_reflections():
+    cases = points = longest = 0
+    for width in range(1, 12):
+        for size in range(width+1):
+            for centers in combinations(range(width), size):
+                count, length = reflection(width, centers)
+                cases += 1
+                points += count
+                longest = max(longest, length)
+    check(cases == 2**12-2, "all center subsets")
+    return cases, points, longest
+
+
+def side(k, g, u, modulus=2):
+    """A missing side denotes a fixed class."""
+    h = k % (modulus*g)
+    mate = (2*u-h) % (modulus*g)
+    return None if h == mate else int(h < mate)
+
+
+def check_involution(g, u, modulus=2):
+    sides = [side(k, g, u, modulus) for k in range(2*g)]
+    check({k for k, mark in enumerate(sides) if mark is None} == {u, u+g},
+          "involution fixed classes")
+    count = 0
+    for k, l in product(range(2*g), repeat=2):
+        if sides[k] is None or sides[k] != sides[l] or (k-l) % 2:
+            continue
+        check(((k+l)//2-u) % g != 0, "occupied second midpoint")
+        count += 1
+    return count
+
+
+def check_involutions():
+    return sum(check_involution(g, u) for g in range(1, 25) for u in range(g))
+
+
+def check_multiplicities():
+    """Exercise the whole index map at a non-divisible toy length.
+
+    Occupancy is assigned directly. There is no synthetic assertion about
+    character mass, geometric frequencies or the large-N estimates.
+    """
+    N, q, a = 769, 5, 2
+    n = 1+a+q*(N-1)
+    block = [128*i//N for i in range(N)]
+    m = (q*N+47)//48
+    check(2*q*((N+127)//128)+2 <= m <= 2*n, "toy reflection threshold")
+    marks = []
+    for i, j in enumerate(block):
+        first = (j*N+127)//128
+        g = (0, N, 1, 2, 3, 4)[j % 6]
+        marks.append(0 if g == 0 else side(i, g, first))
+    groups = defaultdict(list)
+    for i in range(N):
+        if marks[i] is None:
+            continue
+        for ii in range(i-2, -1, -2):
+            if marks[ii] is None or 24*(i-ii) < N:
+                continue
+            k, d = (i+ii)//2, q*(i-ii)//2
+            if marks[k] is not None:
+                groups[d, block[k], k % 2, marks[k]].append(k)
+    check(0 < len(groups) <= 512*N, "toy group count")
+    triples = Counter()
+    for (d, j, _, _), positions in groups.items():
+        check(len(positions) == len(set(positions)), "first pair indices")
+        for k, l in product(positions, repeat=2):
+            if k == l:
+                continue
+            c, r = (k+l)//2, q*abs(k-l)//2
+            check((k+l) % 2 == 0 and block[c] == j and marks[c] is not None,
+                  "second pair indices")
+            check(1 <= r <= n and m <= d <= n and d+r <= 2*n, "toy exponents")
+            triples[a+q*c, d, r] += 1
+    check(triples and set(triples.values()) == {2}, "ordered triple multiplicity")
+    return len(groups), len(triples)
+
+
+class Scale(NamedTuple):
+    """Represent 2^b u^j exactly. The coefficient order is coordinatewise."""
+    b: int
+    j: int
+
+    def __mul__(self, other):
+        return Scale(self.b+other.b, self.j+other.j)
+
+    def __pow__(self, k):
+        return Scale(self.b*k, self.j*k)
+
+    def below(self, other, strict=False):
+        return self.j <= other.j and (self.b < other.b if strict else self.b <= other.b)
+
+    def log_at(self, log_u):
+        return self.b+self.j*log_u
+
+
+def dyad(b):
+    return Scale(b, 0)
+
+
+def parameters(height_power=40, tower=52, agreement=F(19, 20)):
+    """The inequalities below hold simultaneously for every integer u >= 1."""
+    u = Scale(0, 1)
+    alpha = dyad(-21)*u**-2
+    eta = dyad(-8)*u**-1
+    check((dyad(-2)*eta)**2 == dyad(1)*alpha, "Cauchy threshold")
+    n = dyad(62)*alpha**-36
+    B = dyad(1)*n
+    rho = dyad(-24)*alpha**101
+    M = dyad(10)*rho**-1
+    eps0 = dyad(16)*B**-3
+    J, Z = B**17, (dyad(12)*u)**1224
+    check(alpha.below(dyad(-1)) and dyad(256).below(B), "base hypotheses")
+    check(n == Scale(818, 72) and B == Scale(819, 72), "degree schedule")
+    check(rho == Scale(-2145, -202) and M == Scale(2155, 202), "rotation schedule")
+    check(eps0 == Scale(-2441, -216) and eps0.below(dyad(-2)*rho, True),
+          "line threshold")
+    check(dyad(1)*M**-1 == dyad(-9)*rho and F(1, 512)+F(1, 4) < 1,
+          "bad pair mass")
+    # p = ceilpow2(2^17 u^2), T = ceil(64 sqrt(2) u).
+    p_lo, p_hi = Scale(17, 2), Scale(18, 2)
+    check(dyad(1)*p_lo == p_hi and 90**2 < 2*64**2 < 91**2,
+          "grid and period brackets")
+    # Also test dyadic and non-dyadic inputs near changes of the rounding rule.
+    for v in (1, 2, 3, 5, 181, 256, 257, 1023, 1024, 1025):
+        lower = (2**17)*v*v
+        p = 1 << (lower-1).bit_length()
+        T = isqrt(2*(64*v)**2)+1
+        check(lower <= p < 2*lower and 90*v < T <= 91*v
+              and (T-1)**2 < 2*(64*v)**2 <= T**2, "rounding examples")
+    H_hi = dyad(8)*p_hi*M**8*B**8
+    full = dyad(4)*n*H_hi
+    check(full == Scale(24640, 2266) and full.below(B**height_power),
+          "fit norm")
+    check(J == Scale(13923, 1224) and Z == dyad(765)*J, "size exponent")
+    # ln 2 = 2 atanh(1/3), majorize every denominator beyond the first by 3.
+    ln2_hi = F(2, 3)+F(2, 81)/(1-F(1, 9))
+    rate = agreement*123/128-F(1, 256)-F(3, 16)
+    check(ln2_hi == F(25, 36) and rate > ln2_hi, "degree margin")
+    # log2 Z < 2^52 implies 2^(2^Z) < E4(52).
+    log_u = 2_524_327_656_534+32
+    log_z = Z.log_at(log_u)
+    check(log_z == 1224*(log_u+12) == 3_089_777_051_651_472, "log Z")
+    check(log_z < 2**tower, "tower")
+    return full, rate, log_z
+
+
+def controls():
+    tests = [
+        ("linear remainder", denominator, 4),
+        ("prime cutoff", denominator, 6, 7),
+        ("prime power cutoff", denominator, 6, 8, 8),
+        ("nonlinear prime power shift", local_shifts, 2, 3, (0, 0, 1), 2),
+        ("sample exponent", rational_line, 16),
+        ("ordinary slope", rational_line, 17, 6),
+        ("subgroup fit", exact_fit, 3, 3*19, 2, F(1, 20), 0),
+        ("mean modulus loss", progression, F(140, 1000)),
+        ("near diagonal", progression, MEAN, F(81, 1000)),
+        ("midpoint factor", progression, MEAN, NEAR, F(157, 100)),
+        ("root rounding", progression, MEAN, NEAR, COST, (99999,)+GROOTS[1:]),
+        ("reflection coverage", reflection, 4, (0, 1), True),
+        ("reflection coverage", reflection, 4, (0, 1), False, True),
+        ("involution fixed classes", check_involution, 4, 0, 1),
+        ("fit norm", parameters, 30),
+        ("tower", parameters, 40, 51),
+        ("degree margin", parameters, 40, 52, F(9, 10)),
+    ]
+    for test in tests:
+        rejects(*test)
+    return len(tests)
+
+
+def main():
+    denominator()
+    rational_line()
+    discard = progression()
+    full, rate, log_z = parameters()
+    local, lower = check_prime_powers(), check_subgroups()
+    chords = check_chords()
+    cases, targets, longest = check_reflections()
+    sides = check_involutions()
+    groups, triples = check_multiplicities()
+    negative = controls()
+    check((local, lower, chords) == (17280, 480, 3600), "phase diagnostics")
+    check((cases, targets, longest) == (4094, 38653, 9), "reflection diagnostics")
+    check((sides, groups, triples) == (80656, 23655, 11652), "pair diagnostics")
+    check(negative == 17, "negative diagnostics")
+    print("denominator, rational line, progression OK; discard <=", discard)
+    print("diagnostics: prime shifts", local, "lower sites", lower, "chords", chords)
+    print("reflection sets", cases, "targets", targets, "max steps", longest)
+    print("same-side pairs", sides, "groups", groups, "double triples", triples)
+    print("16 n H < 2^%d u^%d; rate %s > 25/36" % (full.b, full.j, rate))
+    print("log2 Z", log_z, "< 2^52; E4(52)")
+    print("negative controls", negative, "OK")
+
+
+if __name__ == "__main__":
+    main()

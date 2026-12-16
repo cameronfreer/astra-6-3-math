@@ -1,0 +1,301 @@
+"""Finite arithmetic diagnostics for Local tests for transferring colour obstructions.
+
+Run Python 3.11 or later, no data files required. This is not a graph search.
+"""
+from collections import Counter
+from fractions import Fraction as F
+from itertools import product
+from math import gcd
+
+
+def check(result, detail):
+    if not result:
+        raise ValueError(detail)
+
+
+def clg(x):
+    return (x - 1).bit_length()
+
+
+def parameters(k, d, e, shift=0, defect=F(1, 2)):
+    b, m = clg(k), clg(d)
+    t = e + m + 6
+    r = 2 * (e + 2 * b + m + 16)
+    h = r + e + m + 10 + shift
+    # Ratios of the analytic costs to 2^(-e), with d^(1/4) <= d.
+    boundary = F(2 * d, 1 << (t - e))
+    projection = F(512 * d * k * k, 1 << (r // 2 - e))
+    pad = F(8 * d, 1 << (h - r - e))
+    check(boundary <= F(1, 32), "boundary")
+    check(projection <= F(1, 128), "projection")
+    check(pad <= F(1, 128), "padding")
+    check((1 - defect) * (1 - boundary) - projection - defect * pad >= F(1, 3), "charge")
+    check(t + h == 4 * e + 4 * b + 4 * m + 48, "cell count")
+    check(h + 3 == 3 * e + 4 * b + 3 * m + 45, "arc count")
+    ell = h - m - 8
+    check(ell == 3 * e + 4 * b + 2 * m + 34, "packing scale")
+    check(ell >= (16 * 96 * (1 + ell) ** 2).bit_length(), "threshold")
+    check(F(4 * d, 16 * d * k * k) == F(1, 4 * k * k), "quadrature")
+    check(F(8 * d, 32 * d * k * k) == F(1, 4 * k * k), "rational quadrature")
+    p = F(1, 4096 * k**4)
+    remainder = F(1, 4 * k**2) - F(3, 24 * k**2) - p / (1 - p)
+    check(remainder > 0 and remainder**2 > p / (1 - p), "biased chains")
+    return 2 * d * (t + h), d * (h + 3), ell
+
+
+def scalar_tests():
+    inputs = list(product((1, 2, 3, 5, 17, 256), (1, 2, 3, 127, 128, 255, 256, 511),
+                          (0, 1, 32, 907153079000)))
+    for args in inputs:
+        parameters(*args)
+    e = 907153079000
+    max_cells = max(parameters(5, d, e)[0] for d in range(1, 257))
+    check(max_cells < 2**52 < 2**53 and 53 < 16 * e < 2**65536 - 1, "tower bound")
+    check(2**36 < (24 * 25)**4 < 2**37, "field size")
+    print("scalar triples", len(inputs), "max cell-count exponent", max_cells,
+          "plane parameters for 128 embeddings", parameters(5, 128, e))
+
+
+def local_rings():
+    pairs = stationary = 0
+    for q in (2, 3, 5, 7, 11, 13, 17, 29):
+        inv = {x: pow(x, -1, q) for x in range(1, q)}
+        sums = Counter(((x + y) % q, (inv[x] + inv[y]) % q) for x in inv for y in inv)
+        count = sum(m * m for m in sums.values())
+        check(count <= 3 * (q - 1)**2, "fourth moment")
+        check(count * q**3 <= 24 * (q - 1)**5, "fourth-moment orbit")
+        pairs += (q - 1)**2
+        if q > 7:
+            continue
+        for j in (2, 3):
+            n = q**j
+            rho = n // q
+            for u in range(1, n):
+                if u % q == 0:
+                    continue
+                r = pow(u, -1, n)
+                for z in range(q):
+                    check((pow(u + rho * z, -1, n) - r + rho * z * r * r) % n == 0,
+                          "last-digit expansion")
+                    stationary += 1
+            for a, b in product(range(q), repeat=2):
+                if (a, b) != (0, 0):
+                    check(sum((a * u * u - b) % q == 0 for u in inv) <= 2, "root bound")
+    print("finite-field pairs", pairs, "lift checks", stationary)
+
+
+def biased_chain(q, a, reverse=True, fraction=F(0)):
+    n, m = q**a, q**(a+1)
+    passive = [(q*x, y) for x in range(n) for y in range(n)]
+    active = [(x, y) for x in range(m) for y in range(n) if x % q]
+    units = [x for x in range(m) if x % q]
+    pos = set(active)
+    p = F(1, 64)
+    gamma = p*fraction
+    weights = Counter()
+    # An active first coordinate is represented by its numerator modulo q^(a+1).
+    for x, y in passive:
+        for u in units:
+            v = pow(u, -1, m)
+            b = ((x + q*u) % m, (y + v) % n)
+            c = ((x + u) % m, (y + q*v) % n)
+            check(b not in pos and c in pos, "state")
+            weights[((x, y), b)] += 1 - 2*p + p*gamma
+            weights[((x, y), c)] += p*(1-gamma)
+            if reverse:
+                weights[(c, (x, y))] += p*(1-gamma)
+    if gamma:
+        for x, y in active:
+            for u in units:
+                v = pow(u, -1, m)
+                b = ((x + q*u) % m, (y + v) % n)
+                check(b in pos, "state")
+                weights[((x, y), b)] += p*gamma*F(len(passive), len(active))
+    mass = Counter()
+    entries = Counter()
+    for (s, t), w in weights.items():
+        check(weights[(t, s)] == w, "reversibility")
+        mass[s] += w / (len(units) * len(passive))
+        entries[(s in pos, t in pos)] += w / (len(units) * len(passive))
+    check(all(mass[s] == (1-p)/len(passive) for s in passive), "passive marginal")
+    check(all(mass[s] == p/len(active) for s in active), "active marginal")
+    check(entries[True, True] == p*gamma, "both active")
+    check(entries[True, False] == p*(1-gamma), "switches")
+    if fraction == 1:
+        check(entries[False, False] == (1-p)**2, "independent classes")
+    return len(weights)
+
+
+def valuation_records(a, ap, bound):
+    def slot(k, valuation):
+        if k > 0 and valuation == -k:
+            return range(k+1)
+        return (max(k, -valuation),)
+    entries = []
+    for t in range(-bound, bound+1):
+        for b, bp in product(slot(a, t), slot(ap, -t)):
+            if not a + ap:
+                key = ()
+            elif t <= -a:
+                key = ("minus", min(a, b))
+            elif t >= ap:
+                key = ("plus", min(ap, bp))
+            else:
+                key = ("inside", t)
+            entries.append((t, b, bp, key))
+    return entries
+
+
+def packing_test(use_record=True):
+    checked = records = 0
+    for a, ap in product(range(7), repeat=2):
+        data = valuation_records(a, ap, 8)
+        costs = {}
+        for t, b, bp, key in data:
+            c = min(a, b) + min(ap, bp)
+            check(costs.setdefault(key, c) == c, "overlap record")
+        check(len(costs) == 2 * (a + ap) + 1, "profile count")
+        check(all(k <= j+1 for j, k in Counter(costs.values()).items()), "generating bound")
+        records += len(costs)
+        for (t, b, bp, key), (u, c, cp, key2) in product(data, repeat=2):
+            if use_record and key != key2:
+                continue
+            # The smallest possible valuation of the difference given both
+            # triangle inequalities and its reflected valuation v - t - u.
+            v = max(-max(b, c), -max(bp, cp) + t + u, min(t, u))
+            if t != u:
+                check(v == min(t, u), "distinct valuations")
+            check(2*v - t - u >= 2*(a+ap) - b - bp - c - cp, "determinant")
+            checked += 1
+    print("denominator records", records, "ordered local valuation pairs", checked)
+
+
+def gaussian_test():
+    # Exact rational points in Q(i). No floating point geometry is used.
+    angles = set()
+    for p, q in product(range(-8, 9), repeat=2):
+        n = p*p + q*q
+        if n:
+            angles.add((F(p*p - q*q, n), F(2*p*q, n)))
+
+    def denom(z):
+        a, b = z
+        v = a.denominator * b.denominator // gcd(a.denominator, b.denominator)
+        x, y = int(a*v), int(b*v)
+        # Gaussian gcd of (x+iy) and v by Euclidean division.
+        s, t = v, 0
+        while s or t:
+            n = s*s + t*t
+            r, h = round(F(x*s+y*t, n)), round(F(y*s-x*t, n))
+            x, y, s, t = s, t, x-r*s+h*t, y-r*t-h*s
+        return v*v // (x*x + y*y)
+    comparisons = earlier = 0
+    for p, q, d in product(range(3), range(3), range(1, 13)):
+        z = F(p, d), F(q, d)
+        h = denom(z)
+        seen = []
+        for u in sorted(angles):
+            y = z[0]+u[0], z[1]+u[1]
+            if denom(y) > h:
+                continue
+            earlier += 1
+            # Coprime integer norms suffice for the ideal coprimality test here.
+            if gcd(denom(y), h) == 1:
+                for v in seen:
+                    check((u[0]-v[0])**2+(u[1]-v[1])**2 >= 1, "coprime separation")
+                    comparisons += 1
+                seen.append(u)
+        check(len(seen) <= 6, "coprime neighbours")
+    print("Gaussian directions", len(angles), "earlier incidences", earlier,
+          "coprime separation checks", comparisons)
+
+
+def entropy_constants(broad=False, weaken=False):
+    # Positive exponential Taylor sums certify the logarithm upper bounds.
+    exp4 = lambda x: 1 + x + x**2/2 + x**3/6 + x**4/24
+    check(exp4(F(41,100)) > F(3,2) and exp4(F(7,10)) > 2, "logs")
+    check((1 - 2*F(41,100))/(3*F(7,10)) > F(1,12), "rare divergence")
+    check(16-6-F(3,2)-F(14,64) > 0 and 16-F(3,2)-14 > 0, "rare square")
+    check(F(1, 242)/F(7,10) > F(1,200), "broad divergence")
+    check(F(16,15)**10 < 2, "binary tangent")
+    if broad:
+        retain, err = F(9,10), F(1,50)
+        bound = (F(1,2) + F(1,128) + err) / retain
+        vp, vi = F(3,5), F(2,5)
+        check(bound <= vp and F(7,20)/retain <= vi, "broad sharing")
+        pa, pd = F(11,10), F(200)
+        ww, vv = F(4), F(11,10)
+        limits = F(7), F(390), F(13,10)
+    else:
+        retain, err = F(13,16), F(1,8)
+        vp, vi = F(9,52), F(8,91)
+        check((F(1,64) + err)/retain == vp and F(1,14)/retain == vi, "rare sharing")
+        pa, pd = F(3,2), F(12)
+        ww, vv = F(1), F(2)
+        limits = F(2), F(6), F(1,4)
+    check(1 - F(1,16) - err >= retain, "retention")
+    check(((1+err)/retain)**2 < 2, "endpoint divergence")
+    z = vp * pa
+    coeff = (ww + vv*z/(1-z), vv*vp*pd/(1-z), vv*vi/(1-z))
+    if weaken:
+        limits = (limits[0]-1, limits[1], limits[2])
+    check(all(a <= b for a,b in zip(coeff, limits)), "entropy budget")
+    check(1 + limits[1] + limits[2] <= (400 if broad else 8), "dependence")
+    return coeff
+
+
+def entropy_test():
+    coeffs = [entropy_constants(), entropy_constants(True)]
+    e_values = (0, 1, 32, 65536, 907153079000)
+    n = 0
+    for e, k, d in product(e_values, (2, 3, 5, 15), (1, 3, 4, 128, 256, 2048)):
+        h, ang, ell = parameters(k, d, e)
+        b, m = clg(k), clg(d)
+        rad = 2*d*(e + 3*m + 38)
+        check(ang-h//4 == d*(e + 2*b + m + 21), "rare information")
+        check(F(ang,d) - (m+17) - F(13,10)*rad/d ==
+              F(2*e+20*b-29*m-354,5), "broad information")
+        for tau in (0,1,256):
+            rare = F(d*(e + 2*b + 4) - (8+8*tau) - 12*(1+4*d), 24*d)
+            check(rare >= F(e,24) - 3 - F(tau,3*d), "rare order")
+            if k >= 5:
+                broad = (F(ang,d) - (m+17) - F(13,10)*rad/d -
+                         F(392 + 400*tau + 384*(1+4*d),d))/768
+                check(broad >= F(e - 15*m - 6000,1920) - F(1000*tau,1920*d),
+                      "broad order")
+            n += 1
+    e = e_values[-1]
+    lo, hi = e//24 - 3, (e-15*8-6000)//1920
+    check(hi > 65536 and lo > hi, "tower obstruction")
+    print("entropy coefficients", *[tuple(map(str,x)) for x in coeffs])
+    print("order triples", n, "log-log-log floors", lo, hi)
+
+
+def controls():
+    tests = [(lambda: parameters(5, 128, 1, shift=-1), "padding"),
+             (lambda: parameters(5, 128, 1, defect=1), "charge"),
+             (lambda: biased_chain(3, 1, reverse=False), "reversibility"),
+             (lambda: packing_test(False), "determinant"),
+             (lambda: entropy_constants(False, True), "entropy budget"),
+             (lambda: entropy_constants(True, True), "entropy budget")]
+    for fn, expected in tests:
+        try:
+            fn()
+        except ValueError as exc:
+            check(str(exc) == expected, "unexpected negative control")
+        else:
+            raise ValueError("negative control accepted")
+    print("negative controls", len(tests), "rejected")
+
+
+if __name__ == "__main__":
+    scalar_tests()
+    local_rings()
+    sizes = [biased_chain(q, a, fraction=f)
+             for q, a in ((2, 1), (2, 2), (3, 1), (3, 2), (5, 1))
+             for f in (0, F(1, 2), 1)]
+    print("reversible chains", len(sizes), "positive ordered transitions", sum(sizes))
+    packing_test()
+    gaussian_test()
+    entropy_test()
+    controls()

@@ -1,0 +1,179 @@
+# Averages over scales and the five-colour problem in the plane
+
+Author-side mathematical review, 2026-12-12 UTC. The complete body is `work/ams-shift-body.tex`, SHA-256 `bc0579292f3e941741757578589c3e6a96df4a0d2f3c07ccc11488863a4b9347`, 73,042 bytes. It uses the preamble through the start of the document of the opposite-directions paper. No shared appendices are needed. These are paper proofs. I have no outside review or proof-assistant verification to report.
+
+## Mathematical conclusions
+
+* Theorem 1 applies to every finite rectangular step five-colouring of the square of side 8192. Area is ordinary area at the first vertex, angular measure probability at the displacement, and both vertices must belong to the square. No assumption about an arbitrary colouring of the whole plane enters this bound.
+* The lower bound in (5) is exactly $2^{-b}$ for $b=24519975421906616319969476889959659381005071857035092944$. The theorem uses $\log_2 b<186$. The actual bit length of $b$ is 185. The stated grid depth is $2^{188}$.
+* Corollary 2 gives an induced unit-distance graph of chromatic number exactly six. The upper bound on vertices, heights and dyadic isolating endpoint data is $E_4(212)$, with degree less than $E_3(212)$. All coordinates are in one multiquadratic field. The size bound satisfies $E_4(212)<E_5(8)<T_8$, with $T_1=2$ and $T_{j+1}=2^{T_j}$. This improves the numerical upper bound. I have neither expanded the graph nor claimed a lower bound on the size needed.
+* The final argument uses 63 depth intervals. The earlier 106-interval calculation, based on exponential moments of marks, has been replaced by the inverse-proportion inequality in Lemma 3. All numbers below and all references to theorems refer to the 63-interval version. The prior article's own simultaneous schedule remains unchanged.
+
+## Sources and hypotheses
+
+| Source | SHA-256 | Use |
+|---|---|---|
+| `releases/v1.0.0/plane.tex`, v1.3.0 | `965f34d8c226b9a0692d23abedf58a0f4122c01d475772068295d6139d490ed0` | Lemma 10 (B6), Lemmas 14, 15 and 26, Corollary 9, Proposition 11, (O14), (O16), (O19), §§9–10, Appendices A, C, E, F |
+| `tmp/pdfs/ams-opposite.tex` | `44f70bd8be9824c4ae986449ff00174f7b031773cc86683ab930d5c0cc490884` | Two families (2)–(11), travel estimates (12)–(13), angular arguments Lemmas 4–8 and Proposition 9, arithmetic §5.1, local projection (33) |
+| `releases/v1.1.0/radicals.tex`, v1.1.2 | `d0d4ec195577f942403edd09a8a9c6152f4707c666031f7f35367385d9ef345a` | Definition 1, Theorem 2, the fixed-list conclusion, (RG1)–(RG4) and §6 |
+| `work/hn_opposite_scales.py` | `6d503a4d08bb7d69dc084dac4cbeb6a95aa79cbf6a82ff28954e3ce7a6a3613b` | Replayed the earlier angular constants, classifications and combinatorics. Its earlier depth and graph conclusions concern only that article. |
+
+The bibliography gives Benjamin Przybocki's full name, title and theorem and proof references, along with the geometric antecedent, Aubrey D. N. J. de Grey and Marijn J. H. Heule. The proof uses their mathematical input through the explicit results of the first two sources. Historical bounds are for comparison only. The link for the opposite-directions article is deliberately left to the editor, who can insert the final tag. The other two cited companion-paper links point to their fixed tags.
+
+Beyond these sources the argument uses elementary finite Fourier orthogonality and product Fejér approximation, Fubini for bounded functions on bounded regions, Cauchy–Schwarz, the arithmetic-geometric mean, elementary chord and strip estimates, the change of variables for two angular sums, annular area, and a finite tree capacity recursion proved in the text. No dimension theorem, asymptotic maximal inequality, compactness of arbitrary colourings or selection of measurable crossing paths is used.
+
+## Checks of the new implications
+
+1. **Why a single map is possible.** One cannot simply average maps at individually chosen good scales, since their supports could mix unrelated labels. In (9) the average is taken on the actual cell proportions before thresholding. Lemma 5 gives exclusions at every target off $N$. Proposition 8 separately puts every pair in the support into the local graph off the additional squares. These two statements together justify using the one-map topology.
+
+2. **Inverse proportion.** At any dual lattice frequency the multipliers of a block of square averages are products of two sinc factors. Negative contributions start only where $2\pi h\|\xi\|_\infty>\pi$. Summing the absolute values at those radii costs at most $2/\pi$. Symmetry of the kernel gives $\langle v,\mathcal A v\rangle\le \langle v^2,\mathcal A1_G\rangle$ when $v$ vanishes off $G$. The quadratic inequality applied to $1_G/(\mathcal A1_G+1/k)$ proves (10). The offset is essential. For the strips in Remark 4, the two neighbouring strips contribute the additional length $|t-w/2|$ in a window of length $3w$. Their conditional mean gives the counterexample to any smaller-order correction.
+
+3. **Conditioning.** The periodic averages are used only to estimate conditional means inside a starting cell. Each interval ends strictly before the next interval starts. Earlier factors are constant on all the next starting cells. The point-to-centre error is at most $2^{-16}$ and fits under $2^{-12}-1/K_0$. Every marginal used at a target is a mixture of translated uniform squares. Deleting the boundary cells ensures they use genuine cells of $D$. With $\beta=411/512$ the bound for the three losses in a depth-$v_0$ cell is below $4959/10^9$. The marginal failure is below $12993/65536$. Subtracting this and the source cell-boundary loss from $51/256$ leaves exactly $55/65536$.
+
+4. **Local projection.** The initial grid, all intermediate projections and the terminal grid are aligned. Zero extensions can be used in the fundamental square of the larger torus. At the last depth the error in the energy of the vector is at most $M\sqrt{d_{l_*}}\le\epsilon$. At the two prescribed endpoints the union of full cells intersecting the two support squares has area at most $16h^2$. Applying (B6) only there gives (15). The local projection acts on the original field restricted to full cells. Its energy is already bounded by the hypothesis. The density bound for the random source and angle is $\pi 2^8h^{-3}<2^{10}h^{-3}$. Positivity and the two simultaneous marginal bounds give properness everywhere off $N$ including points assigned by the cell boundary convention.
+
+5. **A missing edge.** The threshold for existence of the open witness in (16) is $h_*^4$. A missing edge implies its low set has area at most this threshold. The low-set mass in each normalised second-label witness is at most $4h_*^4/\sigma^2$, and the undesired second-label integral is at most $40\epsilon/\sigma^2$. Both remain small at $\sigma=h_*$. Self-adjointness then gives (the strict inequality of) Lemma 6 for every finite probability mixture.
+
+6. **Uniformity in $R/\sigma$.** The potentially fatal loss is pairing the full fine density with the $L^2$ norm of a coarse projection error. The densest disk in Lemma 7 gives the $4tm/L_0$ count for every $t\ge R$, including disks not centred at selected points. Below $R$ bounded overlap bounds the mass by $64/m$. In the unsmoothed kernel the region below $\sigma$ costs at most the density times $2\pi\sigma$. The lower bound (22) uses the entire support in an annulus of area $O(L_0)$, allowing a small cluster. The signed mass differences each cancel in one of four grids of side $16R$. This yields the initial estimate for $\|S\xi\|_2$, while (7) at the output controls the smaller pieces. Taking absolute values of a piece constant on $s$-cells and then testing against the nonnegative $g$ uses $\|P_sg\|_2$. The tail alone uses $\|g\|_2$ and comes with $\sqrt{\sigma}$. The resulting loss is linear in the number of shells, no positive power of $R/\sigma$. The bounds $mR/L_0>Y^2$, $\Delta<2^{183}$ and $Y=2^{2^{46}}$ make (22)–(24) incompatible. This calculation also covers $R=\sigma$ with empty difference sum.
+
+7. **From a covering cost to a measure.** There are at most $2P\mathcal J$ ordered requests with a specified finer radius. If the tree cost exceeds $Y^{-2}$, pushing this much mass down the tree never exceeds the children’s capacities. Smearing positive leaves into actual second-label witnesses gives (19) at and above the terminal scale and the stated density below it. The singular kernel needs only the neighbourhood of zero because the supports have diameter below $2r$. This proves $\|g\|_2^2<Y^3$. All witness centres can be chosen from the interiors of finitely many leaves by the strict activity tests.
+
+8. **Projected holes.** For one $R$ the packing gives at most $Y^2/R$ separated representatives. Their restricted colour fields have total squared norm at most $36Y^2R$. Each represented neighbour sees a projected integral greater than $R^3/16$ in a disk of radius $5R$ by the arc of half-width $R$. The two boundary lattices in a coordinate are separated by $32R/3>10R$. Thus one of four parents has mean above $2^{-14}R$, greater than $17\cdot2^{-20}R$. A fraction at least $2^{-20}$ is in holes. For the error inside holes use (7) with $s=Y^{-9}R$. On the high part $H_a\le Sp_i$, so no sum over representatives is needed. The total area in the first colour is below $Y^{-6}$. The parent-to-hole depth is $b_0=5+9\cdot2^{46}$. The $4b_0$ sublists allow the conditional deletion estimate since consecutive parent levels in a sublist are at least $b_0$ levels apart. The calculation gives $N_0=1033017668127726734904$ and $13<cN_0/A<14$, so it is important to round below 14. The manuscript uses 12. Both surviving and discarded masses are below $Y^{-3/2}$. This contradicts (25). Each target with positive projected density has some supporting point. No simultaneous selection of such points as a function of the target is required.
+
+9. **Angular sampling.** A low circle at an arbitrary pole does not follow from the relative area bound on $N$. The construction uses independent samples on the rational witnessing rectangles and a separate random pole. For fixed $z=p-q$, the displacement in (30) is the negative unit direction of the other branch, giving the integrated cost $8\pi\mathcal E(f)$ even at $z=0$. The auxiliary test (31) includes the self-pair term because the double integral alone misses that diagonal. Both orders of actual samples are tested. The density costs $h_*^{-8}$ for two independent samples and at most $Y$ for pole perturbations, absorbed in (5). Cutoff equality between independent samples can be avoided, and on the auxiliary circle its location depends only on the angles.
+
+10. **Consumers of the angular properness hypothesis.** In the binary argument the spindle has a random orientation as well as a translation. The initial row bound then uses $B(p)$ instead of a trace of an exceptional set. The actual transported angles are injective after the same boundary deletions as the opposite-directions paper, so deleting collision starts costs at most $8\cdot25\cdot2^8\xi_0$ before the final image derivative. The two binary applications have $q_0=128u_i$ and $8m$ respectively. The auxiliary cap now bounds pairs of bad directions by (31), allowing length $4a'+2\sqrt{\xi_0}$ per arc and complementary pair. The set of good directions additionally deletes the actual collisions in 25 positive branches and their rotations. For both disk computations the actual-label contribution is at most $2\pi B(p)$ in area by the angular Jacobian. In the same-pole four-cycle comparison the two nearly monochrome disks alone do not contradict small energy at a single displacement. A further random turn of the displacement gives the required positive angular measure while retaining both points inside their disks. All uses of properness in the angular separation have then been replaced. The two-family counts and the ordered pole graph persist after perturbation since the missing-pair test uses the nominal pole with $r/3>r/4+r/32+r/512$.
+
+11. **Growth.** Theorem 32 and Lemma 33 of the plane paper have a stronger global area hypothesis than is available here. The new Lemma 11 checks each use in (I7)–(I10) and (GN3)–(GN11). The comparison disks have radius greater than $Y^{-1}$ while the initial grid has side below $Y^{-10000}$. All actual annuli already charged in a comparison add at most $20B_j^0$, smaller than $2^{-20}$ of one test disk. The intermediate errors use only translates of a single disk. Their bounds are $3u_b$, $12A_bu_b$, $25u_b$ and $53u_b$ at the respective steps. The finite graphs cost at most $427u_b$, $273u_b$ and $242u_b$, each below the area. Temporary annuli weaken the path exclusions only, and leave properness intact. The final translated spindle and the 100585-site obstruction also use the local estimate since $100585<2^{17}$. There is no claim that $|N'|$ is small in absolute area.
+
+12. **Transfer.** Every colouring of all grid centres gives the strict conflict bound. Each unordered agreeing pair contributes at most $s^3/2$ to that integral. The symmetric matrix entries $2w_e/5$ give the score equal to weighted agreement minus one. The Fourier margin is at least $17/80$ and the normalised gap at least $64r_*$. Theorem 2 of the fixed transfer paper supplies a list with one denominator and no second radical layer in dimension two. A finite algebraic search and vertex deletion make the graph explicit and exactly six-chromatic. With $L=2^{188}$ the transfer has $\log_2 Z<2^{212}$, hence $Z<E_2(212)$. No newer transfer theorem is assumed.
+
+## Arithmetic and reproducibility
+
+I reran `python -I -B -O work/hn_opposite_scales.py` with the installed Python 3.12 interpreter. It reported cycle counts 10, 15, 12, mask counts 9, 7, 5, word/comparison counts 66, 100, 396 and the same inherited schedule and margins. The following supplemental standard-library calculations use exact fractions, integers and base-two exponents. The last check is an independent finite stress test of the inverse-proportion inequality on all 65,535 nonempty subsets of a periodic four-by-four grid. In cell-side units the radii are $6,3,3/2$. The compressed one-dimensional interval kernels, integrated over a source cell and a displacement, have numerators $U,V,W$ over denominator 24. Their two-dimensional products and mean have denominator 1728. This finite example checks the matrix version only. The continuous proof is in Lemma 3.
+
+```python
+from fractions import Fraction as F
+def check(value, message):
+    if not value:
+        raise ArithmeticError(message)
+def pminus(n):
+    return F(1,1<<n)
+B=1<<46
+K=1<<118
+n=63
+r=13524462713885
+tau=823537510
+Rv=13524462713895
+t=[13725055,3376558770932]
+m=[13388,3294150088]
+check(2*(44+2*r)<B and 4*Rv<B and 32*(tau+3)<B,'geometric thresholds')
+for a,k in zip(t,m):
+    check(412+2*a+k+2<B,'translation radii')
+check(20+2*r<B and 20+164706851<B and 164706851+30<B,'sample thresholds')
+J=n*K
+check(J<(1<<124) and 5+124+B//2-2*B< -Rv,'cover total')
+v=1<<100
+check(v-13>10000*B,'initial grid')
+last=None
+for j in range(n):
+    H=2220+v+r
+    h=H+K-1
+    if last is not None: check(last<H,'disjoint radii')
+    l=13+1200+4*128+2*h
+    check(l>v and l-13-h>=16,'local mesh')
+    if j+1<n:
+        check(l+1==2*v+1214+4*128+2*(2219+r+K),'recurrence')
+        check(l+1-2*v<3*K,'additive depth')
+        v=l+1
+    last=h
+eps=10000*B+8*h
+L=1<<188
+lstar=max(l,13+2*(eps+26))
+check(lstar-13>=2*(eps+26),'terminal mesh')
+check(h<(1<<182) and eps<(1<<186) and 1+h<(1<<183),'depth')
+check(2*eps+13+2*(11+26)<L and 4+(1<<23)*L<(1<<212),'transfer')
+check(1+2+10+4+3*h<eps-580-256,'joint first error')
+check(10+4-600<-581,'joint second error')
+beta=F(411,512)
+eta=pminus(12)
+alpha=F(51,256)
+zeta=1-beta+pminus(10)+pminus(16)
+check(pminus(16)+1/F(K)<eta,'inverse')
+check(2*zeta<1 and alpha-8*pminus(16)-zeta==55*pminus(16),'exclusion')
+lost=n*20*pminus(2233)+25*pminus(128)+5*(beta+eta)**n
+check(lost<3*pminus(19),'local exceptional fraction')
+check(1-5*alpha==pminus(8) and F(1,16)+F(15,128)<alpha,'active sizes')
+check(3*pminus(19)*(1+2*pminus(20))**2<7*pminus(20),'disk area')
+check(20*pminus(1700)<pminus(824+20) and 1000*pminus(17)<1,'annulus budget')
+check(20*3*pminus(300)<pminus(20)*3*pminus(12),'spindle disk budget')
+check(100585*pminus(17)<1,'linkage translation')
+check(2**6*10<2**10 and 4*2*2**5<2**10,'cancellation')
+check(4*64*24<2**30 and 4*64*64<2**30 and 64+8*256<2**30,'energy')
+check(2*30+3+183<B and 2**20*(1+h)<(1<<204) and 204<B,'dyadic decomposition')
+check(12+2<B//2-B//16 and 14+4*h<eps-10*B,'pair contradiction')
+check(F(17,1<<20)<pminus(14) and F(10,32)<F(1,3),'parent')
+cden=1<<20
+b=5+9*B
+N=J//(32*b)
+check(N>12*B*cden and 4*b*(1<<30)<(1<<86) and 86<6*B,'survivors')
+check(4*J*(36*cden*cden+1)<(1<<174) and 174<B and eps-h>7*B+26,'holes')
+check(B//2+2*B+21+8*h<eps-200*B,'sample selection')
+check(F(1,8)>48*pminus(16)+2*pminus(24)+4*pminus(30)+5*pminus(16),'same root')
+check(F(4*22,7)*8*pminus(16)+pminus(20)<1,'ordinary disk')
+check(F(22,7*32)+pminus(20)<1 and 32*pminus(36)<F(1,2),'opposite disk')
+check(6*(pminus(16)+2+51*pminus(16)+25*pminus(16))*pminus(16)<1,'good angles')
+check(F(1,2)<F(2,18)*(6-pminus(10)-F(6,8)),'opposite words')
+check(7+30*14<1000 and 3+30*9<1000 and 2+30*8<1000,'cycle unions')
+print('n',n,'log2(1/h*)',h,'log2(1/eps)',eps,'l*',lstar)
+print('N0',N,'floor(c*N0/A)',N//(B*cden),'zeta',zeta,'slack',alpha-8*pminus(16)-zeta)
+print('local fraction upper rounded up to /10^9',-(-lost.numerator*10**9//lost.denominator))
+U=(6,6,6,6)
+V=(4,6,8,6)
+W=(8,7,2,7)
+kernel=[sum(r[j//4]*r[j%4] for r in (U,V,W)) for j in range(16)]
+den=1728
+if sum(kernel)!=den: raise ArithmeticError('row sum')
+Q=[[kernel[4*((i//4-j//4)%4)+((i%4-j%4)%4)] for j in range(16)] for i in range(16)]
+v=[0]*16
+last=0
+best=F(0);best0=F(0);bad=0
+cache=[F(0)]+[F(den,16*j) for j in range(1,den+den//3+1)]
+for i in range(1,1<<16):
+    G=i^(i>>1); diff=G^last; j=diff.bit_length()-1; sign=1 if G&diff else -1
+    v=[v[r]+sign*Q[r][j] for r in range(16)]
+    last=G
+    active=[v[r] for r in range(16) if (G>>r)&1]
+    lhs=sum(cache[d+den//3] for d in active)
+    lhs0=sum(cache[d] for d in active)
+    best=max(best,lhs)
+    best0=max(best0,lhs0)
+    if lhs0>1:bad+=1
+    if lhs>1:raise ArithmeticError((hex(G),lhs))
+print('compressed subset cases',i,'max corrected',best,'max uncorrected',best0,'uncorrected failures',bad)
+if best0<F(18,17):raise ArithmeticError('stripe')
+```
+
+The run reported maxima $3/4$ with the offset, and $108/97$ without it, with 20,524 failing subsets in the uncorrected test. The depth computation gave $\nu h_*=3064996927738327039996184611244957422537673051907306618$ and terminal depth $49039950843813232639938953779919318762010143714070185953$. The tests are sanity checks of calculations used in the displayed estimates. They do not establish the general assertions without the proofs.
+
+## Assembly and timing
+
+The body compiled in a disposable directory with three pdfLaTeX passes, installer disabled and shell escape disabled. The final preview has 20 pages, 51 local labels, 161 annotations and 103 named destinations. Internal links resolved, no missing references, no overfull boxes, no unresolved double question marks in extracted text. All pages were rendered at 72 dpi. The ink lies within horizontal coordinates 89 through 524 and vertical coordinates 72 through 733 on letter paper, counting the upper bounds as exclusive. The first sandbox preview was blocked at the MiKTeX profile. A temporary build with the same safeguards and permitted profile access succeeded. No PDF or generated TeX support files persist from these previews. No repository changes or publication.
+
+UTC intervals on 2026-12-12 from 19:03:32 to 20:22:09. The allocations count wall time once, including proof writing as mathematics, arithmetic and source checks as review, and previews as assembly.
+
+| Start | End | Seconds | Allocation |
+|---|---|---:|---|
+| 19:03:32 | 20:05:17 | 3705 | Mathematics |
+| 20:05:17 | 20:05:55 | 38 | Assembly |
+| 20:05:55 | 20:08:48 | 173 | Review |
+| 20:08:48 | 20:13:38 | 290 | Mathematics |
+| 20:13:38 | 20:14:23 | 45 | Review |
+| 20:14:23 | 20:16:57 | 154 | Mathematics |
+| 20:16:57 | 20:17:16 | 19 | Assembly |
+| 20:17:16 | 20:18:41 | 85 | Review |
+| 20:18:41 | 20:19:03 | 22 | Mathematics |
+| 20:19:03 | 20:19:26 | 23 | Assembly |
+| 20:19:26 | 20:22:09 | 163 | Review |
+
+Total 4717 seconds. Mathematics 4171, review 466, assembly 80. No external review or publishing time.

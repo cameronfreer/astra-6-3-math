@@ -1,0 +1,90 @@
+# Dispersion of the Fourier mass of five label indicators
+
+Author-side mathematical check, 14 December 2026 UTC. The conclusions below concern only the restriction theorem and its two local analytic inputs.
+
+## Sources and scope
+
+- tmp/pdfs/ams-mixed.tex, SHA-256 F042FB95848F8DC0C88AA62C543CC6CCF0310F038FF4046F1DF3AF9C6F78A506
+. In particular lines 488–592, with the rounding law, the alias formula at 259–263, the five-colour premise and parameters at 302–308 and the compression hypothesis at 354–359.
+- releases/v1.15.0/arcs.tex, SHA-256 1072506DF2A883ACFF0B478A178E521AC42299763C8B871C6DC3EBFE18FF050A
+. I checked the one-plane projection estimate in the proof of Lemma 3 at 137–156 and the first multiplier estimate of Lemma 7 at 289–305. Neither the deficit bound in Lemma 7 nor the rest of the local criterion is needed here.
+- The periodic agreement inequality, retention and the averaged operator estimate are hypotheses. This check does not establish the averaged operator estimate from a unit-distance model, address its construction or estimate other steps after dispersion. In particular dispersion alone gives no unconditional graph bound.
+
+**Verdict.** The original justification of the upper norm estimates at line 573 has a tile-exit error. The full-coset repair below proves the conclusion with unchanged constants. I see no further mathematical obstruction under the following hypotheses.
+
+Write \(\epsilon=2^{-e}\) for integral \(e\ge0\), \(s=3e+64\), \(T=2^{e+6}\), \(\eta=2^{-s}\), \(r=2^{-2e-48}\), \(\beta=2^{-8s}\). Take \(m\ge s\), \(2^{450m}\mid p\), a discrete free abelian group \(\Gamma\), finite nonempty \(W\), an additive physical map \(\pi:\Gamma\to\mathbb R^2\), and embeddings \(\iota_f:p^{-1}\mathbb Z^2\to\Gamma\) with \(\pi\iota_f(z)=R_0V_f z\) for a common rotation \(R_0\), \(\|V_f-1\|\le2^{-10m}\). The argument allows a kernel of \(\pi\). Only the finitely generated subgroup spanned by \(W\) and the two generators per embedding is needed. Assume disjoint whole \(pT\)-by-\(pT\) grid tiles in \(W\) for each admissible reference orientation cover at least \(1-2^{-10s}\) of \(W\). One such tiling per orientation suffices. Use the manuscript's independent arc and orientation laws, the uniform circle partition into \(8/\eta\) arcs, its stochastic rounding law and \(M_c\le9/1024\) for the five compressed blocks. Assume the periodic five-label agreement bound \(\epsilon\).
+
+For each fixed reference \(*\), the restriction of a character to \(\iota_f\) has a unique centred representative \(\xi_f\), with the half-open convention in the text. For the spectral probability \(\mu=|W|^{-1}\sum_i|\widehat c_i|^2d\chi\), the claim verified is
+\[
+ \rho=\mathbb E_f\mu\{\min(|\xi_*|,|\xi_f|)\le2^{16s},
+               \ |\xi_*-\xi_f|>2^{-4s}\}>2^{-e-24}.
+\]
+All array norms use counting measure divided by \(|W|\) on \(\Gamma\).
+
+## Two estimates preceding the use of weights
+
+Use \(w=\iota_f(z_I)-\iota_*(z_I)\). The common rotation cancels from the bound \(|\pi w|\le4\,2^{-10m}\). Parseval on the free group follows here directly by integrating finite sums of characters. For \(|\xi_*-\xi_f|\le 2^{-4s}\), the coupling gives \(|\chi(w)-1|\le4\pi 2^{-4s}\). When both norms exceed \(2^{16s}\), every frequency of either alias expansion has at least that norm, including ties at a Nyquist boundary. The products of squared sinc factors are nonnegative and sum to one by the triangular interpolation calculation at zero. The angular multiplier bound of AR, \(8/(|I|\sqrt R)\), uses radian frequency \(R=2\pi|\xi+pk|\), so the cost per arc multiplier is at most \(2^{4-7s}\). For this bound the excluded part of the phase integral has length at most \(\pi/\sqrt R\) when \(R\ge1\), and each of at most two remaining intervals with monotone derivative costs \(2/\sqrt R\) by integration by parts. The smoothing square geometric sum has modulus at most \(1/(\beta|\xi_*|)\), by the larger coordinate and the centred interval. For the remaining frequency pairs each multiplier difference costs at most two. This proves both RMS estimates \(2\sqrt\rho+2^{-3s}\), with no claim about independence of the two frequencies.
+
+Use coarse-grid coordinates \((R_0V_*)^{-1}\pi(x)\) with common random origin and take means separately on each reference coset. Each half-open block in a coset contains exactly \((pr)^2\) points. For \(\tau_vP\) and \(P\tau_v\), a column at \(x\) compares two uniform blocks in the same translated coset. With probability at most \(2|\pi v|/r\) the cells of \(x\) and \(x-v\) differ. Otherwise the index starts differ by at most \(p|\pi v|+1\) on either axis. Twice the crossing probability plus the normalized symmetric difference of these blocks is at most \(8(|\pi v|+1/p)/r\). The normalized total \(\ell^1\) mass of \(c\) is one and the output difference is bounded entrywise by one. For \(P(1-S)\) each shift stays on its coset, hence the expected column difference in \(\ell^1\) is at most \(4\beta/r\). Now \((\tau_w-1)c\) has normalized \(\ell^1\) mass at most two and its output difference is bounded by two. Applying the identity preceding the weights, with \(S\tau_w=\tau_wS\), costs at most
+\[
+  2\sqrt\rho+2^{-3s}+\sqrt{40}\,2^{-9s/2}+4\,2^{-7s/2}
+                 <2\sqrt\rho+2^{-2s}
+\]
+in RMS for \((\tau_w-1)q\). The origin is independent of \(I,f,z_I\). No Følner property for the small \(w\) is used.
+
+## Defect and repair for the weights
+
+In the original proof, an endpoint \(x+u\) may be well inside another whole tile when \(x\) is inside the first. The nearby rounded endpoint can be in exactly the same coarse cell as \(x+u\) and yet have zero value under extension by zero from the first tile. In that case the shifted weight in \(\|g\|^2\) can be positive. The exit cost need not be confined to strips of width \(O(\eta)\).
+
+Use the full reference-coset operator \(L=\mathbb E_I T_{*,I}\) on \(\Gamma\), without compression, and set
+\[
+ D_i=d_i(q)^2,\qquad M=\mathbb E_{\rm origin}\sum_i\langle D_i,LD_i\rangle .
+\]
+Keep the definitions of \(q,d,a\) on the full group, including cells meeting the exterior of \(W\). Only raw labels and the two test arrays need support in \(W\). This fixes both signs of \(u\) at once.
+
+For a lower bound retain only pairs internal to the whole tiles, by positivity. In a retained tile make the periodic assignment on the array of fine cells, choosing one independent label for each intersection with a coarse block, with probabilities proportional to \(D_i\) and an arbitrary default when the sum vanishes. In an uncut block \(\sum q_i=1\), so \(\sum d_i=1\) and \(\sum D_i\ge1/5\). Internal unit pairs join distinct blocks by their diameter. A uniform fractional offset in the starting fine cell implements exactly the stochastic rounding of the continuous shift. Discarding wraparound costs at most \(2/T\). If the fixed retained tiles are unaligned with the random grid, discard endpoints in blocks cut by the tile boundary. Such blocks occupy at most \(4r/T\) of a tile, and both endpoint marginals are uniform under periodic translation. Thus
+\[
+ M\ \ge\ (1-2^{-10s})(\epsilon-2/T-8r/T)/25>\epsilon/27 .
+\]
+For tilings aligned after every origin choice the last strip loss may be dropped.
+
+On each reference coset, represent indices by fine cells aligned with the coarse blocks. The fractional offset of the coset is constant and does not affect the index law. Then \(L\) is the compression of continuous circle convolution between fine-cell step functions and is symmetric. On finite-support functions use a sufficiently large torus of side an integer multiple of \(r\), leaving padding for the circle, the fine cells and the coarse projection. Fine projection commutes with coarse projection. AR Lemma 3 gives the homogeneous operator bound
+\[
+                  \|(1-P)L\|\le256\sqrt r.
+\]
+Indeed at frequencies above \(1/r\) the circle multiplier is bounded by \(32\sqrt r\). Below that threshold the differentiated multiplier is bounded by \(64\pi/\sqrt r\), and interval projection followed by orthogonality of successive coordinate differences costs a factor \(r\). The two constants sum to less than 256. This bound passes to the direct sum of cosets and to the chosen normalized counting measure.
+
+The weights satisfy \(0\le d_i\le1,\ 0\le a_i\le2,\ \sum_i d_i\le1,\ d_i\le2q_i\). Their sum-norm Lipschitz constants \(6,24\) follow respectively from a denominator at least \(1/2\) with reciprocal Lipschitz constant four, and numerator constants one and ten. Put \(A_i=c_i a_i d_i\) and \(B_i=c_i a_i^2\). Then \(PA_i=D_i,\ PB_i=q_i a_i^2\le10D_i\), including the zero set. The bounds \(\|A\|\le2,\ \|B\|\le4\) follow from the raw labels. Also \(\|D\|^2\le2\) since \(\sum_i d_i^4\le2\sum_i q_i\) and the total mass of \(q\) is one. Writing \(C_r=512\sqrt r\), symmetry and projection give
+\[
+ \left|\langle A,LA\rangle-\langle D,LD\rangle\right|
+ \le8\cdot256\sqrt r=4C_r,\qquad
+ \left|\langle B-PB,LD\rangle\right|
+ \le4\sqrt2\cdot256\sqrt r<4C_r .
+\]
+The preceding bounds are for each origin.
+
+For the shift \(u\) given by the rounded midpoint and \(y=x+\iota_*(z_I)\), replacing \(d_i(x+u),d_i(y-u)\) by \(d_i(y),d_i(x)\) costs at most \(64\eta/r\) in expectation. The displacement changes on each axis by at most \(2\eta\), each crossing has probability at most \(4\eta/r\) for fixed endpoints and the summed product is at most four. Squared norms cost no more, using symmetry for the negative displacement. No zero extension of the weights at tile edges remains. Consequently
+\[
+ Z_*\ge M-4C_r-64\eta/r,\qquad
+ \max(\mathbb E\|g\|^2,\mathbb E\|h\|^2)
+ \le10M+4C_r+64\eta/r<11M .
+\]
+Both test functions have the required colour supports and are independent of \(f\), so \(Z'\le(9/1024)11M\). Since \(C_r=2^{-15}\epsilon,\ \eta/r=2^{-16}\epsilon\), the lower bound for \(Z_*-Z'\), divided by \(M\), is at least \(1-27(2^{-13}+2^{-10})-99/1024>4/5\).
+
+## Freezing the weights
+
+Freeze \(b_i=a_id_i(\cdot-u)\) at \(x+u\) in both pairings. Leave the raw label at the true endpoint in each case. The frozen difference costs \(2\sqrt{11M}(2\sqrt\rho+2^{-3s})\), by the first linear estimate and Cauchy–Schwarz. The moves between \(x+u\) and \(y\) cost at most \(64\eta/r\) altogether by the two arguments of \(b_i\) and both pairings. To pass from \(y\) to \(y+w\), write \(F(y)=\sum_i|q_i(y+w)-q_i(y)|\). The Lipschitz estimate is \(24F(y)+12F(y-u)\). For fixed shifts both changes of summation variable are on the whole group. There is at most one active \(g_i(x)\), and the sum norm of the five differences costs \(\sqrt5\). This gives the stated bound \(36\sqrt5\sqrt{11M}(2\sqrt\rho+2^{-2s})\) without any independence between \(g\) and the changing smoothed labels. Under \(\rho\le2^{-24}\epsilon\), the combined upper bound divided by \(M\) is at most
+\[
+          27/1024+83\cdot18(2^{-11}+2^{-128})<4/5 ,
+\]
+a contradiction. No stricter numerical assumption on the compressed blocks is needed.
+
+## Activity
+
+Estimated allocation of active time on 2026-12-14 UTC through final arithmetic review. Session compaction and subsequent file handling excluded. The work was a mathematical source review with elementary arithmetic checks only. No external review, formal verification or release activity.
+
+- Review 87 s. 04:18:49–04:19:00, 04:19:08–04:19:28, 04:19:46–04:20:20, 04:21:03–04:21:19, 04:22:05–04:22:11.
+- Research 26 s. 04:19:00–04:19:08, 04:19:28–04:19:46.
+- Assembly 46 s. 04:21:19–04:22:05.
+
+Total active time 159 s.

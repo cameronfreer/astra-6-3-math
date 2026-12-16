@@ -1,0 +1,120 @@
+\section{The mesh for an angular average}\label{ar:scale}
+
+The mesh of the spatial grid and the width of an angular arc have different roles. We quantify the loss from projecting a conditioned translation onto grid functions. The constants will be independent of the number of factors.
+
+Let $T\ge64d$, $D=[0,T)^{2d}$ and suppose $T/\tau$ is an integer. Use normalized volume. Write $P_\tau$ for orthogonal projection onto functions constant on the cubes of side $\tau$. For a product $B$ of angular intervals, $S_B$ averages translation by one unit in each plane with independent uniform angles in the intervals and zero extension outside $D$.
+
+\begin{theorem}\label{ar:loss}
+Suppose every angular interval has length between $H$ and one, with $0<H\le1$. Then
+\begin{equation}\label{ar:upper}
+       \|S_B-P_\tau S_B P_\tau\|_{2\to2}
+                    \le\min(2,128\sqrt\tau/H).
+\end{equation}
+If $0<\tau\le1$ and an interval of length $H$ has zero in its closure, then
+\begin{equation}\label{ar:lower}
+       \|S_B-P_\tau S_B P_\tau\|_{2\to2}
+                    \ge\frac1{32}\min(1,\sqrt\tau/H).
+\end{equation}
+\end{theorem}
+
+We first record two bounds for a single interval $J$ of length $L\le1$. Write $U(t)=(\cos t,\sin t)$ as above. For $\xi\in\mathbb R^2$ of norm $R>0$ set
+\[
+    m_J(\xi)=\frac1L\int_J\exp(\mathrm i\,\xi\cdot U(t))\,dt .
+\]
+Thus in this section the frequency includes the factor $2\pi$.
+
+\begin{lemma}\label{ar:mult}
+With $x=RL^2$ one has
+\begin{equation}\label{ar:defect}
+       |m_J(\xi)|\le\frac8{L\sqrt R},\qquad
+       1-|m_J(\xi)|^2\ge \frac1{270}
+                                \min(\pi^2,x^2/400).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Rotate the origin of angles to put $\xi\cdot U(t)=R\cos t$.
+For $R\ge1$ the part with $|\sin t|<R^{-1/2}$ has length at most $\pi/\sqrt R$. Indeed on an interval of length $\pi$ its length is $2\arcsin(R^{-1/2})$. The rest consists of at most two intervals of monotonicity of the derivative, since $L<\pi/2$. On each, integration by parts with the reciprocal derivative gives at most $2/\sqrt R$ for the absolute integral. For $R\le1$ the first assertion follows from $|m_J|\le1$.
+
+One end quarter of $J$ has distance at least $L/4$ from all multiples of $\pi$. On it $|\sin t|\ge L/5$ and its maximum is at most $9/4$ times its minimum by the Lipschitz bound one. The map $t\mapsto R\cos t$ on this quarter has interval image of length $b\ge x/20$. The image of normalized measure on all of $J$ dominates $1/9$ of uniform probability on that image interval. By minimizing the mean square distance of $\exp(\mathrm i R\cos t)$ to a complex constant,
+\[
+    1-|m_J|^2\ge\frac19
+                    \left(1-\left|\frac{\sin(b/2)}{b/2}\right|^2\right).
+\]
+For $b\le\pi$ the parenthesis is the mean of $1-\cos(v-w)$ for independent uniform $v,w$ on the image interval. It is at least $b^2/(3\pi^2)$ by $1-\cos z\ge2z^2/\pi^2$ on $[-\pi,\pi]$. For $b\ge\pi$ it is at least $1-4/\pi^2$. This proves \eqref{ar:defect}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ar:loss}]
+Use a torus of side $4T$ in each coordinate containing $D$ well inside a fundamental cube. Extension by zero and restriction commute with its cell projections at the boundary of $D$, so the upper estimate on the torus suffices. We may assume $\tau\le H^2/16$, since otherwise the bound two follows by contraction.
+
+First work in one plane. Use $P$ for its grid projection and $A$ for the torus average on an interval $J$ of length $L\ge H$. The square error on a cell is the integral of the squared difference over pairs in that cell, divided by twice its area. Thus
+\[
+ \|(1-P)g\|_2^2
+    \le\frac{1}{2\tau^2}\int_{[-\tau,\tau]^2}
+                      \|g(\cdot+v)-g\|_2^2\,dv .
+\]
+The Fourier multiplier of the right hand quadratic form is bounded by
+\[
+                  M(R)=\min(8,2\tau^2R^2/3).
+\]
+Indeed the squared difference multiplier is at most both four and $|\xi\cdot v|^2$. We claim
+\begin{equation}\label{ar:onefactor}
+ \|(1-P)Ag\|_2^2
+          \le 2^{13}\frac{\tau}{H^2}(\|g\|_2^2-\|Ag\|_2^2).
+\end{equation}
+At $R=0$ both sides vanish on the constant mode. For $0<RL^2\le20\pi$, \eqref{ar:defect} gives
+\[
+ \frac{M(R)|m_J|^2}{1-|m_J|^2}
+       \le72000\frac{\tau^2}{L^4}\le4500\frac{\tau}{H^2}.
+\]
+For $RL^2\ge20\pi$ use $M(R)\le3\tau R$, $1-|m_J|^2\ge1/30$ and $|m_J|^2\le64/(RL^2)$. The quotient is at most $5760\tau/H^2$. This proves \eqref{ar:onefactor} by Parseval.
+
+On the product write $A_j,P_j$ for the operators acting in just the $j$th plane. Set $A=A_1\cdots A_d$ and $P=P_1\cdots P_d$. Since $1-P\le\sum_j(1-P_j)$ in the sense of quadratic forms,
+\[
+ \|(1-P)Ag\|_2^2
+ \le\sum_j\left\|(1-P_j)A_j
+                    \left(\prod_{i\ne j}A_i\right)g\right\|_2^2.
+\]
+Apply \eqref{ar:onefactor} to each term. At any frequency put $a_i=|m_{J_i}(\xi_i)|^2$. The resulting sum of Fourier multipliers, apart from $2^{13}\tau/H^2$, is
+\[
+             \sum_j(1-a_j)\prod_{i\ne j}a_i\le1,
+\]
+by expanding $\prod_i(a_i+(1-a_i))$. The same estimate holds for $A^*$ since reflection adds $\pi$ to the intervals. Finally
+\[
+                 A-PAP=(1-P)A+PA(1-P)
+\]
+has orthogonal output components. Use the adjoint estimate for the second. This gives \eqref{ar:upper}.
+
+For the lower bound place the indicated interval first. Write $R=2\pi/\tau$. The unit vector $g(x)=\exp(\mathrm i R x_1)$ on $D$ has $P_\tau g=0$. On the box $[1,T-1)^{2d}$, of relative volume at least $15/16$, the norm of $S_Bg$ pointwise is
+\[
+           H^{-1}\left|\int_{J_1}
+              \exp\big(-\mathrm i R(1-\cos t)\big)\,dt\right|.
+\]
+Use of complex functions leaves the real operator norm unchanged by splitting into real and imaginary parts. Write $J_1$ as two intervals adjoining zero, one possibly empty. If $R(1-\cos t)\le\pi/3$ everywhere, the real part gives at least $1/2$ after normalization.
+
+Otherwise take the negative imaginary part. On either interval the substitution $v=R(1-\cos t)$ gives the integral
+\[
+              \int_0^b\sin v\,w(v)\,dv,\qquad
+                  w(v)=\frac1{\sqrt{v(2R-v)}},\quad b\le R .
+\]
+It is nonnegative by pairing successive half-periods, since $w$ decreases. For the interval on which $b\ge\pi/3$, the first positive half-period, less any portion of the next negative one, contributes at least
+\[
+       \frac14\int_0^{\pi/3}\sin v\,w(v)\,dv
+          \ge\frac1{8\sqrt{2\pi R/3}}=\frac{\sqrt{3\tau}}{16\pi}.
+\]
+Indeed if the negative part occurs, on the paired portion of $[0,\pi/3]$ we have $w(v+\pi)/w(v)\le1/\sqrt2$. The later pairs also contribute nonnegatively. This proves \eqref{ar:lower} since $\sqrt{15/16}\sqrt3/(16\pi)>1/32$.
+\end{proof}
+
+\begin{corollary}\label{ar:coarsen}
+Suppose a balanced assignment to cells of side $\tau'$ is coarsened to side $\tau$, with $\tau/\tau'$ integral. Denote the two averaging maps by $\mathcal I_{\tau'},\mathcal I_\tau$. For every box of arcs of lengths at least $H$ and at most one,
+\[
+ \|\mathcal I_{\tau'}^*S_B\mathcal I_{\tau'}
+             -\mathcal I_\tau^*S_B\mathcal I_\tau\|_{2\to2}
+                         \le128\sqrt\tau/H .
+\]
+In particular if $\tau\le2^{-18}k^{-4}H^2$, the cost of this change in the norm test is at most $1/(4k^2)$.
+\end{corollary}
+
+\begin{proof}
+Use $\mathcal I_\tau=P_\tau\mathcal I_{\tau'}$ and contract on both sides in \eqref{ar:upper}.
+\end{proof}

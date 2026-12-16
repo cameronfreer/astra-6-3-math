@@ -1,0 +1,348 @@
+"""Exact scalar and finite combinatorial diagnostics for short-arc comparisons.
+
+Run under Python 3.11 or newer. No dependencies, auxiliary files, or graph
+search. The geometric and probabilistic lemmas require the proofs in the text.
+The entropy checks refer to the companion replacement for the pole estimates.
+"""
+from collections import Counter
+from fractions import Fraction as F
+from itertools import product
+from math import isqrt
+
+
+def check(ok, name):
+    if not ok:
+        raise ValueError(name)
+
+
+def ball_links(large=F(1, 4), margin=F(1, 2**14)):
+    ax, diag = F(1, 16), F(2, 9)
+    check((F(1, 8)-F(1, 64))/(1-F(1, 64)) >= F(1, 9), "cones")
+    # Select an atom with probability 1/3, avoid at most two neighbours.
+    select = F(1, 3)*(1-F(1, 3))**2
+    first = (1-large)*(1-72*ax**2-2*large)*select
+    second = (1-diag**2/large)*(1-ax**2/large-2*large)*select
+    check(first > ax**2, "first atom")
+    check(second > diag**2, "second atom")
+    check(1-2*diag**2/large > 2*large, "third atom")
+    check(large**2 > diag**2, "representatives")
+    gaps = []
+    for delta, eta in [(F(1, 32), margin), (F(1, 50), F(1, 2**12))]:
+        for rho, weight in [(ax, F(3, 5)), (diag, F(1, 7))]:
+            gaps.append(weight*rho**2-delta*rho-eta)
+    check(min(gaps) > 0, "cut accuracy")
+    return min(gaps), first-ax**2, second-diag**2
+
+
+def polynomial(a, b):
+    return (a[0]*b[0], a[1]*b[0]+a[0]*b[1], a[1]*b[1])
+
+
+def angular_estimates(power=20, shift=F(1, 4)):
+    n = 1 << power
+    check(F(6, 7)**2 < F(3, 4) < F(7, 8)**2, "root")
+    check(F(1299, 100)**2 < F(675, 4) < 13**2, "tilt")
+    check(13**2 + (F(15, 2)+F(3, 4))**2 < 32**2, "offset norm")
+    check(F(1, 200)+F(7, 8)*(F(1, 2)+shift)+F(1024, n) <= F(2, 3), "radius")
+    check(2*F(225+128+1, n) < F(1, 512), "Taylor remainder")
+    # Factors and the second-coordinate signs stay nonnegative to 1/sqrt(2).
+    check(F(2, 3)**2 > F(7, 8)**2/2 and F(5, 12)**2 > F(1, 8), "tent signs")
+    rows = [
+        ((F(2, 3), -F(7, 8)), (F(5, 12), F(1, 2))),
+        ((F(2, 3), F(6, 7)), (F(5, 12), -F(1, 2))),
+        ((F(4, 3), -F(7, 8)), (F(5, 12), -F(1, 2))),
+    ]
+    polys = []
+    for first, second in rows:
+        c, b, a = polynomial(first, second)
+        c -= F(1, 4)
+        a += F(1, 2)
+        check(c > 0 and a > 0 and (b >= 0 or b*b < 4*a*c), "diagonal quadratic")
+        polys.append((c, b, a))
+    check(polys == [
+        (F(1, 36), -F(1, 32), F(1, 16)),
+        (F(1, 36), F(1, 42), F(1, 14)),
+        (F(11, 36), -F(33, 32), F(15, 16)),
+    ], "coefficients")
+    pi = F(22, 7)
+    ax = 1-pi/8-F(1, 512)-F(3, 5)
+    diag = F(1, 4)-pi**2/96-F(1, 512)-F(1, 7)
+    check(min(ax, diag) > 0, "arc width")
+    return ax, diag
+
+
+def displacement(x, y):
+    return y[0]-x[0], y[1]-x[1]
+
+
+def add(x, y):
+    return x[0]+y[0], x[1]+y[1]
+
+
+def offsets(n, defect=0):
+    # Compute the nearest half-grid ordinate without floating point.
+    check(n % 2 == 0 and n >= 2**20, "grid parity")
+    floor = isqrt(3*n*n)
+    nearest = floor + int((2*floor+1)**2 < 12*n*n)
+    m, l = (0, 0) if nearest % 2 else (15, -13)
+    j = (nearest+1+m)//2 + defect
+    check((4*j-2-2*m-1)**2 <= 12*n*n <= (4*j-2-2*m+1)**2, "half-integer")
+    f, g = (n, m), (n//2+l, j)
+    check(all(0 <= x <= n for x in f+g), "indices")
+    up = (0, 1)
+    samples = [(0, 0), f, g]
+    ax = {f, displacement(up, f), (0, n)}
+    diag = {g, displacement(up, g), displacement(f, g), displacement(add(up, f), g)}
+    for i in range(4):
+        s, t, u = samples
+        check(displacement(s, t) in ax, "axial list")
+        check({displacement(s, u), displacement(t, u)} <= diag, "diagonal list")
+        if i < 3:
+            samples[i] = add(samples[i], up)
+    check(samples == [up, add(up, f), add(up, g)], "translation")
+    norm = lambda v: sum(x*x for x in v)
+    check(all(n*n <= norm(v) <= n*n+225 for v in ax), "axis")
+    check(all((3*n-2)**2 <= 9*norm(v) <= (3*n+2)**2 for v in diag), "direct radius")
+    return m
+
+
+def triangular_lattice():
+    norm = lambda x: x[0]**2+x[0]*x[1]+x[1]**2
+    colour = lambda x: (x[0]+2*x[1]) % 3
+    units = {x for x in product(range(-2, 3), repeat=2) if norm(x) == 1}
+    check(len(units) == 6 and all(colour(x) != 0 for x in units), "units")
+    for v in units:
+        tips = [x for x in units if displacement(v, x) in units]
+        check(len(tips) == 2 and colour(tips[0]) == colour(tips[1]), "reflection")
+        check({0, colour(v), colour(tips[0])} == {0, 1, 2}, "colour")
+    return len(units)
+
+
+def plane_product(power=84, idle=F(21, 40)):
+    # The three-plane areas are products of in-cell overlap weights.
+    b, large, sig, rho = F(1, 6), F(23, 100), F(3, 32), F(2, 9)
+    check((1-b)*(1-64*sig**2-2*b)*F(4, 27) > sig**2, "product first")
+    check((1-rho**2/b)*(1-sig**2/b-2*large)*F(4, 27) > rho**2, "product second")
+    check(large**2 > rho**2 and 1-2*rho**2/large > 2*large, "product third")
+    n, q = 2**power, 160000
+    # Worst power ratios occur at D0=1. sqrt(2Q/N) <= 566/(2^(power/2)*D0^(5/2)).
+    rad = F(566, 2**(power//2))
+    check(566**2 > 2*q and 5*10000**2 < 40000**2, "Pell mesh")
+    check(2*q*rad+F(2*q*q, n) < F(1, 10000), "phase radius")
+    check(2*(rad+F(3*q, n)) < F(1, 2**30), "phase angle")
+    check(2*q+1+3*q+3+q+1 < 10**6, "index shifts")
+    c, length = F(433, 500), F(11, 14)
+    check(c**2 < F(3, 4) < (c+F(1, 10000))**2, "rational direction")
+    du = F(1, 2**28)+F(4, n)+F(1, 10000)
+    da = F(1, 5000)+F(1, 2**27)+F(4, n)+F(1, 20000)
+    check(2*(da+2*du+F(1, n)) < F(1, 256), "rational error")
+    check(1-length/2-F(1, 256) > F(3, 5), "product axis")
+
+    def integrate(x, y, z, t, k, r):
+        main = x*z+(x*t-y*z)*length/2-y*t*length**2/3
+        hinge = k*max(F(0), length-r)**2*(3*x-y*(2*length+r))/(6*length)
+        return main-hinge
+
+    for b0, base, plus, minus, required in (
+        (433, 480, 341, 357, F(1, 3)), (67, 910, 553, 537, idle)
+    ):
+        b0 = F(b0, 1000)
+        a0, d0 = 1-b0/2, 1-c*b0
+        check(a0 > c*length and d0 > length/2, "positive tents")
+        left = integrate(a0, c, d0, F(1, 2), 1, 2*c*b0)
+        right = integrate(d0, F(1, 2), a0, c, 2*c, b0/(2*c))
+        check(a0*d0 > F(base, 1000) and left > F(plus, 1000)
+              and right > F(minus, 1000), "exact means")
+        check(F(min(base, plus, minus), 1000)-F(1, 256) > required, "side means")
+    z = 10**6
+    check(F(1, 5000)+F(z, 2**30)+F((z+1)**2, n) < F(1, 800), "stair radius")
+    check(F(1, 2**30)+F(2*z+2, n) < F(1, z), "stair direction")
+    check(F(867, 1000)-F(1, 20) == F(817, 1000), "stair phase")
+    check(2*(F(1, 800)+F(1, z)+F(1, 100)) < F(23, 1000), "stair allowance")
+    check(F(23, 1000)+F(2, 40000) < F(1, 40), "stair at rest")
+    worst = F(817, 1000)
+    check((1-worst/2)*(1-F(867, 1000)*worst)-F(23, 1000) > F(149, 1000),
+          "stair in motion")
+    margins = []
+    for ax, dg, delta, eta in [
+        (F(3, 5)**2, idle/3, F(1, 32), F(1, 2**14)),
+        (F(3, 5)**3, idle**2/3, F(1, 50), F(1, 2**16)),
+        (F(39, 40), F(149, 1000)*F(39, 40), F(1, 32), F(1, 2**14)),
+    ]:
+        for r, weight in [(sig, ax), (rho, dg)]:
+            margins.append(weight*r*r-delta*r-eta)
+    check(min(margins) > 0, "product accuracy")
+    return min(margins)
+
+
+def phase_sample(d):
+    # A deterministic example at the lower N limit. All rounding comparisons
+    # use exact integer square roots, including those used in the search.
+    n = (1 << 84)*d**6
+    p, q = 2, 1
+    while q < 40000*d:
+        p, q = 2*p+3*q, p+2*q
+    check(p*p-3*q*q == 1 and q < 160000*d, "Pell iteration")
+
+    def round_root(x):
+        value = 3*x*x
+        floor = isqrt(value)
+        return floor+int(4*value > (2*floor+1)**2)
+
+    def root_test(x, z, numerator):
+        return (q*z-numerator)**2 < 3*(q*x)**2 < (q*z+numerator)**2
+
+    for l in range(1, q+1):
+        z = round_root(n-l)
+        if root_test(n-l, z, 2):
+            break
+    else:
+        raise ValueError("first rotation")
+    r2 = 2*n*l-l*l
+    m0 = isqrt(r2-1)+1
+    m0 += (z+1-m0) % 2
+    for m in range(m0, m0+2*q, 2):
+        z1 = round_root(m)
+        if (n-l-z1) % 2 == 0 and root_test(m, z1, 4):
+            break
+    else:
+        raise ValueError("second rotation")
+    f = (n-l, m)
+    g = ((n-l-z1)//2, (z+m+1)//2)
+    check((z+m+1) % 2 == 0, "phase parity")
+    check(all(0 < x <= n for x in f+g), "phase box")
+    norm = lambda x: sum(i*i for i in x)
+    check(n*n <= norm(f) < (n+F(1, 10000*d))**2, "phase norm")
+    for k in range(1, q+1):
+        odd = 2*k+1
+        z2 = round_root(odd)
+        if z2 % 2 == 0 and root_test(odd, z2, 4):
+            break
+    else:
+        raise ValueError("final rotation")
+    i, j = 2*k+1, -z2//2
+    f1, g1 = add(f, (0, i)), add(g, (j, k))
+    for direction in (f1, g1, displacement(f1, g1)):
+        radius = F(1, 500*d)
+        check((n-radius)**2 <= norm(direction) <= (n+radius)**2, "stair endpoint")
+    return (q, l, k)
+
+
+
+def entropy_parameters(large_k, adjustment=0):
+    delta, t = (F(1, 50), F(44, 45)) if large_k else (F(1, 8), F(6, 7))
+    boundary = F(1, 2**19)+F(1, 2**13)
+    check(1-boundary-delta >= t and ((1+delta)/t)**2 < 2, "retention")
+    check(2*101**2*F(7, 10) < 15000, "binary divergence")
+    check(F(10, 9)**5 < 2 and F(8, 7)**4 < 2, "entropy logs")
+    check(16-10-F(3, 2) > F(63, 4*1024), "rare small")
+    check(16-F(1, 5)-F(3, 2) > F(63, 4)*F(9, 10), "rare middle")
+    check(3 <= F(63, 4)*F(9, 10) and F(63, 4)+F(1, 4) == 16, "rare large")
+    check(1-F(1, 10)-3*delta >= F(1, 2)-delta, "concave endpoints")
+    check(F(1, 2048)+10*boundary < F(1, 512), "lower projection")
+    rare, common = (
+        ((F(23, 1000), F(1, 15), 350), (F(6, 5), F(74, 100), 15000))
+        if large_k else
+        ((F(22, 125), F(9, 100), 2700), (F(21, 10), F(19, 20), 15000))
+    )
+    ratio = F(101, 100)
+    for prior, entropy, cap in [(F(1, 1024), F(4, 63), rare), (F(1, 10), F(7, 20), common)]:
+        b = prior+delta+F(1, 2048)
+        denom = t-ratio*b
+        check(denom > 0, "sharing denominator")
+        exact = (ratio*b/denom, entropy/denom, 15000*b/denom)
+        check(all(x <= y for x, y in zip(exact, cap)), "upper sharing")
+    reverse = F(1, 2)-delta-F(1, 512)
+    check(ratio*(1+delta)/reverse-1 <= common[0], "lower sharing count")
+    check(ratio*F(7, 20)/reverse <= common[1]-adjustment, "lower sharing entropy")
+    coeff = F(49, 40) if large_k else F(15, 8)
+    tilt = 4*rare[0]
+    check((coeff*F(7, 8))**tilt.denominator > 2**tilt.numerator, "rare tangent")
+    check(F(128, 127)**80 < 2 and 4*rare[2] <= 10800, "split tangent")
+    c_rare, c_broad = (F(4, 15), F(3, 4)) if large_k else (F(9, 25), F(1))
+    check(4*rare[1] <= c_rare <= c_broad, "rare information")
+    check(F(1024*3, 2*2**42) <= F(1, 2**28) <= F(1, 4096*2**16), "large prime")
+    multiplier = F(81, 80)+ratio/4096
+    check(multiplier*common[0]+ratio/4096 <= 3, "common count")
+    check(multiplier*common[1] <= c_broad, "common information")
+    check(multiplier*15000+F(15000, 4096) <= 15200, "common divergence")
+    for c, alpha in [
+        (c_rare, F(2) if large_k else F(6, 5)),
+        (c_broad, F(6, 5) if large_k else F(1, 2)),
+    ]:
+        check((3-2*c)/coeff >= alpha and (6*c-2)/coeff <= 6, "order slope")
+        check((15202+25+92*c+9*coeff+12288)/coeff < 30000, "order constant")
+        check((1+15200+c)/coeff <= 16000, "dependent law")
+    return coeff, c_rare, c_broad
+
+def euler_checks():
+    # For L>=4, r=log_2 L>=2, ceil r <= 1.5 r, ln 2 > 2/3.
+    check(1+2*F(3, 2)/F(2, 3) <= 6, "dyadic Euler loss")
+    check(F(1, 2)+F(7, 10) < 2 and 42 <= 2**6, "Euler comparison")
+    check(2/F(2, 3) == 3, "prime tail")
+    # Elementary rational upper bound for ln 2, positivity of exp terms.
+    t = F(7, 10)
+    check(1+t+t**2/2+t**3/6+t**4/24 > 2, "exp bound")
+
+
+def applications():
+    e = 4187011257+26
+    n = 3*e+54
+    check(2*(n+e+6) == 8*e+120, "single plane")
+    cells = []
+    for d in range(1, 257):
+        m = (d-1).bit_length()
+        fine = 3*e+12+3*m+42
+        coarse = 2*(m+20)
+        check(fine >= coarse and fine > m+16, "coarsening")
+        check(2*d*(coarse+e+m+6) == 2*d*(e+3*m+46), "coarse information")
+        check(d*(fine+3) == d*(3*e+12+3*m+45), "box entropy")
+        check(m+16+6 == m+22, "angle budget")
+        cells.append(2*d*(fine+e+m+6))
+    check(max(cells) == 512*(4*e+92) < 2**43, "fine cells")
+    check(44 < 16*e < 2**36-1 < 2**65536-1, "conditional order")
+    floors = tuple(int(alpha*e-6*8-30000) for alpha in [F(1, 2), F(6, 5), F(2)])
+    check(min(floors) > 65536, "obstruction orders")
+    check((e-15*8-6000)//1920 > 65536, "earlier broad")
+    return n, max(cells), floors
+
+
+def controls():
+    tests = (
+        (lambda: angular_estimates(power=18), "Taylor remainder"),
+        (lambda: angular_estimates(shift=F(1, 3)), "radius"),
+        (lambda: ball_links(margin=F(1, 4096)), "cut accuracy"),
+        (lambda: ball_links(large=F(1, 3)), "second atom"),
+        (lambda: offsets(2**20+1), "grid parity"),
+        (lambda: offsets(2**20, 1), "half-integer"),
+        (lambda: plane_product(80), "phase radius"),
+        (lambda: plane_product(idle=F(13, 25)), "product accuracy"),
+        (lambda: entropy_parameters(False, F(1, 100)), "lower sharing entropy"),
+        (lambda: entropy_parameters(True, F(1, 100)), "lower sharing entropy"),
+    )
+    for fn, expected in tests:
+        try:
+            fn()
+        except ValueError as exc:
+            check(str(exc) == expected, "unexpected control: " + str(exc))
+        else:
+            raise ValueError("invalid control was accepted")
+    return len(tests)
+
+
+if __name__ == "__main__":
+    print("cut, first and second atom margins", *map(str, ball_links()))
+    print("axial and diagonal angular margins", *map(str, angular_estimates()))
+    samples = [2**i for i in range(20, 257)] + [2**20+2*i for i in range(128)]
+    choices = Counter(offsets(n) for n in samples)
+    check(set(choices) == {0, 15}, "both tilts")
+    print("triangular tests", len(samples), "tilts", sorted(choices.items()),
+          "oriented units", triangular_lattice())
+    euler_checks()
+    print("product cut margin", plane_product(), "phase samples",
+          [phase_sample(d) for d in (1, 2, 3)])
+    for k in (2, 5):
+        print("entropy multipliers for k >=", k, *map(str, entropy_parameters(k == 5)))
+    print("single-plane mesh exponent, cell bound, order floors", *applications())
+    print("invalid variants rejected", controls())
+

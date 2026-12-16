@@ -1,0 +1,184 @@
+**Scope.** We give one finite transfer argument, uniform in dimension, number of labels and certificate. One construction retains the given configurations, with a common estimate for every character of the group of steps. For the graph bound a second construction uses only the dimension and one integer computed from the gap. It uses a single polynomial test for both kinds of averaging. All its nonrational coordinates are sums of products of radicals with bounded integer data.
+
+## 1. The input
+
+Use $e(t)=\exp(2\pi i t)$, $\Omega_n(t)=\mathbb E e(tX_1)$ for a uniform point $X$ on the unit sphere in $\mathbb R^n$, and
+
+$$
+ L(i,j)=\frac{k\,1_{i=j}-1}{k-1}.
+$$
+
+Thus $L$ is the Gram matrix of the unit vectors $\sqrt{k/(k-1)}(e_i-\mathbf1/k)$ in colour space.
+
+A finite input consists of integers $n,k\ge2$, finite nonempty algebraic configurations $U_q\subset\mathbb R^n$, rational $A_q$ and symmetric rational matrices $S_q$ on them, rational $z,a$ and a rational $g>0$. It must pass the following tests. The first two are finite tables. Section 2 gives a finite check for the third, allowing an arbitrarily small increase of $z$.
+
+$$
+ A_q+\sum_{u,v\in U_q} S_q(u,v)L(c(u),c(v))\ge0
+ \quad\text{for every }c:U_q\to[k],
+\tag{1}
+$$
+
+$$
+ z-\frac{a}{k-1}+\sum_q A_q\le-g,
+\tag{2}
+$$
+
+$$
+ F(t)=z+a\Omega_n(t)
+       -\sum_{q,u,v}S_q(u,v)\Omega_n(|u-v|t)\ge0
+       \quad(t\ge0).
+\tag{3}
+$$
+
+All double sums are ordered and include the diagonal unless indicated. No sign is imposed on the coefficients in (3). A term taken once per unordered pair is split equally between its two matrix entries.
+
+**Theorem 1.** From these data one can specify a finite set of algebraic points in $\mathbb R^n$ whose exact unit-distance graph has no proper $k$-colouring. This is one informal proof in $\mathsf{ACA}_0$, uniform in dimension, palette and input. The following bounds use only $n$ and $u$. Write $E_0(x)=x$, $E_{j+1}(x)=2^{E_j(x)}$. Put
+
+$$
+ \rho=\frac{(k-1)g}{ka},\qquad u=\lceil 1/\rho\rceil,\qquad
+ X=65536+16n+u,\quad h=X^{2^{23}},\quad Z=16h.
+ \tag{RG1}
+$$
+
+Indeed the constant assignments in (1) and the value at zero in (3) give $z+a+\sum_q A_q\ge0$. Subtraction of (2) gives $ak/(k-1)\ge g$, so $a>0$ and $0<\rho\le1$. One can use any integer $u\ge1/\rho$. Set $\delta=1/u$ and
+
+$$
+ p=2^{\lceil\log_2(2^{16}nu^2)\rceil},\qquad T=\lceil64\sqrt n\,u\rceil,
+ \quad N=pT,\qquad D=\{j/p:0\le j<N,\ j\in\mathbb Z\}.
+ \tag{Y2}
+$$
+
+Here is a graph generator using integers up to $2^h$ and two layers of square roots. Choose at most $h$ triples of integers $(m_i,a_i,b_i)$ and one denominator $d$, subject to
+
+$$
+ 1\le m_i,d\le 2^h,\qquad |a_i|,|b_i|\le 2^h,\qquad
+ s_i=\sqrt{m_i},\qquad r_i=\sqrt{a_i+b_i s_i}.
+ \tag{RG2}
+$$
+
+Use nonnegative square roots. Omit triples giving a negative radicand. In dimension two require $b_i=0$ at every index. Form the monomials $M_\alpha$ obtained by choosing one of $1,s_i,r_i,s_i r_i$ at each index and multiplying, including the empty product. Use all planar points of the form
+
+$$
+ \left(\frac1d\sum_\alpha c_\alpha M_\alpha,\
+       \frac1d\sum_\alpha c'_\alpha M_\alpha\right),
+ \qquad c_\alpha,c'_\alpha\in[-2^h,2^h]\cap\mathbb Z .
+ \tag{RG3}
+$$
+
+Let $\mathcal R_{n,h}$ be the union of these points over all choices of the triples and the denominator. Return the vertex set
+
+$$
+ \mathcal R_{n,h}\times D^{\,n-2},
+ \tag{RG4}
+$$
+
+merging coincidences and joining every pair whose squared distance is exactly one. In dimension two only one layer of radicals is needed. In every dimension the last $n-2$ coordinates are dyadic. There is even a subset giving the same obstruction on which the triple list and denominator are fixed across all vertices.
+
+| Object | Upper bound |
+| --- | ---: |
+| Number of vertices | $E_2(Z)$ |
+| Degree of each coordinate | $E_1(Z)$ |
+| Integer polynomial height and dyadic isolating data | $E_2(Z)$ |
+
+Height bounds the absolute coefficients of an integer polynomial for the coordinate. The isolating data bound the absolute numerators and positive denominators of the two endpoints. For one colour the two points $0,e_1$ suffice.
+
+Part II proves the common rotation statement and applies it directly. Part III proves the graph and weighted conclusions using a single list made from samplers for pairs. Parts IV–V prove the rotation lemma, and Part VI gives the counts and arithmetic justification. Part VII treats two labelled examples. Only the five-colour application needs the separate geometric inequality there. Frequencies are in turns unless angular units are specified.
+
+### The labelled input
+
+In both comparisons with Davies specialize the forbidden distances to $\{1\}$ and use the rational coefficients and algebraic sites of our input. We compare the formulas only. No existence or converse theorem from the preprint is used.
+
+For [Davies, Theorem 2.2](https://arxiv.org/html/2610.12301v1#S2) use a symmetric matrix $Z_q$ indexed by $U_q\times[k]$ whose quadratic form is nonnegative on all Boolean vectors. Set
+
+$$
+ A_q=k^{-2}\sum_{u,i,v,j} Z^q_{ui,vj},\qquad
+ S_q(u,v)=k^{-2}\sum_{i,j}(k\,1_{i=j}-1)Z^q_{ui,vj}.
+\tag{4}
+$$
+
+Evaluate the form on the indicator of an assignment after a uniform permutation of the $k$ labels. At equal labels the two indices are a uniform equal pair, and at distinct labels a uniform ordered distinct pair. The expectation is exactly (1). The two other tests are the scalar objective and the Fourier side of Davies. In particular this proof allows constraints checked on whole labelled assignments, including ones which have no interpretation as an upper bound for the density of one colour. Part VII gives direct rational coefficients for the five-colour test.
+
+The density input of [Davies, Theorem 2.1](https://arxiv.org/html/2610.12301v1#S2) is also covered. For a density certificate with coefficients $z_0,a_0$ and Boolean-dual matrices $Z_q$ on just the sites, use the nonnegative sum of the $k$ class forms, namely $\sum Z_q(u,v)1_{c(u)=c(v)}$. This gives $A_q=\sum Z_q/k$ and $S_q=(k-1)Z_q/k$. Scale $z_0,a_0$ by $(k-1)/k$ as well. The new Fourier side is the old one times $(k-1)/k$, and the objective is $z_0-F_{\rm old}(0)/k\le z_0-1/k$. Thus an upper bound strictly below $1/k$ suffices.
+
+## 2. The radial condition as a finite test
+
+Collect the nonconstant terms of (3) as
+
+$$
+ F(t)=c_\infty+\sum_{w\in W}c_w\Omega_n(|w|t),\qquad
+ c_\infty=z-\sum_q\operatorname{tr} S_q .
+$$
+
+Use the list $W$ consisting of $e_1$ and all ordered nonzero configuration differences, allowing repetitions and zero coefficients. Choose rational bounds $0<m\le1\le B$ with $m\le|w|\le B$ by algebraic comparisons. Put
+
+$$
+ C\ge1+|a|+\sum_{q,u,v}|S_q(u,v)| .
+$$
+
+In particular $\sum|c_w|<C$. A larger rational upper bound for $C$ may always be used. The one-coordinate law has vanishing odd moments and even moments
+
+$$
+ \beta_{n,j}=\prod_{l=0}^{j-1}\frac{2l+1}{n+2l}.
+\tag{5}
+$$
+
+For $n\ge2$ it has density proportional to $(1-x^2)^{(n-3)/2}$ on $[-1,1]$. Substitution $x=\sin u$ and integration by parts give (5). These formulas can be used throughout as the one-variable definition of $\Omega_n$. We record two estimates
+
+$$
+ |\Omega_n(s)-\Omega_n(t)|\le 8|s-t|,\qquad
+ |\Omega_n(t)|\le 32n/\sqrt t\quad(t\ge1).
+\tag{6}
+$$
+
+The first is the derivative bound. For $n\ge3$ the density is unimodal, with maximum at most $n$, as seen by integrating over $[-1/n,1/n]$ where the unnormalised density is at least $1/2$. Integration by parts on the two halves with the total variation bound gives the second inequality. For $n=2$ use the circle bound in Part III. In particular (3) implies $c_\infty\ge0$.
+
+Here is one deterministic finite verification procedure. If the supplied margin is $g_0$, put $\sigma=\min(g_0,1)/16$. Allow $z$ to increase by $4\sigma$, leaving $g=g_0-4\sigma>0$ in (2). Use the original $C$, unchanged by this increase. Verify the new constant term is at least $2\sigma$. Beyond
+
+$$
+ T_0=\left\lceil m^{-1}(32 n C/\sigma)^2\right\rceil
+$$
+
+the sum of the tails is at most $\sigma$. On $[0,T_0]$ use a rational mesh of maximum spacing $\sigma/(8BC)$ including the endpoints. At the nodes verify that a rational lower enclosure of width at most $\sigma$ of the new $F$ is at least $2\sigma$. Interpolation by (6) then leaves a positive margin. Every original input satisfying (3) passes these tests after the indicated increase. An exact direct proof of (3) may instead keep the stated $z,g$. When relying on the finite check alone, use the adjusted $z,g$ in all conclusions, in particular when computing $u$ in (RG1). The check need not certify (3) for the unadjusted $z$.
+
+To implement the enclosures, approximate the arguments $2\pi |w|t$ by rationals within $\sigma/(16C)$ by bisection and the alternating arctangent series. Use the cosine Taylor polynomial integrated by (5), with degree at least $64(BT_0+1)+64C/\sigma$ rounded up to an even integer. The remainder is bounded by $(8BT_0+1)^{d+1}/(d+1)!$ for degree $d$, using $(d+1)!\ge((d+1)/3)^{d+1}$. The argument perturbation costs at most its size and the resulting total enclosure can have width $\le\sigma$. This avoids testing an unbounded universal condition as part of the finite input.
+
+### Approximating a strictly gapped real input
+
+A strictly gapped finite system with real sites and scalar entries can also be approximated by one of the stated input type if certified approximations to these data are given and the original inequalities are known. If sites are repeated, require their coincidence partition as data. Merge the equal sites first, adding the matrix entries over the corresponding fibres. Assume the distinct roles of each remaining configuration have known positive separation or certified approximations witnessing it. To see this, take a rational lower bound $g_0>0$ for the strict gap and $\eta=\min(g_0,1)/16$. Approximate the scalar entries, keeping symmetry, with rational error budgets of total at most $\eta$, counting the ordered matrix entries. For each $q$ increase the approximated $A_q$ by the budget for that constant and its matrix. This preserves (1) as $|L|\le1$. Choose a rational $C$ as in §2 using the original entries. Choose rational approximations to the sites so that every nonzero distance changes by a relative amount at most $(\eta/(2C))^2$. This is possible using a positive lower bound for the finitely many original nonzero distances. The diagonal terms stay fixed in radius. By (B2) the total radial error from the distance changes with the original coefficients is at most $\eta$, and the scalar rounding costs at most another $\eta$. Increase the approximated $z$ by $2\eta$. The objective has moved upwards by at most $4\eta$, leaving at least $3g_0/4$. Apply the theorem to the resulting rational data and gap, with any further change from the finite radial check included. This remark addresses graph extraction only. The exact common rotation statement in Part II concerns the algebraic sites it is given.
+
+## 3. The rational test used by the executable examples
+
+The [radical compiler](../scripts/hn_radicals.py) uses the following alternative finite check in [the radial verifier](../scripts/hn_transfer.py). It also accepts raw terms of the form $w\,1_{c(u)=i}1_{c(v)=j}$, with constant terms and terms in $L$. Test each original local sum on all assignments **before** averaging over permutations. By the same calculation as (4) a raw term adds $w/k^2$ to $A$ and $(k1_{i=j}-1)w/k^2$ to the total pair coefficient. A pair term entered once contributes once to the radial sum. Coincident positions can be merged after testing, since the assignments constant on their fibres were included.
+
+Write $\Phi_n(x)=\Omega_n(x/(2\pi))$ and collect the symbol as $z_\infty+\sum_j w_j\Phi_n(d_j x)$ with all $d_j>0$, absorbing zero radii in $z_\infty$. The optional increase of $z$ is subtracted from the objective gap. Distances are computed from coordinates given in a single real algebraic embedding, with the root and sign tests of Appendix A. By interval evaluation of each squared distance and outward dyadic rounding obtain $0<l_j\le d_j\le u_j$. Set $q_j=d_j^2,e_j=0$ for an exact rational squared distance, or $q_j=l_j^2,e_j=u_j-l_j$ otherwise. Thus $|d_j-\sqrt{q_j}|\le e_j$.
+
+For a nonempty sum require $z_\infty>0$. With $C'=\sum|w_j|$, $A'=\sum|w_j|/l_j$ take a positive integer cutoff $T$ satisfying
+
+$$
+ T\ge\begin{cases}
+ \max\{6/\min l_j,\ 16C'A'/(25z_\infty^2)\}&n=2,\\
+ A'/z_\infty&n=3,\\
+ 2nA'/z_\infty&n\ge4 .
+ \end{cases}
+ \tag{RG8}
+$$
+
+For $n=2$ we have $|\Phi_2(x)|\le4/(5\sqrt x)$ for $x\ge6$. Indeed in the energy calculation of Part III, §3 the sums at six through indices 13 and 14 give $|J(6)|\le150646/10^6$, $|J'(6)|\le276684/10^6$. Use terms $(-9)^j/(j!)^2$ and those terms times $j/3$, respectively. Alternation bounds both remainders. The first decreasing energy at six is bounded by
+
+$$
+ 6\left[\left(\frac{276684+150646/12}{10^6}\right)^2
+   +\frac{145}{144}\left(\frac{150646}{10^6}\right)^2\right]<16/25.
+$$
+
+Use $(\sum|w_j|/\sqrt{l_j})^2\le C'A'$. In dimension three use $|\sin x/x|\le1/x$. Above three use the variation bound $2n$ in §2 in angular units. These prove the tail claim. If the sum is empty it suffices to test the constant.
+
+Use the mesh $x=iT/N$ for $0\le i\le N$. At each node replace $d_j$ by $\sqrt{q_j}$ and use the cosine series from (5), starting at $a_0=1$ with $a_{l+1}=-q_j x^2 a_l/(2(l+1)(n+2l))$. Choose even $L\ge2$ with $T^2 q_j\le2(L+1)(n+2L)$ for all terms. For positive weights truncate through $L-1$, for negative weights through $L$. The first omitted contribution is nonnegative and the successive omitted magnitudes decrease. This yields a rational lower polynomial evaluated using integer arithmetic. Require the least node value, including the constant, to be at least
+
+$$
+ T\sum_j |w_j|e_j+\frac{T^2}{8N^2 n}\sum_j |w_j|u_j^2 .
+ \tag{RG9}
+$$
+
+The two terms pay for the distance error by $|\Phi_n'|\le1$ and the chord interpolation error by $|\Phi_n''|\le1/n$ from (5). The interpolation argument is detailed in Part VII, §1. This proves (3) for the accepted, possibly adjusted data.
+
+These checks give sufficient conditions. The finite method of §2 applies throughout the theorem. A software limit on work or an unsuccessful mesh check gives no colouring conclusion. For an accepted certificate, only $n$ and the integer $u$ computed from the final gap are used in the graph formula. The enormous integers $h,2^h$ need only be specified by their expressions.

@@ -1,0 +1,59 @@
+# Triangular-kernel energy replay
+
+I verified the single schedule with $e_*=2524327656534$ in work/ams-energy.py. It uses Python 3.11+ and the standard library, with no inputs, external data, repository imports or assertion-dependent checks. The three invocations below from the workspace root had exit status zero and identical output with the bundled Python 3.12.14 interpreter.
+
+~~~text
+python -I -B work/ams-energy.py
+python -I -B -O work/ams-energy.py
+python -I -B -OO work/ams-energy.py
+~~~
+
+~~~text
+Triangular-kernel energy checks passed.
+Six-slot words (four, repeated, five): (66, 6, 100)
+Three-jump cases: 984064
+Grid offsets: 2772 Trial cells (total, unequal means): (1000, 846)
+Reflections (total, active, left only, right only): (3220, 1805, 155, 44)
+Entropy charge in (1020, 1021). Lower > 0.15044, upper < 0.14907.
+Minimum-radius exponent: 2423664360534
+Energy exponent: 2524327656534
+Periodic agreement exponent: 2524327656560
+Normalized certificate exponent: 2524327656566
+Certificate depth: 5048655313157
+Rejected 30 invalid scalar variants.
+~~~
+
+## Scope
+
+* Lines 48–206 include elementary constants, the triangular-law exclusions, quotient regularization and residual, and both ordered families. The unrounded counts are built from their actual integer sums and rounded up before computing the spatial radii. Larger powers stay in exponent form.
+* Lines 207–458 check the row estimates, binary transport, masks, six-slot words, angular corrections, path reach, safety and final motions. The odd-jump diagnostic checks both the exact overlap formula and its lower bound for all triples with the first jump fixed, on periods 3 through 64 and positive integer steps below half a period.
+* Lines 459–563 test translated grids at lattice boundaries and thirds of a step, the quotient identity and the optimizing role of the projection on three-atom cells, and tiny source squares on the rational unit circle. The two angular supports actually differ in both directions. Only the support of the left term is needed for the upper estimate. In 846 of 1000 trial cells the mean of quotients differs from the quotient of means.
+* Lines 566–660 check the local discard, projected energy, target mass and sampling costs, depth recurrence, suitability and terminal tails, exact rational entropy sum and both final exponents. The 30 negative controls are required to fail at the indicated comparisons. Failure of one such comparison only excludes the stated sufficient estimate.
+
+A separate in-memory audit guarded every true division. It first found an integer zero in a diagnostic cutoff that yielded floating-point zero upon division. I changed both cutoff zeros to Fraction values, repeated all runs, and verified that every one of the 28150 divisions had a Fraction operand. The script contains no bare assertions. The diagnostics test finite identities and margins. They do not replace the continuous proofs or rerun prior geometric graph searches. The scope ends at the normalized certificate gap, with graph transfer left separate.
+
+## SHA-256 and provenance
+
+|File or stream|Digest|
+|---|---|
+|work/ams-energy.py|D9516EBF90B0DCD6A5637F1357FB91818B4CBDFD4C70127586F41CD0F763E01D|
+|Standard output with LF endings|E215A0301814F5E4B84489D2EE881A2750799A4CBDDF2A5D2173CB899237397C|
+|work/ams-quotient.md|2C75BF587EA60E64654F32745D4DAF1A027470F3B34A11AA2921CA8B9856A381|
+|work/ams-scale-cross.md|5A5A39819270578720EC31EFDCBB455596490F39283392366C0381329474FD9D|
+|work/ams-scale-advance.md|B0723878FD874BBF1A9088FBFE2AC16067519F7970EE6114D4F5CB10B9715B54|
+|work/ams-scale.py|A6FE5363A16515F568C7D09172B3507D9799680D8BA713252D2039C6D0C07ED5|
+
+The row and transport comparisons adapt the earlier scalar script. The other checks follow the stronger column of the quotient proof, its antecedents in the cross-check and draft, and Shift §8 for normalization. No repository changes or external actions were taken.
+
+## UTC allocation
+
+13 December 2026, through the drafted audit. Each interval is assigned to its primary activity.
+
+|Activity|UTC intervals|Seconds|
+|---|---|---:|
+|Mathematics and exact diagnostic design|01:46:14–01:46:28, 01:47:12–01:47:40|42|
+|Source review and replay|01:45:04–01:45:34, 01:48:44–01:49:10, 01:49:17–01:49:32|71|
+|Implementation and assembly|01:45:34–01:46:14, 01:46:28–01:47:12, 01:47:40–01:48:44, 01:49:10–01:49:17, 01:49:32–01:49:49|172|
+
+Total 285 seconds. Publication time zero.
+

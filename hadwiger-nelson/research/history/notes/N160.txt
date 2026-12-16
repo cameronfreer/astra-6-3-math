@@ -1,0 +1,163 @@
+\subsection{Predicting valuations from random linear forms}\label{ob:channel}
+
+We now give a second estimate for bounded powers. It is useful even if all directions with large overlap have the same number of active positions. Write $v$ for the valuation at three used in \eqref{ob:valuation}.
+
+\begin{theorem}\label{ob:channel-bound}
+Assume the hypotheses of Theorem~\ref{ob:power}, with \eqref{ob:indep} required over $\mathbb Q(\mathrm i)$ on the active sets of the full law. Then
+\begin{equation}\label{ob:strong}
+ \log\log|\operatorname{supp}\lambda|\ge
+ \begin{cases}
+  \displaystyle\frac{3u^2}{512h^4}-1,&e_j\text{ all equal},\\[2mm]
+  \displaystyle\frac{3u}{256\pi h^4\Delta}-1,
+                   &\max_j e_j-\min_j e_j\le\Delta,\quad\Delta\ge1 .
+ \end{cases}
+\end{equation}
+More generally, suppose that on the indices $j$ with $e_j>0$ we have
+\begin{equation}\label{ob:coefficients}
+ e_j=\sum_{\alpha=1}^s c_\alpha w_{\alpha j},
+ \qquad c_\alpha,w_{\alpha j}\in\mathbb Z,\quad
+ |w_{\alpha j}|\le L_\alpha,\quad L_\alpha\ge1,
+\end{equation}
+where $s\ge1$. If $W$ is any subset of the support of mass at least $7/8$, and its span over $\mathbb Q(\mathrm i)$ has dimension $d$, then
+\begin{equation}\label{ob:manyscores}
+ \frac{3u}{2}\ \le\
+    \prod_{\alpha=1}^s
+        \sqrt{2\pi\exp(1)\left(32 L_\alpha^2 h^4\log d+1/12\right)}.
+\end{equation}
+This last conclusion needs no overlap hypothesis.
+\end{theorem}
+
+The proof uses product linear forms. A form can vanish on many directions. Conditional on a nonzero evaluation, its choice gives information about each exponent by excluding a possible value. The total information gained is at most $\log d$ bits. We choose the local forms so that the error in predicting the valuation has mean zero for each exponent, and vanishes identically for the most likely one.
+
+\begin{proof}
+Fix one representation of every direction of the law. First choose $V$ conditionally on $W$, and write $X_j$ for its exponents. We use the tensor identification of the proof of Theorem~\ref{ob:power} on the full law. For $e_j=0$ use the fixed local linear form on $t+\mathrm i z\sqrt{d_j}$ given by $t+\mathrm i z$ if $d_j\equiv1\bmod3$ and by $t$ otherwise. On every local power the evaluation has valuation zero, and its reduction is one of $\pm1,\pm\mathrm i$. Indeed $t,z$ are integral at three, and $t^2+d_jz^2=1$ implies the assertion by reduction. The same assertion holds for each Gaussian rational direction $S$.
+
+Order the remaining coordinates, those with $e_j>0$. Let
+\[
+            I=\{-h,\ldots,h\},\qquad l=2h+1.
+\]
+At each such coordinate a symbol $Y_j$ is drawn independently and uniformly from $2l$ possibilities $K_a,R_a$, $a\in I$. We call this the original distribution of the symbols. The symbol $K_a$ designates a linear form vanishing on the local power $b_j^a$ and no other listed power. The symbol $R_a$ designates one vanishing on none of them. The specific forms will be chosen below. Denote by $\mathcal E$ the event that all evaluations on the word are nonzero. For each word its probability is the same number
+\[
+        \rho=(1-1/(2l))^{\#\{j:e_j>0\}}>0 .
+\]
+In particular there is no change in the law of the word on conditioning on $\mathcal E$. Given the word and $\mathcal E$, the symbols are independent, each uniform on all possibilities except $K_{X_j}$. In the next two steps probabilities and expectations are conditional on $\mathcal E$ and $V\in W$.
+
+\smallskip
+\noindent\emph{Information in the symbols.}
+For each $j$ let $P_j$ be the conditional distribution of $X_j$ given the preceding symbols. Choose $m_j$ to be its most probable value, breaking ties by increasing order. On prefixes of probability zero make any choice. Then
+\begin{equation}\label{ob:mistakes}
+       \sum_j\Pr(X_j\ne m_j)\le(2l-1)\ln d .
+\end{equation}
+To see this, let $Y$ be the string of symbols. Relative to its original distribution, the distribution of $Y$ given any word has relative entropy $\ln(1/\rho)$, using natural logarithms. Its marginal distribution has relative entropy at least $\ln(1/(d\rho))$. Indeed, any string for which a word from $W$ has nonzero evaluation must also give nonzero evaluation on at least one member of a basis chosen from $W$. This follows by linearity of the tensor product of the forms for this string, including any choices depending on its prefixes. The union of these $d$ events has original probability at most $d\rho$. A distribution supported on a set of probability $a$ has relative entropy at least $-\ln a$, by normalizing on the set and applying $-\ln x\ge1-x$ to the ratio of the normalized reference density to the given density.
+
+Subtracting the marginal relative entropy bounds the mutual information between the word and the symbols by $\ln d$. Explicitly, subtraction leaves the mean logarithm of the likelihood of the string given the word divided by its marginal likelihood. Factor both probabilities into successive conditional probabilities. At position $j$ the contribution given the prefix is
+\[
+       \frac1{2l-1}\sum_{a\in I}
+          (1-P_j(a))\ln\frac1{1-P_j(a)}
+       \ \ge\ \frac{1-\sum_a P_j(a)^2}{2l-1}
+       \ \ge\ \frac{1-P_j(m_j)}{2l-1}.
+\]
+Only $K$ symbols contribute and a term at $P_j(a)=1$ is read as zero. We used $-\ln(1-x)\ge x$. This also proves \eqref{ob:mistakes} when there are no variable symbols.
+
+\smallskip
+\noindent\emph{Construction and prediction.}
+At a fixed coordinate suppress $j$ and put $m=m_j$. For an input in the local space multiply it by $b_j^{-a}$ and take its coordinates $T_a,Z_a$ in the basis $1,\mathrm i\sqrt{d_j}$. Use the following forms and integers $g_j$.
+\[
+\begin{array}{c|c|c}
+ Y_j &\text{linear form}& g_j\\ \hline
+ K_a,\ a\ne m & Z_a & -|m-a|\\
+ K_m & Z_m & 2m^2-|m|\\
+ R_a,\ a\ne m & Z_a+3^{e_j B_a} T_a & -|m-a|\\
+ R_m & T_m & 0
+\end{array}
+\qquad B_a=2a^2+|m-a|-|m|.
+\]
+For $a\ne m$ we have $B_a\ge 2a^2-|a|\ge0$. If $a=0\ne m$ this gives $B_a=0$. In that case use $T_a$ alone in the third row, leaving $g_j$ unchanged. On $b_j^x$ both coordinates for $a\ne x$ have valuation $-e_j|x-a|$ by the norm calculation in \eqref{ob:valuation}. For $a=x$ they are $1,0$. Thus the forms have the required zero sets. For a nonzero evaluation its valuation divided by $e_j$, denoted $f_j$, equals $-|x-a|$ when $x\ne a$, equals $B_a$ when $x=a\ne m$ and equals zero when $x=a=m$.
+
+The error $f_j-g_j$ is zero if $x=m$. For any other $x$, sum over all $2l-1$ permitted symbols. Since $\sum_{a\in I}|x-a|=h(h+1)+x^2$, the $K$ symbols give total error
+\[
+               -m^2-x^2-|m-x|+|m|,
+\]
+and the $R$ symbols give its negative. The absolute error is at most $2h^2+h$ for $K_m$, at most $2h^2+3h$ for $R_x$, and at most $2h$ otherwise. Thus the sum of the squared errors is at most
+\[
+     (2h^2+h)^2+(2h^2+3h)^2+(4h-1)4h^2\le46h^4.
+\]
+These zero means hold conditionally on the entire word and all preceding symbols. In particular the errors are orthogonal at distinct positions.
+
+For a fixed string $Y$ let $F_Y$ be the tensor product of the chosen linear forms. On nonzero evaluations write
+\[
+ N_\alpha=\sum_j w_{\alpha j} f_j,\qquad
+ G_\alpha=\sum_j w_{\alpha j}g_j,\qquad
+ v(F_Y(V))=\sum_\alpha c_\alpha N_\alpha .
+\]
+Only the positive $e_j$ enter these sums. The prediction $G_\alpha$ depends on the string alone. Using \eqref{ob:mistakes} and orthogonality gives
+\begin{equation}\label{ob:prediction}
+ \mathbb E(N_\alpha-G_\alpha)^2
+ \le\frac{46 L_\alpha^2 h^4}{2l-1}\sum_j\Pr(X_j\ne m_j)
+ \le 46 L_\alpha^2h^4\ln d\le 32 L_\alpha^2 h^4\log d .
+\end{equation}
+For the last inequality $\ln 2<16/23$, as follows by summing the exponential series through its fourth power at $16/23$.
+
+\smallskip
+\noindent\emph{Detecting one level.}
+For each string choose $n(Y)$ maximizing the conditional probability that $v(F_Y(V))=n(Y)$, with the conditioning above and the string fixed. Let $q$ be the average of these maximum probabilities. Choose $n(Y)=0$ on strings with zero conditional probability. We claim
+\begin{equation}\label{ob:detect}
+                              q\le 2/(3u).
+\end{equation}
+For this step use the full law $\mu$ and the original independent distribution of symbols. On the span of the directions take the additive subgroup
+\[
+                  v(F_Y(z))\ge n(Y).
+\]
+On this subgroup reduce $3^{-n(Y)}F_Y(z)$ in $\mathbb F_3[\mathrm i]$, apply the sum of the two coordinates divided by three as a phase, and take its sign at random, with equal probabilities. Average extensions to zero off the subgroup as in \eqref{ob:sub}. All resulting means are real.
+
+At a direction $V$ with nonzero evaluation of valuation $n(Y)$ the mean is $-1/2$. Indeed the normalized residues of the local forms at positive $e_j$ lie in $\{\pm1\}$, and all other factors reduce to the four axes. At larger valuation, including a zero evaluation, the character is one both at $V$ and at all $Vw$ since $w$ is integral at three. At smaller valuation its mean at $V$ is zero.
+
+Suppose $v(F_Y(V))=n(Y)-a$ with $a\ge0$. The rounded mean, also averaged over $w$, has modulus at most $5/(2\sqrt p)$. In fact, before averaging the sign, its value on a grid multiplier with $pw=j+\mathrm i k$ is
+\[
+        {\bf1}_{3^a\mid j,k}\ e((r j+s'k)/3^{a+1})
+\]
+for some integers $r,s'$ not both divisible by three. This follows since multiplication by the normalized evaluation divided by $p$ is invertible on Gaussian pairs modulo three. Expand the indicator into characters, obtaining the average of $3^{2a}$ distinct nontrivial frequencies modulo $Q=3^{a+1}$. By \eqref{ob:round} and the estimate after Lemma~\ref{ob:uniformrad}, the sum of squared moduli of the rounded means over all nonzero frequencies is at most
+\[
+               \sum_{j'=1}^{(Q-1)/2} 8j'\frac{Q}{2\pi p j'}
+                         <2Q^2/(\pi p).
+\]
+Cauchy--Schwarz gives the claimed bound.
+
+For a direction $V$ let $A(V)$ be the mean character at $V$ over all these choices, and $A(Vw)$ the analogous mean with $w$ fixed. Both are in $[1-3\rho/2,1]$, since a vanishing evaluation contributes one and every other conditional mean is at least $-1/2$. Hence
+\[
+ \mathbb E_w A(Vw)-A(V)
+ \ \ge\ \tfrac12\Pr_Y\big(v(F_Y(V))=n(Y)\big)
+              -5\rho/(2\sqrt p).
+\]
+Take the product of $M=\max(1,\lfloor2/(3\rho)\rfloor)$ independent characters constructed this way. If $M\ge2$ then $A(V),A(Vw)$ are nonnegative. By convexity, with equality for $M=1$,
+\[
+  \mathbb E_w A(Vw)^M-A(V)^M
+       \ge M A(V)^{M-1}\big(\mathbb E_w A(Vw)-A(V)\big).
+\]
+Here $M\rho\le1$ and $M\rho A(V)^{M-1}\ge8/33$. Indeed if $\rho>2/3$ this is immediate. Otherwise with $x=3\rho/2$ we have $1/(M+1)<x\le1/M$, giving
+\[
+    Mx(1-x)^{M-1}\ge (M/(M+1))^M>\exp(-1)>4/11 .
+\]
+The event in the probability term, restricted to $W$, has mass $\mu(W)\rho q$ by conditioning. Since a product of characters is a character, averaging now gives
+\[
+         \frac4{33}\frac78 q\le D_p(\mu)+\frac5{2\sqrt p}
+          \le\left(\frac1{16}+\frac5{2\sqrt{2^{17}}}\right)\frac1u
+          <\frac7{99u}.
+\]
+This proves \eqref{ob:detect}. Taking many characters has removed the factor $\rho$, which can be arbitrarily small.
+
+\smallskip
+\noindent\emph{From atoms to dimension.}
+Return to the word and symbols conditional on $V\in W$ and $\mathcal E$. The integer vector $(N_\alpha-G_\alpha)_\alpha$ has every atom of mass at most $q$. Indeed for any fixed value of this vector, once the string is given it determines the valuation, so we can apply the conditional maximum and then average. Add independent uniform random variables on $[-1/2,1/2]$ to its entries. The resulting density has supremum at most $q$ and second moments at most $U_\alpha=32 L_\alpha^2 h^4\log d+1/12$. Its entropy in natural units is at least $\ln(1/q)$. Comparing with the product of centred normal densities of variances $U_\alpha$, by the same relative entropy inequality used above, gives the upper bound $\tfrac12\sum_\alpha\ln(2\pi\exp(1)U_\alpha)$ upon integrating their negative logarithm. This proves \eqref{ob:manyscores}.
+
+For the first case of \eqref{ob:strong} use the single weight $w_{1j}=1$. A density bounded by $q$ has second moment at least $1/(12q^2)$ by the interval comparison of Proposition~\ref{ob:moment}. Hence
+\[
+             32 h^4\log d+1/12\ge 3u^2/16 .
+\]
+For the second case use $w_{1j}=1$, $w_{2j}=e_j-\min_i e_i$ and divide the second real coordinate after adding the uniform variable by $\Delta$. The new density is bounded by $\Delta q$. The disc comparison gives
+\[
+             2(32 h^4\log d+1/12)\ge\frac1{2\pi\Delta q}
+                                           \ge\frac{3u}{4\pi\Delta}.
+\]
+In each case take $W$ of overlap at least $7/8$ as before. Since $\log|\operatorname{supp}\lambda|\ge(7/8)^2d$ and $\log(64/49)+1/384<1$, the two claimed bounds follow.
+\end{proof}

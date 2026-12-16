@@ -1,0 +1,316 @@
+# Continuation of low grid frequencies, author-side arithmetic check
+
+This note checks the proposed use of the dispersion estimate for a five-colouring. It is a mathematical review of local drafts. It is neither external peer review nor a mechanically verified proof. Logs are binary. I use \(m=s+1024\), \(s=3e+80,\ e\ge0\), \(N=2^{60m}\), \(n=2^{39}\). Estimates about individual orbits also work for \(s=3e+64\).
+
+## One orbit
+
+Let \(\beta\) have modulus one and argument \(0<\theta\le4\cdot2^{-100m}\), with rational \(c=\beta+\beta^{-1}\). Assume its reduced denominator is divisible by all primes through \(N^6\). Let \(Q\) be a multiple of that denominator with \(\log Q\le2^{25}m2^{512m}\), and \(p\ge2^{2^{512m}}\). Write \(D=\beta-\beta^{-1}\) and \(U_\ell=(\beta^\ell-\beta^{-\ell})/D\).
+
+1. **Selection of the auxiliary rotation.** \(U_0=0,\ U_1=1,\ U_{\ell+1}=cU_\ell-U_{\ell-1}\). For \(1\le\ell\le2N\), \(U_\ell\ne0\) by the angle range, \(|U_\ell|\le\ell\), and \(Q^{\ell-1}U_\ell\) is integral. A bad prime \(q\) is one at which \(c\) is integral and some such \(U_\ell\) vanishes modulo \(q\). It exceeds \(N^6\). If \(D^2=c^2-4\) vanished, \(U_\ell\equiv\ell(\pm1)^{\ell-1}\), a contradiction. For \(\alpha=(1+bD)/(1-bD)\) use
+\[
+ \alpha^r=\frac{(1+bD)^{2r}}{(1-b^2D^2)^r}.
+\]
+Exclude the two possible denominator roots and the roots of
+\[
+   \sum_{j=0}^{r-1}\binom{2r}{2j+1}(D^2)^j b^{2j+1}
+                   \quad(1\le r\le2N).
+\]
+The linear coefficient \(2r\) is nonzero modulo \(q\). At most \(4N^2+2<q\) residues are excluded. CRT gives a positive \(b\) at most the product of the bad primes, or 1 for an empty list. Thus
+\[
+    \log b\le 2N^2\log Q+2N(1+60m).
+\]
+The coefficient of \(\beta\) in \(\alpha^r\) is twice the displayed polynomial divided by the denominator. It is a unit at every bad prime, also for negative \(r\) of absolute value at most \(2N\) by conjugation.
+
+2. **Integer relations.** Put \(E=QD,\ A_0=E^2\in[-4Q^2,-1]\cap\mathbb Z\) and
+\[
+     L=(2Q)^{2N}(Q^2-b^2 A_0)^N .
+\]
+For \(z_{v,h}=\beta^v\alpha^h,\ 0\le v<2N,\ 0\le h<N\), one has \(Lz_{v,h}\in\mathbb Z+\mathbb ZE\), since \(\beta=(Qc+E)/(2Q)\) and \(\alpha=(Q+bE)^2/(Q^2-b^2 A_0)\). Each integer coefficient has modulus at most \(L\), by \(|E|\ge1\) and \(|z|=1\). The estimate
+\[
+    \log L\le 2N(1+\log Q)+N(3+2\log Q+2\log b)<2^{700m}
+\]
+suffices. The three signed minors of the two coordinate rows for any three sites give an integer relation with coefficients of modulus at most \(2L^2\), with fewer than \(2^{800m}\) bits. In particular this includes a relation with nonzero coefficient at a specified third site whenever the first two span the plane. Different positions in one horizontal row do span, since \(0<2N\theta<\pi\).
+
+3. **Alignment.** Take \(2^{1200m}\) rational rotations \(B_j=\pi_j/\bar\pi_j\), with \(\pi_j\in\mathbb Z[\mathrm i]\) of distinct odd prime norms \(q_j\), \(\log q_j\le2^{21}m\). For a fixed additive character and fixed scalar \(Z\), write
+\[
+       \chi(ZzB_j x/p)=\exp(2\pi\mathrm i\,\xi_j(z)\cdot x/p),
+                        \qquad x\in\mathbb Z[\mathrm i].
+\]
+Use the centred representatives. Only the values on these subgroups enter. The scalar \(Z\) need not be rational, algebraic or invertible in a local ring. If it vanishes the conclusion is immediate. Put \(H=2^{16s}+1\). When the same site is low (\(|\xi|\le H\)) at both \(j,j'\), the pulled-back vectors \(B_j\xi_j(z)\) and \(B_{j'}\xi_{j'}(z)\) coincide. Indeed test on the common grid \(q_jq_{j'}\mathbb Z[\mathrm i]\) in the argument before multiplication by \(Zz/p\). The difference lies in \(p(q_jq_{j'})^{-1}\mathbb Z^2\) and has norm at most \(2H<p/(q_jq_{j'})\). The correct factor on the frequency vector is \(B_j\), since the real linear form on \(y=B_j x\) is \(\xi_j(z)\cdot B_j^{-1}y\).
+
+4. **Common low triples.** Exclude tags at which some ordered triple of low sites is low together at fewer than \(2^{810m}\) tags. Their fraction is at most
+\[
+       (2N^2)^3 2^{810m-1200m}=2^{3-30m}.
+\]
+This argument is for each fixed \(\chi,Z\), with no need to make the exceptional sets uniform in them. At a remaining tag take the minor relation \(\sum a_i z_i=0\) of three low sites. In the common set of tags the vector
+\[
+                 w=p^{-1}\sum a_i B_j\xi_j(z_i)
+\]
+is independent of the tag by step 3. At each tag it belongs to \(B_j\mathbb Z[\mathrm i]\), by evaluating the character on the relation with \(x=1,\mathrm i\). Two tags imply \(w\in\mathbb Z[\mathrm i]\) because the rational coordinate denominators divide both of two coprime primes. Now \(\pi_j\mid w\) follows from \(\pi_j\mid\bar\pi_j w\) and the coprimality of the two Gaussian primes over an odd split prime. Thus a nonzero \(w\) would have positive integral squared norm divisible by every one of at least \(2^{810m}\) distinct primes. But \(\log |w|^2\le 2(2^{800m}+16s+3)<2^{810m}\). Hence the relation lifts exactly over the reals at the chosen tag. Once two independent low sites exist, all its low sites lie on one real-linear vector-valued map in \(z\), by applying this argument with the same two sites first. The other cases need no interpolation. For completeness, collinear unit sites agree up to sign and their low representatives respect signs. None of this requires \(q_j\) coprime to \(p,Q,Z\) or any denominators of \(\alpha\).
+
+5. **Integral generation.** Let \((v,h)\) be low with other low sites at \((a,h),(d,h)\) on either side, both at distances at least \(G=2^{40m}\), and at \((v,h')\) with \(h'\ne h\). For \(|k|\le n\) put \(x=v+k\) in the interval \((a,d)\). The horizontal formula is
+\[
+ z_{x,h}=(U_{d-x}z_{a,h}+U_{x-a}z_{d,h})/U_{d-a}.
+\]
+At every prime dividing the reduced denominator of \(c\), \(\operatorname{ord}_q U_\ell=(\ell-1)\operatorname{ord}_q c\) for positive \(\ell\), by monicity. Both coefficients are integral there. At any other prime outside the bad list the denominator is a unit. Consequently the reduced common denominator of these two coefficients is supported on the bad list. At every bad prime, \(\beta^k\in\mathbb Z_{(q)}+\mathbb Z_{(q)}\beta\), also for \(k<0\) since \(\beta^{-1}=c-\beta\). By step 1 the single pair \(1,\alpha^{h'-h}\) is a basis of that module for all bad primes. Thus the rational expansion of \(\beta^k\) in this pair has denominator prime to the entire bad list. Multiplication by \(z_{v,h}\) gives a second expression, using the vertical pair. Clear each common denominator separately, then use one Bézout identity on these coprime denominators. This proves integral generation using the four low sites, with no bound on the final Bézout coefficients required. If there are no bad primes, the horizontal formula suffices.
+
+6. **Unwrapping at the target.** The map from step 4 evaluated at \(z_{x,h}\) now agrees with the actual frequency modulo \(p\) by step 5. Its value on that row is the sine interpolation of the two outer low values, so its change from \(v\) is at most
+\[
+     2H|k|\theta/\sin((d-a)\theta)
+       \le 4H |k|/(d-a)\le 2Hn/G<2^{-6m}.
+\]
+The predicted value therefore belongs to the centred box, giving equality with the actual lift. Without integral generation, a rational identity would be insufficient for a character.
+
+7. **Probability and product.** At a fixed tag, the number of low sites lacking one of the two outer low sites is at most \(2NG\), by taking the first and last \(G\) integer positions measured from the outermost lows in each row. At most \(2N\) lack a second vertical site. Either \(v\) or \(v+k\) can be the low endpoint of the test when \(v,h\) are uniform in \([0,N)\), with \(0\le k\le n\). Each placement is injective into the wider rectangle. Thus the failure probability for the two-end test is at most \(2^{3-30m}+4(G+1)/N<2^{-10m}\). Negative shifts in step 5 supply the reverse direction without assuming that the sampling box is a group.
+
+For the product take a **single** common random tag and independent pairs \((v_i,h_i)\). For fixed \(f\), move from the reference product to its multiple by \(V_f\) along the coordinates in order. In the \(i\)-th step condition on all other exponents and keep the tag random. The scalar \(Z\) is now fixed. The same marginal estimate holds on each step even though its tag is reused. Starting at either low endpoint, the total possible drift on successful steps is \(J2^{-6m}<2^{-4s}<1\) for \(J\le2^{300}m^4\). The extra one in \(H\) permits this induction. The failure bound \(J2^{-10m}<2^{-e-24}\) contradicts dispersion after averaging in \(f\) and in the spectral measure **provided that the five label indicators are fixed on a common box and the spectral measure is independent of the random reference**. The low-frequency argument itself uses no continuity of the character.
+
+## The sampler with a large common denominator
+
+These checks concern the revised parameters of the plan at 04:21 UTC, namely \(B=2^{40}, b_0=2^{14}m,\ \Lambda=B^3b_0=2^{134}m,\ w=32B^2b_0=2^{99}m,\ R=2^{512m},\ J=2^{208}m,\ \omega=2^{-40}\). Here \(b_0\) is a moment parameter distinct from the CRT integer above. The following are sufficient details to avoid three potential issues with the initial plan.
+
+* Use \((N^8)!\) in \(L\). A single \((N^6)!\) would give only one power for primes \(N^6/2<q\le N^6\), insufficient for a union over \(J\) samples. With the revision, \(v_q(L)\ge N^2\) for every \(q\le N^6\). At odd \(q\), losing the entire denominator of \(2t(x)\) at \(q\) requires \(x\equiv0\bmod q^{v_q(L)}\), a fraction at most \(2^{-N^2}\). At 2, the numerator \(Q-2L+x\) can be divisible by \(2^{v_2(L)}\), or more, but loss of the whole denominator of \(2t(x)\) **still requires** this same congruence on \(x\), because \(v_2(Q)=v_2(L)+200m\). One must not simply infer from the factor \(A\) that all choices of \(x\) work at 2. The total failure probability is at most \(JN^6 2^{-N^2}\). The factorial costs at most \(480m2^{480m}\) bits.
+* For fixed \(B=2^{40}\), the inverse step gives local mean at least \(\gamma/2=2^{-85}\), smaller than \(B^{-2}\). Use the least \(c'\) with \(q^{c'}\ge B^4\) in the derivative interpolation. This yields at least \(B\) distinct residues. The bound \(c'\le1+4\log B\) still leaves the final exponent below \(16Bb_0\).
+* Take a product of the correction denominators for all primes in a subpool, or an lcm of the denominators of entire directions. An lcm of individual factor denominators could fail at a repeated prime. The base direction denominator and each correction denominator are strictly less than the smallest split prime in the pool. These facts matter only in the line test. The separate alignment proof above requires no exclusion of primes from the sampling denominators.
+
+For the power-sum count in reflection Lemma 4 (lines 197–233), apply the induction to order \(w\) allowing \(b_0\) to grow while \(B\) stays fixed. The initial trivial case can use \(X<(Bb_0)^{16B}\) for the length, since \(\log(Bb_0)\le b_0\) and \(D_B=B(B+1)/2\le B^2\). The discarded equal-entry case costs \(2w\log B<16\Lambda\). Above this threshold \(q\le8X^{1/B}\) gives \((1+q/X)^{2w}\le2\), so the lift and recursion apply. At length \(L\),
+\[
+  D_B(1-1/B)^{32Bb_0}\log L
+   \le 2^{80-32b_0+25} mR<1.
+\]
+Consequently the normalized \(2w\)-th moment on all power coefficients costs at most \(2^{145\Lambda}L^{-D_B}\). In reflection Lemma 5 the rough inverse proof uses a disjoint-box count with log at most
+\[
+   145\Lambda+2w(1+84)+B(7+\log B+84)<256\Lambda .
+\]
+The shifts, interpolation and reduced-denominator estimate therefore hold for \(\gamma=2^{-84}\). The term \(D\log A\le200mB\) is negligible compared to \(\Lambda\). In the block integral the derivative bounds for \(P\) hold since \(2n\theta<\pi/8\). The integration by parts estimate gives \(|\lambda|\le4A/\gamma\). Above \(B^8\) the prime estimate in radicals §4.4, lines 584–629, is applicable since \(2\le D\le B<q\), with modulus at most \(B/B^4=2^{-120}\). For higher powers the derivative reduction modulo \(q\) costs at most \((D-1)/q\). For \(q\le B^8\) use the interpolation correction above. No \(b_0^8\le B\) bound is needed.
+
+In the two-coordinate inverse step of ams-mixed, lines 182–204, freeze every additional signed correction product \(T\). The \(M=2^{86}\) original entries of the base list still give \(M\gamma=4\). The same three-point determinant bound yields residual norm at most \(12A\,2^{40m}/\gamma<2^{300m}\). For any probe \(z\in Q^{2-D}p^{-1}\mathbb Z[\mathrm i]\), use \(Q^D\overline{ST}z\in D_C W_0\mathbb Z[\mathrm i]\). This follows from \(p_0\) divisible by the denominator product of \(S,T\), and \(Q\) divisible by \(p_0^2 D_C W_0\), for either \(p=Qp_0\) or \(p=p_0\). Thus failure of the common probe test yields small true mean on every subpool, by averaging the conditional estimates. The gridding of the real lift is after composing with \(S\), so no enumeration of arcs is needed.
+
+### Counting large values
+
+For \(D=\deg P\), \(I_P=Q^DP(t(x))\) and a scalar frequency grid of denominator \(g>8wQ^D\), orthogonality identifies the scalar moment with the collision count for \(\sum I_P(x_i)\). The nonzero differences have magnitude \(<g\). For each power \(j=1,\dots,B\) other than \(D\) fix the difference between the two power sums. The equality determines the remaining difference, since the leading coefficient \(2^D\) is nonzero as an integer. For fixed differences the count is at most the zero-difference count by Cauchy–Schwarz on the vectors of power sums. There are at most \((3w)^B L^{D_B-D}\) choices. Hence the number of grid values of modulus at least \(\zeta\) is at most
+\[
+               g\,2^{146\Lambda} L^{-D}\zeta^{-2w}.
+\]
+In the argument about angular rows one uses \(g=G D_{\mathrm{pool}}\) where \(G\) is the grid denominator for each component of the real lift. For \(G=2^{160}m^4Q^D\), the lower condition on \(g\) holds. Rounding the lift to this mesh changes each summand by at most \(16\pi Q^D/G<\omega/32\). Its integer part is retained modulo \(D_{\mathrm{pool}}\).
+
+Take \(2t\) independent directions from a subpool of \(2^{20}t\) primes with \(512\) selected without replacement in each row, for \(256\le t\le R/2^{20}\). There are \(1024t\) slots. In sequential exposure the conditional probability of a repeat at a slot is at most \(1024t/(2^{20}t-511)\le 2^{-9}\). If fewer than \(512t\) slots are unique then at least \(256t\) are repeats. This has probability at most \(2^{1024t}2^{-9\cdot256t}=2^{-1280t}\) by a union bound. At a prime in a unique slot, multiplication by that prime leaves a nonzero vector on one of the two distinct isotropic lines modulo the prime. The choice of sign selects the line, since \((a\pm\mathrm i c)^2\) with \(a^2+c^2=q\) give independent nonzero vectors modulo \(q\). All other factors, including the correction depending on the sign itself, act invertibly and preserve the two lines individually, by Gaussian multiplication. A fixed primitive integer form can vanish on at most one of the two lines. Thus the necessary sign constraints for lying in any fixed rational line through zero have joint probability at most \(2^{-512t}\) on the complementary event. This proves the line bound \(<2^{-250t}\) for the alternating sum of the \(2t\) rows.
+
+A hit means \(F(x)>\omega/4\). If its probability is at least \(2^{-t}\), then \(\mathbb E F^{2t}\ge2^{-85t}\). Expanding and bounding the scalar sums in modulus shows that a proportion at least \(2^{-86t}\) of alternating rows have scalar sum modulus at least \(2^{-86t}\). The preceding line estimate gives two independent rows \(\Delta_i\). With \(H\) the two-by-two integer matrix having rows \(D_{\mathrm{pool}}\Delta_i\), each entry is bounded by \(2tD_{\mathrm{pool}}\). The two scalar phases mod one determine
+\[
+              H\Theta\pmod 1
+\]
+by multiplication by \(D_{\mathrm{pool}}\). Each such system determines at most \(|\det H|\le8t^2 D_{\mathrm{pool}}^2\) pairs \(\Theta\bmod1\), by the index formula for a full-rank integer matrix. This is where fractional parts alone are sufficient. To test an actual subpool one still sums over at most \(D_{\mathrm{pool}}^2\) integer lifts.
+
+For the resulting set \(A_t\) of fractional parts the following generous log allowances suffice:
+\[
+ \begin{array}{lr}
+ \text{choice of subpool}&2^{29}mt\\
+ \text{choice of both alternating rows}&2^{22}mt\\
+ \log D_{\mathrm{pool}}&2^{90}m+2^{40}mt\\
+ \text{each scalar count}&160+4\log m+200Dm+\log D_{\mathrm{pool}}
+                      +146\Lambda+172wt .
+ \end{array}
+\]
+For the last line insert \(g=GD_{\mathrm{pool}},\ \zeta=2^{-86t}\) and use \(Q/L=A\). In particular \(\log |A_t|\le2^{150}mt\) whenever nonempty, still with room for the possible lifts and subpool. On the full grid the log count is at most \(2^{70}mR\).
+
+For any fixed full-grid test the function on the full pool is bounded above pointwise by the mean of its functions on uniformly chosen subpools of any one size. Indeed every \(512\)-subset occurs equally often, and the triangle inequality applies before taking absolute values. Thus a large empirical mean on the full pool entails a large empirical mean on some subpool at every size. The sets \(A_t\) need not be nested. Use the smallest dyadic \(t\) with membership, if there is one.
+
+* On \(A_{256}\), test the subpool means over the full progression below \(2\omega/5\), with failure at empirical mean above \(7\omega/8\). This uses at most \(2^{2^{159}m}\) tests with the stated slack. The convex exponential bound for \(0\le F\le1\) gives probability per test at most \(2^{-J\omega/8}\).
+* For smallest membership at \(2t\), test subpools at \(t\), over all lifts there. A hit has probability below \(2^{-t}\), and failure requires more than \(\omega/2\) of the draws to hit. Use \(1+2^{-t/2}\le 2^{t\omega/8}\) to obtain the tail \(2^{-Jt\omega/8}\) by the exponential moment of \(2^{(t/2)1_{\mathrm{hit}}}\). The count has log at most \(2^{152}mt\).
+* For no membership use the same tail for \(t=R/2^{20}\) on the full grid. The exponent \(Jt\omega/8=2^{145}mR\) dominates the full log count.
+
+The first tail exponent is \(2^{165}m\); all union bounds leave ample room after including \(n^2\) polynomials, at most \(512m\) scales and the rejection for small denominator primes. These are comparisons on finite rational grids using roots of unity. The first bullet uses the mean over all \(x\) for each **selected subpool test** at size \(2^{20}\cdot256\). Summing there over all complete lifts modulo \(D_{\mathrm{all}}\) would lose the bound. The actual phase is a rounded lift of a failed probe, so its test at every subpool has true mean \(<\omega/\sqrt8+\omega/32<2\omega/5\).
+
+## Actual Section 3–6 source pass
+
+I checked work/double-first.tex, SHA-256 44BB44BC96FFBB464F954FEC88BD0C72D8E2109323A0AC4C7507520DC3999152, on 2026-12-14 UTC. It incorporates the three corrections above. No unresolved defect was found in the following scope.
+
+* Lines 129–219. \(D\ge2\) handles the case of a linear \(D-1\) shift coefficient. The constant term is immaterial in the moment argument. The bound \(\sigma=\gamma L^{-1/500}/8\) gives \(\log(1/\sigma)=87+\log L/500\), so \(D\log A\le200mB\) and the stated lower bound on \(\log L\) give both strict \(L^{1/32}\) inequalities. Since \(P'\) is increasing with nonzero lower bound on the entire real interval, partial blocks and the integral replacement cost less than \(\gamma/2\). The corrected interpolation and complete prime tests have slack.
+* Lines 221–291. The three-column determinant inversion is valid even with the entry \(U_0=1\) among the three directions. The determinant is a nonzero integer and each entry has modulus at most \(2^{12m+1}\), permitting the \(2^{40m}\) bound after multiplication by the denominator. For the split-prime count the binary intervals cost at most four apiece, so their leading contribution is \(96Y\log X\). The plan uses positive and negative choices of one of the Gaussian roots. The relevant ring at line 276 is the split algebra \(\mathbb F_q[X]/(X^2+1)\). The paper's alternative collision count, exposing all other positions before specified bad positions, also works. With at least \(hj/4\) repetitions the union bound is \(2^{hj}256^{-hj/4}=2^{-hj}\). The signed corrections act by invertible multipliers. The denominator in line 261 is a product as needed. The angular error \(2M_0/N_0+512(\pi/2)2^{-8m}<2^{-5m}\) is adequate.
+* Lines 293–331. The argument first chooses a full real lift on the largest denominator. Jensen gives the conditional second moment on the base list with that lift precomposed by a product \(V\). The minus sign in the three-difference reconstruction is absorbed into the linear forms. The probe at \(z\) is legitimate because \(Q^D\bar S\bar Vz\in D_CW_0\mathbb Z[\mathrm i]\) and the denominator of \(V\) divides \(D_{\mathcal P}\). One common pair of real grid coordinates therefore suffices for every subpool and hit event.
+* Lines 333–383. The paper uses the looser but valid squared determinant bound via the adjugate. The entry and row-count estimates and all three logarithmic allowances \(2^{159}m,\ 2^{152}mt,\ 2^{70}mR\) check. The \(D_{\mathcal D}^2\) factor at line 380 counts all integer lifts on that particular subset. There is no hidden factor \(D_{\mathcal P}^2\) at a small scale. Outside the last exceptional set the cost of the latter factor is paid by the last tail. Conditioning is only on deterministic tests whose true probabilities are counted on the full progression. Rejection of samples for inadequate prime powers is a separate union bound, applied after the probability calculation. The single power of two lost at line 382 is safe.
+* Lines 385–444. The character need only be fixed on finitely generated displacement and vertex groups before extending the real lifts. Closure under reflection increases the bound by at most \(2F_0\) per step and preserves the odd count in each strict interior. In the two Gram arguments the characters are evaluated at the same \(U\). Thus no symmetry of \(\mathcal U\) is required. For fixed \(l\), a midpoint \(s\) identifies its one endpoint pair, so a retained triple \((c,l,r)\) is counted at most once. Bounds on the sum of probe orders are \(l-1+r-1=D-2\). The probe failure is independent of the chosen coordinate after enlarging to the single set over all cosines. The target margin is exactly
+\[
+      \frac{n^3\delta^4}{2048}-\frac{n^2}2=\omega n^3 .
+\]
+Averaging over the coordinate gives the strict contradiction. The alias frequencies in radians are \(2\pi(\xi+pk)\). The quoted bound with \(|\xi+pk|\) instead of \(2\pi|\xi+pk|\) is weaker and valid. The signed mean and the norm statement follow after the ordinary rotation of the entire vertex set for a fixed common factor.
+
+The statement in the introduction at 69 is consistent with the rectangular input and integer exponents. In particular \(2^{209}\cdot778179\) has 69 decimal digits. The shorthand “\(G'>8wQ^D\)” in the scalar count takes \(G'\) to be an integer, as implicit in the finite group notation.
+
+## Further consequences checked from the proposed construction
+
+Write \(J=2^{208}m\). In the common coefficient box, use \(D_*\) divisible by \(pQ^{2NJ}\), by all auxiliary denominators to their \(N\)-th powers and by the tag denominators with the requisite multiplicities. Taking the product of these factors suffices. Here \(Qt_i\) is integral from the construction, so \(\beta_i=(Qt_i+\mathrm i\sqrt{Q^2-(Qt_i)^2})/Q\). Its denominator is \(Q\) without the extra two used in the relation count. For the auxiliary rotations the denominator \(Q^2+4b_i^2(Q^2-(Qt_i)^2)\) suffices. The logarithm of the common denominator is below \(2^{1300m}\), since the \(J\) orbit factors together use fewer than \(J2^{700m}\) bits and the tags use at most \(2^{1200m}2^{21}m\) bits. The common field has at most \(2^J\) squarefree basis elements, each of square root at most \(Q^J\). Distinct sign characters of the underlying prime roots separate the basis terms, without an assumption that the sampled radicands are independent. Every embedding of an orientation is a unit vector, so every coefficient of an unscaled orientation has modulus at most one by sign averaging. This controls both oriented grids and the thickened support of a tile after multiplying by \(D_*\).
+
+For the box with coefficient radius \(R_*=2^{2^{1400m}}D_*\), its order is at most \((2R_*+1)^{2\cdot2^J}<E_2(2J)\). A coordinate \(y/D_*\) is defined by the conjugate product, with height at most \((D_*+2^J R_* Q^J)^{2^J}\). For two distinct conjugates of \(y\), the algebraic norm of the nonzero difference gives separation at least \((2^{J+1}R_*Q^J)^{1-2^J}\), using integrality. Divide this separation by \(D_*\) and take a dyadic mesh smaller by a factor eight to isolate. Even allowing one extra mesh step at a dyadic root, the absolute numerators and denominators are \(<E_2(2J)\). These conclusions concern the selected box, not the much larger set of all algebraic points with those description bounds.
+
+For an application to all \(k\le8\), the replacement \(1/16\) for \(1/10\) in the soft weights gives Lipschitz constants \(6,36\), with \(d_i\le2q_i\), \(a_i\le2\). One must keep the reference pairing on full cosets as in work/dispersion-check.md. For \(M\ge\epsilon/68\) and expected squared norms \(\le17M\), the relative pairing error from exceptional character mass \(\rho\le2^{-30}\epsilon\) is at most
+\[
+ \frac{64\eta}{rM}
+ +(2+48\sqrt8)\sqrt{17}\frac{2\sqrt{\rho}+2^{-2s}}{\sqrt M}
+ \ <\ 68\cdot2^{-26}+146\cdot34(2^{-14}+2^{-160})<1/3.
+\]
+The reference lower error \(4C_r+64\eta/r\) costs at most \(68(2^{-13}+2^{-26})M\). Thus \(Z'>M/2\) is safe, the operator replacement costs \((9/1024)17M\), and the unweighted raw agreement in the selected orientation exceeds \((1/2-153/1024)M/4>\epsilon/1024\). The estimate averages over a common spectral measure for the original label indicators. Markov's inequality on common rotations then leaves a raw internal mass \(>\epsilon/4096\) for every \(k\)-labelling, at the conservative constants. I checked these arithmetic interfaces independently. The full analytic verification of the coset repair is in the separate dispersion note.
+
+A simple graph can be selected as well if desired. Use the **raw** edge weights \(w_e\) before conditioning on the endpoints being internal. Their sum is at most one and the incidence sum at each vertex is at most \(2/|W|\). A fixed physical edge and fixed choices other than the single outer tag permit at most one tag per orientation, so \(w_e\le2/(2^{1200m}|W|)\). With \(K=2^{18}/\epsilon\) retain edges independently with probabilities \(K|W|w_e\). For each labelling the mean number of monochromatic edges exceeds \(64|W|\). The lower tail at \(32|W|\) is bounded by \(\exp(-8|W|)\), by the multiplicative Chernoff estimate or by testing \(2^{-X}\) and using \(\log_e2<3/4\). Use a union over at most \(8^{|W|}\) labellings, taking just the largest admissible \(k\). For each degree \(X_v\) the mean is \(\le2K\) and
+\[
+          \mathbb E X_v 1_{\{X_v>8K\}}\le2K\exp(2K)2^{-8K}.
+\]
+Indeed condition on each incident edge separately, test \(2^X\) on the count of the remaining incident edges, and sum. By Markov the probability of losing more than \(|W|\) edges by deleting those incident to overfull vertices is \(<1/4\). Some realization therefore retains at least \(31|W|\) monochromatic edges for each labelling, with maximum degree \(8K\), at most \(4K|W|\) edges, and monochromatic fraction \(>2^{-16}\epsilon\). This extra argument does not claim preservation of the fraction upon taking an induced chromatic-critical subgraph.
+
+## Source and test record
+
+The first plan read had digest 3DD4CA767BA71D4FCBAD6932939C9487FE64C0211CD4F209138E6F63285FA715. I used the updates of the same file at SHA-256 27B86C80CBB93EC2218F014C8CC548322FD005DB0F791D45A3EAE42D2A392F13 for the smaller (J) and changes to the margins. The following are SHA-256 identifiers of the other sources checked in this pass.
+
+~~~text
+F042FB95848F8DC0C88AA62C543CC6CCF0310F038FF4046F1DF3AF9C6F78A506  tmp/pdfs/ams-mixed.tex
+1E89FA545656C4B92F5EE79B04593777519696E39FAE9A2FAF7F107CB0BC24F5  releases/v1.11.0/reflection.tex
+D0D4EC195577F942403EDD09A8A9C6152F4707C666031F7F35367385D9EF345A  releases/v1.1.0/radicals.tex
+1072506DF2A883ACFF0B478A178E521AC42299763C8B871C6DC3EBFE18FF050A  releases/v1.15.0/arcs.tex
+B0913EC59F16E0B99FD3DD38C6FE17152CD9150DFE1F66C3C88DD5FF7F3C5C07  releases/v1.16.0/bands.tex
+44BB44BC96FFBB464F954FEC88BD0C72D8E2109323A0AC4C7507520DC3999152  work/double-first.tex
+~~~
+
+Scope includes the setup and inverse, cancellation and dispersion in the mixed draft, reflection Lemmas 4–5 and §4.2, the prime estimate in radicals §4.4, the stated kernel bounds in arcs Lemmas 3 and 7, and the statement and application of bands Theorem 1. I did not rederive the entire rectangular five-colour proof.
+
+The following stand-alone Python code was run in memory against integer and rational arithmetic. It tests five scale choices, three rejected changes to the margins and an independent small example of the quadratic congruences. The latter takes c=1319/660 and N=3 with all prime divisors of the bad-list product greater than 38, the actual excluded-residue count. It does not require the stronger sufficient hypothesis that the denominator contain every prime through 729. For a horizontal row with positions 0, 2, 4 the D-coefficients vanish modulo every prime dividing 1319, while the target at 1 has nonzero coefficient. Thus the row alone can fail to generate a target. Of 540 Bézout interpolations for the full example, 300 require a nonintegral coefficient in the extreme pair representation. The scalar controls indicate where the chosen inequalities fail, without asserting that an alternative proof could not work under a changed parameter.
+
+~~~python
+# Integer and rational diagnostics. Positive and rejected controls
+# test the displayed inequalities, not the analytic assertions.
+from fractions import Fraction as F
+def check(z,msg):
+    if not z: raise ValueError(msg)
+
+def margins(e, rank=208, interpolation=4, drift=40):
+    m=3*e+1104
+    s=m-1024
+    J=(1<<rank)*m
+    n=1<<39
+    B=1<<40
+    b=(1<<14)*m
+    Lam=B**3*b
+    w=32*B*B*b
+    # Congruence induction and scalar inverse
+    check(w==(1<<99)*m and Lam==(1<<134)*m,"powers")
+    check((B*b).bit_length()<=b and 2*w*40<16*Lam,"Linnik")
+    check(80-32*b+25+m.bit_length()+512*m<0,"small exponent")
+    check(145*Lam+2*w*85+B*131<256*Lam,"packing")
+    check(interpolation*40-85>=40 and 3*40>85,"local density")
+    check(B+2*((B-1)*(interpolation*40+1)+b)+1<=16*B*b,"local valuation")
+    check(16*F(22,7)<64 and 64*(1<<46)<(1<<160)*m**4,
+          "rounding")
+    # Line constraint and moment count, each log divided by m t
+    check(256*1024<2**20-512 and
+          (2**256+1)**2<2**(1024-250),"collision")
+    check(160+4*m.bit_length()+200*B*m<=2**50*m,"grid ratio")
+    check(2**50+2**91+146*2**134+172*2**99<2**144,"scalar")
+    rows=2*(2**144)+8*(2**91+514)+12+2**29
+    check(rows<2**150,"fractional lift count")
+    check(2**29+2**92<2**94 and
+          256*(2**150+2**94)<2**159 and
+          2**151+2**94<2**152,"subset lifts")
+    check(2*(2**66+2**21)<2**70,"full grid")
+    check(rank-40-3>=165 and 165-20>70,"union")
+    # Signed Gram and the real recurrence
+    check(F(n*n,8*2**14)-F(n,2)>=F(n*n,16*2**14),
+          "first Gram")
+    check(F(n**3,2048*2**28)-F(n*n,2)==F(n**3,2**40),
+          "second Gram")
+    check(25+m.bit_length()+512*m+180*m+6<700*m,"minors")
+    check(2+800*m<810*m and 810*m+360*m+3-1200*m< -20*m,
+          "shared low triples")
+    check(2+16*s+39-drift*m< -6*m,"drift")
+    check(J.bit_length()-6*m< -4*s and
+          J.bit_length()-10*m< -e-30,"product")
+    check(2*J==((1<<209)*m),"height")
+
+for e in (0,1,259025,2**20,2**224):
+    margins(e)
+for variant,err in ((dict(rank=201),"union"),
+                    (dict(interpolation=3),"local density"),
+                    (dict(drift=20),"drift")):
+    try: margins(259025,**variant)
+    except ValueError as exc: check(str(exc)==err,"wrong control")
+    else: raise ValueError("negative control accepted")
+check((1<<209)*778179<10**69,"application")
+print("scalar instances 5, negative controls 3, 2J =", (1<<209)*778179)
+
+from math import gcd, lcm, prod
+from fractions import Fraction as F
+from itertools import combinations, permutations
+
+c=F(1319,660)
+disc=c*c-4
+def mul(v,w):
+    return (v[0]*w[0]+disc*v[1]*w[1],v[1]*w[0]+v[0]*w[1])
+one=(F(1),F(0))
+def powers(v,n):
+    out=[one]
+    for _ in range(n):
+        out.append(mul(out[-1],v))
+    return out
+B=powers((c/2,F(1,2)),6)
+u=[F(0),F(1)]
+for j in range(2,7):
+    u.append(c*u[-1]-u[-2])
+P=prod(z.numerator for z in u[1:])
+if not all(gcd(P,i)==1 for i in range(2,39)): raise ValueError("small prime")
+good=[]
+for b in range(4):
+    val=1-b*b*disc
+    A=powers(((1+b*b*disc)/val,2*b/val),6)
+    good.append(gcd(P,val.numerator*prod(z[1].numerator for z in A[1:]))==1)
+if good != [False,False,False,True]: raise ValueError("root exclusion")
+w={(v,h):mul(B[v],A[h]) for v in range(6) for h in range(3)}
+def det(z,y): return z[0]*y[1]-z[1]*y[0]
+def expr(z,y,w):
+    d=det(z,y)
+    a=det(w,y)/d
+    b=det(z,w)/d
+    return a,b,lcm(a.denominator,b.denominator)
+def add(x,y): return x[0]+y[0],x[1]+y[1]
+def mult(x,k): return x[0]*k,x[1]*k
+cnt=alt=0
+for l,v,r in combinations(range(6),3):
+    for h,g in permutations(range(3),2):
+        for x in range(l,r+1):
+            a,b,d=expr(w[l,h],w[r,h],w[x,h])
+            if (a,b)!=(u[r-x]/u[r-l],u[x-l]/u[r-l]): raise ValueError("row")
+            e,f,t=expr(w[v,h],w[v,g],w[x,h])
+            if P%d or gcd(t,P)!=1: raise ValueError("denominators")
+            i=pow(d,-1,t)
+            j=(1-i*d)//t
+            terms=(a*d*i,b*d*i,e*t*j,f*t*j)
+            z=(0,0)
+            for k,y in zip(terms, (w[l,h],w[r,h],w[v,h],w[v,g])):
+                if k.denominator!=1: raise ValueError("integral span")
+                z=add(z,mult(y,k))
+            if z!=w[x,h]: raise ValueError("interpolation")
+            cnt+=1
+            if d>1: alt+=1
+# Without a vertical site, all three even row sites have
+# D-coefficient vanishing modulo any prime dividing 1319.
+if not all(B[j][1].numerator%1319==0 for j in (0,2,4)): raise ValueError("bad row")
+if gcd(B[1][1].numerator,1319)!=1: raise ValueError("bad target")
+print("gcd checks",good,"integer interpolations",cnt,"with d>1",alt)
+~~~
+
+Expected output
+
+~~~text
+scalar instances 5, negative controls 3, 2J = 640248545455829398339055881756648229308480206591436772240378610843648
+gcd checks [False, False, False, True] integer interpolations 540 with d>1 300
+~~~
+
+## Assembled arithmetic source and activity
+
+I checked work/double-arithmetic.tex, SHA-256 E94E0CEFD214B74B069DB4F079AC386F245965BA7CA5AEB59A9AC7BE50421B70, lines 129–249 against the proof above. Its use of \(v,v_+\) for the final real interpolation in place of the two outer positions is valid. Since \(d\theta<1\), the two contributions to the change are bounded by \(nH_1/d\) and \(4nH_1/d\). The shared tag argument and the forward and reverse conditional counts in the text are valid for each fixed character. I found no blocking issue. At line 198 one may end immediately if the exceptional list is empty. In this application \(U_2=c>1\) has numerator exceeding one so the list is nonempty. At line 184 one can record the stronger \(\log D_j\le2^{632m+30}m<2^{633m}\) to make the slack in \(\log D'<2^{700m}\) explicit. The second set of split primes may be selected disjointly from the first since \(M_1^3-R>M_1\), although the interpolation argument does not require this.
+
+Estimated active time on 2026-12-14 UTC through replay of the assembled checks. No release work or outside communication. The following include this agent's work only.
+
+* Mathematical development 118 s. 04:19:34–04:19:59, 04:20:36–04:21:31, 04:23:54–04:24:32.
+* Review and diagnostic tests 345 s. 04:19:00–04:19:34, 04:19:59–04:20:36, 04:21:31–04:23:11, 04:24:32–04:25:20, 04:26:04–04:27:41, 04:29:14–04:29:43.
+* Source and record assembly 180 s. 04:23:11–04:23:54, 04:25:20–04:26:04, 04:27:41–04:29:14.
+
+Total 643 s, including 29 s of final arithmetic-fragment review. Final ledger entry excluded.

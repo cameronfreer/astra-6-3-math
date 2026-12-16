@@ -1,0 +1,29 @@
+# Coalescing distances, finite checks
+
+The no-input program `ams-merge.py` is ready to copy as `scripts/hn_merge.py` and register with a non-suite driver entry such as `yield "MG-EXAMPLES", ["scripts/hn_merge.py"]`. It uses the Python 3.11+ standard library and exact arithmetic. The article has all the constants and recurrence rules. There are no separate data files.
+
+| Staged file | Raw SHA-256 |
+| --- | --- |
+| `ams-merge-body.tex` | `AF584248057F3C6BE672A8B4308FE7B435CB4085EFA333C5628A4B412A995AAC` |
+| `ams-merge.py` | `765D15D97582EA45CC0E9C7A67CECCF924EF55658352D803A19CE8798E1DD266` |
+| `ams-profiles-v3-body.tex` | `54D954E35A01B31FBFAC3188B702962A20BAFD28E62A4F40B14DB1183926786F` |
+
+The comparison with the revised profiles paper preserves the $1/(4T)$ approximation, fields and order in Corollary 7. With $K=4$ the updated degree bound is $21\cdot150 T^2/10=315T^2$. The stated $640T^2$ remains valid. The other profile applications use the unchanged Theorems 7 and 10 and Corollaries 8 and 9.
+
+```
+python -E -B -X utf8 scripts/hn_merge.py
+```
+
+I ran this invocation with the absolute path to the staged script from the repository root, plus separate runs with `-I -B -O` and with no options on CPython 3.12.16. All three exited zero with identical output. The driver-normalized SHA-256 is `BEA2786908881EC38D17C09452DCE2D5407BE1EA6E930A85A906B0F6CABCE392`.
+
+```
+multiplier entries 6, alternating tails 6, scalar bounds 10
+cutoff orders 4, shell orders 64, radial equations 12
+odd derivative pairs 114, dimension-five formula 1, negative controls 6
+```
+
+Each run verifies the six rational partial sums in §2 by both recurrences and checks the alternating tail ratios. It checks ten uniform scalar comparisons from §§2–4, the transition polynomial for the cutoff through its third derivative and the shell derivative count for dimensions 2 through 65. In the odd-dimensional formula of §5 it applies exact sine and cosine differentiation to dimensions 3 through 25, covering 114 dimension/order pairs. It checks the radial differential equation at each of those dimensions and the dimension-five formula in §6. The dimension ranges are diagnostic. The proofs in the paper give the general results.
+
+Six deliberately invalid inputs test the checks under optimization as well. They use a stronger false first-row inequality, insufficient alternating tail depth, a smaller exponent in the sufficient graph margin, the divergent even-dimensional summation index, too many derivatives for the odd-dimensional bound and a reversed leading phase. Each must raise the expected labelled arithmetic error.
+
+UTC 2026-12-13. Additional work from 00:13:06 to 00:13:11 reviewed sources (5 s). Designing and implementing the controls from 00:13:11 to 00:13:40 took 10 s of mathematics and 19 s of assembly. Execution and review followed from 00:13:40 to 00:13:49 (9 s). Replay record preparation ran from 00:13:49 to 00:13:58 (9 s). Total 52 s, comprising mathematics 10 s, review 14 s, assembly 28 s and publication 0 s.

@@ -1,0 +1,291 @@
+# A simple unit-edge graph for every finite palette
+
+**UW-R0. Author-side check of the proposed extension.** The starting point is [R2, *Finite Fourier transfer with two layers of square roots*, v1.1.0](../releases/v1.1.0/radicals.pdf), in particular Part III §§4–7, Part VI §§1–3 and [RG-C3](../verification/radicals.md). The growth and sampling argument in the proposal gives the stated $3/(16u)$ loss. A direct construction below also gives a bound on the maximum number of neighbours, with no dependence on the dimension. The proof checks the new implication from the indicated R2 results. It does not reverify the underlying rotation theorem or claim an independent review of R2.
+
+## 1. Statement
+
+**UW-T1.** Fix integers $n\ge2$, $u\ge1$ and write $\delta=1/u$. Use the R2 parameters
+$$
+ X=65536+16n+u,\qquad h=X^{2^{23}},\qquad Z=16h,
+$$
+$$
+ p=2^{\lceil\log_2(2^{16}nu^2)\rceil},\qquad
+ T=\lceil64\sqrt n\,u\rceil,\qquad N=pT,\qquad
+ D=\{0,1/p,\ldots,(N-1)/p\},\qquad V=N^{n-2}.
+$$
+For a nonempty finite simple graph $G$ with at least one edge let
+$$
+ m_k(G)=\min_{c:V(G)\to[k]}
+ \frac{1}{|E(G)|}\sum_{\{x,y\}\in E(G)} 1_{c(x)=c(y)}.
+$$
+Here $V$ on its own is the number of vertical grid tuples, including $V=1$ in the plane. The number $\mu_{n,k}$ is the infimum of the mean unit agreement of periodic grid tables as in R2 (U2), allowing all integer periods and mesh parameters.
+
+There is a finite construction depending only on $n,u$ of one simple graph $G_{n,u}$ with vertices in (RG4), every selected edge of exact length one, such that simultaneously for all integers $k\ge2$
+$$
+ 0\le\mu_{n,k}-m_k(G_{n,u})\le\frac{63}{512u}<\frac1{8u},
+ \qquad \max_x\deg_{G_{n,u}}(x)<2^{27}u^2 .
+ \tag{UW1}
+$$
+For $k=1$ both agreement fractions are one. The first two coordinates use **one common** list of (RG2) and one common denominator in (RG3), with $b_i=0$ throughout in dimension two. The final $n-2$ coordinates belong to $D$. As in R2, the vertex count is at most $2^{2^Z}$, the algebraic degree of each coordinate at most $2^Z$, and the integer polynomial height and dyadic isolating data at most $2^{2^Z}$. The bound on graph degree is additional. Edges not selected are omitted even when their length is one. The approximation claim concerns a subgraph and does not assert the same lower bound after adding all unit edges.
+
+## 2. R2 inputs and a fibre estimate
+
+**UW-A1.** Let $H$ denote the finite support of (Y13) after coincident vertices have been combined. Under its law $\lambda$ each vertical tuple has total mass $1/V$ because the single vertical block is independent and uniform. In (Y10) a rounded step with horizontal part zero or vertical part of length at least one contributes zero to the completed-edge expression. Every retained displacement $d_i^*$ has nonzero horizontal projection, since its squared horizontal length is $1-|v|^2>0$. This holds in dimension two with the empty vertical block.
+
+Combine the contributions of (Y14) on actual unordered edges of $H$ and write $b_e$ for the resulting nonnegative weights. Omit zeros. Put $b_0=\sum_e b_e$. For every finite colouring $c$ the expression $B(c)$ in (Y14) is $\sum_e b_e1_{\rm same}$. The law producing these coefficients uses no choice of palette. Every periodic table obtained there has at least the infimum $\mu_{n,k}$ of its own palette, so
+$$
+ B(c)\ge \mu_{n,k}-59\delta/512,\qquad
+ 1-\delta/8\le b_0\le1 .
+ \tag{UW2}
+$$
+The first bound uses the displayed sum $3/512+1/64+1/64+5/64=59/512$ in (Y14) before the final rational rounding. The lower total follows from the constant colouring, and the upper total from Cauchy–Schwarz for $K(d_i^*)$. In particular at least one edge occurs.
+
+For a vertical tuple $z$ let $\iota_z(e)$ count endpoints of $e$ on that fibre, taking values in $\{0,1,2\}$. For a fixed displacement $d$ in the law, the total contribution of starts on that fibre is
+$$
+ \sum_{x:\,x_v=z}\sqrt{\lambda(x)\lambda(x+d)}
+ \le
+ \left(\sum_{x:\,x_v=z}\lambda(x)
+       \sum_{x:\,x_v=z}\lambda(x+d)\right)^{1/2}\le1/V.
+$$
+The second sum is at most the mass of the fibre at $z+d_v$, or zero if absent. The corresponding bound for ends follows by reversing $d$. After averaging, combining repetitions and normalising, $\sum_e\iota_z(e)b_e/b_0\le2/(Vb_0)$, also when some edges stay in a single fibre.
+
+**UW-A2.** Use the same finite rounding as in the paragraph after (Y14), with increased denominator $Q=512uV a_E$, where $a_E$ is the number of positive unordered edges before rounding. Floor $Qb_e/b_0$ and allocate the deficit of units to distinct entries of positive fractional part. The sum of those fractions is the integer deficit, so there are enough such entries. This changes the normalized law in sum of absolute errors by at most $a_E/Q=\delta/(512V)$ and never introduces a new positive edge. The coefficients used for rounding are algebraic by R2's finite quadrature, adjacent rounding and square roots of support probabilities. Denote the new weights by $w_e$. Then
+$$
+ \sum_e w_e=1,\quad
+ \sum_e w_e 1_{\rm same}\ge \mu_{n,k}-60\delta/512,\qquad
+ \sum_e \iota_z(e)w_e\le \frac{2}{Vb_0}+\frac{2\delta}{512V}<\frac3V .
+ \tag{UW3}
+$$
+For the agreement lower bound, $B(c)/b_0\ge B(c)$ since $B(c)\ge0$ and $b_0\le1$. The factor two in the last rounding cost allows both endpoints on one fibre. This sharper rounding and the fibre calculation use the actual construction in (Y13)–(Y14). The coarser result in §7 can start with the weights already in (Y5).
+
+## 3. Rotations and literal coordinate sizes
+
+**UW-A3.** Set
+$$
+ \tau=\delta/512,\qquad
+ s=\lceil\log_2(16V/\tau^2)\rceil,\qquad r=2^s .
+$$
+Then $2^{22}u^2V\le r<2^{23}u^2V$. Identify the plane with the complex numbers. Use all subset products of the $s$ rational rotations
+$$
+ \rho_j=\frac{1+\mathrm i\,4^{-j}}{1-\mathrm i\,4^{-j}}
+        =\frac{16^j-1+2\mathrm i\,4^j}{16^j+1}
+ \quad(1\le j\le s),\qquad
+ P=\prod_{j=1}^s (16^j+1).
+$$
+Each rotation has modulus one. Each subset product has Gaussian integer numerator over $P$ of modulus $P$. Distinct products differ even up to sign. Indeed cancel common factors and take the first index $j$ present in just one product. The displacement
+$$
+ |1-\rho_j|=\frac{2\cdot4^{-j}}{\sqrt{1+16^{-j}}}>4^{-j}
+$$
+exceeds the sum of all later displacements, which is at most $(2/3)4^{-j}$. Telescoping after the common factors are cancelled proves inequality of the products. Their distance is also at most the sum of all displacements, below $2/3$, so they cannot be negatives. There are precisely $r$ rotations. The denominator satisfies $\log_2P\le2s^2+3s$.
+
+**UW-A4.** Let $R=\max(B,p)$ as in R2 Part VI §1, where $B$ is its resource parameter. By (RG5) we have $R^{1024}\le h$, and $R\ge p\ge2^{16}nu^2$. In particular $n,u\le R$, $T\le p$ and $N\le R^2$. Thus
+$$
+ s\le23+2\log_2u+2(n-2)\log_2R\le R^2 .
+$$
+For the last inequality one may use $\log_2R\le R/4$ for $R\ge16$ and $R\ge2^{17}$. The same estimates hold if one uses the smaller rotation count in §7.
+
+Part VI §1.3 and the calculation just before (RG7) give a common list of $a\le R^{446}$ triples for all of $H$, a common horizontal denominator $d$ with $\log_2 d\le R^{855}$ and each integer coordinate coefficient of magnitude at most $2^{R^{860}}$. These are the unpadded list and the common presentation before taking the union in (RG4). After any of the rational rotations the same monomials suffice with denominator $dP$ and each coefficient bounded in magnitude by
+$$
+ A=2^{R^{860}+1+2s^2+3s}.
+$$
+Indeed each new coefficient is a signed sum of two old ones times the corresponding integer components of a numerator of modulus $P$. Let $d_c=2\cdot4^a$ be the number of integer coefficient slots for the two horizontal coordinates, and $\phi:\mathbb Z^{d_c}\to\mathbb R^2$ be the additive map given by the monomials and denominator $dP$. We have
+$$
+ \log_2(dP)\le R^{855}+R^5,\quad
+ \log_2((4d_c+2)A)\le R^{860}+R^5+2R^{446}+4
+ <R^{861}\le h/8 .
+ \tag{UW4}
+$$
+No root is adjoined by rotating or adding. In particular every point used below satisfies the literal integer caps of (RG2)–(RG3), and the one-layer convention in dimension two persists.
+
+## 4. A finite horizontal set with room for the copies
+
+**UW-A5.** Write $[a,b)_{\mathbb Z}=\{j\in\mathbb Z:a\le j<b\}$. Take $K=4d_cA$ and use the actual sets of distinct horizontal points
+$$
+ B_0=\phi([A,A+K)_{\mathbb Z}^{d_c}),\qquad
+ B_+=\phi([0,K+2A)_{\mathbb Z}^{d_c}).
+$$
+Every translate by $t\in B_0$ of every rotated horizontal vertex of $H$ belongs to $B_+$. Moreover
+$$
+ 1\le |B_0|\le |B_+|\le 2 |B_0| .
+ \tag{UW5}
+$$
+This counting step needs care when a radical list has dependencies. To verify it, fix a nonempty finite set $F$ in an additive group and a group element $v$. Put $f(j)=|F+[0,j)_{\mathbb Z}v|$ for $j\ge1$ and $f(0)=0$. Its increments are
+$$
+ f(j+1)-f(j)=\left|F\ \setminus\ \bigcup_{i=1}^j(F-iv)\right|,
+$$
+which are nonincreasing. Therefore $f(K+2A)\le(1+2A/K)f(K)$. Translating the original coefficient box to start at zero preserves the cardinality of its image. Enlarge the lengths of the box one coordinate at a time, taking as $F$ the image of the other coordinates and as $v$ the image of the current unit vector. The ratio is bounded by $(1+1/(2d_c))^{d_c}<2$ by the finite binomial expansion and the geometric sum. Coincident coefficient representations therefore cause no multiplicity loss. By (UW4), $B_+\times D^{n-2}$ is a subset of (RG4).
+
+## 5. Collision bound, fibre bound and agreement
+
+**UW-A6.** For every subset rotation $S$ above and $t\in B_0$, map each original vertex $x=(x_h,x_v)$ to $(Sx_h+t,x_v)$. This is an isometry and an injection on $H$. Regard it as one weighted copy, with weights from (UW3). On the common vertex set $B_+\times D^{n-2}$ let $q_e$ be the sum of all copy weights on an actual unordered edge $e$. Use only the support $q_e>0$. Then, writing $L=r|B_0|$,
+$$
+ 0<q_e\le1,\qquad \sum_e q_e=L,\qquad
+ \sum_{e\ni x} q_e\le 3r/V< D_0,\qquad D_0=3\cdot2^{23}u^2 .
+ \tag{UW6}
+$$
+
+For the upper bound on $q_e$, fix an original edge with a chosen order. Its horizontal difference is nonzero. To give a fixed unordered physical edge, a rotation must send this difference to a fixed nonzero difference up to sign. There is at most one rotation in the list because its members are distinct modulo sign. With the rotation fixed, the nonzero horizontal difference also fixes the order on the physical edge. The translation is unique. Therefore an original edge contributes at most once to this physical edge. Summing over the original edges gives $q_e\le\sum w_e=1$. This argument requires both the omission of zero horizontal differences and the use of distinct physical translations. The total follows by summing over all copies. To bound the incident mass at a fixed physical vertex, for each rotation every original endpoint in its vertical fibre can reach it by at most one translation. Apply the last inequality of (UW3) and sum over rotations.
+
+A colouring of the common vertex set restricts to a colouring of every copy, whether or not copies meet. Thus for every palette and colouring $c$ we have
+$$
+ Q_c=\frac1L\sum_e q_e1_{\rm same}\ \ge\ \mu_{n,k}-60\delta/512 .
+ \tag{UW7}
+$$
+This is an average of valid lower bounds, with no independence assumption on assignments to different copies.
+
+## 6. Simultaneous choice of unweighted edges
+
+**UW-A7.** Independently keep each physical edge with probability $q_e$, writing $I_e$ for its indicator. Put $m=|B_+|V\le2|B_0|V$. For every sign function $\sigma$ on the $m$ vertices consider the signed discrepancy
+$$
+ S_\sigma=\sum_{e=\{x,y\}}(I_e-q_e)\sigma(x)\sigma(y).
+$$
+For $|t|\le1$ and $\epsilon=\pm1$,
+$$
+ \mathbb E\exp(t\epsilon(I_e-q_e))
+ =\exp(-t\epsilon q_e)\big(1+q_e(\exp(t\epsilon)-1)\big)
+ \le\exp(q_e t^2).
+$$
+This uses $1+x\le\exp(x)$ and $\exp(x)-1-x\le x^2$ for $|x|\le1$, the latter by the power series and $\sum_{j\ge2}1/j!<1$. Taking products and applying Markov with $t=\tau/2$ in both directions shows
+$$
+ \Pr\{|S_\sigma|>\tau L\}\le2\exp(-\tau^2L/4).
+$$
+The probability of failure anywhere among the $2^m$ sign assignments is bounded by
+$$
+ 2^{m+1}\exp(-\tau^2L/4)
+ \le 2^{2|B_0|V+1}\exp(-4|B_0|V)<1/2,
+ \tag{UW8}
+$$
+since $|B_0|V\ge1$ and $\exp(1)>2$. No union over colour palettes is involved.
+
+For any colouring $c$, assign one independent uniform sign to each used label and give a vertex the sign of its label. The mean product of the two endpoint signs is exactly the indicator of equal labels. Thus on success in (UW8) every colouring, with any finite number of labels, satisfies
+$$
+ \left|\sum_e I_e1_{\rm same}-L Q_c\right|\le\tau L .
+ \tag{UW9}
+$$
+This is a finite average of signed inequalities on the same outcome. The constant sign assignment also gives $\left|\sum_e I_e-L\right|\le\tau L$.
+
+**UW-A8.** To control the maximum degree, let $d_x=\sum_{e\ni x} I_e$ and $m_x=\mathbb E d_x\le D_0$. The generating polynomial at two gives
+$$
+ \mathbb E[d_x2^{d_x}]
+ =2\sum_{e\ni x}q_e\prod_{\substack{f\ni x\\ f\ne e}}(1+q_f)
+ \le2m_x\exp(m_x)\le2m_x2^{2D_0}.
+$$
+Consequently $\mathbb E[d_x1_{d_x>3D_0}]\le m_x2^{-D_0}$, since such an integer degree is at least $3D_0+1$. The total expected count over all these vertices, counting an edge twice if necessary, is at most $2L2^{-D_0}$. The probability that the count exceeds $\tau L$ is at most $2^{1-D_0}/\tau<1/2$, using $u\le2^u$ and the stated $D_0$. Together with (UW8) this gives an outcome satisfying both tests. There is no union bound proportional to the number of vertices in this degree argument.
+
+Delete all selected edges incident to any vertex of degree above $3D_0$ in that outcome. At most $\tau L$ edges are lost. The resulting simple graph has maximum degree at most $3D_0=9\cdot2^{23}u^2<2^{27}u^2$, and its edge count $M$ satisfies
+$$
+ 0<(1-2\tau)L\le M\le(1+\tau)L .
+$$
+All remaining edges are exact unit pairs. For every colouring, the monochromatic count is at least $L(Q_c-2\tau)$ by (UW9). Its fraction is at least $Q_c-3\tau$, because $(Q_c-2\tau)/(1+\tau)\ge Q_c-3\tau$ for $0\le Q_c\le1$ and a negative target is automatic. This proves $m_k(G_{n,u})\ge\mu_{n,k}-63\delta/512$ by (UW7). Isolated vertices may be dropped. If a spanning subgraph of (RG4) is desired, one may instead leave all other vertices isolated. The smaller graph retains the common presentation.
+
+**UW-A9.** The reverse inequality holds for any finite graph of unit edges with equal edge weights. For every periodic table, use the rotation and translation calculation after (Y14). A common uniform translation over a period makes each edge's agreement the table correlation at its rotated displacement. R2 (U5) approximates it uniformly by a finite Fourier sum, and the finite rotation quadrature (10) averages that sum arbitrarily close to its radial value on every unit displacement. The starting translation can be taken on a sufficiently fine finite mesh using the endpoint estimate (U4). Every resulting assignment has agreement fraction at least the minimum of this graph. Thus this minimum is at most the table mean plus an arbitrarily small positive error. Take the infimum over tables. This proof is unaffected by omitted unit edges. It gives $m_k(G_{n,u})\le\mu_{n,k}$, finishing (UW1).
+
+In particular the error tends to zero uniformly in $n$ and $k$ as $u$ increases. For a fixed $n,k$, the supremum of minimum agreements over simple finite unit-edge subgraphs is $\mu_{n,k}$. The lower approximation already holds with the specified algebraic coordinates. No attainment of the supremum by a single graph is asserted. If a certificate gives $\mu_{n,k}\ge1/u$, this same finite unweighted construction has minimum agreement at least $449/(512u)>0$ and hence no proper $k$-colouring. This consequence requires no additional passage to the limit.
+
+## 7. Direct check of the proposed alternative
+
+**UW-A10. Growth stopping bound.** The original proposal also works with $\tau=\delta/128$, $r$ the least power of two at least $16V/\tau^2$, and the same rational rotations. Write $F$ for the finite set of all rotated horizontal vertices and $B_j$ for the distinct physical sums of at most $j$ members of $F$, including the empty sum. Let $J=2^{\lfloor h/8\rfloor}$. Every $B_j$ for $0\le j\le J$ is represented by the same $a$ triples and $dP$ above, with coefficient magnitudes at most $JA\le2^{h/4}$ by (UW4). Thus these points are admitted by (RG3). The relevant cardinality bound uses the short list of triples, giving
+$$
+ \log_2|B_J|\le 2\cdot4^a(h+2) < J.
+$$
+Indeed $1+2a\le h/64$ by $a\le R^{446}$ and $R^{1024}\le h$, and $\log_2(h+2)\le h/64$ for $h\ge1024$. Hence the base-two logarithm of the middle expression is at most $h/32<\lfloor h/8\rfloor$. The bound for the full (RG4) union alone would be too large for this step. If every ratio exceeded two before $J$, then $|B_J|>2^J$ as $|B_0|=1$, a contradiction. Pick the first $j<J$ with $|B_{j+1}|\le2|B_j|$. Use $B_j$ for translations and $B_{j+1}$ for horizontal vertices. This proves the claimed stopping and containment without any linear independence assumption. The box construction of §4 gives another option without a growth search.
+
+**UW-A11. Binary hashing with the original tolerances.** Take the rational probability already built in R2 (Y5), supported on the retained displacements. The collision proof of UW-A6 gives $q_e\le1$ and $\sum q_e=L=r|B_j|$. For each binary assignment ask that the raw monochromatic count differ by at most $\tau L$ from its weighted counterpart. The bound (UW8) holds here as well, using coefficients zero or one in the exponential estimate. The constant assignment controls the total count $M$. For any colouring $c$, assign an independent fair bit to each used label. An equal pair stays equal, and a distinct pair becomes equal with probability $1/2$. Therefore the expected binary discrepancy is one half the sum of $M-L$ and the raw monochromatic discrepancy for $c$. The latter has absolute value at most $3\tau L$ on simultaneous success. As $M\le(1+\tau)L$, the fraction is at least $Q_c-4\tau$, trivially so for a negative bound. This gives
+$$
+ m_k(G)\ge\mu_{n,k}-5\delta/32-4\tau
+ =\mu_{n,k}-3\delta/16 .
+$$
+Thus either formulation succeeds for all palettes simultaneously. The signed tests in §6 avoid the factor three from hashing raw binary agreement. They also allow room for trimming vertices of high graph degree. Only §§2–6 are needed for the strengthened (UW1).
+
+## 8. Arithmetic and findings
+
+**UW-A12. Finite construction.** Construct (Y13) and its exact coefficients by the finite procedures of R2. Choose the indicated denominator and compute the rounded weights with algebraic comparisons. Form the products in fixed binary order, enumerate the finite coefficient boxes in lexicographic order, and merge equal points by the algebraic tests of R2 Part VI §2 and Appendix A. Compute the physical edge list and rational $q_e$ by merging unordered pairs. In §§5–6 one may enumerate subsets of the positive support in fixed order and take the first subset satisfying all $2^m$ signed inequalities and the stated count of incidences above the degree cutoff. These are rational inequalities, with at most $2^{\binom m2}$ subsets. Trim as in UW-A8. In §7 there are at most $J$ ratios to check instead of the box construction, and only the binary tests are needed at the last step. Both algorithms terminate. The output has vertices given by the finite radical and grid codes and an explicit unweighted sublist of the exact unit edges. Exponential estimates prove existence in finite probability spaces. The elementary real inequalities may be read in $\mathsf{ACA}_0$ using the power series and its factorial tails. No approximation to $\mu_{n,k}$, evaluation of a transcendental decision predicate, or quantification over palettes enters the search.
+
+**UW-F1. Coincidences.** A vertical edge would be fixed under every horizontal rotation and would defeat the bound $q_e\le1$. The exclusion in (Y10) and the support-preserving rounding in UW-A2 resolve this. Including rotations differing by a half-turn could also duplicate an edge after a translation, as illustrated in UW-C1. The strict subset-product separation prevents that. Distinct original edges may still coincide, and their weights have already been combined before the Bernoulli trial.
+
+**UW-F2. Rounding and fibre counts.** The source bound (Y5) by itself has no fibre conclusion and the displayed rounding error $\delta/32$ need not be small compared with $1/V$. The degree estimate uses the distribution preceding that rounding and explicitly reruns the rounding with a larger denominator. Both endpoints of a horizontal edge were charged. The proposed $3\delta/16$ estimate has no such dependency.
+
+**UW-F3. Coordinate growth.** Distinct coefficient descriptions need not give distinct points, and the global R2 vertex bound does not suffice to give the proposed $j$. UW-A10 uses the actual unpadded presentation from Part VI. UW-A5 instead works with images of boxes and decreasing increments and permits arbitrary dependencies, even zero monomials.
+
+**UW-F4. Simultaneous approximation.** Individual colourings of overlapping copies can be dependent. Their deterministic average retains the lower bound of each copy. Randomness is introduced once per physical edge. The sign event is chosen before any palette, and the finite sign average on classes applies afterwards to the same outcome. The opposite inequality needs only the last translation argument of R2 Part III. A dense induced graph on the same points can have a different unweighted agreement fraction. The extension gives no estimate for that induced fraction.
+
+## 9. Reproducible checks and versions
+
+**UW-C1.** As checks on possible counterexamples, I replayed the following exact finite tests with CPython 3.14.7, standard library only, assertions enabled. The first uses three original edges of two orientations with repeated contributions to a physical edge. The deliberate half-turn example produces a coefficient two, illustrating why distinct rotations modulo sign matter. The additive box has nontrivial dependencies. For an abstract four-vertex graph the test then tries every subset of the six edges and every map to four labels, comparing the agreement discrepancy to the maximum signed discrepancy. These are corroborating examples. The general estimates use the proofs in §§2–7. Run the block as Python with normal assertion settings.
+
+~~~python
+from fractions import Fraction as F
+from itertools import combinations, product
+def add(a,b):
+    return a[0]+b[0],a[1]+b[1]
+def mul(a,b):
+    return a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]
+one,zero,neg=(1,0),(0,0),(-1,0)
+r=(F(15,17),F(8,17))
+def merge(weights,rots,translations):
+    q={}
+    for rot,t in product(rots,translations):
+        for a,b,w in weights:
+            e=tuple(sorted((add(mul(rot,a),t),add(mul(rot,b),t))))
+            q[e]=q.get(e,0)+w
+    return q
+weights=[(zero,one,F(1,5)),(zero,r,F(2,5)),(neg,zero,F(2,5))]
+q=merge(weights,[one,r],[zero,one,r])
+assert max(q.values())==1 and sum(q.values())==6
+q_bad=merge([(zero,one,1)],[one,neg],[zero,one])
+assert max(q_bad.values())==2
+print("collision test",len(q),max(q.values()),sum(q.values()),max(q_bad.values()))
+A=2
+K=12*A
+B={a+2*b+3*c for a,b,c in product(range(A,A+K),repeat=3)}
+Bp={a+2*b+3*c for a,b,c in product(range(K+2*A),repeat=3)}
+assert len(Bp)<=2*len(B)
+print("dependent box",len(B),len(Bp))
+E=list(combinations(range(4),2))
+weights=[F(1,5),F(2,5),F(4,5),F(1,7),F(1,2),F(7,10)]
+checks=0
+for keep in product((0,1),repeat=len(E)):
+    d=[a-w for a,w in zip(keep,weights)]
+    err=max(abs(sum(t*s[i]*s[j] for (i,j),t in zip(E,d)))
+            for s in product((-1,1),repeat=4))
+    for c in product(range(4),repeat=4):
+        assert abs(sum(t for (i,j),t in zip(E,d) if c[i]==c[j]))<=err
+        checks+=1
+assert F(3,512)+2*F(1,64)+F(5,64)==F(59,512)
+assert F(16,7)+F(2,512)<3
+assert 9*2**23<2**27
+assert F(59+1+3,512)<F(1,8)
+print("sign tests",checks,"and constants passed")
+~~~
+
+~~~text
+collision test 13 1 6 2
+dependent box 139 163
+sign tests 16384 and constants passed
+~~~
+
+**UW-V1.** The version of record is [R2 v1.1.0, *Finite Fourier transfer with two layers of square roots*](../releases/v1.1.0/radicals.pdf). I checked pp. 3–4 for the target and coordinate representation, pp. 15–18 for (Y5), (Y10) and (Y13)–(Y14), and pp. 37–39 for (RG5)–(RG7) and the unpadded coefficient and denominator counts. The fixed TeX was used to resolve exponents and the displayed sums alongside the PDF text extracted by pypdf 6.21.4 on CPython 3.12.14. The [internal record](../verification/radicals.md) identifies the starting implication as RG-C3. The argument is new work beyond the frozen R2 claim, with review at the scope of [Protocol A, edition 2](Protocol_A.md).
+
+| Reviewed file | SHA-256 |
+| --- | --- |
+| [radicals.pdf](../releases/v1.1.0/radicals.pdf) | `2CA016E9B3414330102FC2C49B10333E791026B53C4AC8D9BE6D96F3E6AEB0D9` |
+| [radicals.tex](../releases/v1.1.0/radicals.tex) | `F7A83DCF130B96BBB683D6D807D426136D56CE296AE7EAF86A1C8B0F29FAB18A` |
+| [radicals.md](../verification/radicals.md) | `79818A06843586A227D7B4CDA15FBA3D48CB7DA2291224BFFD0B470B4FEF863D` |
+| [hadwiger-nelson-radicals.md](../research/hadwiger-nelson-radicals.md) | `6366A09D83C8531AC2A8F4286B686D75818F12E074C1DAEF3C5E6F648273C8D2` |
+| [Protocol_A.md](Protocol_A.md) | `9C68DC7758B5198BA5C7188414329F63F7F7A1C41E1CEE9C9A6BDA36F482DC7F` |
+
+**UW-V2.** Elapsed UTC intervals, 2026-12-12. The figures cover this assignment through preparation of this record.
+
+| UTC | Activity | Seconds |
+| --- | --- | ---: |
+| 12:26:54–12:27:32 | Check of frozen sources and starting assumptions | 38 |
+| 12:27:32–12:28:53 | Signed estimate, coefficient boxes and fibre-degree argument | 81 |
+| 12:28:53–12:29:28 | PDF comparison with the TeX and size bounds | 35 |
+| 12:29:28–12:30:44 | Cost, uniformity, stopping and limit derivations | 76 |
+| 12:30:44–12:32:25 | Mathematical text for §§1–6 | 101 |
+| 12:32:25–12:32:52 | Exact tests and negative control | 27 |
+| 12:32:52–12:33:35 | Proof for the original parameters and arithmetic details | 43 |
+| 12:33:35–12:33:55 | Recheck of text and source hashes | 20 |
+| 12:33:55–12:34:24 | Reproduction, versions and time record | 29 |
+
+Total 450 seconds, comprising 301 seconds of mathematics, 120 of review and 29 of record preparation. No repository edits or publication were made.

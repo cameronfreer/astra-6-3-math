@@ -1,0 +1,236 @@
+# Explicit four-colour conflict on the unit sphere
+
+I found no obstruction to the proposed four-scale argument. The essential points are to preplan **nested** intervals of energy levels, use the same hard labelling at every rotation scale, and propagate purity between adjacent scales before the last odd chain. Below is a proof with deliberately generous constants. It uses the unit-neighbour geometry of [Nico Pelleriti, *Unit-distance colorings of Euclidean three-space*, §3, Lemma 2 and Theorems 5–6](https://lemmata.iol.berlin/three-space-coloring). All estimates needed here are derived below.
+
+Use normalised area $\sigma$ on $S^2$, Euclidean chord distance, and the uniform probability $\nu_x$ on
+$$
+ N(x)=\{y:x\cdot y=1/2\}.
+$$
+Write $Tf(x)=\int f\,d\nu_x$. For a measurable probability vector $f=(f_1,\ldots,f_k)$ use Borel representatives summing to one at every point, and put
+$$
+ \mathcal C(f)=\sum_{a=1}^k\langle f_a,Tf_a\rangle .
+$$
+For a hard labelling this is the probability of agreement on a uniformly sampled unit chord. For a soft labelling draw the two labels independently conditional on the chord.
+
+**Claim.** There is an explicit positive rational $c_*$, given by the finite recursion in §4, such that $\mathcal C(f)>c_*$ for every four-label probability vector. In particular every seven-label probability vector $F$ and every triple $I$ of distinct labels satisfy
+$$
+ \sum_{a\in I}\int F_a\,d\sigma\ \ge\ 2(c_*-\mathcal C(F)).
+ \tag{S1}
+$$
+Indeed, send the three labels in $I$ to a uniformly chosen ordered triple of distinct labels among the other four. Under this common map a new agreement can occur only with exactly one endpoint in $I$, and then has probability $1/4$. The expected four-label cost is at most $\mathcal C(F)+\frac12\sum_{a\in I}\int F_a\,d\sigma$.
+
+## 1. Uniform bounds for the circle average
+
+The ordered chord law is symmetric, as seen by uniformly rotating a single ordered chord. Thus $T$ is self-adjoint. In two steps from $x$, the final height $t=x\cdot z$ has the law $1/4+(3/4)\cos u$ for $u$ uniform on the circle. Indeed, conditional on the first step $y$, both $x$ and $z$ have component $1/2$ along $y$ and perpendicular component of length $\sqrt3/2$. The longitude about $x$ is uniform by the uniform first step. Since the height under area measure has density $1/2$, the two-step density relative to area is
+$$
+ K(t)=\frac{2}{\pi\sqrt{(1-t)(t+1/2)}}\quad(-1/2<t<1),
+$$
+with value zero off the indicated interval. On that interval put $d(t)=\min(1-t,t+1/2)$. The other factor is at least $3/4$, so $K(t)\le d(t)^{-1/2}$. Integrating over $d(t)<r$ costs at most $2\sqrt r$. On the remaining part the bound is $1/\sqrt r$. Taking $r=e$ gives, for **every** $x$,
+$$
+ \sigma(B)\le e,\quad 0<e\le1\quad\Longrightarrow\quad T^2 1_B(x)\le 4\sqrt e .
+ \tag{S2}
+$$
+
+Let $\mathsf E$ denote cell averages for any finite partition of diameter at most $D\le1/16$. For $g=f_a-\mathsf E f_a$, $|g|\le1$ and every cell integral vanishes. Let $\lambda=\sqrt D$. Replace $K$ in each of the two endpoint strips $d(t)<\lambda$ by the line from zero at the endpoint to its original value at $d(t)=\lambda$. The replacement lies below $K$ and has Lipschitz constant at most $\lambda^{-3/2}$ on the whole line, by differentiation on the unchanged interval. The $L^1$ cost is at most $2\sqrt\lambda$ uniformly in $x$. In each cell subtract the value of the replacement at one point of the cell. This gives
+$$
+ \|T^2g\|_\infty\le 2\sqrt\lambda+D\lambda^{-3/2}\le 3D^{1/4},
+ \qquad \|Tg\|_2\le2D^{1/8}
+$$
+by $\|Tg\|_2^2=\langle g,T^2g\rangle$. Consequently
+$$
+ |\mathcal C(f)-\mathcal C(\mathsf E f)|\le16D^{1/8}\qquad(k=4).
+ \tag{S3}
+$$
+Here one pairs $T(f_a-\mathsf E f_a)$ with $f_a+\mathsf E f_a$ and sums over the four labels.
+
+## 2. Rotation probabilities and nearby pure points
+
+Use a uniform rotation $R$ of $\mathbb R^3$. One construction is conjugation on pure imaginary quaternions by a uniform unit quaternion. Left and right multiplication preserve surface area on the unit quaternions, giving the two invariances. A rotation so sampled sends a point to uniform area and a chord to the ordered chord law. For example the expectation on a fixed chord is independent of the chord by right invariance. Averaging the fixed input chord under the ordered chord law leaves that law unchanged under every rotation, proving the assertion.
+
+Put $B_s=\{R:\|R-I\|_{\rm op}\le s\}$ and $b(s)=\Pr(B_s)$. The operator norm is twice the length of the imaginary part of the quaternion. Projecting the two hemispheres of $S^3$ to the imaginary ball gives
+$$
+ b(s)=\frac4\pi\int_0^{s/2}\frac{r^2}{\sqrt{1-r^2}}\,dr,\qquad
+ \frac{s^3}{24}\le b(s)\le\frac{s^3}{12}\quad(0<s\le1).
+ \tag{S4}
+$$
+For a hard labelling $h$ write $p_a^s(x)=\Pr[h(Rx)=a\mid B_s]$. For every unit chord,
+$$
+ p_a^s(x)+p_a^s(y)\le1+\mathcal C(h)/b(s).
+ \tag{S5}
+$$
+The two indicators sum to at most one plus their product, and the unconditional expectation of this product is at most $\mathcal C(h)$.
+
+Two properties will be useful.
+
+* If $|x-y|\le s/2$ and each point has a label with $p_a^s\ge1-\xi$ for $\xi<1/32$, these two labels agree. Indeed choose a rotation $U$ with $Ux=y$ and $\|U-I\|_{\rm op}=|x-y|$. The two rotation sets $B_s$ and $B_sU$ acting on $x$ share $B_{s/2}$, of mass at least $b(s)/16$. Distinct labels would cover this intersection by errors of total mass at most $2\xi b(s)$. The same argument for $B_s,B_{s/2}$ at one point shows that two such labels at adjacent dyadic scales agree.
+* For any measurable $E$ and $0<s\le1$,
+$$
+ \Pr[Rx\in E\mid B_s]\le \frac{24}{s^2}\sigma(E\cap C(x,s)),\qquad
+ C(x,s)=\{z:|z-x|\le s\}.
+ \tag{S6}
+$$
+To prove this, replace $R$ by $RV$, with $V$ an independent uniform rotation about $x$. This does not change $Rx$. When $Rx=z$ is within $s$ of $x$, write $R=U_z V_0$ with $U_zx=z$, $\|U_z-I\|_{\rm op}=|z-x|$ and $V_0$ fixing $x$. Membership of $RV$ in $B_s$ requires $\|V_0V-I\|_{\rm op}\le2s$. This has probability at most $2\arcsin(s)/\pi\le s$. Divide by (S4). The area of $C(x,s)$ is $s^2/4$ for $s\le2$.
+
+## 3. A bounded odd return
+
+On $N(x)$ a rotation about $x$ through $\theta$ with $\cos\theta=1/3$, $\sin\theta=2\sqrt2/3$, is a unit step. For $0<s\le 1/16$ define
+$$
+ L(s)=\lceil32/s\rceil,\qquad
+ M(s)=1+20L(s)3^{2L(s)},\qquad q(s)=\frac1{16(M(s)+1)} .
+ \tag{S7}
+$$
+There is an odd integer $m\le M(s)$ for which $m$ steps bring every point within $s/2$ of itself. To see this write $z=(1+2\sqrt 2\,i)/3$. No positive power is one. In fact $2\cos(j\theta)=P_j(2/3)$, with $P_0=2$, $P_1=X$, $P_{j+1}=XP_j-P_{j-1}$, is nonintegral for $j\ge1$ since $P_j$ is monic integral. Pigeonhole the $L+1$ points $z^{2j}$ into $L=L(s)$ arcs, obtaining $1\le t\le L$ with $z^{2t}=\exp(i\beta)$ and
+$$
+ 3^{-2L}\le |1-z^{2t}|\le|\beta|\le2\pi/L .
+$$
+The lower bound follows from the real coordinate, whose denominator divides $3^{2t}$. Steps of signed angle $\beta$ from $z$ pass the direction $1$ within one revolution, so for some $0\le a\le1+8\cdot 3^{2L}$ the point $z^{1+2ta}$ is within angular distance $|\beta|$ of $1$. This gives the stated odd return. One can just test the odd integers through $M(s)$ by exact squared chord comparisons.
+
+## 4. Four nested energy choices
+
+Use the six radial cube-face charts $(\pm1,u,v)/\sqrt{1+u^2+v^2}$ with coordinate permutations and $-1\le u,v\le1$, breaking face ties by a fixed priority and using nested half-open dyadic intervals on each face, closed at the last outer endpoint. Level $\ell\ge0$ divides each face into $2^\ell$ equal pieces per coordinate. The side is $d_\ell=2^{1-\ell}$. A cell has chord diameter at most $2d_\ell$ since the normalisation map has derivative norm at most one on the face. Its normalised area is between $d_\ell^2/100$ and $d_\ell^2$ by the area element $(1+u^2+v^2)^{-3/2}/(4\pi)$. The boundary planes of the level number at most $12(2^\ell+1)$. They are the planes of all dyadic grid lines on all six faces, extended through the origin. Use $\mathsf E_\ell$ for conditional averaging and
+$$
+ A_\ell=\sum_a\|\mathsf E_\ell f_a\|_2^2 .
+$$
+This is nondecreasing in $[0,1]$. A difference $A_b-A_a$ for $b\ge a$ is the squared vector $L^2$ distance of the two fields.
+
+Let
+$$
+ \xi_0=2^{-20},\qquad \xi_1=2^{-10}.
+$$
+A point is *very pure* at scale $s$ if some $p_a^s$ is at least $1-\xi_0$, and *pure* if some $p_a^s$ is at least $1-\xi_1$. The labelling $h$ defining $p$ will be chosen in §5.
+
+Here is the recursion. At stage $i$ the earlier dyadic scales $s_1,\ldots,s_{i-1}$ are fixed. Select the row of the following table.
+
+| $i$ | $\theta_i$ | $u_i$ |
+|---|---:|---:|
+|1| $1/512$ | $1/16$ |
+|2| $1/512$ | $q(s_1)$ |
+|3| $q(s_2)/4$ | $1/16$ |
+|4| $q(s_2)/4$ | $q(s_3)$ |
+
+Put
+$$
+ e_i=(\theta_i u_i/8)^2,\qquad
+ \gamma_i=2^{-16}\xi_0 e_i,\qquad
+ \Delta_i=(\gamma_i/2048)^2,\qquad
+ J_i=\lceil 2/\Delta_i\rceil .
+ \tag{S8}
+$$
+In particular the area budget $e_i$ precedes the choice of $s_i$.
+
+A stage receives a starting level $a$ and outputs an ending level. The following planning takes place before any test on $f$.
+
+1. Set $a_1=a$. For $j=1,\ldots,J_i$ give candidate $j$ the largest dyadic scale $s_i$ no larger than
+$$
+ \min(1/16,\ s_{i-1}/2,\ e_i/(64\cdot 2^{a_j})),\qquad s_0=1.
+$$
+2. If $i<4$, let $b_j$ be the ending level of the **entire** stage $i+1$ starting at $a_j+1$ with that extended prefix of scales. At stage $4$ take the least $b_j\ge a_j+1$ with
+$$
+ 2d_{b_j}\le\min\{s_4/4,\ (2^{-38}s_4^3)^8\}.
+ \tag{S9}
+$$
+3. Set $a_{j+1}=b_j$ and continue. The output is $b_{J_i}$.
+
+Run stage 1 from zero. Define the promised absolute rational
+$$
+ c_* =2^{-34}\min_{\text{leaves}} s_4^3 .
+ \tag{S10}
+$$
+This fixed nesting of four finite loops uses integer and rational operations, powers and dyadic rounding. For example (S9) is just a comparison of powers of two. The recursion is primitive recursive even when its constants are treated as input parameters.
+
+Now at each visited stage choose a candidate with $A_{b_j}-A_{a_j}\le\Delta_i$ and descend through its subtree. One exists with difference at most $\Delta_i/2$ by the disjoint energy increments. Denote its starting level by $\ell_i$ and the final selected ending level by $l$. Nesting gives
+$$
+ \sum_a\|\mathsf E_l f_a-\mathsf E_{\ell_i} f_a\|_2^2\le\Delta_i
+ \quad(1\le i\le4).
+ \tag{S11}
+$$
+No modulus for the convergence of conditional expectations has been used.
+
+## 5. Hardening and simultaneous pointwise control
+
+Suppose $\mathcal C(f)\le c_*$. Put $F=\mathsf E_l f$ and $F^{(i)}=\mathsf E_{\ell_i} f$. By (S3), (S9), (S10),
+$$
+ \mathcal C(F)\le 2^{-33}s_4^3.
+$$
+Replace each of these five fields on its own cells by rational probability vectors with coordinate errors at most $\kappa=\min_i\gamma_i/8192$. This precaution permits exact threshold tests. Use the same threshold $t$ for every vector, assigning the **first** coordinate at least $t$. A label always exists. Use the uniform threshold on
+$$
+ t=\frac{3}{16}+\frac{j}{16P},\qquad
+ 0\le j<P,\quad P=\lceil64/\min_i\gamma_i\rceil .
+$$
+The slight shortening of the suggested interval leaves a buffer for rounding. Call the terminal hard field $h$ and the coarse hard fields $h_i$. The probability that two rounded vectors receive different labels is at most $16$ times their $\ell^1$ distance plus $4/P$, by counting threshold crossings in the four coordinates. Thus for $E_i=\{h\ne h_i\}$,
+$$
+ \mathbb E_t\sigma(E_i)
+ \le16(2\sqrt{\Delta_i}+8\kappa)+4/P
+ \le 3\gamma_i/32 .
+$$
+Markov and the union bound give one threshold with all four errors at most $\gamma_i/2$. For subsequent use it suffices to choose them below $\gamma_i$. The coordinate assigned to $h$ has unrounded $F$-value at least $1/8$, so $\mathcal C(h)\le64\mathcal C(F)\le2^{-27}s_4^3$. Equations (S4)–(S5) now give
+$$
+ p_a^s(x)+p_a^s(y)\le1+\xi_0
+ \quad(s_4\le s\le s_1,\ |x-y|=1).
+ \tag{S12}
+$$
+
+We claim there are finite unions $D_i$ of spherical strips and caps with $\sigma(D_i)\le e_i$ such that for $x\notin D_i$,
+$$
+ p_{h_i(x)}^s(x)\ge1-\xi_0
+ \quad\text{for all dyadic }s_4\le s\le s_i .
+ \tag{S13}
+$$
+Here are finite details of the required maximal estimate. First exclude from level $\ell_i$ all strips $|v\cdot x|\le s_i$ for the unit normals $v$ of its boundary planes. Their total measure is at most $24\cdot 2^{\ell_i}s_i\le 3e_i/8$. Off these strips every point at distance at most $s_i$ has the same coarse cell as $x$.
+
+Write $d=d_l$ and use the terminal cell centres as a net of radius at most $s_4/4$. At each dyadic $s_4\le s\le s_i$ and each such centre $z$ count terminal cells of $E_i$ with centres within $2s$ of $z$. If the count $N$ satisfies $Nd^2>\xi_0 s^2/24$, mark the cap $C(z,3s)$. All counted cells lie in this cap. By the lower area bound it contains $E_i$-mass greater than $\xi_0s^2/2400$. Conversely, if $x$ violates (S13) off the strips at scale $s$, then (S6) gives $\sigma(E_i\cap C(x,s))>\xi_0s^2/24$. Taking the centre $z$ of the cell of $x$, all terminal cells contributing this mass are counted, hence the cap is marked.
+
+Process marked caps in decreasing order of scale. Keep a centre at scale $s$ unless its distance to a previously kept centre at scale $S$ is at most $3s+3S$. The kept caps are disjoint. Every witness $x$ above is within $7S$ of some kept centre of scale $S\ge s$. The enlarged caps $C(z,7S)$ therefore cover all remaining bad points, and have total area at most
+$$
+ \frac{49}{4}\sum_{\rm kept} S^2
+ \le \frac{29400}{\xi_0}\sigma(E_i)
+ \le \frac{29400}{65536}e_i .
+$$
+Together with the strips this is less than $e_i$. This proves (S13) with no factor for the number of dyadic scales. Every marking and separation test uses only integer counts and algebraic distances.
+
+## 6. Three odd chains
+
+For each $i$ let $w_i(y)=T1_{D_i}(y)/u_i$. By (S2) and (S8), for **every** $x$,
+$$
+ \int w_i(y)\,d\nu_x(y)\le\theta_i/2 .
+ \tag{S14}
+$$
+
+For $i=1$ or $3$, call $y$ good for the pair $(i,i+1)$ if $w_i(y),w_{i+1}(y)\le1$. I claim that such a $y$ is pure at **every dyadic scale** $s_4\le s\le s_{i+1}$, with the same label throughout.
+
+Suppose purity fails at one such scale $s$. The largest probability at $y$ is at least $1/4$ and the sum of the other three exceeds $\xi_1$. Thus two labels have probabilities greater than $2\xi_0$. At a point $z\in N(y)\setminus D_{i+1}$ the very pure label at $s$ cannot be either, by (S12). Use the odd return with scale $s_i$ to take $m\le M(s_i)$ steps on $N(y)$. With a uniform starting point, each point along this chain is uniform on $N(y)$. The cost of avoiding $D_{i+1}$ at all points and $D_i$ at the two endpoints is bounded by
+$$
+ (m+1)u_{i+1}+2u_i\le 3/16 <1 .
+$$
+Fix a chain avoiding them. At scale $s$ the very pure labels must alternate between the two remaining possibilities, since neighbours cannot share a very pure label by (S12). Its endpoint labels are different because $m$ is odd. But the endpoints are also outside $D_i$. At each endpoint (S13) for $i$ identifies the label at scale $s$ with the label at $s_i$, by uniqueness of a very pure label. The endpoints are within $s_i/2$, so these latter labels agree by §2. This contradiction proves purity at every tested scale. The adjacent-scale observation of §2 then gives one common label for all of them.
+
+It follows from (S14) that for every $x$ all but at most $1/512$ of $N(x)$ are pure throughout $[s_4,s_2]$ at the dyadic scales, and all but at most $q(s_2)/4$ are pure at $s_4$. The final argument can use the majorants $w_i$ themselves, with no integration of a threshold set.
+
+Fix any $x$. If two labels have probability at least $1/128$ at scale $s_4$, a pure point of $N(x)$ at this scale cannot carry either label by (S12), since $1/128>\xi_1+\xi_0$. Use the odd return at $s_2$ and require every point of the chain to be good for $(3,4)$ and both endpoints good for $(1,2)$. With $m\le M(s_2)$ the expected sum of the corresponding $w_i$ along the chain is at most
+$$
+ (m+1)q(s_2)/4+2/512<1 .
+$$
+Some chain meets all requirements. The same two-label alternation at $s_4$ forces different endpoint labels. The endpoints are pure with the same individual labels up to $s_2$, where their proximity forces agreement. This is impossible.
+
+Thus each $x$ has one label of probability greater than $1-3/128$ at $s_4$. Since $3/128<1/32$, any two points within $s_4/2$ have the same such label. In particular join the endpoints of a unit chord by normalising the line segment between them and dividing its parameter interval into $\lceil8/s_4\rceil$ equal parts. The original segment has norm at least $\sqrt3/2$, so consecutive points of this chain have distance less than $s_4/2$. The two endpoints now have the same dominant label, contradicting (S12). This proves (S10) and (S1).
+
+## 7. Finite interpretation and use in three-space
+
+For general Borel fields the proof above uses ordinary bounded integrals. For a finite arithmetic application it suffices that $f$ on the sphere is constant on a partition by finitely many algebraic plane cuts, with rational or algebraic values. This includes the restrictions of periodic grid colourings to spheres about algebraic centres. The same proof is available with uniformly approximable cut data when one uses the indicated error bounds. Here are details about uniformity.
+
+1. The chart averages use area integrals of the field over cells. A slab $|v\cdot x-t|\le b$ with unit normal has normalised area at most $b$, by the uniform height law. Sample uniform points on the sphere via uniform height and longitude, or use the chart Jacobian. The slab bound and the lower cell-area bound in §4 give explicit error budgets for all conditional averages. At a visited stage approximating each endpoint energy to $\Delta_i/16$ permits selection of a difference at most $\Delta_i$ since some difference is at most $\Delta_i/2$. Probability vectors may be rounded inside the simplex by flooring approximate coordinates and distributing the residual, or by finite mesh search with the slack $\kappa$. The threshold search and all error measures in §5 have slack by the gap between $\gamma_i/2$ and $\gamma_i$.
+2. A uniform unit quaternion can be sampled in complex coordinates as
+$$
+ \left(\sqrt u\,e^{2\pi i v},\,\sqrt{1-u}\,e^{2\pi i w}\right),
+ \qquad 0\le u,v,w<1
+$$
+with uniform independent parameters, by the surface element. Parameter mesh $b\le1$ perturbs the quaternion by at most $20\sqrt b$ and the rotation in operator norm by at most $40\sqrt b$ by the conjugation formula. For a perturbation $a\le1/16$ of the rotation, changes of cell membership require a point within one of the boundary slabs of width parameter $a$. Each endpoint marginal is uniform. Changes in $B_s$ require a norm within $a$ of $s$, of probability at most $2a$ for $s\le1/16$ by (S4). These bounds suffice for finite quadrature of all such integrals, using (S4) again in a conditional probability. The same estimates apply to a frame and an extra independent angle for the two-step law. For instance $\|Tg\|_2^2$ is the mean of $g(z)g(z')$ on two independent neighbours of a uniform point, so both observed endpoints have uniform area marginals. The singular kernel in §1 was explicitly truncated before any continuity estimate.
+3. For (S14) and the last chain, the indicators $1_{D_i}$ only use one-dimensional cut thresholds $|t|\le1/16$ for strips or $t=1-(7S)^2/2\ge3/4$ for enlarged caps. Uniformly on every circle $N(y)$ the fraction in a strip $|v\cdot z-t|\le a$ for such a boundary is at most $8\sqrt a$ when $a\le1/16$. Indeed on this circle $v\cdot z=A+B\cos u$, where $A=(v\cdot y)/2$ and $B=(\sqrt3/2)\sqrt{1-(v\cdot y)^2}$. If $B<1/8$ that strip is missed. Otherwise the allowed interval in $\cos u$ has length at most $16a$, and an interval of length $d$ has arcsine mass at most $2\sqrt d$ by integration at the endpoints. Sum this bound over the boundary list. Coupling nearby circles by a rotation moving all their points by at most $|y-y'|$ gives the same square-root modulus for each term of $T1_{D_i}$. Thus all the $w_i$ have explicit moduli, including the divisors $u_i$.
+4. Only algebraic centres in the final short-step chain are needed, starting for example with $(0,0,1)$ and $(\sqrt3/2,0,1/2)$. In the last odd chain the continuous sum of the $w_i$ has mean below $1/2$, so sufficiently fine equally spaced samples on that circle find an algebraic starting point with sum below one. The preceding two odd chains only avoid finite unions of strips and caps, with total excluded probability below $1/2$. Equally spaced samples suffice there too, by the preceding boundary estimate or by counting endpoints of arcs. Each step uses the fixed algebraic sine and cosine from §3 and the odd index in (S7). Arithmetic comparisons of real probabilities in the proof can use a single fixed type of Cauchy evaluation table. No induction through increasingly complicated sets of probability laws or weak limits is needed.
+
+For a periodic grid colouring of $\mathbb R^3$ with spherical mean conflict $\mu$, write $g_a(x)$ for the area fraction of label $a$ on the unit sphere about $x$, and $c(x)$ for the mean conflict on that sphere. Then for every triple $I$,
+$$
+ \sum_{a\in I}g_a(x)\ge 2c_*-2c(x),\qquad
+ \mathbb E_x c(x)=\mu
+$$
+with $x$ uniform modulo the period. The identity uses the uniform direction of the difference of the two random chord endpoints and translation of the centre. Ball averaging therefore gives exactly the same triple estimate with the ball average of $c$ on the right. The stated bound on the sphere does not by itself supply the other quantitative overlap estimates in three-space.

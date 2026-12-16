@@ -1,0 +1,690 @@
+# A finite planar averaging lemma for all lattice characters
+
+This proof develops the finite rotation argument of Benjamin Przybocki's *A finite construction of a six-chromatic unit-distance graph*, Appendix A, especially §§A.1, A.6–A.7, A.10–A.12 and A.16–A.18. It uses complete finite rotation boxes. The changes below are a single Gaussian for the geometric comparison, four distributions for the cube directions, a fixed normalization by the mass of a pair of roots, and redundant line probes that allow arbitrary odd tag order. This loses the small tower height of the sparse construction. It gives explicit recurrences independent of the coordinate heights for the **numbers** of rotations. The conclusion is uniform for individual characters, including the lattice characters in [Davies, §3](https://arxiv.org/html/2610.12301v1#S3).
+
+Identify the plane with $\mathbb C$. Put $\mathrm e(t)=\exp(2\pi i t)$, and measure phase distances in turns in $\mathbb R/\mathbb Z$. A character is written additively as $\phi(x)\in\mathbb R/\mathbb Z$, so its complex value is $\mathrm e(\phi(x))$. We require additivity on the additive group of any number field containing the complex algebraic numbers specified by the construction. Only finitely many additions will be used, with no continuity condition. All rotations below have algebraic entries. All probabilities denoting actual lists in the conclusion are uniform, allowing repetitions.
+
+**Planar averaging lemma.** Given a nonempty finite list $Z$ of algebraic plane vectors and rationals $0<\varepsilon<1$, $0<\kappa\le1$ with $|z|\ge\kappa$ for $z\in Z$, construct a multiset $\mathcal R$ of rotations and a positive integer $H(\varepsilon)$. For every character there is a finite subprobability $\nu$ on ordinary plane frequencies of norm at most $H(\varepsilon)/\kappa$, supported on at most $|\mathcal R|$ points, such that
+$$
+ \left|\mathbb E_{R\in\mathcal R}\mathrm e(\phi(Rz))
+       -\sum_\xi \nu(\xi)\mathrm e(\xi\cdot z)\right|<\varepsilon
+             \qquad(z\in Z).                                             \tag{P1}
+$$
+The same $\nu$ works for all the listed vectors. It may depend on the character. The cap precedes the list, and there is no upper bound required on $|z|$. In an application to a nonnegative radial inequality its constant term at infinite frequency must be nonnegative, accounting for the missing mass. One should separate zero vectors into that constant term **before** using the lemma.
+
+Here is the key test from which we derive (P1). For rational $0<a<1$ there are positive rationals $b=b(a)$ and an integer $H_*=H_*(a)$ with the following property. Give an algebraic unit vector $\zeta$, a finite algebraic probe list $B$ and a rational $0<\delta<1$. We construct a finite rotation list $\mathcal W$ such that
+$$
+ \left|\mathbb E_{R\in\mathcal W}\mathrm e(\phi(R\zeta))\right|\ge a
+ \quad\Longrightarrow\quad
+ \Pr_{R\in\mathcal W}(\phi\circ R\in\mathcal A(B,H_*,\delta))>b.           \tag{P2}
+$$
+Here $\mathcal A(B,H,\delta)$ consists of phases admitting one ordinary vector $|\xi|<H$ with
+$\|\phi(y)-\xi\cdot y\|_{\mathbb R/\mathbb Z}<\delta$ for all $y\in B$. We use open bands for ease in arithmetic. Existence is equivalently witnessed by rational $\xi$, since the tests are finite and strict. Angles and any equality comparisons between computed real numbers used in proving the implication are auxiliary to the proof. The list $\mathcal W$ is computed without the character.
+
+## 1. From the test to the simultaneous assertion
+
+Take $\varepsilon_0=1/\lceil1/\varepsilon\rceil$, $a=\varepsilon_0/16$, $\delta=\varepsilon_0/64$, $H(\varepsilon)=H_*(a)$ and $L=1+\lceil1/(ab)\rceil$. Set $B_0=Z$. At stage $i<L$ take a product of independent test boxes (P2), one for each original $z\in Z$, with
+$$
+                  \zeta=z/|z|,\qquad B=B_i/|z|.
+$$
+Let $r_i(w)$ be the product of their rotations for the choice $w$ in this stage. Put
+$$
+ B_{i+1}=B_i\ \cup\
+  \left\{\frac{r_i(w')}{r_i(w)}y\ \bigg|\ y\in B_i,\ w,w'\text{ in this stage}\right\}.
+$$
+Use all choices of all $L$ stages, multiplying the rotations, for $\mathcal R$.
+
+Fix a character. In the uniform product space call $A_i$ the event that $\phi$ composed with the total rotation lies in $\mathcal A(B_i,H_*/\kappa,\delta)$. Let $I_i$ be the union of the entire stage-$i$ fibers contained in $A_i$. As all the representative ratios occur in the next list, rotating an ordinary approximant gives
+$$
+                          A_{i+1}\subset I_i\subset A_i.
+$$
+Thus for some $i$, $\Pr(A_i\setminus I_i)<ab$. Fix any original $z$, condition on all coordinates except its test box at this stage, and denote their total rotation by $v$. The event $I_i^c$ is constant on each such fiber. On a fiber on which the mean of $\mathrm e(\phi(v Rz))$ has magnitude at least $a$, apply (P2) to $y\mapsto\phi(v|z| y)$. More than a $b$ fraction lies in $A_i$, since rescaling the approximant divides its norm by $|z|$. Therefore the fibers of this kind in $I_i^c$ have total probability less than $a$. On the other fibers in $I_i^c$ the magnitude of the conditional mean is below $a$. The unnormalized contribution of $I_i^c$ is at most $2a$ for each $z$. On $I_i$ choose one approximant per atom and give it that atom's original mass. This yields (P1) since $2a+2\pi\delta<\varepsilon$. The proof needs no component selection simultaneous across different characters.
+
+If $B_+\ge1$ is rational and $|z|\le B_+$, truncate each retained frequency towards zero coordinatewise on the mesh $1/\lceil128(1+B_+)/\varepsilon\rceil$. Its norm does not increase, and the change of any retained character value is at most $2\pi\sqrt2\,\varepsilon/128$. Thus one may use rational grid frequencies, keeping the discarded contribution below $\varepsilon/2$ in magnitude for every $z$, and the pointwise error below $\varepsilon/2$ on every retained atom. This also bounds the numerical descriptions of the witnesses needed in an iteration.
+
+Every character on the lattice generated by the actual rotated vectors extends to this calculation. Indeed its integral basis is also rationally independent. Lift the values on that basis to $\mathbb R$, extend the resulting rational-linear map to a rational basis of the finite ambient vector space, then reduce modulo one. This uses at most finite rational and integer linear algebra. The proof will give the ambient number field or equivalently a finite list of algebraic numbers whose joint field suffices.
+
+## 2. A uniform arithmetic circuit
+
+The proof of (P2) propagates a positive coefficient through two operations on nonnegative algebraic lengths. They are
+$$
+                        |A-B|,\qquad \sqrt{AB}.                         \tag{P3}
+$$
+We first specify the required inputs, comparisons and number of operations. All constants through the choice of a short interval and a terminal positive margin depend only on $a$.
+
+Put $a_0=a^2/8$, $\theta=a_0^2/4$, $J_0=\lceil4/a_0^2\rceil$. We will have functions $M_s(z)$, $0\le s\le S$, real, even and between zero and one, with $M_0(0)=1$ and $M_0$ positive definite. Here positive definite means that $(M_0(z_i-z_j))_{i,j}$ is positive semidefinite on every list used. Suppose $M_0(\zeta)\ge2a_0$. On any finite set $\mathcal D$ of directions require the following comparisons to accuracy $a_0^2/8$.
+$$
+ M_0(\zeta)\simeq M_0(1),\qquad M_0(u^2)\simeq M_0(1),\qquad
+ M_0(u^2-v^2)\simeq M_0(2|\operatorname{Im}(u/v)|)
+ \quad(u,v\in\mathcal D).
+$$
+There are at most $J_0$ directions $q_j$ from $\mathcal D$ such that every $u\in\mathcal D$ satisfies
+$$
+                   M_0(2|\operatorname{Im}(u/q_j)|)\ge\theta             \tag{P4}
+$$
+for at least one $j$. To see this, keep adding a direction that fails all previous tests. For $t$ directions so obtained, the Gram vectors at $u^2$ have inner products at least $a_0$ with the unit vector at zero. Distinct vectors have inner products below $a_0^2/2$, since $|u^2-v^2|=2|\operatorname{Im}(u/v)|$. The squared norm of the sum is at least $t^2a_0^2$ and at most $t+t(t-1)a_0^2/2$. This forces termination. This proof needs only the named finite comparisons.
+
+Choose $3J_0+1$ directions in $\mathbb Q(\sqrt2,i)$ such that any four form a rational basis. Here is a bounded construction. For $t=x+y\sqrt2$ use
+$$
+              r(t)=\frac{1-t^2+2it}{1+t^2}.
+$$
+The rational coordinate functions have a common denominator clearing by multiplication with the conjugate of $1+t^2$ in $\mathbb Q(\sqrt2)$. The numerators have degree at most four. The values at $0,1,\sqrt2,1+\sqrt2$ span the field, so a nonzero rational linear form gives a nonzero numerator polynomial. Avoid the spans of subsets of up to three previously chosen vectors, putting each proper span inside a rational hyperplane. With $M=3J_0+1$ there are fewer than $(M+1)^4$ such hyperplanes. Their product polynomial has degree below $4(M+1)^4$ and cannot vanish on the full grid $0\le x,y\le4(M+1)^4$ by the one-variable root bound in succession. This constructs the set $\mathcal S$ of directions with bounded searches. Take the first admissible pair $(x,y)$ in lexicographic order at each step.
+
+For each four-element subset $T$ of $\mathcal S$ express $1,\sqrt2,i,i\sqrt2$ in its basis. Let $W\ge1$ be the ceiling of the maximum absolute coefficient sum and $D\ge1$ the least common denominator over these expressions. Then for $|z|=1$ we have
+$$
+                     \max_{d\in T}|\operatorname{Im}(dz)|\ge c,
+ \qquad c=1/(2W),
+$$
+by using the expressions for $1,i$. Choose the least positive $f$ with $4D\,2^{-f}<c$, put
+$$
+       \gamma=D(\sqrt2-1)^f,\qquad \lambda=2\gamma,
+       \qquad I=(\gamma/4,\gamma/2).
+$$
+Thus $4\gamma<c$ and $I\subset(0,1)$. Both $\gamma$ and $i\gamma$ have integral expressions in each basis $T$ with absolute coefficient sums at most $E=2DW\,3^f$. Indeed the sum of absolute coefficients in the basis $1,\sqrt2$ for $(\sqrt2-1)^f$ is at most $3^f$ by induction.
+
+For any direction $u$ put $du$ for all $d\in\mathcal S$ into $\mathcal D$. One label $q_j$ covers four of them by (P4). Let $y_d=2|\operatorname{Im}(du/q_j)|$ for those four $d$. The maximum $p$ of the four numbers is at least $2c>4\lambda$. Starting with these inputs, with $0$ also available, we can construct
+$$
+              \lambda|\operatorname{Re}(u/q_j)|,\qquad
+              \lambda|\operatorname{Im}(u/q_j)|                        \tag{P5}
+$$
+by at most $8(E+1)$ operations (P3). They are absolute values of signed integer combinations using $i\gamma,\gamma$ respectively. For each target choose signs making the result nonnegative, using signs of the imaginary projections of the four inputs, and evaluate modulo $p$. A negative input $-y$ has residue $p-y$ if $0<y<p$. Inputs $0,p$ give residue zero. For residues $v,w$ with $v+w<p$ use
+$p-((p-v)-w)$ and for $v+w>p$ use $v-(p-w)$. A sum of exactly $p$ gives zero. All subtractions in these instructions have nonnegative results, so are permitted by (P3). Each target is below $p$. Thus the final residue is exactly the target.
+
+For $0\le x,y\le\lambda$ and $n$ a power of two, we can now construct
+$$
+                     |x^n\pm y^n|^{1/n}.                              \tag{P6}
+$$
+Use any available $p>4\lambda$ for additions under that cap. The case $n=1$ is immediate. For $n\ge2$ factor $X^n\pm Y^n$ into linear factors from roots of unity. A nonreal conjugate pair $u,\bar u$ gives a quadratic with square root
+$$
+     \sqrt{(x+y+B)(x+y-B)},\qquad B=\sqrt{((2+2\operatorname{Re}u)x)y}.
+$$
+Here $B\le x+y$, and $x+y+B\le4\lambda$. To construct $|2\operatorname{Re}u|x$ start at roots $1,-1$ with $2x$, and recur using
+$$
+            |2\operatorname{Re}u|x=\sqrt{((2+2\operatorname{Re}(u^2))x)x}.
+$$
+The signs used for the additions or subtractions are known. The two real factors in the minus case together give $\sqrt{(x+y)|x-y|}$. Take the balanced geometric mean of the resulting $n/2$ values. This gives (P6), since all occur with the same exponent. These instructions take at most $100(n+1)^2$ operations, allowing three subtractions per addition and at most $1+\log_2 n$ halvings per root.
+
+If two directions have their coordinate magnitudes available scaled by $\lambda$ after taking $n$-th roots, geometric means give each coordinate-product magnitude scaled by $\lambda$ after taking $2n$-th roots. Formula (P6) with exponent $2n$, using the signs of the actual products, gives the two scaled $2n$-th rooted magnitudes for the product direction. Thus a balanced binary tree of $N$ directions yields scaled $N$-th rooted magnitudes, starting with ordinary coordinate magnitudes scaled by $\lambda$. The inputs to (P6) remain at most $\lambda$ throughout.
+
+Put $D_0=J_0!$ and let $N$ be the least power of two at least $2D_0$. For any prescribed finite list of algebraic $t\in I$ form
+$$
+      v=(t/\lambda)^N+i\sqrt{1-(t/\lambda)^{2N}},\qquad w^{D_0}=v.
+$$
+Take one algebraic unit root $w$ and put $dw^j$ in $\mathcal D$ for all $0\le j\le J_0$, $d\in\mathcal S$, for all listed targets at once. For each target two exponents $j<\ell$ have the same label $q$ in the construction of (P5). Their two directions $w^j/q,w^\ell/q$ give $w^{\ell-j}$ by multiplying one by the inverse of the other. The coordinate magnitudes for inverses are unchanged. Raising this product to $D_0/(\ell-j)$ gives $v$ using an even number at most $N$ of factors. Pad to $N$ by pairs of a direction and its inverse. Using the coordinates from (P5), the tree yields $\lambda|\operatorname{Re}v|^{1/N}=t$. A bound on the total number of operations for a **single** target is
+$$
+    G=32(E+1)+10^4(N+1)^3,\qquad S=2G.                                \tag{P7}
+$$
+The same comparisons and levels serve the entire target list. In particular $G,S$ are independent of its length and coordinate descriptions.
+
+For prescribing all possible requests in advance take
+$$
+ \mathcal T_0=\{0,1\}\cup\{2|\operatorname{Im}(u/v)|:u,v\in\mathcal D\},
+ \quad
+ \mathcal T_{i+1}=\mathcal T_i\cup
+  \{|A-B|,\sqrt{AB}: A,B\in\mathcal T_i\},\qquad 0\le i<G.
+$$
+Write $\mathcal T=\mathcal T_G$. The circuit uses only these lengths. This larger list avoids a dependence of the rotations on the outcome of any packing choice.
+
+Choose rational margins as follows.
+$$
+ r_0=\theta,\qquad r_{i+1}=\big(4^{-S}r_i^{\,2\cdot32^S}/8\big)^8
+ \quad(i<G),\qquad
+ \rho=r_G,\quad d=(\rho/2^{20})^4,\quad b=a\rho/1024.                \tag{P8}
+$$
+We will prove $M_s(0)\ge1-2d$ for $0\le s\le S$, and the following inequalities whenever the successor index is at most $S$.
+$$
+\begin{split}
+  M_{s+1}(z)&\ge (M_s(z)-2d)_+^2,\\
+  4^{-s}(M_s(A)M_s(B))^{32^s}
+       &\le 3 M_{s+2}(x)^{1/8}+100\sqrt d,\qquad
+       x=|A-B|,\ \sqrt{AB}\quad(A,B\in\mathcal T,\ A,B>0).
+\end{split}                                                          \tag{P9}
+$$
+This will imply $M_S(t)\ge\rho$ at every target. Indeed at even level $2i$ keep values of at least $r_i$ for the inputs furnished by (P4) and every value so far computed in one recipe. At the next level pair, retention twice gives at least $r_i^4/64\ge r_{i+1}$, using $2d\le r_i^2/8$. For a new gate its left side in (P9) is at least $8r_{i+1}^{1/8}$, while $100\sqrt d<\rho$. This gives the required margin. Zero operands use retention or the value at zero. Pad shorter computations by retention. Each target uses its own collection of good inputs, with a common $M_s$ at each level. This argument explains why the scalar margins are chosen before the number of tests.
+
+## 3. Finite line probes and an odd cyclic tag
+
+Choose a dyadic closed interval $[c_1,c_2]\subset I$ of positive length. For example use two successive interior mesh points with mesh $<\gamma/32$, obtained by taking the first dyadic mesh $<2^{-2f-6}$. Put $\mu=(c_2-c_1)/2$, $\eta=\rho/16$, $C=2/(c_2-c_1)+4$. Choose $h=\eta\mu/(32C)$ and $K=2+\lceil16/(\eta\mu h^2)\rceil$, and let $H_{\rm line}=K+1$.
+
+For any finite list of real algebraic probes $b_1=1,b_2=\sqrt2,b_3,\ldots,b_m$ and any $0<\tau<1$, we can now give a probability on a list of algebraic $t\in I$ such that for every phase $\varphi$
+$$
+       |\mathbb E_t\mathrm e(\varphi(t))|\le\eta
+       \quad\text{unless}\quad
+       \exists y\in[-H_{\rm line},H_{\rm line}]
+       \quad\max_j\|\varphi(b_j)-y b_j\|<\tau .                        \tag{P10}
+$$
+No independence or basis hypothesis is imposed on these probes. Let
+$$
+ R=1+\left\lceil\frac{16K^2}{\mu}+\frac{8K}{\eta\mu\tau}\right\rceil,
+ \qquad t_\ell=\left\{\sum_{j=2}^m \ell_j b_j\right\},
+ \qquad 0\le\ell_j<R.
+$$
+Use the tent function $w$ with support $[c_1,c_2]$, height one and midpoint peak. Weight each $t_\ell$ by $w(t_\ell)$, discarding zero weights, and normalize. There are at most $R^{m-1}$ targets.
+
+For the proof take $\vartheta\in[-1/2,1/2]$ lifting $\varphi(1)$ and $\vartheta_j$ lifting $\varphi(b_j)$. Exact additivity gives
+$$
+ w(t_\ell)\mathrm e(\varphi(t_\ell))
+   =g_\vartheta(t_\ell)\mathrm e\left(\sum_{j=2}^m\ell_j
+                      (\vartheta_j-\vartheta b_j)\right),\qquad
+ g_\vartheta(x)=w(x)\mathrm e(\vartheta x),\quad 0\le x\le1.
+$$
+The periodic extension of $g_\vartheta$ has Lipschitz constant at most $C$. Interpolate at $r/U$, $0\le r<U$, using the kernel
+$F_K(x)=K^{-1}|\sum_{j=0}^{K-1}\mathrm e(jx)|^2$ and coefficient $1/U$, where $U>K$ is divisible by the denominators of the tent knots. The kernel weights sum to one by finite orthogonality, and away from circular distance $h$ the kernel is at most $1/(4Kh^2)$. Thus the interpolation error is at most $Ch+1/(2Kh^2)\le\eta\mu/8$. The polynomial coefficients have modulus at most one and vanish at frequencies $|j|\ge K$. For $\vartheta=0$ the constant coefficient is exactly $\mu$ by summation of the linear pieces. The nonconstant terms averaged over the box cost at most $4K^2/R$ since $\|j\sqrt2\|\ge1/(4K)$ for $0<|j|<K$, by multiplying the difference to the nearest integer by the corresponding sum. Hence $\mathbb E_\ell w(t_\ell)\ge\mu/2$.
+
+If the exception in (P10) fails, for each $|j|<K$ the choice $y=\vartheta-j$ matches the first coordinate exactly. Some coordinate from 2 to $m$ then gives a geometric sum bounded in mean by $1/(2R\tau)$. Summing the terms and adding interpolation error costs at most $K/(R\tau)+\eta\mu/8$. Division by the lower bound for the weight gives (P10). All constants before $R$ are independent of the probes and $\tau$.
+
+Let $M$ be the least odd integer $>16(S+2)/\rho$ and let $\mathcal U$ be the $M$-th roots of unity. For each ordered pair of distinct $u,v\in\mathcal U$ put
+$$
+         \alpha=\frac{v}{v-u},\qquad \beta=\frac{-u}{v-u}.
+$$
+Then $\alpha(1-gu)+\beta(1-gv)=1$ for any $g$. Define probe lists $B^{(0)}=B$ and
+$$
+ B^{(j+1)}=B^{(j)}\ \cup\
+  \{\alpha y,\beta y:y\in B^{(j)},\ u,v\in\mathcal U,\ u\ne v\}
+       \quad(0\le j<S).
+$$
+For every distinct ordered triple $u_0,u_1,u_2$ put $A=u_1-u_0$ and $A'=u_2-u_0$. For every $y\in B^{(S)}$ write $y=A t + A't'$ with real algebraic $t,t'$. This is possible since the points of a triple on a circle are noncollinear. Include these $t,t'$ as the real probes in (P10) after $1,\sqrt2$. Take
+$$
+ C_0=8M^3,\quad C_1=M,\quad
+ H_*=1+C_0 C_1^S H_{\rm line},\quad \tau=\delta/2^{S+4}.               \tag{P11}
+$$
+In fact $|\alpha|+|\beta|\le C_1$ since a nonzero chord has length at least $4/M$, by $\sin x\ge2x/\pi$ on $[0,\pi/2]$. The determinant $|\operatorname{Im}(A\overline{A'})|$ is half the product of the three chord lengths, by expanding with $\bar u=1/u$ on the circle. Thus
+$2(|A|+|A'|)/|\operatorname{Im}(A\overline{A'})|\le C_0$.
+Apply (P10) now and use its targets for §2. This completes the list of lengths and directions before constructing the averaging box.
+
+Here is the resulting phase estimate. Fix phases $\phi_1,\phi_2$, algebraic scalars $g_j$ and independent uniform $u,u_1,\ldots,u_s\in\mathcal U$ with $s\le S$. Set $w=\prod_{j=1}^s(1-g_j u_j)$. If $\phi_1\notin\mathcal A(B,H_*,\delta)$, the phase on real algebraic $t$ in the common field given by
+$$
+                   \varphi(t)=\phi_1(wut)-\phi_2(wt)                    \tag{P12}
+$$
+satisfies the exception in (P10) with probability at most $(s+2)/M$.
+
+Indeed if for fixed $w$ three distinct root tags work, subtract the first approximating equation from the other two on the probes. The center $\phi_2(wt)$ cancels. Thus the two directions $A,A'$ carry ordinary line frequencies of size at most $2H_{\rm line}$ to accuracy $2\tau$. Solve for a single ordinary plane frequency with these two projections, of norm at most $C_0 H_{\rm line}$. Using the two probes per $y$ gives error $<4\tau$ for $\phi_1(w y)$ on all $B^{(S)}$. The cost of allowing at most two successful root tags is $2/M$.
+
+For each cube factor fix all other tags. If two distinct tags $u,v$ give plane approximants of norm at most $H'$ and error $<\delta'$ on $B^{(j)}$, use their values at $\alpha y,\beta y$ for $y\in B^{(j-1)}$. The displayed identity for $\alpha,\beta$ gives an approximant after removing this factor, with norm at most $C_1 H'$ and error $<2\delta'$. Multiplication by a complex scalar acts on a real linear functional by precomposition and increases its norm by at most the modulus of that scalar. Removing a factor costs at most $1/M$ in probability, conditional on the remaining tags. Repeating gives the estimate since $4\cdot2^S\tau<\delta$. This uses no division of a phase or assumption of invertibility of $1-g_j u_j$. Taking the extra probes directly avoids the integral unit requirement of interpolation on one fixed lattice.
+
+## 4. Gaussian averaging operators
+
+All operators below act on finite spaces. Use product discrete Gaussian words in $\mathbb Z^m$ with law proportional to $\exp(-\pi |v|^2/A)$, reduced modulo an odd $P$, and tensor with the uniform cyclic tag of order $M$. Write $\kappa_A$ for the probability, $K_A$ for its averaging operator on a stationary abelian action $U_v$, and $D_A$ for averaging $U_{2v}$ with that same probability. The ordinary shift convention is $U_v f(x)=f(x+v)$. Define the probability and its operator, both denoted by $\Lambda_A$ when unambiguous, by
+$$
+             \Lambda_A=(K_A+K_{2A}+D_A+D_{2A})/4.                      \tag{P13}
+$$
+Use $\kappa_A$ for the geometric comparison and $\Lambda_A$ for every cube direction. For $A\ge64+m$ all four operators are positive self-adjoint Markov operators. We need the following estimates, with constants independent of $m$ and $P$.
+
+At frequency $k$ on the non-tag coordinates put $s(k)=\sum_i\|k_i/P\|^2$. At tag frequency zero the multiplier $\lambda_A(k)$ of $K_A$ satisfies
+$$
+       e^{-\pi A s(k)}\le\lambda_A(k)\le e^{-\pi A s(k)/2}.             \tag{P14}
+$$
+The estimate for the unshifted Gaussian holds for $A\ge32$. On the other tag frequencies all the multipliers are zero, since $M$ is odd. For (P14) in one coordinate at distance $\Delta\le1/2$ from an integer, the Fourier formula for the Gaussian gives
+$$
+ \lambda_A(\Delta)= e^{-\pi A\Delta^2}
+  \frac{1+2\sum_{n\ge1} e^{-\pi A n^2}\cosh(2\pi A n\Delta)}
+       {1+2\sum_{n\ge1} e^{-\pi A n^2}} .
+$$
+The ratio is at least one. For $\Delta\ge1/4$ it is at most $1+2\sum_{n\ge1}e^{-\pi A n(n-1)}\le4\le e^{\pi A\Delta^2/2}$. For smaller $\Delta$ use $\cosh x-1\le x^2 e^{|x|}/2$. The ratio is at most
+$$
+ 1+4\pi^2 A^2\Delta^2
+          \sum_{n\ge1}n^2 e^{-\pi A n(n-1/2)}
+ \le 1+12\pi^2 A^2\Delta^2 e^{-\pi A/2}\le e^{\pi A\Delta^2/2}.
+$$
+The sum bound follows by $n(n-1/2)\ge n/2$ and the differentiated geometric series. Multiply over coordinates. All operator comparisons follow by finite Fourier projections, using $\sum_v \overline{\chi(v)}U_v/|G|$ for a character $\chi$ of the acting group $G$.
+
+Write $\Lambda(k)$ for the multiplier in (P13). Then
+$$
+                 \Lambda(k+\ell)\ge
+                      \tfrac14\Lambda(k)^{32}\Lambda(\ell)^{32}.         \tag{P15}
+$$
+Indeed all four multipliers are at most $\lambda_A(2k)^{1/8}$ by $s(2k)\le4s(k)$ and (P14). At $k+\ell$ retain just $D_A/4$ and use $s(2k+2\ell)\le2s(2k)+2s(2\ell)$. This proves (P15) when both tag frequencies vanish. The other cases are automatic.
+
+For the overlap write $\kappa=\kappa_A$,
+$$
+        t(h)=\sum_v\kappa(v)\kappa(v+h),\qquad
+        \sigma_h(v)=\kappa(v)\kappa(v+h)/t(h).
+$$
+For $e=\pm1,\pm2$ let $e_*$ mean pushforward by multiplication by $e$. With $K_\sigma=\sum_v\sigma(v)U_v$, we claim
+$$
+        e_*t\le8\Lambda_A\quad\text{pointwise},\qquad
+        K_{e_*\sigma_h}^*K_{e_*\sigma_h}\le8\Lambda_A^{1/2}
+                     \quad\text{as quadratic forms}.                   \tag{P16}
+$$
+The one-coordinate Gaussian normalizer at arbitrary center for scale $T\ge1$ is between $\sqrt T(1\pm3e^{-\pi T})$, by the same Fourier formula. The magnitude of its shifted multiplier is bounded by the centered multiplier times $(1+3e^{-\pi T})/(1-3e^{-\pi T})$, by the triangle inequality in the Fourier numerator. For $T\ge A/2$, even the $2m$-th power of this ratio is at most two by $A\ge64+m$.
+
+For a lifted difference $H$ complete the square in the product of the two unwrapped densities. It factors into a centered density of scale $2A$ at $H$, a shifted density of scale $A/2$ in the other variable with center $-H/2$, and a normalizer ratio at most two since the square-root factors cancel. Sum over lifts of $h$. Thus $t\le2\kappa_{2A}$ and $\sigma_h$ is a mixture of the shifted Gaussians of scale $A/2$ reduced modulo $P$. The independent uniform tag is unchanged. This proves the first comparison, since both $\kappa_{2A}$ and its double occur in (P13). At zero tag frequency the shifted multiplier is bounded by $2e^{-\pi A s(ek)/4}$. Its square is at most $8\Lambda(k)^{1/2}$ since $\Lambda(k)\ge e^{-\pi A s(ek)}/4$. At any other tag frequency both sides vanish. This proves (P16).
+
+We record two elementary size bounds. For the unwrapped Gaussian in one coordinate the expected absolute value is at most $10\sqrt A$ for $A\ge32$. Bound the numerator by $2\int_0^\infty(x+1)e^{-\pi x^2/A}\,dx$ and use the lower bound on the normalizer. Also the sum-norm of the difference under translation by one is twice the peak by unimodality, at most $4/\sqrt A$. Projection to a finite group cannot increase the sum-norm. The cost of translation by an integer word of coefficient sum $V$ is at most $4V/\sqrt A$ by telescoping. A translation of the uniform tag costs zero.
+
+## 5. Ordering the finite windows and selecting a cell
+
+In the construction let
+$$
+  N_1=(S+1)|\mathcal T|,\qquad
+  d_0=\frac{d}{2^{10}(S+2)},\qquad
+  u=\frac{a d_0^2}{2^{20}N_1},\qquad
+  J=\lceil 1/u\rceil.                                                  \tag{P17}
+$$
+The parameter $u$ in this section is a small positive number. Upper bounds on list cardinalities can replace actual counts. We build $J$ scales with indices $0,\ldots,J-1$, followed by a terminal scale $J$. Start with one generator of rotation $1$, $m_0=1$, and $A_0=65$. At scale $j$ let the $m_j$ current physical generators be $g_{j,\ell}$, of unit modulus. Use $\kappa_{A_j}, K_j,D_j,\Lambda_j$ as above on those coordinates, including the tag. Put
+$$
+ W_j=\lceil 100 m_j A_j/u\rceil,\qquad
+ T_j=M(2W_j+1)^{m_j}.
+$$
+For $K_j$ capture every integer word with coordinates of absolute value at most $W_j$, with every tag. For $\Lambda_j$ use the same words and their doubles. This captures probability at least $1-u$ for either distribution, by the expectation bound and a union bound before doubling. In this proof, captured words refer to the actual lifted words, and the remaining probability can be charged as error. A captured word $v$ has physical rotation $r_j(v)$ given by the indicated product of generators and its tag root.
+
+At each $j<J$ append the required comparison generators to the current list. These include $\zeta$, all $q^2$ for $q\in\mathcal D$, and the unit directions of all nonzero $q^2-q'^2$ from $\mathcal D$. Also for each $A,B>0$ in $\mathcal T$ and each captured $v$ for $K_j$, set $r=r_j(v)$ and use
+$$
+  P=A-Br^2,\qquad Q=-\sqrt{AB}+(A-B)r+\sqrt{AB}\,r^2.
+$$
+Then $|P|=|Q|$, as follows by dividing both by $r$ and squaring real and imaginary parts. Append the generator $Q/P$, using 1 when both vanish. A different occurrence may have its own coordinate. Thus the expanded list length satisfies
+$$
+ m_{j+1}\le m_j+1+|\mathcal D|+|\mathcal D|^2+T_j|\mathcal T|^2.
+$$
+Use a smoothing operator $H_j$ on the **expanded** list with Gaussian scale $B_j$ and the same uniform tag. Set
+$$
+ \begin{split}
+ V_j&=(2S+6)m_j W_j+2,\qquad
+ L_j=N_1(2T_j)^S,\\
+ B_j&=\left\lceil 64+m_{j+1}+
+          \left(\frac{1000V_jL_j}{u^2}\right)^2\right\rceil,\qquad
+ A_{j+1}=2(B_j+4A_j).
+ \end{split}                                                         \tag{P18}
+$$
+Take one square root of each current and appended generator for the main list at $j+1$. This ends the finite preparation at scale $J$. All new rotations are algebraic.
+
+Take $V_*=\max_{j<J} V_j$ and any odd integer
+$$
+                  P_{\rm box}> 8m_J\,2^J V_*/u.                       \tag{P19}
+$$
+Use the least such odd integer for bounds. The finite space is
+$X=(\mathbb Z/P_{\rm box})^{m_J}\times\mathbb Z/M$, with uniform probability $\mu_0$. The list $\mathcal W$ in (P2) consists of the physical rotations $r(x)$ using $g_{J,\ell}$ with representatives $0,\ldots,P_{\rm box}-1$ and the tag. A shift by an expanded word of scale $j$ adds its non-tag coefficients multiplied by $2^{J-j}$ in the corresponding coordinates, and adds the tag without scaling. This is an actual finite group action. All earlier words are interpreted by these shifts. In particular, outside the set $B_{\rm wrap}$ of roots within $2^J V_*$ positions of a non-tag boundary, the physical identity
+$$
+                     r(x+v)=r(x)r_j(v)
+$$
+holds simultaneously at all scales for every expanded word of absolute coefficient sum at most $V_j$. The total probability of $B_{\rm wrap}$ is at most $u$ by (P19). This includes the sum of any $S$ captured old directions, a captured new main word or its double, and one comparison generator, with the relevant signs. The tag is always exact.
+
+On the common space the operators commute and
+$$
+            \Lambda_{j+1}\le \Lambda_j,\qquad
+            D_{j+1}\le H_jD_j\le D_j.                                 \tag{P20}
+$$
+For the second comparison use a frequency $k$ in the expanded coordinates of scale $j+1$. At scale $j$ this frequency becomes $2k$ on those coordinates. At tag frequency zero the next doubled multiplier is at most $\exp(-\pi A_{j+1}s(2k)/2)$. The product of the smoothing and old doubled multipliers is at least $\exp(-\pi(B_j+4A_j)s(2k))$, since the old coordinates are a subset and $s(4k)\le4s(2k)$. This gives the desired inequality. Comparing each of the four terms of $\Lambda$ to its previous counterpart uses $s(2k)\le4s(k)$ or $s(4k)\le4s(2k)$ in exactly the corresponding exponents. Nonzero tag frequencies vanish. These comparisons hold for actions on any finite stationary space with the given commuting generators.
+
+For a tuple of shifts $\mathbf h=(h_1,\ldots,h_s)$ define
+$$
+ \Delta_{\mathbf h} f(x)=
+    \prod_{\omega\in\{0,1\}^s}\mathcal C^{|\omega|}
+                  f(x+\omega\cdot\mathbf h),
+$$
+where $\mathcal C$ denotes complex conjugation. For $s=0$ this is $f(x)$. Now fix a character. Use
+$$
+       \psi_z(x)=\mathrm e(\phi(r(x)z)),\qquad
+       G_{z,\mathbf h}=\Delta_{\mathbf h}\psi_z.
+$$
+For each of the $N_1$ pairs $z\in\mathcal T,\ 0\le s\le S$ take
+$$
+  \mathbb E_{\mathbf h\sim\Lambda_j^{\otimes s}}
+                   \langle G_{z,\mathbf h},D_jG_{z,\mathbf h}\rangle
+$$
+and let $\mathcal E_j$ be their average. The inner product uses the stationary measure $\mu_0$. These energies lie in $[0,1]$ and decrease with $j$. Indeed a cube average with any one direction averaged by a positive operator $K$ is the average over the other directions of $\langle F,KF\rangle$, where $F$ is the cube product in those other directions. This follows by expanding the conjugations, using symmetry of the shift probability. Changing that one operator to a smaller positive averaging operator decreases the average. Apply this successively with (P20).
+
+Some $j<J$ has $\mathcal E_j-\mathcal E_{j+1}\le u$. Keep that scale for the remainder. Put $\Lambda=\Lambda_j$, $\kappa=\kappa_{A_j}$, $D'=D_j$, $H'=H_j$, using this local meaning of $\kappa$ only in the proof of (P2). Since $(D'-H'D')^2\le D'-H'D'\le D'-D_{j+1}$, changing the last direction first gives
+$$
+  \frac1{N_1}\sum_{z,s}\mathbb E_{\mathbf h\sim\Lambda^{\otimes s}}
+              \|D'G_{z,\mathbf h}-H'D'G_{z,\mathbf h}\|_2^2\le u.       \tag{P21}
+$$
+Crucially the number of captured tuples does not multiply the energy loss.
+
+There are at most $L_j$ captured functions $H'D'G_{z,\mathbf h}$. All of them change by at most $\xi=4V_j/\sqrt{B_j}$ under every expanded word of coefficient sum at most $V_j$, by the shift estimate for $H'$. Quantize their real and imaginary parts into intervals of length $u$ with a common choice of offset. This gives a finite partition $\mathcal Y$ and a boundary set $B_{\rm cut}$ of measure at most $u$ so that outside $B_{\rm cut}$ all these shifts preserve the cell of the root. Indeed choose the offset among $Q_0=\lceil100L_j/u\rceil$ equally spaced positions modulo $u$. For each coordinate value the fraction of offsets within $\xi$ of a cut is at most $2\xi/u+2/Q_0$. Summing over at most $2L_j$ coordinates and using (P18) gives average exceptional probability at most $u$. Use one such offset. The partition is exactly invariant under arbitrary tag shifts by the averaging in $H'$. These statements depend on no bound on the number of cells.
+
+Let $\mathbb E_{\mathcal Y}$ be conditional averaging on the partition. For $|f|\le1$ we have
+$$
+              \|\mathbb E_{\mathcal Y}(f-D'f)\|_2^2\le8u.
+$$
+In fact for a fixed shift the sum of absolute differences of the integrals over all cells is at most twice the probability of a cell change, by stationarity. For the $D'$ average that probability is at most $2u$ by capture and the boundary estimate. Now use the supremum bound two. Also $\|(1-\mathbb E_{\mathcal Y})H'D'G\|_2\le\sqrt2 u$ for captured tuples by the bin diameters. By (P21) the mean square of $D'G-\mathbb E_{\mathcal Y}G$ restricted to the captured tuples, with the original tuple weights and the factor $1/N_1$, is at most
+$$
+                     (2\sqrt u+\sqrt2 u+\sqrt{8u})^2\le64u .
+$$
+
+Assume towards a contradiction that the mean in (P2) has magnitude at least $a$ and that its band probability is at most $b$. Rotate the mean of $\psi_\zeta$ to be real and positive. Cells on which the real part of this rotated mean is at least $a/2$ have total mass at least $a/2$. By finite Markov inequalities there is one such nonempty cell $E$ with the following three properties, using $\mu_E$ for its conditional law.
+* Its conditional mass of $B_{\rm cut}\cup B_{\rm wrap}$ is at most $64u/a$.
+* The preceding captured mean square, with the integral restricted to $\mu_E$, is at most $2048u/a$.
+* The conditional probability of the band in (P2) is at most $\rho/16$.
+
+Indeed the discarded masses are at most $a/32,a/32,a/64$ respectively. Write $\beta=\mu_0(E)>0$. For every $z\in\mathcal T,\ s\le S$, Cauchy–Schwarz and the omitted tuple probability now give
+$$
+ \mathbb E_{\mathbf h\sim\Lambda^{\otimes s}}
+     \|D'G_{z,\mathbf h}-\mathbb E_{\mu_E}G_{z,\mathbf h}\|_{L^2(\mu_E)}
+       \le\sqrt{2048N_1u/a}+2Su\le d.                                \tag{P22}
+$$
+For **each** captured shift or allowed sum, the sum-norm of the change in $\mu_E$ is at most $128u/a$, since the incoming and outgoing masses agree. For two independent roots use twice this bound. Any additional tail in one averaged shift costs at most $2u$. Thus on the conditional pair of roots the averaged changes for $v$, $-v$, $2v$, $-2v$ with $v\sim\kappa$, and for one $\Lambda$-direction, are at most $d$. Moreover for up to two independent roots from $E$, up to $S$ old directions drawn independently from $\Lambda$ and one new $v\sim\kappa$, the probability of any root in the two bad sets or any omitted word is at most
+$$
+                         128u/a+(S+1)u\le d.                          \tag{P23}
+$$
+Otherwise all the prescribed sums of shifts preserve the cell of each root and satisfy the physical rotation identities. In (P23) a whole set of old corners costs just the common bad set. The probability estimates also hold under a fresh uniform translation of the tag of either root, because the cell law is exactly invariant.
+
+## 6. Relative cubes and the two successor bounds
+
+For the remainder use independent old directions $\mathbf h\sim\Lambda^{\otimes s}$. Define
+$$
+ \begin{split}
+ a_{\mathbf h}&=\Delta_{\mathbf h}1_E,\qquad
+ F_{z,\mathbf h}=a_{\mathbf h}G_{z,\mathbf h},\qquad
+ \alpha_{z,\mathbf h}=\mathbb E_{\mu_0} F_{z,\mathbf h},\\
+ M_s(z)&=\beta^{-2}\mathbb E_{\mathbf h}|\alpha_{z,\mathbf h}|^2 .
+ \end{split}                                                         \tag{P24}
+$$
+These functions are real, even and bounded between zero and one. We have $M_0(z)=|\mathbb E_{\mu_E}\psi_z|^2$, a positive definite function since it is the average of a character times the conjugate of an independent copy. It satisfies $M_0(\zeta)\ge a^2/4=2a_0$. For any named Gram comparison generator $q$ the shifted mean for $\psi_z$ differs from the mean for $\psi_{qz}$ by at most $2d$ by (P23) and the physical identity, and shifting the law costs at most $d$. Squaring changes this bound to $6d\le a_0^2/8$. These are precisely the comparisons of §2.
+
+On the stationary pair space $X^2$ let
+$$
+ \Psi_z(x,x')=\psi_z(x)\overline{\psi_z(x')},\quad
+ J_E=1_E\otimes1_E,\quad
+ L_{\mathbf h}=\Delta_{\mathbf h}J_E,\quad
+ \Phi_{z,\mathbf h}=\Delta_{\mathbf h}\Psi_z ,
+$$
+using the simultaneous shift of both roots. Let $\mu=\mu_0^2$, $\alpha=\beta^2$, $\nu=\mu_E^2$. Then
+$$
+ M_s(z)=\mathbb E_{\nu,\mathbf h} L_{\mathbf h}\Phi_{z,\mathbf h}
+       =\alpha^{-1}\mathbb E_{\mu,\mathbf h}
+                       \Delta_{\mathbf h}(J_E\Psi_z).                 \tag{P25}
+$$
+In particular $M_s(0)\ge1-d$ by (P23). The normalization is the same for every order.
+
+**Retention.** Put $F=L_{\mathbf h}\Phi_{z,\mathbf h}$. Then $|F|\le J_E$, $\mathbb E_\mu F=|\alpha_{z,\mathbf h}|^2\ge0$, and $\langle J_E,\Lambda J_E\rangle\le\alpha$. The difference between $\langle F,\Lambda J_E\rangle$ and $\mathbb E_\mu F$ is at most $\mathbb E_\mu J_E(1-\Lambda J_E)\le\alpha d$ by (P23). Cauchy–Schwarz for the positive operator $\Lambda$, followed by Jensen in $\mathbf h$, gives
+$$
+ \alpha M_{s+1}(z)
+     =\mathbb E_{\mathbf h}\langle F,\Lambda F\rangle
+     \ge\alpha (M_s(z)-d)_+^2.
+$$
+The inequality follows also if the comparison denominator vanishes, since then the positive-operator pairing with $J_E$ is zero. This proves the first bound of (P9).
+
+**A product lower bound.** Write $C_{s,K}(f)=\mathbb E_{\mathbf h}\int\Delta_{\mathbf h}f$ on a stationary space, where $K$ is a positive symmetric shift average for the independent directions. For $s=0$ use the integral. On two copies of the pair space use the two functions $J_E\Psi_A$ and $J_E\Psi_B$. With common old directions their cube average of the tensor product is
+$$
+                  \mathbb E_{\mathbf h}
+                       |\alpha_{A,\mathbf h}|^2|\alpha_{B,\mathbf h}|^2 .
+$$
+By (P15) an average acting diagonally on the two copies dominates
+$\frac14\Lambda^{32}\otimes\Lambda^{32}$ as quadratic forms, since simultaneous shifts multiply characters. Replace one direction at a time by this latter operator using the cube quadratic-form identity of §5. Take the factors $1/4$ outside. With independent shifts the two cube averages factor. For either of the two functions $f$ on the pair space, we have
+$$
+      \alpha^{-1} C_{s,\Lambda^{32}}(f)
+                \ge\big(\alpha^{-1} C_{s,\Lambda}(f)\big)^{32^s}.
+$$
+Indeed for each direction being changed the face function $g$ from all other directions is supported in the pair cell and has $\|g\|_2^2\le\alpha$. Its spectral measure divided by $\alpha$ can be extended to a probability by adding mass at eigenvalue zero. Hence
+$\langle g,\Lambda^{32}g\rangle/\alpha \ge(\langle g,\Lambda g\rangle/\alpha)^{32}$.
+
+Average over the other directions by Jensen and repeat for the $s$ directions. The result is
+$$
+ \beta^{-4}\mathbb E_{\mathbf h}
+        |\alpha_{A,\mathbf h}|^2|\alpha_{B,\mathbf h}|^2
+    \ge 4^{-s}\big(M_s(A) M_s(B)\big)^{32^s}.                         \tag{P26}
+$$
+At $s=0$ this is equality.
+
+With $v\sim\kappa$ independent of $\mathbf h$ define
+$$
+ I_1=\mathbb E_{v,\mathbf h}
+       \left|\mathbb E_{\mu_E}
+                G_{A,\mathbf h}\overline{U_{2v}G_{B,\mathbf h}}\right|^2 .
+$$
+Jensen in $v$ replaces $U_{2v}$ by $D'$ for a lower bound. By (P22) and $\big||x|^2-|y|^2\big|\le2|x-y|$ on the unit disk, this is at least
+$$
+ \mathbb E_{\mathbf h}
+  |\mathbb E_{\mu_E}G_{A,\mathbf h}|^2
+  |\mathbb E_{\mu_E}G_{B,\mathbf h}|^2-2d .
+$$
+In either factor insertion of $a_{\mathbf h}$ costs at most $2d$ on average by (P23). The resulting means are $\alpha_{A,\mathbf h}/\beta,\alpha_{B,\mathbf h}/\beta$. Hence
+$$
+          I_1\ge 4^{-s}\big(M_s(A)M_s(B)\big)^{32^s}-6d.              \tag{P27}
+$$
+
+**Geometric comparison.** Put
+$$
+   c_0=-\sqrt{AB},\qquad c_1=A-B,\qquad c_2=\sqrt{AB}.
+$$
+For either chosen $j=0,1$ put $F_j=L_{\mathbf h}\Phi_{c_j,\mathbf h}$ and $F_i=\Phi_{c_i,\mathbf h}$ for $i\ne j$. On pairs of roots and the old direction tuple, with the tuple unchanged by root shifts, set
+$$
+                I_2=\mathbb E_{\nu,\mathbf h,v}
+                         F_0\, U_v F_1\, U_{2v}F_2.
+$$
+Expand $I_1$ on two independent roots as the mean of
+$\Phi_{A,\mathbf h}\overline{U_{2v}\Phi_{B,\mathbf h}}$.
+For a captured $v$ translate both roots in this last expression by the comparison generator with physical rotation $Q/P$ from §5. Take the identity shift on an omitted word or when $P=0$. This changes the mean by at most $d$ by the cell-shift estimate. On the good event in (P23), the two expressions now agree. Indeed in each old corner of each root the first expression uses the physical factor $(Q/P)(A-Br^2)$, and the second uses $c_0+c_1r+c_2r^2$. Both give $Q$, including the zero case with identity shift. The inserted indicator equals one. Only additivity of the phase at exact algebraic points is used. All translated corners were included in the bound $V_j$ of (P18), with the scale index there independent of the chosen factor index here. Therefore
+$$
+                           |I_1-I_2|\le 3d.                            \tag{P28}
+$$
+
+**Two Cauchy–Schwarz steps.** Use the stationary pair space times the old direction space with the conditional measure on the roots for $I_2$. Denote the other two indices besides the masked index $j$ by $b',c'$. Shift the roots by $b'v$ to put $F_{b'}$ at the root, at cost at most $d$ in $I_2$. Remove this bounded factor by squaring after Cauchy–Schwarz over the roots and the old tuple. In the expanded square use two independent main words $w+h$ and $w$, with law $t(h)\sigma_h(w)$ from (P16). Put
+$$
+ f_h=(U_{(j-b')h}F_j)\overline{F_j},\qquad
+ g_h=(U_{(c'-b')h}F_{c'})\overline{F_{c'}} .
+$$
+The integrand is $(U_{(j-b')w}f_h)(U_{(c'-b')w}g_h)$. Translate the roots by $(c'-b')w$ to remove the shift on $g_h$. Its cost in the square is at most $d$, since the marginal of $w$ is $\kappa$. Cauchy–Schwarz now gives
+$$
+ \begin{split}
+ (|I_2|-d)_+^2&\le d+\sqrt{\mathcal M},\\
+ \mathcal M&=\mathbb E_{h\sim t}
+          \|K_{(j-c')_*\sigma_h} f_h\|_{L^2(\nu\times\Lambda^{\otimes s})}^2 .
+ \end{split}
+$$
+There was no change to a conditional law of $w$ in the shift error estimate. Its bound is the average under the original joint law of the two main words.
+
+In $\mathcal M$ drop the pair-cell indicator in the conditional integral and divide the stationary integral by $\alpha$. On that stationary space times the direction space, $f_h$ is supported on the pair cell and $\|f_h\|_2^2\le\alpha$. By (P16) and spectral Cauchy–Schwarz,
+$$
+ \begin{split}
+ \mathcal M
+  &\le 8\alpha^{-1}\mathbb E_{h\sim t}
+                              \langle f_h,\Lambda^{1/2}f_h\rangle\\
+  &\le 8\left(\alpha^{-1}\mathbb E_{h\sim t}
+                              \langle f_h,\Lambda f_h\rangle\right)^{1/2}\\
+  &\le 8\sqrt8\left(\alpha^{-1} C_{2,\Lambda}(F_j)\right)^{1/2}
+   = 8\sqrt8\, M_{s+2}(c_j)^{1/2}.
+ \end{split}
+$$
+For the last inequality push $t$ forward by $j-b'$, apply its domination by $8\Lambda$ to the nonnegative forms, and use the two-direction cube identity. The final equality expands the masked old cube at all four new corners, precisely (P25) with two extra directions. Thus
+$$
+                    |I_2|\le 3 M_{s+2}(c_j)^{1/8}+d+\sqrt d .
+$$
+Combining with (P27)–(P28) for $j=0,1$ proves (P9) for both operations, since $M_s$ is even. In particular every target $t$ of §3 has $M_S(t)\ge\rho$.
+
+## 7. Contradiction on the line
+
+By (P25) and the probability of (P10),
+$$
+              \rho\le\mathbb E_t M_S(t)
+                =\mathbb E_{\nu,\mathbf h}L_{\mathbf h}
+                                     \mathbb E_t\Phi_{t,\mathbf h}.
+$$
+We may bound the right side above by the mean absolute value of the last average, dropping the mask. Draw the first root $x$ in the selected cell and then multiply its physical rotation by a fresh uniform tag $u$ by shifting that coordinate. This preserves its conditional law exactly. Draw the second root $x'$ independently. For each old direction its tag $u_j$ is uniform, independent of all non-tag words and all other tags. This remains true for the doubled branch of (P13). Write $g_j$ for the non-tag physical part of direction $j$, using the actual captured representatives. One can sample lifted word labels before reduction for this calculation.
+
+On the simultaneous good event in (P23), the averaged phase on the line is exactly (P12), with
+$\phi_1=\phi\circ r(x)$ before the fresh shift and $\phi_2=\phi\circ r(x')$. Indeed expansion over corners gives the multiplier
+$\prod_j(1-g_j u_j)$, including the same multiplier on the second root. Charge at most $d$ for all bad words and wraps. The conditional probability that $\phi_1$ belongs to the band is at most $\rho/16$ by the selected cell. Apply (P12) with the roots and all non-tag word data fixed. This probability estimate can be made on the **unrestricted** tag space, since it bounds the good part by extending the phase formula to every tag. Thus by (P10)–(P12),
+$$
+                 \mathbb E_t M_S(t)
+                     \le d+\rho/16+(S+2)/M+\eta<\rho .
+$$
+This contradiction proves (P2), and §1 proves (P1).
+
+## 8. Counts and algebraic coordinate bounds
+
+Here are explicit bounds convenient for composition. They use full boxes and deliberately large lists. All ceilings, factorials and recursions on counts can be evaluated before the character is given.
+
+* For $a=\varepsilon_0/16$ compute $\mathcal S,W,D,f,\gamma,\lambda,E,G,S,r_i,\rho,d,b$ in §2, then $K,M,H_*$ and $R$ in §3 with $\delta=\varepsilon_0/64$. For $[c_1,c_2]$ one may also take the first two consecutive positive multiples of $2^{-2f-7}$ strictly inside $I$. The inequality $\sqrt2-1>1/4$ guarantees room. Take $U$ in the interpolation argument to be the least admissible multiple. These constants depend on $\lceil1/\varepsilon\rceil$ alone.
+* For a test with $b_0$ probes, use
+$$
+ \begin{split}
+ m_{\rm line}&=2+2M^3 b_0(1+2M^2)^S,\qquad T_{\rm line}=R^{m_{\rm line}-1},\\
+ D_*&=T_{\rm line}(J_0+1)(3J_0+1),\\
+ n^\#_0&=2+D_*^2,\qquad n^\#_{i+1}=n^\#_i+2(n^\#_i)^2\quad(i<G).
+ \end{split}
+$$
+These bound the number of real probes, the number of line targets, $|\mathcal D|$, and $|\mathcal T_i|$ respectively. In (P17) use $N_1=(S+1)n^\#_G$ for the test count, padding the lengths with repetitions if necessary. In §5 evaluate the generator-count upper bound as an equality using $D_*,n^\#_G$ at every step, and the given formulas for $W_j,T_j,V_j,L_j,B_j,A_{j+1}$. One may append dummy generators equal to one. Compute the least odd $P_{\rm box}$ in (P19). Then a test uses at most
+$$
+                         F(b_0)=M P_{\rm box}^{m_J}
+$$
+rotations. This bound increases weakly in $b_0$.
+* For $z_0=|Z|$ start $b_0=z_0$. Compute
+$$
+    R_i=F(b_i)^{z_0},\qquad b_{i+1}=b_i(1+R_i^2)
+          \quad(0\le i<L),\qquad
+    |\mathcal R|\le \prod_{i<L}R_i .                                  \tag{P29}
+$$
+This is an explicit primitive recursive bound on the list size using the finite stencil construction. It does not include any denominator or degree of a probe.
+
+### Absolute coordinate descriptions
+
+The following generous bound gives degree and height even when the inputs are general real algebraic coordinates. Use height in the elementary sense of the maximum absolute coefficient of a nonzero integral annihilating polynomial. The same bound works for the real and imaginary coordinates of each auxiliary complex number. It suffices to keep a straight-line list of the operations described above and the signed decisions on algebraic inputs. Only the list of rotations and the designated number field generators are needed from this construction. The Gaussian kernels, test functions and band comparisons do not enter the algebraic output.
+
+Let $Q$ be the maximum of 1024 and the integers specified in the next two items.
+* Include the counts, bounds, depths and positive integer parameters in §§1–3, (P17)–(P19), and the counts of §8 through (P29), including $2^J$, the grid sides, root orders and exponents. Use the largest $b_i$ if a parameter depends monotonically on the probe count.
+* Include numerators in absolute value and denominators of the fixed rational parameters, including those using the rational stencil. This includes the finitely many basis calculations used to determine $D,W,f$. It excludes integer parts of real probes computed later, which are addressed by the height recurrence itself.
+
+A bound on the number of real arithmetic instructions for one joint list is $I_*=(100Q)^{20}$. To verify this crude estimate, precompute the fixed stencil and its rational parameters once. A test requires at most $Q$ stages of descendant probes with at most $Q$ previously computed probes, $Q^2$ pairs per probe, and finally at most $Q^3$ triples per probe. For each line target use a sum of length at most $Q$ and an integer part. There are at most $Q$ targets, at most $Q$ listed directions and $Q$ levels of length lists with at most $Q^2$ pairs tested at a level. For the $Q$ possible scales use at most $Q$ captured words each, products of length at most $Q^2$ by ordinary repetition, and at most $Q^2$ comparison pairs per word. The same product bound suffices for each of the at most $Q$ final rotations of a test. Complex arithmetic and a comparison generator use at most 100 real instructions per elementary operation or per pair once the word value is known. There are at most $Q^2$ tests over all outer stages, at most $Q$ products of rotations per stage with at most $Q$ factors, and at most $Q^3$ ratio-and-probe operations per stage. This gives the asserted overestimate, including a choice of square roots at each scale. The many rational bookkeeping operations to compute counts are separate from the algebraic coordinate list.
+
+Start with $D_1$ at least two and at least every input polynomial degree and $B_1$ at least $Q$ and every input height. For one real instruction iterate
+$$
+ D_{j+1}=(Q+2)D_j^2,\qquad
+ B_{j+1}=(8 B_j)^{\,16(Q+2)D_j^2}.                                   \tag{P30}
+$$
+Use $I_*$ iterations. Allowed instructions are addition, subtraction, multiplication, inversion of a nonzero number, nonnegative square root, integer part, and the real part of a chosen unit root of order at most $Q$ of a complex unit already computed. The imaginary coordinate of such a root is obtained by a signed square root of one minus the squared real coordinate. Rational constants with absolute numerator and denominator at most $Q$ start the list.
+
+Here is a direct check. For binary sums, differences or products use two polynomials of degrees at most $D_j$ and heights at most $B_j$. All roots have modulus at most $1+B_j$. If the leading coefficients are $l,l'$, the polynomial formed by multiplying
+$ll'(T-x\circ y)$ over the two root lists with multiplicities has integer coefficients. Indeed $lx,l'y$ are algebraic integers, and the coefficients are symmetric separately in each root list, hence rational. Equivalently use the monic integral polynomials of the scaled roots and integral symmetric-polynomial reduction. The coefficient sum in absolute value is at most $(8B_j)^{4D_j^2}$. For inverses reverse the polynomial, removing any redundant zero terms. For square roots substitute $T^2$. For the integer part use its absolute bound $2+B_j$. For the real coordinate of an $m$-th root of a unit, substitute the Chebyshev polynomial of degree $m$ into the polynomial for the old real coordinate. Its coefficient sum is at most $3^m$ by the two-step recurrence. The same argument works starting at the unit 1 for roots of unity. Choose the primitive tag root using the largest real coordinate strictly below 1 among the $M$-th roots of 1, and positive imaginary coordinate. These constructions give (P30). A number field containing all the data can be generated by $i$ and the input and instruction coordinates, adjoining the conjugates automatically by taking real and imaginary parts.
+
+For an ordinary polynomial-and-isolating-interval encoding take final bounds $D',B'$ from (P30). Distinct roots are separated by at least $(4(B'+1))^{-2(D')^2}$. Indeed the integral primitive squarefree part has leading coefficient dividing the original leading coefficient by integral polynomial factorization. Its discriminant has absolute value at least one. Bound every other difference by $2(B'+1)$ in the discriminant formula. This proves the separation bound, with no requirement that the given annihilator itself be squarefree. With
+$$
+       j_0=10+4(D')^2\left\lceil\log_2(4(B'+1))\right\rceil
+$$
+one may use endpoints with denominator $2^{j_0}$ and absolute numerators at most $(B'+3)2^{j_0}$, surrounding a dyadic root by adjacent mesh points when necessary. Root isolation and all the signed choices above use finite integer procedures. Thus (P29) and (P30) control different quantities. The coordinate heights can also be continued by (P30) through a subsequent finite list of algebraic products or sums, increasing $Q$ for new constants if needed.
+
+## 9. Uniform arithmetic interpretation
+
+The analytic calculation of §4 can be performed on coded reals with explicit approximation bounds. For precision, the Gaussian Fourier formula used there is
+$$
+ \sum_{n\in\mathbb Z}e^{-\pi(n-c)^2/T}\mathrm e(y n)
+     =\sqrt T\,\mathrm e(yc)
+        \sum_{m\in\mathbb Z} e^{-\pi T(m-y)^2}\mathrm e(-mc).
+$$
+One proof periodizes $x\mapsto e^{-\pi x^2/T}\mathrm e(yx)$ and evaluates the resulting periodic function at $-c$, multiplying the value by $\mathrm e(yc)$. The $m$-th Fourier coefficient of that periodic function is $\sqrt T e^{-\pi T(m-y)^2}$. To check the integral, the transform of $e^{-\pi x^2/T}$ at $s$ has derivative $-2\pi T s$ times itself by integration by parts. Its value at zero is $\sqrt T$ by squaring and comparing squares and disks in polar coordinates. Truncation to a bounded interval and then passage to the limit in these two calculations need only the tails of a Gaussian times polynomials of degree at most two. For instance for integers $n\ge R\ge 4(1+|c|+T+1/T+|y|)$ the terms and corresponding unit-interval integral errors are bounded by a computable multiple of $(n+2)^2 e^{-\pi n^2/(4T)}$ or the same expression with $T$ inverted. Beyond that cutoff a geometric tail times the quadratic bounds the remaining sums. This also supplies a uniform derivative bound for the periodized sum. The finite Fejér averages converge to this Lipschitz function by the same near-and-far split as in (P10), integrating the explicit positive kernel of integral one. The Fourier coefficient sum converges absolutely by the other Gaussian tail. Thus the displayed identity uses explicit approximations throughout. Alternatively all needed comparisons may be read as inequalities of computable limits for the **finite** group entries.
+
+Infinite word lifts are only a way of defining these finitely many entries and their tails. Each captured label has a specified nonnegative mass, and after subtracting them the remaining mass on each finite group element is nonnegative by the absolutely convergent series. In the energy and comparison arguments one can split each finite probability into those captured labels and a residual label for each finite group element. The latter part is charged in (P23). In the overlap calculation the shifted mixtures may be truncated and passed to the limit using the same tail estimates. Each $t(h)>0$ follows even from one term of its finite overlap. The word choices in the output use **all** points of the finite box with equal weights. None of the real probability choices in the proof is needed for their construction.
+
+All fields, lists and tuple lengths above have number codes. In a proof in $\mathsf{ACA}_0$, the supplied finite vector of character values can be coded by a single table of rational approximations. The operations on that table are ordinary real arithmetic with fixed approximation rules, including the Gaussian evaluations just described. Finite sums with variable index bounds are evaluated at increased accuracy before rounding. For a nonzero division the reciprocal precision is found by a search for a positive rational lower bound. The division by $\beta$ in the proof has a rational nonzero denominator from a finite cell. Strict real comparisons, equality, and membership in an open band with a rational approximant are arithmetic predicates on these codes. The quantified frequencies in the band definition range over rational pairs. The closed bound in (P10) also allows rational witnesses since it has rational endpoints and all individual errors are strict. No choices of a partition at different depths are iterated. One scale is chosen by (P21), then one partition on its finite list, then one cell. The statements about $M_s$ use (P24) with the entire tuple length as a number, so the induction for the $G$ arithmetic steps has a fixed formula. All other recursions in the construction use finite lists of algebraic terms or explicit integer recurrences. Hence the planar lemma uses a single arithmetic induction scheme with the initial parameters and real table, with no hierarchy of successively defined real-function spaces.
+
+For composition, the subprobability in §1 may be chosen with rational support coordinates and rational masses by the open tests and the uniform atomic weights. Only the finitely many displayed witnesses are needed to apply a further test on another plane. Every additional phase obtained from the original one and ordinary frequencies by restriction, multiplication of characters or precomposition by a linear map on the listed algebraic numbers still uses the original finite table and numerical data for these operations. This is the arithmetic reason the lemma can be reapplied a variable finite number of times.
+
+## 10. Independent check on a three-dimensional certificate
+
+Here is a small test for a labelled compiler. It uses two marked regular tetrahedra, following the shifted-simplex method of [de Oliveira Filho and Vallentin, §3](https://arxiv.org/pdf/0808.1822#page=8). The marks and weights below are chosen for a short exact verification. This example uses the full three-dimensional averaging theorem in addition to the planar lemma.
+
+Let $k=6$ and
+$$
+ V=\{(s_1,s_2,s_3)/(2\sqrt2) \mid s_i\in\{\pm1\},\ s_1s_2s_3=1\}.
+$$
+Every edge of $V$ has length one. Take the two pairs $(u,w)=(0,1/10),(7/4,17/100)$. For each pair add the mark $p=u(1,1,1)/(2\sqrt2)$. In Boolean variables $x_{v,j}$ on the five points and six labels put
+$$
+ h_v=\sum_j x_{v,j},\qquad P(v,y)=\sum_j x_{v,j}x_{y,j}.
+$$
+Use the symmetric matrix of the quadratic form
+$$
+ Z_w[x]=\frac{6w}{5}\left(
+ h_p^2-\sum_{v\in V}P(p,v)+\sum_{\{v,y\}\subset V}P(v,y)
+       +100\sum_{v\in V}(h_v-h_p)^2
+ \right),
+$$
+where the pair sum ranges over distinct unordered pairs. This form is nonnegative on every Boolean vector. If the block counts differ, the last term alone dominates the negative sum, whose absolute value is at most 24. On a one-hot assignment, if $m$ vertices share the mark's colour, the bracket is at least $1-m+\binom m2\ge0$. When all counts equal an integer $h>0$, take a uniformly chosen marked label independently at each point among its $h$ labels. Multiplying the expected bracket for that assignment by $h^2$ gives the displayed bracket exactly. The all-zero vector is immediate.
+
+Use [Davies's labelled convention, Theorem 2.2](https://arxiv.org/html/2610.12301v1#S2). The scalar contribution $A$ of a quadratic form is its value at the constant input $1/6$. A pair term $P(v,y)$ contributes $1/6$ to $A$ and $(5/6)\Omega_3(t|v-y|)$ to the radial matrix sum. Any term $h_v h_y$ contributes one to $A$ and zero to the radial sum. Thus $A_w=8w/5$ and $\sum_w A_w=432/1000$. Choose
+$$
+                  z=91/1000,\qquad a=262/100.
+$$
+The scalar test reads $z-a/5+\sum_w A_w=-1/1000$. Write $x=2\pi t$ and $\operatorname{sinc}(y)=\sin(y)/y$ with the value one at zero. Since $\Omega_3(t)=\operatorname{sinc}(x)$, subtraction of the two radial matrix sums from $z+a\Omega_3(t)$ gives
+$$
+ \begin{split}
+ F(x)={}&\frac{91}{1000}+\operatorname{sinc}(x)
+             +\frac{4}{10}\operatorname{sinc}\big(\sqrt{48/128}\,x\big)\\
+       &+\frac{51}{100}\operatorname{sinc}\big(\sqrt{251/128}\,x\big)
+             +\frac{17}{100}\operatorname{sinc}\big(\sqrt{27/128}\,x\big).
+ \end{split}
+$$
+Indeed the first mark has four squared radii $48/128$. The second has three squared radii $251/128$ and one $27/128$. The unit edges contribute $-6\sum w$ to the coefficient of the unit sinc.
+
+Here is an exact verification that $F(x)>1/1000$. For $x\ge32$ the total absolute contribution apart from the constant is bounded by $(5/2)/x$, by bounding each sine by one. On $[0,32]$, $|F''|<1$ by integrating $\cos(xy)$ over $0\le y\le1$ for sinc and bounding the absolute second derivative by $1/3$ before scaling. At $x=i/16$, $0\le i\le512$, use
+$$
+ U_q(i)=\sum_{j=0}^{79}\frac{(-q i^2/32768)^j}{(2j+1)!}
+       \le\operatorname{sinc}\big(\sqrt{q/128}\,i/16\big).
+$$
+The tail alternates starting positive and decreases, since every sinc argument is below 46. The following integer calculation uses the common denominator $D=32768^{79}159!$. The value $C_j$ is $(-1)^j D/(32768^j(2j+1)!)$.
+
+```python
+C = [0] * 80
+C[79] = -1
+for j in range(79, 0, -1):
+    C[j - 1] = -C[j] * 32768 * (2*j) * (2*j + 1)
+D = C[0]
+
+def numerator(q, i):
+    t = 0
+    for c in reversed(C):
+        t = q*i*i*t + c
+    return t
+
+def bound(i):
+    return (455*D + 5000*numerator(128, i) + 2000*numerator(48, i)
+            + 2550*numerator(251, i) + 850*numerator(27, i))
+
+assert min((bound(i) // D, i) for i in range(513)) == (8, 73)
+```
+
+The assertion gives $F(i/16)\ge 8/5000$. Linear interpolation loses at most $1/(8\cdot16^2)=1/2048$ by the second derivative bound. This leaves more than $1/1000$ throughout, as claimed. This example therefore meets both strict tests with rational margin $1/1000$.
+
+## 11. From a finite exclusion on marked pairs to a labelled Fourier certificate
+
+The following finite interface shows explicitly what is required of a geometric argument such as Przybocki's five-label obstruction. Let $U$ be a nonempty finite algebraic configuration in dimension $n\ge2$, $k\ge2$, and $e=1,\ldots,m$ a nonempty list of marked distinct-point pairs in $U$. Write $r_e$ for their lengths and take rational tolerances $0<\epsilon_e\le1$. Allow repeated pairs. Make two assumptions.
+
+1. No probability distribution on the assignments $f:U\to[k]$ has $\Pr(f(v)=f(y))\le\epsilon_e$ for every marked pair $e=(v,y)$.
+2. For some rational $0\le\ell<1$ we have $|\Omega_n(t r_e)-\Omega_n(t)|\le\ell\epsilon_e$ for every $t\ge0$ and every mark.
+
+Write $a=(k-1)/k$. These two inputs yield a rational [Davies, Theorem 2.2](https://arxiv.org/html/2610.12301v1#S2) certificate with *both* scalar and radial margins at least
+$$
+                       h=a(1-\ell)\min_e\epsilon_e/2.
+$$
+
+Indeed let $p(f)$ be the $m$-vector of equal-label indicators. There exist nonnegative rational weights $w_e$ of sum one and a rational $0\le b\le1$ with
+$$
+             w\cdot p(f)\ge b>w\cdot\epsilon
+                         \qquad\text{for every assignment }f.
+$$
+One direct finite proof eliminates the nonnegative mixture variables $\lambda_f$ from $\sum_f\lambda_f p(f)\le\epsilon$, $\sum_f\lambda_f=1$. Write the equality as two inequalities. At each elimination combine all lower and upper bounds on a variable, keeping inequalities independent of it. These conditions suffice by choosing a point in the interval in the reverse order, including the cases of a missing bound. An impossible final constant inequality is a nonnegative combination of the original rows including nonnegativity. Hence some nonnegative $w$ and signed scalar $c$ satisfy $w\cdot\epsilon+c<0$ and $w\cdot p(f)+c\ge0$ for every $f$. In particular $w\ne0$. Divide through by the sum of its entries and use the corresponding $b=-c$ after normalising. This proves the claim with finite rational operations.
+
+For a size bound take a vertex of the feasible polytope
+$$
+ w\ge0,\qquad \sum_e w_e=1,\qquad 0\le b\le1,\qquad b\le w\cdot p(f)
+                                                 \quad(\text{all }f)
+$$
+with $b-w\cdot\epsilon>0$. One exists by starting from the preceding strict solution and moving along a null direction of the tight rows, choosing its sign so the objective does not decrease. Boundedness supplies a further tight row and the rank increases until full. By Cramer's rule, all entries of $w,b$ then have a common denominator at most $(m+1)!$. The same proof gives a search by subsets of $m+1$ rows among the $k^{|U|}+m+4$ rows. The number of bits in a supplied tolerance is immaterial to this denominator bound.
+
+Choose $o\in U$, and use the notation $h_v,P(v,y)$ of §10, with $k$ labels. Take
+$$
+ Z[x]=\sum_{e=(v,y)}w_e P(v,y)-b h_o^2
+               +k^2\sum_{v\in U}(h_v-h_o)^2,\qquad
+ z=a\ell(w\cdot\epsilon)+h .
+$$
+On every one-hot assignment $Z\ge0$ by the separating inequalities. The equal-count argument of §10 extends this to equal block counts. Otherwise the penalty dominates $b h_o^2$. Thus the symmetric matrix of $Z$ is Boolean-quadratic dual feasible. Its scalar contribution is $A=1/k-b$ and its radial matrix sum is $a\sum_e w_e\Omega_n(t r_e)$. The scalar inequality follows from
+$$
+ z-a/(k-1)+A=z-b < h-(1-a\ell)w\cdot\epsilon\le-h.
+$$
+For the radial inequality the constant and unit term minus the radial sum is
+$$
+ z+a\sum_e w_e\big(\Omega_n(t)-\Omega_n(t r_e)\big)\ge h,
+$$
+by the second input. All coefficients are given by rational arithmetic in the displayed data. The finite witnesses described here may replace the geometric argument in a certificate check.
+
+**Application to the planar shell.** With $\Omega_2(t)=J_0(2\pi t)$ write
+$$
+ J_0(x)=(2\pi)^{-1}\int_0^{2\pi}\exp(i x\cos\theta)\,d\theta .
+$$
+Here $J_0$ denotes the Bessel function. The estimate in Przybocki, Appendix A.1.4, is $|J_0(x)|,|J'_0(x)|\le16/\sqrt{1+x}$ for $x\ge0$. For $x\ge1$ the arcs with $|\sin\theta|\le x^{-1/2}$ have normalized length at most $x^{-1/2}$. Elsewhere integrate by parts on the four quadrant pieces using $(-ix\sin\theta)^{-1}$ and amplitudes $1$ or $i\cos\theta$. Before normalization the endpoints cost at most $8/\sqrt x$ and the derivative terms cost at most $(2\pi+4)/\sqrt x$ by integrating $|\cos\theta|/\sin^2\theta$ on these pieces. The bound for smaller $x$ follows directly. Thus for $1/2\le r\le2$, $\Delta=|r-1|>0$, use the derivative estimate for $x\le1/\Delta$ and the two value estimates otherwise. This gives the uniform bound
+$$
+                      |J_0(xr)-J_0(x)|\le64\sqrt{\Delta}.
+$$
+For $\Delta=0$ the left side vanishes. In particular every marked shell of width $(\epsilon_e/128)^2$ meets the second input with $\ell=1/2$.
+
+Use the terminal raw grid centres from Przybocki, §§1–2, and include all required pairs for each of the planned shell tolerances in his finite list. His bound $\mathbb E E(p_l)\le |D|\epsilon_e$ expands two dyadic cell averages into pair agreements on this one grid. The selection of both good trials in §2 uses a single joint law of assignments, the dyadic square identity and Markov's inequality. Subsequent geometric steps use a selected sample. Accordingly the first input here is the finite assignment exclusion supplied by those geometric steps in §§2–5 and Appendices B–D. This passage relies on that geometric argument for the exclusion. It does not assume the existence of a unit-distance graph from the shell transfer. If any original tolerance is real, keep the same pairs, round the threshold down to a rational between three quarters of the original and the original, and use $\ell=2/3$. Infeasibility is preserved and the radial estimate still holds. This application supplies a route from a finite five-label obstruction to the general certificate format, independent of the sizes of the new rotation boxes.

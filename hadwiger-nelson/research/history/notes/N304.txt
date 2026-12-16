@@ -1,0 +1,444 @@
+# Compact transfer audit and quantitative improvements
+
+This note uses the checker supplied on December 12, 2026, with triangle, tetrahedron and plane certificates. The main improvements are a direct finite Gram certificate on endpoint pairs (§2), a 15-point labelled example beyond the strict vector-colouring bound (§3), and a boundary estimate of order \(1/b^2\) for arbitrary labelled tests (§4). The estimate descends to quotients and hence to the sphere sampler with a common coarse grid (§5). All proofs use finite arrays.
+
+## 1. Audit of the supplied checker
+
+Let \(G\) be the generated physical additive group, \(\phi:\mathbb Z^r\to G\) the map given by the columns called the basis in the input, and \(L(i,j)=(k1_{i=j}-1)/(k-1)\). The checker does not need \(\phi\) to be injective. It verifies the following assumptions for rational positive atom weights \(p_t\) summing to one, integral steps \(d_t\) with \(|\phi(d_t)|=1\), and integral sites \(u_{tqi}\).
+\[
+ A_q+\sum_{i,j} S^q_{ij} L(c_i,c_j)\ge0\ \text{on all assignments},\qquad
+ \gamma=\frac a{k-1}-z-\sum_q A_q>0 .
+\]
+Here an input pair in a list is counted once, and its coefficient is the actual scalar multiplying the one simplex inner product. Repetitions and diagonal pairs cause no issue. Write \(D_{tqij}=u_{tqj}-u_{tqi}\). The signed Laurent polynomial is
+\[
+ T(\chi)=z+\sum_t p_t\left(a\operatorname{Re}\chi(d_t)
+       -\sum_{q,i,j} S^q_{ij}\operatorname{Re}\chi(D_{tqij})\right).
+\]
+The script tests \(T\ge0\) for all characters of the formal lattice by matching Laurent coefficients of a sum of nonnegative squares, or by an exact Gram test. Comparing the full cleaned Laurent dictionaries checks coefficients outside the alleged support too. The joint shape test gives an orthogonal transformation between each image and the first, allowing reflections. This suffices for the certificate. The argument uses only the unit lengths of the specified steps and the validity of the local inequalities on the images.
+
+### 1.1. Periodic and taper cases
+
+Given a proper colouring on the image of \([0,b)^r\), pull back to the integer cube and extend the simplex vectors periodically to \(\mathbb Z^r\). The normalized average of each local inequality holds exactly under all translates, including those straddling the boundary. The average for step \(d_t\) differs from \(-1/(k-1)\) by at most \(2\|d_t\|_1/b\) by a union bound. Parseval on the finite torus therefore gives
+\[
+ 0\le-\gamma+2|a|\sum_t p_t\|d_t\|_1/b ,
+\]
+which contradicts the side selected by the checker, including the integral quotient case. One can replace \(2\) by \(k/(k-1)\), or use the exact fraction \(1-\prod_j(1-|d_{t,j}|/b)_+\). Negative \(a\) needs no positive allowance in this particular upper bound, since any extra contribution from wraps increases the mean of \(L\).
+
+For the original no-local taper take \(h_i=(i+1)(b-i)\) on \(0\le i<b\), zero elsewhere, and use a product of these weights, normalized in \(\ell^2\), multiplying the simplex vectors. Its normalized autocorrelation at a nonzero step \(d\) of physical length one is exactly \(-\rho_d/(k-1)\), where
+\[
+ \rho_d=\prod_j\frac{\sum_i h_i h_{i+|d_j|}}{\sum_i h_i^2}.
+\]
+Fourier transformation of the zero extension, on a torus large enough that the test shifts do not wrap the support, gives \(0\le z-a\sum_t p_t\rho_{d_t}/(k-1)\). The strict inequality in the script is therefore sufficient.
+
+### 1.2. Gram and algebraic checks
+
+Write \(T=\sum c_d\chi(d)\), with \(c_d=c_{-d}\in\mathbb Q\). For a side \(b\) greater than every coordinate magnitude in the nonzero Laurent support, \(Q_{uv}=c_{v-u}/\prod_j(b-|v_j-u_j|)\) for \(u,v\in[0,b)^r\) gives precisely the Laurent coefficients, because the denominator counts the possible pairs. If this real symmetric matrix is positive semidefinite, then \(T\ge0\). A failure at one width does not disprove nonnegativity. At each exact Schur step, a negative pivot disproves positivity, a vanishing pivot forces a zero active row and column by the two-coordinate tests, and a positive pivot allows the standard Schur complement. The update in the script stores the correct active submatrix, and the stale values in the already eliminated columns are never reused.
+
+The signed remainder sequence counts roots correctly because the supplied polynomial is squarefree and the endpoints are checked. A unique simple root changes sign across the interval. The 80 bisections and interval evaluation only reject nonzero values with strict sign, and the exact polynomial gcd followed by another root count decides all unresolved zeros at the chosen embedding even for a reducible polynomial. The Gram of the physical columns computes the squared length of differences, with the off-diagonals doubled. The lexicographically positive differences enumerate all unordered pairs once before collapsing points. Merging all zero-length differences, then translating all unit-length differences to the representatives, yields an induced graph on the exact distinct images.
+
+The supplied version produced the following exact results in my independent runs.
+
+| input | periodic side | original selected side | small canonical Gram tests |
+|---|---:|---:|---|
+| triangle | 11 | 4, taper | sides 2 through 5 pass |
+| tetrahedron | 13 | 13, periodic | side 2 has zero pivot with nonzero active row, 3 through 5 have a negative pivot |
+| plane | 91 | 10, taper | sides 2 and 3 have a negative pivot |
+
+The tetrahedral expansion at side 13 has 2197 vertices and 11700 unit edges. The triangle expansion at side 4 has 16 vertices and 33 unit edges. These checks have no bearing on runtime for extremely large input integers or arrays. They concern mathematical correctness of accepted certificates.
+
+## 2. Direct certificates on the endpoints of the supplied squares
+
+The following strengthening can eliminate the entire box argument on small examples.
+
+**Direct test.** Take a finite list \(V\) of algebraic positions. At these positions place a real symmetric positive semidefinite matrix \(B\), e.g. a sum of outer products of the coefficient vectors of the supplied squares. Each square may be translated independently. Also place copies of the local tests, with nonnegative weights, on positions in \(V\). Let \(A\) be the sum of the weighted local constants. Combine \(B\) and the weighted local pair coefficients in one array \(P\) on unordered endpoint pairs. A diagonal entry of \(B\) contributes \(B_{xx}\), and a distinct pair contributes \(2B_{xy}\). A local entry contributes its supplied weight once. Repeated occurrences at the same site may be combined.
+
+If
+\[
+ A+\sum_{x=y}P_{xy}
+ -\frac{1}{k-1}\sum_{|x-y|=1}P_{xy}
+ +\sum_{\substack{x\ne y\\|x-y|\ne1}}
+      \left((P_{xy})_++\frac{(-P_{xy})_+}{k-1}\right)<0 ,
+\]
+the unit-distance graph on \(V\) has no proper \(k\)-colouring. Indeed the sum of the local inequalities and the quadratic form of \(B\) evaluated on the unit simplex vectors is nonnegative. The displayed quantity bounds it above for every proper assignment by \(L=1\) on coincident points, \(L=-1/(k-1)\) at unit pairs and \(-1/(k-1)\le L\le1\) elsewhere. This criterion is sufficient even independently of a prior Laurent identity.
+
+**Direct specialization of a Laurent certificate.** Place each square at the given exponents, or at translated exponents. For each atom \(t\), place a copy of each of its test images, with weight \(p_t\), at any translate contained in the list. It also suffices to use congruent copies, since only the distance classes matter. The Laurent identity implies that the diagonal total after merging coincidences is \(z\), the total on the unit pairs is \(a\), and the remaining total is zero. This follows by summing the Laurent identity over the exponent differences in each of the three physical distance classes. Therefore a sufficient condition is
+\[
+ E=\sum_{\substack{x\ne y\\|x-y|\ne1}} |P_{xy}|,\qquad
+                 \frac{kE}{2(k-1)}<\gamma .
+\]
+In particular exact cancellation on all nonunit pairs suffices. The residual can be bounded before merging repeated positions by the triangle inequality. An unsuccessful search for translations or a large residual simply calls for the ordinary fallback. A finite check can try all targets in the square support for the first point of an image, retaining the first translation fitting every other point. This was enough for all examples below. Distinct transposed terms must be combined on the same unordered pair.
+
+In the plane certificate let the lattice generators be \(a,b,c,d\). In order \(0,a,b,a+b,c,d,c+d\) the Gram of the six squares, multiplied by 98, is
+\[
+\begin{pmatrix}
+8&4&4&0&4&4&0\\
+4&8&8&4&0&0&0\\
+4&8&8&4&0&0&0\\
+0&4&4&3&0&0&1\\
+4&0&0&0&8&8&4\\
+4&0&0&0&8&8&4\\
+0&0&0&1&4&4&3
+\end{pmatrix}.
+\]
+Every nonzero off-diagonal is a unit pair. Direct evaluation gives \(23/49-1/2=-3/98\) on any hypothetical proper assignment. The tetrahedral certificate also fits the direct test, using the four exponents of its square. For the triangle certificate, use the canonical positive matrix of width two on its four points. It has support only on the unit edges and diagonal, so this also suffices directly. The resulting graph sizes are as follows.
+
+| example | vertices | induced unit edges | residual \(E\) |
+|---|---:|---:|---:|
+| triangle, canonical side 2 | 4 | 5 | 0 |
+| tetrahedron | 4 | 6 | 0 |
+| plane | 7 | 11 | 0 |
+| §3 below | 15 | 45 | 0 |
+
+## 3. A genuinely labelled 15-point example
+
+Use the graph on the 15 two-element subsets of a six-element set, with edges joining disjoint pairs. It has a rational unit-distance realization by
+\[
+                        x_{ij}=(e_i+e_j)/2\in\mathbb R^6 .
+\]
+Disjoint pairs are at unit distance and intersecting pairs at distance \(1/\sqrt2\). One can use dimension five by subtracting \(e_6\) and taking the basis \(B_i=e_i/2+(\sqrt6-1)\mathbf1/10\) for \(1\le i\le5\). Its Gram is \((I+\mathbf1\mathbf1^t)/4\), exactly the Gram of \((e_i-e_6)/2\) in six dimensions. In these coordinates the integer column of \(x_{ij}\) after the subtraction has ones in its indices below 6 and zeros elsewhere.
+
+This example genuinely uses the constraints on whole assignments. On this 15-point support there is a vector solution to the constraints that the assigned vectors have norm one and have inner product \(-1/2\) on every unit edge. Take \((\sqrt3/2)(e_i+e_j-\mathbf1/3)\) in dimension six. Consequently a contradiction on this point set cannot follow just from these scalar products and positive semidefinite inequalities. The local inequalities used below are each satisfiable by proper assignments on their own ten points.
+
+### 3.1. One local test
+
+Take the ten two-element subsets of a fixed five-element subset of the ground set. For any three-colouring of these ten points let \(I\) count equal-colour intersecting pairs and \(D\) count equal-colour disjoint pairs. Then
+\[
+                           12-I+2D\ge0 .
+\]
+Here is a short independent proof. In one colour class of \(m\) edges of \(K_5\), the contribution to \(I-2D\) is \(\binom m2-3D_{\rm class}\). A pairwise intersecting class of size at least four must be a star, since if three edges form a triangle no fourth distinct edge meets all three, and two edges meeting at one vertex force every further edge through that vertex unless the third completes a triangle. For \(m=5\) the class has at least two disjoint pairs. Indeed if there were exactly one, removing an endpoint of that pair leaves a full four-edge star, and putting back an edge outside the star creates two disjoint pairs. For \(m\ge6\) the class contains at least \(15-3(10-m)\) disjoint pairs by deleting \(10-m\) vertices from the three-regular disjointness graph with 15 edges. These estimates bound the class contribution for \(m=0,\ldots,10\), respectively, by
+\[
+                  0,0,1,3,6,4,6,3,1,0,0 .
+\]
+For three class sizes summing to ten the only possible excess over 12 in this bound is sizes \(4,4,2\). The two classes of size four cannot both be stars, since two stars share an edge, so their bound drops by at least 3. This proves the inequality.
+
+In terms of \(L\), the local constant is \(12\), the 15 disjoint pairs have coefficient \(4/3\), and the 30 intersecting pairs have coefficient \(-2/3\). Exhaustion of all \(3^{10}=59049\) assignments verified the inequality, including 120 proper assignments on the ten points, each with \(I=12\).
+
+### 3.2. The Laurent certificate and the direct placement
+
+Take \(z=5/2\), \(a=35\), with the unit steps uniformly covering the 45 disjoint pairs up to orientation. Take the preceding test on each of the six copies obtained by deleting one ground point, with equal aggregate weights. Each disjoint pair occurs twice, and each intersecting pair occurs three times, so the averaged local coefficients are \(4/9\) and \(-1/3\). The combined symbol is exactly
+\[
+ \frac52+\frac13\sum_{p<q}\operatorname{Re}\chi(x_q-x_p)
+             =\frac16\left|\sum_p\chi(x_p)\right|^2 .
+\]
+Here \(p,q\) index the 15 points, expressed by their integral columns. The gap is \(35/2-5/2-12=3\). To satisfy the checker's joint shape convention, use the 90 atoms formed by a disjoint pair and a choice of one of the two remaining ground points to include as the fifth point. Permute the five labels to present the first pair as \(01,23\), put the first endpoint at zero and use the edge to the second as the test step. Undo these translations in the direct test of §2. Every nonunit pair then cancels at the actual endpoints. This yields the 15-vertex, 45-edge graph. The original checker's purely periodic side is 78, giving an upper count of \(78^5\) for comparison.
+
+The following generator gives the input in the original format. I tested the resulting object after a JSON round trip against the supplied checker.
+
+~~~python
+from itertools import combinations
+def labelled_example():
+    edges = lambda n: list(combinations(range(n), 2))
+    E = edges(5)
+    points = {e: [int(i in e) for i in range(5)] for e in edges(6)}
+    basis = [[["2/5" if i == j else "-1/10", "1/10"] for j in range(5)]
+             for i in range(5)]
+    test = dict(sites=10, constant=12, pairs=[
+        [i, j, "-2/3" if set(E[i]) & set(E[j]) else "4/3"]
+        for i, j in combinations(range(10), 2)])
+    samples = []
+    for e, f in combinations(points, 2):
+        if set(e) & set(f):
+            continue
+        for g in range(6):
+            if g in e + f:
+                continue
+            perm = e + f + (g,)
+            image = [[x-y for x, y in zip(
+                       points[tuple(sorted((perm[i], perm[j])))], points[e])]
+                     for i, j in E]
+            step = [x-y for x, y in zip(points[f], points[e])]
+            samples.append(dict(weight="1/90", step=step, images=[image]))
+    return dict(dimension=5, colors=3, constant="5/2", unit=35,
+                field=dict(polynomial=[-6, 0, 1], interval=[2, 3]),
+                basis=basis, tests=[test], sample=samples,
+                squares=[dict(weight="1/6", terms=[[1, x] for x in points.values()])])
+~~~
+
+## 6. Dimension-free taper with Euclidean lift bounds
+
+Here is an optional replacement for §4.2 when the lifts have many nonzero coordinates. It removes the factor of \(n\) that can arise from converting Euclidean lengths to the sum norm. The proof costs one fourth-moment estimate.
+
+Use the univariate taper \(h_j=j^2(N-j)^2\) for \(1\le j<N=b+1\), zero elsewhere, translated to the side-\(b\) box. For \(h_0=h/\|h\|_2\) one has
+\[
+     \|\Delta_1 h_0\|_2^2\le 12/N^2,\qquad
+     \|\Delta_1^2 h_0\|_2^2\le504/N^4 .
+\]
+Indeed direct summation of powers gives
+\[
+ \sum h^2=\frac{N^9+20N^3-21N}{630},
+\qquad
+ \sum(\Delta_1 h)^2=\frac{2N^7-7N^5+28N^3-23N}{105},
+\]
+\[
+ \sum(\Delta_1^2h)^2=\frac{4N^5-10N^4+20N^2-4N-10}{5}.
+\]
+These identities can also be checked by polynomial interpolation at \(N=1,\ldots,10\). The respective degrees are at most \(9,7,5\), by expansion and summation of polynomials on the interior with the two boundary values treated separately.
+
+Write \(H_0=h_0^{\otimes r}\). Then for all integral shifts \(u,v\)
+\[
+ \|\Delta_u H_0\|_2^2\le12\|u\|_2^2/N^2,\qquad
+ \|\Delta_u\Delta_v H_0\|_2\le\sqrt{504}\|u\|_2\|v\|_2/N^2.
+\]
+To verify these statements take a sufficiently large finite Fourier torus for the indicated shifts. The squared Fourier weights of \(H_0\) make the coordinate angles \(\theta_j\) independent and symmetric. For a single power, \(|1-e^{im\theta}|\le|m||1-e^{i\theta}|\). For independent symmetric angles \(a,b\) put \(s=|1-e^{ia}|^2,t=|1-e^{ib}|^2\). Averaging over their signs, the corresponding second moment of the sum is \(s+t-st/2\le s+t\), and the fourth moment is
+\[
+             s^2+t^2+6st-2s^2t-2st^2+s^2t^2/2\le s^2+t^2+6st.
+\]
+Thus the fourth moment at the combined shift \(u\) is bounded by
+\[
+ N^{-4}\left(504\sum_j u_j^4+6\cdot12^2\sum_{i<j}u_i^2u_j^2\right)
+                  \le504\|u\|_2^4/N^4.
+\]
+Parseval and Cauchy–Schwarz give the asserted mixed inequality.
+
+For \(\lambda_0=H_0^2\), applying the product difference rule twice and then Cauchy–Schwarz to each of the four products gives
+\[
+ \tfrac12\|\Delta_{-u}\Delta_v\lambda_0\|_1
+  \le\|\Delta_{-u}\Delta_v H_0\|_2
+       +\|\Delta_{-u}H_0\|_2\|\Delta_v H_0\|_2
+  \le\frac{69\,\|u\|_2\|v\|_2}{2N^2}.
+\]
+Here \(\sqrt{504}<45/2\). These estimates and the quotient argument of §4.2 give the following sufficient condition also on the physical group. For each local lift of norm \(\le R\) and each unit-step lift of norm \(\le R\), the unit error is bounded by \(6R^2/N^2\) before multiplying by \(|a|/(k-1)\), and each local error by \((69/2+24)R^2/N^2<59R^2/N^2\) before multiplying by \(|S|\). Thus any positive side \(b\) with
+\[
+                         59 C R^2 < (b+1)^2\gamma'
+\]
+suffices on the grid of §5, without any extra factor of dimension.
+
+A further modest improvement uses the first sign-sensitive estimate in §4.1. On the formal lattice with lifts \(u,v\) let \(A=H_0(y-u)\), \(B=H_0(y+v)\), \(C'=H_0(y)\), \(D'=H_0(y+v-u)\). The exact discrepancy equals
+\[
+ \frac14\big((A+B)^2-(C'+D')^2+(A-B)^2+(C'-D')^2\big).
+\]
+It has sum norm at most
+\[
+ \|\Delta_{-u}\Delta_v H_0\|_2
+   +\tfrac14(\|\Delta_{u+v}H_0\|_2^2+\|\Delta_{u-v}H_0\|_2^2)
+ \le \frac{(45/2)\|u\|_2\|v\|_2+6(\|u\|_2^2+\|v\|_2^2)}{N^2}.
+\]
+Its positive part has mass at most \((69/2+24)R^2/(2N^2)\) since the sum is the overlap deficit. Pushing forward to the quotient only decreases the discrepancy pointwise relative to the pushforward of this signed function, by fibrewise Cauchy–Schwarz. Its sum is still nonnegative. Both positive and negative parts on the quotient therefore have mass at most this same bound. The absolute error against \(L\) is at most \(k/(k-1)\) times that quantity. For \(k\ge6\) this gives \(36R^2/N^2\) in place of \(59R^2/N^2\).
+
+## 7. Tapered canonical Gram matrix
+
+For a finite Laurent symbol \(T=\sum c_d\chi(d)\) as in §1.2, let \(h_i=(i+1)(b-i)\) on \(0\le i<b\), zero elsewhere, and \(V(u)=\prod h_{u_j}\) on the integer box. For a difference \(d\) put
+\[
+ N_d=\prod_j\sum_i h_i h_{i+|d_j|}.
+\]
+If all nonzero coefficients have \(\|d\|_\infty<b\), run the same rational Schur test as in the checker on the matrix \(c_{v-u}/N_{v-u}\). Positive semidefiniteness is sufficient. Congruencing by the diagonal entries \(V(u)\) gives a positive matrix whose sums along differences are exactly the Laurent coefficients. The ordinary canonical matrix is the special case with constant univariate weights \(1\).
+
+If the trigonometric lower bound is known to satisfy \(T\ge\delta>0\), this tapered test succeeds whenever \(D\|d\|_2^2<1\) on the support and
+\[
+       \sum_d |c_d|\frac{D\|d\|_2^2}{1-D\|d\|_2^2}<\delta,\qquad
+       D=\frac5{(b+1)^2+1}.
+\]
+Indeed the normalized autocorrelation \(\rho_d=N_d/N_0\) is at least \(1-D\|d\|_2^2\). The modified trigonometric polynomial with coefficients \(c_d/\rho_d\) differs uniformly from the original by less than \(\delta\), so its compression to the box is positive semidefinite by finite torus Fourier transformation. That compression is the tested matrix times \(N_0>0\). Thus strict symbols have a constructive completeness bound of inverse square-root gap in the side length. Either canonical or tapered tests can be tried independently. A failure at a particular width has no negative interpretation for the underlying certificate.
+
+## 5. Applying this to the general full-sphere transfer
+
+In the notation of the main draft, \(C\ge 1+|a|+\sum|S|\), \(g>0\) is the scalar objective gap and \(T\) now denotes the frequency cap of Theorem 2. Its physical lower bound costs \(\epsilon C\), leaving \(\gamma'=g-\epsilon C>0\). The support of the pushforward taper need not be enlarged by the site images. Extend every purported colouring of that support arbitrarily to the group in the proof of §4.1. The local tests in the main theorem hold on every assignment. The new arguments do not assert this smaller support bound for local tests valid only on assignments avoiding a specified labelled pattern.
+
+### 5.1. Independent site generators or a common grid
+
+For a sampler with \(M\) full words, translate each test so its first site is at zero. Use a different formal lattice coordinate for every remaining site in every word, and one per word for the unit step. Thus
+\[
+             P_0=M\Big(1+\sum_q(|U_q|-1)\Big)
+\]
+coordinates suffice. Every pair of distinct sites within a test then has disjoint coordinate supports and squared difference norm at most 2. By §4.2 the total error is bounded by
+\[
+ D\left(\frac{|a|}{k-1}+\frac{2k}{k-1}\sum_{\text{off-diagonal}}|S|\right)
+                       \le4DC .
+\]
+Any positive side \(b\) with \(b^2\ge20C/\gamma'\) works, and \(|V|\le b^{P_0}\).
+
+If the pretranslated sites are on a common rational grid \(q^{-1}\mathbb Z^n\), take \(nM\) generators \(R e_i/q\) instead. The integer lifts are \(qu\) and \(q e_1\). Formula §4.2 applies directly. For original nongrid sites one may take a slightly coarser gap and use the rational rounding argument of §1 of the main theorem. In particular, after making one site of each test the origin, choose \(q\ge n\,m^{-1}(128C/\delta)^2\) and round each coordinate to the nearest multiple of \(1/q\). This consumes at most \(\delta\) in radial error by (23), which can be covered by increasing \(z\) by \(\delta\). Here \(m\) is the original lower bound on nonzero distances. The zero site remains zero. These two generator choices can be compared instance by instance.
+
+### 5.2. A common rational denominator for the spherical sampler only
+
+One can omit the entire spherical quadrature count from the generator exponent in the grid version. The preliminary spherical rotations may be changed before constructing the planar lists, while the planar words themselves remain algebraically exact. Replacing the planar words by nearby rotations after the fact would have no uniform guarantee on discontinuous lattice characters.
+
+Let \(c=m/(2r)\), \(B\), \(T\) and \(r\) be the main theorem's parameters for the current list \(W\), after any site rounding. The proof of (11) gives the same probability bound at strip width \(2c\) because \((1-1/r^2)^r\ge1-1/r\ge1/2\) for \(r\ge2\). Put
+\[
+ \delta_S=\min(c/B,\epsilon/(256BT)),\qquad m_0=n(n-1)/2,
+\]
+and choose the least \(J\ge1\) with \(m_0 2^{1-J}\le\delta_S\).
+
+Factor each quadrature rotation \(S\) into at most \(m_0\) coordinate-plane rotations, by clearing successive subdiagonal entries and leaving positive pivots. The last diagonal entry is then \(1\) by the determinant, and identity operations can be omitted. Each factor can be approximated by an exact rational rotation, uniformly with one denominator. First peel off a multiple of the quarter turn, leaving an angle in \([0,\pi/2)\). At stage \(j=1,\ldots,J\) subtract \(\phi_j=2\arctan(2^{-j})\) when possible. Since \(\phi_j>\phi_{j-1}/2\) for \(\phi_0=\pi/2\), the remaining angle after stage \(j\) is less than \(\phi_j<2^{1-j}\). The comparisons can be made exactly by the algebraic sine or the cross product while in the indicated quadrant. The stage rotation has cosine and sine
+\[
+                  \frac{4^j-1}{4^j+1},\qquad
+                  \frac{2^{j+1}}{4^j+1}.
+\]
+All approximate spherical rotations \(S'\) therefore have entries in the common grid \(Q_0^{-1}\mathbb Z\), with
+\[
+                  Q_0=\left(\prod_{j=1}^J(4^j+1)\right)^{m_0}.
+\]
+The binary length of \(Q_0\) is at most \(1+m_0(J^2+2J)\). The telescoping operator norm estimate gives \(\|S'-S\|\le\delta_S\). Thus whenever all coordinates of \(Sw\) have absolute value at least \(2c\), the new pair \(S',w\) passes the original good test at \(c\). For each low frequency \(|a|\le T\) this change costs at most \(8TB\delta_S\le\epsilon/32\).
+
+Construct the planar lists using these \(S'\) and the same prescribed caps. With \(U=U_1\cdots U_{n-1}\), the full word is \(US'\). For each distinct planar word, take only the \(n\) formal generators
+\[
+                              Ue_i/(qQ_0).
+\]
+The lifts of \(US'w\) are the integral columns \(qQ_0 S'w\). In particular the rank budget is now
+\[
+                  n\prod_{j=1}^{n-1}|\text{words of the }j\text{th planar list}|,
+\]
+with no multiplier for the number of spherical atoms. The length of each lift is at most \(qQ_0 B\) for a translated site or designated unit step. The coordinate circuits append integer operations for \(Q_0\) and the generator rescaling. The original height recurrences with this count and with \(qQ_0\) included in the initial heights cover all coordinates. There is a tradeoff between the rank decrease and the larger side required by the increased lift lengths.
+
+### 5.3. Compressing the spherical list before making the planar lists
+
+A separate improvement can drastically reduce the input counts of the planar recursions themselves. Sample the above finite rational spherical law, testing only frequencies in a grid, and the indicator of the bad strip for each \(w\). Put
+\[
+ L=\left\lceil1024 nB/\epsilon\right\rceil,\quad
+ Z=|W|(2\lceil TL\rceil+1)^n,\quad
+ K=\left\lceil2(128/\epsilon)^2\big(1+\lceil\log_2(6Z)\rceil\big)\right\rceil .
+\]
+Use the smaller of the initial number of spherical atoms and \(K\), keeping the original law when it is already smaller. For thinning, take \(K\) independent draws. At each grid frequency \(a\in L^{-1}\mathbb Z^n\) with \(\|a\|\le T\) test the real and imaginary parts of \(e(a\cdot S'w)\) for every \(w\). Also test the bad-strip indicators. There are at most \(3Z\) scalar statistics, all in \([-1,1]\). For a statistic \(X\), the second derivative of \(\log\mathbb E e^{sX}\) equals the variance in the tilted finite distribution, at most one. Integrating twice and applying the exponential moment inequality gives
+\[
+   \Pr\{|\bar X-\mathbb EX|\ge t\}\le2e^{-Kt^2/2}.
+\]
+The union bound at \(t=\epsilon/128\) is strictly less than one by the stated \(K\). Thus there is a single list of \(K\) equal-weight atoms that passes every test. With rational \(W\), all tested characters are roots of unity and the comparisons of their weighted sums are algebraic. One may use bounded exhaustive search. With arbitrary algebraic \(W\), rational enclosures of fixed width \(\le\epsilon/512\) for each signed difference allow a slightly relaxed tested threshold \(\epsilon/64\) and still ensure success.
+
+For any \(\|a\|\le T\), round every coordinate toward zero to the grid. The original and empirical Lipschitz costs total at most \(16 Bn/L\le\epsilon/64\). Even with the relaxed thresholds, the low-frequency additional error from thinning is less than \(\epsilon/16\). The bad-strip probability is at most \(\epsilon/16+\epsilon/64\) for each displacement. Together with the Givens perturbation this leaves total error below
+\[
+  \epsilon/8+2(\epsilon/16+\epsilon/64)+\epsilon/8+\epsilon/32+\epsilon/16
+                  =\epsilon/2
+\]
+using the strict inequalities in the constituent estimates. This suffices for (7). For the tighter finite net verification in §6 of the main draft one can enlarge its acceptance threshold to \(5\epsilon/8\), still giving total error at most \(3\epsilon/4\) on returning from that net. Alternatively, use the narrower original mesh tests and enlarge their margins as needed.
+
+Consequently the spherical count at the start of (15) can be taken as \(\min(K,Q)\), with \(Q\) the original quadrature cardinality. The recurrence for the size of every planar query list then starts with this smaller value. In the common-denominator version one uses the improved recurrence to bound the sizes of the planar lists, and then removes the remaining spherical count from the generator exponent by §5.2. This method has no dependence on the regularity of any unknown character.
+
+## 4. A second-order taper for arbitrary labelled tests
+
+This also applies when the sampler has a trigonometric lower bound \(T\ge-\epsilon C\) instead of exact nonnegativity, by using \(\gamma-\epsilon C>0\) as the available gap. If \(T\) has been certified on the formal lattice, one can work on that lattice directly, pulling back the colours of the finite physical point set. If the bound holds only on the physical group \(G\), use the pushforward below.
+
+### 4.1. The mirrored placements identity
+
+On the group where the Fourier inequality holds, let \(\lambda\) be any finitely supported probability, and set \(H=\sqrt\lambda\) pointwise. The desired graph consists only of \(\operatorname{supp}\lambda\), mapped to physical positions when working formally. Suppose it has a proper colouring. Extend colours arbitrarily to the group and define
+\[
+ K(d)=\sum_y H(y)H(y+d)L(c(y),c(y+d)),\qquad
+ \rho_d=\sum_yH(y)H(y+d).
+\]
+Then \(K(0)=1\). On physical unit steps \(K(d)=-\rho_d/(k-1)\). Finite Fourier transformation of the zero extension of \(H\) times the simplex vectors on a sufficiently large torus gives, as in the main proof,
+\[
+                   z+\sum_t p_t(aK(d_t)-\sum S_{ij}K(D_{tqij}))\ge0 .
+\]
+For an approximate certificate use lower bound \(-\epsilon C\).
+
+Before applying a local test, translate its entire list of sites by any common shift. Apply the assignment inequality at both lists \(x+u_i\) and \(x-u_i\), with equal weights \(\lambda(x)/2\). This is valid on arbitrary assignments including at sites outside the support, and on reflected lists because the assignment table contains every labelling. At one ordered pair \(u,v\), writing \(d=v-u\) and using symmetry of \(L\), the coefficient multiplying \(L(c(y),c(y+d))\) is
+\[
+ \frac12(\lambda(y-u)+\lambda(y+v))=H(y)H(y+d)+e_{uv}(y).
+\]
+Writing \(\Delta_s f(y)=f(y+s)-f(y)\), the exact identity is
+\[
+  e_{uv}(y)=-\tfrac12\Delta_{-u}\Delta_v\lambda(y)
+          +\tfrac12(H(y)-H(y+d))^2 .
+\]
+Consequently
+\[
+ \sum_y e_{uv}(y)=1-\rho_d,\qquad
+ \|e_{uv}\|_1\le1-\rho_d+\tfrac12\|\Delta_{-u}\Delta_v\lambda\|_1 .
+\]
+A diagonal pair has zero discrepancy in the local inequality since \(K(0)=L(c,c)=1\), so omit it from all error sums. For every remaining pair a signed upper bound on the error for coefficient \(S\) is
+\[
+ E(S;u,v)=
+ \frac{k|S|\|e_{uv}\|_1+(k-2)S(1-\rho_d)}{2(k-1)} .
+\]
+This uses the midpoint and half-width of the range \([-1/(k-1),1]\). The cruder \(|S|\|e_{uv}\|_1\) also suffices. Summing the inequalities gives a contradiction if
+\[
+ \sum_t p_t\left(\frac{\max(a,0)}{k-1}(1-\rho_{d_t})
+         +\sum_{q,i,j} E(S^q_{ij};u_{tqi},u_{tqj})\right)<\gamma
+\]
+or below the reduced gap in the approximate case. In particular the boundary cost is of second order for smooth tapers.
+
+### 4.2. Product taper and numeric constants
+
+On the integers set \(h_i=(i+1)(b-i)\) for \(0\le i<b\), zero elsewhere, and write \(T_h=\sum_i h_i^2\), \(q_i=h_i^2/T_h\). On the formal lattice start with \(\lambda_0=q^{\otimes r}\). Put
+\[
+ D=\frac{\sum h_i}{T_h}=\frac5{(b+1)^2+1}.
+\]
+Indeed \(\sum h_i=b(b+1)(b+2)/6\) and \(T_h=((b+1)^5-(b+1))/30\). Summation by parts gives \(\sum(\Delta_1h)^2=2\sum h\), because the central second difference is \(-2\) at every site in the support. Cauchy–Schwarz and the product rule give
+\[
+  \|\Delta_1q\|_1^2\le8D,\qquad
+  \|\Delta_1^2q\|_1\le8D .
+\]
+For the latter, the central second difference of \(h^2\) equals \(2h\) times the central second difference of \(h\), plus the two squares \((\Delta_{\pm1}h)^2\). Each mixed coordinate second difference of \(\lambda_0\) therefore has sum norm at most \(8D\), by the product formula for different coordinates. Telescoping along coordinate paths now gives
+\[
+ \|\Delta_{-u}\Delta_v\lambda_0\|_1\le8D\|u\|_1\|v\|_1,\qquad
+ 1-\rho^{(0)}_d\le D\|d\|_2^2 .
+\]
+For the second inequality take the product of the one-dimensional overlaps in §1.1. Each is in \([0,1]\) and its deficit at an integer shift \(s\) equals \(\|\Delta_sh\|_2^2/(2T_h)\le Ds^2\) by telescoping.
+
+**Quotients.** When the certificate is only known on the physical group \(G\), use \(\lambda=\phi_*\lambda_0\) on \(G\) and take \(H=\sqrt{\lambda}\) there. The signed differences push forward exactly, so their sum norms contract. For each formal lift \(d\), Cauchy–Schwarz within the fibres gives \(\rho_{\phi(d)}\ge\rho^{(0)}_d\). Thus both estimates remain valid on the quotient using the chosen lifts in the bounds. This is essential for redundant generating lists, since not every character of the formal lattice need descend to \(G\).
+
+In particular a simple side test, valid in both settings, is \(D P<\gamma\) with
+\[
+ P=\sum_t p_t\left[
+   \frac{|a|}{k-1}\|d_t\|_2^2+
+   \sum_{q,i\ne j}|S^q_{ij}|
+       \big(\|u_{tqj}-u_{tqi}\|_2^2+4\|u_{tqi}\|_1\|u_{tqj}\|_1\big)
+             \right].
+\]
+This takes rational arithmetic alone. A positive integer \(b\) with \(b^2\ge5P/\gamma\) suffices. It is sound to compute \(P\) after any separate common translation of each test image, for example trying the original origin and every translated choice putting one site at zero, and keeping the least cost. There is no change to the displacement table.
+
+For more precision use exact one-dimensional overlaps and
+\[
+ \|\Delta_{-u}\Delta_v\lambda_0\|_1
+ \le \sum_i\|\Delta_{-u_i}\Delta_{v_i}q\|_1
+      +\sum_{i\ne j}\|\Delta_{-u_i}q\|_1\|\Delta_{v_j}q\|_1 .
+\]
+This follows by telescoping one whole coordinate at a time in both differences. Also \(\|e_{uv}\|_1\le1+\rho_{v-u}\). When \(u,v\) have disjoint coordinate supports the identity
+\[
+ H_0(y)H_0(y+v-u)
+  =\sqrt{\lambda_0(y-u)\lambda_0(y+v)}
+\]
+holds on the formal lattice, with \(H_0=\sqrt{\lambda_0}\). Hence \(e^{(0)}_{uv}\ge0\) by AM–GM and \(\|e^{(0)}_{uv}\|_1=1-\rho^{(0)}_{v-u}\). In particular a positive coefficient on such a pair costs at most \(S(1-\rho^{(0)})\), and a negative one at most \(|S|(1-\rho^{(0)})/(k-1)\) when working formally. On the quotient, the pushed formal pairing weights \(H_0(y)H_0(y+d)\) are increased pointwise by Cauchy–Schwarz. Their total increase is at most \(1-\rho^{(0)}_d\), so \(e_{uv}\) is a difference of two nonnegative functions, each of mass at most \(1-\rho^{(0)}_d\). The absolute cost against \(L\) is therefore at most \(\frac{k}{k-1}|S|(1-\rho^{(0)}_d)\) even on the quotient.
+
+These are the sides I obtained in exact rational calculations on the supplied formal lattices. For the profiled column take the first least-cost translation among zero and each image site in order. Use the above one-dimensional bound, its minimum with \(1+\rho\) after adding the deficit as in §4.1, the disjoint-support equality where applicable, and the signed midpoint bound.
+
+| example | \(P\), original placement | first side | best \(P\) among the indicated translations | first side | profiled side and cost |
+|---|---:|---:|---:|---:|---:|
+| triangle | \(4/3\) | 5 | \(4/3\) | 5 | 4, \(165/676\) |
+| tetrahedron | \(293/12\) | 10 | \(71/4\) | 8 | 6, \(377/400\) |
+| plane | \(34/49\) | 10 | \(34/49\) | 10 | 10, \(609262495/21710278688\) |
+| §3 | \(6937/9\) | 35 | \(2107/3\) | 34 | 21, \(70055078669760/25242442420811\) |
+
+All four admit the much smaller exact endpoint proofs of §2. The taper estimates are fallbacks for certificates without endpoint cancellation.
+
+Here is my independent endpoint calculation for the three square examples, with the checker module imported as `h`, and `Transfer` constructed followed by `check_squares()`. This simplified implementation is intended only as a test of these examples. It does not collapse repeated physical sites when reporting graph counts.
+
+~~~python
+from collections import defaultdict
+from itertools import combinations
+def endpoint_test(t):
+    F=h.F
+    signed=defaultdict(F)
+    V=set()
+    for s in t.data["squares"]:
+        w=h.rational(s["weight"])
+        terms=[(h.rational(a),t.vector(v)) for a,v in s["terms"]]
+        V.update(v for a,v in terms)
+        for a,u in terms:
+            for b,v in terms:
+                signed[tuple(sorted((u,v)))]+=w*a*b
+    const=sum(A for n,A,pairs in t.local)
+    for sample in t.data["sample"]:
+        w=h.rational(sample["weight"])
+        for image,(n,A,pairs) in zip(sample["images"],t.local):
+            coords=list(map(t.vector,image))
+            for base in sorted(V):
+                ds=h.sub(base,coords[0])
+                P=[h.plus(v,ds) for v in coords]
+                if all(v in V for v in P):break
+            else: raise ValueError("no placement")
+            for i,j,k in pairs:
+                signed[tuple(sorted((P[i],P[j])))]+=w*k
+    def dist(u,v):
+        sq=t.norm2(h.sub(v,u))
+        if t.root.zero(sq):return 0
+        if t.root.zero(h.add(sq,(F(-1),))):return 1
+        return 2
+    totals=defaultdict(F)
+    for p,c in signed.items():
+        totals[dist(*p)]+=c
+    residual=sum(abs(c) for p,c in signed.items() if dist(*p)==2)
+    assert totals[0]==t.z and totals[1]==t.a and totals[2]==0
+    assert residual*t.k < 2*(t.k-1)*t.gap
+    edges=sum(dist(u,v)==1 for u,v in combinations(V,2))
+    return len(V),edges,t.gap,residual
+~~~

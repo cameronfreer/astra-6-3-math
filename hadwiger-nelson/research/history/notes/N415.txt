@@ -1,0 +1,209 @@
+# Explicit passage from four colours on the unit sphere to eight colours in space
+
+The starting point is [Nico Pelleriti, *Unit-distance colorings of Euclidean three-space*, §§1–2](https://lemmata.iol.berlin/three-space-coloring). The arguments below replace the small-scale limits there with finite estimates. In particular they do not use the qualitative transfer theorem or the compactness argument in §3 of that paper.
+
+**Spherical input.** Fix a rational \(0<\eta\le1\). Assume that every four-colouring of \(S^2\) has agreement probability at least \(\eta\) on a random unit chord. The first endpoint is uniform on \(S^2\), and the second is uniform on the circle at chordal distance one from it. For this proof it suffices to assume the bound for restrictions of finite cubical grid colourings to translated spheres, followed by any merging of labels into at most four classes. No arbitrary measurable set is needed.
+
+**Conclusion.** Define \(M=2^{15}\), \(B=2^{-15}\), \(P=7M/B=7\cdot2^{30}\) and
+\[
+ J=\left\lceil 2^{31}M/\eta^2\right\rceil,\qquad q_0=4.
+\]
+For \(j=0,\ldots,P\), let \(q=q_j\), \(K=2^{48+3q}\) and put
+\[
+ q_{j+1}=1+5^K(q+11)+(5J+58+2q)(5^K-1)/4 .
+ \tag{R1}
+\]
+Then for
+\[
+                        \delta=2^{-q_{P+1}}
+ \tag{R2}
+\]
+every periodic seven-colour grid table in \(\mathbb R^3\) has mean agreement on a uniform unit displacement greater than \(\delta\). The infimum is therefore at least \(\delta\). By (U13) of the universal construction, the underlying algebraic graph of \(H(3,\delta)\) is not seven-colourable. Adding all its unit pairs gives a finite induced witness with chromatic number at least eight, with (U14) and its coordinate bounds. An inclusion-minimal such induced subgraph has chromatic number exactly eight. All bounds are primitive recursive in the rational input. They are intentionally loose.
+
+## 1. Analytic estimates with no limiting scale
+
+Use Lebesgue volume on the torus \(X=(\mathbb R/64\mathbb Z)^3\), without normalizing the total volume. Write \(D=[-16,16)^3\), of volume \(M\). Write \(d\sigma\) for unit surface probability on \(S^2\), and
+\[
+ Tg(x)=\int g(x+\omega)\,d\sigma(\omega),\qquad
+ {\cal C}(f)=\sum_{i=1}^7\int_X f_i\,Tf_i .
+\]
+Apply \(T\) separately to the seven coordinates of a vector function. A hard field will be a single label on \(D\), identified with its standard unit vector, and zero on \(X\setminus D\). A soft field is a probability vector on \(D\) and zero outside. All of these fields will be constant on finite grids. The torus prevents any use of Fourier analysis at infinity. No displacement on the unit sphere can cross between distinct translates of \(D\).
+
+**Restriction.** Suppose a periodic table has spherical agreement \(\mu\le\delta\). Some translate restricted to \(D\), and set to zero off \(D\), has conflict at most \(M\delta\). Take an integer \(p\) cells per unit length and integer period \(T_0\), with \(N=pT_0\). A rational grid density becomes integral by subdividing each cell in each coordinate by its denominator. Average the translates \(v/p\) over \(v\in(\mathbb Z/N)^3\). For fixed direction \(\omega\), ignoring the nonnegative contribution removed by requiring \(x+\omega\in D\), the averaged integral on \(D\) is \(M P_f(\omega)\) of (U2). At each \(x\) the initial cell index is uniform under the shift, and as \(x\) varies in \(D\) the vector of fractional parts of \(px\) is uniform on \([0,1)^3\). This uses the integer grid parameter \(p\) and side 32. Integration in \(\omega\) proves the assertion by a finite average. In particular a rational translate suffices.
+
+**Two Fourier estimates.** The multiplier of \(T\) at \(k\in\mathbb Z^3\) is \(\operatorname{sinc}(\lambda)=\sin(\lambda)/\lambda\), where \(\lambda=2\pi |k|/64\), with value one at zero. This follows by the uniform \([-1,1]\) distribution of one coordinate of a uniform direction. Write \(\Delta_h^2g(x)=g(x+h)+g(x-h)-2g(x)\). For all the finite fields used below,
+\[
+ \|Tg(\cdot+h)-Tg\|_2\le |h|\|g\|_2 .
+ \tag{R3}
+\]
+For \(r_a=2^{-a}r_0\), \(0\le a<J\), and any choices \(|h_a|\le r_a\),
+\[
+ \sum_{a<J}r_a^{-2}\|\Delta_{h_a}^2Tg\|_2^2
+       \le 11\|g\|_2^2 .
+ \tag{R4}
+\]
+Indeed the absolute multipliers in (R3) are at most \(\lambda |h|\,|\operatorname{sinc}(\lambda)|\). In (R4) their reciprocally scaled analogues are at most \(\min(r_a\lambda,4/(r_a\lambda))\) for \(\lambda>0\), and zero at zero. On the portion where \(r_a\lambda\le2\) the sum of their squares is at most \(4/(1-1/4)=16/3\), and the same bound applies on the other portion, summing in reverse order. Twice \(16/3\) is below 11. Apply finite Fourier orthogonality first to trigonometric polynomials, then the explicit approximation of §6. Since each shift is arbitrary, (R4) still holds when each squared norm is averaged over \(|h_a|\le r_a\). One may for instance use \(h_a=r_a h\) with one uniform \(h\) in the unit ball.
+
+**Uniform cell-averaging error.** Write \(E_\ell\) for averaging in the dyadic cells of side \(s=2^{-\ell}\) in \(X\), aligned with \(D\). For any vector \(g\), the within-cell variance identity and (R3) give
+\[
+ \begin{aligned}
+ \|(I-E_\ell)Tg\|_2^2
+ &\le (2s^3)^{-1}\int_{[-s,s]^3}\|Tg(\cdot+h)-Tg\|_2^2\,dh\\
+ &\le 4s^2\|g\|_2^2 .
+ \end{aligned}
+\]
+Here the first bound drops the restriction that \(x,x+h\) lie in the same cell, and \(\int_{[-s,s]^3}|h|^2\,dh=8s^5\). If \(f\) is hard and \(v=E_\ell f\), then by self-adjointness and orthogonal projection,
+\[
+ |{\cal C}(v)-{\cal C}(f)|
+   =|\langle v-f,(I-E_\ell)T(v+f)\rangle|
+   \le 4M\,2^{-\ell}.
+ \tag{R5}
+\]
+This uniform estimate is independent of the original grid fineness or oscillation. It also applies after any finite grid recolouring.
+
+## 2. A gap in block masses and a fixed list of scales
+
+Divide \(D\) into cubes \(Q\) of side \(b=1/32\) and volume \(B=b^3\). For the colour field of §1, record the \(P\) numbers given by the fractions of each of its seven labels in each \(Q\). The \(P+1\) intervals
+\[
+                  [2^{-q_{j+1}},2^{-q_j})\quad(0\le j\le P)
+\]
+are disjoint. Choose one containing none of the recorded numbers. Write \(\theta=2^{-q_j}\), \(\theta'=2^{-q_{j+1}}\), \(q=q_j\). In each \(Q\) call labels of fraction at least \(\theta\) active. The other labels have fraction strictly below \(\theta'\). There is at least one active label in each \(Q\), since \(\theta\le1/16\). Recolour all inactive points of each \(Q\) to its first active label. Call the resulting field \(f\). Every label in each block is now absent or has fraction at least \(\theta\). The changed volume is at most \(7M\theta'\), so by testing at the two ends of each step
+\[
+                  {\cal C}(f)\le M\delta+14M\theta'\le15M\theta'.
+ \tag{R6}
+\]
+The active set was defined using the original block masses. It does not depend on a later choice of interval.
+
+Here is the scale schedule encoded by (R1). For this \(q\), use \(K=2^{48+3q}\) disjoint depth intervals. Start at \(d_1=q+11\). For \(\nu=1,\ldots,K\) take
+\[
+ \begin{split}
+ r_{\nu,a}&=2^{-d_\nu-3-a}\quad(0\le a<J),\qquad
+ r_{\nu,*}=2^{-d_\nu-J-2},\\
+ F_\nu&=2^{-24}r_{\nu,*}^5,\qquad
+ \beta_\nu=\theta^2 F_\nu/64,\qquad
+ \ell_\nu=47+2q+5(d_\nu+J+2),\\
+ d_{\nu+1}&=\ell_\nu+1 .
+ \end{split}
+ \tag{R7}
+\]
+The smallest radius is \(r_{\nu,*}\). The terminal error satisfies \(4M2^{-\ell_\nu}=\beta_\nu\). The recurrence is \(d_{\nu+1}=5d_\nu+5J+58+2q\), so \(\ell_K+2=q_{j+1}\) exactly. In particular \(\beta_K=16M\theta'\le\beta_\nu\) for all these intervals. This accounts in advance for the cost of the recolouring in (R6). There is no choice of a yet smaller gap after seeing a selected depth.
+
+## 3. Hardening with guaranteed nearly pure centres
+
+The energy \(\|E_d f\|_2^2\) increases to at most \(M\). The gain over a depth interval \([d,\ell]\) equals \(\|E_\ell f-E_d f\|_2^2\). Therefore some interval of (R7) satisfies
+\[
+             \|E_\ell f-E_d f\|_2^2
+               \le M/K=\theta^3 B/2^{18}.
+ \tag{R8}
+\]
+Here and below suppress its subscript \(\nu\). Put \(s=2^{-d}\), \(u=E_d f\), \(v=E_\ell f\). Thus \(u\) and \(v\) are respectively the coarse and fine colour fractions in this interval.
+
+Each block \(Q\) consists of \(N=(b/s)^3\) coarse cells. For every active \(i\) in \(Q\), at least \(\theta N/2\) cells have \(u_i\ge\theta/2\), since the average of \(u_i\) over \(Q\) is at least \(\theta\) and \(0\le u_i\le1\). Designate \(\theta N/32\) such cells for that label, disjointly across the at most seven labels, by greedy choice. This count is a positive integer by \(d\ge q+11\). Even the total demand is smaller than \(\theta N/2\).
+
+In a fine cell whose coarse parent is designated for \(i\), use hard label \(i\) if \(v_i\ge\theta/4\). On the remaining cells use any label of maximal \(v_i\), with ties resolved by the first label. Call the resulting hard indicators \(a_i\), set to zero off \(D\). On every fine cell the assigned label has fraction at least \(\theta/4\), so \(a_i\le4v_i/\theta\) and it is active in this block. By positivity of the spherical averaging kernel, (R5), (R6), and (R7),
+\[
+ \begin{aligned}
+ C:={\cal C}(a)
+ &\le16\theta^{-2}{\cal C}(v)
+ \le16\theta^{-2}(15M\theta'+\beta_\nu)\\
+ &\le (31/64)F_\nu< 2^{-24}r_*^5 .
+ \end{aligned}
+ \tag{R9}
+\]
+Only failure to honour a designation needs to be controlled in volume. Where this happens the designated \(i\) has \(u_i-v_i>\theta/4\). Across the whole domain this exceptional volume is at most \(16\theta^{-2}\|u-v\|_2^2\le\theta B/2^{14}\) by (R8). No closeness to a particular coarse assignment is needed outside designated cells.
+
+Write \(p_i^r(x)\) for the average of \(a_i\) over the radius-\(r\) ball about \(x\). These functions have Lipschitz constant at most \(3/r\). Indeed each ball loses at most the outer shell of thickness \(|h|\) under translation by \(h\), and either one-sided difference of integrals is at most this lost volume. For any active block-label \((Q,i)\) and any of the \(J\) radii \(r\le s/8\) in the selected interval,
+\[
+                  \text{there exists } z\in Q
+                         \text{ with } p_i^r(z)> 0.98 .
+ \tag{R10}
+\]
+To see this, take the interiors of all its designated cells at distance at least \(r\) from their faces. Their combined volume is at least
+\((1-2r/s)^3\theta B/32>\theta B/128\).
+For \(x\) in this region, the entire averaging ball stays inside the designated cells for \(i\). For any fixed shift in that ball, the integrated deficit \(1-a_i(x+h)\) over this region is at most the total designation failure volume. Thus the mean deficit \(1-p_i^r\) there is at most \(1/128\). This yields (R10), with slack. If an explicitly coded centre is wanted, subdivide the interior boxes at mesh \(r/4096\), using their dyadic endpoints, and use the Lipschitz estimate.
+
+## 4. A finite planar parity argument for a volume lower bound
+
+Fix one of these radii \(r\). Throughout this section centres are in the interior portion of \(D\), with all tested shifts away from the boundary. A nearly pure centre \(z\) as in (R10) and another point \(x\) with \(p_i^r(x)\ge1/8\) cannot have
+\[
+                            \big||x-z|-1\big|\le r/128.
+ \tag{R11}
+\]
+Indeed set \(u=(x-z)/|x-z|\). For every \(\omega\in S^2\) with \(|\omega-u|\le r/128\), the distance from \(z+\omega\) to \(x\) is at most \(r/64\). Hence \(p_i^r(z)+p_i^r(z+\omega)-1> 0.98+1/8-3/64-1>1/32\). Common translation gives
+\[
+   \int_{B(z,r)} a_i(y)a_i(y+\omega)\,dy
+            \ge |B(z,r)|\big(p_i^r(z)+p_i^r(z+\omega)-1\big).
+\]
+The normalized cap area is \((r/128)^2/4\) by the uniform height law, and \(|B(z,r)|>4r^3\). This forces \(C>2^{-19}r^5\), contradicting (R9). The same argument on \(X\) is valid if either averaging ball crosses a block boundary. It is the bound on the whole-domain conflict that matters.
+
+For each height \(jr\), \(j=0,\ldots,1/r-1\), triangulate the horizontal square \([-4,4]^2\) by a square mesh of side \(r/4096\), using one diagonal in each mesh square. At each vertex take a label with \(p_i^r\ge1/8\). The seven densities sum to one there, giving slack to choose a label by rational approximations.
+
+A monochromatic component of the mesh graph has diameter at most two. In fact, at one vertex \(x_0\) of colour \(i\) some point of \(B(x_0,r)\) belongs to hard label \(i\). Its block \(Q\) has \(i\) active by §3. Choose \(z\in Q\) as in (R10). Then \(|z-x_0|\le\sqrt3\,b+r<1/8\). If another vertex of that component is more than two away from \(x_0\), follow a finite path in the component to it. Distances to \(z\) pass from below one to above one in increments at most \(\sqrt2 r/4096<r/128\). A vertex on this path contradicts (R11).
+
+There must be a trichromatic triangle. Otherwise send each vertex to a representative vertex in its monochromatic component, using horizontal coordinates only. Each displacement is at most two. Any two equally labelled vertices of a triangle are adjacent and hence have the same representative. Thus the images of its three vertices use at most two points. For each edge count a crossing if its image segment straddles the level \(y=1/3\) and the intersection has first coordinate strictly positive. No image vertex has height \(1/3\), since all representatives have dyadic coordinates. On every triangle the crossing count is even because the same nontrivial segment occurs twice or all images coincide. Interior edges occur twice. On the left boundary all images have first coordinate at most \(-2\), on the top and bottom boundaries the images stay strictly above or strictly below the level, and on the right boundary all images have first coordinate at least \(2\). The images of the right boundary start below and end above \(1/3\), giving an odd count there. This contradiction uses only finite parity.
+
+At each height choose one trichromatic triangle. Place a cube of side \(r/64\) centred at any one of its vertices. Every point of that cube is within \(\sqrt3 r/128+\sqrt2 r/4096\) of all three mesh vertices. Thus each of their three labels satisfies \(p_i^r>1/20\) throughout the cube, by the \(3/r\) Lipschitz bound. The cubes are disjoint by the spacing of the heights, and all unit spheres about their points lie in \(D\). Their union \(E_r\) has volume
+\[
+                              |E_r|=2^{-18}r^2 .
+ \tag{R12}
+\]
+The three labels may vary between cubes. This construction avoids extracting topological components of real level sets or using a limit of partitions of unity.
+
+## 5. Conflicting multiscale estimates
+
+Put \(g_i=Ta_i\), and let \(e(x)\) be the expected sum of \(a_i(x+\omega)a_i(x+\omega')\) over all seven labels for a uniform unit chord \((\omega,\omega')\) of the sphere. This is defined even when some endpoints are off \(D\) by the zero extension. Since \(\omega'-\omega\) is a uniform unit vector, translation in the torus gives
+\[
+                              \int_X e(x)\,dx=C .
+ \tag{R13}
+\]
+For \(x\in E_r\) the whole translated sphere is covered. For any set \(I\) of three labels, merge all of them into a fixed one of the remaining four labels. A new agreement can only involve an endpoint of the merged triple. The assumed four-colour sphere bound gives
+\[
+                      e(x)+2\sum_{i\in I}g_i(x)\ge\eta .
+ \tag{R14}
+\]
+In particular on a cube of (R12), using its designated three labels and Cauchy–Schwarz,
+\[
+ \sum_i p_i^r(x)g_i(x)^2
+     \ge \frac{(\eta-e(x))_+^2}{240}
+     \ge \frac{\eta^2-2\eta e(x)}{240}.
+\]
+No exceptional-centre selection is needed. With \(S_r=\int_X\sum_i p_i^r g_i^2\), (R12) and (R13) imply
+\[
+                 S_r\ge 2^{-26}\eta^2 r^2-\eta C/120 .
+ \tag{R15}
+\]
+
+For the opposite bound, change variables in the ball average of \(p_i^r\) and use symmetry of the ball. This gives
+\[
+ S_r=\mathbb E_{|h|\le r}\int_X\sum_i a_i(y)g_i(y+h)^2\,dy .
+\]
+Because \(0\le g_i\le1\), we have \(g_i(y+h)\le|\Delta_h^2g_i(y)|+2g_i(y)\). Squaring, using \(0\le a_i\le1\) on the difference term and \(g_i^2\le g_i\) on the other term, gives
+\[
+ S_r\le 2\,\mathbb E_{|h|\le r}\sum_i\|\Delta_h^2Ta_i\|_2^2+8C .
+ \tag{R16}
+\]
+Summing (R15) and (R16) after division by \(r^2\), over the \(J\) dyadic radii of the selected interval, and using (R4), \(\sum_i\|a_i\|_2^2=M\) and \(\sum r^{-2}\le4/(3r_*^2)\), yields
+\[
+             2^{-26}J\eta^2
+                  \le22M+11 C/r_*^2 .
+ \tag{R17}
+\]
+The left side is at least \(32M\), whereas by (R9) the right side is strictly below \(22M+1\). This proves the claim.
+
+## 6. Arithmetic interpretation and checks
+
+The only operations with real parameters here involve finite-dimensional compact averages or Fourier polynomials. The following are one way to reduce these steps to arithmetical comprehension. The spherical input has been stated separately because this section gives a conditional argument.
+
+* Give the mesh colour fields by rational rectangles with half-open boundary conventions. A common rational grid exists for the periodic grid after the chosen rational shift, the fixed blocks and the selected averaging cells. The initial block masses, the changes of labels, the interval energies and the designation quotas are all rational comparisons. Choice of an interval under (R8) only uses finite sums. A strictly small periodic conflict suffices if exact equality in the choice of translate is to be avoided. More directly, regard each initial translate as a separate finite case. The proof bounds the conflict of every restriction below, and their mean is at most \(M\mu\).
+* For spherical averages of step fields, one coordinate of a uniform direction has density \(1/2\) on \([-1,1]\). The probability that an endpoint is within \(\varepsilon\) of a particular coordinate boundary plane is therefore at most \(\varepsilon\). For a uniformly shifted point on \(X\), the corresponding normalized volume is at most \(2\varepsilon/64\). Sum over the finitely many boundary planes, including the necessary adjacent translates if using periodic coordinates. This bounds all effects of changing arguments of the step functions by at most \(\varepsilon\) coordinatewise. For integration in a ball, approximate the box intersections by a Cartesian mesh and bound the volume of the uncertain spherical boundary by the shell of thickness the mesh diameter. In particular the densities used for mesh labels can be evaluated to error \(1/200\), and a maximiser of the lower approximants has true value at least \(1/7-2/200>1/8\).
+* For (R13) and (R14) one explicit chart uses independent \(z\) uniform on \([-1,1]\) and \(\phi,\psi\) uniform on \([0,2\pi]\). Set \(w=(1-z^2)^{1/2}\), \(v=(w\cos\phi,w\sin\phi,z)\), \(b=(-\sin\phi,\cos\phi,0)\) and \(c=(-z\cos\phi,-z\sin\phi,w)\). Then \(\omega=v\), \(\omega'=v/2+(\sqrt3/2)(b\cos\psi+c\sin\psi)\). The height of either \(\omega'\) or \(\omega'-\omega\) is \(\pm z/2+(\sqrt3/2)w\sin\psi\), which is uniform by the unit-length linear projection law for the sphere point \((w\cos\psi,w\sin\psi,z)\). Their longitude is uniform independently of this height by the independent angle \(\phi\). This proves both marginal laws and the difference law. The usual sphere projection formula can equivalently be proved by the polynomial moment identity of the main transfer theorem and elementary one-variable integration. The chart's square root has explicit modulus \(|w(z)-w(z')|\le\sqrt{2|z-z'|}\). Hence all these integrals on step fields have finite approximating sums by the boundary estimates above, with no use of differentiation of arbitrary measurable sets. Translation invariance for (R13) reduces to periodic integration on rectangles, or uniform Riemann estimates for their products. The chord condition is applied only to a finite arrangement of planes cutting a sphere. If it requires rational offsets only, first apply it at rational centres and extend using the same uniform endpoint boundary estimate.
+* To justify (R3)–(R4) without assuming a general Plancherel theorem, convolve \(g\) with the product of three Fejér kernels of order \(m\) on the 64-torus. This is a finite trigonometric polynomial. For scaled distance \(u\in(0,1/2)\) on the unit circle the Fejér mass outside distance \(u\) is at most \(1/(4mu^2)\), by its geometric sum formula. If \(H\) bounds the total count of coordinate grid planes of the vector field, and its pointwise Euclidean norm is \(\le A\), the squared \(L^2\) change under a displacement of sup norm at most \(64u\) is at most \(4A^2|X|H u\), by a union bound over crossing planes. The squared approximation error is bounded by Jensen by
+\[
+                 4A^2|X|\left(Hu+\frac3{4mu^2}\right).
+\]
+For any requested error choose rational \(u\) small, then \(m\) large. Translation is an isometry in \(L^2\), \(T\) is a contraction by Jensen and a second difference has operator norm at most four. Thus both inequalities pass to the step fields with explicit approximation bounds. In (R4) the number and inverse squares of the radii are already fixed numbers, so increasing the precision to handle their finite sum requires no uniform dominated-convergence principle.
+* The disjoint cubes in (R12), chosen labels, finite paths, crossing counts and rational approximations of the integrals in (R15)–(R17) use only finitely many coded tables of fixed logical form. Approximating the sphere and torus integrals is uniform in the finite input arrays and the target error. The recurrences in (R1)–(R2) have fixed syntactic depth, and no jump is iterated with the size of a mesh. This gives the uniform arithmetic conclusion conditional on the same kind of proof for the four-colour spherical input.
+
+### Numeric consistency
+
+The decisive inequalities have substantial slack. The band schedule gives \(4M2^{-\ell_K}=16M\theta'\), so the hardening loss is at most \(31F_\nu/64\). The cap argument demands only \(C<2^{-19}r^5\), while the chosen bound is \(2^{-24}r_*^5\). Mesh geometry uses \(3(\sqrt3/128+\sqrt2/4096)<1/8-1/20\). The summed error coefficient in (R17) is \((8+\eta/120)4/3<11\). None of these comparisons depends on cancellation between different candidate intervals.

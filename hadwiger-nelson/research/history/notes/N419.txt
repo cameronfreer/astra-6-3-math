@@ -1,0 +1,1857 @@
+\title[Fourier transfer for unit-distance graphs]{Finite Fourier transfer for unit-distance graphs}
+
+\begin{abstract}
+A colour-labelled Fourier certificate for the unit-distance problem
+consists of inequalities on finite configurations, a radial Fourier
+inequality and a strict gap in a scalar objective. We show that every
+such certificate on algebraic sites in dimension $n\ge2$ yields a
+finite algebraic unit-distance graph with no proper $k$-colouring.
+The vertex set can be chosen using only $n$ and an integer $u$ bounding
+the reciprocal normalised gap. Put $E_0(x)=x$, $E_{j+1}(x)=2^{E_j(x)}$
+and $Z=(65536+16n+u)^{1024}$. We obtain at most $E_3(Z)$ vertices,
+coordinate degrees at most $E_2(Z)$ and heights and isolating data at
+most $E_3(Z)$. Only two coordinates require square roots.
+We also construct a finite average of rotations which, for each
+additive character of the generated group, admits a common approximation
+by spherical Fourier transforms on all the prescribed displacements.
+The proofs are uniform in dimension and palette size in $\mathsf{ACA}_0$.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+The unit-distance graph of a set $V\subset\mathbb R^n$ joins $x,y\in V$
+when $|x-y|=1$. A lower bound for its chromatic number on a finite set
+is automatically a lower bound for every colouring of $\mathbb R^n$.
+Many Fourier arguments, however, begin with measurable colour classes.
+We study the passage from a finite collection of Fourier inequalities
+to a finite graph that witnesses the same obstruction.
+
+Davies~\cite[\S\S~2, 5--7]{Davies} gives certificate formulations and a
+lattice transfer in dimensions at least four. The distinction between
+ordinary and measurable colourings in three dimensions is treated by
+Koshelev, Kupavskii and Voronov~\cite{KKV}. A planar construction of
+Przybocki~\cite{Przybocki} uses cyclic averages of rotations. We adapt
+this averaging argument to several simultaneous tests. Our input
+retains the colour labels in the local inequalities. In particular,
+one can bound the number of monochromatic pairs in a whole assignment
+even when the argument gives no useful density bound for an individual
+class.
+
+There are two ways in which the configuration data enter the proof.
+Theorem~\ref{thm:rotations} keeps the displacements exactly. Fourier
+analysis on a finitely generated group introduces characters that can
+be discontinuous in the ambient Euclidean topology. A single finite
+law of algebraic rotations suffices for all these characters. For a
+given character we approximate its average by a mixture of ordinary
+spherical transforms, with the same frequencies and weights at every
+displacement. This last requirement allows coefficients of either sign.
+We then place translates of the rotated configurations in a finite set.
+
+Theorem~\ref{thm:transfer} gives a smaller universal vertex set by
+dispensing with the original sites after obtaining a lower bound for
+a periodic colouring problem. The main difficulty is to preserve unit
+distance exactly in passing to a finite grid. We keep the last $n-2$
+coordinates of each rounded step and correct the first two coordinates
+by a planar average. The error in a correlation estimate must be
+uniform in frequency, since the period table can oscillate on the
+scale of a single cell. The planar estimate that makes this possible
+also gives the character approximation in Theorem~\ref{thm:rotations}.
+
+We prove the planar estimate by applying a Gram inequality twice.
+The product of the two chord lengths is a polynomial in the cosine
+of the rotation angle. A quantitative inverse theorem for a polynomial
+sum on the line then bounds the contribution of characters that do
+not admit a bounded linear approximation. This accounts for the
+exponential sum estimates in \S\S~IV--V. The construction of the
+graph and the arithmetic interpretation are given in \S\S~III and VI.
+The examples in \S~VII include an unconditional six-label certificate
+in $\mathbb R^3$ and a five-label planar certificate conditional on a
+specified geometric inequality. Neither general theorem assumes that
+inequality.
+
+\section*{I. Fourier certificates and the universal graph}
+
+\subsection*{1. The transfer theorem}
+
+Write $[k]=\{1,\ldots,k\}$ and $e(t)=\exp(2\pi\mathrm i t)$.
+For a uniform point $X$ on the unit sphere of $\mathbb R^n$, put
+$\Omega_n(t)=\mathbb E e(tX_1)$. Frequencies are in turns unless we
+specify angular units. For two colours let
+\fx{}{}{1.9}{L(i,j)=\frac{k\,1_{i=j}-1}{k-1}.}
+This is the Gram matrix of the regular simplex with vertices
+$\sqrt{k/(k-1)}(e_i-\mathbf1/k)$.
+
+\begin{definition*}
+A \emph{colour-labelled Fourier certificate} in dimension $n\ge2$
+for a palette of size $k\ge2$ consists of a finite family of nonempty
+finite configurations $U_q\subset\mathbb R^n$ of algebraic points,
+rational constants $A_q$, symmetric rational matrices $S_q$ on
+$U_q$, and rationals $z,a,g$ with $g>0$, satisfying
+\fx{1}{f1}{1.17}{A_q+\sum_{u,v\in U_q} S_q(u,v)L(c(u),c(v))\ge0 \quad\text{for every }c:U_q\to[k],}
+\fx{2}{f2}{1.23}{z-\frac{a}{k-1}+\sum_q A_q\le-g,}
+\fx{3}{f3}{1.28}{F(t)=z+a\Omega_n(t) -\sum_{q,u,v}S_q(u,v)\Omega_n(|u-v|t)\ge0 \quad(t\ge0).}
+The parameter $g$ is the gap. No sign restrictions are imposed on
+the entries of the matrices. Sums over pairs are ordered and include
+the diagonal. A coefficient for an unordered pair of distinct sites is
+divided equally between its two matrix entries.
+\end{definition*}
+
+Apply \tref{f1}{(1)} to a constant colouring and add the inequalities
+to \tref{f3}{(3)} at zero. The result is $z+a+\sum_q A_q\ge0$.
+Subtracting \tref{f2}{(2)} gives $ak/(k-1)\ge g$, so $a>0$.
+Define $E_0(x)=x$, $E_{j+1}(x)=2^{E_j(x)}$ and put
+\fx{CC1}{fCC1}{1.39}{\rho=\frac{(k-1)g}{ka},\qquad u=\lceil 1/\rho\rceil,\qquad X=65536+16n+u,\quad Z=X^{1024},\quad I=E_2(Z-4).}
+Thus the normalised gap $\rho$ lies in $(0,1]$. Throughout we may
+replace $u$ by any integer at least $1/\rho$ and compute the remaining
+parameters with that value. Let $\delta=1/u$ and set
+\fx{Y2}{fY2}{1.47}{p=2^{\lceil\log_2(2^{16}nu^2)\rceil},\qquad T=\lceil64\sqrt n\,u\rceil, \quad N=pT,\qquad D=\{j/p:0\le j<N,\ j\in\mathbb Z\}.}
+The factor $D^{n-2}$ is a singleton when $n=2$.
+
+Let $\mathcal C_I$ be the set of outputs of straight-line programs of
+at most $I$ instructions starting with the two registers $0,1$.
+Each instruction appends the result of a field operation or a
+nonnegative square root on earlier registers. We exclude undefined
+programs and allow any output register. Put $h=2^{\lfloor Z/8\rfloor}$.
+A number belongs to $\mathcal S_h$ if it is a sum of at most $2^h$
+terms obtained as follows. Start with one common program of at most
+$h$ instructions. To form each term, extend a fresh copy of the
+resulting registers by at most $h$ field operations and select an output.
+All square roots therefore occur in the common program.
+
+\begin{theorem}\label{thm:transfer}
+Given a certificate satisfying \tref{f1}{(1)}--\tref{f3}{(3)}, the
+unit-distance graph on
+\fx{CC2}{fCC2}{1.55}{\mathcal C_I^2\times D^{\,n-2}.}
+has no proper $k$-colouring. The same conclusion holds on the subset
+$\mathcal S_h^2\times D^{n-2}$. Each coordinate may use its own
+program. Equal points are identified and all pairs at squared distance
+one are joined.
+
+Both graphs have at most $E_3(Z)$ vertices. On the first set every
+coordinate has an integer defining polynomial of degree at most
+$E_3(Z)$, with height and isolating data at most $E_4(Z)$. On the
+second set these bounds are $E_2(Z)$ for degree and $E_3(Z)$ for
+height and isolating data. The constructions and implications admit
+a single proof in $\mathsf{ACA}_0$ uniform in all the inputs.
+\end{theorem}
+
+Here height bounds the absolute values of the polynomial coefficients.
+Isolating data bound the absolute numerators and positive denominators
+of two dyadic endpoints isolating the specified real root. The two
+vertex sets have finite generators independent of the sites and the
+number of labels once $n,u$ are known. For one colour the single edge
+$\{0,e_1\}$ suffices.
+
+\subsubsection*{Relation to earlier certificates}
+Specialise the forbidden distances in~\cite[Theorems 2.1 and 2.2]{Davies}
+to $\{1\}$ and take rational coefficients and algebraic sites.
+In the labelled formulation let $Z^q$ be a symmetric matrix indexed
+by $U_q\times[k]$ with nonnegative quadratic form on all Boolean
+vectors. Put
+\fx{4}{f4}{1.77}{A_q=k^{-2}\sum_{u,i,v,j} Z^q_{ui,vj},\qquad S_q(u,v)=k^{-2}\sum_{i,j}(k\,1_{i=j}-1)Z^q_{ui,vj}.}
+For an assignment $c$, permute the $k$ labels uniformly and evaluate
+this quadratic form on the resulting indicator vector. On two sites
+of the same colour the two indices are uniformly distributed over
+equal pairs. On sites of different colours they are uniform over
+ordered distinct pairs. The two expectations give exactly the left
+side of \tref{f1}{(1)}. The scalar and Fourier conditions are then
+\tref{f2}{(2)} and \tref{f3}{(3)}.
+
+In the density formulation the matrices $Z_q$ are indexed by sites.
+Summing their nonnegative Boolean forms over the $k$ colour classes
+gives $\sum_{u,v}Z_q(u,v)1_{c(u)=c(v)}$ for each $q$. Thus take
+$A_q=k^{-1}\sum_{u,v} Z_q(u,v)$ and $S_q=(k-1)Z_q/k$.
+Multiply the old $z_0,a_0$ by $(k-1)/k$ as well. The Fourier side
+becomes $(k-1)F_{\rm old}/k$. With the density normalisation
+$F_{\rm old}(0)\ge1$ the objective becomes
+$z_0-F_{\rm old}(0)/k\le z_0-1/k$. Thus a density bound strictly
+below $1/k$ is sufficient. These substitutions require only the
+respective inequalities of the certificates.
+
+\subsection*{2. Finite verification of the radial inequality}
+
+Write
+\fx{}{}{1.91}{F(t)=c_\infty+\sum_{w\in W}c_w\Omega_n(|w|t),\qquad c_\infty=z-\sum_q\operatorname{tr} S_q .}
+Here $W$ is the list of $e_1$ and all ordered nonzero configuration
+differences. We keep repetitions, even with zero coefficient. By
+algebraic comparisons choose rationals $0<m\le1\le B$ such that
+$m\le|w|\le B$ for all $w\in W$. Choose a rational
+\fx{}{}{1.98}{C\ge1+|a|+\sum_{q,u,v}|S_q(u,v)| .}
+Then $\sum_w|c_w|<C$.
+
+The first coordinate of a uniform point on the sphere has density
+proportional to $(1-x^2)^{(n-3)/2}$ on $[-1,1]$. Its odd moments
+vanish. The substitution $x=\sin u$ and integration by parts give the
+moment of order $2j$ as
+\fx{5}{f5}{1.104}{\beta_{n,j}=\prod_{l=0}^{j-1}\frac{2l+1}{n+2l}.}
+These formulae also define $\Omega_n$ by a one-variable integral.
+We shall use
+\fx{6}{f6}{1.111}{|\Omega_n(s)-\Omega_n(t)|\le 8|s-t|,\qquad |\Omega_n(t)|\le 32n/\sqrt t\quad(t\ge1).}
+For the first bound differentiate under the integral. For $n\ge3$
+the density is unimodal and its maximum is at most $n$, since the
+unnormalised density is at least $1/2$ on $[-1/n,1/n]$.
+Integration by parts on each half interval with the total variation
+bound gives the second estimate. For $n=2$ it follows from the circle
+estimate in \S~III. In particular, \tref{f3}{(3)} implies
+$c_\infty\ge0$.
+
+\begin{lemma*}
+A finite rational test suffices to certify the radial inequality after
+an arbitrarily small increase in $z$ and the corresponding reduction
+of the gap.
+\end{lemma*}
+\begin{proof}
+Suppose the initial gap is $g_0$. Choose a positive rational
+$\sigma\le\min(g_0,1)/16$, increase $z$ by $4\sigma$ and set
+$g=g_0-4\sigma$. The bound $C$ is unchanged. Require the new
+constant term to be at least $2\sigma$. For $t$ beyond
+\fx{}{}{1.121}{T_0=\left\lceil m^{-1}(32 n C/\sigma)^2\right\rceil}
+the nonconstant terms have sum of absolute values at most $\sigma$.
+On $[0,T_0]$ take a rational mesh containing the endpoints and with
+spacing at most $\sigma/(8BC)$. At each node compute a rational
+interval of width at most $\sigma$ containing the new $F(t)$ and
+require its lower endpoint to be at least $2\sigma$. The Lipschitz
+bound in \tref{f6}{(6)} leaves a positive margin between nodes.
+If the original data satisfied \tref{f3}{(3)}, all these tests pass.
+
+To obtain the intervals, approximate $2\pi |w|t$ within
+$\sigma/(16C)$ by bisection and the alternating arctangent series.
+Integrate the cosine Taylor polynomial using \tref{f5}{(5)}. Take
+$d$ to be the least even integer at least $64(BT_0+1)+64C/\sigma$.
+The error for each cosine is bounded by the argument perturbation
+plus $(8BT_0+1)^{d+1}/(d+1)!$. The inequality
+$(d+1)!\ge((d+1)/3)^{d+1}$ gives the claimed total width.
+\end{proof}
+
+A direct proof of \tref{f3}{(3)} permits the original $z,g$.
+When using the finite test, compute $u$ in \tref{fCC1}{(CC1)}
+from the adjusted gap. Only the adjusted inequality is certified.
+
+\begin{remark*}[Real data]
+Suppose the inequalities are known for real sites and real scalar
+entries with certified approximations and a positive rational lower
+bound $g_0$ on the gap. If a configuration has repeated sites, assume
+its coincidence partition is given. Merge each fibre and sum the
+corresponding matrix entries. For the remaining distinct sites assume
+a positive separation bound or approximations witnessing it.
+
+Put $\eta=\min(g_0,1)/16$. Approximate the scalars symmetrically by
+rationals, using error budgets of total at most $\eta$ counting
+ordered matrix entries. Increase each approximated $A_q$ by the
+budget for that constant and its matrix. Since $|L|\le1$, this
+preserves \tref{f1}{(1)}. Choose $C$ as above for the original
+coefficients and approximate the sites by rational points so that
+every nonzero distance changes by a relative amount at most
+$(\eta/(2C))^2$. The separation bound permits this choice. The
+diagonal radii remain zero. By \tref{fB2}{(B2)} the total radial
+error from the distance changes with the original coefficients is
+at most $\eta$. Rounding the coefficients costs at most another
+$\eta$. Increase the approximated $z$ by $2\eta$. The objective
+has increased by at most $4\eta$, leaving a gap at least $3g_0/4$.
+Theorem~\ref{thm:transfer} applies to these rational data, with any
+further adjustment for finite verification included. The common
+rotation theorem below concerns the algebraic sites supplied to it.
+\end{remark*}
+
+\section*{II. A common spherical approximation for all displacements}
+
+Write $E=\mathbb R_{\rm alg}$, identify the algebraic plane with
+$E[\mathrm i]$ and put $\|t\|_{\mathbb T}=\operatorname{dist}(t,\mathbb Z)$.
+A character is a homomorphism from an additive group to the unit
+circle. An ordinary frequency on the plane is a real linear form
+$\xi$ with the Euclidean dual norm. We use absolute value for errors
+in complex values and $\|\cdot\|_{\mathbb T}$ for errors in phases.
+The following planar lemma is proved in \S~V.
+
+\begin{lemma*}[Planar rotations]
+For each rational $0<\eta<1$ there is an explicit integer $H_*(\eta)$
+with the following property. For a nonempty finite list $D$ of
+nonzero algebraic plane vectors with $|z|\ge c>0$, one can construct
+a uniform multiset of algebraic rotations $U_b$ such that each
+character $\chi$ of the algebraic plane admits finitely many
+$p_l\ge0$, $\sum_l p_l\le1$, and ordinary frequencies $\xi_l$
+satisfying
+\fx{P1}{fP1}{2.7}{\left|\mathbb E_b\chi(U_b z)-\sum_l p_l e(\xi_l z)\right|\le\eta \quad(z\in D),\qquad \|\xi_l\|\le H_*(\eta)/c.}
+The empty sum is allowed. The same frequencies and weights work on
+the entire list. The size of the multiset is bounded in terms of
+$\eta,|D|$ alone.
+\end{lemma*}
+
+Only a finite rational span of algebraic arguments is required, as we
+explain in \S~II.2. Crucially, the cap $H_*(\eta)/c$ is independent
+of the number of tests. This permits the following simultaneous
+approximation.
+
+\begin{theorem}\label{thm:rotations}
+For $n\ge2$, the list $W$ of \S~I.2 and rational $0<\epsilon<1$,
+one can construct a
+finitely supported probability on algebraic rotations $R\in\mathrm{SO}(n)$
+and an explicit $T$ such that each character $\chi$ of the group
+generated by the $Rw$ admits finitely many $p_l\ge0$ and
+$0\le t_l\le T$ with
+\fx{7}{f7}{2.17}{\sum_l p_l\le1,\qquad \max_{w\in W}\left|\mathbb E_R\chi(Rw) -\sum_l p_l\Omega_n(t_l|w|)\right|\le\epsilon .}
+For the data of \S~I it follows that
+\fx{8}{f8}{2.26}{c_\infty+\operatorname{Re}\mathbb E_R\sum_w c_w\chi(Rw) \ \ge\ (1-\sum_l p_l)c_\infty+\sum_l p_l F(t_l)-\epsilon C \ \ge\ -\epsilon C .}
+\end{theorem}
+
+Indeed, \tref{f8}{(8)} follows from \tref{f7}{(7)} by using the
+same mixture in every term of $F$ and the inequality $c_\infty\ge0$.
+The missing mass can be placed at infinity, where all the nonzero
+spherical terms vanish. Separate mixtures for individual displacements
+would not give this signed inequality.
+
+In dimension three we use the ordered product $R=U_{12}U_{23}S$.
+The law of $S$ provides a spherical quadrature for bounded frequencies.
+We construct a list of $yz$ rotations for the projections of $Sw$,
+then a list of $xy$ rotations for the projections of all $U_{23}Sw$.
+In the proof we average the $xy$ rotations first. The resulting
+character on the $yz$ plane is a product of an ordinary $y$ character
+and an arbitrary $z$ character. The planar lemma accepts this product
+and replaces both factors while leaving the $x$ frequency unchanged.
+The matrices need never be commuted. This use of overlapping planes
+keeps one bounded frequency fixed at each successive step. A common scalar phase on several complex
+coordinates would sample only a circle. For a related use of the
+vertical coordinate see~\cite[\S~5]{KKV}.
+
+\subsection*{1. A finite spherical quadrature}
+
+Choose $m,B$ as in \S~I.2 and use $H_*$ from \tref{fCC13}{(CC13)}.
+Fix the following parameters in order,
+\fx{}{}{2.43}{r=\lceil 2^{12} n^3/\epsilon^2\rceil,\qquad c=m/(2r),\qquad \eta=\epsilon/(8n),\qquad H=H_*(\eta)/c,\qquad T=nH,}
+\fx{9}{f9}{2.49}{D=2r+\lceil64B(T+1)\rceil+\lceil64/\epsilon\rceil .}
+The independence of $H_*$ from the list length allows us to choose
+$D$ before the planar lists are constructed.
+
+\begin{lemma*}
+There is an algebraic probability law on $S\in\mathrm{SO}(n)$
+supported on at most $Q=2^{n-1}(D+1)^{n(n-1)/2}$ points such that
+\fx{10}{f10}{2.86}{\left|\mathbb E_S e(a\cdot Sw)-\Omega_n(|a|\,|w|)\right| \le 2(2\pi T B)^{D+1}/(D+1)!<\epsilon/8 \quad(|a|\le T,\ |w|\le B),}
+and, for each fixed $w\in W$,
+\fx{11}{f11}{2.95}{\Pr_S\{\text{some }|(Sw)_i|< c\}\le 2n\sqrt{n/(n+2r)}<\epsilon/16 .}
+\end{lemma*}
+
+\begin{proof}
+For $2\le d\le n$ let $P$ be the monic polynomial of degree $D+1$
+orthogonal to the powers through $D$ for the first-coordinate law
+in dimension $d$. Its coefficients solve a rational system by
+\tref{f5}{(5)}. Integrating a nonzero polynomial square proves that
+the Gram matrix is positive definite. If $P$ had fewer than $D+1$
+interior sign changes, the product of its linear factors at those
+changes would be a test of degree at most $D$ whose product with $P$
+had constant weak sign and strict sign on a subinterval. Thus $P$
+has $D+1$ distinct interior roots. Use these as nodes, with weights
+equal to the integrals of their Lagrange polynomials. Division by $P$
+gives exactness through degree $2D+1$. Testing squared Lagrange
+polynomials gives strictly positive weights. All these data are
+algebraic.
+
+Start with a uniform sign $V_1$ and set
+$V_d=(s,\sqrt{1-s^2}V_{d-1})$, sampling $s$ independently from the
+quadrature in dimension $d$. This law integrates spherical polynomials
+through degree $D$. Odd powers vanish by symmetry and even moments
+follow by induction from
+\fx{}{}{2.60}{\mathbb E s^{2h}(1-s^2)^l =\frac{(1/2)_h((d-1)/2)_l}{(d/2)_{h+l}},}
+where $(x)_j=x(x+1)\cdots(x+j-1)$. This identity follows by
+integration by parts or expansion using \tref{f5}{(5)}.
+In particular the multinomial formula gives
+$\mathbb E(a\cdot V_d)^{2j}=\beta_{d,j}|a|^{2j}$ for $2j\le D$.
+
+Let $S_2$ have columns $V_2$ and its positive quarter turn. For $d\ge3$
+take an independent $v=V_d$ and set
+\fx{}{}{2.69}{Q_v=\left(I-2\frac{(e_1-v)(e_1-v)^t}{|e_1-v|^2}\right) \operatorname{diag}(1,-1,1,\ldots,1),\qquad S_d=Q_v(1\oplus S_{d-1}).}
+The nodes are interior, so $v\ne e_1$. The product of the two
+reflections has determinant one and $Q_ve_1=v$.
+
+We claim that the moments of $a\cdot S_dw$ through degree $D$ agree
+with those of $|a||w|X_1$ on the sphere in dimension $d$.
+In dimension two the scalar is a linear form in $V_2$ of norm
+$|a||w|$. For the induction write $w=(w_1,w')$ and condition on $v$.
+The moment of order $j$ becomes
+\fx{}{}{2.77}{\sum_{2l\le j}\binom j{2l}(w_1 a\cdot v)^{j-2l} \beta_{d-1,l}|w'|^{2l}\big(|a|^2-(a\cdot v)^2\big)^l .}
+In particular, the expression is a polynomial in $a\cdot v$ of
+degree at most $j$. For odd $j$ its integral vanishes. For $j=2h$
+the integrated coefficient of $|a|^{2h}w_1^{2h-2l}|w'|^{2l}$ is
+\[
+ \binom{2h}{2l}\frac{(1/2)_{h-l}(1/2)_l}{(d/2)_h}
+ =\binom hl\beta_{d,h}.
+\]
+This proves the claim. Multiplying the support bounds
+$2(D+1)^{d-1}$ for $V_d$, $2\le d\le n$, gives the asserted $Q$
+for $S=S_n$.
+
+Taylor's formula and the factorial bound in \S~I.2 now give
+\tref{f10}{(10)}. For \tref{f11}{(11)} let $x=(Sw)_i/|w|$.
+If $|(Sw)_i|<c$, then
+$(1-x^2)^r\ge(1-1/(4r^2))^r\ge1/2$. The expectation of this
+polynomial is $\prod_{l<r}(n-1+2l)/(n+2l)$. Its square is at most
+$n/(n+2r)$ by comparing each squared factor with
+$(n+2l)/(n+2l+2)$. Markov's inequality and a union bound over
+coordinates give \tref{f11}{(11)}. The exceptional set may depend on
+$w$.
+\end{proof}
+
+\subsection*{2. Overlapping coordinate planes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rotations}]
+Call $(S,w)$ good when every coordinate of $Sw$ has modulus at least
+$c$. Let $P_j$ be the coordinate plane with indices $j,j+1$.
+Construct independent planar rotation lists $U_j$ in decreasing order
+$j=n-1,\ldots,1$. Use \tref{fP1}{(P1)} with tolerance $\eta$ on
+the list of
+\fx{12}{f12}{2.106}{\operatorname{proj}_{P_j}(U_{j+1}\cdots U_{n-1}Sw)}
+for all good pairs and all choices from the lists already constructed.
+Every projection has length at least $c$, since its $j$th coordinate
+has not moved. For an empty list take the identity. Put
+$R=U_1\cdots U_{n-1}S$.
+
+A character of the generated group can be extended to the ambient
+rational vector space needed for these tests. Take a real number
+field $K$ containing all algebraic coordinates used as phase arguments,
+including the quotients, rotations, sums and products in \S~V.
+In rational coordinates on $K^n$, clear denominators and use integer
+row operations to obtain a basis of the actual subgroup generated
+by the $Rw$ (see \S~VI.3). Its basis vectors are rationally independent.
+Choose real lifts of the character phases on this basis, complete the
+basis over $\mathbb Q$ and extend the lifts rationally linearly.
+Exponentiating gives the extension, even if the original subgroup
+has finite index in a larger lattice of the same rank. No continuity
+in physical space is needed.
+
+By additivity the extended character factors over coordinates.
+Average $U_1$ first. For every good pair and every choice of the
+remaining rotations, \tref{fP1}{(P1)} replaces the character on the
+two moving coordinates by one mixture of ordinary characters of
+norm at most $H$, with error at most $\eta$. The other coordinates
+contribute an unchanged factor of modulus one. In each retained term
+repeat this operation for $U_2$, then for $U_3$ and so on. The
+character on a repeated coordinate may have been changed by the
+preceding step. It is still an admissible character. After step $j$
+the frequency on coordinate $j$ is final, since all subsequent planes
+have indices greater than $j$. The retained mass is at most one
+throughout.
+
+The resulting $p_l,a_l$ are common to all good pairs and satisfy
+\fx{}{}{2.119}{\left|\mathbb E_{U_1,\dots,U_{n-1}}\chi(U_1\cdots U_{n-1}Sw) -\sum_l p_l e(a_l\cdot Sw)\right|\le(n-1)\eta , \quad \|a_l\|\le\sqrt n H\le T .}
+On bad pairs the difference is at most two. Average this same mixture
+over the original law of $S$, using \tref{f11}{(11)} for each $w$
+separately and then \tref{f10}{(10)} for each term. The error is at
+most $(n-1)\eta+2\epsilon/16+\epsilon/8<\epsilon$, proving
+\tref{f7}{(7)} with $t_l=|a_l|$.
+\end{proof}
+
+The weights of the rotation law are algebraic. To obtain uniform word
+weights, first use tolerance $\epsilon/2$. Round the at most $Q$
+weights of $S$ down to multiples of $1/\lceil8Q/\epsilon\rceil$
+and distribute the remaining units. The sum of the absolute changes
+is at most $\epsilon/4$. The graph construction uses only the support,
+so we keep the original weights.
+
+\subsection*{3. A graph containing translates of the configurations}
+
+Use the rotation law of Theorem~\ref{thm:rotations} with
+\fx{}{}{2.133}{\epsilon=\min(1/8,g/(8C)),\qquad b=1+\lceil8C/g\rceil .}
+Let $\mathcal A$ be the list of $0$ and all $Ru$ for
+$u\in\bigcup_q U_q\cup\{e_1\}$, with repetitions allowed.
+Following~\cite[\S~1]{Przybocki}, convolve the uniform laws on
+$0,s,\ldots,(b-1)s$ for $s\in\mathcal A$ and denote the result
+by $\lambda$.
+
+\begin{proposition*}
+The unit-distance graph on
+\fx{13}{f13}{2.140}{V=\operatorname{supp}\lambda+\mathcal A ,}
+has no proper $k$-colouring. If $P$ counts occurrences in
+$\mathcal A$, then $|V|\le P b^P$.
+\end{proposition*}
+\begin{proof}
+The cardinality bound follows by counting the choices in the
+convolution. Translating just the factor corresponding to $s$ gives
+$\|\lambda-\lambda(\cdot-s)\|_1\le2/b$. Thus no bound on the
+coordinates of the steps in a lattice basis is needed.
+
+Suppose there is a proper colouring of $V$ and represent the colours
+by simplex vectors $v(x)$. Extend them arbitrarily by simplex vectors
+on the rest of the generated group. Put $f(x)=\sqrt{\lambda(x)}v(x)$,
+and define
+\fx{}{}{2.149}{K(d)=\sum_x\langle f(x),f(x+d)\rangle,\qquad K(0)=1.}
+On all required differences simultaneously, $K$ is a convex
+combination of real parts of characters. Indeed, take a basis of
+the group generated by $\mathcal A$ and reduce its coordinates
+modulo an integer larger than twice the maximum coordinate magnitude
+in $\operatorname{supp}\lambda-\operatorname{supp}\lambda$ and the
+tested differences, plus one. This introduces no false equality
+between a support difference and a test. Extend $f$ by zero on this
+finite torus. With the unitary Fourier normalisation, orthogonality
+and Parseval give weights $\|\widehat f(\chi)\|^2$ of sum one.
+Every torus character pulls back to the group and restricts to the
+group of Theorem~\ref{thm:rotations}. Thus \tref{f8}{(8)} gives
+\fx{14}{f14}{2.155}{z+a\mathbb E_R K(Re_1) -\mathbb E_R\sum_{q,u,v} S_q(u,v)K(R(v-u))\ge-\epsilon C .}
+For $s,t\in\mathcal A$ compare $K(t-s)$ with
+\fx{}{}{2.163}{\sum_x\lambda(x)\langle v(x+s),v(x+t)\rangle}
+After translation the weight in $K$ is
+$\sqrt{\lambda(x+s)}\sqrt{\lambda(x+t)}$. Since a geometric mean is
+between its arguments, $|\sqrt{pq}-r|\le |p-r|+|q-r|$ for
+$p,q,r\ge0$. Use $r=\lambda(x)$ and sum the two shift estimates.
+The resulting error is at most $4/b$, and all points sampled in
+the translated mean belong to $V$.
+
+For $s=0,t=Re_1$ this mean is exactly $-1/(k-1)$. For the other
+terms apply \tref{f1}{(1)} to $u\mapsto c(x+Ru)$ with the same
+$x,R$ at all sites of a configuration. By \tref{f2}{(2)} the left
+side of \tref{f14}{(14)} is at most $-g+4C/b$, a contradiction
+since $\epsilon C+4C/b<5g/8$.
+\end{proof}
+
+One can bound $P$ recursively from the quadrature size and the word
+count after \tref{fCC18}{(CC18)}, forming the successive lists in
+\tref{f12}{(12)}. For the bounds in Theorem~\ref{thm:transfer} we
+use a different finite set.
+
+\section*{III. Two coordinates and a periodic grid}
+
+\subsection*{1. Correlations of periodic colourings}
+
+Let $H$ be a finite graph with unit edges carrying nonnegative weights
+of sum one. Write $m_k(H)$ for the minimum weight of monochromatic
+edges among all $k$-colourings of $H$. For an unweighted graph with
+at least one edge we take uniform weights.
+
+Fix positive integers $T,p$ and let $N=pT$. A table
+$f:(\mathbb Z/N)^n\to[k]$ colours $x\in\mathbb R^n$ by
+$f(\lfloor px\rfloor)$, with componentwise integer parts taken
+modulo $N$. For a uniform starting point in a period the probability
+of agreement at displacement $y$ is
+\fx{U2}{fU2}{3.9}{P_f(y)=\Pr_{q,r}\{f(q)=f(q+\lfloor r+py\rfloor)\},}
+Here $q$ is uniform on the table and $r$ is independent uniform on
+$[0,1)^n$. This probability can be evaluated by a finite sum. Round
+each $py_i$ independently to its two adjacent integers with
+probabilities determined by its fractional part. Denote the spherical
+mean of $P_f$ on $|y|=1$ by $\mu(f)$ and its infimum over all tables
+and all $p,T$ by $\mu_{n,k}$.
+
+Use the simplex vectors $v_i$ of \S~I. For an integer $m\ge1$ set
+\fx{}{}{3.18}{F_m(z)=v_{f(\lfloor z/m\rfloor)}\quad(z\in(\mathbb Z/(Nm))^n),\qquad K_m(h)=\mathbb E_z\langle F_m(z),F_m(z+h)\rangle .}
+With the averaging normalisation of the finite Fourier transform,
+the squared norms $b_\xi$ of the Fourier coefficients of $F_m$ are
+nonnegative and sum to one. Choose centred representatives
+$|\xi_i|\le Nm/2$, breaking ties in one direction. Parseval gives
+\fx{U3}{fU3}{3.25}{K_m(h)=\sum_\xi b_\xi\operatorname{Re} e(\xi\cdot h/(Nm)), \qquad \sum_\xi b_\xi |1-e(\xi_i/(Nm))|^2\le4/m .}
+Indeed the first difference in coordinate $i$ is nonzero only at
+a cell boundary and has norm at most two. Since $|1-e(t)|\ge4|t|$
+for $|t|\le1/2$, the mean square of $\xi_i/(Nm)$ with weights
+$b_\xi$ is at most $1/(4m)$.
+
+Put $h_m(y)=\lfloor mpy\rfloor$ and
+$P_m^*(y)=\sum_\xi b_\xi\operatorname{Re}e(\xi\cdot y/T)$.
+The coordinates of $h_m(y)-h_m(x)-mp(y-x)$ have modulus less than
+one. Cauchy--Schwarz in \tref{fU3}{(U3)} therefore gives, uniformly
+in $x,y$,
+\fx{U4}{fU4}{3.36}{|K_m(h_m(y)-h_m(x))-P_m^*(y-x)| \le \pi n/\sqrt m .}
+When $x=0$ the first term is the simplex correlation in
+\tref{fU2}{(U2)} with $r$ on the mesh
+$0,1/m,\ldots,(m-1)/m$. This follows from
+$\lfloor(j+\lfloor mu\rfloor)/m\rfloor=\lfloor j/m+u\rfloor$
+for integral $j$. Replacing a uniform fraction by this mesh changes
+the rounding probability by at most $1/m$ per coordinate and the
+inner product by at most two. Consequently
+\fx{U5}{fU5}{3.44}{\left|P_f(y)-\frac1k-\frac{k-1}{k}P_m^*(y)\right|\le \beta_m=\frac{4n}{\sqrt m}+\frac{2n}{m}.}
+Before rescaling from simplex correlations to probabilities the
+error is also at most $\beta_m$. Replacing each exponential by its
+spherical mean thus gives
+\fx{}{}{3.52}{\left|\frac{k\mu(f)-1}{k-1}-\sum_\xi b_\xi\Omega_n(|\xi|/T)\right|\le\beta_m .}
+This formula supplies a Cauchy definition of the spherical mean.
+For two approximations take one quadrature from \S~II.1 accurate
+for both frequency lists and apply the simplex estimate to each unit
+direction. The two radial expressions differ by at most the sum of
+their $\beta$ errors plus arbitrarily small quadrature errors.
+The same argument puts the mean between any two pointwise bounds
+for $P_f$ on the sphere.
+
+\subsection*{2. The lower bound from a certificate}
+
+\begin{proposition*}
+Every certificate satisfying \tref{f1}{(1)}--\tref{f3}{(3)} gives
+$\mu_{n,k}\ge\rho$.
+\end{proposition*}
+\begin{proof}
+For a rotation $S$, evaluate \tref{f1}{(1)} on the assignment
+$u\mapsto f(\lfloor(z_0+h_m(Su))/m\rfloor)$, taking the sum on the
+lifted torus before the quotient. Average over a uniform $z_0$.
+By \tref{f2}{(2)} the expression
+\fx{U6}{fU6}{3.64}{z+aK_m(h_m(Se_1))- \sum_{q,u,v} S_q(u,v)K_m(h_m(Sv)-h_m(Su))}
+is at most $-g+a(K_m(h_m(Se_1))+1/(k-1))$.
+
+Use \tref{fU4}{(U4)} to replace the correlations on the left by
+$P_m^*$ at the corresponding rotated differences. The cost is at
+most $4nC/\sqrt m$. Average over a finite rotation quadrature with
+precision $\zeta$ for every frequency and difference. The degree in
+\tref{f9}{(9)}--\tref{f10}{(10)} suffices with frequency cap $nmp$
+and the given bound on lengths. The resulting average is within
+$\zeta C$ of $\sum_\xi b_\xi F(|\xi|/T)$, which is nonnegative by
+\tref{f3}{(3)}.
+
+On the right the averaged unit correlation differs from
+$(k\mu(f)-1)/(k-1)$ by at most $4n/\sqrt m+\zeta+\beta_m$ by the
+simplex estimate in \S~III.1. Hence
+\fx{U7}{fU7}{3.74}{\frac{ak}{k-1}\mu(f) \ge g-C(4n/\sqrt m+\zeta)-a(4n/\sqrt m+\zeta+\beta_m).}
+The two error terms together are at most $C(14n/\sqrt m+2\zeta)$.
+Any strict shortfall from $\rho$ would be contradicted by taking
+$m$ large enough and $\zeta$ small enough. The auxiliary parameters
+in this argument can depend on the full certificate.
+\end{proof}
+
+\subsection*{3. A uniform bound for changing a radius}
+
+\begin{lemma*}
+In angular units put $J(x)=\Omega_2(x/(2\pi))$. Then
+\fx{B1}{fB1}{3.86}{xJ(x)^2\le2/3,\qquad \sqrt{x}|J'(x)|\le1 \quad(x>0).}
+Consequently for every $n\ge2$,
+\fx{B2}{fB2}{3.109}{\sup_{t\ge0}|\Omega_n(rt)-\Omega_n(t)| \le 2\sqrt{|r-1|}\qquad(1/2\le r\le2).}
+\end{lemma*}
+\begin{proof}
+Put $v=\sqrt x J(x)$ and $q=1+1/(4x^2)$. The series
+$J(x)=\sum_{j\ge0}(-x^2/4)^j/(j!)^2$ gives $v''+qv=0$. Thus
+\fx{}{}{3.93}{(v'^2+qv^2)'=q'v^2\le0,\qquad (v^2+v'^2/q)'=-q'v'^2/q^2\ge0 .}
+At $x=3$ the partial sums through indices $6$ and $7$ enclose
+both $J$ and $J'$ by alternation. They give
+$|J(3)|<261/1000$ and $|J'(3)|<340/1000$. The first energy at
+three is therefore at most
+\fx{}{}{3.100}{3\left[\left(\frac{340}{1000}+\frac{261}{6000}\right)^2+ \frac{37}{36}\left(\frac{261}{1000}\right)^2\right]<\frac23 .}
+For $x\le3$ use monotonicity of the second energy and for $x\ge3$
+that of the first. Since $q\ge1$, we obtain
+$v^2+v'^2/q<2/3$ throughout. For $x\ge1$ Cauchy--Schwarz bounds
+the square of $\sqrt x J'=v'-v/(2x)$ by
+$(2/3)(q+1/(4x^2))\le1$. For $x<1$ the integral gives $|J'|\le1$.
+
+Now $|J(rx)-J(x)|$ is bounded both by $\sqrt2|r-1|\sqrt x$ and
+by $(1+\sqrt2)/\sqrt x$ for $x>0$. Their geometric mean gives
+\tref{fB2}{(B2)} for the circle. For higher dimensions condition on
+the projected radius in the first two coordinates, where the direction
+is uniform, and average this estimate. Equivalently, expand the even
+moments by the binomial formula using \tref{f5}{(5)} and apply the
+Taylor remainder bounds of \S~I.2.
+\end{proof}
+
+\subsection*{4. A single planar average for all vertical displacements}
+
+The following assertion is stronger than the chromatic obstruction
+needed for Theorem~\ref{thm:transfer}. From this point on, $p,T,N,D$
+are as in \tref{fY2}{(Y2)}.
+
+\begin{proposition*}[Periodic approximation]
+For each $n\ge2$ and positive integer $u$ there is a finite set
+\tref{fY13}{(Y13)} with rational weights of sum one on its unit
+edges such that, writing $m_k$ for the resulting minimum agreement,
+\fx{Y5}{fY5}{3.121}{m_k\le\mu_{n,k}\le m_k+5\delta/32 .}
+holds simultaneously for all $k\ge2$. The graph and weights are
+independent of the palette.
+\end{proposition*}
+
+We prove the proposition in \S\S~III.4--7. The key is to keep the
+last $n-2$ coordinates of a rounded step fixed when completing it
+to a unit vector. We call these coordinates vertical and the first
+two horizontal. The vertical character therefore contributes the
+same phase on both sides of the comparison.
+
+Use the following list of nonzero plane vectors of lengths in
+$[1/p,2]$,
+\fx{}{}{3.130}{A=\{a/p:\ a\in[-p,p]^2\cap\mathbb Z^2,\ a\ne0\} \ \cup\ \{(\sqrt m/p,0):1\le m\le p^2,\ m\in\mathbb Z\}.}
+The second set contains each positive radius needed to complete
+a vertical displacement in $p^{-1}\mathbb Z^{n-2}$ to length one.
+Thus $|A|\le10p^2$ independently of the vertical dimension.
+
+Set $\eta=\delta/256$ and $H=pH_*(\eta)$ in \tref{fP1}{(P1)}.
+Take the least power of two $M$ at least $2^{15}u(H+1)$ and all
+circle rotations $S$ by multiples of $1/M$ turn. Apply the planar
+lemma to the joint list of the $SA$ over all $S$. Compose every
+returned word on the right with every $S$, with equal weights, and
+denote the resulting list by $U_1,\ldots,U_b$.
+
+For each horizontal character $\chi_h$ there is a single list of
+$a_l\ge0$, $\sum_l a_l\le1$, $0\le t_l\le H$ for which
+\fx{Y6}{fY6}{3.141}{\left|\mathbb E_i\chi_h(U_i z)-\sum_l a_l\Omega_2(t_l|z|)\right| \le\delta/128\qquad(z\in A).}
+Indeed \tref{fP1}{(P1)} applies before we average over $S$. For an
+ordinary frequency of norm at most $H$ the integrand has Lipschitz
+constant per turn at most $8\pi^2 H$, since $|z|\le2$. Replacing
+the integral by the finite average costs at most
+$80H/M\le\delta/256$. Dyadic rotations require only field operations
+and square roots. We extend characters as in \S~II.2.
+
+\subsection*{5. Completing a step at a fixed vertical displacement}
+
+Write a unit vector as $y=(y_h,y_v)$ and put $s=|y_h|$. Round
+\fx{Y7}{fY7}{3.153}{w=(h,v)=\lfloor r+py\rfloor/p ,}
+using the independent fractions of \tref{fU2}{(U2)}. Each coordinate
+of $w$ lies in $[-1,1]$. Set $D_w=\big||w|^2-1\big|$. Then
+\fx{Y8}{fY8}{3.160}{\mathbb E_r D_w\le1/p+n/(4p^2)\le5/(4p).}
+Indeed $w-y$ has independent centred coordinates of variance at most
+$1/(4p^2)$. Expand the square and apply Cauchy--Schwarz to
+$2\langle y,w-y\rangle$.
+
+For $h\ne0$ and $|v|<1$, put $z_v=(\sqrt{1-|v|^2},0)\in A$.
+Compare the two steps
+\fx{}{}{3.169}{d_i=(U_i h,v),\qquad d_i^*=(U_i z_v,v).}
+The second has length one. Factor any character on the group of
+the tests as $\chi_h\chi_v$ after extension. When $D_w\le |h|^2/2$,
+the ratio $|z_v|/|h|$ belongs to $[1/2,2]$, and
+\fx{Y9}{fY9}{3.175}{\begin{aligned} \left|\mathbb E_i\big(\chi(d_i)-\chi(d_i^*)\big)\right| &=\left|\mathbb E_i\big(\chi_h(U_i h)-\chi_h(U_i z_v)\big)\right|\\ &\le\delta/64+2\sqrt{D_w}/|h| . \end{aligned}}
+The common factor $\chi_v(v)$ has modulus one. Since
+$\big||z_v|^2-|h|^2\big|=D_w$, the relative change in radius is at
+most $D_w/|h|^2$. Apply \tref{fY6}{(Y6)} at both vectors with its
+common mixture, followed by \tref{fB2}{(B2)}.
+
+Let $K$ be any convex combination of real parts of these characters
+with $0\le K\le1$ on the tests. When $h=0$ or $|v|\ge1$, omit the
+completed step and interpret $K(d_i^*)$ as zero. Put $s_0=1/\sqrt p$.
+Then
+\fx{Y10}{fY10}{3.188}{\left|\mathbb E_{r,i}\big(K(d_i)-K(d_i^*)\big)\right| \le\delta/64+\frac{5}{\sqrt p\,\max(s,s_0)} .}
+For $s<s_0$ use the trivial bound one. Otherwise
+$|h|\ge s-\sqrt2/p\ge s/2>0$. If $D_w\le|h|^2/2$, then $|v|<1$
+automatically. In the remaining case the trivial bound one is at most
+$2\sqrt{D_w}/|h|$, even if the completed step was omitted. Thus the
+cost in addition to $\delta/64$ is at most
+$4\mathbb E_r\sqrt{D_w}/s$. This gives \tref{fY10}{(Y10)} by
+\tref{fY8}{(Y8)}.
+
+\subsection*{6. A finite spherical average}
+
+Take the law $\nu$ of unit vectors from the quadrature of \S~II.1
+with degree at least $2p$. We may require, simultaneously for every
+table $f$ with parameters $p,T$ and any number of labels,
+\fx{Y11}{fY11}{3.200}{\left|\mathbb E_\nu P_f(y)-\mu(f)\right|\le3\delta/512 .}
+Indeed take $m=(4096nu)^2$ in \tref{fU3}{(U3)}--\tref{fU5}{(U5)}.
+Then $\beta_m\le\delta/512$. Increase the exact degree to an even
+integer at least $64(nmp+1)+2^{14}u$ if necessary. For all the
+arguments $2\pi\xi\cdot y/T$, $|\xi|/T\le nmp$, the sum of the two
+Taylor errors for the finite and spherical means is at most
+$\delta/512$ by the factorial estimate in \tref{f10}{(10)}.
+Apply \tref{fU5}{(U5)} and its spherical mean version. These
+quadrature points enter the tests only.
+
+For this same law,
+\fx{Y12}{fY12}{3.209}{\mathbb E_\nu\frac1{\max(s,s_0)}\le4\sqrt n .}
+To prove this, for $s_0\le t\le1/2$ let $j=\lfloor1/(2t^2)\rfloor$.
+Then $1/(4t^2)\le j\le p$ and on $s\le t$ we have
+$(1-s^2)^j\ge1-jt^2\ge1/2$. Exactness gives
+\fx{}{}{3.216}{\mathbb E_\nu(1-s^2)^j=\frac{n-2}{n-2+2j}.}
+For $n=2$ both sides are zero. For $n>2$ integrate the density
+proportional to $(1-s^2)^{(n-4)/2}$ on the unit disk in polar
+coordinates, or expand the polynomial using the spherical moments.
+It follows that $\nu\{s\le t\}\le4nt^2$, trivially also for $t>1/2$.
+The expectation in \tref{fY12}{(Y12)} is the integral of the tail
+of a finite random variable. Integrating the bound $\min(1,4n/x^2)$
+over $x>0$ and splitting at $2\sqrt n$ gives \tref{fY12}{(Y12)}.
+The second term in \tref{fY10}{(Y10)} therefore averages to at most
+$20\sqrt{n/p}\le5\delta/64$.
+
+\subsection*{7. The graph and its weights}
+
+\begin{proof}[Conclusion of the proof of periodic approximation]
+Independently choose uniform blocks $q_i\in[0,N)^2\cap\mathbb Z^2$
+for all $b$ planar words and one common block
+$q_v\in[0,N)^{n-2}\cap\mathbb Z^{n-2}$. Use the points
+\fx{Y13}{fY13}{3.226}{X(q)=\left(p^{-1}\sum_{i=1}^b U_iq_i,\ p^{-1}q_v\right).}
+Let $\lambda$ be their law after identifying coincidences.
+For a colouring $c$ of the resulting set put
+\fx{}{}{3.233}{K(d)=\sum_x\sqrt{\lambda(x)\lambda(x+d)}\,1_{c(x)=c(x+d)} ,}
+with zero contributions off the support. By Cauchy--Schwarz,
+$0\le K\le1$. The torus argument for \tref{f14}{(14)}, with
+$\sqrt{\lambda(x)}e_{c(x)}$ in the standard basis indexed by labels,
+shows that $K$ is a convex combination as required in
+\tref{fY10}{(Y10)}. We use the group generated by the support and
+all test steps, including completed unit steps that might be absent
+as support differences. Thus the characters in \tref{fY9}{(Y9)}
+are additive on the physical group.
+
+Choose $i$ uniformly and fix the remaining planar blocks at independent
+uniform values. The two free blocks define a periodic table
+$f(q_i,q_v)=c(X(q))$. For fixed $y$ and rounded step
+\tref{fY7}{(Y7)}, compare the agreement under the corresponding
+cyclic shift with $K(d_i)$ after averaging over the fixed blocks.
+
+The probability $r_0$ of crossing a boundary under this shift is
+at most $\|pw\|_1/N$. For each $x$ the mass shifted from $x$ to
+$x+d_i$ without crossing a boundary is at most both $\lambda(x)$
+and $\lambda(x+d_i)$, hence at most their geometric mean. The total
+geometric-mean mass is at most one. Thus the cyclic agreement and
+$K(d_i)$ share the agreement contribution of mass $1-r_0$ from the
+shifts without a crossing. In each expression the remaining agreement
+is between zero and $r_0$. The difference is at most $r_0$ in absolute
+value. Rounding never reverses a coordinate sign, so averaging in $r$
+costs at most $\|y\|_1/T\le\sqrt n/T\le\delta/64$.
+
+Put $B(c)=\mathbb E_{y\sim\nu,r,i}K(d_i^*)$ with the omission
+convention of \S~III.5. Combining \tref{fY11}{(Y11)}, the boundary
+estimate, \tref{fY10}{(Y10)} and \tref{fY12}{(Y12)} gives
+\fx{Y14}{fY14}{3.243}{|\mathbb E_f\mu(f)-B(c)| \le(3/512+1/64+1/64+5/64)\delta<\delta/8 .}
+If $c$ is proper then $B(c)=0$. In that case some table has
+$\mu(f)<\delta/8$, impossible when $\mu_{n,k}\ge\delta$.
+
+For general $c$, each term of $B(c)$ puts a coefficient on an actual
+unordered unit edge. Combine repeats. Taking the constant colouring
+in \tref{fY14}{(Y14)} shows that the total mass $b_0$, independent of
+$c$, lies in $[1-\delta/8,1]$. Divide by $b_0$ and round to rational
+masses of sum one with sum of absolute changes at most $\delta/32$.
+For $a$ support points a denominator $\lceil32a^2/\delta\rceil$
+suffices. Round down and assign the remaining units to distinct
+positive entries with nonzero fractional part. All comparisons are
+algebraic. The resulting cost $b(c)$ satisfies
+$B(c)\le b(c)+\delta/32$. Minimising gives
+$\mu_{n,k}\le m_k+5\delta/32$.
+
+Conversely, rotate the finite graph by a quadrature of \S~II.1 and
+translate it uniformly in a period of any table. Each unit edge then
+has expected agreement arbitrarily close to $\mu(f)$ by
+\tref{fU5}{(U5)} and \tref{f10}{(10)}. For a finite translation
+average take a common mesh $1/(mp)$ and apply \tref{fU4}{(U4)} to the
+two endpoints as in \tref{fU6}{(U6)}. Every induced assignment has
+cost at least $m_k$, so $m_k\le\mu(f)$ for each table. This proves
+\tref{fY5}{(Y5)}.
+\end{proof}
+
+By \tref{fU7}{(U7)} the certificate gives
+$\mu_{n,k}\ge\rho\ge\delta$. To conclude Theorem~\ref{thm:transfer}
+it remains to establish the planar lemma and to place
+\tref{fY13}{(Y13)} in the claimed vertex set with the stated
+arithmetic bounds.
+
+\section*{IV. Two finite estimates for exponential sums}
+
+\subsection*{1. Uniform approximation on a torus}
+
+\begin{lemma*}
+Let a probability law on a finite subset of $\mathbb Z^d$, $d\ge1$,
+be supported on vectors of $\ell^1$ norm at most $B$. For rational
+$0<\beta<1$ there is a uniform empirical list, with repetitions,
+whose Fourier multiplier differs from that of the law by at most
+$\beta$ on the entire frequency torus. The side of a test grid and
+the length of the list may be taken to be
+\fx{BB3}{fBB3}{4.7}{D_g=\lceil64(B+1)/\beta\rceil,\qquad C_{\log}(d,B,\beta) =\left\lceil 1024(1+d\lceil\log_2 D_g\rceil)/\beta^2\right\rceil .}
+In particular,
+\fx{BB4}{fBB4}{4.18}{C_{\log}(d,B,\beta) \le 2^{16}d\beta^{-2}\big(1+\log_2(B+2)+\log_2(1/\beta)\big).}
+\end{lemma*}
+\begin{proof}
+For a real variable $Y\in[-1,1]$ and an independent copy $Y'$,
+Jensen's inequality and symmetry give
+\[
+ \mathbb E\exp(t(Y-\mathbb EY))
+ \le\mathbb E\cosh(t(Y-Y'))\le\cosh(2t)\le\exp(2t^2).
+\]
+Take $C_{\log}$ independent samples. At any fixed frequency,
+Markov's inequality with $t=\pm\beta/16$ bounds the probability of
+an error greater than $\beta/4$ in either specified real or imaginary
+part by $2\exp(-C_{\log}\beta^2/128)$. A union bound over both parts
+and $D_g^d$ grid points is less than one by \tref{fBB3}{(BB3)}.
+The difference of the multipliers has Lipschitz constant at most
+$16B$ in the sup norm. Thus the grid suffices. For algebraic
+probabilities exact comparisons at roots of unity find the first
+successful list. The bound \tref{fBB4}{(BB4)} follows by rounding
+the logarithm in \tref{fBB3}{(BB3)} upwards.
+\end{proof}
+
+\subsection*{2. A finite Vinogradov mean value estimate}
+
+We use the classical congruence iteration of Linnik. For related
+arguments see Montgomery and Vaughan~\cite[\S~24.1, Lemma 24.4]{MV}
+and Wooley~\cite[Introduction and \S~3]{Wooley}.
+For integers $N\ge1$, $R\ge2^{16}$ and $2\le r\le R$ put
+$D_r=r(r+1)/2$. Let $V_s(N)$ count ordered pairs of $s$-tuples
+in $[1,N]$ with equal sums of powers of degrees $1,\ldots,r$.
+Set $V_0=1$.
+
+\begin{lemma*}
+For integers $0\le t\le4r^2$ and $s=tr$,
+\fx{A4}{fA4}{4.30}{V_s(N)\le 2^{(t+1)R^5} N^{2s-D_r+\alpha_t},\qquad \alpha_t=D_r(1-1/r)^t .}
+\end{lemma*}
+\begin{proof}
+Induct on $t$. The assertion holds for $t=0$. If $N<2^{R^2}$,
+the trivial bound $N^{2s}$ suffices since $R^2D_r\le R^4$.
+Assume $t\ge1$ and $N\ge2^{R^2}$. We need $R^3$ distinct primes
+in $(Y,4Y]$, where $Y=\lceil N^{1/r}\rceil$. Each then exceeds
+$r$ and is at most $N$.
+
+First, the product of the primes through $m$ is at most $4^m$ by
+induction. For $m=2l+1$ the primes above $l+1$ divide
+$\binom{2l+1}{l}\le2^{2l}$, and even $m>2$ adds no prime.
+In $\binom{4Y}{2Y}\ge2^{4Y}/(4Y+1)$ each prime contributes at most
+$4Y$ by the floor formula for factorial valuations. The primes
+through $2\sqrt Y$ contribute at most $(4Y)^{2\sqrt Y}$. The
+remaining primes through $Y$ have exponents at most one and contribute
+at most $4^Y$. Since $Y\ge2^R$,
+$(2\sqrt Y+R^3+2)\log_2(4Y)<2Y$. These estimates give the
+required primes.
+
+For $\xi$ on the product of $r$ frequency grids of denominator
+$1+4sN^r$, write
+\[
+ f(\xi)=\sum_{x=1}^N e\left(\sum_{j=1}^r\xi_jx^j\right).
+\]
+We use uniform grid averages. Each tested difference has magnitude
+below the denominator, so orthogonality counts integer equalities
+exactly. In particular $\mathbb E|f|^{2s}=V_s(N)$.
+
+At most $\binom r2 N\mathbb E|f|^{2s-2}$ solutions have two equal
+entries among the first $r$ on the left. Indeed, for a forced equality
+replace two factors of $f$ by the sum with doubled phase and bound its
+modulus by $N$. If these solutions account for at least half the total,
+H\"older's inequality gives $V_s(N)\le(r^2N)^s$. This suffices since
+$D_r-\alpha_t\le tD_r/r\le s$.
+
+Otherwise, for each remaining solution the Vandermonde product of the
+first $r$ entries on the left is nonzero and has modulus at most
+$N^{r(r-1)/2}$. The product of our primes exceeds this number.
+At some prime $p$ in the list the entries are distinct modulo $p$.
+Let $F_p$ denote the sum restricted by this distinctness condition
+in the expansion of $f^r$. The union bound over primes and
+Cauchy--Schwarz applied to $\mathbb E F_p f^{s-r}\overline f^s$
+give, for some $p$,
+\fx{}{}{4.48}{V_s(N)\le4R^6\mathbb E |F_p|^2|f|^{2(s-r)} \le4R^6p^{2(s-r)}\max_c\mathbb E |F_p|^2|f_c|^{2(s-r)} ,}
+Here $f_c$ is the sum over residue $c\bmod p$. The second inequality
+is the power mean inequality, valid also when the exponent is zero.
+
+Fix the first $r$ entries $x_i$ on the left. Translating the entire
+system by $-c$ shows that the first $r$ entries $y_i$ on the right
+must satisfy
+\fx{}{}{4.57}{\sum_i(y_i-c)^j\equiv\sum_i(x_i-c)^j\pmod {p^j}\qquad(1\le j\le r),}
+There are $p^{r(r-1)/2}$ ways to lift the right sides to specified
+residues modulo $p^r$. For each lift there are at most $r!$ possible
+blocks. Indeed, modulo $p$, Newton's identities determine the multiset.
+For $a_i=y_i-c$ and $G(Z)=\prod_i(1-a_iZ)$, multiply
+\[
+ -ZG'/G=\sum_{l\ge1}\left(\sum_i a_i^l\right)Z^l
+\]
+by $G$ and compare coefficients successively through $r$.
+Each division is by an integer from $1$ to $r$, hence permissible
+since $p>r$. This recovers $X^rG(1/X)$ including any zero roots.
+The $x_i$ are distinct modulo $p$, so the possible orderings have
+distinct entries. For a lift from $p^v$ to $p^{v+1}$ the equations
+for the next digits have matrix $(j(y_i-c)^{j-1})_{j,i}$. It is
+invertible, since $1,\ldots,r$ are units and a polynomial of degree
+less than $r$ vanishing at the $r$ distinct points is zero.
+Finally $p^r\ge N$ leaves at most one integer per residue per site.
+
+With both first blocks fixed, translate the remaining variables by
+$-c$ and divide by $p$. The differences of the remaining power sums
+are prescribed. By Cauchy--Schwarz on the counts of tuples with each
+possible vector of power sums, the number of solutions is at most
+$V_{s-r}(\lceil N/p\rceil)$. We may translate the shorter interval
+in common when evaluating its mean value. Thus
+\fx{A5}{fA5}{4.65}{V_s(N)\le4R^6 p^{2(s-r)}N^r r!p^{r(r-1)/2} V_{s-r}(\lceil N/p\rceil).}
+The exponent $2(s-r)-D_r+\alpha_{t-1}$ is at least $s-r\ge0$ by
+the same binomial inequality used for repeated entries. This includes
+$s=r$, where the remaining tuples are empty. Apply the induction
+hypothesis with $\lceil N/p\rceil\le2N/p$. The remaining exponent of
+$p$ is $r^2-\alpha_{t-1}\ge0$. Using $p\le8N^{1/r}$ gives the new
+exponent $2s-D_r+(1-1/r)\alpha_{t-1}$ of $N$. The additional factor
+$4R^6r!2^{2s}8^{r^2}$ is below $2^{R^5}$, proving
+\tref{fA4}{(A4)}.
+\end{proof}
+
+\section*{V. Proof of the planar rotation lemma}
+
+\subsection*{1. Reduction to a polynomial on the line}
+
+To prove \tref{fP1}{(P1)} we must choose $H_*$ before knowing
+the number, heights or upper lengths of the tests. The source of
+uniformity is an inverse estimate for the two highest coefficients
+of a polynomial phase. We apply it on short intervals obtained by
+reducing independent multiples of the real reference points modulo
+a small mesh. The top coefficient determines a candidate linear form.
+The next coefficient then detects whether the same form approximates
+the character at every reference point.
+
+The passage from the line to the plane uses the cyclic averaging
+argument of~\cite[Appendix A]{Przybocki}. Two applications of positive
+definiteness turn a large character average into a lower bound at a
+product of chord lengths. That product is a polynomial in the real
+part of a rotation. To apply the inverse estimate at the appropriate
+references, we construct a finite tree of lists. All rotations in
+the tree occur in the initial probability law. Only the selection
+of a node for the proof depends on the character.
+
+\subsection*{2. An inverse estimate for the two leading coefficients}
+
+In this section $\|x\|$ for a real phase denotes its distance to
+$\mathbb Z$. Fix an integer $B\ge2^{16}$ and let
+\fx{CC3}{fCC3}{5.15}{C_1=2^{B^9},\qquad C=2^{2B^{10}},\qquad L=2^{B^{12}}.}
+
+\begin{lemma*}
+For a real polynomial $P(k)=\sum_{j=0}^d\alpha_j k^j$ with
+$2\le d\le B$,
+\fx{CC4}{fCC4}{5.22}{\left|L^{-1}\sum_{k=0}^{L-1}e(P(k))\right|\ge 2/B \quad\Longrightarrow\quad \exists q\in[1,C]\cap\mathbb Z,\quad \|q\alpha_j\|\le C/L^j\quad(j=d,d-1).}
+\end{lemma*}
+\begin{proof}
+We first prove a leading coefficient estimate for all $1\le d\le B$
+and integer lengths $C\le N\le L$. If the normalised sum of $e(P(k))$
+over $0\le k<N$ has modulus at least $1/B$, then some positive
+integer $q\le C_1$ satisfies $\|q\alpha_d\|\le C_1/N^d$.
+In degree one this follows from the geometric sum bound with $q=1$.
+
+For $d\ge2$, pad the coefficient vectors by zeros through degree $B$
+and put $s=4B^3$, $D_B=B(B+1)/2$. Use \tref{fA4}{(A4)} with
+$R=r=B$ and $t=4B^2$ to get
+\fx{CC5}{fCC5}{5.36}{V_s(N)\le 2^{6B^7} N^{2s-D_B}.}
+Indeed $D_B(1-1/B)^{4B^2}\log_2 N\le B^{14}\exp(-4B)<1$ and
+$(4B^2+1)B^5+1\le6B^7$. Translating $[1,N]$ to $[0,N)$ preserves
+the power equalities. On the $B$-torus put
+\fx{}{}{5.45}{f(\zeta)=N^{-1}\sum_{k=0}^{N-1}e\left(\sum_{j=1}^B\zeta_j k^j\right).}
+Use the uniform product grid of denominator $2^{14}B^4N^{B+1}$.
+Expansion and orthogonality give the grid average
+$\mathbb E|f|^{2s}=N^{-2s}V_s(N)\le2^{6B^7}N^{-D_B}$, since every
+power-sum difference is smaller than the denominator.
+
+Shift $k$ by an integer $0\le h\le N/(4B)$. The average of $e(P(k))$
+changes by at most $2h/N$. The padded coefficient vector of $P(k+h)$,
+omitting its constant term, thus gives a point where $|f|\ge1/(2B)$.
+Its coordinate at $r=d-1$ is $\alpha_{d-1}+dh\alpha_d$.
+Take a box about each such vector with torus radii
+$\tau_j=1/(100B^2N^j)$. On the whole box $|f|\ge1/(4B)$ since the
+change is at most $2\pi B/(100B^2)$. Each box has grid mass at least
+$\prod_j\tau_j$. Comparing with the moment bound shows that a maximal
+disjoint family has size at most
+\fx{}{}{5.55}{2^{6B^7}(4B)^{2s}(100B^2)^B\le K,\qquad K=2^{B^8}.}
+Assign each box to a member it meets. Some member receives at least
+$\sigma N$ shifts, where $\sigma=1/(8BK)$. Their coordinates of index
+$r$ lie in one arc of length $4\tau_r\le1/(20N^r)$.
+
+Two of these shifts have positive gap $p\le2/\sigma$. Thus
+$\|pd\alpha_d\|\le1/(20N^r)$. A most frequent residue modulo $p$
+contains at least $\sigma^2N/2$ of the shifts. On that progression
+the $r$th coordinate advances by a signed step of modulus
+$\|pd\alpha_d\|$. Its entire lifted range has length at most $1/20$,
+so the selected points lie in one lift of the short arc. Comparing
+the first and last gives
+\fx{}{}{5.63}{\|pd\alpha_d\|\le 4/(\sigma^2 N^d).}
+Here $N\ge C$ ensures $\sigma^2N\ge4$. Since $2B/\sigma$ and
+$4/\sigma^2$ are below $C_1$, this proves the leading coefficient
+estimate with $q=pd$.
+
+Now assume the hypothesis of \tref{fCC4}{(CC4)}. Choose $q_0\le C_1$
+with $q_0\alpha_d=a_0+\varepsilon_0$, $a_0$ integral and
+$|\varepsilon_0|\le C_1/L^d$. In each residue class modulo $q_0$
+split $[0,L)$ into successive blocks of
+\fx{}{}{5.73}{N_0=\left\lfloor L/(100 B d C_1)\right\rfloor}
+terms and a remainder. We have $C\le N_0\le L$, and the remainders
+occupy a fraction at most $q_0N_0/L\le1/(100B)$. The rational part
+of the leading phase is constant on each residue class. By the
+derivative bound for its residual part, $e(\alpha_d k^d)$ varies by
+at most $2\pi d C_1N_0/L<1/(10B)$ within a complete block.
+Thus some full block has mean of $e(P(k)-\alpha_d k^d)$ of modulus
+at least $1/B$. Its coefficient of degree $d-1$ in the block index
+is $q_0^{d-1}\alpha_{d-1}$. If it vanishes take $p_0=1$, otherwise
+apply the leading coefficient estimate in degree $d-1$, including
+degree one for $d=2$. In either case there is a positive integer
+$p_0\le C_1$ with
+\fx{}{}{5.79}{\|p_0 q_0^{d-1}\alpha_{d-1}\|\le C_1/N_0^{d-1}.}
+Take $q=p_0q_0^{d-1}$. The quantities $C_1^d$ and
+$C_1(200BdC_1)^{d-1}$ are at most $C$. The first bounds both $q$
+and the new leading coefficient error multiplied by $L^d$.
+This proves \tref{fCC4}{(CC4)}.
+\end{proof}
+
+\subsection*{3. A simultaneous test on the line}
+
+Let $1\le D_0\le B$ be an integer and put
+\fx{}{}{5.89}{A=64D_0^2,\qquad H=A-2.}
+Let $\Gamma$ be a nonempty finite list in $[1/A,1]$, and let
+$X_{\rm line}$ be any finite list of real reference points.
+Take a nonempty finite family $\mathcal P$ of integer polynomials
+of degrees $1\le d\le D_0$. For each member require leading
+coefficient $c_d=2^d$ if $d\ge2$, $c_1=1$ if $d=1$, coefficient
+zero at degree $d-1$, and absolute coefficient sum at most $4\cdot3^d$.
+Fix $0<\varepsilon,\delta'<1$ with $B\ge4/\varepsilon$.
+
+\begin{lemma*}
+On the additive group of any ordered subfield of $\mathbb R$
+containing the inputs, there is a finite probability supported on
+\fx{}{}{5.97}{1-2/A\le t<1-1/A}
+such that for every character $\psi=e\circ\omega$, every
+$P\in\mathcal P$ and every $\gamma\in\Gamma$,
+\fx{CC6}{fCC6}{5.103}{|\mathbb E_t\psi(\gamma P(t))|\ge\varepsilon \quad\Longrightarrow\quad \exists |\lambda|\le H_0=C A^{D_0+1},\quad \|\omega(x)-\lambda x\|<\delta'\quad(x\in X_{\rm line}).}
+Here $\omega$ is additive into $\mathbb R/\mathbb Z$.
+The probability is the same for all characters and all choices of
+$P,\gamma$.
+\end{lemma*}
+
+\subsubsection*{3.1. Construction of the probability}
+Put
+\fx{}{}{5.117}{\beta_0=1/(BC),\qquad F=4BC,\qquad Q=\lceil 1024/(\beta_0\delta')\rceil .}
+Form the list $(z_i)$ consisting of
+\fx{CC7}{fCC7}{5.123}{z_i=\frac{(AL)^{d-1}x}{\gamma c_d d m}, \qquad x\in X_{\rm line},\quad \gamma\in\Gamma,\quad 1\le d\le D_0,\quad 1\le m\le CF .}
+Choose independent uniform integers $0\le n_i<Q$ and $0\le k<L$.
+Define
+\fx{CC8}{fCC8}{5.133}{z(n)=\sum_i n_i z_i,\qquad j_0=\lceil-ALz(n)\rceil,\qquad t=z(n)+\frac{HL+j_0+k}{AL}.}
+Since $0\le ALz(n)+j_0<1$, this gives the asserted support. There
+is no bound on $|j_0|$ in terms of $L$ alone.
+
+\subsubsection*{3.2. Degrees at least two}
+\begin{proof}[Proof of the line estimate for $d\ge2$]
+For fixed $n$ the phase $\omega(\gamma P(t))$ is a polynomial in
+the integer $k$ modulo one. The expansion uses only integer multiples
+of values of $\omega$. Its highest two coefficients are
+\fx{CC9}{fCC9}{5.146}{\alpha_d=\omega\!\left(\frac{\gamma c_d}{(AL)^d}\right),\qquad \alpha_{d-1}= \omega\!\left(\frac{\gamma c_d d z(n)}{(AL)^{d-1}}\right) +d(HL+j_0)\alpha_d .}
+Take real lifts to apply \tref{fCC4}{(CC4)}. Under the hypothesis
+of \tref{fCC6}{(CC6)}, at least a fraction $\varepsilon/2$ of the
+choices of $n$ have inner mean of modulus at least
+$\varepsilon/2\ge2/B$. Since there are at most $C$ possible
+denominators, one common $q$ works on a fraction at least
+$\varepsilon/(2C)\ge\beta_0$ of all $n$.
+
+Let $\theta$ be the representative of $q\alpha_d$ nearest zero and
+put
+\fx{}{}{5.158}{\lambda=\frac{\theta(AL)^d}{q\gamma c_d}.}
+Then $|\theta|\le C/L^d$ and $|\lambda|\le H_0$. Write
+$\omega'(x)=\omega(x)-\lambda x$ modulo one. For the $n$ with the
+specified denominator we obtain
+\fx{CC10}{fCC10}{5.164}{\left\|q\,\omega'\!\left(\frac{\gamma c_d d z(n)}{(AL)^{d-1}}\right)\right\| \le C/L^{d-1}+d(AL)|\theta| \le (1+d A)C/L^{d-1}<1/(8F).}
+Indeed subtracting $q\lambda\gamma c_d d z(n)/(AL)^{d-1}$ from
+the first term of $q\alpha_{d-1}$ leaves the correction
+$d(HL+j_0+ALz(n))\theta$ to the full coefficient. The unbounded
+integer $j_0$ therefore occurs only in the bounded combination
+$j_0+ALz(n)$. The final comparison uses $d\le B$, $A\le64B^2$ and
+\tref{fCC3}{(CC3)}.
+
+Denote the linear phase inside the norm in \tref{fCC10}{(CC10)} by
+$Y(n)$ and average the kernel
+\fx{}{}{5.175}{K_F(Y)=\left|F^{-1}\sum_{h=0}^{F-1} e(hY)\right|^2.}
+When $\|Y\|<1/(8F)$ its value is at least $1/2$ by real parts.
+Its Fourier coefficients are nonnegative with sum one and constant
+coefficient $1/F=\beta_0/4$. Thus its mean is at least $\beta_0/2$
+and for some $1\le q'<F$ we have
+\fx{}{}{5.181}{|\mathbb E_n e(q'Y(n))|\ge\beta_0/4.}
+This mean factors over the independent $n_i$. Every factor has at
+least this modulus. The geometric sum bound gives
+\fx{}{}{5.187}{\left\|q'q\,\omega'\!\left(\frac{\gamma c_d d z_i}{(AL)^{d-1}}\right)\right\| \le 2/(\beta_0 Q)<\delta' .}
+For every $x$ use the entry of \tref{fCC7}{(CC7)} with $m=q'q$.
+Additivity at integer multiples now gives $\|\omega'(x)\|<\delta'$
+simultaneously at all reference points.
+\end{proof}
+
+\subsubsection*{3.3. Degree one}
+\begin{proof}[Proof of the line estimate for $d=1$]
+Here $\alpha_1=\omega(\gamma/(AL))$ is independent of $n$.
+Factoring the $k$ average gives $\|\alpha_1\|\le1/(2L\varepsilon)$.
+Take its centred representative $\theta$ and put
+$\lambda=\theta AL/\gamma$, so $|\lambda|\le H_0$.
+Again write $\omega'(x)=\omega(x)-\lambda x$ modulo one.
+The remaining mean over $n$ has modulus at least $\varepsilon$.
+Remove the constant factor $e(HL\theta)$. The result differs from
+the mean of $e(\omega'(\gamma z(n)))$ by at most $2\pi|\theta|$,
+since $ALz(n)+j_0\in[0,1)$. This leaves modulus at least
+$\varepsilon/2$. Factoring over the $n_i$ and applying the geometric
+sum bound gives error at most $1/(Q\varepsilon)<\delta'$ for
+each entry with $m=1$ in \tref{fCC7}{(CC7)}.
+\end{proof}
+
+\subsubsection*{3.4. A uniform finite list of targets}
+For rational $\varepsilon,\delta'$ as in \tref{fCC12}{(CC12)}
+we can use a single empirical list for all pairs $(P,\gamma)$ and
+all characters. Write $b_z$ for the length of \tref{fCC7}{(CC7)}
+and $Z_z$ for an upper bound on the moduli of its entries. Set
+\fx{CC11}{fCC11}{5.202}{\begin{aligned} b_g&=|\mathcal P||\Gamma|(D_0+1)(b_z+1)^{D_0},\\ B_g&=\left\lceil 4|\mathcal P||\Gamma|\,3^{D_0} (2+(A+1)L+Qb_z(1+ALZ_z))^{D_0}\right\rceil,\\ t_0&=C_{\log}(b_g,B_g,\varepsilon) \end{aligned}}
+using \tref{fBB3}{(BB3)}.
+
+To justify this choice, express $t$ in \tref{fCC8}{(CC8)} as an
+integer combination of the $b_z+1$ real numbers $z_i,1/(AL)$.
+Its absolute coefficient sum is bounded by the parenthesis in $B_g$.
+For each $(P,\gamma)$ expand $\gamma P(t)$ using ordered monomials
+of degrees $0$ through $d$ in these generators, each multiplied by
+$\gamma$. Concatenate the integer coefficient vectors in separate
+blocks for the different pairs and pad by zeros. The assumed bound
+on polynomial coefficients gives dimension at most $b_g$ and
+$\ell^1$ norm at most $B_g$. Apply \tref{fBB3}{(BB3)} to the law
+of these vectors and retain the corresponding $t$ values. A character
+on the monomials specifies torus coordinates on a block. By setting
+all other coordinates to zero, the empirical mean on that block
+differs from its original mean by at most $\varepsilon$, uniformly
+over the characters. An empirical modulus of at least $2\varepsilon$
+therefore implies the conclusion of \tref{fCC6}{(CC6)}.
+
+For \tref{fP1}{(P1)} the number of samples must be independent of
+the sizes of the reference points. In the monomial expansion alone
+replace $z_i,j_0$ by
+\fx{}{}{5.216}{z'_i=z_i-\frac{\lfloor ALz_i\rfloor}{AL},\qquad j'_0=j_0+\sum_i n_i\lfloor ALz_i\rfloor}
+These give the same $t$ in \tref{fCC8}{(CC8)}, and $j'_0$ is the
+required ceiling for $z'(n)$. Thus \tref{fCC11}{(CC11)} permits
+$Z_z=1/(AL)$ for the sample count. The inverse estimate still uses
+the unreduced $z_i$.
+
+\subsection*{4. Chords and a finite family of rotations}
+
+In \tref{fP1}{(P1)} fix a rational $0<\eta<1$ and write
+$\mathcal D$ for the nonempty list of nonzero algebraic plane vectors,
+each of length at least $c>0$. Put $d_{\rm in}=|\mathcal D|$.
+For the rest of the planar proof take the local parameters
+\fx{CC12}{fCC12}{5.227}{\begin{aligned} a&=\eta/4,\qquad \delta=\eta/64,\qquad \delta'=\delta/32,\\ J&=\lceil2^{14}a^{-8}\rceil,\qquad D_0=2J,\qquad A=64D_0^2,\\ \xi&=2^{-20}a^8,\qquad \rho_g=2^{-12}a^8,\qquad \rho=\rho_g/J^2,\\ \varepsilon&=\rho/32,\qquad B=\max(2^{16},D_0,\lceil4/\varepsilon\rceil,\lceil1/\delta'\rceil). \end{aligned}}
+Let $M$ be the least power of two at least $1024/\rho$ and
+$\mathcal U$ the group of $M$th roots of unity. In particular
+$\mathrm i\in\mathcal U$. Use \tref{fCC3}{(CC3)} and
+\tref{fCC6}{(CC6)} with this $B$, and set
+\fx{CC13}{fCC13}{5.240}{H_*=8M^3(H_0+1)(2M),\qquad P_{\rm box}=\lceil 2J/\xi\rceil,\qquad r_*=\lceil 8/\xi\rceil .}
+In particular $H_*$ depends only on $\eta$.
+
+\subsubsection*{4.1. Products of two chords}
+Write $T_d(\cos\theta)=\cos(d\theta)$, including $T_0=1$.
+In \S~V.3 take $\Gamma=\{1\}$ and use the polynomials
+\fx{CC14}{fCC14}{5.252}{P_{d,r}(t)=2\big(T_{d+r}(t)-T_{|d-r|}(t)\big), \qquad 1\le d,r\le J .}
+For $l\ge1$ the polynomial $T_l$ has leading coefficient $2^{l-1}$,
+zero next coefficient and absolute coefficient sum at most $3^l$
+by the recurrence $T_{l+1}=2tT_l-T_{l-1}$. Since
+$|d-r|\le d+r-2$, the polynomials in \tref{fCC14}{(CC14)}
+satisfy all the hypotheses of the line estimate, with degrees between
+two and $D_0$.
+
+For a target $t$ in \tref{fCC8}{(CC8)} write
+$b=b(t)=t+\mathrm i\sqrt{1-t^2}=\exp(\mathrm i\theta)$, with
+$0<\theta<\pi$. The identity $1-t=2\sin^2(\theta/2)$ gives
+$1/(8D_0)<\theta\le\pi/(8D_0)$. Put $x_d=2\sin(d\theta)$.
+The relevant identities are
+\fx{CC15}{fCC15}{5.262}{b^{2i}-b^{2j}=\mathrm i b^{i+j} x_{i-j}\quad(0\le j<i\le J), \qquad x_d x_r=-P_{d,r}(t).}
+Thus powers of this same $b$ and a quarter turn suffice for both
+chord averages.
+
+\subsubsection*{4.2. From real frequencies to plane frequencies}
+Let $B_s$ be a finite list of algebraic plane vectors closed under
+multiplication by $\mathcal U$. Fix $z_*\in\mathcal D$ and set
+$B'=B_s/z_*$. For each ordered pair of distinct $u,v\in\mathcal U$
+put
+\fx{}{}{5.275}{\alpha=v/(v-u),\qquad\beta=-u/(v-u).}
+Both moduli are at most $M$, and $\alpha(1-u)+\beta(1-v)=1$.
+Enlarge $B'$ by including its multiples by all these $\alpha,\beta$.
+For each $z$ in the enlarged list and each ordered triple of distinct
+roots $u_0,u_1,u_2$, solve
+\fx{}{}{5.281}{z=(u_1-u_0)x+(u_2-u_0)y,\qquad x,y\in\mathbb R.}
+Include both entries $x,y$ in $X_{\rm line}$. The absolute determinant
+is $|u_1-u_0||u_2-u_0||u_1-u_2|/2\ge M^{-3}$.
+Construct the empirical list from \tref{fCC7}{(CC7)}--\tref{fCC11}{(CC11)}
+using this real list and the polynomials \tref{fCC14}{(CC14)}.
+
+Say that a character $\chi_0$ admits a bounded approximation on $B'$
+if a single real linear form of norm at most $H_*$ agrees with its
+phase to strictly less than $\delta$ turns at each point of $B'$.
+
+\begin{lemma*}
+Suppose $\chi_0$ admits no such approximation. For independent uniform
+$u,v\in\mathcal U$, except with probability at most $3/M$, the line
+character
+\fx{CC16}{fCC16}{5.289}{t\longmapsto\chi_0\big(u(1-v)t\big)}
+admits no $\lambda$ as in the conclusion of \tref{fCC6}{(CC6)}
+on $X_{\rm line}$.
+\end{lemma*}
+\begin{proof}
+Fix $v$. Suppose three distinct choices $u_0,u_1,u_2$ give
+approximating frequencies $\lambda_0,\lambda_1,\lambda_2$.
+Prescribe the values $\lambda_i-\lambda_0$ on the two chords
+$u_i-u_0$, $i=1,2$. The vector of these values has norm at most
+$2\sqrt2 H_0$. The inverse chord matrix has norm at most
+$2\sqrt2 M^3$, by the determinant estimate and the sum of squares
+of the entries, as both chords have length at most two. This determines
+a real linear form of norm at most $8M^3(H_0+1)$. At each $z$ in
+the enlarged list it approximates the phase of
+$\chi_0((1-v)z)$ to within $4\delta'$ turns. Indeed, use the two
+differences of the approximations at the entries $x,y$ above.
+
+If two choices of $v$ had this property, compose the corresponding
+forms with the multipliers $\alpha,\beta$ for that pair and add.
+The resulting form has norm at most $H_*$ and phase error below
+$8\delta'<\delta$ on $B'$, contrary to hypothesis. Thus at most one
+$v$ admits more than two successful choices of $u$. This gives the
+exceptional probability $3/M$.
+\end{proof}
+
+In particular, for each fixed $d,r$ the empirical average over $t$
+and uniform $u,v$ of \tref{fCC16}{(CC16)} evaluated at $P_{d,r}(t)$
+has modulus at most
+\fx{}{}{5.298}{3/M+2\varepsilon .}
+This follows from \S~V.3.4 outside the exceptional set and the
+trivial bound one on that set.
+
+\subsubsection*{4.3. The rotation law}
+Build a finite tree of depth $r_*$ with
+$B_{\varnothing}=\mathcal U\mathcal D$. At each nonterminal node
+$s$ construct the target list of \S~V.4.2 for every $z_*\in\mathcal D$.
+Use a common list length $t_0$ at that node, retaining repetitions
+and padding the real lists by zeros to a common bound. Use a common
+$Z_z$ as well. Let $b_{s,z_*,l}$ be the unit $b(t)$ associated to
+the $l$th target of that list.
+
+Give node $s$ one child $sl$ for every $1\le l\le t_0$, and put
+\fx{CC17}{fCC17}{5.308}{B_{s l} =\bigcup_{z_*\in\mathcal D,\ |m|\le2J} b_{s,z_*,l}^{\,m} B_s .}
+Each list contains $B_s$ and remains closed under $\mathcal U$.
+The length at depth $j$ is at most
+$M d_{\rm in}((4J+1)d_{\rm in})^j$. A uniform choice of a child
+selects a uniform index for every $z_*$ simultaneously.
+
+For every nonterminal node, every $z_*$ and every list index $l$,
+choose an independent uniform integer
+$k_{s,z_*,l}\in[-P_{\rm box},P_{\rm box}]$. Use the rotation
+\fx{CC18}{fCC18}{5.318}{U=R u,\qquad R=\prod_{s,z_*,l} b_{s,z_*,l}^{\,k_{s,z_*,l}}, \qquad u\ \text{independent uniform in }\mathcal U.}
+The product ranges over the whole tree. A branch chosen in the proof
+below does not condition this law.
+
+To bound the number of rotations in terms of $\eta,d_{\rm in}$,
+observe that at depth $j$ the real list has length at most
+\[
+ 2M^3(1+2M^2)M d_{\rm in}((4J+1)d_{\rm in})^j .
+\]
+Use the reduced entries of \S~V.3.4 in \tref{fCC11}{(CC11)} for
+the sample count. Substitution of the real list bound in
+\tref{fCC7}{(CC7)} and \tref{fCC11}{(CC11)} bounds $t_0$ in terms
+of $\eta,d_{\rm in}$ alone. This also bounds the number of nodes,
+the number of exponents in \tref{fCC18}{(CC18)} and hence the total
+number of rotation words.
+
+\subsection*{5. The positive definite kernel}
+
+\begin{proof}[Proof of the planar rotation lemma]
+Fix an additive character $\chi$ of the algebraic plane. On the
+product space of \tref{fCC18}{(CC18)}, let $\mathcal A_s$ be the
+event that the phase of $z\mapsto\chi(Rz)$ agrees on $B_s$ to
+strictly less than $\delta$ turns with a real linear form of norm
+at most $H_*/c$. The event is unchanged if $R$ is replaced by $U$,
+since $B_s$ is closed under $\mathcal U$. A child event implies the
+parent event. Along a branch the successive drops in probability
+sum to at most one. Averaging over uniform child choices yields a
+nonterminal node $s$ with
+\fx{}{}{5.331}{\mathbb E_l \Delta_l\le1/r_*,\qquad \Delta_l=\Pr(\mathcal A_s)-\Pr(\mathcal A_{s l}).}
+At least $7/8$ of its indices have $\Delta_l\le\xi$ by
+\tref{fCC13}{(CC13)}. Call these indices good. Both $s$ and its
+good indices are common to all $z_*$.
+
+Let $E=\mathcal A_s^c$. Suppose for some $z_*\in\mathcal D$ that
+$|\mathbb E 1_E\chi(Uz_*)|\ge a$. On the algebraic plane define
+\fx{CC19}{fCC19}{5.340}{K(w)=\mathbb E_R\,1_E\, \left|\mathbb E_{u\in\mathcal U}\chi(Rz_*u w)\right|^2 .}
+This function is nonnegative, even, invariant under $\mathcal U$
+and bounded by one. Expanding the square gives a positive combination
+of characters, hence positive definiteness. Cauchy--Schwarz gives
+$K(1)\ge a^2$ without normalising by $\Pr(E)$.
+
+Fix a good $l$ and put $b=b_{s,z_*,l}$. Shift its exponent by
+$|m|\le2J$ cyclically on its interval. This realises multiplication
+by $b^m$ except when it passes an endpoint, an event of probability
+at most $\xi$. Off this exceptional set the shift carries every
+word of $\mathcal A_{sl}$ into $\mathcal A_s$ by
+\tref{fCC17}{(CC17)}, precomposing the fitting form with $b^m$.
+The mass leaving $\mathcal A_s$ is therefore at most $\Delta_l+\xi$.
+The same mass enters, since the shift is a permutation. Comparing
+\tref{fCC19}{(CC19)} before and after the shift costs at most one
+on the exceptional set and the indicator discrepancy elsewhere.
+Thus for every $w$,
+\fx{CC20}{fCC20}{5.350}{|K(b^m w)-K(w)|\le2(\Delta_l+\xi)+\xi\le5\xi .}
+Here $w$ may depend on the fixed target and character and is held
+fixed as the product word varies.
+
+Let $w$ be real algebraic with $K(w)\ge v>5\xi$. The $J+1$ values
+$K(b^{2i}w)$, $0\le i\le J$, are at least $v-5\xi$.
+Cauchy--Schwarz between the mean Gram vector and the vector at zero,
+using $K(0)\le1$, gives
+\fx{}{}{5.361}{\mathbb E_{i,j} K((b^{2i}-b^{2j})w) \ge \left(\mathbb E_i K(b^{2i}w)\right)^2 \ge (v-5\xi)^2.}
+The diagonal contributes at most $1/(J+1)$. Whenever the bound
+$(v-5\xi)^2-1/(J+1)$ is positive, some off-diagonal term is at
+least that large. Evenness, \tref{fCC15}{(CC15)}, invariance under
+$\mathcal U$ and \tref{fCC20}{(CC20)} then give $1\le d\le J$ with
+\fx{}{}{5.369}{K(x_d w)\ge (v-5\xi)^2-1/(J+1)-5\xi.}
+First take $w=1$, $v=a^2$ to obtain $K(x_d)\ge a^4/16$.
+Apply the same argument with $w=x_d$ and $v=a^4/16$. It gives
+$K(x_rx_d)\ge2^{-12}a^8=\rho_g$ for some $1\le r\le J$. Both
+estimates use $v-5\xi\ge v/2$, $1/(J+1)\le2^{-14}a^8$ and
+$5\xi=5\cdot2^{-20}a^8$. The kernel and the rotation $b$ are
+unchanged between the two applications.
+
+For the selected node and $z_*$, average over the entire empirical
+list of targets $t_l$, including the indices that are not good.
+By \tref{fCC15}{(CC15)}, evenness and nonnegativity,
+\fx{CC21}{fCC21}{5.379}{\mathbb E_l\mathbb E_{1\le d,r\le J}K(P_{d,r}(t_l)) \ge 7\rho_g/(8J^2)=7\rho/8.}
+On the other hand the two independent roots in the expansion of
+\tref{fCC19}{(CC19)} can be written $u,uv$ with $u,v$ independent
+uniform, so their difference is $u(1-v)$. For fixed $R$ in $E$ the
+character $w\mapsto\chi(Rz_*w)$ admits no bounded approximation on
+$B_s/z_*$. Otherwise composition with division by $z_*$ would give
+$\mathcal A_s$ since $|z_*|\ge c$.
+
+Apply the conclusion following \tref{fCC16}{(CC16)} to this fixed
+character. For each fixed $d,r$ the average over $l,u,v$ has modulus
+at most $3/M+2\varepsilon$. Here $l$ is a fresh uniform list index
+independent of the product word. Every generator in that list already
+has its own exponent in \tref{fCC18}{(CC18)}, so we can fix $R$ and
+average over the full list. The left side of \tref{fCC21}{(CC21)}
+is thus at most $3/M+2\varepsilon<7\rho/8$, a contradiction.
+
+The discarded unnormalised mean has modulus below $a$ at every
+$z_*\in\mathcal D$. On $\mathcal A_s$ use the approximating forms
+for $U$ at their original word masses. Their total mass is at most
+one, their norms are at most $H_*/c$ and the error on each test is
+at most $a+2\pi\delta<\eta$. This is \tref{fP1}{(P1)}. Only the
+node and approximating forms depend on the character.
+\end{proof}
+
+\section*{VI. Size bounds and arithmetic}
+
+\subsection*{1. Counting the rotations and programs}
+
+Apply the planar lemma once, in \tref{fY6}{(Y6)}, with
+$\eta=1/(256u)$. All logarithms in the count are to base two.
+The initial horizontal vectors have lengths in $[1/p,2]$, so
+$c=1/p$. Put
+\fx{CC22}{fCC22}{6.7}{Y_0=2^{X^{600}},\qquad h_0=2^{\lfloor Z/8\rfloor}.}
+
+\subsubsection*{1.1. Reference lists and empirical targets}
+In \tref{fCC12}{(CC12)} we have $a=1/(1024u)$,
+$J=2^{94}u^8$, $D_0=2^{95}u^8\le X^{14}$,
+$A\le X^{29}$ and $\rho_g^{-1}=2^{92}u^8\le X^{14}$.
+Consequently \tref{fCC12}{(CC12)}--\tref{fCC13}{(CC13)} give
+\fx{}{}{6.16}{\rho^{-1}\le X^{42},\quad B,M\le X^{43},\quad \xi^{-1}\le X^{15},\quad r_*\le X^{16},\quad P_{\rm box}\le X^{30}.}
+The parameters $p,T,N$ of \tref{fY2}{(Y2)} are at most $X^{10}$.
+From \tref{fCC3}{(CC3)} we have $\log C\le X^{431}$ and
+$\log L\le X^{516}$. The logarithms of $H_0,H_*,F,Q$ in the
+planar proof are at most $X^{432}$, including the contribution
+of $A^{D_0+1}$. The preliminary circle in \tref{fY6}{(Y6)} has at
+most $2^{16}u(pH_*+1)$ rotations. Thus $d_{\rm in}$ is at most
+$10p^2$ times this quantity, and $\log d_{\rm in}\le X^{435}$.
+The length bound following \tref{fCC17}{(CC17)} yields
+\fx{}{}{6.23}{\log |B_s|\le X^{452}.}
+The real list of \S~V.4.2 has at most $2M^3(1+2M^2)|B_s|$ entries.
+Each has modulus at most $4pM^4$ by the chord determinant bound,
+since the enlarged list there has vectors of length at most $2pM$.
+Allowing padding, we may use
+\fx{}{}{6.29}{b_z=D_0 CF\,|X_{\rm line}|,\qquad Z_z=4pM^4 A(AL)^{D_0}}
+in \tref{fCC11}{(CC11)}. In particular
+$\log b_z\le X^{454}$ and $\log Z_z\le X^{531}$. The parenthesis
+in $B_g$ has logarithm at most $X^{533}$. Since $D_0\le X^{14}$
+and $|\mathcal P|\le J^2$, it follows that
+$\log B_g,\log b_g\le X^{548}$. By \tref{fBB4}{(BB4)},
+$t_0\le2^{X^{550}}$ at every node.
+
+\subsubsection*{1.2. The common program}
+The number of nodes is at most
+$(1+2^{X^{550}})^{r_*}\le2^{X^{567}}$.
+The number of generators in \tref{fCC18}{(CC18)} is bounded by
+this quantity times $d_{\rm in}\max t_0$, hence by $2^{X^{568}}$.
+Thus the number $b_{\rm out}$ of words, including the preliminary
+circle, satisfies
+\fx{CC23}{fCC23}{6.40}{\log b_{\rm out}\le X^{435}+\log M+2^{X^{568}}\log(2P_{\rm box}+1) \le 2^{X^{570}}.}
+
+\begin{lemma*}
+The points of \tref{fY13}{(Y13)} belong to the smaller set in
+\fx{CC24}{fCC24}{6.48}{\mathcal S_{h_0}^2\times D^{\,n-2} \ \subseteq\ \mathcal C_I^2\times D^{\,n-2}}
+\end{lemma*}
+\begin{proof}
+The inclusion follows from
+$h_0+(h_0+1)2^{h_0}\le2^{2h_0}\le I$ by computing the summands
+successively and adding. We show that all the generators in
+\tref{fCC18}{(CC18)}, the $M$th roots of unity and the preliminary
+circle can be obtained together in a program of length at most
+$Y_0^{100}<h_0$.
+
+The numbers of nodes, initial vectors, empirical targets, roots of
+unity, generators, references and real list entries are each bounded
+by $Y_0$ by \S~VI.1.1 and the generator count above. All integer
+literals in \tref{fCC7}{(CC7)}--\tref{fCC8}{(CC8)}, including the
+integer choices in the floors and ceilings, have modulus at most
+$Y_0$. Indeed the parenthesis in $B_g$ bounds the absolute coefficient
+sum in that expression for $t$. Each integer literal and each required
+power of a unit costs at most $100(Y_0+1)$ operations. By half-angle
+formulae a root of unity or preliminary rotation costs at most
+$100(Y_0+1)^2$ operations. The initial grid inputs for
+\tref{fY6}{(Y6)} use integers of modulus at most $p^2$ and square
+roots.
+
+Proceed by increasing depth in the tree. Each child reference in
+\tref{fCC17}{(CC17)} uses a parent reference and a power of a parent
+generator. Each real list entry needs at most one multiplier of
+\S~V.4.2 and the solution of a two-chord equation. Form $z_i$ by
+\tref{fCC7}{(CC7)}. Each selected target uses at most $b_z+1$
+input integers in its linear combination, and forming $b(t)$ then
+needs field operations and one square root. The work per node is
+at most $Y_0^{12}$, allowing separate loops over initial vectors,
+targets, lists and literals. The monomial vectors of
+\tref{fCC11}{(CC11)} are needed only to select the samples.
+Multiplying by the number of nodes and including the preliminary
+operations gives the bound $Y_0^{100}$. This bounds the lengths of
+the coordinate programs. The finite searches for empirical indices
+may take longer.
+
+From the common registers, powering and multiplying as in
+\tref{fCC18}{(CC18)} computes each summand of either horizontal
+coordinate in \tref{fY13}{(Y13)} in at most $Y_0^{12}<h_0$ field
+operations. There are at most $2^{Y_0}\le2^{h_0}$ summands by
+\tref{fCC23}{(CC23)}. The remaining coordinates belong to $D$.
+This proves the lemma.
+\end{proof}
+
+\subsection*{2. Algebraic descriptions}
+
+\begin{lemma*}[Isolation of roots]
+A selected real root of a nonconstant integer polynomial of degree
+at most $\Delta$ and height at most $H'$ admits isolating dyadic
+endpoints of denominator $2^J$ with numerators of magnitude at most
+$2^J(H'+3)$, where
+\fx{18}{f18}{6.67}{J=10+4\Delta^2\lceil\log_2(4(H'+1))\rceil .}
+\end{lemma*}
+\begin{proof}
+Take the primitive squarefree part. Its leading coefficient $a$
+has modulus at most $H'$ by integral factorisation. For its degree
+$d$ and roots $r_i$ the discriminant
+$a^{2d-2}\prod_{i<j}(r_i-r_j)^2$ is a nonzero integer.
+
+For completeness, the unscaled symmetric polynomial has individual
+degrees at most $2d-2$. If its lexicographically leading monomial
+has exponents $m_1\ge\cdots\ge m_d$, cancel it by a multiple of the
+product of elementary symmetric functions with powers $m_i-m_{i+1}$,
+where $m_{d+1}=0$. This product has $m_1$ factors and leading
+coefficient one. Descend through the finite set of monomials of
+the given total degree. The individual degree bound is preserved,
+and each elementary symmetric function has denominator dividing
+$a$ by expansion of the polynomial. This proves integrality also
+for nonmonic polynomials.
+
+All roots have modulus at most $1+H'$ by the original polynomial.
+Bound the differences other than a specified pair by $2(1+H')$
+in the discriminant. Distinct roots are separated by at least
+$(4(H'+1))^{-2\Delta^2}$. Two adjacent mesh widths therefore suffice
+to isolate the chosen root, including when it lies on a mesh boundary.
+\end{proof}
+
+Rational polynomial arithmetic, signed remainder root counts and
+refinement distinguish the selected values. For two polynomials
+one can apply the same separation estimate to their product. In
+particular equality of vertices and the unit-edge predicate are
+decidable exactly.
+
+\begin{proof}[Size and coordinate bounds in Theorem~\ref{thm:transfer}]
+Pad programs in \tref{fCC2}{(CC2)} by unused instructions and allow
+any final output register. With $I+2$ indices there are at most
+$5(I+2)^2$ instructions per line. Each level of \tref{fY2}{(Y2)}
+uses at most $I$ field operations by binary expansion. Including
+the choice of output, the number of points is at most
+\fx{K12}{fK12}{6.76}{\left((I+2)[5(I+2)^2]^I\right)^n\le2^{I^4}.}
+The field generated by the successive square roots in one program
+has degree a power of two at most $D_*=2^I$. Each coordinate degree
+divides such a power. We estimate heights in this entire field to
+account for the dependence between operands.
+
+Maintain a bound $Y\ge2$ such that each current value $x$ has a
+positive integer denominator $b\le Y$ with $bx$ an algebraic integer
+and $|\sigma(bx)|\le Y$ at every embedding of the current field.
+Start with $Y=2$. Passing to a larger field preserves these bounds.
+For addition, subtraction and multiplication use the product
+denominator and bound $2Y^2$. For a square root, $(b\sqrt x)^2=b(bx)$
+is integral with conjugates bounded by $Y^2$. Thus $b\sqrt x$ is
+integral with conjugates bounded by $Y$.
+
+For the reciprocal of a nonzero $x$ in a field of degree $d$, use
+denominator $|N(bx)|$, where $N$ is the field norm. The product of
+the other $d-1$ conjugates of $bx$, counted with multiplicity, is
+$N(bx)/(bx)$ and is integral. Under each embedding the reciprocal
+therefore has an integral numerator bounded by $bY^{d-1}\le Y^d$.
+Multiplication gives the division operation.
+
+It follows that the update $Y\mapsto(2Y)^{2D_*+2}$ works for every
+instruction. After $I$ steps
+$\log_2(2Y)\le2(2D_*+3)^I\le2^{I^3}$. The product of
+$bW-\sigma(bx)$ over the embeddings is a nonzero integer polynomial
+in $W$
+of degree at most $D_*$ and absolute coefficient sum at most
+$(2Y)^{D_*}\le2^{2^{I^4}}$. By \tref{f18}{(18)} we can use
+dyadic isolating intervals of denominator $2^{J'}$ where
+\fx{}{}{6.91}{J'=10+4D_*^2\left\lceil\log_2\left(4(2^{2^{I^4}}+1)\right)\right\rceil \le 2^{I^5}.}
+Both numerator magnitude and denominator are at most $2^{2^{I^6}}$.
+Since $I^6\le E_2(Z)$, the asserted bounds for \tref{fCC2}{(CC2)}
+follow.
+
+For the smaller set in \tref{fCC24}{(CC24)} write $h=h_0$.
+All summands of a given coordinate lie in a single field of degree
+$D'\le2^h$. For each summand use the height calculation above on its
+at most $2h$ instructions. An integer denominator at most $B$ makes
+the numerator integral with conjugates bounded by $B$, where
+$\log_2(2B)\le2^{8h^3}$. For a sum of $l\le2^h$ terms take the
+product of the denominators. Each adjusted numerator has conjugates
+bounded by $B^l$. Thus the denominator and all conjugates of the
+integral numerator of the sum are bounded by $B'=(l+1)B^l$, with
+$\log_2(2B')\le2^{10h^3}$. The product over embeddings yields a
+polynomial of degree at most $2^h$ and height at most
+\fx{}{}{6.102}{(2B')^{D'}\le 2^{\,2^{11h^3}} .}
+The root isolation estimate now gives endpoint numerators in absolute
+value and denominators at most $2^{2^{12h^3}}$. This is at most
+$E_3(Z)$ since $12h^3\le E_1(Z)$, and the degree is at most
+$E_2(Z)$. The inclusion \tref{fCC24}{(CC24)} gives the vertex
+bound for the smaller set as well.
+\end{proof}
+
+\subsection*{3. Uniformity in arithmetical comprehension}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:transfer}]
+The lower bound \tref{fU7}{(U7)}, the comparison
+\tref{fY14}{(Y14)} and the inclusion proved in \S~VI.1 yield the
+two chromatic conclusions. We give the uniformity argument for the
+constructions and for the first-order graph assertion with finite
+verification data.
+
+Numerical arrays, straight-line programs and computation histories
+have natural number codes of variable length. Enumerate all program
+strings, output registers and grid tuples in \tref{fCC2}{(CC2)}
+or \tref{fCC24}{(CC24)}. A sum for the latter set is a list of
+continuations of one initial program. Check definedness before each
+instruction, including the sign of every radicand. Merge equal points
+and compare sums of squared differences with one. The root selection,
+sign tests and field algorithms of Appendix~A apply with a variable
+number of adjunctions.
+
+For finite samplings order all choices and take the first successful
+one. In \tref{fBB3}{(BB3)} test real and imaginary errors at the grid
+points against $\beta/4$ by algebraic comparisons. At a prescribed
+rational turn one selects the corresponding root of unity using signs
+and oriented areas to order the roots on the circle. The rotations
+counted in \S~VI.1 use dyadic orders for both the preliminary circle
+and the roots in \tref{fCC18}{(CC18)}, so they have the asserted
+square-root programs. The choices for the spherical quadrature and
+\tref{fCC8}{(CC8)} also use algebraic comparisons. The auxiliary
+searches need not be bounded by the lengths of the output programs.
+
+For the additive groups in \S\S~II--III, clear denominators in
+rational coordinates and reduce the generators by integer operations.
+At the first nonzero coordinate obtain the gcd by successive Euclidean
+operations on pairs of determinant one. Subtract multiples to clear
+this coordinate on the other generators, then recurse on the remaining
+coordinates and discard zeros. The nonzero rows have distinct pivots,
+so are rationally independent. The operations preserve the generated
+subgroup, giving a basis without passing to its saturation. This
+justifies the extension in \S~II.2. On the finite torus take the cyclic
+characters in each coordinate. Summing geometric progressions and
+multiplying the one-coordinate identities give orthogonality and
+resolution of the identity. Parseval and the simultaneous expansion
+in \tref{f14}{(14)} are therefore finite equalities, also for
+vector-valued data by summing components.
+
+All spherical means used above reduce to explicit moments, integrals
+in one variable or finite sums with errors tending to zero. For
+example $x=\sin u$ removes the singular density for $n=2$ and leaves
+a nonnegative integer power of cosine. Power series, derivatives on
+bounded intervals and the integrations by parts can be handled by
+polynomial approximation with the factorial tails of \S~I.2.
+Integration by parts for polynomials follows by differentiating a
+product and cancelling terms. The variation bound for the density
+may first be applied on closed interior intervals and then extended
+by the integrable endpoint tails. In \tref{fU5}{(U5)} the estimates
+give a Cauchy name for the mean of each table. A lower bound for
+$\mu_{n,k}$ is a statement about every coded table. One can also
+use the arithmetic rational cut of the infimum. No quantification
+over arbitrary colourings of Euclidean space is needed for this step.
+
+For the successive planar replacements in \S~II.2 a character in
+\tref{f7}{(7)} is given by a finite tuple of real phase lifts, rational
+for the finite torus characters. The tests for bounded approximation
+in \S~V are arithmetic in these codes. A norm bound and finitely many
+strict phase inequalities admit a rational witness whenever they
+admit a real one, by perturbing slightly inward and using continuity.
+More explicitly, round the two coordinates of each retained frequency
+in \tref{fP1}{(P1)} towards zero on the mesh
+\fx{}{}{6.122}{\frac{1}{\lceil128(1+B')/\eta\rceil}, \qquad B'\ge\max_{z\in\mathcal D}|z| .}
+Here $B'$ is a rational upper bound for the lengths of the actual
+input vectors to this planar average. The norm cannot increase.
+The additional complex error is at most
+$2\pi\sqrt2\,\eta/128<\eta/8$. The proof of \S~V gave error at
+most $\eta/4+2\pi\eta/64<\eta/2$ before rounding. Thus we may search
+lists with one slot per word, each empty or occupied by a rounded
+frequency with the original word mass, and test for strict error
+below $\eta$. Evaluation to rational precision gives a single fixed
+arithmetic definition of this test.
+
+The numbers of slots, possible choices and remaining rotation words
+are all finite before the induction starts. For strings of at most
+$n-1$ replacements the tests use only the original lifts and finite
+lists of rationals. Arithmetical comprehension places these tests in
+one table. Induction on the number of planes uses that table as a
+parameter, without iterating comprehension through an unbounded
+sequence of formula complexities. For \tref{fY6}{(Y6)} one
+replacement suffices.
+\end{proof}
+
+\begin{corollary*}
+The first-order implication from finite certificate verification
+data to a finite algebraic graph with the asserted bounds and no
+proper $k$-colouring is provable in Peano arithmetic.
+\end{corollary*}
+\begin{proof}
+For a generated graph, checking all $k^{|V|}$ assignments gives a
+finite verification of noncolourability. With computation traces for
+the input and output, the implication has a universal block of number
+inputs followed by existential number witnesses with a finite
+verification predicate. Apply the conservation argument of
+Appendix~B to the uniform proof above. The numerical bounds come
+from the constructions in \S~VI.1--2.
+\end{proof}
+
+\section*{VII. Labelled examples}
+
+\subsection*{1. Two marked tetrahedra in three dimensions}
+
+\begin{proposition*}
+In dimension three there is a six-label certificate with $u=3144$.
+Consequently the smaller graph of Theorem~\ref{thm:transfer} with
+$X=68728$ requires at least seven colours.
+\end{proposition*}
+\begin{proof}
+Take $k=6$. Use the four triples of signs with product $+1$, divided
+by $\sqrt8$, as $v_1,\ldots,v_4$. Two different triples differ in two
+positions and hence are at distance one. Add the mark
+$v_0=d(1,1,1)/\sqrt8$. Take two tests with
+\fx{}{}{7.7}{(d,b)=(0,1/10),\qquad (7/4,17/100).}
+Write $I_{ij}$ for the indicator of colour equality between the two
+sites. If $l$ vertices have the colour of the mark, then
+\fx{}{}{7.13}{1-\sum_{i=1}^4 I_{0i}+\sum_{1\le i<j\le4} I_{ij} \ge 1-l+\binom l2=\frac{(l-1)(l-2)}2\ge0 .}
+Multiply by $6b/5$ and substitute $I_{ij}=(1+5L_{ij})/6$, where
+$L_{ij}=L(c(v_i),c(v_j))$. This gives \tref{f1}{(1)} with
+$A=8b/5$, coefficient $-b$ on unordered mark--vertex pairs and
+$b$ on unordered vertex pairs. Choose $z=91/1000$ and $a=131/50$.
+The objective equals $-1/1000$. Thus $g=1/1000$ gives
+$u=3144$ and $X=68728$.
+
+In dimension three the constant density on $[-1,1]$ gives
+$\Omega_3(t)=\operatorname{sinc}(2\pi t)$ with
+$\operatorname{sinc} x=\sin(x)/x$, extended by one at zero.
+In units of $1/128$ the squared distances from the mark are $48$
+four times for the first test, then $27$ once and $251$ three times
+for the second. Subtracting the six vertex coefficients of each test
+from the unit coefficient leaves one. For $x=2\pi t$ the Fourier
+side therefore equals
+\fx{T3}{fT3}{7.22}{\frac{91+\sum_{q} w_q \operatorname{sinc}(x\sqrt{q/128})}{1000}, \qquad (q,w_q)=(128,1000),(48,400),(27,170),(251,510).}
+For $x\ge32$ the numerator is at least $91-2500/x>1$ by the
+lower bounds $1,0.60,0.45,1.40$ for the four radii.
+For $0\le x\le32$ take nodes $x=j/16$ with $0\le j\le512$.
+At each node replace the sinc by
+\fx{}{}{7.30}{\sum_{i=0}^{79}\frac{(-qj^2/(128\cdot16^2))^i}{(2i+1)!}.}
+The omitted terms alternate beginning with a positive term, with
+absolute ratio below one since
+$251\cdot512^2<160\cdot161\cdot128\cdot16^2$. The replacement is a
+lower bound.
+
+For clarity, the finite integer calculation at the nodes is as
+follows. Put $D=128\cdot16^2$ and $V=159!\,D^{79}$. For each $j,q$
+set $P_{80}(q,j)=0$ and compute in descending order
+\[
+ P_i(q,j)=\frac{V}{(2i+1)!\,D^i}-qj^2P_{i+1}(q,j)
+ \qquad(i=79,78,\ldots,0).
+\]
+All divisions are exact. Evaluate
+$M_j=91V+\sum_q w_qP_0(q,j)$ for $j=0,\ldots,512$. Successive comparison
+gives $\min_{0\le j\le512}M_j=M_{73}$ and
+$\lfloor10^{12}M_{73}/V\rfloor=1702184347977$.
+In particular $5M_{73}\ge8V$.
+The nodal lower bound in \tref{fT3}{(T3)} is therefore $8/5000$.
+
+By the second moment of the uniform law on $[-1,1]$, the second
+derivative of \tref{fT3}{(T3)} in $x$ has modulus at most
+$\sum_q w_q q/(3\cdot128\cdot1000)=279800/384000<1$.
+On a mesh interval subtract the affine interpolant and bound the
+difference in both signs by the quadratic with second derivative
+$-1$ and zero endpoint values. The interpolation error is at most
+$1/(8\cdot16^2)$. The resulting lower bound exceeds $1/1000$,
+proving \tref{f3}{(3)}.
+\end{proof}
+
+\subsection*{2. A conditional five-label certificate in the plane}
+
+For this example let $T_1=2$, $T_{j+1}=2^{T_j}$, and put
+\fx{}{}{7.51}{L=T_6/2^{32},\qquad s=2^{13-L},\qquad q=\lceil (L-13)/2\rceil,\qquad r=2^{-q}.}
+Let $D=[-4096,4096]^2$ have area $M=2^{26}$. Colour each of its
+$4^L$ half-open dyadic cells of side $s$ with one of five colours.
+Boundary conventions on null sets are immaterial. Let $f$ be the
+vector of indicators of the five classes, extended by zero outside
+$D$. The geometric hypothesis is
+\fx{B8}{fB8}{7.58}{\mathcal E(f)=\int_D\mathbb E_{\omega\in S^1} \langle f(x),f(x+\omega)\rangle\,dx >1720M\sqrt s\qquad\text{for every such assignment}.}
+The circle average has mass one. The simultaneous scales argument
+in~\cite[(SM15)--(SM16)]{Scales} concerns the stronger inequality
+$\mathcal E(f)>\epsilon$ with $\epsilon\ge2^{11}M\sqrt s$.
+Here we take \tref{fB8}{(B8)} as a premise.
+
+\begin{proposition*}
+Assume \tref{fB8}{(B8)}. There is a planar algebraic unit-distance
+graph of chromatic number exactly six with fewer than $T_{10}$
+vertices, coordinate degrees below $T_9$, and heights and isolating
+data below $T_{10}$.
+\end{proposition*}
+\begin{proof}
+Take the centres of the $4^L$ cells. Select the unordered pairs
+$e$ whose distance lies in $[1-2s,1+2s]$. Put
+\fx{B9}{fB9}{7.69}{w_e=\frac{s^3}{2048Mr}=2^{2+q-3L}\quad\text{on selected pairs}, \qquad W=\sum_e w_e .}
+Unselected pairs have weight zero. For $N=2^L$ the number of
+selected pairs is half the sum of $(N-|i|)(N-|j|)$ over $|i|,|j|<N$
+such that $(1-2s)^2\le s^2(i^2+j^2)\le(1+2s)^2$. Thus $W$ has
+a finite arithmetic formula.
+
+For $x$ in a cell $Q$, the directions with $x+\omega$ in another
+cell $R$ have normalised angular measure at most $s/4$. Indeed their
+pairwise chords have length at most $\sqrt2 s$. By convexity of
+arcsine on $[0,1/\sqrt2]$ we have
+$\beta=2\arcsin(s/\sqrt2)\le\pi s/2$. Unwrap the directions
+about any one of them in $[-\beta,\beta]$. Since $2\beta\le\pi$,
+each pairwise difference is the shorter angular separation and is
+at most $\beta$. Thus the set fits in an arc of length $\beta$.
+The distance between the two centres differs from one by at most
+$\sqrt2 s$. Each ordered pair therefore contributes at most $s^3/4$
+to $\mathcal E(f)$, and only selected pairs can contribute. Combining
+the two orders and using \tref{fB8}{(B8)} and $r\le\sqrt s$ gives
+\fx{B10}{fB10}{7.79}{\sum_e w_e1_{\rm same}\ge \frac{\mathcal E(f)}{1024Mr} >1720/1024=215/128 .}
+For each first cell the entire second cells lie in an annulus of
+radii $1\pm3s$ about its centre. Its area is $12\pi s<48s$, giving
+at most $48/s$ choices per first cell. Consequently
+\fx{}{}{7.87}{W\le\frac{12}{1024r},\qquad \sum_e w_e\sup_t|\Omega_2(|u_e-v_e|t)-\Omega_2(t)| \le 2\sqrt{2s}\,W\le3/64}
+by \tref{fB2}{(B2)}, where $u_e,v_e$ are the two centres.
+Here $s\le1/16$ and $\sqrt s/r\le\sqrt2$.
+
+Use one local test with
+\fx{B11}{fB11}{7.97}{A=W/5-1,\qquad S(u,v)=S(v,u)=2w_{\{u,v\}}/5,\qquad S(u,u)=0,\quad a=4W/5,\quad z=1/4 .}
+Substitute $I_{ij}=(1+4L_{ij})/5$. The local score is weighted
+agreement minus one and its margin exceeds $87/128$. The objective
+gap is $3/4$. The Fourier side is at least
+$1/4-(4/5)(3/64)=17/80$.
+
+By \tref{fB10}{(B10)} we have $W>0$. The normalised gap is
+$3/(4W)\ge64r$. Take $u=2^{q-6}$ in \tref{fCC1}{(CC1)}. Then
+$\log_2 Z\le1024 L<T_6$, so $Z<T_7$. By
+Theorem~\ref{thm:transfer} the smaller graph of
+\tref{fCC24}{(CC24)} requires at least six colours and satisfies
+the asserted size and coordinate bounds. Delete vertices as long
+as the obstruction survives. Deleting any vertex of the resulting
+graph permits five colours, and the deleted vertex can be given a
+sixth. Hence this graph has chromatic number exactly six.
+\end{proof}
+
+The near-unit distances in this example occur only in the local
+test. The resulting edges have length exactly one. The use of all
+five labels in \tref{fB10}{(B10)} allows a single constant term in
+\tref{fB11}{(B11)} and requires no density estimate for one colour
+class.
+
+\begin{thebibliography}{99}
+
+\bibitem{Davies}
+J.~Davies, \emph{Measurable obstructions for unmeasurable colourings},
+arXiv:2610.12301v1 [math.CO], 2026.
+
+\bibitem{KKV}
+M.~Koshelev, A.~Kupavskii and V.~Voronov,
+\emph{Ordinary and measurable colorings of Euclidean three-space},
+arXiv:2610.18907v1 [math.CO], 2026.
+
+\bibitem{MV}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{Multiplicative Number Theory III}, manuscript, Chapter~24,
+\S~24.1, pp.~40--53.
+
+\bibitem{Przybocki}
+B.~Przybocki,
+\emph{A finite construction of a six-chromatic unit-distance graph},
+manuscript, November 2026.
+
+\bibitem{Scales}
+\emph{Simultaneous scales for the planar obstruction},
+companion manuscript, 2026.
+
+\bibitem{Wooley}
+T.~D.~Wooley,
+\emph{Vinogradov's mean value theorem via efficient congruencing},
+Ann. of Math. (2) 175 (2012), no.~3, 1575--1627.
+
+\end{thebibliography}

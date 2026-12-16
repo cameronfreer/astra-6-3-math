@@ -1,0 +1,60 @@
+"""Exact scalar checks for the arc norm and affine coordinate inequalities."""
+from fractions import Fraction as F
+
+
+def check(ok, tag):
+    if not ok:
+        raise ValueError(tag)
+
+
+def projection(bound=128):
+    pi_up, pi_low = F(22, 7), F(3)
+    check(pi_up**2 < 10 and pi_up+4 < 8, "first derivative")
+    check((1-F(1, 96))/4 > F(1, 5) and F(1, 4)*F(4, 9) == F(1, 9), "end quarter")
+    check(27*pi_up**2 < 270 and (1-4/pi_low**2)/9 > pi_up**2/270, "defect")
+    check(F(2, 3)*270*400 == 72000 and F(72000, 16) == 4500, "low")
+    check(F(8*2, 3) < 3**2 and pi_low**2/270 == F(1, 30), "split")
+    check(3*30*64 == 5760 and max(4500, 5760) <= 2**13, "high")
+    check(2*2**13 <= bound**2, "tensor bound")
+    check(bound*F(1, 2**9) <= F(1, 4), "coarsening")
+    check(F(1, 4)*F(3, 2) < F(1, 2) < F(3, 4)**2, "sine pairing")
+    check(F(15, 16)*3*4 > pi_up**2, "norm lower")
+    return bound
+
+
+def alignment(mult=1, ratio=32):
+    n, tau, margin = 2**13, F(1, 2**32), F(1, 2**23)
+    H = F(1, 2**ratio)
+    check(F(2, 32)-F(16, n) > F(1, 20), "mean weight")
+    error = F(32, n)+2*mult*n*H*32+4*H/n
+    check(error < F(1, 160), "alias weight")
+    check((H+2*tau)/margin < F(1, 128), "unmatched")
+    check((n+4*margin)**2 < 4*n*n*(1-(n+4*margin)**2*tau*tau), "derivative")
+    if mult == 1:
+        check(8*n*margin == F(1, 128) < F(1, 32), "aligned phase")
+    else:
+        check(mult == 2 and 2 < mult*mult, "rho inverse")
+        check(6*mult*n*margin+n**4*tau*tau < F(1, 32), "affine phase")
+    wrong = F(1, 8)+F(1, 4)+F(3, 128)
+    check(wrong < F(2, 5) and F(15, 16)-F(4, 5) > F(1, 8), "sign")
+    check(2*(margin*tau)**2 < F(1, 64), "strip margin")
+    check(F(1, 8)+F(1, 16)+F(2, 128)+F(1, 32) < F(1, 3), "triangle")
+    return F(1, 160)-error
+
+
+def controls():
+    bad = [(lambda: projection(127), "tensor bound"), (lambda: alignment(2, 28), "alias weight")]
+    for fn, expected in bad:
+        try:
+            fn()
+        except ValueError as exc:
+            check(str(exc) == expected, "wrong diagnostic")
+        else:
+            raise ValueError("invalid data accepted")
+    return len(bad)
+
+
+if __name__ == "__main__":
+    print("norm constant", projection(), "mean margins", alignment(), alignment(2))
+    print("invalid variants rejected", controls())
+

@@ -1,0 +1,161 @@
+"""Small exact algebra checks accompanying hn-word-inverse.md."""
+
+from math import comb, factorial, prod
+from fractions import Fraction as Fr
+
+
+def scaled(v, a):
+    return [x * a for x in v]
+
+
+def add(v, w, sign=1):
+    return [(v[i] if i < len(v) else 0) +
+            sign * (w[i] if i < len(w) else 0)
+            for i in range(max(len(v), len(w)))]
+
+
+def mul(v, w):
+    out = [0] * (len(v) + len(w) - 1)
+    for i, a in enumerate(v):
+        for j, b in enumerate(w):
+            out[i+j] += a * b
+    return out
+
+
+def power(v, s):
+    out = [1]
+    for _ in range(s):
+        out = mul(out, v)
+    return out
+
+
+def reduce_in(v, f):
+    assert f[-1] == 1
+    out = list(v)
+    while len(out) >= len(f):
+        old = out[-1]
+        for j in range(1, len(f) + 1):
+            out[-j] -= old * f[-j]
+        assert out.pop() == 0
+    return out + [0] * (len(f) - 1 - len(out))
+
+
+def full_rank(rows):
+    rows = [[Fr(v) for v in r] for r in rows]
+    n = len(rows)
+    for i in range(n):
+        pivots = [k for k in range(i, n) if rows[k][i]]
+        if not pivots:
+            return False
+        j = pivots[0]
+        rows[i], rows[j] = rows[j], rows[i]
+        for k in range(i + 1, n):
+            ratio = rows[k][i] / rows[i][i]
+            rows[k] = [a - ratio * b for a, b in zip(rows[k], rows[i])]
+    return True
+
+
+def cheb_doubled(m):
+    # Twice the Chebyshev polynomial at half the argument.
+    out = [[2], [0, 1]]
+    for j in range(2, m + 1):
+        out.append(add([0] + out[-1], out[-2], -1))
+    return out
+
+
+def algebra_checks():
+    ranks = tags = 0
+    for M in (4, 8, 16, 32, 64):
+        d = M // 4
+        c = cheb_doubled(M)
+        f = c[d]
+        for m in (1, 2, 3, 4, 5, 8, 9):
+            v, w = [1], [0]
+            rows = []
+            for _ in range(2*d):
+                rows.append(reduce_in(v, f) + reduce_in(w, f))
+                # Multiplication of v + w Y by T + 8Y.
+                v, w = (reduce_in(add([0] + v, scaled(w, 8*m)), f),
+                        reduce_in(add([0] + w, scaled(v, 8)), f))
+            assert full_rank(rows)
+            ranks += 1
+
+        # Check every complex tagged power, doubled to keep integer entries.
+        x, y = c[1], c[d-1]
+        for j in range(M):
+            a, b = c[j], c[abs(d-j)]
+            next_real = reduce_in(add(mul(a, x), mul(b, y), -1), f)
+            next_imag = reduce_in(add(mul(a, y), mul(b, x)), f)
+            assert next_real == reduce_in(scaled(c[j+1], 2), f)
+            assert next_imag == reduce_in(scaled(c[abs(d-j-1)], 2), f)
+            assert reduce_in(add(mul(a, a), mul(b, b)), f) == reduce_in([4], f)
+            tags += 1
+    print(f"Full rank in {ranks} real algebras and {tags} exact tag identities")
+
+
+def component_checks():
+    identities = 0
+    for h in range(2, 13):
+        for t0 in (-3, 0, 2):
+            roots = [t0] + [t0 + (-1)**i * i for i in range(1, h)]
+            for s in range(1, 11):
+                V = [0]
+                a = [(-1)**i * (2*i + 5) for i in range(h)]
+                a[0] = -sum(a[1:])
+                for i, t in enumerate(roots[1:], 1):
+                    v = [t**k - t0**k for k in range(h)]
+                    V = add(V, scaled(power(v, s), a[i]))
+                U = mul(V, power([1, -t0], s))
+                for r in range(h-1):
+                    value = sum(a[i] * (t - t0)**s * t**r for i, t in enumerate(roots))
+                    assert U[s+r] == comb(s+r-1, r)*value
+                    identities += 1
+    print(f"Verified {identities} component recovery coefficients")
+
+
+def elimination_checks():
+    n = 0
+    for D in range(2, 25):
+        c = [(-1)**i * (3*i+1) for i in range(D)] + [2**D]
+        m = [2**D * comb(D, s) for s in range(D)]
+        common = (2**D * factorial(D))**(D+1)
+        for s in range(D):
+            a = D-s
+            ms = prod(m[:s+1])
+            assert common % ms == 0
+            for AL in (31, 512, 1111):
+                phase = [Fr(k**3 + 7, 19997) for k in range(D)]
+                row = sum(c[r] * comb(r, a) * AL**(D-r) * phase[r-a]
+                          for r in range(a, D+1))
+                residue = prod(m[:s]) * row
+                for i in range(s):
+                    scale = prod(m[:s]) // prod(m[:i+1])
+                    weight = c[a+i] * comb(a+i, a) * AL**(s-i)
+                    residue -= scale * weight * prod(m[:i+1]) * phase[i]
+                assert residue == ms * phase[s]
+                n += 1
+    print(f"Verified {n} triangular elimination steps and divisibilities")
+
+
+def parameter_checks():
+    for t in (16, 17, 24, 32, 1000):
+        B = 2**t
+        # Bounds on logs of F and the prefix length, without forming a factorial.
+        assert B**16 + (B+1)*(B+B*t) + 2*B*(t+1) + B**8*6*t < B**18
+        assert 10*B**4*(B**850+B**4+B**32) < B**960
+        assert B**440*t+17*t < B**445
+        assert B**125 + t < B**300
+        assert B**110 + B**301 + 1 < B**400
+        assert 1002*t < 4*B
+    assert 960*2**50 < 2**60
+    assert 3*2**60 + 4 < 2**64
+    assert 6 < 8
+    print("Logarithmic and program length estimates pass")
+
+
+if __name__ == "__main__":
+    assert __debug__
+    algebra_checks()
+    component_checks()
+    elimination_checks()
+    parameter_checks()

@@ -1,0 +1,263 @@
+## 1. Uniform finite sampling
+
+Let a probability on a finite set of integer vectors in dimension $d\ge1$ have $\ell^1$ lengths at most $B$. For rational $0<\beta<1$ there is a uniform empirical list, with repetitions, whose Fourier multiplier differs from the given one by at most $\beta$ on the entire frequency torus. The grid side and the list length can be taken to be
+
+$$
+ D_g=\lceil64(B+1)/\beta\rceil,\qquad
+ C_{\log}(d,B,\beta)
+   =\left\lceil 1024(1+d\lceil\log_2 D_g\rceil)/\beta^2\right\rceil .
+ \tag{BB3}
+$$
+
+Indeed for independent draws, each real or imaginary average differs from its expectation by more than $\beta/4$ with probability at most $2\exp(-C_{\log}\beta^2/128)$. For a real variable $Y\in[-1,1]$ use an independent copy $Y'$, Jensen and $\cosh(2t)\le e^{2t^2}$ to bound $\mathbb E e^{t(Y-\mathbb EY)}$ by $e^{2t^2}$. Apply Markov with $t=\pm\beta/16$. A union bound over both parts and $D_g^d$ tests gives probability below one by (BB3). The difference of the two multipliers has Lipschitz bound $16B$ for sup distance. The grid therefore suffices. For algebraic probabilities the first successful list can be found by exact comparisons at roots of unity.
+
+For $d\ge1$ we use the estimate
+
+$$
+ C_{\log}(d,B,\beta)
+ \le 2^{16}d\beta^{-2}\big(1+\log_2(B+2)+\log_2(1/\beta)\big).
+ \tag{BB4}
+$$
+
+## 2. A finite mean value estimate
+
+We use the elementary congruence iteration for Vinogradov's mean value, following the classical method of Linnik. Compare [Montgomery and Vaughan, §24.1, especially Lemma 24.4](https://personal.science.psu.edu/rcv4/571s25/Vol3.pdf#page=53) and [Wooley, introduction and §3](https://annals.math.princeton.edu/wp-content/uploads/annals-v175-n3-p12-p.pdf). Here are finite details with rough constants.
+
+Let $N\ge1$, $R\ge2^{16}$, $2\le r\le R$ be integers. Put $D_r=r(r+1)/2$. Write $V_s(N)$ for the number of ordered solutions on $[1,N]$ to the equalities of sums of powers for degrees $1,\ldots,r$ with $s$ entries per side. Put $V_0=1$. For $s=tr$, $0\le t\le4r^2$, we claim
+
+$$
+ V_s(N)\le 2^{(t+1)R^5} N^{2s-D_r+\alpha_t},\qquad
+ \alpha_t=D_r(1-1/r)^t .
+\tag{A4}
+$$
+
+### One congruence step
+
+The claim holds at $t=0$. For $N<2^{R^2}$ use the trivial bound $N^{2s}$ since $R^2D_r\le R^4$. Otherwise take $R^3$ distinct primes between $Y=\lceil N^{1/r}\rceil$ and $4Y$, larger than $Y$. In particular each exceeds $r$ and is at most $N$.
+
+For an elementary count, the product of primes through $m$ is at most $4^m$ by induction. For $m=2l+1$ the primes above $l+1$ divide $\binom{2l+1}{l}\le 2^{2l}$, and even $m>2$ adds no prime. In $\binom{4Y}{2Y}\ge 2^{4Y}/(4Y+1)$ every prime $p$ contributes at most $4Y$ by the floor formula for factorial valuations. Those through $2\sqrt Y$ contribute at most $(4Y)^{2\sqrt Y}$ and the remaining ones through $Y$ at most $4^Y$, as their exponents are at most one. Since $Y\ge2^R$, $(2\sqrt Y+R^3+2)\log_2(4Y)<2Y$. This proves the count.
+
+For $\xi$ on the product of $r$ copies of a finite frequency grid of denominator $1+4sN^r$, put $f(\xi)=\sum_{x=1}^N e(\sum_{j=1}^r \xi_j x^j)$. Use uniform grid average. All Fourier orthogonality calculations count ordinary integer equalities because each tested difference is strictly smaller than the denominator in absolute value. In particular $\mathbb E|f|^{2s}=V_s(N)$.
+
+At most $\binom r2 N\mathbb E|f|^{2s-2}$ solutions have two equal entries among the first $r$ on the left. Indeed for one forced equality use the sum with doubled phase in place of two factors of $f$, and bound its modulus by $N$. If such solutions account for at least half the total, Hölder gives $V_s(N)\le(r^2N)^s$, sufficient since $D_r-\alpha_t\le tD_r/r\le s$.
+
+For every remaining solution the Vandermonde product of the first $r$ left entries is nonzero with absolute value at most $N^{r(r-1)/2}$. The product of our primes exceeds this. There is a prime $p$ in the list at which these entries are distinct modulo $p$. For that condition write $F_p$ for the corresponding restricted sum in the expansion of $f^r$. Counting the union over primes and applying Cauchy–Schwarz to $\mathbb E F_p f^{s-r}\overline{f}^s$ gives, for some such prime,
+
+$$
+ V_s(N)\le4R^6\mathbb E |F_p|^2|f|^{2(s-r)}
+ \le4R^6p^{2(s-r)}\max_c\mathbb E |F_p|^2|f_c|^{2(s-r)} ,
+$$
+
+where $f_c$ sums only over residue $c\bmod p$. The last estimate is the power mean inequality, also valid when the exponent is zero.
+
+Fix the first $r$ entries $x_i$ on the left. An admissible first block of $r$ entries $y_i$ on the right must obey
+
+$$
+ \sum_i(y_i-c)^j\equiv\sum_i(x_i-c)^j\pmod {p^j}\qquad(1\le j\le r),
+$$
+
+by translation of the whole system. There are $p^{r(r-1)/2}$ possible lifts of the right sides of these congruences to specified residues modulo $p^r$. Each has at most $r!$ solutions for the block. Modulo $p$, Newton's identities determine its multiset since $p>r$. Indeed for $a_i=y_i-c$ and $G(Z)=\prod_i(1-a_iZ)$ multiply the formal identity $-ZG'/G=\sum_{l\ge1}(\sum_i a_i^l)Z^l$ by $G$ and compare coefficients successively through $r$. Each division is by an integer from $1$ to $r$. This recovers the monic polynomial $X^rG(1/X)$, including the multiplicity at zero. The $x_i$ are distinct modulo $p$, so all $r!$ possible orderings have distinct entries. For a lift from modulus $p^v$ to $p^{v+1}$ the equations for the next digits have matrix $(j(y_i-c)^{j-1})_{j,i}$, invertible since a polynomial of degree below $r$ vanishing at the $r$ distinct points is zero and $1,\ldots,r$ are units. Finally $p^r\ge N$ gives at most one possible integer per residue per site.
+
+With both first blocks fixed, translate and divide the remaining variables by $p$. Their power sums on the two sides have specified differences. The number of solutions is bounded by $V_{s-r}(\lceil N/p\rceil)$ by Cauchy–Schwarz on the counts for each possible vector of power sums, allowing a common translation of the shorter interval. Consequently
+
+$$
+ V_s(N)\le4R^6 p^{2(s-r)}N^r r!p^{r(r-1)/2} V_{s-r}(\lceil N/p\rceil).
+\tag{A5}
+$$
+
+The exponent $2(s-r)-D_r+\alpha_{t-1}$ is at least $s-r\ge0$ by the same binomial inequality used for repeated entries. The substitution therefore gives an upper bound also when $s=r$, where the remaining tuples are empty. Use (A4) at $t-1$ with $\lceil N/p\rceil\le2N/p$. The remaining exponent of $p$ is $r^2-\alpha_{t-1}\ge0$. Use $p\le8N^{1/r}$. The new exponent of $N$ is $2s-D_r+(1-1/r)\alpha_{t-1}$. The extra factor $4R^6 r!2^{2s}8^{r^2}$ is below $2^{R^5}$. This proves (A4).
+
+## 3. Inverse estimate with a universal denominator
+
+Write $e(x)=\exp(2\pi\mathrm i x)$ and $\|x\|=\operatorname{dist}(x,\mathbb Z)$. For an integer $B\ge 2^{16}$ put
+
+$$
+ L_0=2^{B^{20}},\qquad C=2^{2B^{10}},\qquad
+ W=((B^4)!)^{2B^{10}}.
+ \tag{SL1}
+$$
+
+In particular $\log_2 W\le 8 B^{14}\log_2 B<B^{16}$. We claim that for $1\le d\le B$ and $P(k)=\sum_{j=0}^d\alpha_j k^j$,
+
+$$
+ \left|L_0^{-1}\sum_{k=0}^{L_0-1}e(P(k))\right|\ge 2/B
+ \quad\Longrightarrow\quad
+ \|W\alpha_j\|\le WC/L_0^j\qquad(1\le j\le d).
+ \tag{SL2}
+$$
+
+We first prove this with a denominator $q\le C$ that may depend on $P$. Then we show that it can be taken to divide $W$.
+
+### 3.1. The simultaneous shift argument
+
+For $d=1$ take $q=1$ by the geometric sum bound. For $d\ge2$, pad coefficient vectors by zeros through degree $B$, omit constants, and put $s=4B^3$, $D_B=B(B+1)/2$. In (A4) use $R=r=B$, $t=4B^2$. This gives
+
+$$
+ V_s(L_0)\le 2^{6B^7} L_0^{2s-D_B}.
+ \tag{CC5}
+$$
+
+Indeed $D_B(1-1/B)^{4B^2}\log_2 L_0\le B^{22}\exp(-4B)<1$ and $(4B^2+1)B^5+1\le6B^7$. Translating to $[0,L_0)$ preserves these equations by the binomial theorem.
+
+On the $B$-torus let $f(\zeta)$ be the mean on $[0,L_0)$ of $e(\sum_{j=1}^B\zeta_j k^j)$. On the uniform product grid of denominator $2^{14}B^4 L_0^{B+1}$ the average of $|f|^{2s}$ is $L_0^{-2s} V_s(L_0)$, since all differences of the power sums have modulus below this denominator.
+
+For each integer $0\le h\le L_0/(4B)$ the vector for $P(k+h)$ gives $|f|\ge1/(2B)$, by the endpoint loss $2h/L_0$. Throughout a box of radii $1/(100B^2L_0^j)$ about this vector, $|f|\ge1/(4B)$ since the change is at most $2\pi/(100B)$. Its grid mass is at least the product of the radii. A maximal disjoint family of these boxes has size at most
+
+$$
+ 2^{6B^7}(4B)^{2s}(100B^2)^B\le K,\qquad K=2^{B^8}.
+$$
+
+Assign each original box to a family member it meets. At least $\sigma L_0$ shifts are assigned to one member, with $\sigma=1/(8BK)$. Write $\mathcal H$ for this set of shifts. The distance between any two of their coefficients of order $j$ is at most $4/(100B^2L_0^j)$ modulo one. For a fixed $h_0\in\mathcal H$ we have
+
+$$
+ \left\|\sum_{m>j}\binom mj\alpha_m(h^{m-j}-h_0^{m-j})\right\|
+ \le L_0^{-j}\qquad(h\in\mathcal H,\ 1\le j<d).
+ \tag{SL3}
+$$
+
+The spacing estimate below allows a progression to wrap. It holds on any subset of $[0,L_0)\cap\mathbb Z$ of size at least $\sigma L_0$ whenever $0<\sigma\le1$, $L_0\ge16/\sigma^2$. If $\|\beta h-\lambda\|\le r$ there with $0<r\le\sigma/16$, some positive $p\le 2/\sigma$ satisfies
+
+$$
+ \|p\beta\|\le16r/(\sigma^2 L_0).
+ \tag{SL4}
+$$
+
+Two successive selected points have positive gap $p\le2/\sigma$ by averaging their gaps. Thus $\theta=\|p\beta\|\le2r$, and the case $\theta=0$ is immediate. Assume $\theta>0$. One residue class modulo $p$ has at least $\sigma L_0/p$ points. Lift the entire progression there with signed step of modulus $\theta$. It meets at most $L_0\theta/p+2$ translates of the target interval, each in at most $1+2r/\theta$ points. Consequently
+
+$$
+ \sigma L_0/p\le 4r L_0/p+2+4r/\theta .
+$$
+
+Use $L_0\ge16/\sigma^2$ and $r\le\sigma/16$ to conclude.
+
+Start at $j=d-1$ with $q=U=1$. At step $j$ suppose $q\le U$ and $\|q\alpha_m\|\le U/L_0^m$ for all $m\ge j+2$. Multiply (SL3) by $q$. Removing the known higher coefficients gives
+
+$$
+ \|(j+1)q\alpha_{j+1}(h-h_0)\|\le 2^{2B}U/L_0^j .
+$$
+
+Indeed each binomial coefficient is at most $2^B$ and $|h^{m-j}-h_0^{m-j}|\le L_0^{m-j}$. Apply (SL4). Replace $q$ by $p(j+1)q$ and $U$ by $2^{3B}\sigma^{-2}U$. These updates preserve the old bounds and add the bound for $m=j+1$. At most $B$ updates give $U\le 2^{4B^9}$, since $\log_2(\sigma^{-1})=B^8+\log_2(8B)$. In particular the radius for each use of (SL4) is below $\sigma/16$.
+
+It remains to treat $\alpha_1$. Write $q\alpha_m=a_m+\varepsilon_m$ for $m\ge2$, with $a_m$ integral and $|\varepsilon_m|\le U/L_0^m$. In each residue modulo $q$ the terms from $a_m$ are constant as phases. The residual polynomial $\sum_{m\ge2}\varepsilon_m k^m/q$ varies in total by at most $BU/q$ on $0\le k<L_0$, by summing variations of monomials. Thus summation by parts along a residue progression bounds the modulus of the sum there by
+
+$$
+ \frac{1+2\pi BU/q}{2\|q\alpha_1\|}
+$$
+
+unless the denominator vanishes, in which case the desired bound is immediate. Summing over the $q$ residues gives $\|q\alpha_1\|\le B(q+2\pi BU)/L_0\le C/L_0$. We have proved the simultaneous conclusion with $q\le C$ and errors $C/L_0^j$.
+
+### 3.2. Removing large primes
+
+Reduce the fractions $a_j/q$ simultaneously, where $|q\alpha_j-a_j|\le C/L_0^j$ for $1\le j\le d$. Retain the notation after division by the common divisor. Thus $\gcd(q,a_1,\ldots,a_d)=1$ and the error bounds still hold. Put $G(X)=\sum_{j=1}^d a_j X^j$. Then
+
+$$
+ \left|q^{-1}\sum_{k=0}^{q-1} e(G(k)/q)\right|\ge 1/B.
+ \tag{SL5}
+$$
+
+Indeed divide $[0,L_0)$ into complete consecutive blocks of length $q$ and one remainder. On each full block $e(P(k)-G(k)/q)$ varies by at most $2\pi B^2 C/L_0$ by the derivative bound. The remainder costs $q/L_0$, and these errors total less than $1/B$.
+
+The complete average factors by the Chinese remainder theorem into averages modulo the exact prime powers $p^a\parallel q$, each with a polynomial $G_p$ equal to $G$ times a unit modulo $p^a$. Indeed sum independently over residues modulo the coprime factors, reconstructing an integer by the idempotents $(q/p^a)((q/p^a)^{-1}\bmod p^a)$ before division by $q$. Every local modulus is at least $1/B$ by (SL5). Suppose $p>B^4$. The reduction of $G_p$ modulo $p$ is nonconstant, of degree $1\le d'\le d<p$.
+
+* For $a=1$ the additive Weil bound gives modulus at most $(d'-1)/\sqrt p<1/B$. We include a finite proof in §4.
+* For $a\ge2$ group the terms with indices $x+p^{a-1}y$, $0\le y<p$. Their sum vanishes unless $G_p'(x)=0\bmod p$ by the binomial theorem. The fraction left is at most $(d'-1)/p<1/B$.
+
+Both conclusions are impossible. Hence every prime divisor of $q$ is at most $B^4$, and its exponent is at most $\log_2 C=2B^{10}$. Thus $q\mid W$. This proves (SL2).
+
+## 4. Finite proof of the prime estimate
+
+We give the additive polynomial case of the Stepanov method. Compare [Cochrane and Pinner, (1.3) and the outline on pp. 1–2](https://www.math.ksu.edu/~cochrane/research/stepmix.pdf). We use just finite field extensions, a weighted degree and identities of coefficients.
+
+We spell out the field conventions. For $Q=p^\nu$ adjoin the roots of $X^Q-X$ by repeated irreducible factorisation and quotient rings over finite fields. The roots are distinct by the derivative and closed under addition, multiplication and inversion of nonzero elements by the Frobenius identity. Thus they form the field of size $Q$, constructed by finite operations. The Frobenius orbit of a root of a monic irreducible over $\mathbb F_p$ has length its degree. Indeed the product of the linear factors in the orbit is fixed by Frobenius, and hence defined over the base field since $x^p=x$ has just $p$ solutions. Minimality then gives the equality of degrees. Consequently a degree $e$ irreducible has roots over this field exactly when $e\mid\nu$. The trace to the base field is the sum over $\nu$ successive Frobenius powers starting at power zero.
+
+Let $f\in\mathbb F_p[X]$ have degree $1\le d<p$. We prove
+
+$$
+ \left|\sum_{x\in\mathbb F_p}e(f(x)/p)\right|\le(d-1)\sqrt p .
+ \tag{SL6}
+$$
+
+### 4.1. A point count over extensions
+
+Set $Q=p^\nu$, $D=pd$. We show for $Q\ge(100D)^2$ and any $c\in\mathbb F_Q$ that the number of affine $\mathbb F_Q$-points of
+
+$$
+ Y^p-Y=f(X)+c
+$$
+
+is at most $Q+40D\sqrt Q$. In the quotient ring reduce $Y$ to degree below $p$ using the monic equation. Use weights $p,d$ for $X,Y$. The reduced monomials $X^aY^b$, $a\ge0$, $0\le b<p$, have distinct weights $pa+db$ since $\gcd(p,d)=1$. Reduction preserves the highest weight of a monomial with nonzero leading coefficient, replacing $Y^p$ at the top by the leading monomial of $f$. Thus weights of nonzero elements add under multiplication, and the ring has no zero divisors. The dimension through integer weight $T\ge D$ lies between $T-D$ and $T+1$, because every integer weight at least $D$ occurs.
+
+Put $A_1=\lfloor Q/2\rfloor$, $M_1=\lfloor\sqrt Q\rfloor$, $B_1=M_1+16D$. Use as auxiliary function a linear combination of the products $r s^Q$ of reduced monomials of weights at most $A_1,B_1$ respectively. These products have distinct top weights since $A_1<Q$. Thus a nontrivial combination is nonzero.
+
+Introduce a formal displacement $Z$ in $X$, and shift $Y$ by
+
+$$
+ \Delta=-\sum_{j\ge0}\big(f(X+Z)-f(X)\big)^{p^j}.
+$$
+
+Use only terms of degree below $M_1$ in $Z$. Then $\Delta^p-\Delta=f(X+Z)-f(X)$ to this precision. For the coefficient $D_l r$ of $Z^l$ in a shifted monomial $r$, the weight is at most $A_1+D l$. Indeed in each contribution from $\Delta$ to $Z^i$ the $X$-degree is at most $di$ since $p^j\le i$. At any rational point the shifted $s^Q$ equals the unshifted value $s$ to this precision.
+
+For $0\le l<M_1$ impose the linear equations that the same combination of $(D_l r)s$ vanish in the quotient ring. The number of equations is at most $M_1(A_1+B_1+D M_1+1)$, strictly less than the number of coefficients, at least $(A_1-D)(B_1-D)$. For the strict inequality subtract the former from the latter to obtain
+
+$$
+ 15DA_1-15D^2-(D+1)M_1^2-(17D+1)M_1>0
+$$
+
+by $\sqrt Q\ge100D$. Hence there is a nonzero auxiliary function $\Phi$ of weight at most $A_1+QB_1$ vanishing to order at least $M_1$ at every rational point in the indicated coordinate.
+
+Take $\prod_{a\in\mathbb F_p}\Phi(X,Y+a)$. It is a nonzero polynomial in $X$ alone, since its reduced form is translation invariant under $Y\mapsto Y+1$ and has degree below $p$ in $Y$. Any positive such degree would give a nonzero first difference. Its ordinary $X$-degree is at most $A_1+QB_1$ by the weight bound on the product. At any rational $x$ with a rational point above it, the $p$ translated values of $Y$ give all rational points over $x$. Substitution of the common formal displacement therefore gives a zero of order at least $p M_1$ in the product at $x$. To see the summed order, extend the displacement calculation to precision $p M_1$, using the same formula for $\Delta$. Each individual factor still vanishes to order at least $M_1$. Consequently the rational point count is at most $(A_1+QB_1)/M_1\le Q+40D\sqrt Q$.
+
+### 4.2. The power sums
+
+The trace $\operatorname{Tr}:\mathbb F_Q\to\mathbb F_p$ is onto, since its defining polynomial has degree $Q/p<Q$ and is nonzero. The map $y\mapsto y^p-y$ has kernel of size $p$ and image the trace-zero subspace. Thus the number of $x$ with $\operatorname{Tr} f(x)=t$, for each fixed $t$, is at most $Q/p+40D\sqrt Q/p$ by taking $\operatorname{Tr} c=-t$ above. These counts sum to $Q$, so their total absolute deviation from $Q/p$ is at most $80D\sqrt Q$. Consequently
+
+$$
+ S_\nu=\sum_{x\in\mathbb F_{p^\nu}}
+     e(\operatorname{Tr} f(x)/p)
+ \quad\text{satisfies}\quad
+ |S_\nu|\le80D p^{\nu/2}
+ \qquad (p^\nu\ge(100D)^2).
+ \tag{SL7}
+$$
+
+For monic $g\in\mathbb F_p[X]$ let $\chi(g)=e((\sum_{g(x)=0}f(x))/p)$, summing over all roots in a splitting field with multiplicities. The sum belongs to the base field by Frobenius invariance. This is a multiplicative function. Form the series $L_f(Z)=\sum_g\chi(g)Z^{\deg g}$. Every coefficient at degree $k\ge d$ vanishes. Indeed write $g=X^k+b_1 X^{k-1}+\cdots+b_k$. The power-sum identity used in §2 makes the sum inside the phase affine in $b_d$ with coefficient $-d$ times the leading coefficient of $f$, nonzero in $\mathbb F_p$. Sum over $b_d$. Thus $L_f$ is a polynomial of degree at most $d-1$ and constant term one.
+
+Factor $L_f=\prod_{i=1}^l(1-\omega_i Z)$ over the algebraic complex numbers. Unique factorisation of monic polynomials, by induction and the Euclidean identity for coprime factors, gives the product of $(1-\chi(g)Z^{\deg g})^{-1}$ over monic irreducibles. Compare coefficients of $Z^\nu$ in $ZL_f'/L_f$. The irreducible factors of degree $e\mid\nu$ contribute $e\chi(g)^{\nu/e}$, exactly the terms from their $e$ roots in $\mathbb F_{p^\nu}$ by the trace formula. Hence
+
+$$
+ S_\nu=-\sum_{i=1}^l\omega_i^\nu .
+$$
+
+Only the coefficients through degree $\nu$ are used. If some $|\omega_i|>\sqrt p$, choose $\nu_0$ with $p^{\nu_0}\ge(100D)^2$ and $(|\omega_i|/\sqrt p)^{\nu_0}>160D$. Among the $8^l+1$ tuples of arguments of $\omega_j^{m\nu_0}$ for $0\le m\le8^l$ two lie in the same product of eighth-turn arcs. With $\nu$ the positive difference of the indices times $\nu_0$, every $\omega_j^\nu$ has real part at least half its modulus. This contradicts (SL7). Thus all $|\omega_i|\le\sqrt p$, giving (SL6) at $\nu=1$.
+
+All these operations are finite. Complex algebraic roots can be isolated as described in Appendix A. Fields and splitting fields can be constructed by polynomial arithmetic, and the argument with arcs uses algebraic comparisons against eighth roots of unity. The only variable precision of a formal series was a finite truncation chosen before the calculation.
+
+
+## 5. Keeping the same denominator at every length
+
+For the planar application the input field can be specified after the frequency cap. We need (SL2) also at lengths chosen after seeing that field. We give the quantifiers explicitly. For the same integer $B$, use $W,L_0,C$ from (SL1) and put $C_0=2^{B^{17}}$. For every integer $N\ge8BL_0$, every degree $1\le d\le B$ and every choice of real coefficients,
+
+$$
+ \left|N^{-1}\sum_{k=0}^{N-1}e(P(k))\right|\ge 4/B
+ \quad\Longrightarrow\quad
+ \|W\alpha_j\|\le C_0/N^j\qquad(1\le j\le d).
+ \tag{SL8}
+$$
+
+For each integer $1\le t\le T=\lfloor N/(8BL_0)\rfloor$ partition $[0,N)\cap\mathbb Z$ by residues modulo $t$, then into runs of $L_0$ terms per residue and one remainder. All remainders together cost at most $tL_0/N\le1/(8B)$. A full run starting at some $a_t$ therefore has mean of modulus at least $2/B$. Applying (SL2) to $P(a_t+t k)$ gives
+
+$$
+ \left\|W t^j\left(\alpha_j+
+        \sum_{l>j}\binom lj a_t^{l-j}\alpha_l\right)\right\|
+ \le WC/L_0^j .
+ \tag{SL9}
+$$
+
+Set $D_{d+1}=0$. In descending order put $E_j=WC+2^{2B}D_{j+1}$ and $D_j=(16B)^j E_j$. Every $D_j\le C_0$. Indeed $WC\le 2^{2B^{16}}$ and at most $B$ steps each cost a factor at most $2^{4B^2}$ on the current maximum including $WC$. Suppose the coefficients above index $j$ satisfy $\|W\alpha_l\|\le D_l/N^l$. Since $a_t<N$, $t\le N/L_0$ and the binomial and translation factors are integers, (SL9) implies
+
+$$
+ \|t^j W\alpha_j\|\le E_j/L_0^j<2^{-B-2}
+ \qquad(1\le t\le T).
+$$
+
+For the centred representative $\theta$ of $W\alpha_j$, the **ordinary** absolute value $|t^j\theta|$ obeys the same bound. This holds at one. On increasing $t$ by one the growth factor is at most $2^j$, so the value stays within $1/2$ of zero and the modular bound again gives the ordinary bound. Taking $t=T\ge N/(16BL_0)$ proves $\|W\alpha_j\|\le D_j/N^j$. This completes the descent and proves (SL8). In particular neither the possible rational denominator nor the error constant has to grow with $N$.

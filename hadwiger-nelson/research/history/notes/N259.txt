@@ -1,0 +1,26 @@
+# Square-class diagnostics
+
+The standalone program `ams-rank.py` (SHA-256 `70E35B13D681AE436F41A2BD1DDBD01D3F05175EAD391E89C58BDA07AB8204A9`) is ready for the driver as `scripts/hn_rank.py` with a non-suite ID such as `RK-EXAMPLES`. The article body checked has SHA-256 `0101141F32AB8DA522794DEDCD5C8E40F1CA725AC4A17CA0EFF6E7E2C13EAE92`. A single invocation takes no arguments or files.
+
+```
+python -E -B -X utf8 scripts/hn_rank.py
+```
+
+From the repository root I ran the same options on the staged file by absolute path, then `-I -B -O` and finally no options, using CPython 3.12.16. Each of the three runs exited 0. Only standard library features available in Python 3.11 are used. The output after driver normalization has SHA-256 `A9E5B9AD2EBEF95AD6BCD636764F6E10E761AF02EA9AEC5196BAEEA1DD9110E9`.
+
+```
+tensor supports 511, local lifts 85, shift permutations 2720
+CRT conics 26, negative controls 2, tower comparisons 2
+```
+
+Per run the program enumerates every nonempty subset of a three-by-three product for §2 and uses distinct labels with duplicate vectors as a failing control. For §7 it tests 15, 20, 24 and 26 small unit residues at 2, 3, 5 and 7 with $f=1679$, $E=24$, $K=199$, $F_0=226$. All 16 degree pairs with indices from 1 to 4 use two local exponents, giving $85\cdot16\cdot2$ tests. Each verifies the increment and top digit permutation. One binary digit fails the permutation test. The 26 combined lifts cover all 85 residues by cycling, with $m_0=1+fC$, $m=m_0^3$, target $s_0=1/(64f)$, $A=3072f$. They check the cosine interval, square class, local units and the retained factor $m^2$ in the reduced numerator of $P_{1,1}$. The final two comparisons check the substitution and tower comparison in §8. These small exact examples neither establish admissibility nor resolve the rank hypothesis.
+
+UTC 2026-12-12. Additional work 99 s through record preparation. Math 11 s, review 27 s, assembly 61 s, publication 0 s. These intervals exclude the compact-target cross-check.
+
+| UTC | Task | Seconds | Activity |
+| --- | --- | ---: | --- |
+| 23:49:05–23:49:15 | Review | 10 | Compare the square-class manuscript, the earlier checks and the driver. |
+| 23:49:15–23:49:26 | Math | 11 | Derive the joint conic check and the stronger negative control. |
+| 23:49:26–23:50:00 | Assembly | 34 | Implement the no-input Python script. |
+| 23:50:00–23:50:17 | Review | 17 | Run all three variants and verify output hashes. |
+| 23:50:56–23:51:23 | Assembly | 27 | Assemble invocation record. |

@@ -1,0 +1,241 @@
+# Short samples for the polynomial line test
+
+**Research draft.** The empirical list in the [two-chord argument](hadwiger-nelson-chebyshev.md) can be made polynomial in the reciprocal accuracy, degree and reference count. The integer parameters in the line test can be large, but their bit lengths are polynomial. We will use two separate empirical lists. One controls the univariate polynomial in $k$ uniformly in all coefficients. The other controls just linear phases in $n$. A common denominator is important for the second list.
+
+## 1. Inverse estimate with a universal denominator
+
+Write $e(x)=\exp(2\pi\mathrm i x)$ and $\|x\|=\operatorname{dist}(x,\mathbb Z)$. For an integer $B\ge 2^{16}$ put
+
+$$
+ L=2^{B^{20}},\qquad C=2^{2B^{10}},\qquad
+ W=((B^4)!)^{2B^{10}}.
+ \tag{SL1}
+$$
+
+In particular $\log_2 W\le 8 B^{14}\log_2 B<B^{16}$. We claim that for $1\le d\le B$ and $P(k)=\sum_{j=0}^d\alpha_j k^j$,
+
+$$
+ \left|L^{-1}\sum_{k=0}^{L-1}e(P(k))\right|\ge 2/B
+ \quad\Longrightarrow\quad
+ \|W\alpha_j\|\le WC/L^j\qquad(1\le j\le d).
+ \tag{SL2}
+$$
+
+We first prove this with a denominator $q\le C$ that may depend on $P$. Then we show that it can be taken to divide $W$.
+
+### 1.1. The simultaneous shift argument
+
+For $d=1$ take $q=1$ by the geometric sum bound. For $d\ge2$ use exactly the packing argument through (CC5) with $N=L$. The estimate remains valid because its last exponent error uses only $B^{22}\exp(-B)<1$. More explicitly, use the moment with $s=(d-1)B^2$ and disjoint lower coefficient boxes of radii $1/(100B^2L^j)$ about the shifts of $P$. The proof there bounds their number by $K=2^{B^8}$. Thus for $\sigma=1/(8BK)$ there is a set $\mathcal H$ of at least $\sigma L$ shifts $0\le h\le L/(4B)$ with all lower coefficients clustered simultaneously. For a fixed $h_0\in\mathcal H$ we have
+
+$$
+ \left\|\sum_{m>j}\binom mj\alpha_m(h^{m-j}-h_0^{m-j})\right\|
+ \le L^{-j}\qquad(h\in\mathcal H,\ 1\le j<d).
+ \tag{SL3}
+$$
+
+The following linear estimate handles even the last step, where the progression might wrap. If $\|\beta h-\lambda\|\le r$ on $\mathcal H$ with $0<r\le\sigma/16$, some positive $p\le 2/\sigma$ satisfies
+
+$$
+ \|p\beta\|\le16r/(\sigma^2 L).
+ \tag{SL4}
+$$
+
+Take $p$ to be a short positive gap, so $\theta=\|p\beta\|\le2r$, and suppose $\theta>0$. One residue class modulo $p$ has at least $\sigma L/p$ points. Lift the entire progression there with signed step of modulus $\theta$. It meets at most $L\theta/p+2$ translates of the target interval, each in at most $1+2r/\theta$ points. Consequently
+
+$$
+ \sigma L/p\le 4r L/p+2+4r/\theta .
+$$
+
+Use $L\ge16/\sigma^2$ and $r\le\sigma/16$ to conclude.
+
+Start at $j=d-1$ with $q=U=1$. At step $j$ suppose $q\le U$ and $\|q\alpha_m\|\le U/L^m$ for all $m\ge j+2$. Multiply (SL3) by $q$. Removing the known higher coefficients gives
+
+$$
+ \|(j+1)q\alpha_{j+1}(h-h_0)\|\le 2^{2B}U/L^j .
+$$
+
+Indeed each binomial coefficient is at most $2^B$ and $|h^{m-j}-h_0^{m-j}|\le L^{m-j}$. Apply (SL4). Replace $q$ by $p(j+1)q$ and $U$ by $2^{3B}\sigma^{-2}U$. These updates preserve the old bounds and add the bound for $m=j+1$. At most $B$ updates give $U\le 2^{4B^9}$, since $\log_2(\sigma^{-1})=B^8+\log_2(8B)$. In particular the radius for each use of (SL4) is below $\sigma/16$.
+
+It remains to treat $\alpha_1$. Write $q\alpha_m=a_m+\varepsilon_m$ for $m\ge2$, with $a_m$ integral and $|\varepsilon_m|\le U/L^m$. In each residue modulo $q$ the terms from $a_m$ are constant as phases. The residual polynomial $\sum_{m\ge2}\varepsilon_m k^m/q$ varies in total by at most $BU/q$ on $0\le k<L$, by summing variations of monomials. Thus summation by parts along a residue progression bounds the modulus of the sum there by
+
+$$
+ \frac{1+2\pi BU/q}{2\|q\alpha_1\|}
+$$
+
+unless the denominator vanishes, in which case the desired bound is immediate. Summing over the $q$ residues gives $\|q\alpha_1\|\le B(q+2\pi BU)/L\le C/L$. We have proved the simultaneous conclusion with $q\le C$ and errors $C/L^j$.
+
+### 1.2. Removing large primes
+
+Reduce the fractions $a_j/q$ simultaneously, where $|q\alpha_j-a_j|\le C/L^j$ for $1\le j\le d$. Retain the notation after division by the common divisor. Thus $\gcd(q,a_1,\ldots,a_d)=1$ and the error bounds still hold. Put $G(X)=\sum_{j=1}^d a_j X^j$. Then
+
+$$
+ \left|q^{-1}\sum_{k=0}^{q-1} e(G(k)/q)\right|\ge 1/B.
+ \tag{SL5}
+$$
+
+Indeed divide $[0,L)$ into complete consecutive blocks of length $q$ and one remainder. On each full block $e(P(k)-G(k)/q)$ varies by at most $2\pi B^2 C/L$ by the derivative bound. The remainder costs $q/L$, and these errors total less than $1/B$.
+
+The complete average factors by the Chinese remainder theorem into averages modulo the exact prime powers $p^a\parallel q$, each with a polynomial $G_p$ equal to $G$ times a unit modulo $p^a$. Every local modulus is at least $1/B$ by (SL5). Suppose $p>B^4$. The reduction of $G_p$ modulo $p$ is nonconstant, of degree $1\le d'\le d<p$.
+
+* For $a=1$ the additive Weil bound gives modulus at most $(d'-1)/\sqrt p<1/B$. We include a finite proof in §2.
+* For $a\ge2$ group the terms with indices $x+p^{a-1}y$, $0\le y<p$. Their sum vanishes unless $G_p'(x)=0\bmod p$ by the binomial theorem. The fraction left is at most $(d'-1)/p<1/B$.
+
+Both conclusions are impossible. Hence every prime divisor of $q$ is at most $B^4$, and its exponent is at most $\log_2 C=2B^{10}$. Thus $q\mid W$. This proves (SL2).
+
+## 2. Finite proof of the prime estimate
+
+We give the additive polynomial case of the Stepanov method. Compare [Cochrane and Pinner, (1.3) and the outline on pp. 1–2](https://www.math.ksu.edu/~cochrane/research/stepmix.pdf). We use just finite field extensions, a weighted degree and identities of coefficients.
+
+Let $f\in\mathbb F_p[X]$ have degree $1\le d<p$. We prove
+
+$$
+ \left|\sum_{x\in\mathbb F_p}e(f(x)/p)\right|\le(d-1)\sqrt p .
+ \tag{SL6}
+$$
+
+### 2.1. A point count over extensions
+
+Set $Q=p^\nu$, $D=pd$. We show for $Q\ge(100D)^2$ and any $c\in\mathbb F_Q$ that the number of affine $\mathbb F_Q$-points of
+
+$$
+ Y^p-Y=f(X)+c
+$$
+
+is at most $Q+40D\sqrt Q$. In the quotient ring reduce $Y$ to degree below $p$ using the monic equation. Use weights $p,d$ for $X,Y$. The reduced monomials $X^aY^b$, $a\ge0$, $0\le b<p$, have distinct weights $pa+db$ since $\gcd(p,d)=1$. Reduction preserves the highest weight of a monomial with nonzero leading coefficient, replacing $Y^p$ at the top by the leading monomial of $f$. Thus weights of nonzero elements add under multiplication, and the ring has no zero divisors. The dimension through integer weight $T\ge D$ lies between $T-D$ and $T+1$, because every integer weight at least $D$ occurs.
+
+Put $A_1=\lfloor Q/2\rfloor$, $M_1=\lfloor\sqrt Q\rfloor$, $B_1=M_1+16D$. Use as auxiliary function a linear combination of the products $r s^Q$ of reduced monomials of weights at most $A_1,B_1$ respectively. These products have distinct top weights since $A_1<Q$. Thus a nontrivial combination is nonzero.
+
+Introduce a formal displacement $Z$ in $X$, and shift $Y$ by
+
+$$
+ \Delta=-\sum_{j\ge0}\big(f(X+Z)-f(X)\big)^{p^j}.
+$$
+
+Use only terms of degree below $M_1$ in $Z$. Then $\Delta^p-\Delta=f(X+Z)-f(X)$ to this precision. For the coefficient $D_l r$ of $Z^l$ in a shifted monomial $r$, the weight is at most $A_1+D l$. Indeed in each contribution from $\Delta$ to $Z^i$ the $X$-degree is at most $di$ since $p^j\le i$. At any rational point the shifted $s^Q$ equals the unshifted value $s$ to this precision.
+
+For $0\le l<M_1$ impose the linear equations that the same combination of $(D_l r)s$ vanish in the quotient ring. The number of equations is at most $M_1(A_1+B_1+D M_1+1)$, strictly less than the number of coefficients, at least $(A_1-D)(B_1-D)$. For the strict inequality subtract the former from the latter to obtain
+
+$$
+ 15DA_1-15D^2-(D+1)M_1^2-(17D+1)M_1>0
+$$
+
+by $\sqrt Q\ge100D$. Hence there is a nonzero auxiliary function $\Phi$ of weight at most $A_1+QB_1$ vanishing to order at least $M_1$ at every rational point in the indicated coordinate.
+
+Take $\prod_{a\in\mathbb F_p}\Phi(X,Y+a)$. It is a nonzero polynomial in $X$ alone, since its reduced form is translation invariant under $Y\mapsto Y+1$ and has degree below $p$ in $Y$. Its ordinary $X$-degree is at most $A_1+QB_1$ by the weight bound on the product. At any rational $x$ with a rational point above it, the $p$ translated values of $Y$ give all rational points over $x$. Substitution of the common formal displacement therefore gives a zero of order at least $p M_1$ in the product at $x$. To see the summed order, extend the displacement calculation to precision $p M_1$, using the same formula for $\Delta$. Each individual factor still vanishes to order at least $M_1$. Consequently the rational point count is at most $(A_1+QB_1)/M_1\le Q+40D\sqrt Q$.
+
+### 2.2. The power sums
+
+The trace $\operatorname{Tr}:\mathbb F_Q\to\mathbb F_p$ is onto, since its defining polynomial has degree $Q/p<Q$ and is nonzero. The map $y\mapsto y^p-y$ has kernel of size $p$ and image the trace-zero subspace. Thus the number of $x$ with $\operatorname{Tr} f(x)=t$, for each fixed $t$, is at most $Q/p+40D\sqrt Q/p$ by taking $\operatorname{Tr} c=-t$ above. These counts sum to $Q$, so their total absolute deviation from $Q/p$ is at most $80D\sqrt Q$. Consequently
+
+$$
+ S_\nu=\sum_{x\in\mathbb F_{p^\nu}}
+     e(\operatorname{Tr} f(x)/p)
+ \quad\text{satisfies}\quad
+ |S_\nu|\le80D p^{\nu/2}
+ \qquad (p^\nu\ge(100D)^2).
+ \tag{SL7}
+$$
+
+For monic $g\in\mathbb F_p[X]$ let $\chi(g)=e((\sum_{g(x)=0}f(x))/p)$, summing over all roots in a splitting field with multiplicities. The sum belongs to the base field by Frobenius invariance. This is a multiplicative function. Form the series $L_f(Z)=\sum_g\chi(g)Z^{\deg g}$. Every coefficient at degree $k\ge d$ vanishes. Indeed write $g=X^k+b_1 X^{k-1}+\cdots+b_k$. Newton's identities make the sum inside the phase affine in $b_d$ with coefficient $-d$ times the leading coefficient of $f$, nonzero in $\mathbb F_p$. Sum over $b_d$. Thus $L_f$ is a polynomial of degree at most $d-1$ and constant term one.
+
+Factor $L_f=\prod_{i=1}^l(1-\omega_i Z)$ over the algebraic complex numbers. Unique factorisation of monic polynomials gives the product of $(1-\chi(g)Z^{\deg g})^{-1}$ over monic irreducibles. Compare coefficients of $Z^\nu$ in $ZL_f'/L_f$. The irreducible factors of degree $e\mid\nu$ contribute $e\chi(g)^{\nu/e}$, exactly the terms from their $e$ roots in $\mathbb F_{p^\nu}$ by the trace formula. Hence
+
+$$
+ S_\nu=-\sum_{i=1}^l\omega_i^\nu .
+$$
+
+Only the coefficients through degree $\nu$ are used. If some $|\omega_i|>\sqrt p$, choose $\nu_0$ with $p^{\nu_0}\ge(100D)^2$ and $(|\omega_i|/\sqrt p)^{\nu_0}>160D$. Among the $8^l+1$ tuples of arguments of $\omega_j^{m\nu_0}$ for $0\le m\le8^l$ two lie in the same product of eighth-turn arcs. With $\nu$ the positive difference of the indices times $\nu_0$, every $\omega_j^\nu$ has real part at least half its modulus. This contradicts (SL7). Thus all $|\omega_i|\le\sqrt p$, giving (SL6) at $\nu=1$.
+
+All these operations are finite. Fields and splitting fields can be constructed by polynomial arithmetic, and the argument with arcs uses algebraic comparisons against eighth roots of unity. The only variable precision of a formal series was a finite truncation chosen before the calculation.
+
+## 3. Two small empirical lists
+
+Use the family $\mathcal P$, positive scales $\Gamma$, $A,H,D_0$, real list $X_{\rm line}$ and $\delta'$ of §3 of the two-chord proof. Assume the lists are nonempty. Take $B\ge\max(2^{16},D_0,8/\varepsilon,1/\delta')$, increased to an integer, and use (SL1). Put
+
+$$
+ F=4B,\qquad Q=\lceil1024 B/\delta'\rceil,\qquad
+ H_0= C A^{D_0+1}.
+$$
+
+In (CC7) use only the following entries.
+
+$$
+ z_i=\frac{(AL)^{d-1}x}{\gamma c_d d W m},
+ \qquad x\in X_{\rm line},\quad\gamma\in\Gamma,\quad
+ 1\le d\le D_0,\quad 1\le m\le F .
+ \tag{SL8}
+$$
+
+If degree one occurs, add $z_i=x/\gamma$ for every $x,\gamma$. Let $b_z$ be the resulting count, equal to $D_0|\Gamma|F |X_{\rm line}|$ when degree one is absent. Use the formula (CC8) for $t$, but choose $k$ and $n$ independently from empirical lists of the following sizes. Use (BB3) and take
+
+$$
+ \begin{aligned}
+ s_k&= C_{\log}(D_0,D_0L^{D_0},1/(8B)),\\
+ s_n&= C_{\log}(b_z,Q b_z,1/(8B)),\\
+ t_0&=s_k s_n .
+ \end{aligned}
+ \tag{SL9}
+$$
+
+For $k$ approximate the uniform pushforward to $(k,k^2,\ldots,k^{D_0})$, $0\le k<L$. For $n$ approximate the uniform product on $[0,Q)^{b_z}\cap\mathbb Z^{b_z}$ itself. Both empirical lists can be chosen before any character is seen. We claim (CC6) with the displayed $H_0$ directly for the empirical average over these $t_0$ terms.
+
+### 3.1. A universal top-coefficient multiplier
+
+Suppose the empirical modulus at some $\gamma P(t)$ is at least $\varepsilon$. The $k$ average for each fixed $n$ is within $1/(8B)$ of the full polynomial mean, including the constant phase. Thus for a fraction at least $1/B$ of the empirical $n$'s the full $k$ mean has modulus at least $2/B$. In degree $d\ge2$ apply (SL2) to the coefficients (CC9). The leading coefficient is independent of $n$. With $\theta$ the centred representative of $W\alpha_d$ and
+
+$$
+ \lambda=\frac{\theta(AL)^d}{W\gamma c_d},
+$$
+
+we have $|\theta|\le WC/L^d$, $|\lambda|\le H_0$. Let $\omega'=\omega-\lambda$ denote subtraction of this linear form. As in (CC10) the floor cancels. For every indicated $n$,
+
+$$
+ \|Y(n)\|<1/(8F),\qquad
+ Y(n)=W\,\omega'\!\left(\gamma c_d d z(n)/(AL)^{d-1}\right).
+ \tag{SL10}
+$$
+
+Indeed the norm is at most $(1+dA)WC/L^{d-1}$, which is small enough by (SL1).
+
+The same Fejér calculation as in §3.2 of the two-chord proof, applied on the **empirical** $n$ list, gives some $1\le m<F$ with empirical mean of $e(mY(n))$ of modulus at least $1/(4B)$. This is now a **linear** phase of $n$, so (SL9) gives modulus at least $1/(8B)$ on the full independent $n$ law. Every individual geometric sum must have this modulus or larger. Thus
+
+$$
+ \left\|m W\,\omega'\!\left(\gamma c_d d z_i/(AL)^{d-1}\right)\right\|
+ \le 4B/Q<\delta'.
+$$
+
+Taking the entry in (SL8) corresponding to this same $m$ for every $x$ proves the claim.
+
+In degree one, factor the full $k$ mean as in §3.3 of the two-chord proof, with the empirical $n$ list. There is a centred lift of $\alpha_1$ of modulus at most $B/(4L)$, giving $|\lambda|\le H_0$. Removing the floor error leaves an empirical linear mean of $e(\omega'(\gamma z(n)))$ of modulus at least $1/B$, hence full mean of modulus at least $1/(2B)$. The individual geometric sums for the extra entries $z_i=x/\gamma$ give the required conclusion. The two-chord application has only degrees at least two and needs no extra entries.
+
+### 3.2. Counts
+
+Write $b=|\Gamma||X_{\rm line}|\ge1$. Including the optional degree-one entries, $b_z\le5B^2 b$ and $Q\le2^{11}B^2$. Therefore (BB4) gives
+
+$$
+ s_k\le B^{26},\qquad
+ s_n\le B^7 b(1+\lceil\log_2(b+1)\rceil),\qquad
+ t_0\le B^{33} b(1+\lceil\log_2(b+1)\rceil).
+ \tag{SL11}
+$$
+
+Indeed $\log_2(D_0L^{D_0}+2)\le B^{21}+2\log_2 B$ in the first count. In the second count the logarithmic bracket in (BB4) is at most $20+5\log_2 B+\log_2 b\le B(1+\log_2 b)$. The large parameters $L,W$ needed for (SL10) are used only by their bits. The $k$ sample depends just on $D_0,L,B$ and the $n$ sample just on $b_z,Q,B$. In particular the same two index lists work simultaneously for **every choice of the numerical real entries** in lists of this size. The actual targets obtained from those lists use the ceiling in (CC8).
+
+## 4. A shorter preliminary circle
+
+The preliminary circle of (Y6) can also be sampled at polynomial cost. Put $H=p H_*$ in that notation and take a dyadic circle of order the least power of two at least $2^{17}u(H+1)$. Its quadrature error is at most $1/(1024u)$ by (Y6). For $|z|\le2$ and ordinary frequencies of norm at most $H$ the whole family of integrands is contained in
+
+$$
+ e\big(v_1\cos\theta+v_2\sin\theta\big),\qquad |v_i|\le 2H .
+$$
+
+Use the square grid of spacing $1/(2^{20}u)$ covering this frequency square, with at most $D_g=3+\lceil 2^{22}uH\rceil$ points per side. With $\eta_*=1/(1024u)$ take
+
+$$
+ m_{\rm cir}=\left\lceil1024(1+2\lceil\log_2 D_g\rceil)/\eta_*^2\right\rceil .
+ \tag{SL12}
+$$
+
+As in (D2) the probability that an empirical complex average differs from the full average by more than $\eta_*/2$ somewhere on this grid is at most $4D_g^2\exp(-m_{\rm cir}\eta_*^2/128)<1$. Search by successive rational enclosures until one list has strict grid errors below $3\eta_*/4$. The difference of averages is Lipschitz with constant at most $8\pi$ for maximum-norm frequency distance, so the error everywhere is below $\eta_*$. The two circle errors together with (P1) at $\eta=1/(256u)$ sum to less than $1/(128u)$ as required in (Y6). Each selected rotation has a program with a constant times $1+\log_2(u(H+1))$ instructions by successive half angles and binary powering.
+
+In particular with $B$ as in §3 the number of initial planar queries and the single-node line sample counts are polynomial in $n,u$ and the current number of references. This controls an individual box. The repeated reference enlargement in (CC17) still requires a separate argument for any further reduction in the height of the vertex bound.

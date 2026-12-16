@@ -1,0 +1,311 @@
+# Cross-check of labelled Fourier certificates and the rank addition
+
+## Verdict and material audited
+
+The certificate alternative, simultaneous matrix coupling, sparse corollary and fractional example work with the constants in the score draft I read. I found no fatal error. A direct sampling argument below considerably improves the fractional example. For the original sinc inequality it gives separate algebraic graphs with $(\Delta,\chi_f)$ bounds $(2048,>8.01)$, $(18432,>25/3)$ and $(184320,>67/8)$, each with $\chi_{sv}<7$. The whole-space fractional parameter is at least $2271/271$. If the stronger sinc inequality from the companion review is adopted, one can additionally take $(65536,>42/5)$ and get $22697/2697$ on all of space. No limit argument is needed for any of these finite examples.
+
+These are local author-side checks. SHA-256 of the local inputs follows.
+
+* work/ams-scores-body.tex 90dd2037966287ff9eb4ed3bc726cdd51b80567d8c01884a3f35ff751791cd6a
+* work/ams-profiles-v2-body.tex 70301053409208e99ed6b9fc481f63817befeb7f8847cf7be7d83e771c5f92a8
+* work/ams-rank-body.tex 0101141f32ab8da522794dedcd5c8e40f1ca725ac4a17ca0eff6e7e2c13eae92
+* branches.tex (Rot, v1.6.0) fdff5b8db93580e20f5c3bf4b926e60147adc94af979455f46e12ad0e2f8a625
+* real.tex (Real) d4925610da8a46d61083f6829cc0a0bb2a4e966edf80cbabab4cdb492d56c037
+* shift.tex (Shift) 79d9374ba2f354f585b6a71596c95d69e73d5b62169d412bc3a1c3af6e6ea1ad
+* radicals.tex (RG) d0d4ec195577f942403edd09a8a9c6152f4707c666031f7f35367385d9ef345a
+
+I relied on the local versions of the companion results. Benjamin Przybocki's supplied manuscript was read in earlier work, with the translation estimate in §1 (2), and rotational averaging in Appendix A. His result and Davies's Theorem 1.1 provide history. No measurable-to-ordinary assertion of Davies is needed as a premise here.
+
+## Stronger finite example
+
+Insert the following in place of lines 325–332 in the scores source, keeping the proof from lines 334–342. The degree parameter $D_*$ here is local to this proof, independent of the later number-field degree. One can shorten to just the first row.
+
+~~~tex
+\begin{theorem}\label{lc:fractional}
+For each column of the table
+\[
+ \begin{array}{c|rrr}
+  D_* & 2048&18432&184320\\
+  q_* & 801/100 &25/3&67/8
+ \end{array}
+\]
+there is a finite graph $G$ in $\mathbb R^3$ with algebraic coordinates
+and edges of lengths $6$ and $8$, with
+\[
+  \Delta(G)\le D_*,\qquad \chi_{sv}(G)<7,\qquad \chi_f(G)>q_*.
+\]
+For the graph on all of $\mathbb R^3$ with these distances we have
+$\chi_{sv}<7$ and $\chi_f\ge2271/271$, using event colourings for
+the fractional parameter.
+\end{theorem}
+~~~
+
+Replace lines 344–362 by the following, retaining the end of proof. The notation $p$ here is a density. The auxiliary grid denominator in Profiles is not this $p$.
+
+~~~tex
+Write $\tau=271/2000$. For a periodic indicator $f$ let $m(f)$
+be its mean and $C_j(f)=\mathbb E_{x,y}f(x)f(x+jy)$, with $x$
+uniform modulo the periods and $y$ uniform on the unit sphere.
+Then
+\[
+ \frac{15 C_6(f)-14 C_7(f)+15 C_8(f)}{16}
+ \ \ge\ F(m(f)),\qquad F(v)=(1+\tau)v^2-\tau v .
+\]
+Indeed the constant Fourier mode contributes $m(f)^2$ and the
+remaining modes have total squared norm $m(f)-m(f)^2$.
+Apply \eqref{lc:sinc} to them as in Lemma~\ref{lc:periodic}.
+The key point is that $C_7(f)\ge0$ for an indicator, even though
+length seven is unrestricted.
+
+We recall the weighted construction of \cite[\S\S3 and 4.1]{Profiles}
+with $n=3$, lengths $6,7,8$, $L=1$, $M=8$, $K=4$, $t=64$,
+$u=4096t^2$ and $\zeta=1/(256t^2)$. Stop before the selection of
+edges, using the number $s$ of rotations in the following table,
+in the same column order as above.
+\[
+ \begin{array}{c|rrr}
+  s&460&4096&40960\\
+  10^6 p&124800&119990&119402\\
+  10^7 b&8250&950&98
+ \end{array}
+\]
+There is a finite set $W$ of $m_0>10^4$ algebraic points, with
+weights $q_{j,e}$ on unordered pairs of length $j$ satisfying
+\[
+ 0\le q_{j,e}\le1,\quad
+ \sum_{e\ni x}q_{j,e}\le 2s,\quad
+ \sum_e q_{j,e}=Q\ge \frac{s m_0}{1+\zeta}>(s-1)m_0 .
+\]
+For any $I\subset W$ put $A_j=Q^{-1}\sum_{e\subset I}q_{j,e}$.
+There is a single random periodic grid indicator $f$ with
+\[
+ \left|\mathbb E m(f)-|I|/m_0\right|\le2\zeta,\qquad
+ \left|\mathbb E C_j(f)-A_j\right|\le3/(8u),\quad j=6,7,8 .
+\]
+
+For clarity, the change in $s$ is possible because all these
+assertions precede the probabilistic selection in \cite{Profiles}.
+Use its initial weighted set and the $s$ distinct rational horizontal
+rotations $(s+\mathrm i\ell)^2/(s^2+\ell^2)$, $0\le\ell<s$.
+With $D_0$ generators as there and grid side count $N$, the sets
+$W(a)$ of sums with integer coefficients in $[0,aN]$ satisfy
+$|W(a+1)|\le(1+\zeta)|W(a)|$ for some
+$1\le a\le(2048D_0Nt^2)^2$ by the same growth estimate.
+Take $W=W(a+1)$. The first generator gives $m_0\ge N>10^4$.
+Place the weighted set at all $Q=s|W(a)|$ rotations and translations.
+Each fixed initial pair of positive weight has nonzero horizontal
+projection, so its image difference up to sign determines the rotation.
+The midpoint determines the translation. At most two translations
+per rotation put the pair through any given point. Summing the
+normalized initial pair probabilities over placements gives the
+three assertions about $q_{j,e}$. For a uniform placement each
+fixed initial vertex has law within $2\zeta$ in sum norm of uniform
+on $W$, by the growth inequality. Pull back the indicator of $I$
+by the random grid map in that placement. The initial comparison
+costs at most $1/(8u)$ in each pair average, with at most a further
+$1/(8u)$ for normalization. This proves the asserted bounds.
+
+For $|I|=\lceil p m_0\rceil$ Jensen's inequality and $A_7\ge0$ give
+\[
+ A_6+A_8\ \ge\
+ \frac{16}{15}\left(F(p-2\zeta)-\frac{44}{16}\frac3{8u}\right)> b .
+\]
+Here $F$ is increasing above $p-2\zeta$. The final inequalities
+follow by substitution in the three columns.
+
+Select the pairs at lengths six and eight independently, with their
+respective probabilities $q_{j,e}$. For a given $I$ as above the
+probability of containing no selected edge is at most
+$\exp(-Q(A_6+A_8))$. There are fewer than $\exp(0.378 m_0)$
+choices for $I$. Indeed $h=\lceil p m_0\rceil\le m_0/8$ and
+\[
+ \binom{m_0}h\le (8/7)^{m_0}7^h,\qquad
+ \ln(8/7)<0.134,\quad\ln7<1.95
+\]
+by the binomial theorem and the exponential series. In each column
+$(s-1)b>0.3782$. Thus with failure probability below $1/4$ no
+such set is independent.
+
+The degree $Z_x$ at a vertex is a sum of independent indicators
+of total mean at most $4s$. Differentiating their product moment
+generating function and bounding each remaining factor gives
+\[
+ \mathbb E[Z_x1_{Z_x>D_*}]
+ \le 4s e^{1/10}\exp\big(4s(e^{1/10}-1)-D_*/10\big)<1/8.
+\]
+Indeed $e^{1/10}<1.1052$ by its series. The prefactor is less than
+$D_*$ and the exponent is below $-11,-119,-1196$, respectively.
+By Markov's inequality the sum of degrees at these exceptional
+vertices is at most $m_0/2$ except with probability below $1/4$.
+The edge count at each length has mean $Q$ and variance at most $Q$.
+The probability that one of the two counts falls below $Q/2$
+is at most $8/Q<1/4$.
+
+Fix a common success and discard all vertices of degree above $D_*$.
+This removes at most $m_0/(2D_*)$ vertices and $m_0/2$ edges, so
+both lengths remain. Independent sets in the remaining graph were
+independent before the deletion. Its independence number is therefore
+less than $p m_0$. Summing the fractional covering inequalities yields
+\[
+ \chi_f(G)\ge |V(G)|/\alpha(G)>(1-1/(2D_*))/p>q_* .
+\]
+
+Finally let $t$ tend to infinity in the initial weighted comparison
+itself. Give its initial vertices the probability $\lambda$ of
+\cite[\S3]{Profiles}, and include every pair of positive weight at
+lengths six and eight. For an independent set of $\lambda$-mass $v$
+the pullback has expected mean exactly $v$, and its expected pair
+averages at these lengths are at most $1/(8u)$. Its length-seven
+average is nonnegative. Consequently $F(v)\le 30/(16\cdot8u)$.
+An event colouring of the whole space of cost $q$ restricts to a
+random independent set of expected $\lambda$-mass $1/q$ on this
+finite graph. Jensen's inequality and the limit give $F(1/q)\le0$,
+whence $q\ge 1+1/\tau=2271/271$.
+~~~
+
+Only a finite set of events is coupled at any one time. In particular the final passage does not integrate a possibly nonmeasurable colouring in the space variable. The set $W$ consists of distinct points after identification. No induced-graph hypothesis is used for the maximum degree conclusion. The construction needs the finite inverse theorem only through the initial weighted set in Profiles §3. Its real-distance source is Real, Theorem 1 with $u=4096t^2$ and the same list, §6.2 and (35). Bernoulli trials and the final deletion are finite, and an exhaustive rational search on the algebraic point set would suffice. In particular this replacement does not need the rounding lemma for Gram matrices.
+
+## Optional sharper sparse corollary
+
+The positive-cost corollary in Profiles is uniform over all costs. Here one cost is known before sampling. That permits an improvement to degree $64w\lceil\log_2 K\rceil$ per length, plus an alternative graph of this *total* maximum degree independent of the number of lengths, measuring the violation rate by the uniform edge law of the whole selected graph. These are two separate selections. In the latter selection there is no promise of representing every length. The same size and coordinate bounds apply. For example the five-colour case gives $192w$ instead of $960t^2$. This stronger result can be placed in Profiles before its simultaneous selection, or inserted in Scores. It also makes the numerical change from 320 to 150 in the weaker consequence unnecessary.
+
+Here is a proof ready for insertion with the notation of the scores corollary. A cost on oriented edges is evaluated on both orientations with equal probabilities.
+
+~~~tex
+\begin{lemma*}
+Let $w\ge1$, $K\ge\max(4,k)$ be integers and set
+$t=\max(16,\lceil\sqrt w\rceil)$. At each of finitely many positive
+lengths $d_j'$ prescribe a pair cost in $[0,1]$ and give the lengths
+probabilities $\rho_j$. Suppose the mean cost in every periodic
+grid colouring, averaging the directions uniformly, is at least $1/w$.
+With the size and coordinate bounds of \cite[Theorem~1]{Profiles}
+there is a model with one nonempty simple graph per length,
+of maximum degree per length at most $64w\lceil\log_2 K\rceil$,
+on which every $k$-colouring has mean cost at least $49/(64w)$
+for the same length probabilities and uniform oriented edges.
+Alternatively there is one graph with edges of the prescribed
+lengths, of total maximum degree at most $64w\lceil\log_2 K\rceil$,
+with the same lower bound for a uniform oriented edge of the graph.
+\end{lemma*}
+
+\begin{proof}
+Put $l=\lceil\log_2 K\rceil$, $s=24wl$, $D_0'=64wl$ and
+$\zeta=1/(256t^2)$. Use the initial weighted set and its placements
+in \cite[\S\S3 and 4.1]{Profiles} with these $s,t$.
+The placement argument there applies to any positive integer $s$,
+and ours is smaller than the one used for the full simultaneous
+comparison. Write $W$ for the vertex set, $m_0=|W|$, and $q_{j,e}$
+for the total placement weight of the unordered pair $e$ at length
+$d_j'$. Thus
+\[
+ 0\le q_{j,e}\le1,\quad \sum_{e\ni x}q_{j,e}\le2s,\quad
+ \sum_e q_{j,e}=Q\ge sm_0/(1+\zeta),\qquad
+ m_0\ge2^{22}K^3t^6.
+\]
+For each colouring let $a_e$ be the average of the two oriented
+costs. Pulling back by a random grid map in a uniform placement
+and using the sum norm estimate in \cite[\S3]{Profiles} gives
+\[
+ \sum_j\rho_j\sum_e q_{j,e}a_e
+ \ \ge\ Q\left(\frac1w-\frac3{8192t^2}\right)
+ \ \ge\ (1-3/8192)Q/w .
+\]
+
+For the first conclusion use one group per length, with group
+probability $\rho_j$ and selection probabilities $q_{j,e}$ within
+that group. For the second use just one group of probability one,
+with selection probabilities $\rho_j q_{j,e}$ on all edges
+of length $d_j'$. For either choice select the edges independently.
+Every group has expected size $Q$ and expected degree at most $2s$
+at each vertex. For a colouring let $Z$ be the sum over groups of
+the selected total cost in the group times its group probability.
+The last display bounds $\mathbb E Z$ from below in both models.
+
+For $0\le b\le1$ convexity gives
+$e^{-ab}\le1-b(1-e^{-a})$ with $a=13/50$. Multiplying expectations
+over the independent trials gives
+\[
+ \Pr\{Z<0.768Q/w\}
+ \le \exp\left(-\big((1-e^{-a})(1-3/8192)-0.768a\big)Q/w\right)
+ < e^{-0.7 l m_0}.
+\]
+Here $e^{-a}<0.77106$ by the exponential series,
+$\zeta\le1/65536$ and $s=24wl$. A union bound over at most
+$2^{l m_0}$ colourings costs less than $1/4$, since $\ln 2<0.694$.
+
+In each group delete arbitrary excess edges to bring its size
+down to at most $Q$. The expected number of such deletions is at
+most $\sqrt Q$ by the variance bound. Next visit each vertex once
+and discard just enough incident edges in the group, if necessary,
+to reduce its degree to $D_0'$. For its original random degree $Z_x$
+the expected number discarded there is at most
+\[
+ \mathbb E (Z_x-D_0')_+
+ \le\frac{\exp(2s(e^{0.3}-1)-0.3D_0')}{e^{0.3}-1}
+ \le3e^{-s/10} .
+\]
+The first inequality follows by summing the exponential upper bounds
+for $Z_x\ge D_0'+i$, $i=1,2,\ldots$, and the second uses
+$4/3<e^{0.3}<1.35$. The expected group-probability-weighted total
+number of deletions divided by $Q$ is thus at most
+\[
+ Q^{-1/2}+3(1+\zeta)e^{-s/10}/s
+ <1/(1024w),
+\]
+since $Q\ge 2^{28}w^2$, $s\ge48w$ and $e^{4.8}>100$.
+By Markov's inequality choose an outcome satisfying the cost
+bound for all colourings and with weighted deletions at most
+$Q/(512w)$. Replace any group left empty by a single pair of
+positive selection probability in the original distribution.
+The maximum degree is unchanged as a bound. Each group has between
+one and $Q$ edges. Dividing the remaining costs by group sizes
+therefore gives a mean of at least
+$(0.768-1/512)/w>49/(64w)$ for every colouring.
+\end{proof}
+~~~
+
+The lower sample size follows from the generator $e_1$ in Profiles §4.1 and the displayed grid size of §3. In particular $2^{22}K^3t^6\ge2^{28}w^2$. No union bound over the number of lengths is involved. This is why the removal charge is averaged, and why visits discard only the excess at each vertex. For implementation on finite algebraic inputs use rational costs and rational probabilities, which is enough for the stated application.
+
+There is a second improvement independent of sampling. For a configuration define $s_q(c)=\sum_{i=(q,u,v)}(A_i)_{c(u),c(v)}$ and $b_q=\max_{c\in\mathcal A_q}s_q(c)$. Choose nonnegative charges $b_{q,u,v}$ at constrained ordered pairs so that for every labelling
+\[
+ s_q(c)-b_q\le\sum_{u,v}b_{q,u,v}\,1_{\text{forbidden at }(u,v)}.
+\]
+This is a finite rational linear programme. A feasible constant per ordered pair is $\max_c s_q(c)-b_q\ge0$, at most $\sqrt2\sum_i\|A_i\|_F$ for $i$ in that configuration. Take $B_j$ to be the sum of charges at length $d_j'$ and $B=\sum B_j$. Compare each $\pi_q$ with the point mass at an allowed maximizer, leaving $m$ unchanged. Then $g\le\sum_j B_j p_j$, whence $w\ge\max(1,B/g)$ suffices. The freedom to change each $\pi_q$ independently of $m$ is essential. This sharpening is for the hard product domain in the sparse corollary, not an arbitrary compact convex domain.
+
+## Primary score audit
+
+* **Alternative and compactness.** The definition at lines 18–45 includes both orders and every diagonal. The atom at infinity must be one on the diagonals and zero only on positive lengths. For a signed ordered score only the symmetric part enters the symbol. The objective still sees the skew part. The first coordinate trace of an atom is one, so a sequence of bounded conical sums has bounded total weight. Compactness of the parameter interval, the unit sphere in $E$, and Carathéodory reduction in the ambient product dimension prove closedness. Positive semidefinite increments summing to $T(m)$ each kill the constant vector, by testing its quadratic form. When $k=1$ the zero cone is correct and every nonempty domain is feasible. For variable $m$ the covariance increment $Z$ goes at frequency **zero** in every slot. This proves that the convex hull of $F(\mathcal D)$ intersects the cone only if the actual image does. A mixture of distinct marginals would be a counterexample to a converse that drops this atom. The signs of the nearest-pair separator $c-b$ are correct, as confirmed by scaling the cone point by zero and two. Truncating the nearest-point search loses no candidate since zero belongs to the cone. The proposed trace cap $4k(1+|I|)$ suffices by Cauchy–Schwarz. The rational perturbation adds at most $\eta$ to the objective, and the Frobenius error adds at most twice its sum. This leaves both strict margins.
+* **Finite verification of the alternative.** At $H_0$ the tail error is at most $\tau/2$. The node spacing and coefficient approximations each cost at most $\tau/4$. In the nonorthonormal basis on $E$ it is important that the multiple of the identity is subtracted *before* restriction as written. The sphere moment recurrence and cosine remainder are valid also at $n=2$. Rounding $b$ barycentric weights costs at most $2b/J$ in each linear marginal and $4b/J$ in the quadratic product, so $6Bb/J$ suffices. The extremal search is a terminating semidecision in the infeasible case for algebraic inputs and a nonempty rational polytope. The arbitrary compact convex version is an ordinary existence statement. The arithmetical compactness claim in §6.2 concerns the coded inputs. For lower-dimensional polytopes include all active equalities when enumerating vertices.
+* **Character orientation.** The needed input is Rot Theorem 2, a common mixture for the *complex* averages of each character on the group generated by the rotated differences. It is a subprobability, and assigning the deficit to infinity works simultaneously for zero and positive lengths. Pullback from the torus on the enlarged site group gives characters on this smaller group. Integer coordinates using a maximal rationally independent sublist with the basis divided by a common denominator are injective. Reduction modulo more than twice the largest absolute coordinate among all support differences and all tests preserves every equality and inequality relevant to these correlations, including rank zero. For $K(d)=\sum H(y)H(y+d)^t$, the Fourier coefficient on the initial factor is $\bar z_\chi$, on the terminal factor $z_\chi$, and the phase is $\chi(d)$. A cyclic three-point table with labels $0,1,2$ separates this choice from its transpose. The correlation at $+1$ has mass on $(0,1),(1,2),(2,0)$. Swapping the phase sends it to the reversed ordered law. The sign used here is correct. One must follow the local convention rather than importing a terminal-first convention from Rot §8. The real part of the Hermitian rank-one matrix is positive semidefinite on real vectors. The Frobenius cost of the complex error is bounded by $\epsilon\sum|z_\chi|^2$, and the diagonal identity gives the exact covariance mass, including mixtures after adding $Z$.
+* **Translation errors and quantifiers.** The single-coordinate change in the independent sum costs $2/N$ in sum norm and identification of coincidences is contractive. Replacing the starting weights by geometric means costs $4/N$, multiplied by at most two for the centered outer product. Each marginal contributes $2/N$ by centering after averaging coordinate vectors. This gives $12/N$, hence total certificate error at most $7g/32$. The sampling laws are independent of every colouring. Rational laws mean rational probabilities on the finite sets, not rational rotation matrices. The sampled copies remain jointly labelled. No permutation averaging is used in this proof. If the list of positive differences is empty the singleton tests and translations still make sense. All auxiliary numerical parameters from $\epsilon$ can still be defined as displayed, setting $Q=1,G=0$.
+* **Counts from Rot.** I checked Rot (10), (22), (26), (29), (36)–(39) with the number of occupied scales bounded by $s$. Add (22) to the short citation if desired. Taking $s+1$ in the probe count bounds the actual scale count plus one. The multiplicities of rational preliminary rotations grow the lists of accepted pairs but do not require new square roots. In odd dimension the overlapping plane needs all $M$ projected choices from its neighbour. Averaging first over $U_{12}$ leaves an ordinary phase on coordinate two, which must be multiplied by the original character on coordinate three before averaging over $U_{23}$. The implementation in Rot does this. Other disjoint planes are treated independently with the same length labels. Thus the common mixture is over the full sphere and applies in dimension three. There is no assumption that rotating all complex coordinates by one angle gives that mixture. The expression bound only counts absolute sites as supplied inputs. The height recurrence for a square root uses $\sqrt{ab}/b$, with all conjugates bounded, and inversion uses the absolute norm. The discriminant estimate on the integral numerator and subsequent division by $b$ are absorbed by the stated dyadic mesh.
+* **Periodic interpretation and sparsity.** RG §2.1 finite rotation moments, the uniform grid-crossing continuity estimate and product Bernstein approximation suffice simultaneously on all pair differences. The list of all joint pattern indicators has finite range, so its convex hull is already compact. Fejér convergence in mean square controls every displacement by Cauchy–Schwarz. The closed cone therefore supplies the exact finite moments. In the sparse implication the allowed lists are nonempty by (1), which is necessary for replacing a forbidden labelling. If desired repeat this at line 241. A configuration with an empty list has an immediate local obstruction, but the replacement argument and $B>0$ require the stated nonempty hypothesis. The union bound counts ordered pairs, so asymmetric relations imposed in both orientations cause no factor loss. The Frobenius estimate by two is safe. A constant periodic colouring gives $B>0$. For a prescribed cost the stronger lemma above can be used, otherwise Profiles Theorem 1 and Corollary 2 have exactly the simultaneous quantifiers used here. In the plane a single layer over the length field suffices. In higher dimensions two over the square-length field suffice.
+* **Examples.** Simplex Gram entries give the stated constant and the discarded mean term $-F(0)m^tJm\le0$. Shift Theorem 1 gives an unscaled integral on area $2^{26}$. Translating a periodic grid colouring and allowing the second point to leave the square gives the claimed probability after division by area. No assertion that this geometric proof is itself a single quadratic certificate follows. The $120$ two-subsets have centered squared norm $7/4$ and minimal normalized scalar product $-1/7$. The negative coefficient on the unconstrained middle length uses the lower bound on that product. The period-twelve colouring by $64$ residues avoids both constrained lengths because the same cube has diameter at most $3\sqrt3$ and different cubes of the same residue have separation at least nine. Averaging over permutations uses the covariance identity, so dropping the disjointness condition really changes feasibility.
+* **Original fractional argument.** Profiles v2 Example 11 first selects the signed test and then bounds its error uniformly on arbitrary Gram matrices. Its estimate does not need equal averages on the three lengths. The centered events have unit norm, with product exactly $-1/(q-1)$ on edges and at least that value elsewhere. The negative middle coefficient therefore gives the required upper bound even though the length-seven graph is used only for evaluation. At $t=39$ the error is $0.002643149534\ldots$, giving $\tau+44E/16=0.142768661219\ldots<250/1751$, with slack $0.000006895605\ldots$ and lower bound $8.004338287269\ldots$. Twice $973440$ is the correct degree. The two vectors of sphere products, scaled by $1000$, are $(-172.010848849,-174.706134877)$ and $(-176.350297227,-169.895126100)$ to the shown precision. I enclosed all four by the Taylor sums through index 16 and the stated factorial error. Their opposite diagonal signs and strict entries imply the strict vector upper bound by taking a direct sum. The argument on all of space only needs restriction to finitely many points for the lower bound.
+
+## Versions, tests and interaction with stronger estimates
+
+* The original v2 formula has coefficient 320 and the scalar five-colour consequence has coefficient 960. With the optional $s=73t^2\lceil\log_2 K\rceil$ and degree coefficient 150 from my v2 review these become 150 and 450. **The actual v3** at work/ams-profiles-v3-body.tex, SHA-256 54d954e35a01b31fbfac3188b702962a20bafd28e62a4f40b14db1183926786f, instead uses 75 and degree coefficient 160, so 160 and 480 are correct there. Its sinc coefficients remain $(15,-14,15)/16$ and $\tau=169/1250$, giving $-67/8750$ for the disjointness score. My optional table above is valid with no change except $\tau$ and the whole-space bound $1419/169$. The stronger last paragraph uses only the initial model, and in fact $C_7\ge0$ on the periodic tables suffices, so the weighted construction can omit length seven.
+* After preparing the initial comparison I also checked the new fractional passage in work/ams-scores-v3-body.tex, SHA-256 f058495966c7b6170993ba2193276c147b38e1140e75417fa9e06df0376aab12. Its $s=448$, $t=1024$ and $u=2^{32}$ give a lower coefficient $0.0008616791414267\ldots$, or $0.3860322539\ldots$ per vertex before rounding down. Its union, vertex tail, and final deletion comparisons hold, including $1/(d+2^{-15})=8.01086160\ldots$. If both lengths are to appear, additionally impose that the initial edge count at each length is at least $Q/2$ with failure probability at most $8/Q$. The stated deletion counts vertices only and does not directly control lost edges. Instead use the incident-degree estimate in my table, or append one isolated edge of any missing length far from the others. Neither the separation nor the maximum degree needs both lengths represented. This is a wording precaution. A graph with edges only among these lengths follows directly.
+* If instead using the optional stronger $(3419,-3187,3394)/3626$ and $\tau=2697/20000$ from my prior review, use coefficients of $Z$ in those proportions and replace the disjointness gap by $1121/140000$. In the three-length table replace $44/16$ by $10000/3626$ and the prefactor $16/15$ by $3626/3419$, bounding the two positive terms by the larger coefficient. For the whole-space passage replace $30/16$ by $6813/3626$. A fourth column $(s,10^6p,10^7b,D_*,q_*)=(14336,119046,300,65536,42/5)$ is then valid. Its exponent for the high-degree estimate is below $-521$. It requires this stronger sinc estimate. If using the older signed Gram selection with that optional schedule, $t=34$ gives only $8.000303796882\ldots$ and fails the stated $8.004$ target. At $t=35$ the bound is $8.011531839761\ldots$ with total degree $1270080$. The direct argument avoids this sensitivity.
+* Arithmetic stress checks ran in memory under isolated Python with fractions and factorial bounds. For my three columns the lower coefficients are $0.00082636194165\ldots$, $0.00009547429205\ldots$, $0.00000997107366\ldots$. The exponents $(s-1)b$ are $0.378675$, $0.389025$, $0.4013982$. The high-degree exponents are at most $-11.232$, $-119.6032$, $-1196.032$, respectively, and the final ratios exceed $8.01086$, $8.33380$, $8.37504$. The fourth column with the stronger coefficients gives $0.00003114254965\ldots$ and a final ratio above $8.40005$. For the general sampling lemma the rounded Chernoff exponent is above $0.700217$ after multiplying by $24/(1+1/65536)$, and the two deletion terms are at most $0.00062501/w$ and $0.00006104/w$. The exponential comparisons use positive Taylor sums and the geometric series for the remainder, not floating point decisions. These checks supplement the proofs, without any extra code files.
+
+## Rank passage and insertion points
+
+The file work/ams-rank-extra.tex has SHA-256 3cf98481f6bef353b6564c93008f82eec373be742ae6821ec804d967c4e1593c. Against the hash of ams-rank-body.tex above replace lines 127–154 inclusive, beginning with the lemma labelled rk:large and ending just before the section on the rational line. Change $5r/7$ to $6r/7$ in the abstract at line 4 and Theorem 1 at line 39. The old third occurrence is in the replaced passage. The new theorem is unnumbered and keeps the existing labels and numbering. Suggested sentence after the abstract lower bound follows.
+
+~~~tex
+Allowing the rotations and measures to vary under these two conditions,
+we show that the least possible support size has double logarithm
+$55r/63+\Theta(\log r)$ in base two.
+~~~
+
+After line 44 one may emphasize that this optimization only imposes the two measure bounds and independent rational cosines in the prescribed interval. It does not optimize over admissible phase tests, and gives no lower bound for arbitrary critical subgraphs.
+
+The new lower bound uses fibre maxima before conditioning. Only a factor $1/P$ is lost. At threshold $7/8$ this gives exponent $6r/7$. There is also a genuine logarithmic correction to the best asymptotic exponent. A longest sequence in which each rotation lies outside the additive subgroup generated by its predecessors can concatenate across two tensor-independent slices. Leaving one coordinate until last counts every support power there, by nonintegrality of the trace of a generator. Averaging that choice yields the extra logarithm in the exponent. The entropy proof is separate because the subgroup quotients need not be infinite. The total variation lower estimate $2M-1$ for the largest atom on a moving coset also covers finite-order translations. Integrating all thresholds gives a constant loss instead of losing a power of $r$ at a single threshold. The upper construction uses rotations with independent prime classes, an explicit convex mixture of two uniform power boxes and a translation box in the radical basis. A central binomial coefficient supplies enough primes through $2r^2$. These give the stated matching order of the correction. They do not identify its precise coefficient.
+
+I checked the combined source in memory for balanced environments, unique labels and defined references, with 45 labels and 108 references and no missing targets. This was a structural check, not a PDF build. I also checked the elementary upper-bound parameters with rational arithmetic for $64\le r\le20000$ and the logarithmic inequalities at the endpoint by rational bounds. The proofs in the text cover all $r\ge64$ without extrapolating tests.
+
+## Time
+
+2026-12-13 UTC, including context resumption. Review and replay 00:09:07–00:09:38, 00:12:10–00:13:42, 00:16:42–00:16:58 and 00:19:32–00:20:15, 182 s. Mathematical development 00:10:31–00:12:10, 00:13:42–00:14:43, 00:15:26–00:16:07 and 00:16:58–00:19:06, 329 s. Assembly and writing 00:09:38–00:10:31, 00:14:43–00:15:26, 00:16:07–00:16:42, 00:19:06–00:19:32 and 00:20:15–00:21:21, 223 s. Total 734 s. No repository edits, external contact or publication.

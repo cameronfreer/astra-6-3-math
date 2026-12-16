@@ -1,0 +1,52 @@
+# Integer spheres, author-side mathematical record
+
+Draft intended for lattice.tex. This is an author calculation and internal adversarial check, with no independent-review or formal-verification claim. It gives a singly exponential bound in dimensions d≥5 for any finite list s=√a_s/b. No change to the planar or spatial exponent is inferred.
+
+## Versions and sources
+
+```
+2CF3A16086A79B4CCC769AE4B8C809732105EE5BFA5744A1A88D408F2285BDBB  work/ams-rotateplus-body.tex
+D4F1BA529636D97049DCEDC8F2EC602129CE15DACAC43AA4A7452B9C14CAA352  work/ams-rotateplus-check.py
+1E89FA545656C4B92F5EE79B04593777519696E39FAE9A2FAF7F107CB0BC24F5  releases/v1.11.0/reflection.tex
+28E48D1700DD93C58F25D1B8AFB65580BD8089E267E3296913B07CA42B84760E  releases/v1.13.0/obstructions.tex
+D0D4EC195577F942403EDD09A8A9C6152F4707C666031F7F35367385D9EF345A  releases/v1.1.0/radicals.tex
+5264BBCB72F2F360E60B6ED75E0F794FAB1905B32EBCDCEF1665A3BE377D3C1A  releases/v1.7.0/scores.tex
+05AC1497D7B05E7695884EA27CAEE70F7C3C5DB3C92F0B82A518595CC766CA42  research/hadwiger-nelson-finite-transfer.md
+```
+
+I compared James Davies, [Measurable obstructions for unmeasurable colourings, arXiv:2610.12301v1](https://arxiv.org/html/2610.12301v1), abstract and Theorem 1.1, §§5–6 particularly Lemma 5.1 and Theorems 5.2, 6.3, with the repository note. Davies already gives the rational-point conclusion in the stated arithmetic range and uses exceptional proximity to nonzero rational frequencies across the averaging family. The proof here uses direct Gaussian expansion on the entire d-dimensional shell, quantitative singular-series bounds and a divisibility schedule varying with denominator range. No estimate or qualitative compactness claim from that preprint is used as a premise. Credit for the translation and rotation method in dimension two belongs to Benjamin Przybocki, *A finite construction of a six-chromatic unit-distance graph*, unpublished manuscript, 2026, §1 and Appendix A. The body follows the bibliographic identification in the reflection article. No private numerical bound or theorem is required.
+
+The matrix proof adapts reflection v1.11.0 §§7.2–7.3 to ordered labels and arbitrary lengths. Section 8.1 of that paper is the only mathematical dependence for the maximum degree assertion, using scores v1.7.0 §7.1. Rational integral denominators replace the need for algebraic quadratures in the output. The labelled criterion is proved directly, with radicals v1.1.2 Proposition 5 giving a second admissible input. The conditional phrase in Corollary 5 separates the analytic part for d≥4 from its use with Theorem 1. Proposition 4 needs only d≥2 and a free finite-rank group. The upcoming four-dimensional article can use both statements.
+
+## Claims, challenges and resolution
+
+* I tested the planar double-difference bottleneck of reflection against the character obstructions before changing dimension. There are separate losses from two Gram estimates, from polynomial moment order and from the entropy of the nets of phases. A higher moment alone did not reduce the B⁴ power in that argument. This observation is specific to that calculation. It is no impossibility result for the plane.
+* Lemma 2 admits R nonintegral, with R² integral. Orthogonality sees R², and using ⌊R⌋ in arc widths still gives q|w|/R≤5. The half-exponent Gaussian majorant per coordinate is at most 10 and the normalized arc tail is at most (14+12+14)16^d P^(2−d/2). I checked the residue sign by transforming the shifted Gaussian at m/q and evaluating at residue r. Both endpoint choices at swallowed rational arc boundaries have measure zero. The polar inversion gives the factor d vol(B)/2 times exp(−π), including the 2 from the change to squared radius. The singular series lower bound uses independent odd and 2-parts. The first possible dyadic error is q=4, since g₂(a,0)=0. The bound for a centre of denominator t sums all q divisible by t. Replacing this with a tail over q≥t loses a power and breaks the schedule.
+* The rounding kernel is linear interpolation in each variable. The Fourier coefficients of the tent really are nonnegative and sum to one. All translates, including the case of a tie at half an integer, are handled by one distance bound. Near an integer the comparison uses the small residual and the direct rounding error. Substituting P, the normalized loss before division by the singular series is at most 2^(320−70d) d^(10−2d) u^(4−d), so d=5 controls the uniform bound. The shell count is already far above the required atom threshold.
+* In Proposition 3 a single lift of each lattice character is used at all j. The scale sequence may have repetitions. In an index interval of length H it acquires the corresponding entire lcm at least once, counting the left endpoint and excluding the right. Comparing the first and last nonintegral centres for that range then forbids more than H occurrences. Cost and bit growth are both geometric, with no hidden product over the palette or the lengths.
+
+* In Proposition 4 the finite torus preserves every test against every support difference. Each coefficient is a positive semidefinite rank at most one matrix, and the sum of their traces is one. Unwrapped label pairs give a subprobability dominated entrywise by the autocorrelation. Filling arbitrary omitted labels and discarding missing matrix mass cost 4ζ in total, then normalizing costs ζ. I counted both sides for wrapped pairs. A single distribution of translated tables serves every length. For the matching argument the unnormalized sum of A_s with coefficients λ_s is essential. It has mean row sum at least 1−ζ and contributes more than 124/(128u) for every colouring, meeting 123/(128u). All other matching hypotheses are the matrix bounds in §8.1. The extra induced edges may be included even when λ_s vanishes. Weight denominators are per length. A real λ need not give rational aggregate weights.
+* The certificate uses the entire simplex at frequency zero, and the tangent sum-zero space elsewhere. Strict slack allows a perturbation of D₀ making finite interval verification terminate. The fact that graph construction uses only bounded arithmetic is separate from obtaining a proof of a supplied radial inequality. The analytic scope paragraph gives effective integral approximations in ACA₀, without asserting a formalization or an equivalence decision for arbitrary measurable obstructions.
+
+## Checks and timing
+
+I ran the standalone script under CPython 3.12 with `python -I -B work/ams-rotateplus-check.py` and again adding `-O`. Both completed normally with the following deterministic output.
+
+```
+Scalar parameter pairs: 42
+Primitive local coefficients: 9312
+Refinement windows: 4945
+Lost scale and parity controls: passed
+```
+
+Inputs are supplied in the script. It computes primitive Fourier contributions by subtracting proper divisors from exact counts of sums of squares modulo q≤96 for d=5,6. It also constructs 777 increments including the initial value. Deleting one level keeps denominator seven beyond its allowed range, and the single-radius d=5 parity test at radius 64 has exact average one while the rounded multiplier has magnitude below one half. These are controls on the need for averaging and the proof of the window property. They do not certify an entire infinite-dimensional argument or evaluate the full witness.
+
+Activity intervals on 2026-12-13 UTC, estimated from the session clock, include mathematical investigation of the original planar direction. No time for the four-dimensional proof is charged here.
+
+| Work | Intervals | Seconds |
+|---|---|---:|
+| Mathematical investigation | 07:06:50–07:17:20, 07:17:45–07:20:09, 07:20:18–07:20:39, 07:21:26–07:21:54, 07:22:21–07:22:35 | 837 |
+| Source, proof and computational review | 07:06:10–07:06:50, 07:17:20–07:17:45, 07:20:09–07:20:18, 07:21:54–07:22:21, 07:26:04–07:26:31, 07:26:51–07:27:51 | 188 |
+| Article and record assembly | 07:22:35–07:26:04, 07:26:31–07:26:51, 07:28:47–07:29:28 | 270 |
+
+Total 1,295 author-work seconds. Files under work only. No build, repository mutation or publication.

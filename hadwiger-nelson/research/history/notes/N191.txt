@@ -1,0 +1,100 @@
+\subsection{Integer weights from tangent lines}\label{at:tangent}
+
+Here we give a calculation of the certificate entries which does not use inverse trigonometric functions. It works for every integer $u\ge1$. Put
+\[
+        p=2^{25}u^2,\qquad D'=2^{22}pu,\qquad
+        c=683565275/2^{32},\qquad J(x_1,x_2)=(-x_2,x_1).
+\]
+In this subsection $J$ denotes only this quarter turn. We have
+\begin{equation}\label{at:pi}
+                    1-2^{-29}<2\pi c<1 .
+\end{equation}
+For instance in $\pi=16\arctan(1/5)-4\arctan(1/239)$ the first eight terms of each alternating expansion, with the first omitted term bounding the error, suffice. The identity follows by the tangent addition formula, the angle on the right divided by four being in $(0,\pi/2)$.
+
+For $w\in\mathbb Z^2$ let
+\[
+  T_1(x)=\prod_{j=1}^2(1-|x_j|)_+,\qquad
+  \pi_w=\int T_1(p e(t)-w)\,d\omega(t).
+\]
+Keep only $|w_j|\le p$ and $\big||w|-p\big|\le\sqrt2$. These conditions include every $w$ of positive mass. They are tested with integers by squaring the coordinate bounds and using $(|w|^2-p^2-2)^2\le8p^2$.
+
+\begin{proposition}\label{at:ints}
+For a retained $w$ put
+\begin{equation}\label{at:tangentmass}
+ \begin{aligned}
+ d_w&=(p^2-|w|^2)/(2p),&
+ I_w&=\int_{-2}^2 T_1\big(d_w w/p+sJw/p\big)\,ds,\\
+ x_w&=2^{22}u\,c\,I_w,&
+ m_w&=\operatorname{tr}_{24}\big(\max(0,\lfloor x_w\rfloor-1)\big).
+ \end{aligned}
+\end{equation}
+Here $\operatorname{tr}_{24}$ retains the first 24 significant binary digits of a nonnegative integer, or all if shorter, setting the remaining digits to zero. Put $m_w=0$ for all omitted displacements. Then
+\begin{equation}\label{at:rounding}
+       (1-2^{-22})\pi_w-3/D'\le m_w/D'\le\pi_w ,
+              \qquad m_{-w}=m_w\le 2^{23}u .
+\end{equation}
+For a displacement in the coordinate bounds a fixed number of integer arithmetic operations, comparisons, binary length queries and shifts on integers of $O(\log(2u))$ bits gives $m_w$. Each numerator is described by a 24-bit integer and a shift of $O(\log\log(4u))$ bits.
+\end{proposition}
+
+\begin{proof}
+Write $l=|w|$, $v=w/l$ and choose $t_0$ with $e(t_0)=v$. On the support of the integrand for $\pi_w$, the scalar product $v\cdot e(t)$ is positive and $|\sin(t-t_0)|\le\sqrt2/p$. Thus we need only $|s|\le2$ in $t=t_0+s/p$, since $\sin(2/p)>\sqrt2/p$. Taylor's formula gives
+\[
+ \left|p e(t)-w-(d_w w/p+sJw/p)\right|
+ \le \frac{s^2}{2p}+
+        \frac{(p-l)^2(2p+l)}{2p^2}
+                  + |s|\frac{|p-l|}{p} <\frac8p .
+\]
+The middle term is the error in replacing $(p-l)v$ by $d_w w/p$. Since $T_1$ is $\sqrt2$-Lipschitz,
+\[
+      |p\pi_w-I_w/(2\pi)|<\frac{32\sqrt2}{2\pi p}<8/p .
+\]
+Consequently $|x_w-2\pi c D'\pi_w|<8D'/p^2=1/u$. Taking the integer part and subtracting one, with negative results set to zero, gives an integer between $2\pi cD'\pi_w-3$ and $2\pi cD'\pi_w$. Truncation loses at most a fraction $2^{-23}$. Apply \eqref{at:pi} and $\pi_w\le2/p$ for \eqref{at:rounding}. The symmetry follows from $T_1(-x)=T_1(x)$.
+
+For the algorithm, cut $[-2,2]$ at each solution where one of the nonconstant affine arguments of $T_1$ is $-1,0$ or $1$. There are at most seven intervals. On $[l_0,l_1]$ let $A_i,B_i$ be the endpoint values of the two tent factors at $l_i$. The contribution is exactly
+\[
+      \frac{l_1-l_0}{6}(2A_0B_0+A_0B_1+A_1B_0+2A_1B_1).
+\]
+Indeed both factors are affine on this closed interval. All the rational operations have bounded depth and fixed degree in the inputs. No reduction of fractions is necessary, and the floor uses integer division. This proves the asserted operation and length bounds.
+\end{proof}
+
+\begin{corollary}\label{at:periodic}
+Fix a rational unit vector $n$ and a rational vector $b$ of norm at most two. Take $u=2^t$ and retain the values of $t$ for which $w=pn+b$ is an integer displacement in the stated bounds. Then $m_w/u$ is constant for all sufficiently large retained $t$. In fact put
+\[
+                B=2^{22}c
+             \int_{-2}^2 T_1(-(n\cdot b)n+sJn)\,ds .
+\]
+If $B=0$ then $m_w=0$ for $u\ge4$. Otherwise let $B_-$ be the greatest number strictly below $B$ of the form $j2^l$ with integers $1\le j<2^{24}$ and $l\in\mathbb Z$. Then
+\begin{equation}\label{at:direct}
+    m_w=u B_- \qquad\text{if}\qquad
+ u\ge4,\quad uB_-\in\mathbb Z,\quad u(B-B_-)\ge2 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Substitute $w/p=n+b/p$ and $d_w=-n\cdot b-|b|^2/(2p)$.
+The two arguments of $T_1$ differ by at most
+\[
+           \frac{2}{p}(1+2/p)+\frac{8}{p}<11/p .
+\]
+The integrals differ by less than $64/p$, so $|x_w-uB|<2/u$. This proves the case $B=0$. Otherwise $m_w$ is the largest integer of the form $j2^l$, $0\le j<2^{24}$, $l\ge0$, that is at most $\max(0,x_w-1)$. The stated conditions give $uB_-\le x_w-1<uB$. Scaling by $2^t$ preserves the set of numbers $j2^l$, so no further candidate is possible. The predecessor is computed by setting $l=\lceil\log B\rceil-24$ and $j=\lceil2^{-l}B\rceil-1$, also when $B$ is a power of two. The two tests on $u$ thus hold eventually and can be decided by comparing integers.
+\end{proof}
+
+\subsection{The certificate and graph}
+
+Use $p,D'$ and the integer weights of Proposition~\ref{at:ints} with the $u$ of Theorem~\ref{at:main}. The sites are the centres of the $h^2$ cells of side $1/p$ in $D$, where $h=8192p$. Their dyadic depth is $2e_*+90$. Give an unordered pair of difference $w/p$ the weight $w_e=2m_w/(D'p^2)$. For any labelling, the sum over agreeing pairs with the true weights $2\pi_w/p^2$ equals the energy of the corresponding rectangular colouring, by integrating the two coordinate overlaps for the two orders. There are fewer than $38p$ displacements in the shell by \cite[\S8.3]{dp}. Since $M/u=\epsilon$, the sum over agreeing pairs with the integer weights divided by their common denominator exceeds
+\[
+ (1-2^{-22})\epsilon-3\cdot38p M/D'
+    =(1-115\cdot2^{-22})\epsilon
+    >(1-29\cdot2^{-20})\epsilon .
+\]
+As in \cite[\S9]{dp}, integrate the area of the intersection of $D$ with its unit translate. The sum $W$ of all weights satisfies
+\[
+ 0<W\le M(1-\beta_D),\qquad
+       \beta_D=(4\cdot8192-1)/(\pi M)>162\cdot2^{-20}.
+\]
+Write $\Omega_2(t)=\int\cos(2\pi t\cos\theta)\,d\omega(\theta)$ and $r_e=|w|/p$ for the centre distance. The estimate of \cite[\S11]{en}, applied as in \cite[\S9]{dp}, gives
+\[
+        \sup_{t\ge0}\sum_e w_e|\Omega_2(r_et)-\Omega_2(t)|
+                                      <3M/(4\sqrt p).
+\]
+Here the weights have only decreased and $M/\sqrt p=\epsilon/(4096\sqrt2)$. With

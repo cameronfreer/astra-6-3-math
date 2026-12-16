@@ -1,0 +1,117 @@
+# Finite checks for Averages over scales and the five-colour problem in the plane
+
+The 63-interval estimate and the bound of $E_4(212)$ vertices passed the exact scalar checks in both Python modes. The degree bound is $E_3(212)$. All 32 new tests and the 29 tests of the imported opposite-directions checker passed in both modes. I found no numerical change needed in the manuscript.
+
+## Scope and sources
+
+The following references are to the ordinary articles and their equation numbers.
+
+* **SH** is the supplied 20-page article body. Its Fourier projection (7), crossing paths, angular transport and construction theorem are mathematical inputs. The script checks the arithmetic implications, finite label configurations and a small exhaustive example. It does not establish the analytic or topological results by calculation. No full graph or terminal grid was generated.
+* **OP** is [Opposite directions and simultaneous scales in the five-colour problem, v1.5.0](https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/opposite.tex). The checker uses the adjacent [OP numerical checker](https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/scripts/hn_opposite_scales.py) for sparse binary operations, angular parameters, geometry and the labelled Fourier gap. These are the published v1.5.0 files. I matched the source and checker to tmp/pdfs/ams-opposite.tex and work/hn_opposite_scales.py respectively by byte digest. SH supersedes the interval and tower calculations of OP for this application.
+* **PL** is [A quantitative obstruction to five-colourings of the Euclidean plane, v1.3.0](https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/releases/v1.0.0/plane.tex), especially (B6), (O14), (O16), (O19), Lemmas 14, 15, 26, 31, 33 and Theorem 32. **RG** is [Unit-distance graphs from finite Fourier certificates, v1.1.2](https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/radicals.tex), Definition 1, Theorem 2 and §6. The tower comparison uses the fixed RG estimate, with no newer transfer assumed. The underlying finite six-colour construction is due to Benjamin Przybocki, *A finite construction of a six-chromatic unit-distance graph*, unpublished manuscript, 2026, Theorem 1.
+* The hashes below were computed on local files. This was an author-side reproduction with no external contact, repository edit, commit or publication.
+
+## Replay
+
+Put hn_shift.py and test_hn_shift.py next to the OP file hn_opposite_scales.py. The runtime requires Python 3.9+ and uses the standard library. Both new files and the imported checker parsed with the Python 3.9 grammar. Runs used CPython 3.12.14, Windows x64, with the ordinary integer digit limit 4300. A separate Python 3.9 runtime was not tested. Numerical comparisons in the checker use integers and exact fractions. The tests pass three floating-point values deliberately to check rejection. Neither the new files nor the imported checker contains Python assertion statements.
+
+From the repository root after placing both files in scripts, the portable commands are
+
+~~~text
+python -B scripts/hn_shift.py
+python -B -m unittest discover -s scripts -p test_hn_shift.py -v
+python -B -O scripts/hn_shift.py
+python -B -O -m unittest discover -s scripts -p test_hn_shift.py -v
+~~~
+
+From the shared working directory the corresponding invocations were
+
+~~~powershell
+$py = 'python'
+$env:PYTHONHASHSEED = '17'
+& $py -B work/hn_shift.py
+& $py -B -m unittest discover -s work -p test_hn_shift.py -v
+& $py -B -m unittest discover -s scripts -p test_hn_opposite_scales.py -v
+$env:PYTHONHASHSEED = '803'
+& $py -B -O work/hn_shift.py
+& $py -B -O -m unittest discover -s work -p test_hn_shift.py -v
+& $py -B -O -m unittest discover -s scripts -p test_hn_opposite_scales.py -v
+~~~
+
+I additionally loaded the OP checker directly from the repository in an isolated interpreter, using the following commands. The four checker outputs, after LF normalisation, were byte-identical.
+
+~~~powershell
+& $py -B -I -c "import runpy,sys;sys.path.insert(0,'scripts');runpy.run_path('work/hn_shift.py',run_name='__main__')"
+& $py -B -O -I -c "import runpy,sys;sys.path.insert(0,'scripts');runpy.run_path('work/hn_shift.py',run_name='__main__')"
+~~~
+
+The following older PL checks were replayed separately with assertions enabled. The first requires assertions.
+
+~~~powershell
+$env:PYTHONHASHSEED = '17'
+& $py -B scripts/check_hn_five.py
+& $py -B scripts/check_hn_growth.py
+& $py -B scripts/check_hn_annulus.py
+& $py -B scripts/check_hn_plane_angular.py
+~~~
+
+All invocations exited successfully. Direct checker runtimes were 1.08 and 1.69 seconds. Test execution excluding interpreter startup took 0.99 and 0.92 seconds for the new suite. The PL replays reproduced the 31-site and 1,939-site enumerations, the 100,585-vertex bound, 450 four-edge paths, the seven spindle intervals, 1,459-step return, 125 pentagon triples, 484 four-cycle comparisons, 3,110 window lists and 40 contact cases.
+
+## Exact output
+
+~~~text
+OP cycles (10, 15, 12) masks (9, 7, 5) words and comparisons (66, 100, 396)
+Intervals 63 radii per interval 332306998946228968225951765070086144
+nu h_* 3064996927738327039996184611244957422537673051907306618
+nu epsilon 24519975421906616319969476889959659381005071857035092944 terminal depth 49039950843813232639938953779919318762010143714070185953
+Compressed supports 65535 max 3/4 raw max 108/97 raw failures 20524
+Target failure below 12993/65536 conditional margin 55/65536
+Parent depth difference 633318697598981 N_0 1033017668127726734904 floor(c N_0 / A) 13
+Translation losses in disk-error units (427, 273, 242)
+Gap 3/4 Fourier margin at least 17/80
+Vertices and height below E_4(212), degree below E_3(212)
+~~~
+
+## Application checks
+
+1. **Geometry and depths.** SH (1)–(8), (32)–(33), checker lines 29–153. The OP routines reconstruct the two-family counts, dyadic rounding and growth tails. The checker compares the exact integers $P$ and $2^{412}(n_j+1)/\rho_j^2$ by binary positions, proves every positive tolerance used in the argument exceeds $Y^{-1}$, and runs all 63 interval endpoints against the closed form. The last depth is the least integer satisfying both mesh constraints. The powers $\nu h_*$ and $\nu\epsilon$ have bit lengths 182 and 185. The printed margins use $2^{182}$ and $2^{186}$ respectively. Terms $a2^{-e}$ with huge signed exponents are compared after clearing rational denominators and applying the sparse carries of OP. No powers with unmanageable digit counts are expanded.
+2. **Inverse proportion and exclusions.** SH (9)–(15), Lemma 3 and Remark 4, lines 156–278. The geometric tail is at most $2/\pi<1$. The alternating-strip calculation integrates the piecewise linear overlap, giving $5/12$ and the deficit $1/(12k)$. For the four-by-four compression the one-dimensional cell kernels are computed by the primitive of the triangular overlap function. The two-dimensional products and mean have denominator 1728. The correction is $576/1728=1/3$. All 65,535 nonempty supports are enumerated by changing one membership at a time. Without the correction, 20,524 supports fail and the maximum is $108/97$. With the correction, the maximum is $3/4$. A second run using ordinary subset order, direct summation and piecewise linear integration gave the same totals independently. The conditional comparison checks the boundary, first-drop and product costs, the source rounding loss, marginal and joint densities, and the strict projection and exclusion margins. The local exceptional fraction is between $4958/10^9$ and $4959/10^9$.
+3. **Two projected colour distributions.** SH (16)–(24), lines 281–352. At $\sigma=h_*$ the missing-edge and witness energy losses still leave strictly more than $\tau/8$. The checks include the averaged kernel estimate near zero and away from zero, both shell coefficients, the enlarged separated-disk overlap, the annulus even when $5L_0\ge1$, four translated cancellation grids, the adjoint norm, the output differences, and the tail for $\sigma=R$. Each term in $2^{30}(\sqrt{x}+x)$, with $x=\Delta/Y^2$, is less than half $Y^{-1/2}$. This excludes a ratio-dependent loss in the arithmetic of (24).
+4. **Projected holes.** SH (25)–(29), lines 355–421. The exact comparison is $2P\mathcal JY^{-2}<R_v/16$. The code checks the tree measure constants, angular mass in the $5R$ disk, both possible dyadic residues of the one-third shift, and $17\cdot2^{-20}<2^{-14}$. It sums both parts of the discarded area using the actual finest radius. The survivor denominator is $32b_0$ and $13<cN_0/A<14$, so the printed strict lower bound 12 is valid. Bernoulli's inequality with $m=1/c$ gives $(1-c)^m<1/2$. A final exact comparison bounds both remaining masses strictly below the witness mass.
+5. **Angular sampling.** SH (30)–(33) and §§6.3–6.5, lines 424–536. The two-sample expectation contains the product $h_*^{-8}$ and the self-pair term is separately present. The pole estimate includes the two single integrals and the double integral. All expectations together are strictly below $\xi_0^2$. In addition to OP transport and disk estimates the checker includes random orientation of the spindle, actual collision starts, angular pullback and image losses, the auxiliary-pair square-root term in both orders, and the 25 extra collision removals in each of six rotations. Both disks charge $2\xi_0/d_0^2$. A common shift and random turn give a joint density at most $16/d_f^3$, with $32\gamma$ charged to the two marginals. OP enumerates all cycle classes, admissible masks, prescribed labels, six-slot words and 396 comparisons of periodic words. During development a sign error in the program's first transcription of $\omega/(Jd_f)$ was caught and corrected. Its reciprocal logarithm is $\nu\omega+\log J-\nu d_f$. The paper already used the correct expression.
+6. **Local growth and graph.** SH (34)–(36), §§7–8, lines 539–608. Only relative area inside a test disk is used for the true exception. The code divides both allowances by $\rho_j^4/(n_j+1)^2$, and checks the intermediate costs $3,12,25,53$ and the three graph costs $427,273,242$ in the indicated units. The final test uses $100585<2^{17}$. The OP certificate routine evaluates all 25 simplex entries, the weighted agreement, mass, gap and radial margin. The new grid depth $L=2^{188}$ gives $s/r_*^2=2$. The sparse comparison gives $X\le 2^L$ and $4+2^{23}L<2^{212}$. Thus $Z<E_2(212)$, as required for the RG size and degree claims.
+
+The new suite includes 1,331 direct rational comparisons, non-dyadic denominators and ties with exponent gaps of $10^{100}$. It checks every kernel against a separate piecewise integration on four periods and four radii, all 625 count patterns for a two-generation tree, and endpoint containment through 36 shifted dyadic levels. Deliberate failures include 62 or 64 intervals, a weaker projection, too small a cell offset, misses in both directions of the conditional threshold, changing the low-set power from four to two or five, missing a cancellation grid, reducing the residue spacing by one, rounding the survival ratio up to 14, losing a diagonal or an ordered branch, a reduced angular turn, replacing the local error by $2^{-16}$, weakening $L$, reducing the tower top to 211, and a corrupted Fourier margin.
+
+## Digests
+
+SHA-256 values refer to source file bytes. Standard output was normalised to LF before hashing.
+
+| File or output | SHA-256 |
+|---|---|
+| work/hn_shift.py | 50242c5c4b213c12872b44b3c1eaf2e058d83e6c84840f5a11b5678f67e0c372 |
+| work/test_hn_shift.py | b7bae5e6c2cca0f22633adca190a7aeed50cb540619649967956656f97a62f09 |
+| SH checker stdout | b3aae6b0e546c3ddd5a29eca323cae61d435aeba35e83203098aa0094ee69f73 |
+| work/ams-shift-body.tex | bc0579292f3e941741757578589c3e6a96df4a0d2f3c07ccc11488863a4b9347 |
+| work/ams-shift-review.md | a88bbe586d32599a84b7ea80245ab76dc43146137e960dddf35ab49bbbadbeaf |
+| releases/v1.5.0/opposite.tex | 44f70bd8be9824c4ae986449ff00174f7b031773cc86683ab930d5c0cc490884 |
+| scripts/hn_opposite_scales.py | 6d503a4d08bb7d69dc084dac4cbeb6a95aa79cbf6a82ff28954e3ce7a6a3613b |
+| scripts/test_hn_opposite_scales.py | 75690b2deaa3d976658645c5a3c3f19a551e472ca47bc7c90d2920e0652b3f5a |
+| releases/v1.0.0/plane.tex | 965f34d8c226b9a0692d23abedf58a0f4122c01d475772068295d6139d490ed0 |
+| releases/v1.1.0/radicals.tex | d0d4ec195577f942403edd09a8a9c6152f4707c666031f7f35367385d9ef345a |
+| scripts/check_hn_five.py | 58de3602c8dabfcf5ce0ce1912636754aa659c92aacbdbd0f9df27048159e779 |
+| scripts/check_hn_growth.py | 093cb88852d709ce7b71c8760db629d679acd974690402d002b5a26b9ff9c916 |
+| scripts/check_hn_annulus.py | 91e0c04922ff876abc623679a8051c929a1fcdaac9978a80cb138b7c0b99c616 |
+| scripts/check_hn_plane_angular.py | d369b6de13856e617ce7a4f24880f23af8d268a38c2cf11da78a689cb9249cd4 |
+
+## Additional time on 2026-12-12 UTC
+
+| Start | End | Seconds | Allocation | Work |
+|---|---|---:|---|---|
+| 23:11:45 | 23:12:51 | 66 | Mathematics | Matched equations, OP interfaces and scalar inequalities |
+| 23:12:51 | 23:15:21 | 150 | Assembly | Implemented exact estimates and exhaustive finite example |
+| 23:15:21 | 23:17:15 | 114 | Assembly | Added failure tests and corrected checker diagnostics |
+| 23:17:15 | 23:18:43 | 88 | Review | Replayed both modes, support scripts and direct exhaustive calculation |
+| 23:18:43 | 23:19:52 | 69 | Review | Recorded applications, hashes and reproduction steps |
+
+Total 487 seconds. Mathematics 66, review 157, script and test assembly 264. Publication time zero.

@@ -1,0 +1,781 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\eph}{\mathrm e}
+\begin{document}
+\title[Short arcs on rotated grids]{Unit steps and short arcs on rotated planar grids}
+\begin{abstract}
+Let an arc have length at least $2^{-s-1}$ and at most one radian. We approximate a mixture of rounded arc translations by translations through exact unit vectors, in operator norm with error $\eta$. The orientations in the mixture are the same for every arc and differ from the identity by less than $2^{-10s}$ at every real embedding. For fixed $\eta$ the construction uses at most $2^{2^{O(s^2)}}$ vertices. We apply the comparison to the five-colour problem. On each individual grid some short arc has large monochromatic operator norm. A corresponding lower bound after averaging the grids would give a doubly exponential bound in the bit length of the agreement estimate. We give a finite sufficient condition in terms of the overlap of two sets of vertices obtained by deleting vertices of small weighted degree. We prove that an analogous test using unweighted counts of long monochromatic walks fails for some admissible samples.
+\end{abstract}
+\maketitle
+
+\section{A comparison on all short arcs}
+
+Use $\eph(t)=\exp(2\pi\ii t)$ and binary logarithms. Identify a vector in the plane with a complex number. For a finite set $W$ and a random displacement $w$, the translation operator is $f(x)\mapsto\EE f(x+w)$ for $x\in W$, with zero extension. Use counting measure and the $2\to2$ norm. For an interval $I$ of angles, let $y_I$ be uniform in angle on the corresponding unit arc. Write
+\[
+                z_I=p^{-1}\lfloor p y_I+v\rfloor ,
+\]
+with independent $v$ uniform on $[0,1)^2$ and coordinatewise floor.
+
+The comparison of exact and rounded displacements by averaging over rotations originates in the construction of Benjamin Przybocki \cite{P}. In the global version of \cite{LR} the error in this comparison must be smaller than the lower bound on agreement. The local criterion of \cite{AR} allows a fixed error on each arc. We obtain a fixed error with a different reference operator, acting on several rotated grids by an average.
+
+\begin{theorem}\label{thm}
+Let $s\ge1$ and $a\ge3$ be integers. Set
+\begin{equation}\label{parameters}
+\begin{aligned}
+ \delta&=2^{-a}, & n&=2^{11+4a}, & \omega&=2^{-12-4a},\\
+ b&=12a+42, & B&=2^b, & m&=s+b,\\
+ J&=2^{40}B^4m^2\omega^{-2}.
+\end{aligned}
+\end{equation}
+One can choose integers $p,Q$, cosines $t_j\in(0,1)\cap Q^{-1}\ZZ$ for $1\le j\le J$ and a finite set $W$ of algebraic plane points, with the following properties. Let
+\[
+  \beta_j=t_j+\ii\sqrt{1-t_j^2},\qquad V_f=\prod_j\beta_j^{f_j},
+\]
+where $f$ is uniform on $\{0,\ldots,n-1\}^J$. Then $p$ is divisible by $2^{450m}$, $|W|<2^{2^{2J}}$ and $|V_f-1|<2^{-10m}$ even with independent changes of the radical signs. The set contains, for every $f$, the grid
+\[
+             V_f p^{-1}\{0,\ldots,2^s p-1\}^2 .
+\]
+Write $T_{f,I}$ for translation on $W$ by $V_f z_I$. For every interval $I$ with $2^{-s-1}\le |I|\le 1$ there is an average $A_I$ of translations by unit vectors such that
+\begin{equation}\label{norm}
+     \left\|A_I-\EE_f T_{f,I}\right\|\le 9\delta/8 .
+\end{equation}
+The law defining $A_I$ is uniform on a multiset of algebraic directions. Each is within $2^{-2s}$ of the arc. The same comparison holds on any finite set in place of $W$.
+\end{theorem}
+
+For fixed $a$ the quantity $2J$ is quadratic in $s$. The large parameter $s$ enters through the location of the angles and the precision of the grid. The number of powers of each rotation depends only on the tolerance.
+
+For a lower bound $2^{-e}$ on the probability of colour agreement, we use $s=3e+64$. The graph size in Theorem~\ref{thm} is then doubly exponential in $e$ for fixed $a$. A proper five-colouring forces an upper bound on the monochromatic part of the averaged operator. Section~\ref{application} compares this with a lower bound before averaging. Theorem~\ref{overlap} gives a version in which one only has to count intersections of explicitly defined sets. At $a=22$ the desired conditional probability is $1/4096$. Theorem~\ref{dispersion} constrains the Fourier coefficients of the five label indicators themselves. Proposition~\ref{counter} explains why a count of long walks may give a much smaller probability. Section~\ref{coords} treats the size of the full grid of algebraic points of bounded degree and height.
+
+\section{An inverse estimate}
+
+Write $T_q(\cos\theta)=\cos(q\theta)$ for the Chebyshev polynomial and put
+\[
+ P=P_{l,r}=2(T_{l+r}-T_{|l-r|}),\qquad 1\le l,r\le n,\quad D=l+r .
+\]
+Take $A=2^{200m}$, $Q=AL$, and
+\begin{equation}\label{L}
+ 2^{24}B^3 m^2\le\log L,\qquad \log Q\le 2^{25}B^3 m^2 .
+\end{equation}
+On $0\le x<L$ put $t(x)=1-(2L-x)/Q$, $I_P(x)=Q^D P(t(x))$. This is an integer polynomial of leading coefficient $2^D$. Define
+\[
+ W_0=(B^3)!\left(\prod_{q\le B^2,\ q\ \mathrm{prime}}q\right)^{16Bb}.
+\]
+\begin{lemma}\label{inverse}
+Suppose $W_0\mid L$. If
+\[
+       \left|\EE_{x}\eph(\theta I_P(x))\right|\ge \gamma:=\omega^2/16,
+\]
+there are integers $u,v$ and real $\lambda$ such that
+\[
+   \theta=u/v+\lambda/Q^D,\qquad v\mid W_0,\quad v>0,\quad
+                          |\lambda|\le 4A/\gamma .
+\]
+\end{lemma}
+\begin{proof}
+We give the changes to \cite[Lemmas~4--5]{LR} that permit arbitrarily long progressions and angles close to zero. Write $d_B=B(B+1)/2$, $\Lambda=B^3 b$, $t=32Bb$ and $w=tB$. By the mean value estimate of \cite[Lemma~4]{LR}, the $2w$-th moment of the normalized polynomial sum on $[0,L)$, with all $B$ nonconstant coefficients independently uniform modulo one, is at most
+\[
+           2^{144\Lambda} L^{-d_B+\rho},\qquad
+              \rho=d_B(1-1/B)^t<1/1000 .
+\]
+Indeed the moment counts equal power sums through degree $B$ divided by $L^{2w}$. Translation by one preserves all those equalities. We retain the factor $L^\rho$.
+
+For integer shifts $0\le h\le\gamma L/8$ take the coefficient vectors of $\theta I_P(x+h)$. Around each use the box of radii $\gamma/(100BL^j)$ in coordinate $j=1,\ldots,B$. Within each box the modulus is at least $\gamma/2$, by deleting the two ends and perturbing the phases. Thus at most
+\[
+  2^{144\Lambda}(2/\gamma)^{2w}(100B/\gamma)^B L^\rho
+                      \le 2^{256\Lambda} L^\rho \le L^{1/500}
+\]
+boxes can be disjoint, by \eqref{L} and $\log(1/\gamma)\le B/256$. Assign each to a meeting member of a maximal disjoint collection. On at least $\sigma L$ shifts, with $\sigma=\gamma L^{-1/500}/8$, the coefficient in degree $D-1$ gives
+\[
+             \|D2^D\theta h-c\|_{\TT}\le L^{1-D}
+\]
+for one $c$. A gap $1\le j\le2/\sigma$ occurs between two such shifts. For $\tau=\|jD2^D\theta\|_{\TT}>0$, count in a single residue class modulo $j$ containing at least $\sigma L/j$ of them. With $r'=L^{1-D}$ this gives
+\[
+     \sigma L/j\le(L\tau/j+2)(1+2r'/\tau)
+                   \le 4r'L/j+2+4r'/\tau ,
+\]
+since $\tau\le2r'$. Hence $\tau\le16r'/(\sigma^2 L)$, also valid at zero. Reducing the resulting fraction gives
+\[
+ \theta=u/v+\lambda/Q^D,\qquad
+ v\le2D2^D/\sigma<L^{1/32},\qquad
+ |\lambda|\le16 A^D/\sigma^2<L^{1/32}.
+\]
+Here $D\le B$ and $D\log A\le200 Bm$.
+
+On the given interval $2lr\le P'(t)\le16lr$ and $P'$ increases. Indeed $P(\cos z)=-4\sin(lz)\sin(rz)$ and $2nz<\pi/8$. In the expansion of $P'(\cos z)$, subtract the cosine sums for $2(l+r)\sin((l+r)z)/\sin z$ and $2|l-r|\sin(|l-r|z)/\sin z$. The smaller index has the same parity, so the remaining coefficients are nonnegative and sum to $8lr$. All the cosines exceed $1/2$. Freezing the slow factor on successive blocks of $v$ terms and then comparing a sum to the integral gives
+\[
+ \EE_x\eph(\theta I_P(x))=
+  \EE_{x\bmod v}\eph(u I_P(x)/v)\cdot
+   A\int_{1-2/A}^{1-1/A}\eph(\lambda P(t))\,dt+E ,
+\]
+where $|E|\le 2v/L+128\pi B^2|\lambda|v/Q<\gamma/2$. By integration by parts the normalized integral has modulus at most $2A/|\lambda|$ for $\lambda\ne0$. Both factors have modulus at least $\gamma/2$.
+
+Every prime power $q^j$ exactly dividing $v$ therefore has a complete local mean of modulus at least $\gamma/2$ by the Chinese remainder theorem. For $q>B^2$ and $j=1$ the polynomial sum bound in \cite[\S4.4]{RG} gives at most $(D-1)/\sqrt q<\gamma/2$, since $D\le2^{12+4a}$ and $D/B\le\gamma/4$. For $q>B^2$ and $j>1$ averaging over the last digit costs at most $(D-1)/q$ by the derivative test. Thus $q\le B^2$.
+
+For these smaller primes remove the common power of $q$ in the nonconstant coefficients, losing at most $D$ digits. If $j'$ digits remain, let $F$ be the resulting polynomial and $w'=\lfloor j'/2\rfloor$. Averaging shifts by multiples of $q^{j'-w'}$ requires $F'$ to vanish modulo $q^{w'}$ on at least a fraction $B^{-2}$ of residues. Take $c'$ least with $q^{c'}\ge B^3$. If $w'\ge c'$ there are $B$ such residues distinct modulo $q^{c'}$. Lagrange interpolation at these inputs has denominators of valuation at most $(B-1)c'$. Some coefficient of $F'$ has valuation at most $b$, so $w'\le(B-1)c'+b$. This holds also for $w'<c'$. Consequently $j\le16Bb$. This proves the divisibility.
+\end{proof}
+
+\section{Rational directions and a common sample}
+
+Use $N=2^{6m}$, $M=2^{30+8a}$ and take the uniform list
+\[
+ \mathcal U=\{U_j=(N+\ii j)/(N-\ii j):0\le j<M\}.
+\]
+Every entry has argument of absolute value at most $2M/N$. Put $D_U=\prod_{j<M}(N^2+j^2)$. For any three distinct entries $U_j$ there are rational linear forms $x_j$ on the plane satisfying
+\begin{equation}\label{chord}
+   \sum_j x_j(y)=0,\qquad \sum_j x_j(y) U_j=y .
+\end{equation}
+Indeed the three points are noncollinear. Let $D_C$ be the product, over unordered triples, of the absolute determinants with columns
+\[
+                (N^2+j^2,N^2-j^2,2Nj)^t .
+\]
+Inverting the three-column matrix and multiplying the rows by $N^2+j^2$ gives forms of norm below $2^{40m}$ with denominators dividing $D_C$. In particular
+\[
+             \log D_U\le 13mM,\qquad \log D_C\le40m M^3 .
+\]
+
+Take $K=2^{400m}$. For $1\le j\le400m$ choose a rational direction within $2^{-500m}$ of $\eph(2^{-j})$, with denominator at most $2^{1004m}$. One can use the nearest quarter turn as centre and round the parameter in $(1+\ii x)/(1-\ii x)$ to mesh $2^{-501m}$. The required roots of unity and the parameters are algebraic. Let $D_S$ be the product of these denominators. By binary expansion every turn $j/K$ can be approximated to within $400m\,2^{-500m}$ in Euclidean norm by a product of the chosen directions. For $I$ divide the arc into $K$ equal pieces. At each midpoint use the nearest turn of denominator $K$ and the corresponding product. This uniform list $\mathcal S_I$ couples to $y_I$ within $16/K$, and $\log D_S\le 2^{19}m^2$.
+
+Define
+\[
+   p_0=2^{450m} D_U D_S,\quad
+   L=2^{2^{24}B^3 m^2}p_0^2D_C W_0,\quad Q=AL,\quad p=Qp_0 .
+\]
+These satisfy \eqref{L}, since $M\le B$, $\log p_0\le 2^{20}m^2 B$ and $\log W_0\le35B^3m^2$. For an additive character $\psi$ of $\QQ[\ii]$ and positive $H$, say it fits a set $\mathcal B$ with bound $H$ if on that set it agrees with $y\mapsto\eph(\xi\cdot y)$ for one real vector of norm at most $H$. Use
+\[
+                \mathcal B=\{1/p,\ii/p\},\qquad H=2^{300m}.
+\]
+
+\begin{lemma}\label{sampler}
+One can select $t_1,\ldots,t_J$ from the progression $t(x)$ so that for every $P$ above, every rational direction $S$ of denominator dividing $D_S$ and every character $\psi$ of $\QQ[\ii]$, either $\psi$ fits $Q^{2-D}p^{-1}\ZZ[\ii]$ with bound $H$, or
+\begin{equation}\label{small}
+   \EE_{j\le J}\left|\EE_{U\in\mathcal U}\psi(SU P(t_j))\right|<\omega .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lift $y\mapsto\psi(Sy)$ on the two generators of $(D_U Q^D)^{-1}\ZZ[\ii]$ to obtain a real linear form $\Theta$ such that
+\[
+          \psi(Sy/Q^D)=\eph(\Theta(y))
+                     \quad (y\in D_U^{-1}\ZZ[\ii]).
+\]
+Write $F(x)=|\EE_U\eph(\Theta(U) I_P(x))|$. Suppose $\EE_x F(x)^2\ge\omega^2/8$. On expanding the square there is some $U_*$ such that at least a fraction $\gamma$ of the entries $U$ satisfy
+\[
+         |\EE_x \eph(\Theta(U_*-U) I_P(x))|\ge\gamma .
+\]
+Otherwise the second moment would be below $2\gamma$. As $M\gamma=4$, use three distinct entries. By Lemma~\ref{inverse} and \eqref{chord},
+\[
+        \Theta=\varphi+\xi/Q^D,\qquad
+        \varphi(\ZZ[\ii])\subseteq (D_C W_0)^{-1}\ZZ,\qquad
+        \|\xi\|\le 12 A\,2^{40m}/\gamma<H .
+\]
+For $z\in Q^{2-D}p^{-1}\ZZ[\ii]$ the number $Q^D\bar S z$ belongs to $D_C W_0\ZZ[\ii]$, since $p_0D_S D_CW_0\mid Q$ and $p=Qp_0$. Thus $\psi(z)=\eph(\xi(\bar S z))$ as required.
+
+It remains to sample when $\EE_x F(x)^2<\omega^2/8$. The function $F(x)$ depends only on the two coordinates of $\Theta/D_U$ modulo one. Its Lipschitz constant for the maximum metric is at most $64D_U Q^{2n}$ since $|I_P(x)|\le4Q^D$. Take a uniform grid in each coordinate with denominator
+\[
+                   G=\lceil 2^{12}D_U Q^{2n}/\omega\rceil .
+\]
+For each $P$ and grid pair take the mean of $F$ at $J$ independent uniform inputs. The chance of exceeding its true mean by $\omega/4$ is at most $\exp(-J\omega^2/8)$ by the bounded-variable exponential inequality. For a variable in $[0,1]$ the natural logarithm of the centred moment generating function has second derivative at most $1/4$, the variance under tilting, which gives the inequality by Markov's bound. Since $\log G\le 2^{26}B^4m^2$, the union bound over $n^2 G^2$ tests is less than one. The tests use only algebraic values. Search for a list passing all of them. The two grid errors total at most $\omega/32$, and $1/\sqrt8+1/4+1/32<1$. This proves \eqref{small}. The choice is independent of $S$ and of the arc.
+\end{proof}
+
+\section{Cancellation and rounding}
+
+Set $H_c=16n^2H$ and fix an additive character $\chi$ on the rational span of all displacements under consideration, extending to the field if necessary. Such an extension on a finite set of generators is obtained by taking real lifts on a free abelian basis, extending that rationally independent set to a vector space basis and extending the lifts linearly. Write $\psi_f(y)=\chi(V_f y)$ and let $E$ be the event that $\psi_f$ does not fit $\mathcal B$ with bound $H_c$.
+
+\begin{lemma}\label{discard}
+For every $S$ as in Lemma~\ref{sampler},
+\[
+            \left|\EE_f 1_E\EE_U\psi_f(SU)\right|<\delta .
+\]
+The same holds with any subset of $E$ in its place.
+\end{lemma}
+\begin{proof}
+We detail the two differences from \cite[Proposition~3]{LR} since the angular list here lies on a short arc and has no quarter-turn symmetry. Let $\mathcal B_D^{(j)}$ consist of the elements of $\mathcal B$ multiplied by at most $j$ factors $2T_q(t_i)$ with nonnegative orders of sum less than $D$. The empty product is included. For $D\ge2$ write $G_D$ for fitting $\mathcal B_{D-1}^{(2)}$ with bound $H$.
+
+Fix one coordinate $i$ and all exponents except its exponent $h$. Write $\psi_h$ for the corresponding character. We use the following partition on any fixed probe set $\mathcal A$, with bound $F_0$. Call an index bad when it fails to fit $\mathcal A$ with bound $4n F_0$. Form all intervals $[s-l,s+l]$ in $\{0,\ldots,n-1\}$ whose centre fits $\mathcal A$ and $2T_q(t_i)\mathcal A$ for $0\le q<l$ by a common form of bound $F_0$. Start with their centres and close under reflection on the strict interiors of these intervals. No bad index enters the resulting set $C$. Indeed
+\[
+           \beta_i^h+\beta_i^{2s-h}=2T_{|h-s|}(t_i)\beta_i^s
+\]
+allows one to subtract the form at $h$ from the scaled form at $s$, increasing the bound by at most $2F_0$ per step, and a shortest path has at most $n-1$ steps. Each such interval contains an odd number of elements of $C$ strictly inside, by reflection. Thus dividing bad indices by the parities of $h$ and $|C\cap[0,h]|$ gives four classes. Two distinct members of a class have integer midpoint and cannot be endpoints of a listed interval.
+
+Apply this to $\mathcal A=\mathcal B$ and $F_0=4nH$ on the chosen subset of $E$. Take the vectors $(\psi_h(SU))_U$ in normalized complex Euclidean space. In each class sum inner products over pairs $s+l>s-l$ and take real parts. Their total $S_1$ satisfies
+\[
+ S_1\ge \tfrac18\left|\sum_{h\ {\rm selected}}\EE_U\psi_h(SU)\right|^2-n/2
+\]
+by projection on constants and Cauchy--Schwarz. Each summand is $\Re\EE_U\psi_s(\ii S U x_l)$ with $x_l=2\sin(l\arg\beta_i)$. At that $s$ fitting $\mathcal B_l^{(1)}$ with bound $4nH$ fails. Failure of the assertion would give $\EE S_1\ge n^2\delta^2/16$ on averaging the fixed exponents.
+
+For each $l$ apply the partition again at these midpoints, with $\mathcal A=\mathcal B_l^{(1)}$, $F_0=H$. Use the vectors $(\psi_s(\ii S U x_l))_U$. For endpoints $c+r>c-r$ the new real inner product is
+\[
+      \Re\EE_U\psi_c(-S U x_l x_r)
+                        =\Re\EE_U\psi_c(SU P_{l,r}(t_i)).
+\]
+At $c$ the event $G_{l+r}$ fails. Indeed the orders in the first partition are at most $l-1$ and those in the second at most $r-1$, so the probes used at $c$ all belong to $\mathcal B_{l+r-1}^{(2)}$. There are at most $4n$ classes over all $l$ and at most $n^2$ diagonal terms. The total of these real inner products is therefore at least $S_1^2/(8n)-n^2/2$. Taking expectations gives at least $\omega n^3$, by the choice of $n$. Each retained triple $(c,l,r)$ occurs once. Replacing the summands by absolute values and enlarging the sum gives, for every $i$,
+\[
+   \EE_{f,l,r}1_{G_{l+r}^c}
+       \left|\EE_U\psi_f(SU P_{l,r}(t_i))\right|\ge\omega ,
+\]
+where $l,r$ are independent uniform in $[1,n]$. But $\mathcal B_{D-1}^{(2)}\subset Q^{2-D}p^{-1}\ZZ[\ii]$. Averaging over $i$ now contradicts Lemma~\ref{sampler}, applied with $f,l,r$ fixed. The set tested in $G_D$ is the same for all $i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Use the sample of Lemma~\ref{sampler}. Let $A_{f,I}$ average translations by $V_f U S$, where $U\in\mathcal U$ and $S\in\mathcal S_I$ are independent uniform entries. Set $A_I=\EE_f A_{f,I}$. The angles of the $\beta_j$ are at most $4/\sqrt A$. Thus the total change of angle in $V_f$ is at most $4nJ/\sqrt A<2^{-10m}$ under all sign choices. The bound on the distance to $I$ follows on adding $2M/N+16/K$.
+
+For any character $\chi$ write $d_f$ for the multiplier of $A_{f,I}-T_{f,I}$ on the full group. Off $E$ choose a fitting vector $\xi$ of norm at most $H_c$. Both $US$ and $z_I$ are in $p^{-1}\ZZ[\ii]$. Replacing $S$ by $y_I$ costs at most $32\pi H_c/K$ in the mean, removing $U$ after this replacement costs at most $4M/(N |I|)$ by the length of the symmetric difference, and rounding costs at most $2\pi\sqrt2 H_c/p$. Thus $|d_f|<\delta/32$ off $E$.
+
+On $E$ take the centred representative $\xi\in[-p/2,p/2)^2$ of $\psi_f$ on the grid. Its norm exceeds $H_c$. With
+$m_I(z)=\EE\eph(z\cdot y_I)$, the rounded multiplier equals
+\begin{equation}\label{alias}
+    \sum_{k\in\ZZ^2}m_I(\xi+pk)
+      \prod_{i=1}^2\operatorname{sinc}^2\!\left(\pi(\xi_i/p+k_i)\right),
+\end{equation}
+where $\operatorname{sinc}(t)=\sin(t)/t$ with value one at zero. Indeed linear interpolation of $\eph(\alpha j)$ on the integers, divided by $\eph(\alpha x)$, is periodic with coefficients $\operatorname{sinc}^2(\pi(\alpha+k))$, obtained by integrating the triangular function. The series is absolutely convergent, with coefficients summing to one by evaluation at zero. Taking products gives \eqref{alias}. Each frequency has norm at least $H_c$. By \cite[Lemma~7]{AR} the modulus of the sum is at most $8/(|I|\sqrt{H_c})<\delta/32$.
+
+Lemma~\ref{discard}, averaged over $S$, now yields the stronger estimates
+\begin{equation}\label{signed}
+   \left|\EE_f 1_F d_f\right|\le 9\delta/8
+                \quad\text{for every set of indices }F,\qquad
+   \EE_f |d_f|\le 4\delta .
+\end{equation}
+For the second, rotate the complex numbers $d_f$ by a common uniform angle and take the positive real parts. Their angular means are $|d_f|/\pi$ and each sum before averaging is bounded by the first inequality. Fourier diagonalization proves \eqref{norm}, also with weights $1_F$ applied to both terms, without renormalizing. One may work throughout on a finite torus by choosing a free basis for the displacement and vertex group and reducing modulo a sufficiently large integer so that vertices, shifts and all required equalities of sums are preserved. The group calculation then restricts to the given finite set by zero extension.
+
+To specify $W$ let $\mathcal A$ be the squarefree parts of products of subsets of the $J$ integers $Q^2(1-t_j^2)$. Put
+\begin{equation}\label{vertices}
+\begin{aligned}
+  D_*&=p Q^{nJ},\qquad R=2^{100m}4^{nJ}D_*,\\
+ W&=\left\{D_*^{-1}\sum_{d\in\mathcal A}v_d\sqrt d:
+                         v_d\in[-R,R]^2\cap\ZZ^2\right\}.
+\end{aligned}
+\end{equation}
+The products $Q^{nJ}V_f$ expand with Gaussian integer coefficients in this basis. For the unscaled $V_f$, the coefficient of $\sqrt d$ has modulus at most one, by averaging over all sign changes with the corresponding character and dividing by $\sqrt d$. One can average over independent signs of the prime roots, which also establishes uniqueness of the expansion. The grid inclusion follows. Finally,
+\[
+       \log |W|\le 2^{J+1}(\log R+2)<2^{2J}.
+\]
+Indeed $\log R\le100m+2nJ+\log p+nJ\log Q<J^3$ by \eqref{parameters} and \eqref{L}, and $2(J^3+2)<2^J$.
+\end{proof}
+
+\begin{corollary}\label{square}
+For a set of vertices $C$ containing no unit pair, let $P_C$ denote multiplication by $1_C$. For any fixed arc $I$ as in Theorem~\ref{thm} and any vector $g$ supported in $C$,
+\begin{align}
+  \left\|P_C\left(\EE_f T_{f,I}\right)P_C\right\|&\le 9\delta/8 ,
+                                                        \label{meanbound}\\
+           \EE_f\|P_C T_{f,I}g\|_2^2&\le 8\delta\|g\|_2^2 .
+                                                        \label{squarebound}
+\end{align}
+The estimate \eqref{squarebound} holds also with all the translations reversed.
+\end{corollary}
+\begin{proof}
+The compressed $A_{f,I}$ vanish separately. For the second estimate extend by zero, omit the final restriction after subtracting $A_{f,I}$, and use Parseval with $\EE_f|d_f|^2\le 2\EE_f|d_f|\le 8\delta$. Reversal conjugates the multipliers.
+\end{proof}
+
+\section{What remains for five colours}\label{application}
+
+Suppose the probability of agreement at a uniform unit displacement is at least $2^{-e}$ in every periodic grid colouring with five colours, with the starting point uniform modulo the periods. For an integer $e$ use
+\begin{equation}\label{geometry}
+ e\ge0,\qquad s=3e+64,\qquad \eta=2^{-s},\qquad T=2^{e+6}.
+\end{equation}
+Take the partition $\mathcal I$ of the circle into $8/\eta$ equal intervals. Their lengths $\pi\eta/4$ are in the required range.
+
+\begin{proposition}\label{one}
+For every labelling of $W$ by five labels and \emph{each} $f$, a fraction at least $7\cdot2^{-e}/800$ of the arcs $I\in\mathcal I$ satisfy
+\begin{equation}\label{single}
+                  \max_i\|P_i T_{f,I} P_i\|>3/20 ,
+\end{equation}
+where $P_i$ projects onto label $i$.
+\end{proposition}
+
+\begin{proof}
+Restrict to the grid of side $T$ in orientation $V_f$ and pull its labels back to $[0,T)^2$ with cells of side $1/p$. The compression of $T_{f,I}$ to the grid is the cell compression of the continuous conditional arc translation, since the uniform offset implements linear interpolation.
+
+Apply \cite[Theorem~1]{AR} with one plane, $k=5$, $\sigma=1/4$, coarse side $r=2^{-2e-48}$ and tolerance $3/20$. The imposed upper bound on the angular parameter there is $2^{-3e-63}\ge\eta$. Its proof requires only that the fine side be at most $\eta$ and that the fine cells refine the coarse grid. Both conditions follow from $2^{450m}\mid p$. The lower bound for coarse labels and the smoothing estimate there use only the dyadic coarse grid. Restricting the two inputs to whole fine cells costs a boundary strip of width at most $\eta+1/p\le 2\eta$ at each coarse boundary. All cell means and adjoints use the common normalized area. These are the only steps involving the fine partition.
+
+On the arcs failing \eqref{single} take the compressed translation with the five diagonal colour blocks deleted. Its difference from the compression has norm at most $3/20$, since it is a direct sum. On the other arcs take the entire compressed translation. The matrices have zero diagonal since the fine cells have diameter below one. The weighted conclusion of the cited theorem on the complete graph gives average monochromatic mass at least $7\cdot2^{-e}/800$. Only the latter arcs contribute, each by at most one.
+\end{proof}
+
+\subsection{A finite sufficient condition}
+
+For the specific integer parameters above define
+\[
+ \mathcal M(e,a)=
+    \min_{c:W\to[5]}\ \max_{I\in\mathcal I,\ i\le5}
+                   \left\|P_i\big(\EE_f T_{f,I}\big)P_i\right\|.
+\]
+Here $P_i$ depends on $c$. A deterministic choice of the sample in Lemma~\ref{sampler} can be made by taking the first successful list in lexicographic order. The minimum uses all labellings, without checking any unit edges. The operators in this expression use the explicit rounded shifts and no unknown colouring of the continuous plane.
+
+\begin{corollary}\label{conditional}
+If $\mathcal M(e,a)>9\cdot 2^{-a}/8$, then $W$ contains an induced six-chromatic unit-distance graph. For $e=259025$ and $a=3$, this would give order below
+\[
+                              2^{2^{10^{133}}}.
+\]
+\end{corollary}
+
+\begin{proof}
+A proper five-colouring contradicts \eqref{meanbound}. Deleting vertices to minimality gives chromatic number exactly six. The periodic premise with $e=259025$ follows from \cite[Theorem~1]{BA} by uniformly translating its square of area $2^{26}$ modulo the periods. The integral of internal agreements exceeds $2^{-258999}$ and ignoring the pairs leaving the square can only decrease the integral. Here $s=777139$, $b=78$ and $2J=2^{401}(777217)^2<10^{133}$.
+\end{proof}
+
+The strict hypothesis has a finite rational sufficient test. Replace each arc by its $L_0$ equally spaced midpoints and approximate their unit vectors by rational vectors with coordinate errors at most $1/L_0$. Coupling to the same rounding offsets changes each translation operator in norm by at most $8p/L_0$. Use the rational compressed matrices and increase the threshold by this amount. The test on a rational matrix $M$ for norm above $t$ amounts to failure of positive semidefiniteness of $t^2 I-M^tM$. A strict excess for the original minimum will be found for sufficiently large $L_0$.
+
+\subsection{The distinction between the two estimates}
+
+Proposition~\ref{one} permits the arc, the colour and the test vectors for the norm to depend on $f$. In Corollary~\ref{conditional} all of them must be chosen for the average. Even nonnegative matrices of norm one can average to a matrix of norm $1/q$, as shown by $q$ disjoint coordinate projections. The geometric problem is whether the common labelling and the arithmetic of the simultaneous grids prevent such a loss. No lower bound of the required size for $\mathcal M(e,a)$ is proved here.
+
+
+\section{An information bound for the remaining step}\label{infosec}
+
+There is a way to quantify the dependence on the rotation without comparing the maximizing vectors themselves. Write $D(P\Vert Q)$ for relative entropy in bits. Averages over $I$ and $f$ use independent uniform laws. Let $c$ be a labelling of $W$ and put
+\[
+        M_c=\max_{I,i}\|P_i(\EE_f T_{f,I})P_i\|.
+\]
+For each $f,I,i$ choose nonnegative vectors $g_{f,I,i},h_{f,I,i}$ supported on label $i$. In this section normalize the inner product on $W$ by $1/|W|$. Suppressing subscripts on the vectors, write
+\[
+ \begin{aligned}
+ Z&=\EE_{f,I}\sum_i\langle g,T_{f,I}h\rangle,\\
+ L_g^2&=\EE_{f,I}\sum_i\|g\|_2^2,\qquad
+ L_h^2=\EE_{f,I}\sum_i\|h\|_2^2 .
+ \end{aligned}
+\]
+When $Z>0$, take the probability law $\nu$ of $(f,I,i,x,y)$ with mass
+\begin{equation}\label{law}
+       \frac{\Pr(f)\Pr(I)}{Z|W|}g_{f,I,i}(x)\,
+                      (T_{f,I})_{xy}\,h_{f,I,i}(y).
+\end{equation}
+If $U$ denotes the uniform law of $f$, define
+\[
+ \begin{aligned}
+ D_x&=D(\nu_{f,I,i,x}\Vert U\otimes\nu_{I,i,x}),\\
+ D_y&=D(\nu_{f,I,i,y}\Vert U\otimes\nu_{I,i,y}),\qquad
+         D_{\rm av}=(D_x+D_y)/2 .
+ \end{aligned}
+\]
+Thus $D_x$ measures the mean divergence from the original rotation law after observing the arc, label and first endpoint. It includes any bias in the rotation caused by the weighting in \eqref{law}.
+
+\begin{lemma}\label{info}
+With these definitions,
+\[
+               M_c\ge \frac{Z}{L_g L_h}\,2^{-D_{\rm av}} .
+\]
+\end{lemma}
+\begin{proof}
+Use test vectors $G_{I,i}(x)=\sqrt{|W|\nu_{I,i,x}(I,i,x)/\Pr(I)}$ and $H_{I,i}(y)$ defined using the other marginal. Both have mean squared norm one after summing in $i$ and averaging in $I$. They have the required colour supports. By the norm bound and Cauchy--Schwarz,
+\[
+ M_c\ge\EE_{f,I}\sum_i\langle G_{I,i},T_{f,I} H_{I,i}\rangle
+      \ge Z\,\EE_\nu\frac{G_{I,i}(x)H_{I,i}(y)}{g(x)h(y)} .
+\]
+Only nonnegative terms were discarded. Let $\pi_g$ be the probability on $(f,I,i,x)$ with mass $\Pr(f)\Pr(I)g(x)^2/(|W|L_g^2)$. Then
+\[
+  2\EE_\nu\log\frac{L_g G_{I,i}(x)}{g(x)}
+        =D(\nu_{f,I,i,x}\Vert\pi_g)-D_x\ge-D_x .
+\]
+The corresponding identity for $h$ and Jensen's inequality prove the result.
+\end{proof}
+
+\begin{proposition}\label{tiling}
+Under the periodic agreement premise there are vectors with entries in $[0,1]$ for every labelling such that
+\begin{equation}\label{eff}
+      Z>2^{-e}/27,\qquad Z/(L_g L_h)>3/16,\qquad D_{\rm av}<e+5.
+\end{equation}
+If the labelling is proper on unit pairs then every choice with $Z/(L_g L_h)>3/16$ has
+\begin{equation}\label{remain}
+                            D_{\rm av}>a-\log 6.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $f$ and partition the free abelian group given by \eqref{vertices} without coefficient bounds into cosets of $V_f p^{-1}\ZZ[\ii]$. Each coset can be tiled in squares of $pT$ by $pT$ indices. Retain whole tiles inside $W$. The union contains at least $99/100$ of $W$, since two points in one tile differ by at most $2TD_*$ in each integer coordinate, by the sign estimate after \eqref{vertices}. The discarded fraction is at most $2^{J+1}(4TD_*+2)/(2R+1)<1/100$.
+
+Put $\epsilon=2^{-e}$ and $r=2^{-2e-48}$ as before. In each tile choose a most frequent label on every coarse cell. Call the agreement probability for these choices $M_0$, using the full circle, zero extension and normalized area. Then $M_0\ge\epsilon-2/T\ge31\epsilon/32$. If a cell chooses $i$ with frequency $q$, assign weight $1/(5q)$ to its points of label $i$, and zero elsewhere. For $g$ retain this weight on fine cells that can be first endpoints of a step in $I$ joining two cells choosing $i$. For $h$ use second endpoints.
+
+We recall the estimates of \cite[\S2, proof of Theorem~1]{AR}. Before restricting the endpoints, the coarse means of the weighted functions are one fifth of the coarse label indicators. The full-circle projection error for their agreement is at most $C_r=512\sqrt r$ by \cite[Lemma~3]{AR}. Restriction preserves all the contributions within the tile, since an endpoint outside the cells choosing $i$ already has weight zero. Thus the contribution to $Z$ in tile normalization is at least $M_0/25-C_r$. For the mean squared norm use that a squared weight is at most its weight. The mixed pairing of the weights with the coarse indicators is at most $M_0/5+C_r$ by the same projection estimate with one subtraction. An active fine cell can miss the required target only within $2\eta$ of a coarse boundary. The loss is at most $8\eta/r$ in each endpoint estimate, including exits from the tile. Consequently each mean squared norm is at most $M_0/5+C_r+8\eta/r$. Now
+\[
+       C_r=2^{-15}\epsilon,\qquad 8\eta/r=2^{-13}\epsilon .
+\]
+Set both weights to zero elsewhere. Summing over tiles and averaging in $f$ proves the first two bounds in \eqref{eff}, since the additional cross-tile terms are nonnegative.
+
+The mass of $\nu_{f,I,i,x}$ relative to uniform $f,I,x$ with $i=c(x)$ is at most $1/Z$, by the row sum bound. The chain rule gives $D_x\le\log(1/Z)$, since replacing the reference marginal of $(I,i,x)$ by its actual marginal can only decrease divergence. Column sums give the other estimate. This proves \eqref{eff}. Finally combine Lemma~\ref{info} with \eqref{meanbound}. The ratio $(3/16)/(9\delta/8)$ is $2^a/6$.
+\end{proof}
+
+Thus to obtain a doubly exponential bound in $e$ it would suffice to find vectors of efficiency $Z/(L_gL_h)>3/16$ with $D_{\rm av}\le a-\log 6$ for every labelling, with $a=O(\log(e+2))$. The constants in \eqref{parameters} must be used at that choice of $a$. For $e=259025$ one can for instance take $a=22$. The required estimate would follow from $D_{\rm av}\le19$ bits and would give order below $2^{2^{10^{453}}}$. The unconditional upper bound $e+5$ does not suffice. The required reduction in divergence remains open.
+
+\section{Overlap of sets of endpoints}\label{core}
+
+The next criterion uses only rational arithmetic on the given finite sets. Take $\kappa=2^{-e-a-20}$ and use the rational approximation of Section~\ref{application} with $L_0=8p/\kappa$. Denote the resulting matrices by $R_{f,I}$. They are nonnegative with row and column sums at most one, and $\|R_{f,I}-T_{f,I}\|\le\kappa$.
+
+Fix a labelling $c$. For each $f,I,i$ take two copies of the vertices with label $i$. Use the entries of $R_{f,I}$ as edge weights from the first copy to the second, with no renormalization. Repeatedly delete vertices incident to remaining weight less than
+\[
+                             \tau=3/32 .
+\]
+Denote the two sets left at termination by $A_{f,I,i}$ and $B_{f,I,i}$. They form the largest pair with all weighted degrees at least $\tau$. Indeed a pair satisfying those inequalities survives each deletion. In particular the outcome is independent of deletion order.
+
+For fixed $I,i$ suppress these two indices and define
+\[
+ \begin{aligned}
+  N_{I,i}&=\EE_f(|A_f|+|B_f|),\\
+  H_{I,i}&=\EE_{f,f'}(|A_f\cap A_{f'}|+|B_f\cap B_{f'}|),
+ \end{aligned}
+\]
+where $f'$ is an independent copy of $f$. When $N_{I,i}>0$, the ratio $H_{I,i}/N_{I,i}$ is the probability of surviving on the same side for $f'$ given survival for $f$, starting with a uniform vertex and side.
+
+\begin{theorem}\label{overlap}
+Under the periodic agreement premise every five-labelling satisfies, for each $f$,
+\begin{equation}\label{survival}
+       \EE_I\sum_i\frac{\min(|A_{f,I,i}|,|B_{f,I,i}|)}{|W|}
+                                   >2^{-e}/512 .
+\end{equation}
+If the labelling is proper on all unit pairs, then for every $I,i$ with $N_{I,i}>0$,
+\begin{equation}\label{overlapbound}
+                           H_{I,i}<2^{10-a} N_{I,i} .
+\end{equation}
+In particular at $a=22$ it would suffice to find for every labelling one arc and one colour with $N_{I,i}>0$ and $4096H_{I,i}\ge N_{I,i}$.
+\end{theorem}
+
+\begin{proof}
+Fix $f$. Use the two weights in the proof of Proposition~\ref{tiling}, including the restriction to the possible endpoints in each tile. On deleting a vertex on the first side the loss in the weighted pairing is at most $\tau$ times its $g$ weight in counting measure, since $h\le1$. On the second side the same assertion holds with $h$ in place of $g$. The bounds $M_0/5+C_r+8\eta/r$ in that proof apply to the mean first powers of the weights, before using $g^2\le g$ or $h^2\le h$. Thus in each retained tile the lower bound for the initial mean pairing with the continuous rounding law, less the two deletion charges in tile normalization, is at least
+\[
+ \frac{M_0}{25}-C_r-2\tau\left(\frac{M_0}5+C_r+\frac{8\eta}r\right)
+       \ge \epsilon\left(\frac{31}{12800}
+                      -\frac{19}{16}\,2^{-15}-\frac3{16}\,2^{-13}\right),
+             \qquad \epsilon=2^{-e}.
+\]
+Cross-tile pairings before deletion are nonnegative. Passing to $W$ multiplies the bound by at least $99/100$. Replacing $T_{f,I}$ by $R_{f,I}$ in the initial pairing costs at most $\kappa$ in total by Cauchy--Schwarz and the disjoint colour supports. These bounds leave more than $\epsilon/512$. After deletion each surviving pairing in counting measure is at most the smaller of the two cardinalities by the row and column bounds. This proves \eqref{survival}.
+
+Suppose now that $c$ is proper. Put $K_f=P_iR_{f,I}P_i$. Corollary~\ref{square} and the triangle inequality in the space of arrays give
+\[
+       \|\EE_f K_f b_f\|_2
+          \le (\sqrt{8\delta}+\kappa)
+                        (\EE_f\|b_f\|_2^2)^{1/2}
+\]
+for arbitrary arrays $b_f$. Indeed the adjoint maps $u$ to $(K_f^*u)_f$. The same holds with $K_f$ and $K_f^*$ exchanged. By the degree conditions
+\[
+               \tau 1_{A_f}\le K_f1_{B_f},
+           \qquad \tau 1_{B_f}\le K_f^*1_{A_f}.
+\]
+Average first, take squared norms in counting measure and add. The left side is $\tau^2 H_{I,i}$ and the right side is at most $(\sqrt{8\delta}+\kappa)^2 N_{I,i}$. This is strictly less than $9\delta N_{I,i}$ when $N_{I,i}>0$. Since $\tau^2=9/1024$, the proof is complete.
+\end{proof}
+
+The estimate \eqref{overlapbound} holds for arbitrary pairs satisfying the degree conditions, including choices with empty pairs at some orientations. The lower bound \eqref{survival} uses the maximal pairs. It supplies no constant lower bound for the overlap ratio by itself. For a fixed sample the criterion involves only finite rational matrices. For $e=259025$ and $a=22$, a proof of the stated sufficient condition would give an induced six-chromatic graph of order below $2^{2^{10^{453}}}$.
+
+\section{A restriction on the Fourier coefficients of the colouring}\label{freq}
+
+The comparison forces some of the Fourier mass of the label indicators to have quite different frequencies on two grids. This restriction uses no choice of test vectors in the statement.
+
+Let $\Gamma$ be the additive group of \eqref{vertices} without coefficient bounds. Use its discrete group structure, irrespective of the topology of its image in the plane. Write $c_i$ for the five label indicators, extended by zero outside $W$. On the dual torus put
+\[
+       d\mu(\chi)=\frac1{|W|}\sum_i|\widehat c_i(\chi)|^2\,d\chi ,
+ \qquad \widehat c_i(\chi)=\sum_{x\in\Gamma} c_i(x)\overline{\chi(x)},
+\]
+where $d\chi$ is Haar probability. Thus $\mu$ is a probability by Parseval. For each $f$ let $\xi_f=\xi_f(\chi)\in[-p/2,p/2)^2$ be determined by
+\[
+                  \chi(V_f z)=\eph(\xi_f\cdot z)
+                    \qquad(z\in p^{-1}\ZZ[\ii]).
+\]
+
+\begin{theorem}\label{dispersion}
+Assume the periodic agreement bound, $a\ge7$ and $M_c\le9\delta/8$, as holds for any proper labelling. For every fixed orientation index $b_0$, writing $\xi_*=\xi_{b_0}$, one has
+\begin{equation}\label{spread}
+ \rho:=\EE_f\mu\left\{
+  \min(|\xi_*|,|\xi_f|)\le2^{16s},\
+                 |\xi_*-\xi_f|>2^{-4s}\right\}
+                    > 2^{-e-24}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In the following proof all operators act on $\Gamma$, with sums divided by $|W|$ in spatial inner products and squared norms. A sum over the label index is included in norms of arrays. Use $V_*=V_{b_0}$ and denote the uncompressed translations by the same letters as before. Let $S$ average over $V_*p^{-1}\{0,\ldots,p\beta-1\}^2$ where $\beta=2^{-8s}$. For a shift $w$ write $\tau_w u(x)=u(x+w)$.
+
+\subsection*{Two estimates on the labels}
+
+Draw $I,f,z_I$ with the previous laws and put $w=(V_f-V_*)z_I$. We have
+\begin{equation}\label{spreadlin}
+ \begin{aligned}
+ (\EE_{I,f}\|(T_{f,I}-T_{*,I})c\|_2^2)^{1/2}&\le2\sqrt\rho+2^{-3s},\\
+ (\EE_{I,f,z_I}\|(\tau_w-1)Sc\|_2^2)^{1/2}&\le2\sqrt\rho+2^{-3s}.
+ \end{aligned}
+\end{equation}
+Indeed if $|\xi_*-\xi_f|\le2^{-4s}$ then $|\chi(w)-1|\le4\pi\,2^{-4s}$ by $|z_I|\le2$, and we can couple the two rounded displacements. If both frequencies exceed $2^{16s}$, \eqref{alias} bounds each arc multiplier by $8\cdot2^{s+1-8s}$. The modulus of the multiplier of $S$ is at most $1/(\beta|\xi_*|)$ by the geometric sum in the larger coordinate, using $|\sin(\pi t)|\ge2|t|$ for $|t|\le1/2$. The remaining pairs cost at most two in modulus. Parseval proves both assertions.
+
+In coordinates $V_*^{-1}x$ take the grid of side $r=2^{-2e-48}$ with common random origin uniform in $[0,r)^2$. On each coset of $V_*p^{-1}\ZZ[\ii]$ take means on its intersections with these cells. Denote this projection by $P$ and put $q=Pc$. Each cell on a coset has $(pr)^2$ points. We claim, including the random origin in expectations, that
+\begin{equation}\label{spreadq}
+               (\EE\|(\tau_w-1)q\|_2^2)^{1/2}
+                        \le2\sqrt\rho+2^{-2s}.
+\end{equation}
+
+Here are the boundary details. For any fixed $v\in\Gamma$ with $|v|<r$, compare the columns of $\tau_v P$ and $P\tau_v$ at one point. The probability that the point and its translate by $-v$ are in different geometric cells is at most $2|v|/r$. Otherwise the two uniform squares of indices in the translated coset differ by at most $p|v|+1$ places along each axis. The expected sum of absolute differences in the column is at most $8(|v|+1/p)/r$. Applying to $c$ and using that the absolute differences are at most one gives
+\[
+           \EE_{\rm origin}\|(\tau_vP-P\tau_v)c\|_2^2
+                         \le 8(|v|+1/p)/r .
+\]
+For $P(1-S)$ the two columns for a single shift in $S$ agree unless a cell boundary is crossed, since the shift stays in the same coset. The expected sum of absolute differences per column is at most $4\beta/r$, also for the average. Applied to $(\tau_w-1)c$ this gives expected squared norm at most $16\beta/r$, using the bound two on absolute differences. Now write
+\[
+ (\tau_w-1)Pc=(\tau_wP-P\tau_w)c+
+                  P(1-S)(\tau_w-1)c+P(\tau_w-1)Sc .
+\]
+Use \eqref{spreadlin}, $|w|\le 4\cdot2^{-10m}$ and $r\ge2^{-s}$ to obtain \eqref{spreadq}.
+
+\subsection*{Weights on the reference grid}
+
+For a vector $q$ of nonnegative entries of sum at most one set
+\[
+ d_i(q)=\frac{(q_i-1/10)_+}{\max(1/2,\sum_j(q_j-1/10)_+)},
+                 \qquad a_i(q)=\frac{d_i(q)}{q_i},
+\]
+using zero when $q_i=0$. Then $d_i\le1$, $a_i\le2$, and their Lipschitz constants for the sum norm are at most $6,24$, respectively. For the second estimate use the numerator $(1-1/(10q_i))_+$, which is $10$-Lipschitz on $[0,1]$ with value zero at zero. Write $d_i(x),a_i(x)$ for evaluation on $q(x)$. For each $I$ let $u$ be $V_*$ times the arc midpoint rounded to the nearest grid point. Define
+\[
+   g_i(x)=c_i(x)a_i(x)d_i(x+u),\qquad
+   h_i(x)=c_i(x)a_i(x)d_i(x-u).
+\]
+The inputs are independent of $f$. Write $Z_*=\EE\sum_i\langle g_i,T_{*,I}h_i\rangle$ and let $Z'$ be the same expression with $T_{f,I}$.
+
+Group the coarse cells in each coset into tiles of side $T$ with the chosen origin as in Proposition~\ref{tiling}. The missing fraction of $W$ is at most $2^{-10s}$ by the explicit bound in that proof. On each whole tile the $d_i$ sum to one. Represent the indices by half-open fine cells starting at the corresponding grid lines from the chosen origin. The common fractional offset of a coset within its fine cells has no effect on the indices. Let $S_\circ$ be full-circle averaging with zero extension outside that tile. Let $M$ be the average over the origins of the sum of the tile quantities
+\[
+                         \sum_i\langle d_i^2,S_\circ d_i^2\rangle
+\]
+computed in tile normalization and weighted by the fraction of $W$ in that tile. Then $M\ge\epsilon/27$ where $\epsilon=2^{-e}$. Indeed $\sum_i d_i^2\ge1/5$. Choose labels independently on coarse cells with probabilities proportional to $d_i^2$. Unit steps within a tile always join different coarse cells, so the periodic premise gives a lower bound $(\epsilon-2/T)/25$ in that tile by taking expectations.
+
+With $C_r=512\sqrt r$ we obtain
+\begin{equation}\label{spreadbounds}
+ \begin{aligned}
+ Z_*&\ge M-4C_r-64\eta/r,\\
+ \max(\EE\|g\|_2^2,\EE\|h\|_2^2)
+   &\le10M+4C_r+64\eta/r+4\cdot2^{-10s}<11M .
+ \end{aligned}
+\end{equation}
+For the first inequality keep just internal pairs on whole tiles. With $y=x+V_*z_I$, replace $d_i(x+u)$ by $d_i(y)$ and $d_i(y-u)$ by $d_i(x)$. The shifts differ in supremum norm by at most $2\eta$. Each substitution can fail only in a boundary strip of probability at most $8\eta/r$, and the summed product is bounded by four. The resulting full-circle pairing uses $c_i a_i d_i$, of coarse mean $d_i^2$. Apply \cite[Lemma~3]{AR} after division of the inputs by two. For the second inequality use the mixed pairing of $c_i a_i^2$ with $d_i^2$ on each tile. The same strip estimate covers exits when replacing the shifted factor by the one in the mixed pairing, including the zero extension at the tile edge. The first factor has coarse mean $q_i a_i^2\le10d_i^2$. The one-sided projection estimate in the proof of \cite[Theorem~1]{AR} costs at most $4C_r$, since the first array sums to at most four and the second to at most one. Off whole tiles the squared norm costs at most four times the missing fraction. This proves \eqref{spreadbounds}. In particular the hypothesis on $M_c$ gives
+\begin{equation}\label{spreadlower}
+                  Z_*-Z'\ge Z_*-(9\delta/8)11M>4M/5 .
+\end{equation}
+
+\subsection*{Comparison of the two pairings}
+
+Put $b_i(y)=a_i(y)d_i(y-u)$. In the two pairings evaluate this factor at $x+u$, leaving the raw label $c_i$ at its actual second endpoint. The resulting difference is bounded by $2\sqrt{11M}(2\sqrt\rho+2^{-3s})$ by \eqref{spreadlin}. In both replacements the cost of passing from $x+u$ to $y=x+V_*z_I$ is at most $64\eta/r$ in total. Indeed the two translated arguments of $b_i$ stay on their original cosets and each can cross a coarse boundary with probability at most $4\eta/r$ over the origin. The product is bounded by four.
+
+In the second pairing there is the additional change from $y$ to $y+w$. With $D(y)=\sum_i|q_i(y+w)-q_i(y)|$ we have
+\[
+                   |b_i(y+w)-b_i(y)|\le24 D(y)+12D(y-u).
+\]
+Only one coordinate of $g(x)$ can be nonzero. Cauchy--Schwarz, translation in $\Gamma$ and \eqref{spreadq} therefore give
+\[
+ |Z_*-Z'|\le 64\eta/r+
+       (2+36\sqrt5)\sqrt{11M}\,(2\sqrt\rho+2^{-2s}).
+\]
+If $\rho\le2^{-24}\epsilon$, the right hand side is less than $4M/5$, since $M\ge\epsilon/27$ and $\eta/r=\epsilon/65536$. This contradicts \eqref{spreadlower}.
+\end{proof}
+
+\subsection{Continuation along the powers}
+
+The extra factor $Q$ in $p=Qp_0$ has an arithmetic consequence. Extend a character to include all the grids with exponent indices
+\[
+          g+h e_j,\qquad g\in\{0,\ldots,n-1\}^J,\quad
+              0\le h\le L'=2^{80m},\qquad 1\le j\le J,
+\]
+where $e_j$ is a coordinate vector. Such extensions exist by the basis argument in Section~4. If the centred frequencies on this larger list all have norm at most $2^{40m}$, their restrictions to the original list have diameter less than $2^{-4s}$. Indeed, on each progression write $\xi_h$ for the frequency. The recurrence for the rotations implies
+\[
+    Q(\xi_{h+1}+\xi_{h-1})-2(Qt_j)\xi_h\in p\ZZ^2 .
+\]
+The left hand side has norm at most $4Q\,2^{40m}<p$, so the recurrence holds over the reals. The second differences have norm at most $4\cdot2^{40m}/A$. Averaging the first differences bounds the first one by
+\[
+          2\cdot2^{40m}/L'+4L'2^{40m}/A .
+\]
+Any two original indices can be joined in at most $nJ$ single steps, proving the assertion. In particular every character counted in \eqref{spread} must acquire a frequency above $2^{40m}$ in every such extension. This conclusion concerns the mass forced on the five label indicators. It gives no upper bound on that mass.
+
+\section{Resampling a group of rotations}
+
+The same field permits many independent choices of the exponents. Let $1\le d\le 2^m$ and take $d$ independent copies $f_1,\ldots,f_d$ of $f$. Use the orientation
+\[
+                    V_{\mathbf f}=\prod_{j=1}^d V_{f_j}
+\]
+and define $W_d$ by \eqref{vertices} with $nJ$ replaced by $dnJ$ in both places. In particular $W_1=W$. We have $\log R<dJ^3$, so
+\[
+              \log |W_d|\le2^{J+1}(\log R+2)<2^{2J},
+\]
+since $m<J/2$ and $2(J^3+2)<2^{J/2}$. The coefficient bound for the product is unchanged. Proposition~\ref{tiling} holds on $W_d$ with $\mathbf f$ in place of $f$. Indeed the same tile estimates apply, and fixing all blocks except one gives Corollary~\ref{square} for the remaining average. To see the latter assertion, rotate the entire finite set back by the product of the fixed rotations, using the last sentence of Theorem~\ref{thm}.
+
+Use the Hilbert space of arrays indexed by $(\mathbf f,I,i,x)$, with the norm of Section~\ref{infosec}. Let $E_j$ denote averaging over $f_j$ alone, and put
+\[
+     D_j=\frac12\left(
+       \frac{\|(1-E_j)g\|^2}{L_g^2}
+        +\frac{\|(1-E_j)h\|^2}{L_h^2}\right).
+\]
+Thus $2D_j$ is the mean of the two squared changes upon independent resampling of $f_j$, each divided by the original squared norm.
+
+\begin{proposition}\label{resample}
+For any proper labelling of $W_d$ and any two arrays as in \eqref{law} with $Z>0$, each $j$ satisfies
+\begin{equation}\label{change}
+            \frac{Z}{L_gL_h}\le \frac{9\delta}8
+                         +2\sqrt{8\delta D_j}+D_j .
+\end{equation}
+In particular for $a=7$ and $Z/(L_gL_h)>3/16$ one has $D_j>1/18$ for every $j$.
+\end{proposition}
+\begin{proof}
+Normalize both arrays to norm one and write $x_0=\|(1-E_j)g\|$, $y_0=\|(1-E_j)h\|$ after normalization. The projections preserve label support. Expand the pairing into four terms using $E_j$ and $1-E_j$. The term with two means is bounded by \eqref{meanbound} conditional on all other blocks. In the term with $E_jh$ and $(1-E_j)g$, apply \eqref{squarebound} to $E_jh$ conditionally and use Cauchy--Schwarz. This gives at most $\sqrt{8\delta}\,x_0$. Reversing translations gives at most $\sqrt{8\delta}\,y_0$ for the other mixed term. The last term is bounded by $x_0 y_0$ by contraction. Now $x_0+y_0\le2\sqrt{D_j}$ and $x_0 y_0\le D_j$. For $a=7$ the right hand side at $D_j=1/18$ is $9/1024+1/(2\sqrt{18})+1/18<3/16$.
+\end{proof}
+
+Equivalently, decompose a normalized array $u$ into orthogonal components $u_S$ by applying $1-E_j$ for $j\in S$ and $E_j$ otherwise. Its mean degree is $\sum_S |S|\,\|u_S\|^2$. The average of the two mean degrees equals $\sum_j D_j$, by summing the squared norms of the components. With $d=2^e$ it would suffice to find, for each labelling, arrays of efficiency greater than $3/16$ for which this average is at most $d/18$. For $e=259025$ and $a=7$ the resulting order would be below $2^{2^{10^{200}}}$.
+
+The unconditional entropy estimate in \eqref{eff} alone gives no such conclusion for general arrays. For example the indicator that the sum of the first coordinates of the $f_j$ is even has squared norm $1/2$ and conditional variance $1/4$ in every block. Conditioning the product law on this event costs only one bit. Any proof using \eqref{change} must exploit more than a bound on the mass of a set of rotation indices.
+
+\section{A test using walks}\label{walk}
+
+The loss under resampling can be tested without choosing maximizing vectors. Start at a uniform point of $W_d$. Choose $\mathbf f$ and $I$ as before and a uniform sign. At each step draw $z_I$ afresh, multiply by $V_{\mathbf f}$ and use the chosen sign on odd steps and the opposite sign on even steps. A walk succeeds if it stays in $W_d$ and all its vertices have the starting colour.
+
+For two walks use the same starting point, arc and initial sign but independent steps given their orientations. Let $q_l$ be the probability that both succeed for $l$ steps with the same $\mathbf f$. Write $q_{l,j}$ for the probability when the second walk independently resamples $f_j$ once at the start, retaining the other blocks. Thus both experiments use two fixed orientations, possibly equal, throughout the walks.
+
+\begin{theorem}\label{walktest}
+Assume the periodic agreement bound. Let $l=e+3$. For every five-labelling $q_l>0$. If the labelling is proper on unit pairs, then for every $j$
+\[
+                    q_{l,j}<\frac{4096}{9}\,2^{-a}q_l .
+\]
+At $a=22$ the upper bound is $q_l/9216$.
+\end{theorem}
+\begin{proof}
+Use the orthogonal direct sum of the array space with itself, giving each copy weight $1/2$. On the $(\mathbf f,I,i)$ summand let $K=P_iT_{\mathbf f,I}P_i$. Set
+\[
+   \mathcal B=\begin{pmatrix}0&K\\ K^*&0\end{pmatrix},
+   \qquad u_0=(1_{\{c=i\}},1_{\{c=i\}}),\qquad u_t=\mathcal B^t u_0 .
+\]
+The two entries of $u_t$ give the conditional probabilities for the two signs on the starting colour. In particular $q_t=\|u_t\|^2$ and $q_{t,j}=\|E_j u_t\|^2$ by conditional independence, with $q_0=1$.
+
+Take the weights of Proposition~\ref{tiling} and set $v=(g,h)$. The two squared norms in that proof each obey the same upper bound, so with $\rho=3/16$ we have
+\[
+   0\le v\le u_0,\qquad
+   \langle v,\mathcal Bv\rangle=Z>2^{-e}/27,\qquad
+   Z>\rho\|v\|^2.
+\]
+Since $\mathcal B$ has nonnegative entries and is self-adjoint, Jensen's inequality on its spectral decomposition gives, for $t\ge1$,
+\[
+ q_t\ge\|\mathcal B^t v\|^2
+    \ge \|v\|^2\left(\frac{Z}{\|v\|^2}\right)^{2t}
+    >2^{-e}\rho^{2t-1}/27 .
+\]
+The $q_t$ are log convex by Cauchy--Schwarz on the same decomposition for $u_0$. As $27\rho<8$, it follows that
+\[
+             \frac{q_l}{q_{l-1}}\ge q_l^{1/l}>
+                     \rho^2/2=9/512 .
+\]
+For a proper labelling \eqref{squarebound} in the two directions gives $\|\mathcal B E_j\|^2\le8\delta$ by conditioning. The adjoint has the same norm. Consequently
+\[
+         q_{l,j}=\|E_j\mathcal B u_{l-1}\|^2
+                          \le8\delta q_{l-1}< (4096\delta/9)q_l .
+\]
+\end{proof}
+
+The same proof gives $q_{t,j}\le8\delta q_{t-1}$ at every length $t\ge1$ for a proper labelling. In particular $q_{1,j}\le8\delta$. These tests and the possibility of choosing the test vectors in Corollary~\ref{conditional} matter. The terminal ratio in Theorem~\ref{walktest} alone fails to distinguish all labellings, as the following example shows.
+
+\section{Concentration on a single exponent sum}
+
+\begin{proposition}\label{counter}
+Let $e=259025$, $d=2^e$, $a=22$ and $l=e+3$. There is a choice of sample satisfying Lemma~\ref{sampler} for which one five-labelling of $W_d$ satisfies
+\[
+                 q_{l,j}<2^{-96} q_l
+                   \quad\text{for every }j .
+\]
+This labelling has monochromatic unit pairs and $q_{1,j}\ge1/100$ for every $j$.
+\end{proposition}
+
+\begin{proof}
+Put $Y=\lfloor L^{1/4}\rfloor$. The elementary prime count in the proof of \cite[Lemma~4]{LR} gives at least $B^3$ primes in $(Y,4Y]$, as $Y\ge B^{16}$. Since $Q<L^2$, some such prime $P$ does not divide $Q$. Use $x_1\in[0,L)$ with $2L-x_1\equiv P\pmod{P^2}$, possible since $P^2<L$. Then $P$ occurs to order one in $Q^2(1-t_1^2)=(2L-x_1)(2Q-2L+x_1)$. Choose the other $J-1$ inputs independently as in Lemma~\ref{sampler}. The probability that $P$ divides any other radicand is at most $2(J-1)(1/P+1/L)$, by the two linear factors. The probability of failing any sample test is at most
+\[
+          n^2G^2\exp(-(J-1)\omega^2/32)
+\]
+by testing the last $J-1$ entries at tolerance $\omega/8$ and using $1/J<\omega/8$. The two bounds sum to less than one.
+
+Let $F$ be the field generated over $\QQ[\ii]$ by all radicals except the first. There is a sign change in the full field fixing $F$ and inverting $\beta_1$. In particular $\beta_1^h\notin F$ for every nonzero integer $h$, since otherwise $\beta_1^{2h}=1$. This is impossible because $2t_1$ is rational strictly between one and two and thus cannot be an algebraic integer.
+
+Put $S=\sum_{j=1}^d f_{j,1}$, the sum of the first exponents in all blocks. Choose a most likely value $h$ and write $\alpha=\Pr(S=h)\ge 1/(dn)$. Colour the cosets of the additive subgroup $\beta_1^h F$ meeting $W_d$ by independent uniform labels from $[5]$. For $S=h$ every step remains in the starting coset. Both walks stay in the box from at least $99/100$ of its starting points, since it suffices to avoid a strip of width $2lD_*$ in every coefficient, with $D_*$ and $R$ defined for $W_d$. The discarded fraction is at most $2^{J+1}(4lD_*+2)/(2R+1)<1/100$. Thus $q_l\ge\alpha/2$ for every realization. For the same orientations the exact step $V_{\mathbf f}$ from zero is a monochromatic unit pair.
+
+For $S\ne h$ the map from $\QQ[\ii]$ to the quotient by $\beta_1^h F$ given by multiplication by $V_{\mathbf f}$ and reduction is injective. Indeed $V_{\mathbf f}\in\beta_1^S F^\times$. For fixed $I$ the probability of any value of $z_I$ is at most $2^{s+5}/p$. All points of its preimage on the arc have mutual chord distance at most $2\sqrt 2/p$ and hence angular separation at most $\pi\sqrt 2/p$. At each step a collision with any particular previous coset requires at most one value of $z_I$. The expected probability of success of a single walk with $S\ne h$, including the probability of this choice of $S$, is at most
+\[
+                    b_* = 5^{-l}+(l+1)^2 2^{s+5}/p .
+\]
+Indeed without a collision the $l+1$ visited cosets have independent labels. By Markov's inequality, except on a set of labellings of probability at most $1/16$, the probability of such a success is at most $16b_*$.
+
+The expected success probability of a single one-step walk, without restricting $S$, is at least $99/500$. Indeed at least $99/100$ of the starting points are safe, and the two cosets agree in colour with probability at least $1/5$. Discarding the exceptional labellings just described leaves a contribution at least $99/500-1/16>1/10$. Fix a remaining labelling with one-step success probability greater than $1/10$. Then $q_{1,j}\ge1/100$ for every $j$ by Jensen's inequality conditional on the common starting data and the unresampled blocks.
+
+Upon resampling any one block, the chance that both sums equal $h$ is $\alpha/n$, since the resampled first exponent must keep its old value. Each walk has its original marginal law. Thus $q_{l,j}\le\alpha/n+32b_*$ simultaneously for all $j$. Since $n=2^{99}$ and $b_*<1/(16dn^2)$, the ratio is below $6/n<2^{-96}$.
+\end{proof}
+
+The two lengths in this example give opposite conclusions. The long walks are concentrated on a small family of orientations on which agreement is automatic. Short walks detect substantial agreement on other orientations. In particular there is no obstruction here to Corollary~\ref{conditional}, which allows the arc and the two test vectors to be chosen after seeing the labelling.
+
+\section{Coordinates and the full algebraic grid}\label{coords}
+
+Let $A_N$ be the set of real roots of nonzero integer polynomials of degree and absolute coefficients strictly below $N$. Here $N$ is an integer. The cost of taking the entire grid $A_N^2$ is different from that of the box in \eqref{vertices}. Put $r=|\mathcal A|$ and let $N_d$ be the least $N$ with $W_d\subset A_N^2$. Use $R,D_*$ for the parameters of $W_d$. Write $E_0(x)=x$ and $E_{j+1}(x)=2^{E_j(x)}$.
+
+\begin{proposition}\label{height}
+For every sample and every $1\le d\le2^m$,
+\[
+ \begin{aligned}
+ |W_d|&=(2R+1)^{2r},\\
+ (R/2)^r&< N_d\le1+(D_*+rRQ^J)^r<E_2(2J),\\
+ 2^{N_d}&<|A_{N_d}^2|<E_3(2J+1).
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+Independence of the square roots gives the first equality. Each is at most $Q^J$. For a coordinate $y/D_*$ use the polynomial
+\[
+                    \prod_\sigma(D_* X-\sigma y),
+\]
+where $\sigma$ runs over the $r$ automorphisms of the field generated by the real roots. It has integer coefficients by invariance and integrality, and its coefficient sum in absolute value is at most $(D_*+rRQ^J)^r$. Since $r\le2^J$, $\log R<dJ^3$ and $Q^J\le R$, the logarithm of the claimed upper bound for $N_d$ is less than $2^{2J}$.
+
+For the lower bound put $D_0=pQ$. Choose an integer $C$ between $3R/4$ and $R$ congruent to one modulo $D_0$, and use
+\[
+                  y=C+D_0\sum_{b\in\mathcal A,\ b>1}\sqrt b .
+\]
+We have $D_0 r Q^J<R/4$ directly from $R=2^{100m}4^{dnJ}pQ^{dnJ}$. Thus every conjugate of $y$ exceeds $R/2$. The conjugates are distinct since every nontrivial sign change moves some basis element. The product polynomial is primitive, since every prime dividing its leading coefficient divides $D_0$ and its constant coefficient is congruent to $(-1)^r$ modulo $D_0$. It is therefore the primitive minimal polynomial up to sign. For any integer polynomial vanishing at $y/D_*$ remove all factors $X$ and apply Gauss's lemma. The remaining constant coefficient is divisible by the one just obtained, so its absolute value exceeds $(R/2)^r$.
+
+Finally $|A_N|\le N(2N)^N$ by counting coefficient lists. For $N\ge32$ take odd degree $j$ equal to the largest odd integer below $N$. Use monic polynomials with constant term two and every intermediate coefficient even of absolute value below $N$. They are irreducible by Eisenstein's criterion at two, have real roots and are pairwise coprime. Thus $|A_N|\ge(N-1)^{j-1}$, giving the last line.
+\end{proof}
+
+For a doubly exponential bound on the size of the \emph{whole grid} as a function of $e$ one must have $\log N$ polynomially bounded in $e$. A useful restriction applies even if one retains just a subgraph of a multiquadratic box. Every totally real $\alpha\in A_N$ has degree at most $6\log N$ for $N\ge2$. To see this, exclude $0,1,-1$ and let the primitive minimal polynomial $P$ have leading coefficient $a>0$, degree $b$ and roots $x_i$. Define $M(P)=a\prod_i\max(1,|x_i|)$. The real inequality $x^2|x^2-1|\le \max(1,|x|)^6/4$ gives
+\[
+           1\le |P(0)^2P(1)P(-1)|\le 4^{-b} M(P)^6 .
+\]
+On the other hand $M(P)$ is at most $M(F)$ for any integer polynomial $F$ witnessing $\alpha\in A_N$, by multiplicativity and Gauss's lemma. This last quantity is at most the sum of absolute coefficients of $F$, hence below $N^2$. Indeed on a circle of radius $t>1$ avoiding the roots, the mean of $\log|z-x|$ is $\log\max(t,|x|)$ by the power series for the logarithm. Apply this factor by factor, bound by the maximum and let $t$ decrease to one. The claim follows. These restrictions do not give a lower bound on the least $N$ for which $A_N^2$ needs six colours.
+
+\subsection*{The remaining question}
+
+For $a=3$ the lower bound sought for the norm after averaging is $9/64$, while Proposition~\ref{one} gives $3/20$ separately. At $a=22$ a much larger loss is admissible, but the number of sampled rotations also increases. One can choose the sample to suit the argument. For example, fix one successful list and consider the maximal pairs of Section~\ref{core}. It suffices that for each labelling some arc and colour have a positive number of surviving vertices and a conditional probability of repeat survival at least $1/4096$. We have not proved this assertion.
+
+\begin{thebibliography}{9}
+\bibitem{BA}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/bands.pdf}{\emph{Angular bands and a quantitative obstruction to five-colourings of the plane}}, 2026.
+\bibitem{LR}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/reflection.pdf}{\emph{Reflection parity and the size of finite unit-distance graphs}}, 2026.
+\bibitem{AR}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/arcs.pdf}{\emph{Short arcs, colour agreement and unit-distance graphs}}, 2026.
+\bibitem{RG}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/radicals.pdf}{\emph{Unit-distance graphs from finite Fourier certificates}}, 2026.
+\bibitem{P}
+Benjamin Przybocki, \emph{A finite construction of a six-chromatic unit-distance graph}, unpublished manuscript, 2026.
+\end{thebibliography}
+\end{document}

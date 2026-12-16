@@ -1,0 +1,78 @@
+"""Additional rational diagnostics for the product and wider arcs."""
+from fractions import Fraction as F
+
+D = lambda n: F(2) ** n
+PI = F(22,7)
+
+
+def verify(d, wide):
+    count = 0
+
+    def test(name, value):
+        nonlocal count
+        if not value:
+            raise ValueError((d,wide,name))
+        count += 1
+
+    def cross(name, X, M, C):
+        # Conclusion x² < X from x² ≤ M x + C.
+        test(name, X>C>=0 and M>=0 and (X-C)**2>M**2*X)
+
+    s, a, ell, h = (13,10,7,8) if wide else (20,12,12,32)
+    # s0 = 2^-s sqrt(tau), D1/s0 = 2^-a, L/D1 = 2^-ell, H/L ≤ 2^-h.
+    l = s + a + ell
+    y = D(-512)
+    r = D(l)*y # tau/L at the largest allowed mesh
+    t = D(-2*s)
+    W = D(32)
+    m = F("1.008") if wide else F("1.001")
+    delta = F(1,50)
+    adjusted = delta*(F("1.016") if wide else 1)
+    payment = D(-17) if wide else D(-18)
+    step = D(-21) if wide else D(-35)
+    tariff = F(".0094") if wide else F(".01")
+    volume = F("1.04") if wide else F("1.01")
+    tail, Z = F(1,320), F(1,500)
+    test("scale ratios", W*r <= D(-436) and l<=44)
+    test("mean variation", 128*W+2*64+16*PI*D(21) < D(41))
+    test("endpoint bound", 41+44+l<=129)
+    test("support", 2*F(3,2)+1<5 and 2*F(10,7)<3)
+    test("projection integration", 4*F(3,2)*5*t<step<F(".001"))
+    test("active narrow", 1+6*r+2*D(-h)<=m)
+    test("all narrow", 2+8*r+2*D(-h)<=3)
+    test("active wide", (1+2*r+2*D(-h))**d<=adjusted/delta*(1+D(-29)))
+    test("all wide", (2+2*D(-h))**d<=3**d)
+    test("cell increase", ((1+3/W)*(1+3*r))**d<=1+D(-29))
+    if d==1:
+        b=F(56,125)
+        z=F(".093")
+        test("narrow",F(".489")*b*z**2>m*delta*z+3*D(-40)/b)
+    else:
+        z=F(".082") if wide else F(".081")
+        test("count",4*(1+3*r)<5 and 25*4==100)
+        test("angular integration product", 81*16==1296)
+        test("narrow",z**2>(4*delta*m**2+600*step)*z+1296*D(-40))
+    test("normalized threshold", z/(1-D(-22))<F(3,32))
+    j=D(-29)
+    test("angular boundary", 2**d*20*d*t*(1+j)<(D(-18) if wide else D(-32)))
+    test("wide", adjusted*(j+(1+j)*D(-13))+3**d*D(-40)/W**d+
+         (D(-18) if wide else D(-32))<payment)
+    cross("circle", F(".16")*tail,adjusted,payment+D(-22))
+    cross("centred selection",Z,adjusted,payment+D(-22)+tail/3)
+    test("pair failure", (F(4,27)*(tariff-tail)-payment)**2>adjusted**2*Z)
+    test("rotation",4**d*2*d*D(-2*a)*t<D(-35))
+    test("box volume", (1+D(-ell))*(1+16*D(-a))**2<volume)
+    phase=16 if d==1 else 128
+    test("direction integration",2*(2*PI*volume)**d<phase)
+    test("bad mass",21*(volume**d*tariff+D(-35))+F(1,32)<F(1,4))
+    exponent=144 if d==1 else 146
+    test("bad fraction",32*21*phase*D(129)<D(exponent))
+    test("centres overlap",1-F(3,2)*(F(1,8)+D(s-l-h))>F(".8"))
+    test("final cut", F(".8")**d-F(1,2)>delta*(1+2*D(s)*y)**(2*d)+D(-40)*(D(2*s-l)*y)**d)
+    test("chain", 4*D((s+1)//2)+1<=D(13) and 12*D(13+exponent-256)<F(1,4**d))
+    print("d", d, "H exponent", l+h, "additive exponent", 40+d*l, "checks", count)
+    return count
+
+
+if __name__=="__main__":
+    print("checks",sum(verify(d,wide) for wide in (False,True) for d in (1,2)))

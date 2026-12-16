@@ -1,0 +1,330 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+
+\title[Finite character averages in the plane]{Finite character averages and the size of planar unit-distance graphs}
+
+\begin{abstract}
+Suppose every periodic grid colouring of the plane with $k$ colours has probability at least $1/u$ of agreement at a random unit displacement. We give a finite unit-distance graph of maximum degree at most $2u\lceil\log_2\max(4,k)\rceil$ on which every $k$-colouring makes more than a proportion $1/(16u)$ of the edges monochromatic. Put $Z=(4096u)^{1224}$. The graph has at most $2^{2^Z}$ vertices in a multiquadratic field of degree at most $2^Z$. We give the same double exponential bound for polynomial heights and isolating data. The construction uses a common list of rotations for all additive characters on a rational grid. The ordinary frequencies needed in the comparison are polynomially bounded in $u$. The proof uses exact fits on rational subgroups, a progression estimate for two successive chord differences, and random matchings.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Identify the plane with $\mathbb C$. A periodic grid colouring is a colouring constant on half-open squares of side $1/p$ and periodic of period $T$ in each coordinate, for positive integers $p,T$. Let $\mu_k$ be the infimum, over all such colourings with $k$ colours, of the probability that $x$ and $x+y$ have the same colour, for $x$ uniform modulo the periods and $y$ independently uniform on the unit circle. The inequality $\mu_k\ge 1/u$ simply requires the lower bound for each finite table.
+
+\begin{theorem}\label{pc:main}
+Let $u,k$ be positive integers. Put
+\[
+ Z=(4096u)^{1224},\qquad K=\max(4,k).
+\]
+If $\mu_k\ge1/u$, there is a finite simple unit-distance graph in the plane of order at most $2^{2^Z}$ and maximum degree at most $2u\lceil\log_2 K\rceil$. Every $k$-colouring makes more than a proportion $1/(16u)$ of its edges monochromatic. The coordinates lie in one real multiquadratic field of degree at most $2^Z$. Each has an integer defining polynomial of degree at most $2^Z$ and height at most $2^{2^Z}$ and a dyadic isolating interval with absolute endpoint numerators and denominators at most $2^{2^Z}$.
+
+The same order and coordinate bounds hold for an induced unit-distance graph of chromatic number exactly $k+1$.
+\end{theorem}
+
+The graph in the first assertion uses selected unit pairs. Adding all unit pairs can change both the maximum degree and the proportion. For a single graph before the degree reduction we obtain an approximation for every palette size at once.
+
+\begin{theorem}\label{pc:unif}
+For every positive integer $u$ there is a finite unit-distance graph with the order and coordinate bounds of Theorem~\ref{pc:main}, with positive rational edge weights of sum one. If $m_k$ is the minimum weight of monochromatic edges over its $k$-colourings, then
+\[
+                    m_k\le\mu_k\le m_k+1/(16u)
+                    \qquad(k\ge1).
+\]
+\end{theorem}
+
+The use of averages over products of rotations and sums of translated grids goes back to Benjamin Przybocki \cite[\S1 and Appendix~A]{Prz} in his construction of a six-chromatic unit-distance graph. In \cite[Theorems~2 and 6]{RG} the same type of average gives a graph of order at most $2^{2^{16(65568+u)^{2^{23}}}}$ in the plane. For a finite labelled Fourier certificate with normalized gap at least $1/u$ the periodic hypothesis is supplied by \cite[Proposition~5]{RG}. In particular the transfer can use inequalities on several colours and several sites at once.
+
+We make two changes to the character estimate of \cite[\S5]{RG} and \cite[\S\S3--4]{RK}. In the rational case the leading coefficient of a large polynomial sum gives an exact fit on a subgroup. A derivative estimate on a short interval then bounds the ordinary slope independently of the size of the common denominator. In the argument on powers of a rotation we use reflections at positions admitting such a fit. The resulting congruences permit a partition into just four classes at the second chord difference, independently of the modulus. The parameters of the polynomial test change, so the lower bound on the rank for the particular tests of \cite[Definition~5]{RK} does not apply to this shorter list.
+
+All logarithms are to base two unless denoted by $\ln$. We write $e(t)=\exp(2\pi\mathrm i t)$, and write $\|t\|_{\mathbb T}$ for distance to the nearest integer. A phase is an additive map to $\mathbb R/\mathbb Z$, and its exponential is a character. No continuity of a phase is assumed.
+
+\section{A rational approximation with a fixed divisor}
+
+For integers $B\ge2^{256}$ put
+\begin{equation}\label{pc:W}
+              C=2^{6B^9},\qquad W=((B^8)!)^{16B\lceil\log B\rceil}.
+\end{equation}
+The large lower bound on $B$ will hold even at $u=1$. We shall need a polynomial sum estimate in which the tolerance and the degree have different scales. We give the argument, including the prime power bound which shortens the divisor $W$.
+
+\begin{lemma}\label{pc:poly}
+Let $2^{B^{10}}\le L\le 2^{2B^{10}}$ be an integer. For a real polynomial $P_0(x)=\sum_{i=0}^D\alpha_i x^i$ with $1\le D\le B$, suppose
+\[
+                   \left|\frac1L\sum_{j=0}^{L-1}e(P_0(j))\right|
+                       \ge 4/B^3 .
+\]
+There are $1\le q\le C$ dividing $W$ and integers $a_i$ with
+\[
+                   |q\alpha_i-a_i|\le C/L^i\qquad(1\le i\le D).
+\]
+\end{lemma}
+
+\begin{proof}
+For $D=1$ use the geometric sum with $q=1$. We recall the shift argument of \cite[\S4.3]{RG} with the changed parameters. Pad with zeros through degree $B$ and take $s=4B^3$. By the finite mean value estimate of \cite[\S4.2]{RG}, for $s$ entries on each side in $[0,L)\cap\mathbb Z$ the number of equal power sums through degree $B$ is at most
+\[
+                    2^{6B^7}L^{2s-B(B+1)/2}.
+\]
+Indeed use $R=r=B$ and $t=4B^2$ there. The error in the exponent times $\log L$ is at most $2B^{12}\exp(-4B)<1$. Translating the interval preserves the equations by the binomial theorem. Thus the mean $2s$-th power of the modulus of the normalized exponential sum on the coefficient torus is at most $2^{6B^7}L^{-B(B+1)/2}$, by orthogonality. One may use a uniform grid of denominator $2^{14}B^6L^{B+1}$ in each coordinate since this exceeds every possible difference of power sums.
+
+For each shift $0\le h\le L/(4B^3)$ the coefficients of $P_0(x+h)$ give a mean of modulus at least $3/B^3$, by deleting and inserting $h$ terms. In the box of radii $1/(100B^4L^i)$ about these nonconstant coefficients the change costs at most $2\pi/(100B^3)$. The grid mass of each box is at least the product of its radii. Hence a maximal disjoint subfamily has cardinality at most
+\[
+             2^{6B^7}(B^3)^{2s}(100B^4)^B\le K_0:=2^{B^8}.
+\]
+Assign each box to a member meeting it. Some member receives a set $\mathcal H$ of at least $\sigma L$ shifts with $\sigma=1/(8B^3K_0)$. For a fixed $h_0\in\mathcal H$ we have
+\begin{equation}\label{pc:shifts}
+ \left\|\sum_{i>j}\binom ij\alpha_i(h^{i-j}-h_0^{i-j})\right\|_{\mathbb T}
+ \le L^{-j}\quad(h\in\mathcal H,\ 1\le j<D).
+\end{equation}
+
+We use the following elementary spacing estimate. If $\|\theta h-a\|_{\mathbb T}\le r$ on $\mathcal H$, where $0<r\le\sigma/16$ and $L\ge16/\sigma^2$, some $1\le p\le2/\sigma$ satisfies $\|p\theta\|_{\mathbb T}\le16r/(\sigma^2L)$. In fact take a gap between successive shifts of size at most $2/\sigma$. Then $\tau=\|p\theta\|_{\mathbb T}\le2r$. If $\tau>0$, one residue class modulo $p$ contains at least $\sigma L/p$ shifts. Lifting the progression with step of modulus $\tau$ gives
+\[
+      \sigma L/p\le(L\tau/p+2)(1+2r/\tau)
+          \le 4rL/p+2+4r/\tau .
+\]
+Rearrangement gives the assertion.
+
+Start with $q=U=1$ and descend from $j=D-1$ to $1$. Assume $q\le U$ and $\|q\alpha_i\|_{\mathbb T}\le U/L^i$ for $i>j+1$. Multiplying \eqref{pc:shifts} by $q$ and removing these terms gives
+\[
+      \|(j+1)q\alpha_{j+1}(h-h_0)\|_{\mathbb T}
+           \le 2^{2B} U/L^j .
+\]
+Use the spacing estimate and replace $q,U$ by $p(j+1)q,2^{3B}\sigma^{-2}U$. This adds the bound for $i=j+1$ and preserves the others. Throughout, $U\le 2^{4B^9}$ by the formula for $\sigma$, so all the radii used here are below $\sigma/16$. On a residue modulo the final $q$, removing the rational parts at orders $i\ge2$ leaves a polynomial of those orders with total variation at most $BU/q$ on $[0,L]$. By summation by parts and the geometric sum, the sum in a residue has modulus at most $(1+2\pi BU/q)/(2\|q\alpha_1\|_{\mathbb T})$ when the denominator is positive. Summing over residues gives the required bound for $\alpha_1$ since $B^3(q+2\pi BU)<C$.
+
+Divide $q,a_1,\ldots,a_D$ by their common divisor. With $G(x)=\sum_{i=1}^D a_i x^i$, we have
+\[
+                \left|q^{-1}\sum_{j=0}^{q-1} e(G(j)/q)\right|\ge B^{-3}.
+\]
+Indeed the difference phase $P_0-G/q$ varies by at most $B^2 C/L$ in each complete block of length $q$, and the last incomplete block costs at most $q/L$. The complete average factors over the exact prime powers $p^a\parallel q$ by the Chinese remainder theorem, with $G$ replaced at each prime power by an integer unit multiple $G_p$ modulo $p^a$. Each local average therefore has modulus at least $B^{-3}$. At least one nonconstant coefficient of $G_p$ is prime to $p$.
+
+For $p>B^8$ and $a=1$ the additive polynomial estimate proved in \cite[\S4.4]{RG} gives modulus at most $(B-1)/\sqrt p<B^{-3}$, as the degree after reduction is in $[1,B]$ and below $p$. For $a\ge2$ averaging over translates by multiples of $p^{a-1}$ requires $G_p'=0$ modulo $p$, costing at most $(B-1)/p$ of the residues for $p>B^8$. Hence $p\le B^8$.
+
+For any $p$ put $b=\lfloor a/2\rfloor$. Averaging over shifts by multiples of $p^{a-b}$ shows, by expansion through the linear term modulo $p^a$, that $G_p'$ vanishes modulo $p^b$ on at least a $B^{-3}$ fraction of the residues there. Let $c$ be least with $p^c\ge B^4$. If $b\ge c$ choose $B$ of these residues distinct modulo $p^c$, using integer representatives. In the Lagrange formula for $G_p'$ at these $B$ points the denominator of each term has $p$-valuation at most $(B-1)c$. Thus each coefficient of the derivative has valuation at least $b-(B-1)c$. Some coefficient has valuation at most $\log B$, so $b\le (B-1)c+\log B$. This bound also holds for $b<c$. Since $c\le 1+4\log B$, it follows that $a\le 16B\lceil\log B\rceil$. This proves $q\mid W$.
+\end{proof}
+
+\section{Exact agreement on rational subgroups}\label{pc:rational}
+
+Suppose that $B=2n$ is as in Section~2. Let $T_a$ be the Chebyshev polynomial determined by $T_a(\cos t)=\cos(at)$. For $1\le a,b\le n$ put
+\[
+  D=a+b,\qquad P_{a,b}=2(T_{a+b}-T_{|a-b|}).
+\]
+This is an integer polynomial of degree $D$ and leading coefficient $2^D$. We shall fit phases on rationals of a prescribed denominator $d_0$ and also on their multiples by all the rotations' cosine polynomials of lower degree.
+
+\begin{lemma}\label{pc:exact}
+Given a positive integer $d_0$ with $\log d_0\le B^{10}/4$, put
+\begin{equation}\label{pc:line}
+ A=64B^2,\qquad L=d_0 W 2^{B+B^{10}},\qquad Q=AL,\qquad
+ \epsilon_0=2^{16}B^{-3}.
+\end{equation}
+There exists a list $t_1,\ldots,t_J$, $J=B^{17}$, of integral multiples of $1/Q$ in $[1-2/A,1-1/A)$ such that for every additive phase $\omega$ on $\mathbb Q$ and every $P=P_{a,b}$ the implication
+\begin{equation}\label{pc:linefit}
+ \left|\mathbb E_j e(\omega(P(t_j)))\right|\ge\epsilon_0
+ \quad\Longrightarrow\quad
+ \omega(y)=\lambda y\bmod1
+ \quad\left(y\in\frac1{d_0 Q^{D-1}}\mathbb Z\right)
+\end{equation}
+holds for some real $\lambda$ of absolute value at most $B^8$. The list may be found by finite search with algebraic comparisons.
+\end{lemma}
+
+\begin{proof}
+We have $\log W\le128 B^9(\log B)\lceil\log B\rceil<B^{10}/4$, so $L$ is in the range of Lemma~\ref{pc:poly} and $\log Q\le3B^{10}$.
+ For $0\le k<L$ write
+\[
+           t(k)=\frac{(A-2)L+k}{Q},\qquad I_P(k)=Q^D P(t(k)).
+\]
+Then $I_P$ has integer coefficients, with top coefficient $2^D$, and $|I_P(k)|\le4Q^B$. We first select a common empirical list of $J$ indices for the functions $e(\theta I_P(k))$, for all $P$ and all real $\theta$. Put
+\[
+      \beta=\epsilon_0/2,\qquad D_g=\lceil64(4Q^B+1)/\beta\rceil .
+\]
+At every grid point $\theta=h/D_g$ require the real and imaginary means on the list to be within $\beta/4$ of their full means. For independent uniform indices the failure probability for a fixed $P,h$ is at most $4\exp(-J\beta^2/128)$, by the scalar estimate in \cite[\S4.1]{RG}. Here $J\beta^2/128=2^{23}B^{11}$ and $\log D_g\le4 B^{11}$, so the sum of failure probabilities over at most $B^2 D_g$ tests is less than one. These comparisons use only roots of unity and rational numbers. The difference of means has Lipschitz constant at most $16\cdot4Q^B$ in $\theta$, giving error less than $\beta$ everywhere.
+
+Take $t_j$ from this list and suppose the hypothesis of \eqref{pc:linefit} holds. Choose a representative $\theta$ of $\omega(1/Q^D)$. Then $\theta I_P(k)$ represents $\omega(P(t(k)))$, and its exponential has full mean of modulus at least $4/B^3$. By Lemma~\ref{pc:poly} there are $q\mid W$, $1\le q\le C$, and $z\in\mathbb Z$ with $|2^D q\theta-z|\le C/L^D$. Write
+\[
+           m=2^D q,\qquad
+           \lambda=Q^D(\theta-z/m),\qquad |\lambda|\le CA^B .
+\]
+Since $d_0 m$ divides $L$, the number $Q/(d_0 m)$ is integral. Multiplying $\theta$ by $Q/d_0$ gives the required equality on the generator $1/(d_0 Q^{D-1})$, hence on the entire subgroup.
+
+To improve the size bound, split the full sum according to $k$ modulo $m$. The term $z I_P(k)/m$ is constant modulo one in each residue. The remaining phase is $\lambda P(t(k))$. On $[1-2/A,1-1/A]$ write $t=\cos\phi$. Then $0<\phi\le\pi/\sqrt A$ by $1-\cos\phi\ge2\phi^2/\pi^2$, so $a\phi,b\phi\le\pi/16$. In particular
+\[
+  P(t)=-4\sin(a\phi)\sin(b\phi),\qquad 2ab\le P'(t)\le16ab.
+\]
+For the bounds differentiate and divide by $-\sin\phi$, using $x/2\le\sin x\le x$ and $\cos x\ge1/2$ on $[0,\pi/16]$. Since $m\mid L$, in every residue the mean of $e(\lambda P(t(k)))$ differs from
+\[
+                 A\int_{1-2/A}^{1-1/A} e(\lambda P(t))\,dt
+\]
+by at most $32\pi B^2|\lambda|m/Q<B^{-3}$, by partition into intervals of length $m/Q$ and the crude bound on $\lambda$. The displayed integral with its factor $A$ therefore has modulus at least $3/B^3$. For $\lambda\ne0$, split at the zeros of $P''$ into at most $B$ intervals on which $1/P'$ is monotone. Integration by parts, bounding both the endpoints and the variation of $1/P'$, gives modulus at most $2AB/|\lambda|$. Hence $|\lambda|\le B^8$.
+\end{proof}
+
+\section{Two successive differences of powers}\label{pc:pairs}
+
+We now pass from the test on the line to products of rotations. Write $\chi$ for an additive character of the plane of algebraic numbers. A fit of $\chi$ on a set is a real linear form $\ell$ on $\mathbb C$ with $\chi(x)=e(\ell(x))$ there. Norms of forms are Euclidean. Let $\mathcal B$ be a finite set of nonzero algebraic vectors, $z\in\mathcal B$, and $\mathcal U$ a nonempty finite set of algebraic unit complex numbers invariant under multiplication by $\mathrm i$.
+
+Take $0<\alpha\le 1/2$ and an integer $n$ with
+\[
+                 n\ge 2^{62}\alpha^{-36},\qquad
+                 \rho=2^{-24}\alpha^{101}.
+\]
+Take any list of algebraic $t_j=\cos\theta_j$ and set $b_j=e^{\mathrm i\theta_j}$. Use independent uniform integers $0\le a_j<n$ to form
+\[
+ V=\prod_j b_j^{a_j},\qquad
+ \chi_V(x)=\chi(Vx),\qquad
+ K_V(w)=|\mathbb E_{U\in\mathcal U}\chi_V(Uzw)|^2 .
+\]
+In particular $K_V(\mathrm i w)=K_V(w)$. Fix $H>0$. Call $V$ good if $\chi_V$ has a fit of norm at most $16nH$ on $\mathcal B$, and let $E$ be the complementary event. Write $G_D$ for the stronger condition of a fit of norm at most $H$ on
+\begin{equation}\label{pc:G}
+          \mathcal B\ \cup\ \bigcup_j\bigcup_{0\le l<D}
+                              2T_l(t_j)\mathcal B
+                   \qquad(1\le D\le 2n).
+\end{equation}
+The fit in $G_D$ is common to all the indices $j$.
+
+\begin{proposition}\label{pc:chord}
+If $\mathbb E_V 1_E K_V(1)\ge2\alpha$, then for every index $j$,
+\begin{equation}\label{pc:estimate}
+        \mathbb E_V\mathbb E_{1\le d,r\le n}
+                 1_{G_{d+r}^{\,c}} K_V(P_{d,r}(t_j))\ \ge\ \rho .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $j$ and abbreviate $b=b_j$, $\theta=\theta_j$. Write $V=V'b^h$, $0\le h<n$. Fix all the other exponents and use $h$ as subscript for the resulting characters and kernels. For a proportion at least $\alpha$ of these choices we have $\mathbb E_h 1_E(h)K_h(1)\ge\alpha$, since the summands are in $[0,1]$. Work on any such choice.
+
+\subsection{Selection of a progression}
+
+In the Hilbert space on $\mathcal U^2$ with uniform probability define
+\[
+              v_h(U,U')=1_E(h)\chi_h(z(U-U')).
+\]
+These vectors have norm at most one. Their inner products are nonnegative since
+\begin{equation}\label{pc:Gram}
+ \langle v_f,v_h\rangle=1_E(f)1_E(h)
+           |\mathbb E_U\chi(V'Uz(b^f-b^h))|^2.
+\end{equation}
+Projecting on constants gives $\|\sum_h v_h\|\ge\alpha n$. Among arithmetic progressions $A(i)=a+qi$ in $[0,n)$, $q\ge1$, $0\le i<N$, maximize $S/N^\nu$, where $S=\|\sum_i v_{A(i)}\|$ and $\nu=31/32$. Then
+\begin{equation}\label{pc:max}
+             S\ge\alpha N,\qquad
+             N\ge\alpha^{32} n\ge 2^{62}\alpha^{-4}.
+\end{equation}
+Indeed $N^{1-\nu}\ge S/N^\nu\ge\alpha n^{1-\nu}$. The sum over any subprogression of length $l$ has norm at most $S(l/N)^\nu$. Consequently the sum of the inner products on any subset of a product of two subprogressions of lengths $l,l'$ is at most $S^2(ll'/N^2)^\nu$, by nonnegativity and Cauchy--Schwarz.
+
+\subsection{Reflections}
+
+Partition $[0,N)\cap\mathbb Z$ into $128$ blocks by $\lfloor128i/N\rfloor$. Put
+\[
+         l_0=\lceil N/128\rceil,\qquad m=\lceil qN/48\rceil.
+\]
+Then $2ql_0+2\le m\le2n$ by \eqref{pc:max} and $q(N-1)<n$. In each block call a position $s$ strong if $V'b^{A(s)}$ belongs to $G_m$. When the strong set $C$ is nonempty write $u_0=\min C$, $L_1=\max C-u_0$. For $L_1>0$ put $g=\gcd\{s-u_0:s\in C\}$. For $|C|\le1$ put $g=N$. Call the positions of the block congruent to $u_0$ modulo $g$ occupied, using no occupied positions when $C$ is empty.
+
+Every occupied position $i$ satisfies
+\begin{equation}\label{pc:occ}
+                           v_{A(i)}=0 .
+\end{equation}
+For a singleton this is immediate. For $L_1>0$ consider the reflection $i\mapsto 2s-i$ at a strong position. Provided $|i-s|\le2l_0$ we have
+\[
+       b^{A(i)}+b^{A(2s-i)}
+                    = 2T_{q|i-s|}(t_j)b^{A(s)} .
+\]
+Thus a fit on $\mathcal B$ at $A(i)$ gives a fit at $A(2s-i)$ with an increase of at most $2H$ in norm. Use the fit of \eqref{pc:G} at $s$, composed with the scalar $2T_{q|i-s|}(t_j)$, minus the fit at $i$. This argument works for intermediate indices outside the original progression.
+
+Translate indices so that $u_0=0$. Modulo $2L_1$, the reflections at the strong positions generate all translations by multiples of $2g$ by composition with the reflection at zero. The strong positions include zero and an odd multiple of $g$. Hence their orbits together contain all multiples of $g$. This also gives paths to every multiple of $g$ in $[0,L_1]$ with the required distance restriction. Represent each residue by $\pm x$, $0\le x\le L_1$. From $x$ first reflect at zero if necessary, then at the prescribed strong position. The result is in $[-L_1,3L_1]$. Reflecting at $0$ or $L_1$ at most twice returns to the representative in $[0,L_1]$ up to sign. Each distance to a reflecting position is at most $2L_1$. An occupied position outside $[0,L_1]$ in the block folds into this interval by repeated endpoint reflections, at distances at most $l_0$. Reverse this path. The full path lies in $[-l_0,3l_0]$ and can be taken simple, with at most $4l_0$ steps. Its terminal norm is at most $(1+8l_0)H\le16nH$, proving \eqref{pc:occ}.
+
+\subsection{The first difference}
+
+For each modulus put
+\[
+         w_g=\max(0,1-(1-1/g)g^{1/32}).
+\]
+We claim that, averaging over the $128$ blocks,
+\begin{equation}\label{pc:mean}
+      \mathbb E w_g<0.141,\qquad g^{-15/16}\le w_g+3/32 .
+\end{equation}
+Here and below terminating decimals stand for rationals. For $g\ge13$, $w_g=0$ by monotonicity and $13^{31}<12^{32}$. In a block with $g\le12$, partition into progressions modulo $g$ and omit the occupied class by \eqref{pc:occ}. The norm of the sum divided by $S$ is at most
+\[
+         (g-1)(1/(128g)+1/N)^\nu
+             \le128^{-\nu}(1+2^{-40})(1-w_g).
+\]
+For $g\ge13$ the same upper bound follows using the whole block. The triangle inequality gives $1\le128^{1/32}(1+2^{-40})(1-\mathbb Ew_g)$, proving the first claim. For the second, $13^{-15/16}<3/32$ suffices from $13$ onwards. For $1\le g\le12$ put $x=g^{1/32}$. The required comparison is
+\[
+                       x^2+(g-1)x\le35g/32.
+\]
+For example, upper bounds for $10^5x$, checked by raising to power $32$, are
+\[
+      100000,102190,103493,104428,105159,105759,106270,106715,107108,107461,107782,108075.
+\]
+Substitution gives the inequality.
+
+The sum of \eqref{pc:Gram} over pairs $A(i),A(i')$ with $i,i'$ of the same parity is at least $S^2/2$, by squaring the norms of the two parity sums. Discard first the pairs with $|i-i'|<N/24$. They lie in equal or adjacent bins of the partition by $\lfloor24i/N\rfloor$. Splitting each bin by parity, the cost divided by $S^2$ is at most
+\[
+                   3\cdot48(1.01/48)^{2\nu}<0.082 .
+\]
+
+Now discard pairs with occupied midpoint $k=(i+i')/2$. For one fixed midpoint block with $g\le N/2^{20}$, partition $i$ by $\lfloor1024 i/N\rfloor$ and then modulo $2g$. This gives at most $D'=2048g$ progressions. Each length is at most $N/D'+1\le1.002 N/D'$. The residue of $i'$ is determined by $i+i'\equiv2u_0\bmod 2g$. Its containing real interval has length at most $(2/128+1/1024)N$, using $i'=2k-i$. Thus $i'$ ranges in a progression of length at most $17.002 N/D'$. The cost for this block divided by $S^2$ is at most
+\[
+                D'(17.1/(D')^2)^\nu
+                           \le (1.58/128) g^{-15/16}.
+\]
+For $g>N/2^{20}$ there are at most $1+2^{20}$ occupied positions per block, each contributing at most $N$ ordered pairs of inner product at most one. Over all these blocks the relative cost is at most $128(1+2^{20})/(N\alpha^2)<0.001$. By \eqref{pc:mean}, the total cost of both discards divided by $S^2$ is at most
+\[
+                0.082+1.58(0.141+3/32)+0.001<0.46 .
+\]
+
+Keep $i>i'$ and require both endpoints in $E$, losing at most half the remaining sum. Put
+\[
+           d=q(i-i')/2\ge m,\qquad x_d=2\sin(d\theta).
+\]
+Then $b^{A(i)}-b^{A(i')}=\mathrm i b^{A(k)} x_d$. Invariance under the quarter turn gives inner product $K_{A(k)}(x_d)$, and $d,k$ determine the pair. Thus the resulting set $\mathcal A$ satisfies
+\begin{equation}\label{pc:survive}
+            \sum_{(d,k)\in\mathcal A}K_{A(k)}(x_d)\ge\alpha^2N^2/64 .
+\end{equation}
+
+\subsection{The second difference}
+
+Group these pairs by $d$, midpoint block and parity of $k$. In a block with occupied positions, use a further division into two classes. On residues modulo $2g$ consider the involution
+\[
+                         h\longmapsto 2u_0-h .
+\]
+Its two fixed classes are absent by the first discard of occupied midpoints. Put one member of each remaining orbit on each side, grouping $k$ by its side. Thus for $k,l$ in a single group their integral midpoint $c$ lies in the same block and is unoccupied, since $k+l\not\equiv 2u_0\bmod 2g$. This holds also in an empty block. There are at most $512N$ groups, since $d$ takes at most $N$ values.
+
+For each group use the vectors $Z_{d,k}(U,U')=\chi_{A(k)}(z(U-U')x_d)$. Projection on constants bounds the squared norm of their sum below by the square of the sum of $K_{A(k)}(x_d)$ in that group. Summing and using \eqref{pc:survive} and Cauchy--Schwarz gives at least
+\[
+                    \frac{\alpha^4 N^4}{64^2\cdot512N}
+                      =2^{-21}\alpha^4 N^3 .
+\]
+The diagonals cost at most $N^2$. For $k\ne l$ put $r=q|k-l|/2$. The same difference identity and $x_dx_r=-P_{d,r}(t_j)$ give
+\[
+         \langle Z_{d,k},Z_{d,l}\rangle
+                  =K_{A(c)}(x_dx_r)=K_{A(c)}(P_{d,r}(t_j)).
+\]
+As $c$ is unoccupied, $G_m$ fails at $A(c)$ and so does $G_{d+r}$, since $d+r\ge m$. Each triple $A(c),d,r$ occurs at most twice and $1\le d,r\le n$. By nonnegativity, averaging over the $n^3$ possible triples gives at least $2^{-23}\alpha^4(N/n)^3$ by \eqref{pc:max}. The fixed choices of the other exponents used here have probability at least $\alpha$. Multiplication by this probability and another application of \eqref{pc:max} give \eqref{pc:estimate}.
+\end{proof}
+
+\end{document}

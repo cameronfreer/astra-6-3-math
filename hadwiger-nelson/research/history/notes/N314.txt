@@ -1,0 +1,179 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Algebraic grids and unit distances]{The size of algebraic grids containing finite unit-distance graphs}
+\begin{abstract}
+Let $A_N$ consist of the real roots of nonzero integer polynomials of degree and height less than $N$. For a multiquadratic box of $M$ points arising in planar Fourier transfer, the least grid $A_N^2$ containing the box has $2^{M^{1/2+o(1)}}$ points. The same estimate holds for the union over all admissible boxes. If we bound the degree and the bit length of the coefficients by the same integer, the corresponding grid has $2^{(1/2+o(1))(\log_2 M)^2}$ points. We give numerical bounds for two constructions.
+\end{abstract}
+\maketitle
+
+\section{Counting algebraic points}
+Write $H(P)$ for the maximum absolute coefficient of $P$. Throughout, logarithms are binary. For positive integers $N$ put
+\[
+ A_N=\{x\in\mathbb R:\ P(x)=0\text{ for some }0\ne P\in\mathbb Z[X],
+                    \ \deg P<N,\ H(P)<N\}.
+\]
+For $N\ge32$, with $m$ the largest odd integer below $N$,
+\begin{equation}\label{count}
+ \lfloor N/4\rfloor^m\le |A_N|\le (N-1)((2N-1)^N-1).
+\end{equation}
+The upper bound counts coefficient vectors and roots. For the lower bound use monic polynomials of degree $m$ with all lower coefficients even and the constant term congruent to $2$ modulo $4$. There are at least $\lfloor N/4\rfloor$ choices at each place. Eisenstein's criterion gives irreducibility. Each polynomial has a real root by odd degree, and distinct polynomials have disjoint root sets. Consequently
+\[
+ \log |A_N^2|=2N\log N+O(N),\qquad N<\log |A_N^2|\le 4N\log N .
+\]
+
+\section{The least grid containing a box}
+Let $B$ be a power of two at least $2^{66}$. Choose $c\in\{11,13\}$ and integers $R,p$ with
+\[
+ B\le R\le B^{c-7},\quad X=2^{B^4},\quad C=2^{B^c},
+ \quad 1\le p\le B .
+\]
+For a list of $R$ integers in $[1,X]$ let $\mathcal A$ consist of the squarefree parts of all subproducts, including one. For $p\mid D$ and $1\le D\le 2^{B^{c-1}}$ form the box
+\begin{equation}\label{box}
+ W=\left\{\frac1D\sum_{a\in\mathcal A}v_a\sqrt a:
+                v_a\in[-C,C]^2\cap\mathbb Z^2\right\}.
+\end{equation}
+Lists may be padded with ones. Write $U$ for the union over all lists and denominators. For $S=W$ set $r=|\mathcal A|$, and for $S=U$ set $r=2^R$.
+
+\begin{theorem}\label{main}
+Let $M=|S|$ and $N_S=\min\{N:S\subseteq A_N^2\}$. Put $h=r(B^c+B^{c-1})$. Then $N_S\le 2^h$ and
+\begin{equation}\label{sharp}
+ M^{1/2-1/B}<N_S<\log |A_{N_S}^2|
+       \le\log |A_{2^h}^2|<M^{1/2+1/B}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The numbers $\sqrt a$ for $a\in\mathcal A$ are linearly independent over $\mathbb Q$ and form a basis of the field they generate. Indeed adjoining prime square roots gives independent sign changes, and the products belonging to different square classes transform under distinct characters. To see the independence of the signs inductively, a new prime root in the old field would be an eigenvector for every old sign change, hence a rational multiple of a single basis product, contrary to unique factorization. Restriction to the subfield gives precisely $|\mathcal A|$ embeddings.
+
+For the union we first show that the bound $r=2^R$ is attained. Let $\pi(X)$ count the primes up to $X$. We have
+\[
+ 2^X/(X+1)\le \binom{X}{X/2}\le X^{\pi(X)},
+\]
+by the largest term in the binomial sum and the prime factorization of that term. Indeed the exponent of a prime $q$ is the sum of
+$\lfloor X/q^j\rfloor-2\lfloor X/(2q^j)\rfloor$ over $j\ge1$. Each summand is zero or one, so the power of $q$ dividing the binomial coefficient is at most $X$. Thus $\pi(X)\ge (X-\log(X+1))/\log X>R$, and we may use a list of $R$ distinct primes.
+
+For either choice of $S$, count one box of maximal degree from below and all descriptions from above. This gives
+\begin{equation}\label{size}
+       2rB^c<\log M<2r(B^c+3).
+\end{equation}
+Indeed a box of degree $r$ has $(2C+1)^{2r}$ points. In the union the extra logarithmic cost is at most $B^{c-1}+RB^4<2^R$.
+
+Let $x$ be a coordinate of a point in \eqref{box}. The number $y=Dx$ is an algebraic integer. In the field of the box each conjugate has modulus at most $r C X^{R/2}$, since $a\le X^R$. The polynomial
+\[
+            P(T)=\prod_{\sigma}(DT-\sigma y)
+\]
+over all embeddings has rational coefficients which are algebraic integers. It vanishes at $x$ and has degree at most $r$. Bounding the sum of absolute coefficients by the product of the corresponding sums for the linear factors gives height at most
+\[
+ (D+r C X^{R/2})^r<2^h,
+\]
+since $1+R+RB^4/2<B^{c-1}$. Thus $N_S\le2^h$.
+
+For the reverse bound take a box attaining $r$ and the coordinate
+\[
+                  x=D^{-1}\left(C+\sum_{a\in\mathcal A,\ a>1}\sqrt a\right).
+\]
+Its $r$ conjugates are distinct by linear independence. Every one exceeds $C/(2D)$ since $rX^{R/2}<C/2$. The primitive minimal polynomial therefore has constant coefficient of absolute value greater than $(C/(2D))^r$. For any nonzero integer polynomial vanishing at $x$, remove the largest power of the variable dividing it. By Gauss's lemma the remaining constant coefficient is divisible by the minimal polynomial's constant coefficient. Hence even allowing higher degrees,
+\[
+ r(B^c-B^{c-1}-1)<\log N_S\le h .
+\]
+By \eqref{count}, $N_S<\log|A_{N_S}^2|$ and
+\[
+ \log\log |A_{2^h}^2|\le h+\log h+2<r(B^c+2B^{c-1}).
+\]
+The last step uses $\log h\le R+c\log B+1$. By \eqref{size},
+\[
+ \begin{aligned}
+ (1/2-1/B)\log M&<r(B^c-B^{c-1}-1),\\
+ (1/2+1/B)\log M&>r(B^c+2B^{c-1}).
+ \end{aligned}
+\]
+Exponentiation gives \eqref{sharp}.
+\end{proof}
+
+\section{The five-colour obstruction}
+Set $E_0(x)=x$, $E_{j+1}(x)=2^{E_j(x)}$. Use the five-label inequality of \cite[Theorem~1]{BA} with
+\[
+ u=2^{259025},\quad B=2^{66}u^4,\quad b=\log B=1036166,\quad p=2^{25}u^2 .
+\]
+The following choices give two explicit domains $U$ of the form above.
+\begin{center}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Construction & $c$ & $R$ & $t$\\
+\midrule
+Reflection \cite{UN,LR} & $13$ & $2^{40}B^4 b^2+p^2$ & $4\,144\,744$\\
+Sampling \cite{PS} & $11$ & $2^{30}B^3 b$ & $3\,108\,548$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first domain is exactly that of \cite[\S3]{UN}. In the second row the union includes the particular box constructed in \cite[\S7]{PS}. The $R$ radicands of that box are at most $Q^2$ with $\log Q\le2^{18}B^3b$, so $Q^2\le X$. Its common denominator is a multiple of $p$ below $2^{B^{10}}$, and its coefficient bound is $C$. Hence the five-colour conclusions of the respective papers imply that both $U$ and $A_{N_U}^2$ require at least six colours. An induced subgraph with exactly six colours follows by vertex deletion.
+
+The following cardinality estimates are independent of the colouring arguments. For each row
+\[
+ \begin{aligned}
+ E_3(t-1)&<|U|<E_3(t),\\
+ E_4(t-1)&<|A_{N_U}^2|\le |A_{2^h}^2|<E_4(t).
+ \end{aligned}
+\]
+To check the rounding, the two values of $R$ are respectively
+\[
+ b^2\,2^{4\,144\,704}+p^2,\qquad b\,2^{3\,108\,528}.
+\]
+Thus $2^{t-1}<R<R+cb+5<2^t$ since $2^{20}>b>3\cdot 2^{18}$ and $p^2\le B$. Both $\log\log|U|$ and $\log\log\log|A_{N_U}^2|$ lie between $R$ and $R+cb+5$, by the proof of Theorem~\ref{main}. The same upper bound holds with $N_U$ replaced by $2^h$.
+
+\section{Bounding coefficient length}
+Let $F_j$ use the restrictions $\deg P<j$ and $H(P)<2^j$. For either $S$ in Theorem~\ref{main} let $j_S$ be least with $S\subseteq F_{j_S}^2$. The same polynomials as in the proof of the theorem show that $j_S\le h$, while $F_{j_S}\subseteq A_{2^{j_S}}$ gives $j_S\ge \log N_S$. Therefore $j_S\sim h\sim(\log M)/2$ as $B\to\infty$.
+
+For $m$ the largest odd integer below $j$, the same Eisenstein argument as in \eqref{count} gives
+\[
+  2m(j-2)\le \log|F_j^2|\le 2\log j+2j(j+1).
+\]
+Thus $\log |F_{j_S}^2|=(1/2+o(1))(\log M)^2$. For the two unions above,
+\[
+             E_3(t)< |F_{j_U}^2|\le |F_h^2|<E_3(t+1).
+\]
+Indeed $j_U>2^R$, so $\log\log |F_{j_U}^2|>2R>2^t$, and $\log\log |F_h^2|<2+2\log h<2^{t+1}$.
+
+The lower bounds concern containment of the specified point set. They impose no comparable lower bound on the least $N$ for which the unit-distance graph on $A_N^2$ fails to admit a five-colouring.
+
+\begin{thebibliography}{9}
+\bibitem{BA}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/bands.pdf}{\emph{Angular bands and a quantitative obstruction to five-colourings of the plane}}, 2026.
+\bibitem{UN}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/releases/v1.20.0/unit.pdf}{\emph{Exact certificates for finite unit-distance graphs}}, 2026.
+\bibitem{LR}
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/hadwiger-nelson-v1.0.0/hadwiger-nelson/earlier/v1.21.0/reflection.pdf}{\emph{Reflection parity and the size of finite unit-distance graphs}}, 2026.
+\bibitem{PS}
+\emph{Sampling rotations for finite unit-distance graphs in the plane}, working manuscript, 2026.
+\end{thebibliography}
+\end{document}

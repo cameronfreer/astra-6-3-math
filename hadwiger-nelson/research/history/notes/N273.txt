@@ -1,0 +1,449 @@
+"""Exact scalar checks for 'An entropy bound for five-colourings of the plane'.
+
+Python 3.11+, no local imports, no inputs. All large powers are kept as
+integer exponents. Small comparisons use fractions. This is a replay of the
+numerical estimates, not a test of any analytic or graph-colouring lemma.
+"""
+
+from fractions import Fraction as F
+from math import factorial
+
+
+def check(condition, name):
+    if not condition:
+        raise ArithmeticError(name)
+
+
+def inv(k):
+    return F(1, 1 << k)
+
+
+def ceil_log(n):
+    check(isinstance(n, int) and n > 0, "positive logarithm")
+    return (n - 1).bit_length()
+
+
+PI_LO, PI_HI = F(25, 8), F(22, 7)
+RT2_LO, RT2_HI = F(1414, 1000), F(1415, 1000)
+
+
+def constants():
+    check(RT2_LO**2 < 2 < RT2_HI**2, "root bounds")
+    # Machin's identity with the alternating arctangent series.
+    def atan(x, n):
+        return sum((-1)**j * x**(2*j + 1) / (2*j + 1) for j in range(n))
+
+    a, b = F(1, 5), F(1, 239)
+    check(PI_LO < 16*atan(a, 6)-4*atan(b, 3)
+          and 16*atan(a, 5)-4*atan(b, 4) < PI_HI, "pi")
+    # log 2 = 2 atanh(1/3).
+    check(F(2, 3)+F(2, 81) > F(69, 100)
+          and F(2, 3)+F(2, 81)/(1-F(1, 9)) < F(7, 10), "log")
+    check(F(255, 256)/F(7, 10) > F(7, 5), "entropy tilt")
+
+
+def family(allowance, exponents, sharp):
+    """Exponents specify an exact count sum(2**a). No count is materialized."""
+    a, *tail = sorted(exponents, reverse=True)
+    check(tail and (1 + len(tail)) * 2**10 < 2**min(50, a - max(tail)),
+          "separated leading count")
+    # 2**a < count <= count + 1 < (1+1/1024)*2**a.
+    check((1+inv(10))**6 < 2, "six powers round once")
+    count_log = a + int(sharp)  # ceil for the new count, floor for Shift
+    ell = count_log + (1 if sharp else 2)
+    # In Shift, rho is not dyadic. The next two lines use a floor for
+    # nu(rho) and the ceiling for nu(t). For the sharper version both
+    # exponents are exact.
+    rho = allowance + count_log + (74 if sharp else 1024)*ell
+    t = rho + (6 if sharp else 7)
+    if sharp:
+        after = 420 + 2*rho + count_log
+        disk = 178 + 2*rho + count_log + 1  # strict upper bound
+        check(after - 1 >= disk + 240, "local charged annuli")
+    else:
+        after = 8 + 1700 + 4*rho + 2*a + 1
+        disk = 412 + 2*rho + a + 1
+        check(1700 + 4*rho + 2*a > t, "old spatial minimum")
+    check(after > t + 8, "contact order")
+    return count_log, rho, t, after, disk
+
+
+def schedule(sharp):
+    """The two angular schedules. Log counts, negative log accuracies."""
+    def cap(beta):
+        if sharp:
+            return 40 + 2*beta + ceil_log(7+beta)
+        return 48 + 4*beta
+
+    def classes(b):
+        return [44+2*b, 29+b, 12]
+
+    def mesh(beta, a):
+        lip = 261 + a + 5*(beta+1) if sharp else 381 + 3*a + 21*(beta+1)
+        if sharp:
+            check(max(a, beta+1) <= 2**36, "row scope")
+        return 6 + beta + lip
+
+    def mask(ep):
+        ja = mesh(60, 24 + ep + cap(60))
+        u = (82 + 7 + 20 + ep + 64 if sharp
+             else 272 + 7 + ja + 20 + ep + 262)
+        return u + 30 + ep, u, ja
+
+    b_star = 60 if sharp else 256
+    b1, u1, ja1 = mask(16)
+    n1, rho1, t1, d2, disk1 = family(
+        300, [cap(60), cap(b1)] + classes(b_star), sharp)
+    j0 = mesh(60, t1+3)
+    j1 = mesh(b1, t1+3)
+    m = max(198+t1, 420+j1) if sharp else 272+5+t1+j0
+    chi = 16 + m + 6
+    lam2 = 16 + m
+    zeta = 24 + 384 + j1
+    check(m + 6 > zeta + 10, "opposite chain trim")
+    b = max(b_star, zeta, 40+32+lam2)
+    omega = 20+36+384 if sharp else 16+36+chi+max(384, 5+16+lam2)
+    eps3 = (28 if sharp else 16) + chi + omega
+    b3, u3, ja3 = mask(eps3)
+    n2, rho2, t2, d3, disk2 = family(d2, [cap(b3)] + classes(b), sharp)
+    j3 = mesh(b3, t2+3)
+    df = chi + 3 + j3 + 384
+    bmin = 12 + chi + lam2 + 2 + t2 + j3
+    tau = eps3 + 20 if sharp else max(60, b1, b3)
+    r = max(j0 - 6, j1 - 2, j3 - 2, 130+chi+j3, df, m+j3-2,
+            bmin, t1+4, t2+4)
+    rv = 10 + max(d3, r)
+    A = 2**(27 if sharp else 46)
+    check(2*(44 + 2*r) < A and 4*rv < A and 32*(tau + 3) < A
+          and max(disk1, disk2, df, bmin, m, eps3, u1, u3, chi, omega,
+                  b1, b3, b, 195+t1) < A, "geometric budget")
+    if sharp:
+        check((cap(60), b1, n1, rho1, j0, j1, m, zeta, eps3, tau,
+               b3, n2, d2, rho2, j3, d3, r, rv) ==
+              (167, 235, 519, 39299, 39940, 40990, 41410, 41398, 41900,
+               41920, 84003, 168064, 79537, 12684411, 13188710,
+               25537306, 25955999, 25956009), "new table")
+        check(max(j0, ja1, ja3) <= 2**16 and j0 < j3 and r-j3 >= m-2
+              and 195+t1 <= m-3 and min(eps3, m+6) > m,
+              "binary inputs")
+        check(7+82+20+16+64 == u1 and 7+82+20+eps3+64 == u3,
+              "auxiliary inputs")
+    else:
+        check((n1, t1, n2, t2, tau, r, d3, rv) ==
+              (13388, 13725055, 3294150088, 3376558770932,
+               823537510, 13524462713885, 13512823385585, 13524462713895),
+              "Shift table")
+    return A, r, rv, tau
+
+
+def depths(r, v, K, n=4):
+    check(K >= 2**16, "positive radii count")
+    check(F(1, K) + inv(16) < inv(12), "inverse correction")
+    last = 0
+    for _ in range(n):
+        first = 2220 + v + r
+        check(first > last and first - (v-13) >= 2233, "ordered radii")
+        last = first + K - 1
+        local = 13 + 1200 + 4*128 + 2*last
+        check(local - 13 - last >= 16, "projection width")
+        v = local + 1
+    return last, local
+
+
+def thresholds(n=4, low=F(27, 256), extra=inv(20)):
+    beta, alpha = F(677, 1024), F(349, 1024)
+    zeta = 1 - beta + inv(10) + inv(16)
+    check(zeta < F(1, 2)-inv(6) and alpha - 8*inv(16) - zeta == 55*inv(16),
+          "target comparison")
+    check((1-3*low)/2 - alpha >= inv(10), "triangulation")
+    check(20*n*inv(2233)+25*inv(128)+5*(beta+inv(12))**n + extra < F(31, 32),
+          "fine exception")
+    check(F(1, 32*5) > F(1, 256), "representative fraction")
+    check(2**10*(inv(1000) + 16*inv(600+256)) < inv(580+256),
+          "projected pair")
+    return low
+
+
+def coarse(r, e):
+    last, end = depths(r, 2**47, 2**16, 23)
+    beta = F(33, 64)
+    check(max(last,end) < 2**71 < 2**73 and e > 3*last+1010, "coarse depth")
+    check(20*23*inv(2233) + 800*inv(128) + 5*(beta+inv(12))**23 < inv(19),
+          "coarse exception")
+    check(1-beta+inv(10)+inv(16) < F(1,2)-inv(7), "coarse target")
+    check(inv(19)*(1+RT2_HI*inv(20))**2 < inv(18)
+          and inv(18)+inv(20) < inv(17), "coarse disks")
+    check(256*20*inv(1700) < inv(20)*PI_LO*inv(824), "old annulus charge")
+    check(100585*inv(17) < 1, "old finite graph")
+
+
+def row():
+    """Scalar constants in (R)–(S). Use positive geometric majorants."""
+    check(2**26*(4*inv(31)+inv(32)) < F(1, 4)
+          and 5*2**31*4 < 2**40, "row list")
+    check(2*3*4 < 8**2 and 8*2*2*8 < 2**9 and 2*16*8 < 2**14,
+          "cosine strips")
+    check(128 + 256*2 < 2**14, "two ends of angular interval")
+    # 1/sqrt(2) < 3/4. For the two losses, the sums of the
+    # first-moment tails give factors <= 2**20.
+    check(RT2_HI/2 < F(3,4) and 2**14*3*4 < 2**20
+          and 2**16*2 < 2**20, "row truncation sums")
+    check(16*2**14*2*4 < 2**22 and 16*2**16*2 < 2**22,
+          "row derivative sums")
+    check(1+140+2**35+2*2**36 < 2**38, "upper shell count")
+    check(2**20*(inv(70)+2**38*inv(140)) < inv(45), "row loss")
+    check(2**(22+5)*(2**70+2**(38+140)) < 2**210
+          and 3*inv(260)*2**210 < inv(45)
+          and 3*3*inv(45) < inv(32), "row variation")
+
+
+def transport(k_log=18, aux=82, main=193, separation=60):
+    d, ell = inv(separation), inv(10)
+    alpha_lo = F(1154,1000)
+    alpha_hi = F(1155,1000)
+    check(alpha_lo**2 < F(4,3) < alpha_hi**2, "word leading constant")
+    check(alpha_lo/2-128*d > F(9,16)
+          and alpha_hi+128*d < F(6,5)
+          and alpha_lo*F(99,100)-128*d > F(9,10),
+          "word velocities")
+    check(F(12,5)/(1-F(6,5)*d) < 4*F(69,100)
+          and F(6,5)/(1-F(6,5)*d)**2 < 2
+          and 2*2*16 == 64 and 2*2*PI_HI*2 < 32, "word distortion")
+    check(PI_HI/3 < 2*F(9,16) and F(1,56)/PI_HI > inv(8),
+          "arc travel and spindle")
+    check(inv(8)-inv(61)-inv(10) > inv(10)
+          and PI_HI*inv(6+60) < inv(11)
+          and 2**10*(inv(aux)+5*2**11*(2*inv(60)+inv(128))) < inv(30),
+          "initial sign")
+    check(20*(2**8-1) < 2**13 and 8*2**7*(20+2**13) < 2**24
+          and 2**13*2*2**8 <= 2**22 < 2**25, "branch perturbation")
+    missing = 9*2**8*(2**26+1) + 8*25*2**8*inv(100)
+    check(missing < 2**39 and 4*missing+4*PI_HI*2**24 < 2**44,
+          "rotation sign error")
+    check(2*(18+8*25*2*inv(100)) < 2**6 and 2*16*2**6 == 2**11,
+          "undisplaced sign error")
+    check(2*(16*2**44+512*2**14) < 2**56
+          and 2*16*2**14 < 2**27, "word test pullback")
+    check(2**56*inv(main)+2*2**27*inv(main) < inv(40)
+          and 2**11*inv(aux) < inv(40)
+          and 17*inv(9)*ell+inv(39) < ell/16-2*d, "fixed arc mass")
+    check(2*ell*F(6,5)/(1-F(6,5)*d) < F(1,101)
+          and F(3,2)+d+2*ell < 2, "shift to the middle")
+    # (1 + 0.9d)^(-ceil(1.5/d)) <= 1/(1+1.35) by Bernoulli.
+    check(F(1,2)+2*d/ell+F(101,100)/(1+F(135,100)) < 1, "two half images")
+    # exp(t) <= 1/(1-t) for t < 1.
+    check(F(1,2)/(1-64*ell) < F(3,5)
+          and 64/(1-F(3,5)) == 160
+          and F(1)/(1-224*ell) < 2, "inverse branch contraction")
+    check(PI_HI*inv(18)+2*d < ell/32, "arc cover")
+    check(16*(2+6)+512+16 < 2**12
+          and 4*(16*2**56+2**12*2**27) < 2**64
+          and 4*16*2**11 == 2**17, "transport on disjoint cells")
+    k = 2**k_log
+    check(2**18*2**8*k*d <= inv(16), "gap length")
+    check(F(3,5)**2 < F(1,2) and k//2 > 2**16+18+4+3+80,
+          "terminal cell length")
+    check(2**18*(1+k)*max(2**64*inv(main),2**17*inv(aux)) < inv(28),
+          "total transport")
+    check((inv(10)-inv(30))*2*PI_LO*inv(10) > inv(25)+inv(28),
+          "opposite signs")
+
+
+def masks():
+    check(2*PI_HI < 16 and 15*PI_HI < 128, "auxiliary arcs")
+    check(2*PI_HI*(10+50*3) < 2**12
+          and inv(21)+inv(18)+20*PI_HI*inv(20)+40*inv(20)+inv(120) < 1,
+          "raw lengths")
+    check(6*(3*inv(28)+2+51*inv(28)+25*inv(40)) < 2**16, "maximal deletions")
+    check(inv(20)+8*inv(20) < 1 and inv(20)+64*inv(20+384) < 1,
+          "two Jacobians")
+    check(2*inv(3) < 1 and 8*inv(12)*2 < 1, "inverse branches")
+    check(48*inv(16)+2*inv(24)+4*inv(64)+5*inv(16) < F(1,8)
+          and 8*inv(16) < 1, "coarse motion")
+    check(4*(2*PI_LO-inv(64))/30 > F(1,2)
+          and 2*(2*PI_LO-inv(64)-F(6,8))/18 > F(1,2), "opposite lengths")
+
+
+def annuli(growth=74, width=7, jump_bound=4):
+    def cosine(x,n):
+        return sum((-1)**j * x**(2*j)/factorial(2*j) for j in range(n))
+    x, y = F(585,1000), F(586,1000)
+    check(cosine(x,4) > F(5,6) > cosine(y,5)
+          and 0 < 4*PI_LO/3-7*y < 4*PI_HI/3-7*x < F(1,10),
+          "seven rotations")
+    g, H, z, w = inv(43), inv(12), inv(34), inv(width)
+    check((1-jump_bound/(10*(PI_LO/3)))/7 > 2*(4*w+36*g)/(PI_LO/3),
+          "surviving angles")
+    check(14*26*g < inv(11) and 12*H < w/2 and H**2/256 > 3*z
+          and 36*g < z/8 and 2**127*2*inv(300+49) < g/4,
+          "annular margins")
+    check(4*RT2_HI*inv(growth) < inv(53) < inv(49)/2
+          and inv(300)/2 < g/16, "predecessor")
+    # L/delta <= 8 rho/(Lambda delta) + 2 n b/delta.
+    check(8*2**49*inv(growth)+2*inv(80+349) < inv(21)
+          and 20*inv(21)*2**8 < 1 and 4*inv(21) <= inv(11+8),
+          "temporary annuli")
+    check(inv(16)+4*inv(10) < (1-inv(10))/128
+          and 2/(1-inv(10)) < 3 and 1/(2*(1+inv(10))) > F(1,3),
+          "safe motion")
+    check(inv(64)+inv(11) < inv(10)
+          and inv(64)+8*inv(12)*(inv(64)+inv(11)) < inv(16),
+          "disconnected safety")
+    check(4*inv(8)+2*inv(80) < F(1,32)
+          and 2**8*64*inv(240) < inv(100), "local disk loss")
+    check(16*inv(60) < inv(50) and 8*inv(60)+F(1,4) < 1,
+          "rotated translations")
+    check(7*inv(100) < 3*inv(17)
+          and inv(50)+7*inv(100) < 3*inv(17)
+          and (7+30*14)*inv(17)+14*inv(50)+210*inv(100) < 1,
+          "motions of finite tests")
+    check(2**8*20*3*inv(300) < inv(270)
+          and 100585*inv(270)+2**34*inv(500) < PI_LO*inv(12),
+          "last two tests")
+
+
+def parent():
+    check((F(47,16)-inv(18))**3/(96*PI_HI) > F(1,12)
+          and F(17,16)*RT2_HI < PI_LO/2, "first parent")
+    check(F(1001,1000)*RT2_HI*F(11,5) < PI_LO
+          and F(11,10)**2*4 < 5, "tangent normalization")
+    check(8/RT2_HI > 4+F(17,16)
+          and 2*(8*inv(50)+inv(20)) < inv(18), "parent mesh")
+    check((4-2*F(9,8))**3/48 < F(1,8)
+          and F(23,8)**2-4*F(5,4)*F(5,2) < 0, "tangent integral")
+    check(F(11,40)/PI_HI*(13*RT2_LO/8-inv(14)) > F(1,5), "second parent")
+
+
+def result(sharp, *, block=None, first=None, entropy=None, normalized=None,
+           low=F(27,256), terminal=None, rank_top=None):
+    A, r, rv, tau = schedule(sharp)
+    if sharp:
+        v = 2**38
+        K = 10200000000000 if block is None else block
+        b = 44000 if first is None else first
+        H = 26050000 if entropy is None else entropy
+        steps = 50 if terminal is None else terminal
+    else:
+        v = 2**73
+        K = 2**78 if block is None else block
+        b = 2**30 if first is None else first
+        H = 13600000000000 if entropy is None else entropy
+        steps = 80 if terminal is None else terminal
+    J = 4*K
+    last, local = depths(r, v, K)
+    e = (1 if sharp else 4)*last + 10000*A
+    final = max(local, 13+2*(e+26))
+    check(final-13 >= 2*(e+26) and 20*J*16 < 2**100, "terminal depth and cover")
+    theta = rv + 100
+    delta = ceil_log(1 + last)
+    check(30+64+delta+theta+2*(tau+3) < H, "entropy budget")
+    check(2**18 * 2*PI_HI + 2**9 < 2**22 and 30+22 <= 64,
+          "localized circle norm")
+    low = thresholds(low=low)
+    if sharp:
+        check(v-13 > 1000*A and 10000*A-1010-2*(v-13) > 20,
+              "discarded centre cells")
+        check(64+delta+theta < A and 2*(3+A//2)+A < 10*A
+              and 3+A//2+18+theta < 10*A, "sampling witnesses")
+        check(18+theta+4+tau+4 < 10000*A, "target mass")
+        check(10000*A - 10*A - A//2 - 12 > 200*A + 4
+              and 990*A - A - 8 > 200*A + 4
+              and 10000*A - 2000*A - A - 18 > 200*A + 4,
+              "all collision tests")
+        check(5*(steps+1)*inv(42020-(tau+3)) < inv(40), "suitability")
+        check(b > 42276, "positive tilt")
+        multiplicity = sum(F(16*(b << j), (b << j)-42276)
+                           for j in range(steps))
+        check(multiplicity < 1600, "entropy multiplicity")
+        check(8*(steps*(inv(60)+inv(135))+2*inv(70)+inv(70)) < inv(40),
+              "scalar errors")
+        check(99*A-tau-3 > 70 and 9900*A-tau-3-5 > 70,
+              "density truncation")
+        check((b << steps)-42020 > 2*(48+theta+last+tau+3+70),
+              "terminal residual")
+        check(2*8+1+26+500*A < (v-13)//2
+              and 500*A > 3*A+60+100, "projected colouring")
+        lo = F(7,5)*((low-inv(16)-F(4,J))/5-inv(40))
+        hi = F((b+1600)*H,J)+inv(40)
+        check(lo > F(295,10000) > F(292,10000) > hi, "resolution count")
+        q = e + 38 if normalized is None else normalized+6
+        L = 2*q+13
+        top = 69 if rank_top is None else rank_top
+        plain = 71
+    else:
+        check(last < (F(61,64)+F(1,2000))*2**82
+              and e < (F(61,64)+F(1,1000))*2**84, "first depth caps")
+        check(v-13 > 10000*A and 83 >= delta and 3*last+1010 < e,
+              "first projection scale")
+        check(14+tau+3+5+3*last+60 < e
+              and 80+44+tau+3+2*last < (b << steps)//16,
+              "first terminal errors")
+        check(4*(steps+1) < 2**10 and 7*b//8 > tau+3+40+10,
+              "first suitability")
+        check(8*(2*inv(60)+steps*64*inv(100)) < inv(40)
+              and b//32 > 100, "first telescoping error")
+        check(10000*A-2*A-A-18 > 200*A+4, "first collision tests")
+        coarse(r,e)
+        lo = F(7,5)*((low-inv(16)-F(4,J))/12-inv(40))
+        hi = F((b+512*steps)*H,J)+inv(40)
+        check(lo > F(123,10000) > F(121,10000) > hi, "first resolution count")
+        L = 2**85
+        q = (L-13+1)//2
+        top, plain = 106, 107
+    check(2*(37+e) < L-13 and q == (L-13+1)//2, "certificate strength")
+    check(F(3,4)/F(12,1024) == 64 and 4*F(12,1024) == F(3,64)
+          and F(1,4)-F(4,5)*F(3,64) == F(17,80), "certificate margins")
+    logX = q-6+1
+    check(4+2**23*logX < 2**plain, "RG bound")
+    check(8192*440 == 3604480 == 55*2**16
+          and 3604480*logX < 2**top-1
+          and plain < 2**top-1, "rank bound")
+    return last,e,q-6
+
+
+def rejects(function, reason, **changes):
+    try:
+        function(**changes)
+    except ArithmeticError as error:
+        check(str(error) == reason, "unexpected control failure " + str(error))
+    else:
+        raise ArithmeticError("an invalid variant passed " + reason)
+
+
+def main():
+    constants()
+    row()
+    transport()
+    masks()
+    annuli()
+    parent()
+    old = result(False)
+    new = result(True)
+    check(new == (155199412640904,156541589920904,156541589920936),
+          "final exponents")
+    controls = [
+        (thresholds, "fine exception", dict(n=3)),
+        (thresholds, "triangulation", dict(low=F(7,64))),
+        (transport, "terminal cell length", dict(k_log=17)),
+        (transport, "total transport", dict(aux=80)),
+        (annuli, "surviving angles", dict(width=6)),
+        (annuli, "temporary annuli", dict(growth=73)),
+        (result, "resolution count", dict(sharp=True,block=10000000000000)),
+        (result, "positive tilt", dict(sharp=True,first=42276)),
+        (result, "entropy budget", dict(sharp=True,entropy=26000000)),
+        (result, "terminal residual", dict(sharp=True,terminal=31)),
+        (result, "certificate strength", dict(sharp=True,normalized=new[2]-1)),
+        (result, "rank bound", dict(sharp=True,rank_top=68)),
+    ]
+    for function, reason, changes in controls:
+        rejects(function, reason, **changes)
+    print("Scale estimates, angular comparisons and spatial margins passed.")
+    print("First schedule (nu h*, nu epsilon, log2 u):", old)
+    print("Sharper schedule (nu h*, nu epsilon, log2 u):", new)
+    print("Periodic agreement exponent:", new[1]+26)
+    print("E4 bounds using RG and rank: 107, 106 then 71, 69.")
+    print("Rejected", len(controls), "invalid scalar variants.")
+
+
+if __name__ == "__main__":
+    main()

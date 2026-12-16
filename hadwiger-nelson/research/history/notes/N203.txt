@@ -1,0 +1,80 @@
+# Supplementary verification for Finite Fourier tests for unit-distance graphs
+
+Author-side check on 12 December 2026 UTC, supplementary to the mathematical and source record. No change to the manuscript or repository was made in this phase.
+
+## Scope
+
+The verification program reads the three actual JSON certificates. Its independent parser checks the positive square root of 2 embedding, exact sites, labelled terms and constants, dimensions, palettes, scales, objective and mesh. It enumerates every assignment to each five-site list before averaging the labels. It obtains the integer squared radii from the given coordinates, collects the coefficients and constant, and checks that they give the radial functions of §6. In the fixed-weight four-label example the displayed mesh records the shifted function with $4/75$ subtracted. The checker separately restores the actual gap and compares the conservative dyadic margin used by the earlier one-sided verifier.
+
+The finite computations cover the following parts of the article.
+
+- **§§2–4.** For 100 sides the program checks the window moments, first and second differences and a total of 5,350 overlaps. For 972 pairs of shifts at sides 1 through 12 it checks the reflected pair estimate. The 108 diagonal cases use cancellation after summation. It verifies the width-two triangle matrices, inverse-overlap failures at widths 2 through 6, and 16 two-colour assignments. It checks all 21 pairs in the seven-point spindle in exact quadratic arithmetic, the six-square Gram coefficients and all 2,187 colourings. On the ten-site inequality it checks 59,049 assignments. For the fifteen-site example it checks all 90 atoms and the coefficients on 105 pairs. A strict improvement search for a three-label cost below three visits 2,275 nodes.
+- **§§5–6.** The circle estimate uses both rational truncations and the energy bound. The three inputs entail 17,600 original labelled assignments and 16,579 mesh nodes in total. The lower polynomials use joint denominators and integer Horner evaluation. The upper polynomial is evaluated at the minimizing lower node. The code checks all three quoted node floors, the tail and interpolation inequalities, the four-colour sinc derivative signs and values, and the three-frequency six-colour upper bound with signed Taylor truncations. It also checks the old and new six-colour degree comparisons.
+- **Proposition 9 and Theorem 11.** A simultaneous permutation acts on both indexed lists, leaving the centre fixed. The assignment masks are counted over all 24 permutations. The four-label law is checked on the four corners and ten pairs. The six-label law is checked on all 36 pairs at all 64 corners of the six-dimensional interval box and both Taylor endpoints, giving 2,376 pair comparisons. All assignment masses satisfy the claimed bounds. Their affine dependence and the symbolic counting argument in the article justify interpolation throughout the box.
+- **§7.** For the nine-point bipyramid the program represents the two components of the squared distances over the rationals in the basis $1,\sqrt{29/128}$. It checks all 36 pairs, the exact 19 edges, a one-conflict four-colouring, the absence of a proper four-colouring in 33 search nodes, and a proper five-colouring. This graph is distinct from the nine sites of Theorem 11.
+
+These are checks of the explicit arithmetic and examples. The universal estimates and passage to the symbolic six-colour graph rely on the mathematical proofs. No graph of the size of that bound was expanded. The parser is intentionally restricted to these three examples. It does not purport to decide arbitrary certificates. The supporting one-sided scripts and the earlier exploratory calculations are not imported.
+
+## Reproduction
+
+Python 3.9 or later, standard library only. Invocations for the intended repository layout follow. The default input directory is obtained from the installed program path, using its grandparent followed by `research/hn-radial`. It is independent of the current directory. The tests import only the sibling module and the standard library.
+
+```text
+python -B scripts/hn_programs.py
+python -I -O -B scripts/hn_programs.py
+python -B scripts/test_hn_programs.py -v
+python -I -O -B scripts/test_hn_programs.py -v
+python -B -m unittest discover -s scripts -p test_hn_programs.py
+```
+
+In the working layout the equivalent direct invocations use `work/` in place of `scripts/` and add `--input-dir work`. For discovery use `-s work`. For example,
+
+```text
+python -I -O -B work/hn_programs.py --input-dir work
+python -I -O -B work/test_hn_programs.py --input-dir work -v
+```
+
+The checked final program output was the same in normal and optimized runs. SHA-256 of UTF-8 output with LF line endings and one final newline is `BBA9340CA7C51AC991BD4C0C3D6490AF8F8BB5218E7BC50CDF3F10F981E2D821`.
+
+```text
+spatial4-u13.json  1024 assignments, 97 nodes, minimum at 74, rho=31/400, u=13, degree<=624
+spatial4-u12.json  1024 assignments, 97 nodes, minimum at 73, rho=1/12, u=12, degree<=576
+sphere3-u1123.json  15552 assignments, 16385 nodes, minimum at 5632, rho=1/1123, u=1123, degree<=69672
+Dual bounds passed for 4 and 6 colours. All 36 pairs passed at 64 corners and both Taylor endpoints.
+Window, circle, triangle, spindle, ten-site and bipyramid checks passed.
+```
+
+## Author checks
+
+CPython 3.12.16 on Windows ran both final scripts in ordinary mode and in isolated optimized mode with bytecode disabled. The latter commands used absolute script and input paths from a different working directory. A third test invocation used unittest discovery. All 16 tests passed in each run. The three test runs took 2.030, 1.965 and 1.924 seconds as measured by unittest. A fourth in-memory instrumented test run confirmed the counts and observed 54 expected verification exceptions and one expected command-line error exit. The two earlier development invocations preceded the extra exact spindle identity check. The final release layout was not populated here. The default-directory calculation itself was tested, and the release process can repeat the five no-override invocations above.
+
+Negative tests cover malformed and duplicated JSON fields, inexact numbers, wrong embeddings, altered sites, negative or changed original scores, falsely increased gaps, bad mesh parameters and reported floors, Taylor order and signed-weight misuse, damaged frequencies and masks, invalid assignment masses and malformed Gram matrices. To distinguish an identity check from the substantive analytic check, the tests also change the expected gap while falsifying the objective. In each case the tail or chord inequality still rejects the data. The suite uses explicit exceptions and unittest comparisons throughout. Checking both sources with the Python 3.9 grammar found no syntax errors or Python assert statements. An actual Python 3.9 interpreter was not run.
+
+## Version inventory
+
+| File | SHA-256 |
+| --- | --- |
+| `work/hn_programs.py` | `7B3048F06A0560F43D3DAC3C80A44F4FB9EABB680D46249B72DA26FAB7A40D7D` |
+| `work/test_hn_programs.py` | `D14168B0AF64C1A29EBDAFEC4BCE87DA042CD01174056AED7BCA8E38FC2AB822` |
+| `work/ams-algorithms-body.tex` | `412F62B397761CA1E78DD05EE4C41A0272B780086A291A6A09305D43959B8B7A` |
+| `work/spatial4-u12.json` | `D7C9DB9AB80CFCF65A883E9FC977D91F7BFF3223382BA7C11F2D2E362790FA1A` |
+| `work/spatial4-u13.json` | `152C33908F5D6AE9C6FF13ED6280A4638FEDA78239CF1ED082BB63BD3F0B2144` |
+| `work/sphere3-u1123.json` | `35EB53747D676629594566DD4EF87306AFF9BC2BFEEC8D9BEAE769350B5EEA74` |
+
+## Elapsed work
+
+All intervals are UTC on 12 December 2026. Contiguous author wall time includes the tool waits, assigned to the primary activity of each interval. Assembly includes implementation. The cutoff is preparation of this record.
+
+| UTC interval | Activity | Seconds | Scope |
+| --- | --- | ---: | --- |
+| 18:35:34–18:35:46 | Review | 12 | Compared input structures and previous arithmetic record |
+| 18:35:46–18:36:25 | Math | 39 | Exact field, series, masks and input normalization |
+| 18:36:25–18:38:56 | Assembly | 151 | Implemented the command-line program |
+| 18:38:56–18:39:09 | Review | 13 | Initial optimized run |
+| 18:39:09–18:40:01 | Assembly | 52 | Implemented positive and adversarial tests |
+| 18:40:01–18:40:11 | Review | 10 | Initial optimized tests |
+| 18:40:11–18:40:51 | Math | 40 | Quadratic spindle geometry and Laurent identity |
+| 18:40:51–18:41:56 | Review | 65 | Final cross-directory invocations, discovery, profiling and digests |
+| 18:41:56–18:42:53 | Assembly | 57 | Supplementary record and verification inventory |
+
+Review 100 seconds, mathematical work 79 seconds, assembly and implementation 260 seconds, total 439 seconds. Publication time charged here is zero.

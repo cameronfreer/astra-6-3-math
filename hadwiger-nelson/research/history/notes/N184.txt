@@ -1,0 +1,426 @@
+"""Exact scalar and finite-word diagnostics for Angular transport and monochromatic unit pairs.
+
+No inputs. Standard-library Python 3.11 or later. The proof of the
+operator estimates and the lower bound for all labellings are on paper.
+"""
+from fractions import Fraction as F
+from itertools import combinations, product
+from math import comb, factorial
+
+
+counts = {}
+rejected = []
+
+
+def check(group, *claims):
+    for index, claim in enumerate(claims, 1):
+        if not claim:
+            raise ArithmeticError(group, index)
+    counts[group] = counts.get(group, 0) + len(claims)
+
+
+def negative(name, false_claim):
+    try:
+        check("negative control " + name, false_claim)
+    except ArithmeticError:
+        rejected.append(name)
+        return
+    raise ArithmeticError("accepted negative control", name)
+
+
+def q(k):
+    return F(1, 1 << k)
+
+
+def ceil_log(n):
+    if not isinstance(n, int) or n <= 0:
+        raise ArithmeticError("ceil_log domain")
+    return (n-1).bit_length()
+
+
+def atan_inverse(n, terms):
+    return sum(F((-1)**j, (2*j+1)*n**(2*j+1)) for j in range(terms))
+
+
+def cos_lower(x):
+    return sum((-1)**j*x**(2*j)/factorial(2*j) for j in range(4))
+
+
+def exp_lower(x):
+    return sum(x**j/factorial(j) for j in range(21))
+
+
+def exp_upper(x):
+    if not (0 <= x <= 2):
+        raise ArithmeticError("Taylor bound domain")
+    return exp_lower(x)+x**21/(factorial(21)*(1-x/22))
+
+
+# Machin 4 atan(1/5)-atan(1/239)=pi/4. For ln 2 use 2 atanh(1/3).
+lo, hi = F("3.14"), F(22, 7)
+lnlo, lnhi = F(".693"), F(".694")
+check("elementary", lo < 16*atan_inverse(5, 6)-4*atan_inverse(239, 5),
+      16*atan_inverse(5, 5)-4*atan_inverse(239, 6) < hi,
+      lnlo < 2*(F(1, 3)+F(1, 81)+F(1, 5*3**5)),
+      2*(F(1, 3)+F(1, 81)+F(1, 5*3**5)/(1-F(1, 9))) < lnhi,
+      F("1.73")**2 < 3 < F("1.733")**2)
+
+# Harmonics at 3 and 9. The norm radius in d is 1/8.
+d = q(14)
+v = F(17, 64)
+c = 2**10*d*d
+check("harmonics", 4*(1-v)*(3-v)*F(".4")**2 > 1,
+      F(1, 7)+F(".4")*v < q(2), F(1, 7)+F(".4")/4 < q(2),
+      F("1.25")*exp_upper(q(1)) < 3,
+      F("1.73")*d-3*(8*d)**2-3*(8*d)**5 > d,
+      2*(8*d)**3 == c*d,
+      (1+2*c)*(1+F("1.25")*8*d)-1 < F(".01"),
+      2*8**9 + 6*2**10*8**7 < 2**34,
+      2**34*d**8 == q(78))
+negative("drop third harmonic", 2*(8*d)**3 <= q(78)*d)
+
+# Actual partial moves, rejected inputs, weighted sign transport.
+r_over_d = q(140)
+q_over_d = q(42)
+one = 1+4*d*(1+2*r_over_d)
+low = 1-4*d*(1+2*r_over_d)
+check("unit moves", d*(1+2*r_over_d) < q(10),
+      one**10 < F("1.01"), low**10 > F(".99"),
+      20*10*one**10 < 2**13,
+      10*one**10*(20+2**13) < 2**24,
+      2*128*(1+F(1, 1)/F(".99")) < 2**10,
+      1+F(1, 1)/F(".99") < F("2.1"),
+      (2**14+2**13+50)*r_over_d < q(118))
+internal = F("2.1")/2+F(5, 2)*F(".01")*F("2.1")
+check("sign comparisons", internal < 2,
+      (q(118)/2+F(5, 2)*q(118)+hi*q(78)) < q(75),
+      2*q(75)+q(118) < q(73),
+      4/F(".99") < 16,
+      (q(73)+2*F("1.01")*25*r_over_d)/F(".99")+2**10*r_over_d < q(70),
+      F("2.1")*10*16/F(".99") < 2**9,
+      F("2.1")*10*q(70)/F(".99")+4*hi*2**24*r_over_d < q(64),
+      16+20+16*((1+2*d)**2+2*d) < 128,
+      F(2)/F("1.73")+128*d < F("1.2"),
+      1-128*d > F(".99"))
+
+# The initial interval and inverse expansions.
+lmin, lmax = 2*lo/26, 2*hi/26
+reach = F("1.06")
+check("interval coverage",
+      hi/(3*F(".99"))+d < reach,
+      exp_upper(reach*F("1.2")/(1-F("1.2")*d))*F(".27") < 1,
+      exp_upper(reach*F("1.2")) < F("3.7"),
+      F(".27")*lmin-2*F("1.2")*d > F(".26")*lmin,
+      F("1.2")/(1-F("1.2")*d) < F("1.21"),
+      4*2*hi*F("1.21")*reach < 512,
+      reach*(4*(2**9*q_over_d+q(64))+2**24*r_over_d) < q(26),
+      (F(".26")-F("4.7")/20)*lmin > q(25))
+check("inverse expansions",
+      2*cos_lower(hi/6+lmax/2)/F("1.733")-128*d > F(".9"),
+      lnhi*(1+F(".9")*d)/F(".9")+d < F(".8"),
+      (lnlo-F("1.2")*d)/F("1.2") > F(".57"),
+      exp_lower(F(".57")*F(".9")/(1+F(".9")*d))*F(".61") > 1,
+      F("1.21")*F(".8") < 1,
+      exp_upper((1+F("1.2")*d)*lmax/(1-F(".61"))) < 2,
+      2*26 == 52,
+      F(".8")*(2**9*q_over_d+q(64)+2**20*r_over_d) < q(32),
+      F(".61")**10 < q(7), 40000*7 // 10 > 26000+30)
+check("row comparison",
+      F(".99")/(14*hi)-2*q(60) > F(".021"),
+      2*lo*(F(".021")/40-q(28))-40000*104*q(32) > F(".002"),
+      5*q(140)+10*2*hi*(q(60)+q(140))+q(42) < F(".002"))
+negative("fourfold angular tolerance",
+         F(".8")*(2**9*q(40)+q(64)) < q(32))
+
+# The corrected-angle map on each strip.
+bell = [1]
+for n in range(6):
+    bell.append(sum(comb(n, k)*bell[k] for k in range(n+1)))
+a_min = q(11)
+step = q(600)
+check("implicit derivatives", bell == [1, 1, 2, 5, 15, 52, 203],
+      8*(2+2*max(bell))/a_min < 2**26,
+      26*(2*6-1) == 286, 2**286*step < q(300),
+      step*(64/a_min**3+q(300)) < q(540),
+      step*(2**80+q(300)) < q(500),
+      8*2**80*q(500)+q(300) < q(200),
+      8*2**70*q(200) < q(120),
+      16*q(120) < q(40))
+check("cofactor", hi**2+F(10,19) < F("10.5"),
+      F("10.5")/F(".99")**2 < 11,
+      2*q(540)*16/(a_min*a_min)*2/q(330) < 1,
+      17+1+3+10 < 50,
+      11*(50+2*50+4*50) < 2**12,
+      2*(4*11+2*hi*4*11+2**12)<2**14,
+      exp_lower(F("1.15"))>hi)
+negative("uncancelled row I diagonal bound",
+         2**14*a_min**(-2)*2**8*q(102)/q(57) < q(48))
+
+# Smoothing and the density argument. L_alpha uses ln(pi/alpha).
+settings = [
+    (11, F(".49"), 102, 57, 8, 48, 26, 4, F(".0666"), 781),
+    (5, q(143), 365, 330, 11, 318, 14, 2, F(".38"), 763),
+]
+for ia, mass, ieta, ialpha, ilog, iq, ib, levels, floor, icount in settings:
+    a, eta, alpha = map(q, (ia, ieta, ialpha))
+    if ia == 11:
+        # Probabilities are at least floor. The RHS / probability is decreasing.
+        check("density threshold", F(".259")**2 > floor)
+        sigma = 7*q(13)*F(".259")+q(500)
+        coeff = 7*q(13)
+    else:
+        sigma = q(5)
+        coeff = sigma-q(500)
+    Qbound = q(500)+4*hi**3*alpha + 2**14*a**(-2)*2**(2*ilog)*eta
+    check("smoothing", 2*hi*(F("1.15")+lnhi*ialpha) < 2**ilog, Qbound < q(iq),
+           4**4*q(iq) < coeff**4*lo**2*mass**2)
+    loss = F(0)
+    for power in range(levels):
+        loss = ((2+q(530))*loss + 2**power*sigma +
+                2*a + q(530)+4*q(ib)/a+2*eta*q(ib))/2
+    check("density caps", q(levels)+loss < floor,
+           (4*2**(ieta+ib)+1)**(2*(levels-1)) < 2**icount)
+    bound = (q(4)+F(15,2)*7*q(13)*F(".259")+2*(q(10)+q(13))+q(50)
+             if ia == 11 else q(2)+F(3,2)*q(5)+q(4)+q(7)+q(50))
+    check("density caps", q(levels)+loss <= bound < floor)
+    negative(f"remove a density step for row {ia}", q(levels-1) < floor)
+
+# Successful masks and ordered returns in every proper word.
+labels = set(range(5))
+states = {
+    4: [{4}, {0, 2}, {1, 3}],
+    5: [{j, (j+2) % 5} for j in range(5)],
+}
+masks = [set(x) for n in (1, 2) for x in combinations(range(5), n)]
+readings = {}
+for n in (3, 4, 5):
+    edges = [{j, (j+1) % n} for j in range(n)]
+    good = 0
+    for word in product(range(5), repeat=n):
+        if any(x in e for x,e in zip(word, edges, strict=True)):
+            continue
+        actual = set(word)
+        if len(actual) > 2:
+            continue
+        good += 1
+        for mask in masks:
+            if not actual <= mask:
+                continue
+            if n == 3:
+                check("triangles", len(mask & {0, 1, 2}) <= 1,
+                      any(x in {3, 4} and e >= (mask & {0, 1, 2})
+                          for x, e in zip(word, edges, strict=True)))
+            else:
+                chosen = [v for v in states[n] if v <= mask]
+                check("masks", len(chosen) == 1 and chosen[0] <= actual)
+                for x in chosen[0]:
+                    check("prescription", any(y == x and mask-{x} <= e
+                          for y,e in zip(word,edges,strict=True)))
+    readings[n] = good
+check("readings", readings == {3: 14, 4: 15, 5: 10})
+
+words = {}
+for n,S in states.items():
+    pairs = [(a, b) for a in range(len(S)) for b in range(a+1, len(S))
+             if S[a].isdisjoint(S[b])]
+    W = [w for w in product(range(len(S)), repeat=6)
+         if all(S[w[j]].isdisjoint(S[w[j-1]]) for j in range(6))]
+    repeated = [w for w in W if w[:3] == w[3:]]
+    words[n] = len(W),len(repeated)
+    for p in repeated:
+        for w in W:
+            contact = any(p[j]!=0 and p[j] in (w[j-1],w[(j+1)%6]) for j in range(6))
+            check("permutation persistence", w == p or contact)
+    for w in W:
+        if w not in repeated:
+            check("opposite slots", sum(S[w[j]].isdisjoint(S[w[j-3]]) for j in range(6)) >= 4)
+        for a,b in pairs:
+            complement = labels-S[a]-S[b]
+            hits = sum(complement <= S[t] for t in w)
+            opposite = sum(w[j] == a and w[j-3] == b for j in range(6))
+            check("ordered lower bound", 2*opposite >= 6-3*hits)
+            if not hits:
+                check("thin complement", all({w[j-1],w[j]} == {a,b} for j in range(6)),
+                      sum(w[j] == a and w[j-3] == b for j in range(6)) == 3)
+    for rare in range(len(S)):
+        check("rare state", any(all(not m.isdisjoint(S[j]) for j in range(len(S)) if j!=rare)
+                               for m in masks if len(m)==2))
+check("words", words == {4:(66, 6), 5:(100, 0)})
+negative("unordered return would preserve orientation", (1, 2)[0] != (2, 1)[1])
+
+tol = q(9)
+check("translation", 2*64*q(8) == q(1), 4*64**2*q(24) < F(".01"),
+      q(6)+4*tol+(1+2/F(".99"))/256 < F(1,24),
+      1024*q(30) < q(8),
+      4*(F(7,8)-q(30))/36 > F(".09"),
+      4*(1-q(30))/60 > F(".0666"),
+      (1-q(30))/2-F(3,8)/lo > F(".38"))
+
+# Counts and depths. All integers in each family row are binary exponents.
+def family(D, growth, N, n, shift):
+    rho = D+N+growth*(1+n)
+    return rho, rho+shift, 420+2*rho+n
+
+
+rho1, t1, D2 = family(6, 14, 57, 1, 6)
+rho2, t2, _ = family(D2, 14, 2020, 790, 9)
+m = 45+t1
+chi, lam = m+6, m+4
+raw = chi+20+3
+tau = raw+5
+aprime = 8+raw+20
+u0 = 42+aprime+7
+beta = 11+u0+raw
+Jaux = 632+24+raw+167
+J0, J = 275+t2+6*60, 275+t2+6*beta
+nrow = 26-raw+2*beta+ceil_log(7+beta)
+r = 12+chi+lam+t2+2+J
+loc = 160
+Rv = loc-13
+theta_max = 32+loc+r
+df = chi+3+J+10
+check("family sizes",
+      (rho1, t1, D2, rho2, t2) == (91,97,603,13697,13706),
+      (m,chi,lam,raw,tau) == (142,148,146,171,176),
+      (u0,beta,Jaux,J0,J,nrow) == (248,430,994,14341,16561,724),
+      (r,Rv,df) == (30575,147,16722),
+      (4004 << 16) < 2**28, 8*q(61)**2 < q(14)**2,
+      (4004 << 602) < 2**614, 8*q(D2)**2 < q(600)**2,
+      2*(15*3+12*5)*2**781 < 2**789,
+      2**789+2**167+2**724 < 2**790,
+      2**(789+2*614)+2**167+2**724 < 2**2020,
+      max(Jaux,J0,J) <= 26000, q(6+57-1)==q(62),
+      q(6+57-1)*2 == q(61), q(603+2020-790)<q(62))
+negative("three local binary representatives", 3 <= 2)
+negative("one fewer distance cutoff exponent", family(D2, 14, 2020, 789, 9)[0] == rho2)
+
+area = 32000
+v0 = 180000
+k0 = 97000
+nr = 16*k0
+hstar = 8*v0+7*1726+15*(2219+r)+53*k0
+energy = hstar+18*area
+logu = energy+26
+check("analytic mesh", hstar == 7084992, energy == 7660992,
+      logu == 7661018, 1+hstar < 2**24,
+      2220+v0>48, 1010+2*(v0-13)-18*area < -20,
+      2*(16+26+86000)<v0-13, 160**2<2**15,
+      energy > 86000+24,
+      F(1,3*k0)+q(16)<q(12),
+      80*q(2233)+25*q(128)+5*(4*(F(".6525")+q(12)))**4/240+q(20)<F(31,32),
+      F(".349")+F(".6525")-1-q(10)-17*q(16)>q(13),
+      (1-3*F(".1005"))/2-F(".349")==F(1,4000)>q(12),
+      q(6)+q(D2)+q(Rv)<q(5))
+check("source", 2*(21+r)+4<2*area, 64+24+theta_max<area,
+      20*nr < 2**32, 3+2*area+20+theta_max<10*area,
+      6+4*area+area<10*area,
+      4+20+theta_max-18*area < -tau-4,
+      8-18*area+2 < -4*area,
+      20+(68-18)*area-hstar+2 < -4*area, hstar>55*area,
+      18+(12-18)*area+2 < -4*area)
+check("local mass", F("1.415")*(q(1)+q(48)) < 2, 2+F("1.415")<4, F("1.415")**2>2,
+      16*hi<2**30, 25*hi<2**30,
+      Rv==147, 20*nr*q(32)<1)
+for e in (-13, 0, 1, 100, 3000, t2, r):
+    # s=2^(-e), theta=s*2^(-loc-32)
+    check("initial mesh cancellation", 30-e+64+24+loc+32+e+2*(tau+3)==668,
+          64+24+loc+32+e < area)
+negative("unlocalized entropy estimate", 30+64+24+theta_max+2*(tau+3)<=668)
+
+budget = 30+64+24+32+loc+2*(tau+3)
+t0 = 246
+reg = q(22)
+b2 = 36*reg
+check("quotient", q(46)<reg/8,
+      sum(F(6**j,factorial(j)) for j in range(10)) > F(2**11,6),
+      q(37)+8*q(45)+b2*(2*6**2+2*6+1) < F(".00075"),
+      F(4,9)*4*reg**(-2)<2**45)
+c = [6]
+for j in range(22):
+    c.append(c[-1]+(c[-1]+3)//4)
+levels = [t0+50+e for e in c]
+tails = [F(6,e) for e in c[:-1]]
+weights = [a-b for a,b in zip([F(1)]+tails, tails+[F(0)],strict=True)]
+depth = sum(x*w for x,w in zip(levels,weights,strict=True))
+bmean = F(".1005")-q(16)-F(48,nr)-F(".00075")-23*q(22)
+s = F(63,64)*F(".09969")-22*q(18)
+lb = (s+s*s/2+s**3/3)/lnhi
+ub = F(337*budget,nr)+132*q(16)+6*q(69)
+check("entropy weighting", budget==668, 45-t0+tau+3==-22,
+      c[::10] == [6,69,660], c[-1]==1032,
+      min(weights)>=0, sum(weights)==1,
+      F("336.82")<depth<F("336.83"),
+      depth==levels[0]+sum(F(6*(b-a),a) for a,b in zip(c,c[1:])),
+      all(sum(weights[j+1:])*c[j] == 6 for j in range(22)),
+      all(32+t0-v == -18-e for v,e in zip(levels,c,strict=True)),
+      budget+t0-levels[-1] < -144, area+2*(tau+3)+26-18*area < -144,
+      bmean>F(".09969"), lb>F(".1485")>F(".1472")>ub)
+negative("underweight first large change", F(5,c[-2])*c[-2] >= 6)
+negative("retain 345 levels in the budget", lb > F(345*budget,nr)+132*q(16))
+
+check("masks",
+      max(J,J0)+140+t1+3 < r, max(t1+2,aprime)+141 < 2*area,
+      F(5,4)*q(m)<q(42+t1+2), 8*q(lam)==q(m+1),
+      2*hi*q(20)<q(14),
+      r>=J-2, r>=J+41+chi+1, r>=max(t2+4,t1+4),
+      q(21)+40*q(8)+2*hi*55/1024+5*hi*q(5)/2+q(100)<1,
+      6*(3*q(3)+2+51*q(23)+q(100))<16,
+      8*2**10*q(20)+q(100)<q(6),
+      64*q(20)+q(100)<q(6),
+      1-32*q(6)>q(2), 5*q(6)<1,
+      1+2*11-600 < -lam-1,
+      2/tol == 2**10, 4*q(12)*8 < 1,
+      3*df+20<12*area, 2*r+100<2*area)
+check("local square growth", 16*2==32, 32*q(loc)<q(6), 64*q(loc)<q(1),
+      q(D2)<q(t1+1), q(r)<q(t2), 2*q(r+6)<q(r+2),
+      64*q(loc)+q(D2-rho1) < q(150),
+      q(r+6)<q(rho2), q(D2)<q(rho1))
+negative("unlocalized prior cost", q(Rv) < q(150+rho2))
+for rho,n in [(rho1,1),(rho2,790)]:
+    nub = 80+2*(rho+14)+n+1
+    check("annular growth", nub<=28293<area,
+          nub+3<v0-13, 86_000 > 3*nub+160)
+check("earlier predecessors", 14+8==22, 14*2>22,
+      2*q(14)**2 < F(".725")**2*q(13)**2)
+ga, rr = q(13), q(62)
+da = F(".725")*ga*rr
+check("radial safety", 4*F("1.415") < 6,
+      4*F("1.415")+3*da<7, 2*7/F(".99")<16, 2**30*16*rr<F(".01"),
+      F(1,2)-F(".01")>F(".4"), 2*F("1.415")/F(".4")<10,
+      256*9*10<2**15, 15+100==115, 2*2**115==2**116,
+      F(4,1)*F(".126")/16<F(".5"),
+      F(".85")-F(".01")-6*da/16 > F(".8"),
+      (1/F(".8")+2/F(".8")+4/(3*F(".8")))<6)
+negative("all disks safe by total annular area",
+         256*64*q(150) < lo*q(100)*q(rho2+100+790))
+check("bands",
+      F("1.5")*ga-(F("1.5")*ga)**3/6 > F("1.49")*ga,
+      4*da+4*da**2+rr**2 < F("2.98")*(1-2*da)*rr*ga,
+      (q(21)*rr+q(79)*da**2+q(150-116)*rr)*16 < F(".126")*da,
+      6*F(".126")<1, 2*F(".126")/F(".8")<F(".34"),
+      2**30*16*rr<F(".01"), 2**30*2*da+100*da<ga/4,
+      256*20*(q(6)+q(Rv)+q(D2))<81,
+      100585*81+2**34*q(86000)<lo*1800**2,
+      1800+9+1<1900,
+      2*(6*2**16+2)**2 < 2**39, q(6+57)*2**39==q(24),
+      7*256*64*q(6)*(q(24)+q(Rv)+q(D2))+2**34*q(86000)<lo/4096,
+      2*F(2,1)**(-80)<F(".2")/16**2)
+negative("halve the outer growth in family one", 2*q(13)**2 < F(".725")**2*q(13)**2)
+negative("only one generation of temporary fillings", 2*q(14)*rr*16<F(".126")*da)
+negative("global area for local spindle", 7*81 < lo/4096)
+check("radial certificate", 12*hi<38,114*q(22)<29*q(20),
+      (F(3,4)-F(33,16)*q(20))**2>F(11,20),
+      F(4*8192-1,2**26)/hi>162*q(20),
+      F(5,8)-F(4,5)*F(3,4)==F(1,40),
+      2*120**2>160**2, 120+30+1==151<162,
+      38+2*logu==2*energy+90)
+b = 66+4*logu
+z_bound = 41+4*b+2*ceil_log(b)
+check("transfer", b==30644138<2**25, z_bound==122576643<2**27)
+negative("next tower",z_bound < 2**26)
+print("Exact checks",sum(counts.values()),"groups",len(counts),
+      "negative controls",len(rejected))
+print("Successful readings",readings,"proper and repeated words",words)
+print("Families",(rho1,t1,D2),(rho2,t2),"r and Rv",r,Rv)
+print("Entropy",budget,"depth coefficient in (336.82,336.83)")
+print("Exponents",hstar,energy,logu,"strict upper bound for log2 Z",z_bound)

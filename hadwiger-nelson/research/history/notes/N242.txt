@@ -1,0 +1,70 @@
+# Reproduction of the opposite-directions estimates
+
+The finite calculations in *Opposite directions and simultaneous scales in the five-colour problem* passed. I found no numerical correction to the paper. The two-family construction uses 973,761,315,405,336 intervals. Its bound on \(\log_2\log_2(1/\epsilon)\) is 987,287,425,194,366, strictly below \(10^{15}\). The separate comparison between five and four families reduces the number of intervals by a factor strictly between 4119 and 4120.
+
+## Runtime and files
+
+The checker and tests may be copied together into a single directory. They use standard-library Python 3.9+ and no external datasets or scripts. The arithmetic is integer or rational. A failed comparison raises ArithmeticError. Neither file uses Python assert statements. Both parsed with the Python 3.9 grammar. The runtime checks used CPython 3.12.14 on Windows. I did not run a 3.9 interpreter.
+
+Exact replay from the working directory on this machine uses the following PowerShell commands.
+
+~~~powershell
+$py = 'python'
+$env:PYTHONHASHSEED = '17'
+& $py -B work/hn_opposite_scales.py
+& $py -B -m unittest discover -s work -p test_hn_opposite_scales.py -v
+$env:PYTHONHASHSEED = '803'
+& $py -B -O work/hn_opposite_scales.py
+& $py -B -O -m unittest discover -s work -p test_hn_opposite_scales.py -v
+~~~
+
+For copies in scripts/ the portable optimized commands are
+
+~~~text
+python -B -O scripts/hn_opposite_scales.py
+python -B -O -m unittest discover -s scripts -p test_hn_opposite_scales.py -v
+~~~
+
+All four invocations exited successfully. The checker produced byte-identical summaries with the two seeds and optimization modes. The final paired checker runs used about 0.24 seconds of wall time. Each test suite ran for less than 0.2 seconds excluding interpreter startup.
+
+| File or data | SHA-256 of LF bytes |
+| --- | --- |
+| tmp/pdfs/ams-opposite.tex | 44f70bd8be9824c4ae986449ff00174f7b031773cc86683ab930d5c0cc490884 |
+| work/hn_opposite_scales.py | 6d503a4d08bb7d69dc084dac4cbeb6a95aa79cbf6a82ff28954e3ce7a6a3613b |
+| work/test_hn_opposite_scales.py | 75690b2deaa3d976658645c5a3c3f19a551e472ca47bc7c90d2920e0652b3f5a |
+| Checker stdout | 7237b058a3971e234e44986925b07b370429e28f488a528fc57545a80cc0462d |
+| releases/v1.0.0/plane.tex | 965f34d8c226b9a0692d23abedf58a0f4122c01d475772068295d6139d490ed0 |
+| releases/v1.1.0/radicals.tex | d0d4ec195577f942403edd09a8a9c6152f4707c666031f7f35367385d9ef345a |
+
+I compared the assembled article with the earlier body. Minor changes in the prose before the comparison table and in the growth argument left every numerical input unchanged. A separate one-time extraction from the assembled TeX compared all 24 entries in the first schedule table, the ceiling for \(J_h\), the two rows of the second table and all six distinct old count exponents with the recomputation.
+
+## Checks and evidence
+
+* **Integer schedules.** A positive integer is represented by its decreasing list of occupied binary positions. Addition propagates carries. Multiplication adds positions and normalizes. Lexicographic comparison and ceiling logarithms are exact. For every family the verifier builds \(1/\rho_j\) and \(1/B_j^0\) in this representation, performs both dyadic roundings with their strict and weak endpoints, and only then compares with the formulas in §5.1 or §5.3. This distinguishes a pure row count from a count with additional terms. At a pure power \(n_j\), the initial half-side uses \(c_j+6\) but the next allowance still has the contribution from \(n_j+1\).
+* **Choice of parameters.** The new auxiliary mesh is independent of \(J_0\), whereas both old schedules use the maximum in (TT7). The code starts from the specified initial powers, computes the rows, coarse and fine tolerances, separation bounds, all minima and the growth allowances, and verifies the required order and tails. The old schedules use (O7)–(O12), (AA1)–(AA2), (TT2)–(TT7), (GN1) and (SM2)–(SM3), with the stated omissions and substitutions for four families. The five-, four- and two-family values of \(\nu W\) are respectively 294645896151946072747537945, 71522027347608792063818 and 27048925427826. The first ratio is \(294645896151946072747538045/71522027347608792063918\). Both additions of 100 precede the division.
+* **Depths.** The verifier forms \(J_h\) and \(P\) exactly and handles the terminal ceiling by the bit positions of \(P^4\). For a recurrence \(v'=b v+c\) beginning at one, the last start is at most \(b^{n-1}(1+c)\). The local recurrence uses \(b=2\) and the terminal full projection does not introduce another interval. The old recurrence uses \(b=8\). The new ceiling of \(\log_2 J_h\) is 13526109789025. The two old upper bounds \(3n+\lceil\log_2J_h\rceil+16\) have bit lengths 5590 and 5578. These quantities bound the respective constructions.
+* **Cycles and masks.** Enumeration on five labelled vertices gives 10, 15 and 12 cycles of lengths three through five. The 9, 7 and 5 admissible masks are tested with every compatible selection of actual sample labels for the four- and five-cycles. Prescription, consistency, rare-state choices including the outside label, and the complement of each opposite pair are checked. On four-cycles the counts by 0, 4 or 6 distinct opposite slots are 6, 18 and 42. All 396 ordered comparisons of a periodic word with a candidate neighbour force equality under just the two diagonal margins. On five-cycles the counts by 4 or 6 disjoint slots are 30 and 70.
+* **Geometric inequalities.** The checks cover the new initial purity, transport error, growth distortion, first overlap, mask losses in length units, ordinary disk and both single-pair disk allowances. For the travel product, \(\ln 2>2(1/3+1/81)\) gives the strict nine-bit distortion margin. The largest lifted length is \(6<2\pi\). For the inverse branches the two-family argument uses the two distinct cutoffs, while the isolated four-family argument uses \(v_A\) at both projections and the original fine purity.
+* **Conditional estimates and graph.** The code checks both tangent bounds, marking and enlargement losses, accumulated moments, the projection estimate and both lower bounds at an exact unit pair. It checks the proportions, common component, annular median test, long-index count and final translations. The two ordered simplex entries give the required score for all 25 ordered label pairs. The gap is \(3/4\) with Fourier margin at least \(17/80\). From \(L=2^{10^{15}+2}\), the checker compares the exponents giving \(\log Z<2^{10^{15}+26}<E_2(50)\). With the bounds of the fixed transfer theorem this yields the stated \(E_5(50)\) and \(E_4(50)\) majorants, with \(T_8<E_5(50)<T_9\).
+
+All 29 unit tests passed in both modes. The tests include direct dense integer evaluation of the actual first-family counts, explicit reciprocal denominators on smaller inputs, a second enumeration by signed steps, and 56 exception checks. Mutations include rounding a pure row as a sum, losing the auxiliary dependency distinction, altering the ratio denominator, dropping a diagonal margin, changing fine purity by one power, using a weaker local projection, moving the marking threshold or reducing the tower top to 49.
+
+This is an author-side check of scalar implications and finite tables. It uses the analytic and topological lemmas of the papers and the transfer theorem as mathematical inputs. The verifier does not expand the final graph, test all terminal colourings, or repeat the unchanged earlier obstruction and transfer computations. No repository edits or publication were made.
+
+## Additional elapsed time on 2026-12-12 UTC
+
+| UTC interval | Seconds | Work |
+| --- | ---: | --- |
+| 18:51:10–18:52:10 | 60 | Check the assembled source and dependencies |
+| 18:52:10–18:53:47 | 97 | Mathematical derivation of the finite comparisons |
+| 18:53:47–18:56:01 | 134 | Implement schedules, depths and enumeration |
+| 18:56:01–18:56:24 | 23 | Check old geometry inputs |
+| 18:56:24–18:58:26 | 122 | Implement scalar and tower checks |
+| 18:58:26–18:59:18 | 52 | Inspect the checker and test mutations |
+| 18:59:18–19:00:43 | 85 | Add failure tests and validation |
+| 19:00:43–19:01:03 | 20 | Extract table values and check changes to the article |
+| 19:01:03–19:01:42 | 39 | Strengthen the independent arithmetic checks |
+| 19:01:42–19:01:48 | 6 | Final paired replay |
+| 19:01:48–19:02:45 | 57 | Reproduction notes and digests |
+
+Total elapsed time was 695 seconds. Mathematical derivation took 97 seconds, implementation and tests 380 seconds, source review and replay 161 seconds, and documentation 57 seconds.

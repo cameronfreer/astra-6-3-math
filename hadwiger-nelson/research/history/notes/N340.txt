@@ -1,0 +1,140 @@
+# Smaller progression constants and the planar tower bound
+
+The double exponential transfer in [the line estimate](hn-word-inverse.md) saves a full power-tower level in the planar example if the constants in [the progression estimate](hn-word-progression.md) are adjusted. This improvement uses parity in the bound for close pairs, and retains the midpoint block when estimating the occupied residues. It works equally with [rational tags](hn-word-tags.md).
+
+## 1. Modified progression lemma
+
+Replace every occurrence of $2^{40}$ in (WP1)–(WP12), including the exponents in (WP1) and (WP5), by $2^{15}$. In §3 of that proof use
+
+$$
+ \gamma=2^{-15},\qquad J=64,\qquad K=24,\qquad
+ m_*=\lceil qN/12\rceil .
+ \tag{WR1}
+$$
+
+The hypotheses and conclusions are otherwise as before. In particular (WP5) reads
+
+$$
+ \mathbb E_{R,d,r} 1_{\neg G_{d+r}}(\chi_R) K_R(P_{d,r}(t_\ell))
+ \ge 2^{-56}\alpha^{9+3\cdot2^{15}}.
+$$
+
+We may use only orders up to $D-2$ at degree $D$. The first part of the proof through (WP8) is unchanged, giving $N\ge2^{62}\alpha^{-8}$. The blocks have lengths $l$ between $N/J-1$ and $N/J+1$, in particular between $0.999N/J$ and $1.001N/J$. All uses of (WP10) in the original walk satisfy
+
+$$
+ 5ql\le 5.005 qN/64\le m_*-2 .
+$$
+
+The indicator implication from the two centres therefore holds with the shorter probe range. We have $m_*\le2n_0$ since $q(N-1)<n_0$ and $N\ge2$.
+
+If $g\le K$, the missing class modulo $2g$ has at least $l/(2g)-1\ge N/(3JK)$ positions. The extremality contradiction in §3.2 is now
+
+$$
+ 1\le (2K+2)^\gamma(1-1/(3JK))^{1-\gamma}<1.
+$$
+
+Indeed $\log_2(2K+2)<6$, $\log_2(1-x)\le-x$ on $[0,1)$ and $6\cdot3JK=27648<2^{15}-1$. Thus (WP9) still holds.
+
+## 2. Two refined discards in §4.1
+
+Retain the initial lower bound $S^2/2$ on the sum over ordered pairs of the same parity. In the following estimates nonnegative inner products allow enlarging the sets of tested pairs. On each product of progressions of lengths $l_1,l_2$, Cauchy–Schwarz and extremality bound the sum by
+
+$$
+ S^2 (l_1 l_2/N^2)^{1-\gamma}.
+ \tag{WR2}
+$$
+
+All decimals below stand for exact rationals. To check fractional exponents use $2^x\le1+x$ for $0\le x\le1$ by convexity.
+
+**Close pairs.** Discard $|i-j|<N/6$. Use $1536$ bins by $\lfloor1536 i/N\rfloor$, each split into the two parities. The bin indices of close pairs differ by at most $256$. Thus for each bin and parity there are at most $513$ possible bins of the same parity. The progression length in any one bin and parity is at most $N/3072+1\le1.001N/3072$. By (WR2) the cost divided by $S^2$ is at most
+
+$$
+ 3072\cdot513\left(\frac{1.001}{3072}\right)^{2-2\gamma}
+ \ \le\ \frac{513}{3072}(1.001)^2(1+24\gamma)
+ \ <\ 0.170 .
+ \tag{WR3}
+$$
+
+Every retained pair now has $q|i-j|/2\ge qN/12$. The offset is integral since the endpoints have the same parity, hence at least $m_*$.
+
+**Occupied midpoints.** For each block with an occupied class $u\bmod g$, discard pairs with $k=(i+j)/2$ in that block and class. If $K<g\le2^{14}$, keep the restriction that $k$ belongs to the block. Partition the first endpoint $i$ into the same $J$ blocks and then modulo $2g$. Each such progression has at most $N/(2Jg)+1\le1.001 N/(2Jg)$ positions. The relation $i+j\equiv2u\bmod 2g$ fixes the residue of $j$. If the bin of $i$ starts at $aN/J$ and that of $k$ at $bN/J$, the relation $j=2k-i$ places $j$ in an interval of length $3N/J$, intersected with the index range. Hence there are at most $3N/(2Jg)+1\le3.001N/(2Jg)$ positions in its progression.
+
+There are $2Jg$ products of progressions for this one midpoint block. By (WR2) the total cost for all blocks of this type, divided by $S^2$, is at most
+
+$$
+ \max_{K<g\le2^{14}}
+ J(2Jg)\left(\frac{1.001\cdot3.001}{(2Jg)^2}\right)^{1-\gamma}
+ \ \le\ \frac{1.001\cdot3.001}{2K}(1+42\gamma)
+ \ <\ 0.064 .
+ \tag{WR4}
+$$
+
+Here $2Jg\le2^{21}$. For $g>2^{14}$ use the original coarser bound. Dropping the midpoint interval restriction leaves $2g$ products of residue classes of lengths at most $\lceil N/(2g)\rceil\le N/g$ since $g\le N$. Their cost over all blocks of this type, divided by $S^2$, is at most
+
+$$
+ 2J(2^{14})^{-1+2\gamma}
+ \ \le\ 2^{-7}(1+28\gamma)<0.008 .
+ \tag{WR5}
+$$
+
+Empty occupied sets have zero cost. The three bounds total less than $0.242<1/4$. Thus more than $S^2/4$ survives out of the initial $S^2/2$. Exchanging the endpoints gives at least $S^2/8$ in the specified order, and (WP11) follows unchanged.
+
+The rest of §4.2 uses the same $G=2^{32}\alpha^{-4}$. All its inequalities improve as $J$ decreases from $2^{12}$ to $64$. For instance the small type leaves at least $(2^{-47}-2^{-62})\alpha^8N^3$ after the diagonal discard. The large type leaves at least
+$$
+ (2^{-15}\alpha^4-2^{-32}\alpha^4-65\cdot2^{-62}\alpha^8)N^3.
+$$
+Both exceed $2^{-54}\alpha^8N^3$. The probability and length losses are unchanged except for the use of $\gamma^{-1}=2^{15}$. This proves the modified lemma.
+
+## 3. Consequence for the graph
+
+In (WI17) replace $2^{40}$ throughout by $2^{15}$. Use (WR1)–(WR5) for the application of (WP5) after (WI24). In (WI1) take
+
+$$
+ Z=X^{2^{31}},\qquad h_*=X^{2^{29}},\qquad I=2^{\lfloor Z/8\rfloor}.
+ \tag{WR6}
+$$
+
+Indeed $\alpha^{-1}=2^{21}u^2\le X^4$. For the tag count, $M\le2^{11}/\rho=2^{67}\alpha^{-(9+3\cdot2^{15})}$. All entries in the maximum defining $B$ are at most $X^{2^{19}}$, since $4(9+3\cdot2^{15})+6<2^{19}$ and $p\le X^{10}$. The line estimate and word counts do not use the previous larger exponents in any other way. We have
+
+$$
+ B^{960}\le X^{960\cdot2^{19}}<h_*,\qquad
+ 12h_*^3\le Z,\qquad I^6\le E_1(Z).
+$$
+
+Thus all claims of (WI2) remain valid with (WR6).
+
+For the planar application write $T_1=2$, $T_{j+1}=2^{T_j}$. Under the geometric input of [the growth argument](../outputs/hadwiger-nelson-growth.md) through (GN17), let $L=T_7/2^{32}$, $q=\lceil(L-13)/2\rceil$, $u=2^{q-6}$ as in the [three-exponential application](../outputs/hadwiger-nelson-chords.md), §7. At $n=2$ one has $\log_2 X\le L$, so
+
+$$
+ \log_2 Z\le 2^{31}L=T_7/2<T_7 .
+$$
+
+Consequently $Z<T_8$. The shared graph has fewer than $T_{10}$ vertices, coordinate degrees below $T_9$, and heights and isolating data below $T_{10}$. It excludes five colours assuming that geometric input. This is a substitution into a quantitative bound and does not separately verify the geometric premise.
+
+## 4. Exact arithmetic checks
+
+~~~python
+from fractions import Fraction as F
+
+g = F(1, 2**15)
+assert 5*F(1001,1000)/64 + F(2,2**62) < F(1,12)
+assert 6*3*64*24 < 2**15-1
+assert F(513,3072)*F(1001,1000)**2*(1+24*g) < F(170,1000)
+assert F(1001,1000)*F(3001,1000)*(1+42*g)/48 < F(64,1000)
+assert (1+28*g)/128 < F(8,1000)
+assert 4*(9+3*2**15)+6 < 2**19
+assert 960*2**19 < 2**29
+assert 3*2**29+4 < 2**31
+print("Progression, program and tower margins pass")
+~~~
+
+## 5. Shorter route if the shell depth may be changed
+
+There is also a way to obtain the same tower level from the original parameters (WI1) with no changes to (WP1)–(WP12). Under (GN17) the actual upper bound for $\log_2(1/\epsilon)$ is $G_7=2^{\lfloor\sqrt{T_6}\rfloor}$. This is at most $T_7/2^{256}$ because $T_6-\sqrt{T_6}\ge256$. Thus one may take $L'=T_7/2^{128}$ instead of $T_7/2^{32}$ in the last step of the growth argument. Indeed
+
+$$
+ \log_2(1/\epsilon)<G_7\le T_7/2^{256}
+ < L'/2-44 .
+$$
+
+It follows that $2^{11}2^{26}\sqrt{2^{13-L'}}\le\epsilon$, so the same shell argument (B8)–(B12) gives the normalized gap with $u=2^{\lceil(L'-13)/2\rceil-6}$. Then (WI1) gives $\log_2 Z\le2^{64}L'=T_7/2^{64}<T_7$ and the same strict bounds $T_{10}$ for vertex count and height, $T_9$ for degree. Sections 1–3 are useful when keeping the earlier shell depth fixed.

@@ -1,0 +1,51 @@
+# Replay for Compact colour spaces and distance constraints on Euclidean trees
+
+The stand-alone file is `ams-compact.py`. It uses only the standard library on Python 3.11 or later. Run it without arguments. It reads no data files and does not import the other project scripts. Every failure check remains active under optimization. The computations are exact integer and rational calculations.
+
+## Inputs and invocations
+
+| Item | SHA-256 |
+| --- | --- |
+| Article body, `ams-compact-body.tex` | `3cd82acdf78801ffbf343bd98b09b1cc3d90e2a3c1df87e4ca9c686f0fb95d38` |
+| Assembled source, `ams-compact.tex` | `0c3f909962f311429d8842e5cf8674d529f03c75aedc28a55bd6e19fff13842b` |
+| Earlier review, `ams-compact-review.md` | `fd6bcff8ed9bd7e72ef3bbf03556d1455276a3918ae920455eac3e1975069ff2` |
+| Calculator, `ams-compact.py`, 16,545 bytes | `32a72f95f4777afb30a2467ebd461050c1b05bdbfc69a7aaa72f24b8a338de50` |
+
+I tested the calculator with CPython 3.12.14, 64-bit Windows, using the same interpreter flags as the protocol runner. The three invocations had exit status zero and empty stderr. The program accepts no arguments. Appending the argument `invalid` gave exit status one with the expected explanation and empty stdout.
+
+    python -E -B -X utf8 work/ams-compact.py
+    python -E -B -X utf8 -O work/ams-compact.py
+    python -E -B -X utf8 -OO work/ams-compact.py
+
+After converting CRLF to LF, stdout in every run was the following 444 bytes, including the final LF. The SHA-256 digest is `eabb1a809973e6cee5b63156d0439f16608869c788e0f456ae5be1f4e638f09b`.
+
+    matrices=530 ordered_endpoints=4674
+    diffusion two_label_trials_per_law=784 quarter_entries=128 quarter_collisions=5/64 rational_entries=216 rational_collisions=9/256
+    repeated_length trials=2304 entries=200 collisions=1/18
+    trees=126208 absent=105736 root_success=1702 folded_only_stars=1660
+    scalar_schedules=64
+    cyclic_edges=16384 paths=10368 representative_shifts=512 positive_excess=4
+    invalid_variants_rejected=11
+    Compact finite checks passed.
+
+The calculator can be registered in the existing fixed list with a command such as `yield "CY-COMPACT", ["scripts/ams-compact.py"]` after copying it into scripts. No installed file or registration has been changed in this work.
+
+## Mathematical coverage
+
+* **Lemma 3 and Theorem 4, body lines 138–180.** Every binary square matrix of order one through three and every ordered endpoint pair is checked. The smaller of the maximal row and column counts bounds the square of the dense factor before normalization. Both ordered matrix entries are tested, as is the sum and difference polarization with the square-root scaling cancelled. Zero matrices are checked separately.
+* **Lemma 5, lines 195–224.** For $J=2$ and $K=4$, take $(0,0),(1,0),(1,1)$. The two unit edges have weights $1/4$ each on the first label, with a dummy for the missing mass. The diagonal has weight one on the second label. For each label and each ordered pair of resulting points, the calculator compares the averaged translated edge law against the common-point law multiplied by $r/J$. It checks label masses, squared distances and the unconditional collision probability. In addition to the earlier quarter-turn experiment the new version uses the paper's rational rotations with $a=1,2,3,4$. A third experiment repeats the unit label as a distinct third index, so $r/J=3/2$. Omitting that factor would evade detection with two slots and two labels. These small cases test the identity. The quantitative inequality for the larger prescribed $J,K$ is checked separately.
+* **Lemma 6, lines 237–264.** Enumerate every simple graph on four vertices and the complete graph on six, all binary assignments and binary target patterns on rooted trees of orders two through four with each parent of smaller index. Compare the root recursion to direct enumeration of injective placements and check the bound on failed implications. There are 1,702 successful root tests, hence 1,702 required witnesses. The test is sufficient, with no converse claimed. The 1,660 folded-only stars admit a noninjective occurrence while admitting no injective one.
+* **Lemma 5 and Theorems 9 and 15, lines 197–224, 320–331 and 605–690.** The 64 schedules have $n=2,3,4,1024$, $H=2,3,11,65536$ and $m=2,3,103,10^7$ in all combinations. Exact powers $1/\kappa=2$ or $1$ handle the two radial regimes. Checks include the collision budget at $r=m,u=2mH^2$, the perturbation comparison at $u=2m$ and all three terms in the tree contradiction at threshold.
+* **Theorem 15, lines 625–682.** A four-cycle analogue uses a two-point test graph, both edge directions and $S=(63\,\mathrm{mean}+I)/64$. With shift defect at most $2/64$ and every binary colouring and bit table, the test checks representative mass, density cap, mean square, the representative shift estimate, excess, shortage identity, edge recurrence and three-vertex path sum. In four representative tests the positive excess is nonzero.
+
+These are finite tests of proof details, independent of numerical approximation to sphere integrals. No computational check here proves the rotation theorem, Fourier decay, continuum compactness or the general-size claims. Those use the article's written arguments.
+
+## Failure tests
+
+The eleven built-in rejection checks cover transposed directed factors, an insufficient degree normalization, overweight labels, a loop, a nonunit rotation, repeated rotations, a single-edge host allowing a folded star under threshold one, a threshold above the tree order violating the exceptional-degree bound, a shortened rotation list, a shortened length scale and a reduced $u$. Each must fail for its expected reason. A positive control precedes the three schedule changes.
+
+I also made six isolated changes in memory under optimization level two. Omitting $r/J$ and counting the same orientation twice each broke the conditioning identity. Setting the smoothing defect to zero failed the positive excess comparison. Replacing the neighbour threshold throughout by one lost injectivity. Changing the expected ordered endpoint count to 4,673 and replacing the strict $13/16$ cutoff by $1/2$ failed the two corresponding comparison checks. These development runs did not modify the delivered file.
+
+## Additional elapsed time
+
+UTC 2026-12-12 23:53:36 through 23:56:39, measured to report preparation. Total 183 seconds, consisting of 29 seconds for mathematics and test design, 45 for source and result review, 109 for script and report assembly, and no time for publication. These figures are additional to the original article review. The review intervals were 23:53:36–23:53:59, 23:54:45–23:54:49 and 23:55:42–23:56:00. The mathematical intervals were 23:53:59–23:54:12, 23:54:49–23:54:54 and 23:55:23–23:55:34. Remaining elapsed time in this interval was allocated to assembly.

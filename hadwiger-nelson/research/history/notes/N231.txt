@@ -1,0 +1,381 @@
+# Reflection parity and the size of finite unit-distance graphs
+
+## LR-V1. Scope and verdict
+
+This is an author-side proof and application check under Protocol A, edition 2. I read the full working article, reviewed the later textual and parameter changes and rechecked their consumers. The revised theorem with
+\[
+ B=2^{64}d^2u^4,\quad b=\lceil\log_2B\rceil,\quad J=2^{40}B^4 b^2,
+ \qquad Z=2J
+\]
+is supported by the argument. I found no remaining mathematical obstruction to its conclusions. I recommend explicitly identifying the unit agreement cost at the matrix-certificate citation. The accompanying TeX file gives this clarification, a closed determinant formula, optional arithmetic details and a stronger alternative for the smaller box in LR-X1.
+
+The review concerns the proof, including its informal interpretation in $\mathsf{ACA}_0$. It includes no repository edits, upload, release decision, externally commissioned review, proof-assistant verification or expansion of the giant graph. The weight guarantees of the first graph, the degree and forced-conflict guarantees of the second, and the chromatic number of the induced graph are separate conclusions.
+
+### Version record and findings
+
+* **LR-F1.** The opening version with hash prefix c15713b5 used $B=2^{64}(du)^4$, $b\ge68$, $J=2^{40}B^4b^3$ and the planar exponent $14514449264439$. The 2d1e2d45 revision changed the dependence on dimension, the logarithmic power, the small-mean threshold, the high moment and the graph denominator. The 24d014c8 revision corrected the parity statement and logarithm convention and specified integral induction parameters. The e22be4ee text introduced the improved side bound and a second support. Version 566570f8 centres the grid in the second support and reduces the constants. I reviewed every change and rechecked the affected consumers. Current line references are for 566570f8, except where the historical version is named.
+* **LR-F2. Lines 668–706, repeated denominators.** Multiplication of all $p^2$ auxiliary directions can repeat prime factors from $\mathcal R$ and $\mathcal W$. A single $D_U$ by itself only clears an individual factor. I raised this concern on c15713b5 and subsequently established why the old expression also worked. The powers $\beta_j^{f_j}$ use at most $Q^{(n-1)J}$, leaving the spare $Q^J$ in the prescribed $Q^{nJ}$. Since $D_U\mid d_0\mid Q$ and $J\ge p^2$, these powers clear the entire product. The 2d1e2d45 text makes the stronger denominator $D_U^{p^2}$ explicit. Its new term $64p^2\Lambda$ fits the size margin. This was an omitted justification in the initial text. The revised argument is sufficient without using the spare powers.
+* **LR-F3. Abstract and lines 42–60.** Parity separates the bad endpoints of the prescribed intervals. An unrestricted version is false. With the trivial character and $n=5$ the closure of all interval centres is $\{1,2,3\}$. Endpoints 0 and 2 enclose the strong centre 1, but their cumulative counts both have even parity. The 24d014c8 revision limits the abstract to bad indices. The proof already made this restriction.
+* **LR-F4. Lines 152 and 311.** The congruence induction takes integer $N\ge1$ and integer $t$. The variance argument differentiates the natural logarithm of the centred moment generating function. With the article's default base-two logarithm the quadratic estimate would fail for a uniform sign near zero. Both qualifications are now present.
+* **LR-F5. Line 28.** In Phases §9 the conclusion is for the specified matrix cost. To obtain $\mu_k$ take just the unit length with $C_1=I_k$ and weight one. For example the all-ones cost gives one for all tables even when the agreement cost can be at most $1/k$. The current sentence is read in the unit agreement context. The suggested one-sentence replacement makes this explicit. It does not affect the proof of Theorem 1 or the independent periodic proof in the planar corollary.
+* **LR-F6. Lines 364–368 and 772.** The pole proof of invertibility and the signed atom bound both work. I supplied a determinant computation avoiding algebraic closures and a conditioning statement that works even if different lists contain antipodal repetitions. No numerical change is required.
+
+## Target statements and dependencies
+
+| ID | Scope | Supporting argument |
+|---|---|---|
+| LR-C1 | For every integer $d\ge2,u\ge1$ a single simple graph with positive rational weights summing to one satisfies $m_k\le\mu_k\le m_k+1/(16u)$ simultaneously for every integer $k\ge1$. | LR-A1 through LR-A9. All choices of directions, the box, the law of a step and rational rounding precede the colouring. |
+| LR-C2 | For each $k$ satisfying $\mu_k\ge1/u$ a simple graph has degree at most $2u\lceil\log_2\max(4,k)\rceil$ and every $k$-colouring has more than $1/(16u)$ of its edges monochromatic. There is also an induced graph of chromatic number exactly $k+1$. | LR-A9 and LR-A10 on the unrounded matrix. The latter assertion follows by vertex minimality after all unit pairs are added. |
+| LR-C3 | For all three graphs the order, coordinate heights and dyadic isolating data are at most $2^{2^Z}$, field and coordinate degrees at most $2^Z$, with the last $d-2$ coordinates dyadic. | LR-A8 and LR-A11. All vertices are in the same box, including before edge selection. |
+| LR-C4 | The planar application gives order below $E_3(14514449264389)<E_4(44)$, degree below $E_3(44)$ for the field and defining polynomials, and the stated selected-edge conclusion with $u=2^{907153079000}$. | LR-C1 through LR-C3 with Entropy Theorem 1 and LR-A12. |
+| LR-C4a | The auxiliary sine box has rational weights forcing monochromatic weight above $1/(3u)$ at every threshold palette. | LR-A10a, using LR-A8 and the period-uniform spherical part of LR-A9. |
+| LR-C5 | The arguments have a uniform informal interpretation for finite data in $\mathsf{ACA}_0$. | LR-A13 and the finite constructions throughout. The hypothesis is an inequality for every periodic table, with no need to decide that universal inequality by search. |
+
+## Application checks
+
+### LR-A1. Two signed differences, lines 32–128
+
+Fix $H>0$. The same fitting form at a strong centre works on the original set and all the extra probes. If $h$ is an interior point of a strong interval of centre $s$, the identity
+$\beta^h+\beta^{2s-h}=2T_{|h-s|}(t)\beta^s$
+allows reflection of the form at $h$ by subtraction from $2T_{|h-s|}(t)$ times the centre's form. The scalar is rational so the probed argument belongs to the rational space. This uses exact agreement on that argument. Additivity of a possibly discontinuous character does not imply an arbitrary rule for taking rational powers of one phase. The increase in norm is at most $2H$, and a shortest path from some centre is simple, with at most $n-1$ edges. Thus every point of the closure fits with norm at most $(2n-1)H<4nH$.
+
+The closure is invariant under each interior reflection, which pairs all interior points of the closure except the midpoint. The interior count is odd. The endpoints of a bad pair are both outside the closure, so parity of the inclusive cumulative count differs. Parity of the index also enforces an integral midpoint. This argument permits empty families, repeated rotations, and $n=1$.
+
+In the first projection the bound parameter is $4nH$, giving exactly $16n^2H$ for badness. The vectors have norm one in probability on the list. Invariance under multiplication by $\mathrm i$ removes the factor $\mathrm i$ in the difference of two powers. It also implies reality and evenness because the list is invariant under $-1$. One keeps the signed inner products through the second projection. At the second projection, the midpoint would fit the forbidden probes if $G_{l+r}$ held, since the sum of the two probe degrees is less than $l+r$. The identity $x_l x_r=-P_{l,r}$ is consistent with the sign convention by evenness. Distinct pairs in the first projection determine distinct $(l,s)$ and the second correspondence is injective into $(l,r,c)$. Conditional expectations and Cauchy–Schwarz give
+\[
+ \mathbb E S_1\ge\delta^2 n^2/8-n/2\ge\delta^2 n^2/16,\qquad
+ \mathbb E S_2\ge\delta^4 n^3/2048-n^2/2\ge\delta^4 n^3/4096 .
+\]
+The last step needs exactly $n\ge2^{11}\delta^{-4}$. The new $\delta=1/(1024\sqrt d\,u)$ gives $n=2^{23}\delta^{-4}$. After dropping signs at the last step the normalizing divisor is $n^3$. No independence of the midpoint from its event is invoked.
+
+### LR-A2. Congruence and polynomial sum, lines 130–258
+
+The self-contained induction uses integer $t$ with $s=tB$, $t\le32Bb$ and $b\ge66$. Write $D_B=B(B+1)/2$, $\Lambda=B^3b$. The useful elementary bound $b^8\le B$ follows by checking $66^8<2^{65}$ and $(1+1/66)^8<2$. The trivial estimate for $N<B^{16B}$ is covered by $N^{D_B}\le2^{16\Lambda}$. The primorial induction and the central binomial coefficient require only factorial valuations. At $Y\ge B^{16}$ the displayed contradictory upper bound would give $2Y\le(3\sqrt Y+1)Y^{1/4}$, using $\log(4Y+1)\le Y^{1/4}$. This proves existence of the required $B^3$ primes.
+
+Finite orthogonality applies since the denominator is larger than every possible nonzero difference of sums of powers. For a repeated pair among the first $B$ entries on the left the doubled coefficient contributes a sum bounded by $N$. Hölder gives $(B^2N)^s$ in the repeated case, which fits since $D_B-\gamma_t\le tD_B/B\le s$ and $2s\log B\le64B^2 b^2<16\Lambda$. Otherwise the product of all the candidate primes exceeds the nonzero Vandermonde bound. One can retain at least $V_s/(2B^3)$ solutions at a single prime. Squaring by Cauchy–Schwarz gives the factor $4B^6$. Power-mean splitting of the remaining sum to a single residue costs $q^{2(s-B)}$. For $s=B$ this split is unnecessary.
+
+Translation by the residue gives the congruences modulo $q^j$. There are at most $q^{B(B-1)/2}$ choices of the lifted target power sums. Newton's identities modulo $q>B$ determine the multiset at the first digit. Distinct entries give an invertible Vandermonde derivative at every later digit, so there are at most $B!$ ordered lifts. The remaining coordinates are in a common progression of length at most $\lceil N/q\rceil$. The number with any prescribed difference of power-sum vectors is at most the zero-difference count by Cauchy–Schwarz on the level cardinalities. The inductive power of $q$ simplifies to $B^2-\gamma_{t-1}$, giving the exponent $2s-D_B+\gamma_t$. The ceiling error is bounded by $\exp(2sq/N)\le2$ and the extra constant by $8B^6B!8^{B^2}\le2^{4B^2}$. This version of the congruence argument does not depend on an unstated uniform mean value theorem.
+
+For $t=32Bb$ the residual exponent satisfies $\gamma_t\log L\le2^{17}B^5 b\exp(-32b)<1$. The normalized moment is at most $2^{145\Lambda}L^{-D_B}$. The progression degree is $2\le D=l+r\le B$ with leading coefficient $2^D$ in $I_P$. A shift by $h$ loses at most $2h/L$ and coefficient perturbation at most $2\pi\epsilon/100$. The coefficient grid has at least one mesh width inside every prescribed radius, even in the last coordinate since $\epsilon L>1$. The logarithm of the packing bound using the revised hypothesis $\log(1/\epsilon)\le B/256$ is at most
+\[
+ 145\Lambda+64B^2 b(1+B/256)+B(7+b+B/256)<256\Lambda .
+\]
+Thus the larger logarithmic range in this revision is covered.
+
+On the dense set of shifts, the coefficient of order $D-1$ varies by $D2^D\theta h$. With $\sigma=\epsilon/(8K)$ and $r=L^{1-D}$ one has $r\le\sigma/16$ and $L\ge16/\sigma^2$. Taking a small gap $q\le2/\sigma$ gives $\tau=\|qv\|\le2r$. For $\tau>0$, the lifted residue progressions count at most $4rL/q+2+4r/\tau$ relevant indices. Since $\sigma L/q\ge8$ the first two terms cost at most half the lower bound, giving $\tau\le16r/(\sigma^2L)$. The zero case is immediate. The residual after multiplication by $Q^D$ is at most $16A^D/\sigma^2\le2^{520\Lambda}$ and the denominator is at most $qD2^D\le2^{260\Lambda}$.
+
+The positive derivative is
+\[
+ P'(\cos\phi)=4\frac{l\cos(l\phi)\sin(r\phi)+r\cos(r\phi)\sin(l\phi)}{\sin\phi}.
+\]
+Here $l\phi,r\phi\le\pi/16$. The quotients of sines are sums of cosines of multiples of $\phi$ with absolute arguments at most $\pi/16$, yielding monotonicity and $2lr\le P'\le16lr$. Freezing the slowly varying exponential on complete blocks and approximating its mean by the integral costs below $B^{-2}$ because $520+260\ll2^{16}$. Integration by parts with monotone $1/P'$ gives $|\lambda|\le2AB^2\le B^5$. The complete mean has modulus at least $B^{-2}$.
+
+For $B^2<q\le B^3$ the assumption $(B^3)!\mid Q$ gives $q\mid L$ because $q\nmid A$, so $I_P(x)\equiv2^D x^D\bmod q$. If the denominator contains $q^e$ with $e\ge2$, averaging the last digit forces $x=0\bmod q$ and costs at most $1/q<B^{-2}$. At smaller primes removing a common factor loses at most $D$ digits by the leading coefficient. For the residual $q^v$ take $w=\lfloor v/2\rfloor$. The derivative vanishes modulo $q^w$ on at least $B^{-2}$ of the residues. For $w\ge c$ and $q^c\ge B^3$ this supplies at least $B$ distinct reductions modulo $q^c$. Interpolate the derivative at these points. Each denominator has valuation at most $(B-1)c$ and one derivative coefficient has valuation at most $b$. Hence $e\le D+2((B-1)c+b)+1\le16Bb$. The weaker branch $w<c$ also satisfies the bound. The small-prime part therefore divides $W$.
+
+### LR-A3. Simultaneous ordinary quadrature and rational directions, lines 260–380
+
+The parameters obey $p<2^{25}du^2$, $p^2\le2^{-14}B$, $N\le2^{33}d^{3/2}u^3\le B$, $H_c=4B^{72}\le B^{73}$ and $\omega_0=2^{12}/B$. Each $\mathcal Z_m$ has the required embedding moduli, including square $m$ and duplicate $\sqrt m/p$. For nonsquare $m$ the two embedded coordinates $(v\pm\sqrt m w)$ have squared joint norm $2(|v|^2+m|w|^2)$. This gives operator norm at most $2p$ and inverse norm at most one. Multiplication by a direction preserves modulus at every embedding since the norm identity is algebraic and conjugation in $\mathrm i$ commutes with the embeddings.
+
+An odd uniform grid keeps the stereographic parameters below $P_*$. Rounding the rational coefficients after solving the two real equations approximates both embeddings at once. Clearing $B^{600}$, the two conjugate denominator sizes are at most $B^{1200}(1+4P_*^2)\le B^{2002}$, so the product is at most $B^{4004}$. The log moment estimate uses a tilted variance at most one and the natural logarithm, giving the displayed union bound with room. For example $\log_2[4(10BpH_c+1)^4]\le2+4(4+75b)$ and $B/(128(2048u)^2)\ge 8\sqrt B$. The real and imaginary tolerances together cost at most $2/(8192u)$, extending the tested real forms costs at most $8\pi/B$, and the rounded grid error fits the rest of $1/(1024u)$. Testing real forms on the $[S]$ coordinates covers every admissible product argument $z$ since multiplication by such $z$ has norm at most $4p$. No net in the continuous parameter $z$ is needed. The tests evaluate roots of unity at rational turns.
+
+The logarithm of the product of $1+x^2$ is at least $X(\log X-1)$ from its upper half. In each dyadic interval the denominator $q-1$ is at least the left endpoint, so the primorial bound gives at most four for the sum of $\log q/(q-1)$. At most $12b$ intervals are needed. The remaining term for small primes is below $4Xb$, and fewer than $B^3$ large primes would contribute less than $Xb$. This contradicts $\log X=256\log B$. The root-lifting argument at odd primes uses that a root of $x^2+1$ has nonzero derivative. Modulo four there are no roots. The pigeonhole reduction of a large prime to $a^2+c^2=q$ uses a nonzero difference whose squared length is strictly below $2q$. There are enough private primes because $2b N_0\le B^3/32$. Their combined denominator has logarithm at most $17\Lambda$.
+
+For $\mathcal V_m$ I derived the determinants with the exact basis order in the manuscript. They are $4M_1^3$ in the square case and $64(1+m)M_1^{10}$ in the nonsquare case. The calculation is in the suggested TeX. It independently proves the claimed invertibility over $\mathbb Q$ and modulo every prime $q>B^3$. The existing proof by poles also works, including when $m$ becomes square in the residue field, because one uses both roots in the algebraic closure and $m(m+1)\ne0\bmod q$. Distinct indices give an integral nonzero Vandermonde numerator after multiplication by the positive denominators. The lower determinant bound $B^{-11(a_m+1)}$ and cofactors of modulus at most $4!$ give inverse entries at most $B^{56}$. Each inverse row has denominator dividing $|\det E_{m,k}|(M_1!)^4$ by the Lagrange formula. Division by the common rational rotation is orthogonal on each rational coordinate pair, so the norm bound $4B^{56}$ applies to each chord functional.
+
+### LR-A4. Common denominators and exact fitting, lines 382–506
+
+The denominator $D_U$ includes all private and common rational directions, and $D_C$ clears the chord functionals, including multiplication by the inverse rational rotation. The $1/p$ factors cancel in $w/z$. Inverting a Gaussian numerator uses its squared length, while inverting $\sqrt m$ uses $m$. Inverting any unit direction just conjugates it. These cover all quotients in the statement of $d_0$, with the squared denominators for two appearances of $\mathcal S_m$. Multiplication in $1,\mathrm i,\sqrt m,\mathrm i\sqrt m$ has integral structure constants. The logarithmic bounds follow from
+\[
+ \begin{aligned}
+ \log D_U&\le(17+7+11)\Lambda,\\
+ \log D_C&\le24\Lambda+4p^2(56+8B^2)b,\\
+ \log d_0&\le64\Lambda+p^2(1+8020B+18B)b,\\
+ \log W&\le32\Lambda+3\Lambda .
+ \end{aligned}
+\]
+Thus $\log L\le(2^{16}+2^{14}+160+35)\Lambda<2^{17}\Lambda$. In particular $Q/d_0$ is an integer multiple of $D_C W$.
+
+At the character step choose arguments of $\psi$ on the scaled coordinate lattice only. This gives a real linear lift $\Theta$ on that lattice by integral combination. A row of the squared average has a fraction at least $\rho/16$ above threshold. Fixing the auxiliary factors and a quarter turn by averaging leaves at least $\rho M_1/64=2^{18}$ indices in one arc. The hypothesis for the strong part of the leading coefficient estimate holds because $\rho/16=2^{20}/B^2$ and $2b-20<B/256$. The form decomposition uses
+$-\sum_i x_i(y)(U_*-U_i)=y$ exactly, so the signs and the use of $a_m+1$ rows are consistent. One obtains
+$\log g\le(160+5\cdot260)\Lambda<2^{11}\Lambda$ and $\|\xi\|\le20B^{61}\le B^{62}$.
+This step would not be justified by an arbitrary choice of independent lifts of the differences. They come from the same real form.
+
+The periodic block length $gD_U$ need not divide $L$. The incomplete block and the frozen continuous phases cost less than $B^{-2}$ because $\log(gD_U)\le(2^{11}+64)\Lambda$. In the large-prime argument precomposition by a private direction avoiding $q$ preserves a nonzero linear reduction of $q^e\varphi$, since that direction has an inverse integral at $q$. The fraction discarded here is at most $1/N_0$. Jensen is applied first to that outer average and next to $\mathcal V_m$, so both losses are additive. The exceptional set of indices in the latter has size at most eight per arc by polynomial independence. At a remaining $V$ the coefficient at $V$ is nonzero. Consequently equality with any given value in the rational $R'$-parameter is a nonzero quadratic or lower polynomial, with at most two solutions. Two denominator poles at most are deleted.
+
+Conditioning on the prime-to-$q$ part of the period fixes its entire phase. The $q$-primary amplitude of each retained coefficient is $b_j/q^e$ with $b_j\bmod q$ given by the reduced form because multiplication by $q^e$ clears the constant complementary term modulo $q$. Extra $q$-digits in $D_U$ do not enter. For $e=1$ the polynomial $I_P\bmod q$ has fibres of size at most $D$ by the leading coefficient, giving $2D/M_2$. For $e>1$ the last digit gives $2/M_2$ except for at most $(D-1)/q$ of residues, by the nonzero derivative polynomial. Restoring the deleted poles costs $8/M_2^2$ and doubles this bound. The displayed upper bound after all losses is at most $(40+8/B^4)B^{-2}<\rho/8$. Thus no prime $q>B^3$ occurs in $g$.
+
+It follows that $g\mid D_C W$ by the small-prime denominator bound for the $m_i$. For $y=(w/z)a/Q^{D-1}$ the vector $Q^D[y]$ has integral coordinates divisible by $g$. This vector belongs to the original lift lattice, kills the entire rational phase, and leaves precisely the real value $\xi([y])$ modulo one. The same form works for every integer $a$ and all $w$ in the base set. Composition with division by $z$ has norm at most $2p^2 B^{62}\le B^{70}$, using the bounds at both embeddings. This is exact agreement on a subgroup with denominator $Q^{D-1}$.
+
+### LR-A5. Anti-concentration on proper rational subspaces, lines 513–570
+
+A primitive integer annihilator of a proper rational subspace is nonzero modulo every prime. If a prime-set index occurs uniquely at position $i$, reduction after multiplication by one of its primes kills all other positions. The size bounds $D_R,D_m\le B^{11}$ matter here because the private primes exceed $B^{12}$. The sign of $U_i$ in the alternating sum is irrelevant to vanishing. At least one private sign is detected since the sum of the two multipliers is $2(a^2-c^2)\equiv4a^2\ne0\bmod q$. Multiplication by the other factors at this prime is invertible. Whether the functional is zero is therefore determined by the single sign at that prime, even though the value of a nonzero functional depends on the other signs. This proves the bound $2^{-2b}$ on no detection. If detected, the remaining independent arc choice has at most four zeros per arc by LR-A3. Conditional on all prime-set indices, the necessary events for distinct unique positions depend on disjoint random choices. Each costs at most $17/B^2$.
+
+For the specified set of $j$ nonunique positions one may drop the restriction on all the other positions after charging the conditional unique-position probabilities. At most $j/2$ first appearances occur among these $j$ positions. Each remaining occurrence has conditional repeat probability at most $2\kappa/N_0$. A union bound on the choices of first occurrences gives $(2\sqrt{2\kappa/N_0})^j$. Summing the resulting binomial weights is justified even for the impossible event $j=1$. With the revised $\kappa=\lfloor B/(2^{20}b)\rfloor$ we get $2\sqrt{2\kappa/N_0}\le1/(32B)$, so $17/B^2+2\sqrt{2\kappa/N_0}\le1/(16B)$.
+
+The expanded high moment is an expectation over the alternating sum. The good tuples have mass above $(8B)^{-2\kappa}/2>(16B)^{-2\kappa}$. Their rational span must be full by the previous estimate. The integer rows $D_U[\Delta]$ have entries bounded by $2\kappa D_U$ and nonzero determinant of modulus at least one after choosing independent rows. Each determinant or cofactor is at most $2^{270\Lambda}$. The revised threshold permits $1+2\kappa(b+3)\le B/256$. Inverting the system uses at most four scalar denominators and costs at most $4\cdot2^{270\Lambda}$ in residual norm. This yields the stated $1400\Lambda$ and $800\Lambda$ exponents. No division by a potentially tiny real determinant is needed.
+
+### LR-A6. Simultaneous progression sample, lines 573–613
+
+For fixed $m,P$ the phase parameter is $\vartheta=\Theta/D_U$ in the dual coordinates modulo integers. This parametrizes the entire family, including every $z$ in the finite set and every character. The integer frequency vectors have sum norm at most $16D_U Q^D$. Moving to the indicated degree-dependent grid costs at most $\omega_0/128$ by Lipschitz continuity. Counting all $p^2 n^2$ cases gives
+$\log\#\mathrm{tests}\le3b+4(2+b+64\Lambda+2^{18}B\Lambda)<2^{21}B^4 b$.
+Near each candidate rational, at most $2^{900\Lambda}$ grid points occur per coordinate because the $Q^D$ factors cancel. At most $2^{2801\Lambda}$ rationals modulo one are needed. The total exceptional logarithmic count is at most $3b+4(2801+900)\Lambda<2^{14}\Lambda$. These bounds would require a new argument if one replaced the degree-specific grid by a much finer grid common to every degree.
+
+For each exceptional low-mean test $\exp(x)\le1+(\exp(1)-1)x$ on $[0,1]$. The margin $7/8-7/10>1/8$ gives the displayed exponential bound. Otherwise the moment estimate gives probability at most $2^{-6\kappa}$ of exceeding $1/B$. A sample beating $7\omega_0/8$ must contain more than $\omega_0/2$ such points in proportion because $1/B=\omega_0/4096$. The indicator tilt bound follows from $\kappa\ge b$ and $\log_2(1+t)\le2t$ for $t\ge0$. In the current revision
+\[
+ J\omega_0/8=2^{49}B^3 b^2,\qquad
+ J\kappa\omega_0/4\ge2^{29}B^4 b
+\]
+using $\kappa\ge B/(2^{21}b)$. These dominate the two counts. The grid tests use algebraic comparisons only. The passage to and from the grid follows from $1/\sqrt8+1/32<2/5$ and $7/8+1/32<1$. One sample works simultaneously, with no dependence on a subsequent character or displacement.
+
+### LR-A7. Universal additive-character comparison, lines 615–647
+
+The free basis of the finitely generated additive subgroup is rationally independent because a rational dependence could be cleared to an integral one. Complete to a rational basis of the finite number field and lift on this basis. The extension is used only to make sense of the intermediate phases. The claimed comparison evaluates the original character at the original group elements. A character of the lattice used later has a legitimate restriction at every generator after multiplying by $r_j$ as checked in LR-A8. No extension preserving values from a different arbitrary extension is required.
+
+At fixed $m$ absorb all other local factors by precomposition. The set $E$ depends only on $V$, the conditioned character and the entire base set. It is independent of the arguments $z$ and of the remaining choices $U_m',S_m'$. If the discarded signed sum had modulus at least $\delta$, LR-A1 would give a lower bound $\omega_0$ for every $j$. Average over that index and interchange the finite sums. At each fixed $V,l,r$ the failed probe test $G_D^c$ is the same for every $j$ in this average. The list of probes uses **all** indices. Its products lie in $Q^{1-D}\mathbb Z$ since the sum of degrees is less than $D$. LR-A4 thus implies that the progression mean is below $\rho/8$, and LR-A6 contradicts the lower bound after taking the sample mean. This reasoning remains valid when the conditioned character uses the very list that was sampled.
+
+Use one fitting form per retained $V$ on the full $\mathcal B_m$. Each $S_m'U_m'z_0$ is in that set. The quadrature on the embeddings applies to $U_m'z_0$, whose embedded lengths agree. Thus the mixture and masses work for all $z_0\in\mathcal Z_m$ at once. The omitted sum costs below $\delta$ after averaging, with no claim that its unsigned mass is small. The quadrature cost is below $1/(1024u)$, so their sum is below $1/(128u)$.
+
+### LR-A8. Single box and radical supports, lines 649–706
+
+The rotation list has exactly $B^2 B^3|\mathcal W|B$ choices per $m$ and $n^J$ choices of powers, counted with multiplicity. Thus $\log b_*\le B(2+11b)+Jb<B^8$. Stereographic $C(v)$ is injective at finite real parameters. At most $2s b_*^2$ choices conflict with an earlier sign class, so the stated finite search always succeeds. The field of all real coordinates is the compositum of real quadratic fields defined by the listed positive integer radicands. A field basis uses squarefree representatives of distinct generated classes. The induction on independent classes uses eigenvectors of all sign changes. A square root already in the smaller field would be a simultaneous eigenvector and hence a rational multiple of one basis root, contradicting independence.
+
+The revised denominator explicitly clears the $p^2$ auxiliary factors. The list of samples, rational rotations and $\sqrt m/p$ directions is covered by the other factors. The term $nJ\log Q$ is at most $2^{57}B^8 b^3$ and $s\log(1+4s^2b_*^4)\le B(3+2b+4B^8)$. With $64p^2\Lambda$ the total logarithm stays below $B^{12}$. In particular $r_jR_\ell z$ lies in the horizontal lattice for all the arguments of LR-A7, and the rotated integer grid and corrected steps are in the asserted product lattice. This also covers the centred grid used in the revised smaller support.
+
+The e22be4ee version replaced the coordinatewise boundary estimate by a sum-norm bound. Under every field embedding extended to fix $\mathrm i$ each factor of a rotation remains of modulus one. Thus each horizontal shift has conjugate coordinates bounded by $C_*=2D_*T$ after clearing denominators. Orthogonality of the sign characters gives $\sum a w_a^2\le C_*^2$ per horizontal coordinate. Since distinct positive integers have reciprocal sum at most $1+\ln r$, Cauchy–Schwarz gives the factor $\sqrt{1+J+p^2}$ in each copy. The remaining integer coordinates are bounded by $N\le C_*$. For a uniform box point each axis contributes an exit probability at most its integer displacement divided by $2a_*+1$, yielding the new estimate with $c_0$. This reasoning works with repeated and dependent square classes because only distinct basis classes are used.
+
+### LR-A9. Spherical sampling, translation and weights, lines 708–774
+
+On the finite set of tested displacements the zero-extended correlation is a convex combination of real parts of characters. Reducing modulo an integer larger than twice the maximum coordinate of the support differences and tested displacements preserves all equalities. The normalized vector has squared norm one and finite Fourier orthogonality gives nonnegative weights summing to one. An omitted step is a separate zero contribution. The horizontal and vertical restrictions of each character multiply. The common factor from the vertical coordinates is unchanged under the correction. Precomposition by $r_j$ is required only on the subgroup of tested generators, whose images lie in the horizontal lattice by LR-A8.
+
+The rounding errors are centred and independent, with sum of coordinate variances at most $d/(4p^2)$. The linear part in the squared-length change costs at most $1/p$ in expected absolute value. For $s_y\ge p^{-1/2}$, $|h|\ge s_y/2$. When $\Delta\le |h|^2/2$ the corrected step is present and its horizontal norm ratio is in $[1/2,2]$. For the same $m$ the same mixture in LR-A7 applies at both arguments, so Radicals (30) costs at most $4\sqrt\Delta/|h|$ for the two factors together. This dominates the trivial bound on the bad event. The expectation is at most $1/(64u)+10/(\sqrt p\max(s_y,s_0))$ including the small horizontal case and $d=2$.
+
+Radicals §2.1 constructs an algebraic positive probability quadrature of any given polynomial degree by the sign-change root argument, Lagrange weights and successive first-coordinate decompositions. Degree $dL_0+2p$ covers both the binomial approximation and the first $p$ projected spherical moments. For every periodic table, $p$-Lipschitz continuity in sum norm follows by the union of coordinate crossing probabilities. Binomial variance costs $pd/\sqrt{L_0}$ twice, giving $1/(512u)$ for every period, independent of $k$. The moment $(d-2)/(d-2+2j)$ in Radicals §3.6 gives the stated reciprocal estimate, with zero moment for $d=2$. The quadrature sites enter the probability law only.
+
+The wrap cost is at most $\sqrt d/T$ since each rounded displacement has constant coordinate sign and the correct mean. On unwrapped pairs the two exits cost at most $2\zeta$, and translation to the first endpoint is injective, allowing a correlation upper bound. The remaining errors in units of $1/(512u)$ are $1+4+8+5=18$, with $2\zeta<2/(512u)$. Conditioning the unit law on nonomission is legitimate by $k=1$ and only increases the average nonnegative correlation. Symmetrization preserves it. A target has nonzero horizontal projection and determines at most one $j$ up to sign. Conditional on that $j$ and the other choices, at most one sign works, even in the presence of antipodal repetitions. Thus each atom is at most $1/(2s)$. The mean row sum after truncation is at least $1-\zeta$.
+
+The unordered weights $2A_{xy}/(Mq)$ sum to one. Rounding using $64ue_0$ units loses at most $1/(64u)$ for every colouring simultaneously. The total loss $5/(128u)+1/(64u)$ is below $1/(16u)$. The reverse inequality uses a common rotation of the whole graph and a translation modulo periods. Each unit edge has the table's spherical agreement in expectation. A finite interpretation also follows by approximating $P_f$ by the same binomial polynomials at increasing degree and using the rotation quadratures of Radicals §2.1 for all edges. No Haar measure on an infinite object is needed.
+
+### LR-A10. Random matchings, lines 776–816
+
+On the mesh $1/(2d)$ with period four, two unit-separated points always occupy distinct cells modulo the periods, hence $\mu_k\le1/k$. Therefore $k\le u$ under the hypothesis and $D_1\le4u^2$. Use the raw matrix on $W_0$, which is symmetric, nonnegative, zero diagonal, substochastic, has mean at least $1-\zeta$ and entries bounded by $1/(2s)$. These are exactly the hypotheses of Scores §7.1 with $\eta=1/(2s)$, including after tilting the new monochromatic entries. Its partition function is over unordered matchings with the same normalization and its error is $z\eta/8=z/(16s)$.
+
+I checked the linked proof. Swapping alternating components bounds the sum of absolute off-diagonal covariances by $p_i(1-p_i)$. Inserting an available edge then bounds each residual by $z\eta/4$. The fixed point is unique by contraction in the logarithmic variables. The sign-weighted sum of the two systems bounds the sum of absolute displacements by the sum of absolute residuals. Differentiation and integration give the stated log-partition bounds. The estimate is valid for real tilted matrices, and the finite contraction error is uniform on bounded activity intervals.
+
+Each incident edge can be charged to an earlier occurrence only once per round. The mass missed by tilting is at most $D_1/(2s)\le\epsilon/4$. The errors satisfy $z_0/s=\epsilon/256$, $3/\sqrt{z_0q_*}\le3\epsilon/32$ and $2\zeta f(z_0)\le z_0/(256s)$. The increase in $\ln$ from $q_*$ to $q_*+3\epsilon/4<1$ is at least $3\epsilon/4$. Exponential Markov at slope three therefore gives the strict union bound in the text. The scalar lower bound exceeds $0.694>\ln 2$ by the series for $2\operatorname{arctanh}(1/3)$, and the exponential series through order ten gives $\exp(3)>20$. The thresholds include $k=1$. A union of the selected matchings counts each edge exactly once and has at most $MD_1/2$ edges. Adding all unit pairs and deleting to a vertex minimal obstruction gives the separate induced assertion.
+
+### LR-A10a. The smaller support, lines 818–871
+
+The e22be4ee draft used an uncentred grid with both side coefficients 64. Its bound follows from $9\pi^2/4096<1/32$ and its loss calculation gives $417/1024-1/64>1/3$. The 566570f8 draft sharpened the argument to coefficient four on the horizontal copies and eight on the vertical axes. In the centred grid $I'=I-N/2$ in each coordinate and the second moment is $(N^2+2)/12\le21N^2/250$. For the two horizontal integer coordinate blocks $w_{a,1},w_{a,2}$, sign orthogonality gives exactly
+\[
+ \sum_a a(w_{a,1}^2+w_{a,2}^2)
+    =D_*^2((I'_1)^2+(I'_2)^2)/p^2.
+\]
+Every embedding preserves the horizontal norm. The first-step identity for the interval sine vector follows from its norm one and the cosine eigenvalue for the sum of the two shifts with zero boundary data. It includes $L=1$. Telescoping in norm and $1-\prod c_i\le\sum(1-c_i)$ for $0\le c_i\le1$ yield the product estimate. The margin below $3/25$ is at least $93/28000$ using $\pi<22/7$.
+
+The identity for $g=f(x-v_1)$ bounds its square by twice the product of the two endpoint values plus two squared differences with coefficient one each. After the agreement indicator is inserted, enlarge each nonnegative error sum separately. At the second endpoint change variables to use $v_2$ and then drop nonwrapping with $v_2$ evaluated modulo the table size. The shifted index is uniform for fixed rounding data. The doubled correlation sum is dominated by the full average of $C_f(w)$ by nonnegativity. This gives the stated $2\sigma_f^2+31/(512u)$ error. The edge mass of $\mathbb E C_f(w^*)$ is at most one by Cauchy–Schwarz and positive by $k=1$. The sine values are algebraic, as are the quadrature data. The same rational rounding as in LR-A9 works independently of $k$. The strict margin after rounding above $1/(3u)$ is at least $59/(76800u)$. The support lies inside $W_0$ and the degree claim is restricted to the original construction.
+
+**LR-X1. Optional improvement in the accompanying TeX.** Use a shorter table period just for this proposition. Keep $T,N$ in the side formulas and divide the horizontal and vertical reference lengths by the same $\lambda$. With $(\lambda,\eta)=(5,1/3)$ or $(16,1/64)$ the resulting box admits rational unit-edge weights with forced monochromatic mass greater than $\eta/u$ for all $k$ satisfying the periodic threshold. This has no effect on the order exponents. The second choice reduces the two side coefficients from $4,8$ to $1/16,1/16$. The maximum-degree construction continues to use the main box.
+
+For the first case choose $T'$ nearest $(7/2)\sqrt d\,u$. Use the inequality
+$g^2\le\frac32(a_1a_2+(g-a_1)^2+(g-a_2)^2)$.
+For the second case use $T'$ nearest $2\sqrt d\,u$ and the identity in the current text. For $x=T'/(\sqrt d\,u)$ the wrap cost is $1/(xu)$ and the two squared-difference costs together are at most $Cx^2/u$ with $C=57/5000$ or $31/400$ respectively. The proof uses $N'=pT'\ge32$, centre $N'/2$, and the same orientation law, which is independent of $T$. The quadrature error remains $1/(512u)$ and the step comparison $13/(512u)$. The worst combined wrap and difference costs occur at the endpoints by convexity. The two exact margins after rounding are $1133/(2880000u)$ and $1/(5120u)$. These are proposed additions, separate from the verified text.
+
+### LR-A11. Order, degrees and height, lines 873–886
+
+The bound $\log a_*\le B^{13}$ follows from $\log D_*<B^{12}$ and $c_0\le 2\sqrt{1+J+p^2}+d$. Each basis radical is the squarefree part of a product of original radicands and has square root at most $Q^Jp^{p^2}$. Hence all conjugates of $D_*x$ are bounded by $2^{B^{14}}$, including the dyadic coordinates. The product over embeddings has integer coefficients because they are rational algebraic integers. The coefficient sum bound follows by multiplication of the sums for the linear factors. A nonzero conjugate difference cleared by $D_*$ is an algebraic integer of absolute norm at least one. Bounding all other factors gives the displayed separation, and the choice of two adjacent mesh intervals includes a grid-point root in the interior without including another distinct root. This handles repeated conjugates. The vertex, endpoint and height estimates fit $2^{8dB^{14}2^{J+p^2}}$ since $r_0\le d\,2^{J+p^2}$. Finally $3+15b+J+p^2<2J=Z$. The order bound, field degree and individual polynomial claims follow.
+
+### LR-A12. Certificate hypotheses and the planar application, lines 28 and 891–908
+
+Radicals Proposition 5 applies to every periodic table with the simplex normalization $(k-1)g/(ka)$ for $k\ge2$. Phases §9 supplies the more general unit agreement criterion with $C_1=I_k$ and gap $g/a$. Its matrix test uses ordered site pairs with transpose reversal and the zero-frequency simplex constraint. The moment matrices vanish on the constant direction outside the mean component. The cited conclusion then bounds exactly the same periodic cost. The present paper needs only the implication from a certificate. The direct formulation with $\mu_k$ also covers $k=1$.
+
+Entropy Theorem 1 has strict integral lower bound $2^{-907153078974}$ against ordinary area on a square of area $2^{26}$. Averaging its translates modulo a table and discarding the second-endpoint restriction gives the required bound $1/u$, $u=2^{907153079000}$. A weak bound after averaging already suffices. Its separate certificate has gap greater than $1/u$. For $d=2$ one obtains $b=64+2+4\cdot907153079000=3628612316066<2^{42}$ and
+$\log Z<41+4b+84=14514449264389<2^{44}$.
+Thus $2^{2^Z}<E_3(14514449264389)<E_4(44)$, and $2^Z<E_3(44)$. The selected graph has degree at most $2u\lceil\log_2 5\rceil=6u$. This is an application of the linked Entropy proof. I did not repeat the full planar geometric argument during the present review.
+
+### LR-A13. Uniformity and finite interpretation, lines 887–889
+
+All denominator products and lists have finite bounds preceding the colour table. One can enumerate prime factorizations, square classes, exact roots and the trial lists. The two sampling tests involve finite means of roots of unity, algebraic norms and rational thresholds. No search through arbitrary characters is needed. For a finite character test the lifts on a finite rational basis suffice. On a probe $w$ the integer added to a representative turn in $[0,1)$ has modulus at most $1+H'\|[w]\|$ for norm bound $H'$. Check the finite systems by rational rank, consistency and the squared norm of the least-norm solution. For general real turns these tests are arithmetical on codes, and in the actual torus application rational turns can be retained throughout. There is no need to take the dual compact group of an infinite lattice.
+
+Finite orthogonality is the geometric sum of roots of unity. The moment and quadrature arguments use finite positive measures, elementary estimates for polynomial integrals, and controlled approximations of the bounded-frequency exponential. Simple graph extraction requires only a finite enumeration of unions of matchings with a rational combinatorial success condition. The real tilted law proves existence and need not itself be sampled algorithmically. The finite sine construction uses the same algebraic operations as the main box. Thus the universal periodic premise can be stated over finite codes and all assertions used here have the claimed informal arithmetical interpretation.
+
+## LR-S1. Local provenance and trust boundary
+
+These are the actual texts used for comparison. The companion statements and proofs are internal dependencies. The external historical attribution to Benjamin Przybocki is supported by §1 and Appendix A of the available manuscript text. His problem, rotation averages and convolution of translation laws are the motivation. The transfer bound here has its own argument. The references to the classical congruence method and to previous constructions supply context. The proof does not assume a published uniform version of a deep exponential sum theorem. I used no external service or outside reviewer.
+
+* Radicals, cited v1.1.2, supplies the spherical quadrature in §2.1, the interpretation of periodic tables, Proposition 5 and the radial bound (30) in §3, and the finite algebraic arithmetic of Appendix A. Its §4.2 is an antecedent of the congruence method. The new parameters were checked directly in LR-A2.
+* Scores, cited v1.7.0, §7.1, supplies the matching partition function estimate under the exact normalization checked in LR-A10. The other matching choices have a direct proof here.
+* Phases, cited v1.8.0, Theorems 1 and 2, is the size comparator in the introduction. Its §§3, 5, 6 and 9 are the antecedents of the derivative argument, embeddings, spherical sampling and certificate formulation. The new motion and probability bounds were checked in LR-A2, LR-A3 and LR-A9.
+* Entropy, cited v1.9.0, Theorem 1, is needed only for LR-C4. Its strict lower bound is independent of the current transfer. Its older graph corollary is not used.
+* Elementary inputs checked in the relevant entries include finite Cauchy–Schwarz, power means and convexity, the binomial theorem and variance, prime divisibility and factorial valuations, interpolation, linear algebra over finite fields, finite orthogonality and Parseval, elementary differentiation, integration by parts and explicit error estimates on compact intervals, as well as the sign characters of a multiquadratic extension. This record covers the working mathematical body and the local companion files. It does not attest that any remote tag or separately typeset copy has the same contents.
+
+| Source | SHA-256 |
+|---|---|
+| Historical body 1 | `c15713b5b8cf008d9f2a189c78daec8c73624cc61f820848d375eebbc9aa6283` |
+| Historical body 2 | `2d1e2d459ae4fbba2fb151b1ee9bd48c8f134025f9b6fe838c16b6b64c38b1ff` |
+| Historical body 3 | `24d014c8eff73dd751873eb2512bc7ee5da9fee939995729f91b7a7dd360353e` |
+| Historical body 4 | `e22be4eea4224c86c76d4ee4e4e5b307fa7a18ec46d1a2e72321b643a62cdd98` |
+| releases/v1.1.0/radicals.tex | `d0d4ec195577f942403edd09a8a9c6152f4707c666031f7f35367385d9ef345a` |
+| releases/v1.7.0/scores.tex | `5264bbcb72f2f360e60b6ed75e0f794fab1905b32ebcdcef1665a3be377d3c1a` |
+| releases/v1.8.0/phases.tex | `b63c967c582efa35a9ec47ef43cf51a16dd9cbfaabc80517fb36cdc913a2b9a5` |
+| releases/v1.9.0/entropy.tex | `cc0f9304140bcafabcac69f7022cbd4fa82cea5e7adfe7b55b260a0737308f4c` |
+| tmp/pdfs/ben.txt | `55cfefdb1e9a2b6e56f9f523f20161ed3eeef4bcc1ecc2c1bbaeacc9deed956f` |
+| work/Protocol_A.md | `9c68dc7758b5198ba5c7188414329f63f7f7a1c41e1cee9c9a6bda36f482dc7f` |
+| work/ams-leaner-body.tex (final read) | `566570f84df3d94bfd3897dca6f2d6e7527f8248994a9985558e698b236f12c4` |
+| work/ams-leaner-verification.tex | `c71872bb84501f991072bf5b5e302971c50a9c762abcd54d2ed8391d0fb77169` |
+
+## LR-T1. Additional exact diagnostics
+
+No enumerated data are used as an axiom. The following checks were run in memory under CPython 3.12.14 with the standard library. They stress the finite special cases and scalar values without establishing the universal inequalities by testing. Run the complete Python block from standard input with `python -I -B -`. I used LF line endings and one trailing newline. The program SHA-256 is `7986c53f1ec94fb88e54cfd31d878b3cfda48913dcb391ae5842ab955a56cc13`, and standard output SHA-256 is `b8f30d44ffa05a052a6652a5d33800478e6264f7673b5ec7ce409fbf60d50802`.
+
+All candidate interval families through nine indices were checked, without assuming they come from characters. Of 70232 families, 60304 required at least one new closure step, and 39805 interval tests had both endpoints outside the closure. The controls exhibit the failure of omitting closure and the failure of the initial unrestricted parity statement. The direction diagnostics compare the independently expanded denominators and columns to the determinant formula on both sides of the square/nonsquare split. The finite-field fibre test retains 12770 residues and omits 30 denominator poles. The eight parameter examples include nonsquare dimensions and very large non-power-of-two inputs. The final lines check all the exact rational margins for the optional improvement.
+
+```text
+reflection 70232 39805 60304 3
+directions 1680
+fibres 12770 30
+scales 8 3628612316066 14514449264389
+alternative 5 6539/15000 1133/2880000
+alternative 16 283/320 1/5120
+```
+
+```python
+from itertools import combinations, product
+from math import factorial, isqrt, comb
+from fractions import Fraction as F
+def test(value, desc):
+    if not value:
+        raise ArithmeticError(desc)
+def closure(n, fam, reflect=True):
+    C={s for s,l in fam}
+    rounds=0
+    while reflect:
+        D=C|{2*s-h for (s,l) in fam for h in C if abs(h-s)<l}
+        if D==C:
+            break
+        C=D
+        rounds+=1
+    colors=[(h%2,len(C.intersection(range(h+1)))%2) for h in range(n)]
+    return C,colors,rounds
+tot,active,changed,depth=0,0,0,0
+for n in range(1,10):
+    ints=[(s,l) for s in range(n) for l in range(1,1+min(s,n-s-1))]
+    for code in range(1<<len(ints)):
+        fam=[v for j,v in enumerate(ints) if (code>>j)&1]
+        C,color,r=closure(n,fam)
+        tot+=1
+        changed+=bool(r)
+        depth=max(depth,r)
+        test(r<n, "chain")
+        for s,l in fam:
+            test(len(C.intersection(range(s-l+1,s+l)))%2==1,"odd")
+            if s-l not in C and s+l not in C:
+                active+=1
+                test(color[s-l]!=color[s+l],"proper")
+C,col,_=closure(5,[(2,2),(1,1)],False)
+test(col[0]==col[4] and not C.intersection([0,4]), "negative closure")
+C,col,_=closure(5,[(2,2),(1,1),(2,1),(3,1)])
+test(col[0]==col[2],"negative unrestricted")
+print("reflection",tot,active,changed,depth)
+def det(rows):
+    if len(rows)==1:
+        return rows[0][0]
+    return sum((-1)**j*a*det([r[:j]+r[j+1:] for r in rows[1:]])
+               for j,a in enumerate(rows[0]))
+def matrix(m,M):
+    a=isqrt(m)
+    if a*a==m:
+        return [[(1+m)*M**2,2*a*M,1],[(1-m)*M**2,-2*a*M,-1],[2*a*M**2,2*M,0]]
+    return [[(1+m)**2*M**4,0,2*(1-m)*M*M,0,1],
+            [(1-m*m)*M**4,0,2*m*M*M,0,-1],[0,2*(1-m)*M**3,0,2*M,0],
+            [0,-4*M**3,0,0,0],[2*(1+m)*M**4,0,-2*M*M,0,0]]
+def column(m,M,j):
+    C=M*M+j*j+m*M*M
+    a=isqrt(m)
+    if a*a==m:
+        v=j+a*M
+        return [M*M+v*v,M*M-v*v,2*M*v]
+    D=2*j*M
+    A=2*M*M-C
+    return [C*C-m*D*D,A*C+m*D*D,D*C-2*m*M*M*D,-D*C-A*D,2*M*M*C-D*D]
+count=0
+for M in (1,4,8,64,257,2**68+13):
+    for m in range(1,41):
+        E=matrix(m,M)
+        test(det(E)==(4*M**3 if len(E)==3 else 64*(1+m)*M**10), "det")
+        for j in (-1,0,1,2,3,M-1,M):
+            test(column(m,M,j)==[sum(a*j**i for i,a in enumerate(row)) for row in E],"cols")
+            count+=1
+print("directions",count)
+from collections import Counter
+B=8
+primes=[521,523,541,547,557]
+M1,M2=B**2,B**3
+count=miss=0
+for q in primes:
+    for c in (0,1,2,13,q-1):
+        V=Counter(((M2*M2-j*j+2*c*M2*j)*pow(M2*M2+j*j,-1,q))%q
+                  for j in range(M2) if (M2*M2+j*j)%q)
+        test(max(V.values())<=2 and M2-sum(V.values())<=2,"line fibres")
+        count+=sum(V.values())
+        miss+=M2-sum(V.values())
+print("fibres",count,miss)
+cases=0
+for d,u in [(2,1),(3,1),(5,3),(7,13),(257,1025),(2**40-1,3),(11,2**65+11),(2**100,1)]:
+    B=2**64*d**2*u**4
+    b=(B-1).bit_length()
+    J=2**40*B**4*b**2
+    Z=2*J
+    K=B//(2**20*b)
+    N0=B**3//(64*b)
+    n=B//2
+    l=B**3*b
+    p=1<<(2**24*d*u**2-1).bit_length()
+    T=1+isqrt(128**2*d*u**2-1)
+    s=2**52*u**4
+    Hc=16*n**2*B**70
+    test(b>=66 and b**8<B and p**2<=B and p*T<=B and Hc<=B**73 and s<=B,"size")
+    test(n>=2**11*1024**4*d**2*u**4,"orbit")
+    test(K>=b and K*2**21*b>=B and N0*128*b>=B**3 and N0>B**2,"rounding")
+    test(8*F(K,N0) <= F(1,(32*B)**2) and F(17,B*B)+F(1,32*B)<F(1,16*B),"proper")
+    test((1+2*K*(b+3))*256<=B,"rough")
+    test(145*l+64*B*B*b*(1+F(B,256))+B*(7+b+F(B,256))<256*l,"K")
+    test(2*(256*l+3+F(B,256))+4+B*(6+2*b)<520*l,"lambda")
+    test(32*B**3*b+3*B**3*b<=35*l,"W")
+    test(3*b+4*(900+2801)*l<2**14*l,"major")
+    test(3*b+4*(2+b+64*l+2**18*B*l)<2**21*B**4*b,"minor")
+    test(F(J*2**12,B*8)>=2**49*l and F(J*K*2**12,4*B)>=2**29*B**4*b,"grid")
+    test(128*2048**2*u**2*(2+4*(4+75*b)) < B,"angles")
+    test(17*l+(7+11)*l<64*l and 24*l+4*B*(56+8*B*B)*b<160*l,"UC")
+    test(64*l+B*(1+8020*B+18*B)*b<2**14*l,"d0")
+    test((2**16+2**14+160+35)*l<2**17*l,"L")
+    test((2+11*b)*B+J*b<B**8,"list")
+    logD=b+n*J*2**18*l+64*B*l+4010*B**2*b+s*(3+2*b+4*B**8)
+    test(logD<B**12 and logD+J+B+3*b+15 < B**13,"box")
+    test(J+B+B**13 + J*2**18*l+B*b < B**14,"height")
+    test(3+15*b+J+B < Z,"order")
+    test(F(2*u,256*s)+(1+4+8+5)*F(1,512)<F(5,128),"transfer")
+    test(F(5,128)+F(1,64)<F(1,16),"rounding")
+    test(F(32+6+2)+F(8,B**4)<2**21,"major contradiction")
+    test(F(2*u*u,s) < F(1,1024*u) and F(4096*(256*u)**3,s)==F(1,256**2*u),"matching")
+    cases+=1
+test(sum(F(3**i,factorial(i)) for i in range(11))>20,"exponential")
+test(F(19,20)*F(123,128)-F(1,256)-F(3,16)>F(694,1000),"tail")
+test(2*(F(1,3)+F(1,81)+F(1,5*243)*F(9,8))<F(694,1000),"ln")
+b=64+2+4*(907153078974+26)
+test(b<2**42 and 41+4*b+2*42==14514449264389<2**44,"planar")
+print("scales",cases,b,41+4*b+2*42)
+pi=F(22,7)
+test(F(21,250)*pi**2*(F(2,16)+F(1,64))<F(3,25),"support")
+test(F(1,2)*(1-F(6,25)-F(31,512))-F(1,64)-F(1,3)==F(59,76800),"support gap")
+for lam,ends,A,B,C,eta,margin in [
+    (5,(3,4),F(3,2),F(3,2),F(57,5000),F(1,3),F(1133,2880000)),
+    (16,(F(3,2),F(5,2)),2,1,F(31,400),F(1,64),F(1,5120))]:
+    test(2*B*(pi*lam/256)**2*F(513,512)<C,"sine coefficient")
+    M=max(F(1,x)+C*x*x for x in ends)
+    test((1-M-F(1+13*A,512))/A-F(1,64)-eta==margin,"sine margin")
+    print("alternative",lam,M,margin)
+```
+
+## Active UTC time
+
+From 2026-12-13 03:17:29 UTC through 2026-12-13 03:29:00 UTC, 691 seconds through preparation of this report. Approximate allocations were 202 seconds of mathematics and proof improvements, 221 seconds of manuscript review, comparisons and numerical replay, and 268 seconds assembling the ledger, substitutions and reproducibility text. There was no publication activity.

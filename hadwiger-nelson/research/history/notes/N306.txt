@@ -1,0 +1,112 @@
+# A fixed tower for the sparse universal construction
+
+This is a numerical audit of the proposed sparse recurrences. It assumes their character estimate and the arrangement in at most two successive layers of independent disjoint planes. The estimate counts the geometric descriptions and their values. It does not bound the time needed to find empirical samples or verify the character estimate.
+
+Put
+
+$$
+ E_0(x)=x,\quad E_{j+1}(x)=2^{E_j(x)},\quad
+ u=\lceil1/\delta\rceil,\qquad X=65536+16n+u .
+$$
+
+Write $E_j$ without argument for $E_j(X)$. Use $1/u$ as the requested error in (U8), which suffices for error $\delta$. This also removes any large denominator in the original error from the estimates. The bounds below give $E_{26}$ for the degree and coefficient height of each coordinate and $E_{28}$ for the size of the full induced graph on the corresponding root grid, including the magnitudes of its isolating-interval parameters. The weighted universal graph itself fits within $E_{22}$ vertices. The round bound $E_{32}$ therefore suffices for all of these statements.
+
+## 1. Parameters independent of the plane lists
+
+For $x\ge65536$, $x^{4096}\le2^x$. All the following bounds allow absolute sizes and reciprocals for positive thresholds. Distinguish the planar $\rho=d_G$ from any objective ratio.
+
+1. The grid parameters $p,T,N_{\rm grid}$, the reciprocals of $\epsilon=1/(32u),\eta=\epsilon/(8n),c=1/(4r)$ from (9), and the stencil up to $J_0,B,c_0^{-1},24B^4$ and $P_*=(4J_0+1)(J_0+1)$ are at most $X^{1024}\le E_1$. Indeed $\eta^{-1}\le X^3$, $a^{-1}\le X^4$, $a_0^{-1}\le X^9$, $\theta^{-1}\le X^{19}$, $J_0\le X^{20}$, $B\le X^{85}$ and $24B^4,100B^4\le X^{341}$. The grid list size is at most $(2p+1)^n$.
+2. With $y=E_1$, the factorial $D_0$ and the lcm in P2 are at most $y^y$, $g\le3y^2$, and $N_0$ is at most four times the lcm. Thus $B_1,w^{-1},G,S$ and the reciprocal bounds $4^g$ for $\gamma,\lambda$ all fit below $2^{y^{10}}$. The same joint bound holds for $R_*=(J_0+1)^2(P_*(4J_0+1)^4)^{J_0+1}$, $G_*=GR_*$ and $N=(S+1)(G_*+1)$. For instance $\log_2 R_*\le y^3$, $\log_2 B_1\le 10 y^2$ and $\log_2 G\le y^4$. Use $E_3$ for this group.
+3. For $y=E_3$, put $a'=16\cdot32^S$, $c'=16S+40$. The closed recurrence gives
+
+   $$
+   \log_2(1/\rho)\le(c'+\log_2(1/\theta))(a')^G
+   \le 2^{y^4}.
+   $$
+
+   Thus $\rho^{-1}\le E_6$. The intermediate P2 margins lie between $\rho$ and one. In particular the sum of their reciprocal ceilings costs at most $2(G+1)(1+\lceil1/\rho\rceil)$.
+4. The reciprocals of $q=\rho 2^{-S-30}$, $h=q^2$, $\delta'=\delta_{\rm P}2^{-S-4}$ and
+
+   $$
+   v=\frac{a h^2}{2^{24}N(S+1)^2},\qquad \beta=\frac{v}{16(S+1)}
+   $$
+
+   fit below $E_7$, as do $M,H_0,L,Q$ of P3 and the integers $r_*=\lceil2^{20}/(a\rho)\rceil$, $R=\lceil2/v\rceil$. These expressions use only products of fixed powers below $(E_6)^{100}$ since $2^{S+30}\le E_5$.
+5. At $y=E_7$, the planar cap $H_*$, the coefficient $X_{\rm coef}=2M^4(S+1)(2M^2)^S$, $2^{R+1}$, the frequency cap $T$, the quadrature degree $D$ and count $\mathcal Q=2^{n-1}(D+1)^{n(n-1)/2}$, and $|W|\mathcal Q$ are bounded by $2^{y^{100}}\le E_9$. The initial powers have bases at most $2y^2$ and exponents at most $y+1$, followed by a quadrature power of exponent at most $n^2$ and the grid estimate $(2p+1)^n$.
+
+Start the first layer with $Z=E_{10}$, allowing also the preliminary sums of fixed thresholds and ceilings. Constants such as $G_*,N,R,r_*,S$ have no dependence on $d$, $b$ or the evolving word counts.
+
+## 2. One layer
+
+Suppose $Z\ge E_{10}$ bounds the preliminary parameters and budgets, the preceding word count $D_{\rm in}$, and $|W|D_{\rm in}$. Each initial list has $d\le |W|D_{\rm in}$. Empty lists can return the identity. We show that $E_5(Z)$ bounds the corresponding data for the next layer. In particular the number of planes in this layer does not multiply the number of successive tower operations.
+
+**Quantities used again in the recurrences.** For $0<\zeta\le1$ the sample bound satisfies
+
+$$
+ C(a,b,\zeta)\le2^{20}(a+1)(b+1)\zeta^{-3}.
+$$
+
+Use one update $y\mapsto y^P$, with $P=4096(S+1)$ fixed, for the start of each reference stage, one per scale and one to close the stage. Here $y\ge Z$ bounds the current integers and threshold reciprocals. For $X_0=X_{\rm coef}b$ we have $X_0\le y^2$ and $t_0=C(X_0+1,4LQ(X_0+1),\rho/32)\le y^{20}$. Start each scale loop at $m=1,A=128$. The following estimates hold by the sample bound and the stated recurrences, allowing $t_0\le y^{20}$ even within the scale calculation.
+
+| Parameter | Upper bound |
+| --- | --- |
+| $\ell=C(m,mA,\beta)$, $U=M(1+2\ell^2)$ | $y^{10},\,y^{22}$ |
+| $m'=m+t_0(2P_*^2+G_*M\ell)$ | $y^{34}$ |
+| $L_*=1+t_0NU^S$, $L_{\rm word}=100(m'+1)(S+2)(A+1)$ | $y^{24(S+1)},\,y^{38}$ |
+| $\xi^{-1}=32L_*/v^2$ | $y^{28(S+1)}$ |
+| $T=\lceil(8L_{\rm word}/\xi)^2\rceil$, $A'=T+4A$ | $y^{136(S+1)},\,y^{140(S+1)}$ |
+| $c_i=C(m',m'T,\beta)$ | $y^{210(S+1)}$ |
+| $L_{\rm word}+m'T$ | $y^{176(S+1)}$ |
+
+The same update covers the running maximum in $L_{\max}$, the running sum of $c_i$ and the parameter sums for P9 except for the final word counts. At stage closure $2^{R+1}\le Z$ is already available, so $L_{\max}\le y^2$ and $P_0\le y^8$. The reference update
+
+$$
+ b'=b(1+dM\textstyle\sum_i c_i)\le y^5
+$$
+
+is essential. The number $V=M P_0^m$ of choices of the stage box is kept separately. It is never used to enlarge $b$.
+
+Across one plane there are at most $t=(R+2)r_*+2\le4Z^2$ updates and $P\le Z^2$. Hence every quantity in these recurrences is bounded by
+
+$$
+ Z^{P^t}\le 2^{\,2^{Z^5}}\le E_3(Z)=Y.
+$$
+
+Indeed $t\log_2 P\le8Z^2\log_2 Z$ and the extra $\log_2\log_2 Z$ from the base still leaves the exponent below $Z^5$.
+
+**Word counts and descriptions.** The product over all stages satisfies
+
+$$
+ \mathcal P=\prod_{j<r_*}(M P_{0,j}^{m_j})^d\le2^{Y^6}.
+$$
+
+Here $m_j$ denotes the final generator count of the stage. The sum of the base-two logarithms is at most $dr_*(1+Y)\log_2 Y$. An optional budget for the entire line candidate list $LQ^{X_0}$ and the full integer word cubes before empirical sampling is also below $2^{Y^6}$.
+
+The P9 counting argument applies with chosen finite sample indices included. This uses the ordinary and smoothing word coordinates bounded by $A,T$ respectively, or the corresponding total length bounds $mA,m'T$. Cardinalities alone would not control word exponents. Each selected target uses a tuple $(j,(n_x))$ with $j<L$, $0\le n_x<Q$. Use division for normalizing references and the P3 fractional-part instruction for targets. The choices of signs, bases and Chebyshev root indices can be retained. Each requested comparison uses a bounded number of complex operations after its word is evaluated. Each scale has at most $m'$ comparisons and then $m'$ roots. The sparse lists can be evaluated by repeated multiplication for the bounded exponents. The coefficients of $(\sqrt2-1)^g$ can be prepared once with $4g$ scalar operations.
+
+For example, let the sum used in P9 include the new sample counts, lengths, raw candidate counts if desired, every $b_j$, and $\mathcal P$. It is at most $2^{Y^7}$, since the number of terms before expanding box words is bounded by $Y^{20}$ even with repetition over the $d$ initial probes, stages, scales, targets, recipes and intermediate margins. Each term is at most $2^{Y^6}$. Its hundredth power, the P9 allowance for scalar operations and input integers, is at most $2^{Y^8}$. This counts a description using the chosen sample indices. The search for the indices is a separate matter.
+
+More explicitly, enlarge this P9 sum to at least $65536$ and call it $B_{\rm op}$. The P9 stencil, directions and arithmetic recipes for one selected target use fewer than $B_{\rm op}^{10}$ scalar operations by the bounds in that section. There are at most $B_{\rm op}$ targets per box. Each scale uses at most $B_{\rm op}$ main and smoothing words of each kind with separate tags, and a word takes at most $100(B_{\rm op}+1)^2$ scalar operations by repeated multiplication before the tag. Including the tag loop, pair products, comparisons and roots costs fewer than $B_{\rm op}^7$ per scale. Even repeating over all scales, boxes and stages, each counted by $B_{\rm op}$, leaves the total below $B_{\rm op}^{20}$. This also covers forming at most $B_{\rm op}$ new references per stage and the P9 tabulation of the final box rotations and their products.
+
+Multiply at most $n$ independent word counts and the preceding count to obtain $D_{\rm out}$. Then $|W|D_{\rm out}$, and also the running sum of at most $n$ plane costs and list sizes, are at most $2^{Y^{10}}\le E_2(Y)=E_5(Z)$. Two such layers give $Z_{\rm end}=E_{20}$. Disjoint planes must receive the same preceding-layer input bound, with their word counts multiplied only after their construction. In odd dimension the overlapping triple is the only source of a second layer.
+
+## 3. Final bounds
+
+Let $z=E_{20}$. With the substitutions of (U14), $Y_{\rm main}$ in (16) is at most $z^4$, $I\le z^{400}$ and $H_{\rm quad}\le2^{z^{30}}$. Thus $F=E_{22}$ bounds $I,d^{(0)},H^{(0)}$, the support size $N_{\rm grid}^{nD_{\max}}$, and the common edge denominator from (U14).
+
+For (17) put $d_l=d^{(l)}$, $U_l=3+\log_2 H^{(l)}$. Then
+
+$$
+ d_l=(I+2)^{2^l-1}d_0^{2^l},\qquad
+ U_{l+1}=3+16d_{l+1}U_l\le17d_{l+1}U_l .
+$$
+
+In particular $\log_2 d_I\le2^{2F}$ and $\log_2 U_I\le \log_2 U_0+I(5+\log_2 d_I)\le2^{3F}$. Both the degree and the coefficient height therefore fit below
+
+$$
+ 2^{\,2^{\,2^{3F}}}\le E_4(F)=E_{26}=B .
+$$
+
+For this cutoff the full induced graph on the $n$-fold Cartesian power of the real roots of nonzero integer polynomials of degree and height at most $B$ contains the support of the weighted graph. Its cardinality is at most $[B(2B+1)^{B+1}]^n\le2^{B^4}\le E_{28}$. The isolating-interval denominators and absolute numerators given by (18) fit below $E_{28}$ as well. Adding vertices and unit edges preserves the chromatic conclusion. Only the original graph carries the weighted estimate.
+
+All the displayed estimates can use integer comparisons. Logarithms in the majorisations stand for inequalities between integer powers of two or their rounded binary lengths. The loops involve finite products, elementary growth inequalities and ordinary induction on their integer counters. This gives a fixed-height bound uniformly in $n,\delta$ under the stated sparse recurrences. No hierarchy whose level varies with the dimension is used.

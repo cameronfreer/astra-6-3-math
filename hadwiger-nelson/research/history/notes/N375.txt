@@ -1,0 +1,433 @@
+# Cross-check of Rotations with squarefree norms and finite distance graphs in three dimensions
+
+## Verdict
+
+I found no material defect in the \(2^{X^{32}}\) statement at the hash below. The bound applies at \(X=\max(2^{32},\lceil1024u\rceil_2,\lceil2B_0\rceil_2)\), where \(\lceil\ \rceil_2\) rounds upwards to a power of two. It takes a common quadratic field, one collection of vertices and pair laws, and a common distribution of tests for all distances given a colouring. In particular the optional sharper estimate in the new tree article is compatible with this statement at \(u/2\). The restriction to rational squared distances, the separate gap hypothesis for the chromatic conclusions, the order of the quantifiers and the absence of a running time claim should remain visible.
+
+**Additional result.** Below I give a checked change of parameters to \(2^{X^{24}}\) with the same definition and floor of \(X\), by a prime weight estimate, a stopping argument using just a lower bound on the mean logarithm of a prime, and separate stopping lengths for odd and dyadic blocks. The special bound \(2^{2^{1024}}\) becomes \(2^{2^{768}}\). This is an optional improvement. The working files I was asked to examine retain the original schedule. The proposed replacement and the arithmetic tests appear only here.
+
+## Files examined
+
+I read the manuscript, the relevant applications to the released proofs and the verification script. I consulted the existing author review after my first pass. This cross-check is also internal mathematical work. No external review or machine-checked proof is claimed. I did not change the sources or make a release. SHA-256 on the versions examined follows.
+
+~~~
+lattice.tex 17CEBAB8A5525640266167B9D10EA67D776824B87C081F38BF7B18268813E8EE
+quaternion.tex DFA544E125FBDC69622524F82BA96D26AC07B3EC23C7C6DF46F3A2F8868CAACD
+hopf.tex 899AF5774F915AACBDFB0C96ADB40A247A8F5CBE0E6B2060D52A4D51BB7195BC
+moments.tex A18202A7050B73A58A64AFBE7750386D9F7774E856A3E1B39609D4A2DA28ADF2
+squares.tex CB41146157F15A5A43F5F16E5C8551A93FCC6BBC27930F68A9EA7296F80E3F40
+ams-hopflight-body.tex 9854764901AD512DB01C83636474779B9184F241E72B8FDD0F26D50CF4568F2B
+ams-hopflight-check.py 26F16A04F44A5EDEBD15414D529D2556099529150424B688AF8AABC58F3B23AD
+ams-hopflight-review.md 471CEC1E8E6ACB2D6A066EE1BA623AE79AB028DF5A59A318F38F0998EC29250E
+reflection.tex 1E89FA545656C4B92F5EE79B04593777519696E39FAE9A2FAF7F107CB0BC24F5
+scores.tex 5264BBCB72F2F360E60B6ED75E0F794FAB1905B32EBCDCEF1665A3BE377D3C1A
+~~~
+
+The first five inputs are from releases/v1.17.0 for lattice (IS) and quaternion (QU), v1.18.0 for hopf (HP) and moments (MO), and v1.19.0 for squares (SQ). Reflection (LR) and scores (LC) are from v1.11.0 and v1.7.0 respectively. The three ams-hopflight files are in work/. Their hashes still agreed on the last source comparison. Only the indicated arguments of those earlier articles are needed here. The historical references to James Davies, M. Koshelev, A. Kupavskii, V. Voronov, Akshat Mudgal and Benjamin Przybocki are background. No new mathematical premise from an unpublished manuscript or external paper is used. This is a check of the mathematical argument and its applications, without a new priority or bibliographic search.
+
+## Review of the present proof
+
+### 1. Input and conclusion
+
+The local tests in the introduction have the same signs, symmetries and quantifiers as IS Corollary 5. Nonzero Fourier vectors of a label table have coordinate sum zero. The zero-frequency term is paired with the simplex and the cost is the trace with the scalar multiplier \(a\sum_s\lambda_s\Omega(st)\). Only the periodic conclusion of IS is used at this stage. For the additional relation example, weight each length by its edge frequency in the given finite obstruction. A random rigid motion forces average violated weight at least \(1/m\) on every table. The diagonal cost has operator norm one and a general forbidden matrix has operator norm at most \(k\), so the claimed choices \(u=m\) and \(u=km\) follow by trace duality. Only the symmetric pair constraints specified there are being handled.
+
+### 2. Four-variable estimate, shell and linear forms
+
+* In QU Sections 2–3 the incomplete sum is over a cyclic interval of inverses, since the two neighbours in the Farey partition give the two denominators in the indicated congruence classes. Fixing the sign of the local coordinate leaves a single restriction. Taking absolute values after this sum permits the odd Kloosterman bound, while summing the remaining Gaussians leaves half the exponent. The odd quadratic Gauss fourth power, dyadic estimate and local counts apply with the present odd \(N\). The earlier coarse global cutoff is superseded by a new Euler product. The exponents \(129/128\) and \(97/128\) are correct, with a factor \(p^{1/4}\) allowed per prime power at the exceptional primes. The number of exceptional primes and their minimum size keep their product below two.
+* With \(r=\sqrt N\), \(2DP|\xi|\le r\) is needed in the first range. The sum of exponents is \(1320+14300+650=16270<16280\). In the second range there is no shift. The reserved exponential integrates to at most \(8Dq/r\), and all numerators occur inside the central interval. The \(m=qz\) terms can be completed using the summable tail. With exponent \(15/64\) the powers before normalization are at least \(3351.5625\) and \(2343.75\). The coefficient at zero times \(e^{-\pi}\pi^2\) is at least \(1/32\). Dividing by the actual scaled count costs at most 64, then allowing for the error in that count still gives both asserted margins. The local counting formula in QU gives the product of the limiting ratios. The trivial modulus is harmless. At odd primes the product loss is at most two in the denominator estimate and the dyadic factor at most four. The sum restricted to conductors dividing an arbitrary modulus gives (local count) with the same \(2^{30}\).
+* For the second case of the linear-form estimate, \(P=X^{3000}\) also satisfies \(2P^4<\sqrt R\). Among the residues of a prime grid, a nonzero coordinate permutes all residues. The union over denominators below \(X^{700}\) costs at most \(X^{1400}(2/m+2P^2/\sqrt R)\). Thus the claimed estimate is uniform in the coefficients and in the prime above the threshold.
+* In the current version the lower reciprocal-prime bound at odd \(h=33\) has the smallest ratio \(\lfloor h/2\rfloor/h\), and \(16/(56\cdot33)>1/116\). The distinct-product event after stopping has the indicated probability by removing repeated primes and choosing the pair of stopping index and bin first. Dropping the stopping condition enlarges the event. The change of measure to uniform integer quaternions uses the ratio of each sphere count to \(\ell!/(\sigma^\ell n)\) for a fixed product \(n\). Using \(n^2\in(L^4/4,L^4]\) yields both its lower density and the prime inclusion upper bound, with no assumption of independence under the final law.
+
+### 3. Large coefficients and incidence constants
+
+* The primitive commuting axis leaves a binary quadratic equation for each fibre. The nonzero classes modulo \(R^2\) have at most two roots by unit derivatives, each permitting at most four vectors by the determinant bound. When \(R\) divides the second coordinate there are at most four further possibilities. This bounds the atom by \(768/R\), uniformly when \(c\) has nontrivial content.
+* On \(S^3\) the commutator formula for distance to the prescribed direction reduces to twice a two-dimensional projection by unit left and right actions. Its two coordinates have the uniform disk law. The trigonometric majorant has squared-modulus product at least \(1/4\) on the cap, period-square integral \(16/(D')^2\), and actual sphere cost controlled by the first Fourier estimate. After the cap of radius \(X^{-318}\) the reciprocal-distance expectation is at most 129. The combined second moment at \(t\ge X^{636}\) costs at most \(257X^{-636}\), including the diagonal, independently of the translate. The Fejér approximation on the reflected cube has total error at most \(2^{13}X^{636}(1+\log D)/D+4D^2X^{-3330}\) at \(D=X^{650}\), below the stated \(X^{-10}\) margin.
+* MO Lemmas 3–5 and 7 give the bisection, sign, surface and common-circle bounds at these radii. I checked the substitutions in the induction in MO Proposition 6 and the layer argument of MO Section 5. Here the contraction is \(2^{16(3/5)-1600(3/400)}=2^{-2.4}\). Retaining \(3/5\) on the incidence constant is necessary. The new surface cost is below \(C/2\). The two layer constants are below eight, the fixed point is \(400/161\) and thirteen contractions by factors below \(1/2\) give \(t_{16}>621/250\). MO Corollary 2 is used through its cube argument with the new moment, so the old large threshold on radius is irrelevant. There is no integrality requirement on the radius beyond the squared radius. Removing all small multiplicity classes costs \(9216X^{-7}\), so one of the other classes is large at each exceptional frequency. Taking their union costs the factor twelve.
+* I independently checked the essential finite divisor product using an integer linear sieve and a different organization of the product. For each \(j=1,2,\ldots\) include all primes at most \(\lfloor((j+1)^{20}-1)/j^{20}\rfloor\), multiply the numerator before taking the twentieth power by \(((j+1)/j)^{n_j}\), and the denominator by the product of those primes. This telescopes for each prime independently. The counts \(n_j\) below and the enclosing dyadic powers agree with the published-style pseudocode in the draft. For the ratio of numerator to denominator before taking the twentieth root the floor of the binary logarithm is 130598, so 6530 suffices and 6529 fails. The chosen 6531 is safe.
+
+~~~
+82025 82644 [82025, 468, 65, 23, 12, 8, 6, 4, 4, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] 130598
+exponent between (130580, 130600)
+numerator bits 1646864 denominator bits 1516265
+~~~
+
+### 4. Skew interpolation
+
+The possible rank-three projection from an isotropic four-space cannot be discarded on dimensional grounds alone. With \(T(v)=\alpha v-v\beta\), \(|T(v)-y_v|\le2L/R\), every symmetric pairing is an integer of magnitude at most \(4L^2/R<1\). In the rank-three projection with vertical kernel, shearing leaves the vertical generator integral and the horizontal projected lattice integral. Projecting the four-volume onto the horizontal space plus that vertical line gives the covolume lower bound one. Expanding minors now bounds every basis from sheared pairs by \(2^{14}L^4/R\), since at least one row comes from the small vertical coordinates. A maximal-volume basis has each of the other sheared pairs in its signed coordinate cube. Each coset has at most \(3^4\) such pairs. This contradicts \(|C|\ge L^4X^{-25820}\). The argument is uniform in the unbounded size of \(\alpha,\beta\).
+
+In rank three the index clears the alternating form in a primitive completed integral basis. In rank four a finite abelian group of exponent \(t\) contains an element of order \(t\), by combining the maximal primary orders. The nondegenerate alternating pairing gives a kernel and image of sizes at least \(t\) each. The maximum-stretch two-plane intersects the projected space in dimension at least \(r-2\), giving the simultaneous \(t,\lambda\) bound with the factor \(10^3\). Extracting the two vectors can double the denominator, allowed by the \(X^{10}\) margin. The rational centre is unique across heavy boxes by \(2A^2<R\). Consequently a single union over primes of its denominator suffices even though many boxes were used. The analogous near-lattice return estimate uses its own set of boxes, and the small rational \(\beta_0\) must be zero.
+
+### 5. Orbit laws and collisions
+
+* At each odd prime power a primitive traceless matrix is nonscalar modulo the prime and a cyclic basis modulo the prime lifts to a basis. Thus the full orbit is precisely the primitive vectors on the norm level. For primitive test frequencies the last digit kills nonunit equation multipliers and, above the first level, the imprimitive solutions as well. The cost of deleting the origin at level zero modulo an odd prime is absorbed by \((p-1)\sqrt p+1\le(p^2-1)p^{-1/2}\). At two right multiplication by the small unit yields the cross-product congruence. There are at least \(2^{2\ell-3}\) orbit points and at most \(2^\ell\) collinear ones at the reduced modulus. The factor 32 occurs only once in the product.
+* Conjugation from matrices of one specified determinant need not give the full orbit on a nonzero isotropic axis. Here the fixed determinant argument is only at \(p\ge X^{26}>d^2\), with \(p\nmid R\). The centralizer then represents every unit determinant modulo \(p\) by the two-square-set intersection, and a unit derivative lifts the representation. In contrast the nonzero isotropic cone later is sampled with an independent scalar before the change of measure. These are distinct arguments.
+* In the twist estimate the modular function includes the norm restriction before Fourier expansion. This reduces the coefficient bound to \(2^{15}D^{3/2}\), essential to the exponent \(1980+1300-3330=-50\). The restoration error multiplies the bounded original modular function. When a Fourier frequency has smaller denominator, reducing the local solution distributions to that denominator gives the same limiting mean by the local counting formula and the Chinese remainder theorem.
+* In the second moment the difference is a multiple of the content \(g\) of the axis. Dividing the modulus by \((D,g)\) leaves a primitive-axis difference. Conditional on the other quaternion, the row congruences have a primitive row at each odd prime, with at most one factor of two lost at the dyadic power. They combine to a single primitive congruence at the stated modulus. As all divisors in use are below \(R\), division by \(R\) is valid. The prime and interval alternatives cover both the first threshold and the larger \(B>H\) threshold. The latter uses only primes dividing \(B\), each coprime to \(g\). The divisor loss follows from \(\omega(d')<275h\) and \(32+8\sqrt{275h}<25h\) at and above the floor. Arbitrary fixed translates drop out in the absolute upper bound.
+
+### 6. New factors of the denominator
+
+The congruence for \(n_v/B\bmod B\) depends on the lift of \(v\bmod D\), including the term \(|v_0|^2/B\). The linear term in \(w+Hj\) is \(2qv_0\cdot(w+Hj)\), and the omitted quadratic is divisible by \(B\). Under the base conditions the residues at \(q\) and the primes of \(B\) are independently uniform. The enlargement of the cube average uses a nonnegative square with zero value on failed tests. The slow shift is fixed before this enlargement, and its error is charged only on assigned points. No use is made of uniformity of the residual sample after the original sparse selection.
+
+With uniform independent \(M\), right multiplication by an invertible \(g\) combined with \(M\mapsto M|g|^2\) induces conjugation, hence gives the uniform nonzero cone law on success. If \(B\le H\), full residues in the short box are dominated by sixteen times the uniform law. Otherwise the squared density averaged in the base residues is at most \(32\cdot2^{1256}\), because the collision is tested against a nonzero functional at every prime where the difference is nonzero. For equal residues the diagonal remains in the \(B/H^4\) term. The translation of \(M\) may depend on the base point, since it cancels from that collision. Cauchy–Schwarz gives \(2^{631} X^{-730}\le16X^{-633}\). The two factors from summing the allowed base fractions and all squarefree \(B\) are bounded by \(\exp(32)\). The \(X^{620}\) cost of the sparse family is absorbed.
+
+For \(D\le Z\) and \(d|\eta|\ge X^{636}\), the cube classes modulo \(DB\) fix \(M\bmod B\). Their fraction still has the same upper bound from the rank-one test. The real rotation integral on the whole ball is permitted after freezing this class, with the inner volume cost exactly offset by the class count. The two small-shift alternatives cover the remaining cases, including \(B=q=1\). The sieve conclusion is pointwise in the input character.
+
+### 7. Rotation products and the two embeddings
+
+HP Lemma 7 uses the transpose rotation with the prescribed image line and gives the stated exponential moment at every odd prime, including three. A block increases the selected exponent except with probability at most \(X^{-100}\) for every fixed nonzero starting vector. For pairs one follows one vector attaining the maximum. Acquisition of a centre is tested by the inverse image of a putative next centre. The spacing bound makes this candidate unique before drawing the block. With no existing centre, the inverse candidate has excessive denominator and requires a strict decrease at that prime. The fact that each prime occurs once per pass, including the ones not initially dividing a denominator, is used to count the visits to the forbidden interval. A zero centre persists under orthogonality and simply has exponent minus infinity. Neither the odd argument nor HP Lemma 11 for the walk at two needs the larger cutoff on \(h\) in HP's main theorem.
+
+The annular parameter comparison comes from the volume of two four-dimensional annuli divided by the determinant 64. The relative difference of lattice cubes and the annuli is at most \(100/N\). An orthogonal pair gives scaled projections equal to half the sum and half the difference of independent rotations in the continuous model. Conditioning on one and integrating in the cosine gives \(\mathbb E(1/r)=2/\max(|\xi_+|,|\xi_-|)\), including equal positive radii, with zero radii treated directly. Thus the relative derivative estimate for sinc is integrable even when a projection can vanish. The lattice discrepancy \(992/N\) is independent of the size of the test frequency.
+
+The six equations for recovering a pair have cleared entries bounded by \(2X^{17}\), determinant below \(X^{104}\), and the cofactor bound gives the claimed norm error. The other equations are forced by spacing. The eighteen independent equations bound the odd part for the product comparison. This determinant alone is insufficient at primes between \(Y\) and \(K\). For \(p>Y\), however, extending scalars to include \(\sqrt2\) makes the two quaternion variables independent. The nine quadratic entries of each rotation numerator plus its norm are a basis in odd characteristic, by the signed-square and mixed-term identities. The eighteen products are distinct tensor-basis elements. The grid has distinct entries modulo such \(p\) since \(p>4N+1\). The polynomial zero count proves the required modular span, hence the stronger integrality. The shifted exponent interval in the preliminary passes covers \([-17h,320h]\), and \(E_2\le-34h\) absorbs every factor of two in \(d_V\). The pairing norm and sign convention agree with SQ Lemmas 4–6.
+
+### 8. Signed and absolute estimates
+
+The first comparison conditions on the preliminary rotations and uses the final rational rotation independently. A nonintegral dyadic candidate has denominator dividing \(Z\), and frequent projections recover it exactly at the larger scale. Deep divisibility at two then contradicts this candidate. In the signed estimate the unexpected return bound is integrated over \(T\) for fixed preliminary pair and fixed \(V\). The bad event in the later conditional argument is bounded by this full integrated cost. Conditioning on \(T\) afterwards is valid because the preliminary law is independent of \(T\). A frequent event for either projection gives integrality after \(T\) at both projections for every \(V\). Thus the subsequent comparison uses the entire annular sample law. It would be unjustified on the originally frequent subset alone. The absolute value is outside the average in the signed estimate, as required.
+
+### 9. Graph and arithmetic
+
+The axis argument in SQ Section 7 covers all positive integers. With \(b=2b_0\) it gives \(\gamma_s|c_s|=2\sqrt{a_s}\le X\). The free rank-six basis of the additive lattice permits a real additive lift of every character. Clearing the rational coefficients and dividing in the real lift gives the stated two projection formulas. This does not assume continuous extension of the character in the physical coordinates. The independent sign symmetrizes the exact law and conjugates both multipliers. Since \(X\ge1024u\), the pair of estimates costs \(24X^{-2}<1/(128u)\).
+
+IS Proposition 4 assumes its character inequality, the atom bound, one integer period and a boundary cost for every tested translation. The proof works in arbitrary finite rank. The pointwise multiplier comparison is all that enters the finite-torus Fourier expansion with positive semidefinite coefficient matrices of total trace one. In particular exceptional rotations may differ for every character. The common period and the two embeddings give the six-coordinate boundary comparison. With the omitted, wrapped and normalization errors the trace bound is \(3/(128u)+5\delta_0\). The unordered rounding changes trace norm by at most \(1/(512u)\), still leaving strict slack. The reverse weighted inequality follows by one common random rigid motion for all lengths.
+
+The degree conclusion uses the earlier unnormalized matrices. The mean row sum and entry bounds match IS and LR Section 8.1. I checked the matching estimate against LC Section 7.1, in particular the covariance bound from exchanging alternating paths, the absolute error \(z\eta/8\) for the minimum and the constant-vector and edgewise comparisons at mean row sum \(q\). With \(\eta=1/(2r_0)\) this gives \(z/(16r_0)\) in LR. The prior incidences in the matching union are counted only once. The lower agreement \(31/(32u)>123/(128u)\), \(k\le u\) and the exponential inequality in LR give the claimed maximum degree and proportion. The minimal induced argument gives exact chromatic number \(k+1\) separately.
+
+The number of stopping choices in the current version is \(X^9\). Unused choices can be padded for the common denominator. The two full odd products, final \(Y!\), factorial for \(d_V\), and the dyadic product clear the asserted coordinate denominator. The six-coordinate box and dyadic endpoints fit the asserted logarithmic budgets. The finite choices and integrals use the arithmetic interpretations of IS, QU, HP, MO and SQ. In particular a finite search uses the support of \(\lambda\) for the graph, while the exact step probabilities and table probabilities use the rational sampling choices. The proof establishes the claimed informal \(\mathsf{ACA}_0\) scope. No uniform cost for deciding an external positivity hypothesis is inferred.
+
+### Minor textual clarifications
+
+* Define “denominator” as the least simultaneous positive denominator already before Lemma 2. The definition in Section 4 is correct but appears after the estimates at reduced frequencies.
+* The phrase “This preserves support at the given distance” in Section 9 can be made literal by writing “This assigns positive probability only to pairs previously receiving positive mass, all at distance \(s\).” The general rounding rule alone could remove tiny positive probabilities. In this construction one can even retain every such pair. If \(D_\pi\) is the last common denominator displayed in Section 9, then \(D_\pi<Q^6<|W|\), since \(p+1\le p^2\), \(3<2^2\), and \(2(2R+1)^4(4N+1)^8(2L+1)^4X^9<R^6\) by the given powers. The smallest positive normalized unordered probability is then at least \(2/(D_\pi|W|)\), larger than one rounding unit. The weaker sentence suffices for all conclusions.
+* To avoid confusion with the continuous rounded-displacement law, the sentence in Section 10 on finite enumeration could say “All probabilities of the exact steps, the rounded edge weights, and the coordinates can be obtained by finite enumeration.”
+* The spelling \(Y!\!\prod\) uses a factorial followed by negative TeX spacing. A visibly separate \(\big(Y!\big)\) would make it harder to read it as a double factorial in source.
+
+## Reproduction
+
+CPython 3.12.14, standard library, both modes rerun from the workspace.
+
+~~~powershell
+& 'python' -I -B work/ams-hopflight-check.py
+& 'python' -I -B -O work/ams-hopflight-check.py
+~~~
+
+The outputs agreed.
+
+~~~
+Divisor product: 82025 primes, sum of exponents 82644, 6530 and 6531 pass.
+Budget checks: h = (32, 33, 64, 256) and moment exponent 621/250.
+Shell products: 12 and rounded probability laws: 1872
+Orbit tests: 39 and short lifts: 95408
+Controls rejected: 6529, exponent 5/2, fixed determinant on a nonzero isotropic axis.
+~~~
+
+The prime-product calculation is the substantive finite arithmetic input. The other tests cover finite examples and scalar margins. The conclusions about arbitrary inputs, analytic tails, reduction to characters, valuations and the projection to the finite graph rely on the proof. For the independent product cross-check the essential computation was as follows.
+
+~~~python
+from math import prod
+from itertools import accumulate
+n=1<<20
+pr=[]
+spf=[0]*(n+1)
+for i in range(2,n+1):
+    if spf[i]==0:
+        spf[i]=i
+        pr.append(i)
+    for p in pr:
+        if p>spf[i] or p*i>n:
+            break
+        spf[p*i]=p
+num=den=1
+counts=[]
+for j in range(1,64):
+    cutoff=((j+1)**20-1)//(j**20)
+    if cutoff<2:
+        break
+    v=[p for p in pr if p<=cutoff]
+    numerator=pow(j+1,len(v))
+    denominator=pow(j,len(v))
+    num=num*numerator//denominator
+    if (num*denominator)%numerator:
+        raise ArithmeticError('nonintegral numerator')
+    while len(v)>1:
+        v=[v[i]*v[i+1] for i in range(0,len(v)-1,2)]+v[(len(v)//2)*2:]
+    den*=v[0]
+    counts.append(sum(1 for p in pr if p<=cutoff))
+q=num**20
+m=q.bit_length()-den.bit_length()
+if q<(den<<m):
+    m-=1
+print(len(pr),sum(counts),counts,m)
+print('exponent between',(20*(m//20),20*(m//20+1)))
+print('numerator bits',q.bit_length(),'denominator bits',den.bit_length())
+if not den<<m<=q<den<<(m+1):
+    raise ArithmeticError('dyadic enclosure')
+~~~
+
+## Optional strengthening to \(2^{X^{24}}\)
+
+Here is a self-contained replacement section. It can follow the proof of the present theorem, so that none of the longer estimates must be discarded. The tag names in the text agree with the working body. All constants use the same \(X\) and \(h\) as before. No additional distribution, analytic number theory or external theorem is needed.
+
+~~~tex
+\section{Smaller prime cutoffs and shorter walks}
+
+\begin{theorem}\label{lh:smaller}
+In Theorem~\ref{lh:main} the bound $2^{X^{32}}$ can be
+replaced throughout by $2^{X^{24}}$. In particular for the unit
+distance throughout $1\le u\le2^{22}$ the bound is
+$2^{2^{768}}$.
+\end{theorem}
+
+\begin{proof}
+We change the supply of primes and the number of complete passes
+at the odd primes. All parameters in \eqref{lh:large} other
+than the following two are retained:
+\[
+ Y=X^{22},\qquad
+ \mathcal P=\{p\text{ prime}: X^{20}<p\le Y\}.
+\]
+We will allow up to $m=1568$ prime factors.
+
+\emph{A prime weight estimate.}
+For $X^{20}\le a\le b\le X^{22}$ we have
+\begin{equation}\label{lh:primeweight}
+ \left|\sum_{a<p\le b}\frac{\log p}{p}-\log(b/a)\right|
+ \le 21/10.
+\end{equation}
+Indeed for $n$ integral, $\psi(n)=\log\operatorname{lcm}(1,\ldots,n)$
+satisfies $\psi(n)\le n+\psi(\lceil n/2\rceil)$ for $n\ge2$.
+Each prime power in $(\lceil n/2\rceil,n]$ contributes its prime
+to $\binom n{\lfloor n/2\rfloor}$ by the factorial valuation
+formula. Thus $\psi(n)\le2n+\lceil\log n\rceil$, and
+$\psi(n)\le2n$ for a power of two. For $n=\lfloor t\rfloor$
+the same valuation formula gives
+\[
+ \frac{\log(n!)}n\le
+ \sum_{p^j\le t,\ j\ge1}\frac{\log p}{p^j}
+ \le\frac{\log(n!)}n+\frac{\psi(n)}n .
+\]
+Integral comparison for $\log x$ bounds $\log(n!)/n$ between
+$\log n-(\ln2)^{-1}$ and
+$\log n-(\ln2)^{-1}+((\ln2)^{-1}+\log n)/n$.
+For $t\ge X^{20}\ge2^{640}$ the sum therefore differs from
+$\log t-(\ln2)^{-1}$ by a number in $[-1/100,2+1/100]$.
+The contribution of higher powers above $a$ is less than
+$1/100$. For $p\le\sqrt a$ it is at most
+$2(\log a)/\sqrt a$ by summing first over powers, and for
+$p>\sqrt a$ it is at most
+$\sum_{n>\sqrt a}2(\log n)/n^2\le8(\log a)/\sqrt a$
+by integral comparison. This proves \eqref{lh:primeweight}.
+
+Put $u_p=(\log p)/h$, $\sigma=\sum_{\mathcal P}1/p$,
+$E=21/(10h)$, $D_0=2-E$. By \eqref{lh:primeweight}, on
+any subinterval of $(20,22]$ the sum of $u_p/p$ differs
+from its length by at most $E$, taking the left endpoint
+open and the right closed. Consequently
+\[
+ \frac{10}{109}<\frac{D_0}{22}+\frac{D_0^2}{968}
+ \le\sigma\le\frac{2+E}{20}<\frac{104}{1000}.
+\]
+For the lower bound write
+$1/u_p=1/22+\int_{u_p}^{22} t^{-2}\,dt$ and use the lower
+estimate $(t-20-E)_+$ on $(20,t]$, together with
+$t^{-2}\ge22^{-2}$. For an independent prime draw with
+probabilities $1/(\sigma p)$ we have
+\[
+ \mathbb E u_p\ge 20+\frac{D_0^2}{44\sigma}>20.817 .
+\]
+Here integrate the lower bound
+$(22-t-E)_+/(22\sigma)$ for the probability of $u_p>t$.
+All numerical comparisons follow already at $h=32$.
+The integrals of the step functions above are just finite sums.
+
+\emph{The shell.}
+With $m=1568$ draws the probability that their mean $u_p$
+exceeds $20.8$ is greater than $1/80$, by the upper bound
+$22$ on each draw and the expectation just proved. We have
+$20.8m>32612$. The probability of a repeated prime is at
+most $11\binom m2 X^{-20}<1/400$. Thus with probability
+greater than $1/100$ the product crosses $X^{32612}$ by
+time $m$ with no repetitions. At the first crossing it is
+at most $X^{32634}$. Use the same $28h$ bins as before.
+After choosing a stopping index and bin and then dropping
+the stopping requirement, the event used to define
+$\mathcal V$ has probability at least $1/(4096hm)$.
+The choice can again be made by finite rational comparisons.
+
+In Lemma~\ref{lh:sphere} replace the maximum number of factors
+by $m$ and their lower bound by $X^{20}$. The exceptional
+Euler product is still below two since
+$8m X^{-20\cdot97/128}<1$. Consequently the same count and
+Fourier conclusions apply. The new shell law has
+\[
+ \begin{split}
+ |\mathcal V|&\ge
+  \frac{L^4}{256\cdot4096hm\cdot m!(109/10)^m}
+                     > L^4 X^{-620},\\
+ \Pr[p\mid n_v]&\le2^{48}\cdot4096hm\cdot11m X^{-20}
+                     <X^{-17}\qquad(p\in\mathcal P).
+ \end{split}
+\]
+These follow by the same comparison for each product $n$,
+using
+\[
+ 256\cdot4096\cdot32m\cdot m!\,109^m
+          < 2^{620\cdot32} 10^m
+\]
+at $h=32$ and monotonicity thereafter. In particular the
+packing and skew interpolation bounds are unchanged.
+
+\emph{Consequences for the sieve.}
+In \eqref{lh:nonunit} the cost is now at most
+$(\log A)X^{-17}<X^{-16}$. Thus the error in
+Corollary~\ref{lh:return} can be taken to be $X^{-15}$.
+In Lemma~\ref{lh:twist} we may use any prime $p\ge X^{20}$,
+as $p>d^2$ and the local factor is at most $X^{-10}$.
+This still gives the required $X^{-9}$ bound. In
+Lemma~\ref{lh:ms} each prime of $B$ is still larger
+than $g$, and the new upper bound $X^{22}$ leaves
+the divisor selected in the stronger case at most $X^{3022}$.
+In Lemma~\ref{lh:lifts} use $32\cdot2^m/B$.
+The loss under Cauchy--Schwarz in Proposition~\ref{lh:sieve}
+then gives $2^{787}X^{-730}\le16X^{-633}$.
+The product over $\mathcal P$ is still at most $\exp(16)$
+by the bound on $\sigma$. Thus the same argument, with
+$2(X^{-49}+X^{-16})$ as the initial discard bound and the
+new prime threshold in the last case, gives the conclusion
+$X^{-2}$ of that proposition.
+
+\emph{The walks.}
+Set $P_{\rm o}=1024hX$ and choose the two independent
+numbers of complete odd passes uniformly from
+$0,\ldots,P_{\rm o}-1$. Keep the original $X^3$ choices
+for the number of blocks at two. We still have
+$P_{\rm o}<X^3$, so the union of the odd block failures
+in each walk costs at most $X^{-31}$. The error in
+\eqref{lh:Tbound} can now be taken to be
+\[
+ X^{-2}+2\left(X^{-31}+\frac{1320h+1}{P_{\rm o}}\right)
+              <3/X .
+\]
+The probability for an unexpected lattice return in the
+second assertion of Lemma~\ref{lh:T} is at most $X^{-14}$.
+The modular spanning in Lemma~\ref{lh:pairinter} still
+applies above $Y$ since $4X^4+1<Y$.
+For Lemma~\ref{lh:pairdrift} the total exceptional
+probability becomes at most
+\[
+ X^{-31}+\frac{337h+2}{P_{\rm o}}+2X^{-2}<1/(2X),
+\]
+using $X^{-2}$ per dyadic scale as before.
+With the same orders of conditioning, the errors in
+\eqref{lh:exact} and \eqref{lh:signed} are therefore at most
+\[
+ \begin{split}
+ &3/X+2(1/(2X)+X^{-3})<5/X,\\
+ &1/X+3X^{-3}+40K/R+2(X^{-8}+X^{-14})<2/X,
+ \end{split}
+\]
+respectively. Their sum is less than $7/X<1/(128u)$.
+This proves the character comparison with the same
+atom and boundary estimates as before.
+
+\emph{Sizes.}
+In \eqref{lh:Q} and in the common denominator of the
+exact laws prior to restriction, use exponents
+$2k_p P_{\rm o}$ for the odd pass products. In the latter
+denominator use $P_{\rm o}^2 X^3$ for the three stopping
+choices. The number of primes up to $Y$ is at most
+\[
+ X^{11}+\psi(Y)/(11h)\le Y/(5h),
+\]
+splitting at $\sqrt Y$ and using $Y$ a power of two.
+Thus the odd pass terms contribute at most
+\[
+      2\cdot2056h\,P_{\rm o}\,\frac{Y}{5h}
+        =\frac{4\cdot1028\cdot1024}{5}\,h X^{23}
+\]
+to either logarithm. The other terms together cost at
+most $X^{23}$ in each, by the same factorial and box
+estimates as before and $P_{\rm o}^2 X^3\le X^9$.
+The resulting logarithms are below $X^{24}/128$ since
+$X/h\ge2^{32}/32$. The proof of Theorem~\ref{lh:main}
+now gives the bounds claimed here, including the final
+rounding and all coordinate descriptions.
+\end{proof}
+~~~
+
+In the tree application there is no new height change. If this additional theorem is adopted, the optional remark can use \(E_2(24(q+9))\le E_2(2^{789}A^4)\) by \(q\ge100\), replacing 32 and 790. The published quaternion estimate alone suffices for the graph bounds in that article.
+
+### Exact checks for the optional schedule
+
+I ran the following standard-library fragment under the same isolated Python installation with an inline command and no created script. It uses rational arithmetic. The comparisons extend from the lower endpoint by the monotonicity of \(X/h\), the decrease of \(E\), and the stated bounds in the proof. For compactness the script rechecks just the new parameters. The unchanged moment, rotation and finite-law diagnostics are in the original script.
+
+~~~python
+from math import factorial, comb
+from fractions import Fraction as F
+
+def check(ok, label):
+    if not ok:
+        raise ArithmeticError(label)
+for h in (32, 33, 64, 256):
+    X = 1 << h
+    m = 1568
+    E = F(21,10*h)
+    D = 2-E
+    check((2+E)/20 < F(104,1000), 'upper prime weight')
+    check(D/22 + D**2/968 > F(10,109), 'lower prime weight')
+    check(D**2/(44*F(104,1000)) > F(817,1000), 'mean')
+    check(F(17,1200) > F(1,80) and 11*comb(m,2)*400 < X**20,
+          'stopping and duplicates')
+    check(F(104,5)*m > 32612 and 32612+22 <=32640, 'shell range')
+    check(100*28 < 4096, 'pigeonhole')
+    check(256*4096*h*m*factorial(m)*109**m < (10**m << (620*h)),
+          'density')
+    check(2**48*4096*h*m*11*m < X**3 and 12920*h < X, 'prime risk')
+    check((8*m)**128 < X**(20*97), 'Euler bound')
+    check(2**(m+5) <= 2**(2*787) and 2**787 < 16*X**97,
+          'restored lift')
+    P = 1024*h*X
+    Y = X**22
+    check(P < X**3 and P*Y < X**69, 'passes')
+    check(F(1,X**2)+2*(F(1320*h+1,P)+F(1,X**31)) < F(3,X),
+          'last rotations')
+    check(F(337*h+2,P)+F(1,X**31)+F(2,X**2) < F(1,2*X),
+          'preliminary rotations')
+    check(F(3,X)+2*(F(1,2*X)+F(1,X**3)) < F(5,X), 'exact')
+    check(F(1,X)+F(3,X**3)+F(640,X**(32768-320))+
+          2*(F(1,X**8)+F(1,X**14)) < F(2,X), 'signed')
+    check(5+2<8 and 4*X**4+1 < Y, 'output, modular span')
+    check(F(2*Y,11*h) + X**11 <= F(Y,5*h), 'prime count')
+    large = F(4*1028*1024*h*X**23,5)
+    check(256*large < X**24*2 and 128*large+(128*X**23)<X**24,
+          'large factors')
+    qrest = 32769*h+1000*h*X**3+17*h*X**17+22*h*Y
+    drest = 1+4*(32768*h+2)+8*(4*h+3)+4*(16320*h+2)+9*h+2000*h*X**3
+    check(max(qrest,drest)<X**23, 'remaining factors')
+    logQ = qrest + large/2
+    logD = drest + large
+    check(128*max(logQ,logD)<X**24, 'denominators')
+    logA = logQ + 4+(9+2*h)+(8+52+4*h)
+    logW = 6*(logA+2)
+    check(64*(logA+2) < X**24 and 8*logW < X**24 and
+          2*logA+3 < X**24 and logW+logD < X**24 and
+          9+h+2*logW < X**24, 'graph bounds')
+    print('PASS h',h)
+~~~
+
+~~~
+PASS h 32
+PASS h 33
+PASS h 64
+PASS h 256
+~~~
+
+## Additional active UTC time on 13 December 2026
+
+Elapsed active time for this cross-check and optional numerical improvement, excluding preparation of the earlier tree article and the separate author's own work. The intervals are assigned once by primary activity through the final reference check. Assembly covers documentation, proposed mathematical text and code. Review includes script and source comparisons. The proposed TeX was checked statically against the current labels. It has not been compiled.
+
+- Review 122 s. 22:17:15–22:18:48, 22:19:19–22:19:31, 22:22:09–22:22:11, 22:22:24–22:22:30, 22:24:38–22:24:47.
+- Research 164 s. 22:18:48–22:19:19, 22:19:31–22:21:31, 22:22:11–22:22:24.
+- Assembly 166 s. 22:21:31–22:22:09, 22:22:30–22:24:38.
+
+Total active time 452 s.
+

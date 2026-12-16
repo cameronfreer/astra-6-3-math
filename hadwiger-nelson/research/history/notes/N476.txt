@@ -1,0 +1,128 @@
+## 1. Two marked tetrahedra in three dimensions
+
+Take $k=6$. Use the four triples of signs with product $+1$, divided by $\sqrt8$, as vertices $v_1,\ldots,v_4$. Two different triples differ in two places, so their distance is one. Add the mark $v_0=d(1,1,1)/\sqrt8$ and take two tests with
+
+$$
+ (d,b)=(0,1/10),\qquad (7/4,17/100).
+$$
+
+Let $I_{ij}$ denote colour equality. If $l$ vertices have the colour of the mark then
+
+$$
+ 1-\sum_{i=1}^4 I_{0i}+\sum_{1\le i<j\le4} I_{ij}
+ \ge 1-l+\binom l2=\frac{(l-1)(l-2)}2\ge0 .
+$$
+
+Multiply by $6b/5$ and use $I_{ij}=(1+5L_{ij})/6$. This gives (1) with $A=8b/5$, unordered mark coefficients $-b$ and unordered vertex coefficients $b$. Choose $z=91/1000$, $a=131/50$. The objective is exactly $-1/1000$. Use $g=1/1000$, hence $u=3144$ and $X=68728$.
+
+In dimension three $\Omega_3(t)=\operatorname{sinc}(2\pi t)$, where $\operatorname{sinc} x=\sin(x)/x$ with value one at zero. This follows by integrating the constant density in (5). The marked squared distances in units of $1/128$ are $48$ four times for the first test, then $27$ once and $251$ three times for the second. Subtracting the six vertex coefficients per test from the unit coefficient leaves one. Thus for $x=2\pi t$ the desired function equals
+
+$$
+ \frac{91+\sum_{q} w_q \operatorname{sinc}(x\sqrt{q/128})}{1000},
+ \qquad (q,w_q)=(128,1000),(48,400),(27,170),(251,510).
+ \tag{T3}
+$$
+
+For $x\ge32$ the numerator is at least $91-2500/x>1$, using the lower bounds $1,0.60,0.45,1.40$ for the four radii. On $[0,32]$ use $x=j/16$ for $0\le j\le512$. At each node replace the sinc by
+
+$$
+ \sum_{i=0}^{79}\frac{(-qj^2/(128\cdot16^2))^i}{(2i+1)!}.
+$$
+
+The omitted terms alternate beginning with a positive term, with ratio in absolute value below one since $251\cdot512^2<160\cdot161\cdot128\cdot16^2$. Thus this is a lower bound. Multiplying the numerator in (T3) after replacement by $V=159!(128\cdot16^2)^{79}$ gives integers. The least such integer is attained at $j=73$ and is at least $8V/5$. This is the calculation in `two_tetrahedra` of the [integer checker](../scripts/check_hn_three.py). In particular the nodal lower bound for (T3) is $8/5000$.
+
+The second derivative in $x$ of (T3) has modulus at most $\sum w_q q/(3\cdot128\cdot1000)<1$ by integrating the second moment of the uniform law on $[-1,1]$. The interpolation loss is at most $1/(8\cdot16^2)$ by subtracting the affine interpolant and bounding the difference by the quadratic with second derivative $-1$ and endpoint values zero, in both signs. The resulting lower bound exceeds $1/1000$. This proves (3), with slack.
+
+The [input](hn-radial/sphere3.json) spells out the raw equal-label coefficients. The second command checks the [saved description](hn-radial/sphere3-radicals.json) of (RG4), including its grid and radical bounds. Run from the repository root.
+
+~~~
+python scripts/check_hn_three.py
+python scripts/hn_radicals.py research/hn-radial/sphere3.json --replay research/hn-radial/sphere3-radicals.json
+~~~
+
+The conclusion is a graph requiring at least seven colours. It is specified by (RG1)–(RG4) at $X=68728$. Its third coordinate has $p=2199023255552$ and $N=766396987955216384$. Neither replay enumerates its vertices.
+
+## 2. Five labels in the plane
+
+This application separates one geometric input from the general transfer. Put $T_1=2$, $T_{j+1}=2^{T_j}$, and take
+
+$$
+ L=T_6/2^{32},\qquad s=2^{13-L},\qquad
+ q=\lceil (L-13)/2\rceil,\qquad r=2^{-q}.
+$$
+
+On the square $D=[-4096,4096]^2$ of area $M=2^{26}$, colour each of the $4^L$ half-open dyadic cells of side $s$ with one of five colours. Boundary choices on null sets are immaterial. For the resulting indicator vector $f$ extended by zero off $D$, the hypothesis needed here is
+
+$$
+ \mathcal E(f)=\int_D\mathbb E_{\omega\in S^1}
+               \langle f(x),f(x+\omega)\rangle\,dx
+ >1720M\sqrt s\qquad\text{for every such assignment}.
+ \tag{B8}
+$$
+
+The average on the circle has mass one. The [companion paper](../releases/v1.0.0/plane.pdf), (SM15)–(SM16), supplies this input by proving $\mathcal E(f)>\epsilon$ with $\epsilon\ge 2^{11}M\sqrt s$. The [geometry record](../verification/plane.md) traces its prerequisites. The implication below uses (B8) as an explicit premise. Neither Theorem 1 nor Theorem 2 needs this premise.
+
+Take the centres of the $4^L$ cells of side $s$ in $D$. Select every unordered pair $e$ of centres whose distance is in $[1-2s,1+2s]$. Put
+
+$$
+ w_e=\frac{s^3}{2048Mr}=2^{2+q-3L}\quad\text{on selected pairs},
+ \qquad W=\sum_e w_e .
+\tag{B9}
+$$
+
+Unselected pairs have weight zero. This is an arithmetic formula even for $W$. With $N=2^L$, the number of selected pairs is half the sum of $(N-|i|)(N-|j|)$ over $|i|,|j|<N$ satisfying $(1-2s)^2\le s^2(i^2+j^2)\le(1+2s)^2$.
+
+For each $x$ in a cell $Q$, the directions with $x+\omega$ in another cell $R$ have normalised angular measure at most $s/4$. Indeed their pairwise chords have length at most $\sqrt2 s$. Set $\beta=2\arcsin(s/\sqrt2)\le\pi s/2$ by convexity of arcsine on $[0,1/\sqrt2]$. Unwrap the directions about any one of them in $[-\beta,\beta]$. Since $2\beta\le\pi$, every pairwise difference in this interval is its shorter angular separation, hence at most $\beta$. The whole set fits in an arc of length $\beta$. Also, the two centres differ from unit separation by at most $\sqrt2 s$. Thus each ordered pair contributes at most $s^3/4$ to $\mathcal E(f)$, and a nonzero contribution requires a selected pair. By (B8), after combining the two orders,
+
+$$
+ \sum_e w_e1_{\rm same}\ge \frac{\mathcal E(f)}{1024Mr}
+           >1720/1024=215/128 .
+\tag{B10}
+$$
+
+For each first cell the entire second cells lie in an annulus of radii $1\pm3s$, of area $12\pi s<48s$. Thus there are at most $48/s$ per first cell. It follows that
+
+$$
+ W\le\frac{12}{1024r},\qquad
+ \sum_e w_e\sup_t|\Omega_2(|u_e-v_e|t)-\Omega_2(t)|
+ \le 2\sqrt{2s}\,W\le3/64
+$$
+
+by (B2), with $u_e,v_e$ the two centres. Here $s\le1/16$ and $\sqrt s/r\le\sqrt2$.
+
+Use one local test with
+
+$$
+ A=W/5-1,\qquad S(u,v)=S(v,u)=2w_{\{u,v\}}/5,\qquad
+ S(u,u)=0,\quad a=4W/5,\quad z=1/4 .
+\tag{B11}
+$$
+
+Using $I_{ij}=(1+4L_{ij})/5$, the local score is weighted agreement minus one. Its margin exceeds $87/128$. The objective gap is $3/4$ and the Fourier side is at least $1/4-(4/5)(3/64)=17/80$.
+
+The normalised gap is $3/(4W)\ge64r$, since (B10) rules out $W=0$. Take $u=2^{q-6}$ in (RG1). As $\log_2 X\le L$, we get $\log_2 Z\le4+2^{23} L<T_6$, so $Z<T_7$. Under (B8) the graph (RG4) therefore needs at least six colours and has fewer than $T_9$ vertices. Its coordinates use only square roots of integers and field operations. Coordinate degrees are below $T_8$ and heights and endpoint magnitudes below $T_9$. Deleting vertices while the obstruction survives gives a graph with chromatic number exactly six. Indeed deleting any one remaining vertex permits five colours, and that vertex can be given a sixth.
+
+Only the auxiliary diagram uses near-unit distances. The output uses equality at distance one throughout. The inequality (B10) is tested on assignments of all five labels, with the single constant term in (B11). No estimate for the density of a single colour class is required.
+
+## 3. Two expanded subgraphs
+
+Here are two small instances where the output includes explicit vertices. Both constructions take two copies of a graph with two tips. The base of each copy is an $n$-clique and both tips are unit neighbours of every base point. Hence in $n+1$ colours the two tips must agree. The copies share the origin as one tip and their other tips are a unit apart. This proves noncolourability with $n+1$ colours.
+
+**Seven points in the plane.** For $\sigma=\pm1$ take $A_\sigma=(\sigma/2,\sqrt{11}/2)$ as the outer tip. In the copy from the origin to this point, the two base points are
+
+$$
+ A_\sigma/2\ \pm\ (-\sqrt{33}/12,\ \sigma\sqrt3/12).
+$$
+
+The displayed offset has length $1/2$ and is perpendicular to $A_\sigma$ of squared norm three. This verifies the required distances. Use the single triple $(3,11,0)$ and $d=12$ in (RG2)–(RG3).
+
+**Nine points in space.** Before a final translation use tips $0,A_\sigma$ with $A_\sigma=(\sigma/2,\sqrt{87}/6,0)$. Put
+
+$$
+ C_\sigma=A_\sigma/2,\qquad
+ B_\sigma=(-\sqrt{174}/24,\ \sigma\sqrt2/8,\ 0).
+$$
+
+Use the three base points $C_\sigma+B_\sigma$ and $C_\sigma-B_\sigma/2\pm e_3/2$. We have $A_\sigma\cdot B_\sigma=0$, $|A_\sigma|^2=8/3$ and $|B_\sigma|^2=1/3$. Thus all three pairwise distances in the base are one and both tips are unit neighbours of the base. Translate the whole set by $e_3/2$. Now the last coordinates are $0,1/2,1$, all present in (Y2). Use the triple $(2,87,0)$ and $d=48$ for the first two coordinates.
+
+The [plane input](hn-radial/plane2.json) and [space input](hn-radial/spatial4.json) with the compiler option `--example` give the [seven-point record](hn-radial/plane2-radicals.json) and [nine-point record](hn-radial/spatial4-radicals.json). The induced graphs have 11 and 19 edges respectively. Their exact edge lists show that the outer tip edge is the only edge between the otherwise separate copies. Give both bases the same $n$ colours, give all tips colour $n+1$, then change one outer tip to colour $n+2$. Thus the chromatic numbers are four and five.

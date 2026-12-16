@@ -1,0 +1,122 @@
+"""Exact checks for the exclusion at a unit neighbour, two and three groups.
+
+No arguments, standard library Python 3.11+. The analytic argument and the
+estimates for initial cells with too many significant labels are separate.
+"""
+from fractions import Fraction as F
+from math import prod
+
+
+counts = {}
+rejected = []
+
+
+def check(group, *claims):
+    for index, claim in enumerate(claims, 1):
+        if not claim:
+            raise ArithmeticError(group, index)
+    counts[group] = counts.get(group, 0) + len(claims)
+
+
+def negative(name, false_claim):
+    if false_claim:
+        raise ArithmeticError("accepted negative control", name)
+    rejected.append(name)
+
+
+def q(k):
+    return F(1, 1 << k)
+
+
+# Begin replacement for ams-packing-peer.py lines 297--323.
+# For integration use the existing check, negative, q, F and r, and
+# retain only the desired call after the definition. Import math.prod.
+def chain_mesh(sizes, starts, k0, v0, r, gap, expected_last, expected_energy):
+    """Return the number of radii, nu h_*, nu epsilon, log u, terminal depth."""
+    groups = len(sizes)
+    nr = sum(sizes) * k0
+    check("initial parameters", groups in (2, 3), groups == len(starts),
+          min(sizes) >= 1, nr >= 2**18, starts[0] == v0 + 2220,
+          starts[0] > max(60, r+48), 1010+2*(v0-13)-gap < -20)
+    # Distinctness and the local start/endpoint condition are different.
+    seen = set()
+    terminal_min = 0
+    for j in range(k0):
+        previous = v0 - 1
+        for width, first in zip(sizes, starts, strict=True):
+            high = first + width*j
+            low = high + width - 1
+            start = high - 2220
+            end = 1725 + 2*low
+            check("chain groups", start >= v0, previous < start,
+                  high + 13 - start == 2233, low >= high, end > start,
+                  end - 13 - 2*low == 1200 + 4*128,
+                  end - 13 - low >= 16)
+            seen.update(range(high, low+1))
+            terminal_min = max(terminal_min, end)
+            previous = end
+    hstar = max(seen)
+    energy = gap + hstar
+    logu = energy + 26
+    terminal = max(terminal_min, 13 + 2*logu)
+    check("radii", len(seen) == nr, hstar == expected_last,
+          energy == expected_energy, hstar <= 1377719,
+          terminal >= terminal_min, terminal >= 13 + 2*logu,
+          len([u for u in seen if u > hstar-48]) <= 48,
+          2*(16+26+28000) < v0-13, 160**2 < 2**15, energy > 28000+24)
+    # Average products across chains. The significance threshold is on f.
+    beta = F(".6525")
+    alpha = F(".349")
+    factor = (sum(sizes)*(beta+q(12))/groups)**groups / prod(sizes)
+    cost = (5*q(12) + 20*groups*k0*q(2233) + 25*q(128)
+            + groups*factor + q(gap-1010-2*(v0-13)))
+    check("reciprocal estimate", q(13)+q(16) <= q(12),
+          cost < F(31, 32), alpha+beta-1-q(10)-17*q(16) > q(13),
+          2**13*(q(1000)+16*q(600+2*128)) < q(580+2*128) < q(13+128))
+    negative("one extra significant label", (groups+1)*factor < 1)
+    return nr, hstar, energy, logu, terminal
+
+
+# For the two-label version.
+# area, v0, k0 = 32000, 58000, 87382
+# nr, hstar, energy, logu, terminal = chain_mesh(
+#     (1, 2), (60220, 147602), k0, v0, r, 190000, 322365, 512365)
+# For the three-label version.
+# area, v0, k0 = 32000, 58000, 52429
+# nr, hstar, energy, logu, terminal = chain_mesh(
+#     (1, 2, 2), (60220, 124386, 357576), k0, v0, r,
+#     8*area, 462433, 718433)
+# End replacement. Update sample cutoffs and energy uses separately.
+# In the two-label version, nu(epsilon/h_*) is 190000, not 8*area.
+
+def main():
+    r = 30575
+    area, v0 = 32000, 58000
+    cases = [
+        ((1, 2), (60220, 147602), 87382, 190000, 322365, 512365),
+        ((1, 2, 2), (60220, 124386, 357576), 52429, 8*area, 462433, 718433),
+    ]
+    for sizes, starts, k0, gap, last, expected in cases:
+        record = chain_mesh(sizes, starts, k0, v0, r, gap, last, expected)
+        nr, _, _, logu, _ = record
+        b = 66 + 4*logu
+        log_z_upper = 41 + 4*b + 2*(b-1).bit_length()
+        check("transfer arithmetic", log_z_upper < 2**(21+len(sizes)),
+              F(48,nr)+F(".00062")+20*q(17) < F(".001"))
+        print("Groups", len(sizes), "radii and exponents", record,
+              "strict upper bound for log2 Z", log_z_upper)
+
+    # Actual collisions at the transition to the second list and failure
+    # at the last chain in the third list if its origin is moved down one.
+    negative("collision at boundary", 147601 > 60220 + 87382 - 1)
+    j = 52429 - 1
+    negative("third start one too early",
+             357575+2*j-2220 > 1725+2*(124386+2*j+1))
+    negative("two labels where three are possible",
+             3*(3*(F(".6525")+q(12))/2)**2/2 < F(31,32))
+    print("Checks", sum(counts.values()), "groups", len(counts),
+          "negative controls", len(rejected))
+
+
+if __name__ == "__main__":
+    main()

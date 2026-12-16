@@ -1,0 +1,94 @@
+# Directional width and the endpoint mesh
+
+This is a separate observation on the proof in Entropy §2 and the five-colour article ams-packingnext-tight.tex, SHA-256 fcd315a887949728ee34eeb8b37b6f54778d2f51511bd9b135db7435a9ed03eb. It is not used for the stated integral bound.
+
+## A linear bound under an angular-width hypothesis
+
+Keep the inverse-proportion, boundary and energy discards at a point $z$ of retained terminal label $i$. Suppose every endpoint mesh $d_l$ is at most $2^{-16}$ times the smallest radius in its interval, and the local energy test holds for each listed radius. In the notation of the paper set $\eta=2^{-13}\delta=2^{-141}$. Let
+\[
+ E=\{t:z+e(t)\in Q^{+2},\quad a_i(z+e(t))>\alpha_*\}.
+\]
+If $0<\vartheta\le1$ and $d_l\le 2^{-50}\eta^3\vartheta h$ at each radius $h$ belonging to interval endpoint $l$, then $\omega(E)<\vartheta$. This is linear in $h$ for fixed width.
+
+For each $t\in E$ and radius $h$ draw $X$ from the tent about $x_t=z+e(t)$, and choose $Y=X+e(s)$ with $s$ uniform within $2^{-11}h$ of $t+\pi$. Write $L_h(t)$ for the conditional expectation of $p_i^l(X)p_i^l(Y)$ given $h$, using that radius's endpoint. The lower comparison of Entropy §2 uses only the discards and $d_l/h\le2^{-16}$. Hence $\mathbb E_h L_h(t)>\eta$ at every $t\in E$. If $\omega(E)\ge\vartheta$, for some $h$ the set of $t$ in $E$ with $L_h(t)>\eta/2$ has probability at least $\eta\vartheta/2$, by integrating the bound $L_h\le1$.
+
+Select a maximal family of such angles at pairwise circular distance at least $16h$. Their number $m$ satisfies $m\ge \pi\eta\vartheta/(32h)$ by covering. The centres $x_t$ have separation at least $32h/\pi$. The unions of endpoint cells meeting the individual source supports are disjoint, each of area at most $16h^2$. Denote their union by $U$. Use one common union $V$ of target cells about $z$, of area at most $16h^2$ and inside the square in the local energy test. It suffices to take cells meeting $z+[-(1+2^{-11})h,(1+2^{-11})h]^2$.
+
+
+The density of each source and direction against area times angular probability is at most $2^{13}h^{-3}$. Since the source cells are disjoint,
+\[
+  2^{-14}m\eta h^3
+    <\langle1_Up_i^l,S(1_Vp_i^l)\rangle
+    \le2^{-1000}h^3+16h^2\sqrt{m d_l}.
+\]
+For the last inequality first use the true indicators and apply symmetry and the energy test at the terminal-cell centre, then project both arguments. The masks are unions of cells, so the projection commutes with each mask. Apply the operator norm bound $\|S-P_dSP_d\|\le\sqrt d$ of Entropy §2, with the two areas just obtained. As $2^{-1000}<2^{-15}\eta$, this gives
+\[
+  d_l>2^{-38}m\eta^2h^2\ge(\pi/32)2^{-38}\eta^3\vartheta h,
+\]
+a contradiction.
+
+## Why this does not give pointwise exclusion
+
+A one-interval comparison with arbitrarily many, but fixed, dyadic radii cannot simply demand $d_l\le c h$ for each $h$. In fact fix $c>0$, $1\le\lambda<2$, and a finite list of dyadic radii $h$ in fixed ratios to the starting dyadic side $L$, with $h_{\max}\le2^{-2233}L$. Choose $L$ so small that there is a dyadic $d=d_l$ satisfying
+\[
+             256L^2<d\le\min(2^{-16}h_{\min},c h_{\min}^{\lambda}).
+\]
+Put $B=[0,L)^2$, $B'=[-L,2L)^2$ and $A'=B'-(1,0)$. In $B'$ assign colours 0 and 1 respectively according as $\{x_1/d\}$ lies in $[0,1/2)$ or $[1/2,1)$. In $A'$ assign 0 on $[.55,.95)$ and 1 on $[.05,.45)$ in the same residue coordinate. Assign 2 everywhere else. This is a rectangular colouring. There are no monochromatic unit pairs incident with $B'$. Each square has diameter below one, and for $x\in A'$, $y\in B'$ at unit distance,
+\[
+        0\le1-(y_1-x_1)
+        =\frac{(y_2-x_2)^2}{1+\sqrt{1-(y_2-x_2)^2}}\le9L^2 .
+\]
+Since $1/d$ is integral, the circular distance of their residues is below $9/256<.05$.
+
+A point $z$ in the central half of $B$ passes the boundary and local energy tests. Throughout $B$ both labels 0 and 1 have depth-$l$ proportions $1/2$ and hence pass the drop and inverse tests with full good fraction for this interval. Either label chosen by the final rule at $z$, allowing any finer terminal grid, has depth-$l$ proportion $.4$ in each cell inside $A'$. Its tent means at $z-(1,0)$ are at least $.4-16d/h>.349$, by the cell oscillation estimate of Entropy §2. Thus a single exceptional direction is possible. This example concerns the local one-interval tests alone. It imposes neither global energy smallness nor the coupled inverse tests of the full argument. In particular it gives no lower bound for a five-colour obstruction.
+
+## A sharper quotient estimate
+
+In the notation of Entropy §4 replace $\kappa_0$ by $2^{-15}$. For $w=x+Ru$ write
+\[
+      M_t(u)=\frac1{2\pi}\int_{\mathbb R}T_1(u+q e'(t))\,dq.
+\]
+When $u\in[-1,1]^2$ the support of this integral lies in $|q|\le 2\sqrt2<3$. Substituting $s=t+Rq$ in the corresponding subarc of $A(w)$ and using the $\sqrt2$-Lipschitz bound for the tent yields
+\[
+       A(w)/R\ \ge\ M_t(u)-\frac6{2\pi}(9R/\sqrt2+2\rho/R)
+                      \ \ge\ M_t(u)-2^{-45}.
+\]
+The denominator comparison in Entropy §4 still costs at most $\kappa_0R/8$. Put $C=9\kappa_0/8$. The pointwise loss after changing variables is bounded by
+\[
+      \frac{C T_1(u)}{A(w)/R+C}
+            \le\frac{C T_1(u)}{M_t(u)+(C-2^{-45})}.
+\]
+On any line parallel to $e'(t)$ the line integral of the last expression is at most $2\pi C$, since the denominator is constant there and the line integral of $T_1$ is exactly $2\pi M_t$. The projected width is at most $2\sqrt2$. Including the lattice error gives total loss
+\[
+       2^{-37}+4\pi\sqrt2 C<0.00075.
+\]
+The added positive floor keeps the argument valid with elementary bounded integrals, including the two extreme supporting lines. The residual bound in the tight article becomes $(16/9)2^{30-l}<2^{31-l}$. One can replace $t_0=246$ by $232$ throughout the entropy estimate, obtaining $l_0=260$ and expected depth below $297$. This does not require shrinking any other error allowance. The terminal estimate $H\le 2^{22}Sp_i/R$ remains valid. The original $K_0=64000$ can be reduced locally to $61000$ since $297\cdot485/(16\cdot61000)+6\cdot2^{-69}<0.1476$, below the lower bound $0.1487$. The revised denominator and depth apply independently of the preceding angular-width observation.
+
+
+## Arithmetic and scope
+
+Author-side replay under CPython 3.12.16. I ran the tight script (SHA-256 e0337496d68c6a8471c38d690ab8e4c45c30ed17505794c9e22ec9509eaeef8c) with the following substitutions in memory only. Replace the block starting at the assignment of t0 and ending immediately before the assignment of c to the list [6] by
+
+    t0 = 232
+    reg = q(15)
+    check("quotient", q(46)<reg/8, 9*q(60)+2*q(48)<q(45),
+          q(37)+4*hi*F("1.415")*F(9,8)*reg < F(".00075"),
+          F(4,9)*4*reg**(-2)<2**31)
+
+Use the following literal replacements in the rest of the script.
+
+    k0 = 64000       -> k0 = 61000
+    3901367          -> 3742367
+    4157367          -> 3998367
+    4157393          -> 3998393
+    311*budget       -> 297*budget
+    45-t0            -> 31-t0
+    levels[0]==274   -> levels[0]==260
+    310.5            -> 296.5
+    .1474            -> .1476
+    16629638         -> 15993638
+    66518641         -> 63974641
+
+Result, exit 0, 1684 integer/rational checks, 40 groups, 19 negative controls. Entropy budget 485, mean depth strictly between 296.58 and 296.59, exponents 3742367, 3998367 and 3998393 for reciprocal smallest radius, reciprocal energy, and transfer parameter, respectively, with order below $E_3(63974641)<E_4(26)$. The checks test scalar substitutions only. They do not mechanize the analytic statements. The proposed gain does not use the conditional endpoint estimate, the proposed tangent implementation, or any other geometry revisions.
+
+UTC 13 December 2026, supplementary work. Review 05:35:37–05:35:52, 05:38:28–05:38:37, 05:38:58–05:39:14, 05:39:24–05:39:30 (46 s). Mathematics 05:35:52–05:36:29 and 05:37:17–05:38:28 (108 s). Assembly 05:38:37–05:38:58, 05:39:14–05:39:24 and 05:39:30–05:39:38 (39 s). Total 193 s excluding the separate 48 s tangent review.

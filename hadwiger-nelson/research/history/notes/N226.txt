@@ -1,0 +1,168 @@
+# Finite character averages and multiquadratic unit-distance graphs
+
+## Author-side review
+
+**Verdict.** I found no unresolved mathematical obstruction to the single-layer construction in §§5–7, the extension to rational squared distances in §8, or the stated degree, approximation and arithmetic bounds. The proof uses a common rotation list, with a common mixture only for the prescribed horizontal tests for one fixed character and one fixed $m$. This scope is sufficient. No integer-lattice character is required to have a continuous realization in the physical plane. The all-points compactness conclusion in §8 uses classical set theory separately from the finite transfer.
+
+I recommend three local clarifications.
+
+* At extended line 666 start with “Fix a positive integer $A$.” The recipe needs $2Av$ and the quadrature degree integral. If the bound was initially a real number, using its floor works because the $a_\ell,b_\ell$ are integers.
+* At lines 691 and 695 specify the extra rounding unit and the restriction to retained steps. A direct replacement is “Putting $x=2^{24}dAv^2$, we have $p_0<2x$ and $p\ge4Ax>2A p_0\ge A(p_0+1)$, and $T_0\le T$.” Then write “For every retained step, $\lambda_\ell h\in\mathcal Z$.” This avoids applying the latter assertion at $h=0$.
+* In Theorem 1 write “Every one of the $d$ coordinates has an integer defining polynomial …” after the sentence on dyadic coordinates. The proof covers all coordinates. In the extended abstract, “for any finite palette” makes the compactness scope explicit.
+
+The earlier draft ends at §7. The extended text makes no material change to §§2–7. Section references below are common to both unless §8 is specified. I compared both source texts and the relevant local companions. This is an internal mathematical and computational review. It does not certify historical priority, inspect a typeset release or establish a formal derivation.
+
+|Local source|SHA-256|
+|---|---|
+|work/ams-joint.py|8dfbfffe84002cffaf89d7edfba7bb1ec53fd8811decf5ce69eb079f10e72d3d|
+|work/ams-extended.tex|5dda1e61b1c315a53d18f063d1720a924b542a7cc843ff518ee6c0234ac9fe71|
+|work/ams-joint.tex|2a2b4b16a495d7551120de5d36e6dd3f674260517c5cc8500c57aaa917e89493|
+|work/ams-phases.py|75988c6f3ff85c538df4a6d90aae986123d1181a162f2bc36eb7cb32d837eb56|
+|releases/v1.1.0/radicals.tex|d0d4ec195577f942403edd09a8a9c6152f4707c666031f7f35367385d9ef345a|
+|releases/v1.7.0/rank.tex|f02e97fa2ee5237d2f15ac47daf3632ba8fe7d626a6c33b31b7eca4b876f21df|
+|releases/v1.7.0/scores.tex|5264bbcb72f2f360e60b6ed75e0f794fab1905b32ebcdcef1665a3be377d3c1a|
+|releases/v1.4.0/compass.tex|4edfba848d2b87af2f4dfcf281419e432871ae0573466b5753f0492591f52a46|
+
+## Scope of the imports
+
+* The companion on radicals (RG) supplies the periodic implication of a normalized labelled gap (Proposition 5), the finite mean value and prime field estimates (§4), the one-coordinate quadratures and their recursion (§2.1), the circle estimate (30), the projected moment (§3.6) and the finite translation and rotation argument at the end of Theorem 6. I checked the statements, conditions and changed uses, including the factor two in comparing a product of circle averages. The old bound quoted from RG uses $X=65536+16d+u$ and $Z=16X^{2^{23}}$ as stated.
+* The rank paper (RK) Theorem 2 explicitly concerns its Definition 5, which fixes the older lengths, threshold and list criteria. The new list is outside that hypothesis. The sign-basis fact of RK is reproved in §7 and works with dependent radicands.
+* The labelled paper (LC) §§7.1–7.2 supplies the matching partition estimate for symmetric zero-diagonal matrices with bounded entries and row sums, including a uniform contraction and derivative comparison. The proof here rebuilds the matrix out of its own placements and only uses that estimate. I checked its hypotheses below.
+* The field paper (FC) Theorem 9 and §6 supply the dyadic projection and spherical smoothing bound, local density argument and prescription extension. For the new cross terms one must project *both* inputs. Self-adjointness moves the projection error to the controlled side and gives the same constant. FC's restriction to same-label pairs in the theorem is not an obstacle to this argument.
+* Attribution in the introduction separates Benjamin Przybocki's product-of-rotations and sums-of-grids construction from the subsequent comparison. The historical papers are not inputs to the new estimates. The replay inherits §§2–4 diagnostics from the earlier local script, with the single integration by parts, the table-free modulus inequality and the new parameters substituted.
+
+## Changes through §4
+
+The denominator lemma retains the hypotheses checked in the earlier phases audit. In particular the complete sum is a product of local averages of modulus at most one, so each has the required lower bound. Interpolation of the derivative uses $B$ distinct representatives modulo $p^c$, available because $p^c/B^3\ge B$. For the rational fit the product divisibility $d_0 2^D q\mid L$ holds even without coprimality. All lower tests through $l=D-1$ are captured. The new sine quotient formula is the real part of the finite geometric identity. All cosine terms increase weakly with $t$ on the stated arc. Positivity and monotonicity of $P'$ validate the single integration by parts, now sufficient for $|\lambda|\le (128/3) B^5$.
+
+The new §4 requires rational $t_j$. The scalar $2T_{q|i-s|}(t_j)$ then acts on every rational-coordinate vector by that same real scalar. The reflecting form is this scalar times the strong form minus the incoming form, adding at most $2H$ in operator norm. Neither the individual powers $b_j$ nor the intermediate planar arguments must lie in $F$. They occur inside the ambient character. The folded reflection path may leave the original block. The two seed classes modulo $2g$, both present by the gcd, are essential. The two fixed classes of the involution on residues modulo $2g$ are precisely the removed midpoint classes. Splitting remaining two-element orbits and separating parity keeps the next midpoint integral and unoccupied. Bernoulli's inequality in the table-free estimate gives $x^{32}-30x+31\ge2x$ for $x\ge1$. The discard bound is $90781/200000$, and the final index map still has multiplicity at most two. The probability from conditioning, the two powers of the initial mass after squaring and the length factor give $\alpha^{1+4+3\cdot32}$. The resulting $2^{-23}\alpha^{101}$ exceeds $\rho$.
+
+## Two embeddings and the chord basis, §5
+
+In the nonsquare case the sum of squared lengths at both embeddings of $a+\mathrm i b+(c+\mathrm i d')\sqrt m$ is $2(a^2+b^2+m(c^2+d'^2))$. This gives the claimed forward and inverse norm bounds. In the square case use two rational coordinates and the identity map. Each direction has modulus one at all embeddings by conjugating its coordinate equation. Equal lengths at all embeddings are only needed for the tests and their unit multiples, not arbitrary elements of the field.
+
+The independent angular grid misses the inverse-chart pole since its order $P$ is odd. The nearest angular distance to the pole is $\pi/P$, so $|t|\le\cot(\pi/(2P))\le P$. Solving for the two rational coefficients and rounding separately changes each embedded parameter by at most $2pB^{-600}$, hence the direction by at most $4pB^{-600}$. These paired directions can be rounded simultaneously without a density or equidistribution hypothesis. Clearing the denominator at one embedding costs at most $B^{1200}(1+(P+1)^2)\le17B^{2000}$. Multiplying conjugates gives an integer at most $17^2 B^{4000}<B^{4010}$. The square case needs only one factor.
+
+Multiplication by $z$ with $|\tau z|\le2$ has norm at most $4p$ on rational coordinates. Consequently the form grid on $[S]$ controls every such $z$ and every admissible form at once. Writing $R=B^{1/16}$, one has $d,u,p,N,\lceil\log B\rceil\le R$. The log of the number of real and imaginary tests, including the factor four, is at most $18+336R$. The exponent $B/(128(2048u)^2)$ beats that binary logarithm. The angular discretization, rounding and off-grid errors add up to at most
+\[
+128B^{-318}+128R B^{-518}+64/B<1/(4096u).
+\]
+Adding the two coordinate errors gives less than $1/(1024u)$. The comparison on the grid uses rational turns and rational probabilities. The arbitrary later form used in the argument is not a search input.
+
+**Independent determinant calculation.** The distinct-poles argument is valid. Here is an optional entirely polynomial check. With $\ell=0$ and the indicated ordering, the square-case rows of $E_0$ are
+\[
+ ((1+m)M^2,2\sqrt m M,1),\quad
+ ((1-m)M^2,-2\sqrt m M,-1),\quad
+ (2\sqrt m M^2,2M,0).
+\]
+Their determinant is $4M^3$. In the nonsquare case the rows of $E_0$ are the coefficients in increasing degree of the following polynomials in $j$.
+\[
+\begin{array}{l}
+ (1+m)^2M^4+2(1-m)M^2j^2+j^4,\\
+ (1-m^2)M^4+2mM^2j^2-j^4,\\
+ 2(1-m)M^3j+2Mj^3,\\
+ -4M^3j,\\
+ 2(1+m)M^4-2M^2j^2 .
+\end{array}
+\]
+Move the last row into the third position and order the columns by powers $0,2,4,1,3$. The two diagonal block determinants are $-8(1+m)M^6$ and $8M^4$. The column permutation reverses sign, so $\det E_0=64(1+m)M^{10}$. Each quarter turn applies determinant-one changes to the real and imaginary rows. This also proves uniform invertibility in the nonsquare case when $m$ has repeated prime factors.
+
+Before conjugation the coefficient sums, with $\sqrt m$ weighted by $p$, are at most $5p^2M^2$. The same estimate bounds values for $|j|\le M$. Thus $256p^4M^4$ covers the cleared columns. The inverse matrix is the integer column-clearing diagonal times the inverse Vandermonde times $E_\ell^{-1}$. In each Lagrange denominator at most four nonzero differences divide $M!$ individually. One common divisor works for every subset on that arc. Determinant expansion and cofactors cost at most $5!B^{65}$ and $4!2^4 B^{65}$ respectively. Division by $z$ costs at most $2p^2$ since all $|\tau z|\ge1/p$ on $\mathcal D_m$. The resulting form norm is at most $50p^2 B^{74}<H$.
+
+**Worked inverse.** Take $p=2$, $m=2$, $M=32$, $z=(1+\mathrm i)/2$, $w=\sqrt2/2$, and the arc at indices $0,1,3,5,7$ with no quarter-turn. Here $[w/z]=(0,0,1/2,-1/2)$. The inverse applied to $(0,[w/z])^t$ gives
+\[
+ \left(\frac{17582487}{280},-\frac{1713203871049}{12582912},
+ \frac{561020229201}{4194304},-\frac{1653141417253}{20971520},
+ \frac{1623224070031}{88080384}\right).
+\]
+These entries sum to zero. They recover $w=-\sum_i x_i z(U-V_i)$ both when $U=V_1$ and when $U$ is on another arc. The program also reconstructs the value of the rational-coordinate form $(3,-2,5,7)$ from the slopes. This small instance checks identities only.
+
+The two factors from $\mathcal S_m$ in the common denominator cover numerator and denominator rotations in $w/z$. Complex conjugation suffices for a unit inverse. Once the common $1/p$ cancels, division by the test contributes only $m$ or $a^2+b^2$. Integral structure constants preserve these clearings. Four factors of the Vandermonde denominator per $m$ suffice. The stated binary log bound on $d_0$ follows with the $p^2$ outer factor included. In particular there is no count of all 5-tuples in the exponent.
+
+For a fixed $m$ the other directions may be absorbed into the extended character by commutativity. The extension takes place on a finite dimensional rational span, using real lifts on a free group basis and assigning zero on additional basis vectors. If more than $16M$ ordered pairs succeed, one first direction has at least 17 successes, five on one arc. A possible diagonal does no harm, by the zero-sum relation above. The resulting individual slopes fit the full set of rational coordinates and their lower-degree multiples simultaneously, giving the single form required for $G_D$. Averaging in $j$ after the powers were fixed uses exactly the same event for every $j$. The upper bound $16/M+\epsilon_0<\rho$ contradicts the chord estimate. After discarding bad products the angular averaging is at $Uz_0$ with a fixed good form, independent of $S$. The sum of errors is less than $1/(128u)$. This explains why the simultaneous comparison persists even when the character, the two embedding frequencies and the mixture depend on $m$.
+
+## Finite comparisons, degree and size, §§6–7
+
+The two steps have identical last coordinates. For one character, extend on the horizontal and vertical arguments before factoring, including arguments not realized as support differences. The same vertical phase factors out. When $s\ge1/\sqrt p$, $|h|\ge s/2$. At $\Delta\le|h|^2/2$ the ratio lies in $[1/2,2]$, with relative change at most $\Delta/|h|^2$. RG (30) controls both factors by telescoping, costing $4\sqrt\Delta/|h|$. When the step is omitted or $\Delta$ is larger, apply the trivial bound to the correlation, not to an arbitrary complex character. The centered rounding variance gives $8\sqrt{5/4}<10$ in the averaged estimate.
+
+The degree $dL+2p$ covers the tensor Bernstein polynomial on the whole cube and the moment at every $j\le p$. The new coordinate variance is at most $1/L$ for the interval $[-1,1]$, so the two approximation errors sum to $1/(512u)$. The small-$s$ moment is $(d-2)/(d-2+2j)$ and vanishes in dimension two. The reciprocal tail estimate integrates to $4\sqrt d$. Integrating the radial loss costs at most $40/(4096u)$. Including the wrap and two character approximations, the total loss is bounded by
+\[
+ (1/512+1/128+1/64+40/4096)/u=9/(256u)<5/(128u).
+\]
+
+The table freezes the other horizontal blocks, leaving the chosen block and the *same* vertical coordinates free. The nonwrapping pushforward submass at $x$ is bounded by both endpoint masses even when several index tuples produce the same vertex. This follows by injectivity before merging. The finite torus modulus distinguishes every test from each unequal support difference, and Parseval for the zero extension gives total coefficient mass one. Taking the one-label cost shows positive total edge weight. Normalizing can only increase costs. Flooring and distributing leftover units gives absolute sum error at most $1/(64u)$, so the relaxed margin $5/128+1/64=7/128<1/16$ works. The converse can use a common rotation quadrature of increasing degree on each graph, followed by uniform translation over a period. Only one-edge marginals matter, including for disconnected graphs or palette sizes larger than the order.
+
+The small grid used to show $k\le u$ distinguishes the endpoints even modulo the period, since a unit vector has a coordinate of magnitude at least $1/\sqrt d>1/(2d)$. Thus $D_1\le4u^2$, $z_0=2^{36}u^3$ and $s\le2^{52}u^4\le B$. The extra rational directions exist by excluding at most $2s b_*^2$ ratios. Each used edge has nonzero horizontal projection, so a specified unordered pair determines at most one placement index $j$. At that index each original edge yields at most one translation to this pair and at most two translations to a specified vertex. This proves the entry and row caps, and summation gives $q=|W(a)|/m$. The growth argument compares $2^{B^{20}}/(512B^2)$ with $6B^{21}2^{B^{18}}$ using $\log b_*\le B^{18}$. It does not assume that the representations of points of $W(a)$ are unique.
+
+In the conditional matching law previous edges have at most $D_1-1$ incidences at each vertex. Tilting newly paid entries preserves symmetry, zero diagonal and the caps required by LC §7.1. The resulting log-ratio error is $z_0/(4s)$ after multiplication by $2/m$. The denominator loss $2\zeta f(z_0)$ is at most $z_0/(256s)$. The two remaining errors are at most $(3/32+1/64)\epsilon<3\epsilon/4$, and the log increases by at least $3\epsilon/4$ up to $q_*+3\epsilon/4<1$. The rate is
+\[
+ \frac{19}{20}\frac{123}{128}-\frac1{256}-\frac3{16}
+ =\frac{1847}{2560}>\frac{347}{500}>\frac{1123}{1620}\ge\ln 2.
+\]
+The last bound uses the first two terms of $2\operatorname{atanh}(1/3)$ and bounds every remaining denominator by five from below. The first nine terms of $\exp(3)$ sum to $89641/4480>20$. The strict union bound therefore covers all $k^m$ colourings, including $k=1$. The union has at most $mD_1/2$ edges and each edge was paid once. The positive cost forces nonemptiness. Adding the remaining unit pairs and minimizing the vertex set gives chromatic number exactly $k+1$ without any claim on the retained degree.
+
+No quadrature nodes or lifted characters enter the vertex field. The common denominator $D_*$ covers every factor occurrence using $nJ$ powers of $Q$, the displayed angular and chord denominators, and the rational translation rotations. The extra denominator log per rational rotation is at most $3+2\log B+4B^{18}$. Thus $\log D_*<B^{30}$ and $\log|\sigma(D_*x)|<B^{32}=h$ whenever $x\ne0$. Dependent radicands cause no problem. Integral products of integer radicals reduce to integer multiples of squarefree representatives, on which the independent sign characters are orthogonal. Distinct conjugates have separation at least $2^{-(h+1)s_F}$ after allowing for $D_*<2^h$. The proposed adjacent intervals have at most a quarter of that total width. Endpoint numerators are bounded by $2^{(h+1)s_F+h+4}$. This covers repeated roots and exact dyadic coordinates.
+
+Here $J=2^{13923}(du)^{1224}$, $Z=2^{765}J$, $J+p^2\le2J$ and $3+\log d+32\log B<J$. At $d=2$, $u=2^{2524327656534+32}$, the binary log of $Z$ is $3089777051652696<2^{52}$, giving $2^{2^Z}<E_4(52)$. This comparison uses the specified periodic input and does not independently rederive its obstruction.
+
+The arithmetic reading uses finite lists, finite-dimensional linear equations with a norm constraint, algebraic comparisons for the graph data and rational grids with explicit errors for the analytic uses. The line integrals and contraction comparison used in the matching estimate can be approximated by subdivision or by the uniform estimates of LC §7.2. The existential graph search never needs to decide the periodic hypothesis, compare arbitrary real phases for exact equality algorithmically, or simulate a matching distribution from approximate probabilities.
+
+## Rational squared lengths and label constraints, §8 of the extension
+
+With $A$ a positive integer, the two mesh choices give the stronger $p>2A p_0$. For retained steps $b_\ell(p_0\ell+1)\le A(p_0+1)$ and the positive integer $m$ satisfies $m\le A^2p_0^2\le p^2$. Thus both arguments fit the single list after precomposing the extended horizontal character with division by $\lambda_\ell$. The phase arguments change by rational scaling. The vertex denominators stay dyadic in the last coordinates because the actual translation grid still uses $p_0$. The completed displacements only index tests. Their spelling as scaled radicals does not add generators to the vertex field.
+
+One has $p_0\ell\ge2^{24}dv^2$. Thus the rounding variance and horizontal lower bound in §6 carry over with the new scale, and the extra degree $2A p_0$ covers every reciprocal moment. For the symmetric cost matrix the Fourier coefficients are real and can be negative. Their absolute sum is at most $L_C$ by the operator norm and Parseval on the label vector. For omitted steps use the $[0,1]$ bound on the original correlation first. The total loss is at most
+\[
+ \left(1/512+1/128+1/128+40/4096\right)L_C/v
+ =7 L_C/(256v)<5L_C/(128v).
+\]
+The same choice of frozen blocks and free index works at all lengths. Consequently one is comparing to a single table for the combined objective. Computing mass separately by the one-entry cost at each length decouples the weights from $\pi,C,k$. The lower inequality uses only the rotation and translation marginals. For the simple graph the condition $v\ge u L_C$ gives the required normalized mean, and $u,k\le v$ suffices for the matching size bound even though $k\le u$ need not hold for general costs. The upper chord bound for the tilt follows by convexity on $[0,1]$. The graph choices depend on the specified objective in this second assertion. Rational costs and squared lengths make the final strict finite comparison effective.
+
+For the corollary the possible lengths are countable. On each finite subcollection one may make the sum of forbidden pair probabilities arbitrarily small. Repetition in a finite enumeration only adds finite multiplicities. A common grid translation controls the integral on the whole starting box for that sum. One diagonal subsequence controls all colours and dyadic cubes. Their limiting proportions are nonnegative and bounded by one by local $L^2$ convergence. In the cropped, mixed pairing, the error from replacing both inputs by dyadic projections is at most $2|D|$ times the smoothing bound of FC §6. The selected torus size prevents spurious intersections of the cropped supports. For fixed projection depth this is a finite sum converging on the chosen subsequence. Increasing the depth gives zero pairing. Translation continuity for the two $L^2$ inputs follows by replacing each by steps, uniformly in the translation. A nonnegative continuous correlation vanishing in spherical mean vanishes in every direction.
+
+The centered averages defining $B_i$ are continuous in their centers. Their convergence criterion is Borel, and the classes cover a conull set by the local density argument. For each forbidden ordered pair the translated product lower bound follows from $2k p_i\ge1-h_i$ in both factors. It is valid also when $i=i'$. Removing overlaps cannot introduce a forbidden pair. Prescribing only the labels at density-one points allows a common small translation to respect any finite set of prescriptions and avoid the omitted null set. The well-order extension preserves finite satisfiability, including at limit stages. The resulting classes are Lebesgue measurable. There is no claim here that this last everywhere labelling is Borel or that the full well-order argument is a theorem of $\mathsf{ACA}_0$.
+
+## Reproduction and controls
+
+I ran the following in the shared workspace with CPython 3.12.14. The program uses the standard library only, requires no arguments and uses explicit exceptions rather than Python assertions. The three runs returned status zero and identical output.
+
+~~~powershell
+$python = 'python'
+& $python -I -B work/ams-joint.py
+& $python -I -B -O work/ams-joint.py
+& $python -I -B -OO work/ams-joint.py
+~~~
+
+~~~text
+denominator, rational line, progression OK; discard <= 90781/200000
+prime shifts 17280 lower sites 480 chords 3600
+reflection sets 4094 targets 38653 max steps 9
+same-side pairs 80656 groups 23655 double triples 11652
+arc inverses: rational 420 quadratic 336
+inverse example 17582487/280 -1713203871049/12582912 561020229201/4194304 -1653141417253/20971520 1623224070031/88080384
+moments 48 roundings 25 nonwrapping counts 144
+toy vertices 12 edges 12 matchings 248
+integer norm polynomial, low to high (-2888, 4256, 3332, -6860, 2401)
+table error <= (9/256)/u; degree rate 1847/2560 > 347/500
+rescaled radicals 425 cost tests 128 with negatives 42
+several lengths error <= (7/256) L_C/v
+d=2 log2 Z 3089777051652696 < 2^52; E4(52)
+negative controls 26 OK
+~~~
+
+The scalar checks compare powers of two via integer exponents, clear fractional powers by raising to positive integer powers, and bound nonincreasing scaled terms at the lower endpoint. For $R=B^{1/16}$, the ceiling bound follows from $256^{16}\le2^{255}$ and $(257/256)^{16}<2$. A separate in-memory AST pass checked every executed true division for a rational operand, 26491 calls. The first development run exposed a mismatch between a negative control's expected failure message and the generic degree check. I made that diagnostic report its failing estimate before the final runs.
+
+Finite examples are diagnostics only. The program does not enumerate a graph at the stated astronomical parameters. It compares independently expanded arc polynomials with direct field arithmetic, then computes inverses by exact elimination. It checks nonwrapping masses under a many-to-one placement, all 248 matchings of a small translated graph, the tilt identity, occupation covariance and a sign norm with dependent radicals. The length tests include nontrivial denominators and repeated representations. The signed Fourier tests enumerate all binary labellings of a four-cycle with all symmetric binary two-label cost matrices. Of the 128 tests, 42 have a negative Fourier coefficient. The 26 controls require a specific failure, including omitted modulus factors, false reflection restrictions, arc rank failure, reversed chord sign, direction collisions, spurious square-class independence, loss of the scale factor and replacement of signed coefficients by absolute values. A failed numerical control demonstrates failure of the indicated comparison only.
+
+No repository file was changed. No publication, external review or online submission was performed.
+
+## Active time
+
+UTC on 2026-12-13, for this pass only. The earlier phases audit is excluded.
+
+|Work|Intervals|Seconds|
+|---|---|---:|
+|Independent mathematics|02:02:58–02:05:07, 02:08:19–02:08:52|162|
+|Reading, comparison, replay and controls|02:02:21–02:02:58, 02:07:34–02:08:19, 02:09:34–02:10:14, 02:11:54–02:12:01|129|
+|Script and report assembly|02:05:07–02:07:34, 02:08:52–02:09:34, 02:10:14–02:11:54, 02:12:01–02:12:13|301|
+|Total|02:02:21–02:12:13|592|

@@ -1,0 +1,55 @@
+# Four dimensions, author-side mathematical record
+
+Draft intended for quaternion.tex, with the simultaneously prepared lattice article. Internal author calculation and checks only. No outside referee or formal proof is claimed.
+
+## Versions and source applications
+
+```
+72DE46DE8C83326C1AC1936C5056F96AE87D1037D43AD1D85F7CE8C88E0921B4  work/ams-rotatefour-body.tex
+02CB8849F528179971496AD5738A20E72D5D178C23633DEBD4F82C59889F4383  work/ams-rotatefour-check.py
+2CF3A16086A79B4CCC769AE4B8C809732105EE5BFA5744A1A88D408F2285BDBB  work/ams-rotateplus-body.tex
+D4F1BA529636D97049DCEDC8F2EC602129CE15DACAC43AA4A7452B9C14CAA352  work/ams-rotateplus-check.py
+1E89FA545656C4B92F5EE79B04593777519696E39FAE9A2FAF7F107CB0BC24F5  releases/v1.11.0/reflection.tex
+28E48D1700DD93C58F25D1B8AFB65580BD8089E267E3296913B07CA42B84760E  releases/v1.13.0/obstructions.tex
+```
+
+I checked James Davies, [Measurable obstructions for unmeasurable colourings, arXiv:2610.12301v1](https://arxiv.org/html/2610.12301v1), Theorem 1.1, §4 Theorem 4.1 and Lemmas 4.2–4.4, and the construction in §5, principally Lemma 5.1 and Theorem 5.2. Davies obtains the dimension-four result by selecting a quadratic field with a family of rotations and a prime-radius estimate based on Magyar. I use his nonzero small-denominator exceptional-set principle. The new route combines variable highly composite radii, control of each local conductor and one fixed quaternion. There is no appeal to a qualitative transference estimate or to an ineffective prime search. The historical Magyar citation follows Davies [45]. The Kloosterman method citation is [Acta Math. 49, 407–464, DOI 10.1007/BF02564120](https://doi.org/10.1007/BF02564120). Some secondary references give 1927, while listings for this DOI give 1926. The fourth moment and prime powers are proved in the text. Benjamin Przybocki's unpublished 2026 manuscript is credited for the averaging method via the construction documented in reflection, §1 and Appendix A of the manuscript, with no private estimate imported.
+
+The Gaussian identity, tent interpolation and polar inversion adapt dimension-independent calculations from the proof of lattice Lemma 2. Its summability lemma needs d≥5 and is not invoked. The exact input to the graph argument is lattice Proposition 4, including use of reflection §8.1 for maximum degree. This is why the trace estimate there had to allow dense free abelian groups and all lengths. Lattice Corollary 5 explicitly allows the analytic input for d=4.
+
+## Mathematical challenges and outcomes
+
+* Farey arcs cannot be replaced by arbitrary Dirichlet assignments in this dimension. The proof uses one cyclic interval in the inverse residue for each q and signed displacement h, not an arbitrary subset of units. I checked both signs, the widths including q=1 and the use of full centres throughout |h|≤P for q≤P. The Fourier coefficients of an interval cost 3+log₂q. The Gaussian factors no longer depend on a after the residue expansion. Taking absolute values over a too early would leave a divergent bound.
+* The fourth moment argument separates s=0 and applies orthogonality after substituting the variable x/s. Prime powers with one unit are reduced to Ax²=B' modulo p^⌊j/2⌋, where a unit solution forces both coefficients to be units. The common factor extracted in the other case is absorbed by gcd(N,v)^¼. A change by a local unit from the CRT alters neither this gcd nor its exponent. Accounting for the logarithm and the moment q^1/32 leaves a summable 19/16 at primes away from N and 15/16 on primes dividing N. At most 20H distinct primes divide N. The weighted q-sum costs ≤2^(H/128). The normalized arc truncation and completion cost ≤2^20·2^(−3H/128)≤2^(−H/64).
+* The 2-adic factor is not safely bounded below by a universal positive constant when the numerator of the squared length varies. The local count gives the exact factor 1 at ν=0 and 3·2^(−ν) at ν≥1. The identity from orthogonality bounds the twisted local factor by the untwisted one even for small e. Keeping the resulting minimum in (qu:ratio) gives total dyadic cost O(ν+1), absorbed in J. For odd primes the loss 1/p^e is exact as an upper bound from summing the absolute terms. The product of lower bounds over odd primes exceeds 1/2 by telescoping over all integers. I checked normalization by multiplying through by c₄ times the singular series at zero before invoking the error at zero and |S_N(α)|≤S_N(0). The exponent 2ℓ in the resulting loss is absorbed by H/64.
+
+* The lift is an arbitrary real additive homomorphism on the eight integer generators. Integer multiplication in the free group justifies using a_i/D_j, and the second-order recurrence is integral after clearing the common two. Different columns j use the same a_i. In a fixed row all scaled centres coincide by rational spacing, regardless of mixed odd and dyadic factors. Once a denominator has an odd prime p its exponent increases by at least one per p successive factorial steps. In a fixed column, restrict to pure dyadic centres. Any two such centres determine an exact rational recurrence through all of them by interpolation, since a gap of size ≤6P²/R on the (2^J P)^−1 grid vanishes. An intermediate index without a centre need not approximate a rational. It is only the interpolating sequence that is rational everywhere. The two-adic maximum obeys the claimed monotonicity even for the zero vector with exponent −∞. No extension of the character to the reals is used.
+* The support is a box in eight free coordinates. Both embeddings of a single quaternion have orthogonal multiplication matrices. Thus the boundary bound charges 16TQ per shift in integer coordinates, and the common denominator 4^J D_M covers all rotations at every table mesh and every length. The common distribution of tables suffices for the trace test simultaneously for every length, with no cardinality loss in the size bound. In Corollary 2 the probability vector is formed from edge frequencies in the input obstruction, so the same rotation and translation on all edges gives the required 1/m. Agreement gives the sharper identity cost of operator norm one.
+* I made the denominator cutoff in the definition of a centre explicit before finalizing the draft. No unclosed mathematical issue appeared in these checks. The argument has no dimension-three consequence by slicing and it gives no procedure for deciding whether a radial inequality holds without a supplied proof or slack.
+
+## Reproduction and author time
+
+I ran `python -I -B work/ams-rotatefour-check.py` and repeated it with `-O` under CPython 3.12. Each uses only standard library arithmetic, with all input ranges in the file. Both returned zero and printed
+
+```
+Scalar parameters: 30
+Prime fourth moments: 25
+Local masses: 2365
+Farey neighbours: 31836
+Quaternion entries: 16
+Rational recurrences: 1369
+Odd valuation tests: 25857
+Odd chain and integral trace controls: passed
+```
+
+The script computes fourth moment histograms at odd primes ≤101, integer residue counts through prime powers 128 and exact fourth powers by checking cyclotomic fibres. It also verifies the signs of the Farey neighbours, multiplication in the quadratic field, interpolation and valuation identities for finite examples. The negative controls detect unchanged dyadic conductors on an odd chain and repeated denominator two for an integral trace replacing the chosen trace. They do not replace the general proof.
+
+UTC on 2026-12-13, estimated session intervals excluding the lattice assignment.
+
+| Work | Intervals | Seconds |
+|---|---|---:|
+| Mathematics | 07:20:39–07:21:26, 07:27:51–07:28:47, 07:29:56–07:30:12 | 119 |
+| Source, proof and computational review | 07:29:35–07:29:56, 07:33:56–07:35:41, 07:35:51–07:35:58 | 133 |
+| Article and record assembly | 07:30:12–07:33:56, 07:35:41–07:35:51, 07:35:58–07:36:22 | 258 |
+
+Total 510 seconds. No build, repository change or publication.

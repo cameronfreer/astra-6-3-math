@@ -1,0 +1,189 @@
+% Numerical replacement for Theorem \ref{ln:entropy}, from the first "Then"
+% onward, including the paragraph following that theorem.
+Then
+\begin{equation}\label{ln:lower}
+   \log\log\log |V|\ \ge\ \alpha e-6m-30000,\qquad
+       \alpha=\begin{cases}6/5&2\le k\le4,\\2& k\ge5.\end{cases}
+\end{equation}
+Both columns of the estimates below are valid when $k\ge5$.
+For $0<p_j\le1/2$ in place of $0<p_j\le2^{-16}$ the conclusion holds with
+\begin{equation}\label{ln:broad}
+       \alpha=\begin{cases}1/2&2\le k\le4,\\6/5& k\ge5.\end{cases}
+\end{equation}
+Neither assertion requires independence of the components from the cell of the vertex. Both remain valid if the fine cells are replaced by any dyadic refinement of side $h'\le h$, with the same balance requirement at the new side and the original angular boxes.
+\end{theorem}
+
+For instance, with $k=5$, $e=4187011283$ and $d\le256$, even the broader range excludes $|V|\le2^{2^{2^{65536}}}$. No assumption on $\mu_k$ is needed for this conclusion. The restriction concerns the approximation by this product model.
+
+% In \S A random edge with many possible directions:
+% replace s=2^{m+8}h and adjust the entropy constants there as follows.
+We can suppose $e\ge14$ since the number of fine cells gives the conclusion for smaller $e$. In this section take $s=2^{m+16}h$, still dividing the side of the box. Thus $2d/T+8dh/s\le 2^{-19}+2^{-13}$. Round to the original grid of side $h$. Each paired cell region is a union of refined cells, and the centres of any two refined cells in paired regions differ from the rounded shift by at most $s$ in the maximum norm. The side $r_*$ used below is also a multiple of $h$. These observations cover all uses of the spatial mesh in the proof.
+% Keep the existing definition and proof of t_B, adding the stronger bounds
+% after t_B >= 13/16. Keep the original divergence budget <1.
+In particular,
+\begin{equation}\label{ln:both}
+             t_0\le t_B\le1+\delta,\qquad
+  t_0=\begin{cases}6/7&2\le k\le4,\\44/45& k\ge5.\end{cases}
+\end{equation}
+The upper bound follows from nonnegativity and the norm bound before restriction.
+% The right side of (ln:angle) now reads d(m+22), and d(m+17)
+% in (ln:budget) becomes d(m+25). Replace the proof starting at
+% "Controlling the shared primes for rare poles" by the following.
+
+\subsection{Shared and lost poles}
+
+Let $D_j$ be the relative entropy of the Bernoulli law of parameter $a_j$ against that of parameter $p_j$. Write $f_j$ for the conditional mean of the $j$th pole indicator on the fine cells under $\lambda$. Take
+\[
+           r_*=2^{-2(m+20)},\qquad F_j=P_{r_*}f_j ,
+\]
+so $F_j$ is the conditional mean on the coarser cells of side $r_*$. Write $I_j$ for the mutual information under $\lambda$ between the indicator and this coarser cell. Independence and \eqref{ln:kl} give
+\begin{equation}\label{ln:total}
+        \sum_j D_j<1,\qquad \sum_j I_j\le 2d(e+3m+46).
+\end{equation}
+For the first inequality project to the indicators and apply subadditivity of entropy. For the second, their joint entropy is the sum of the marginal entropies under $\lambda$, while their conditional joint entropy is at most the corresponding sum. Subtraction bounds the sum of the mutual informations by the entropy of the coarser cell.
+
+For a single pole suppress the subscript $j$, and write $D(t\Vert p)$ for binary relative entropy. We use
+\begin{equation}\label{ln:binary}
+ \begin{gathered}
+        p\le(101/100)a+15000D_j,\qquad
+        a\le(101/100)p+15000D_j,\\
+       \|F\|_2^2\le p^2+(7/20)I,\qquad
+       \|F\|_2^2\le p/1024+(4/63)I\quad(p\le2^{-16}).
+ \end{gathered}
+\end{equation}
+Indeed, the second derivative of $D(t\Vert p)$ in $t$ is $1/(t(1-t)\ln2)$. It follows that $D_j\ge(a-p)^2/(2\max(a,p)\ln2)$, proving the first line when the larger value exceeds $101/100$ of the smaller one. The same second derivative is at least $4/\ln2$, so $(t-p)^2\le(7/20)D(t\Vert p)$, and the mean of $D(F\Vert p)$ is $I$.
+
+For the last estimate we claim $D(t\Vert p)\ge(63/4)t^2$ for $p\le2^{-16}$ and $t\ge1/1024$. Up to $t=9/10$, use
+\[
+             D(t\Vert p)\ge t(16+\log t-1/\ln2).
+\]
+Subtract $(63/4)t$ in parentheses and apply concavity, checking the two endpoints with $\ln2>2/3$ and $\log(10/9)<1/5$. For $t\ge9/10$ write $h_2$ for binary entropy and use
+\[
+ D(t\Vert p)\ge16t-h_2(t),\qquad
+ h_2(t)\le t/4+3(1-t)\le t/4+(63/4)t(1-t).
+\]
+The entropy bound is by comparison with the Bernoulli law of parameter $7/8$. This proves the claim. Below $1/1024$ use $t^2\le t/1024$, and integrate.
+
+The proof of Lemma~\ref{ln:smooth} at scale $r_*$ gives
+\[
+         \langle f,Sf\rangle
+               \le\|F\|_2^2+512d^{1/4}\sqrt{r_*}\|f\|_2^2
+               \le\|F\|_2^2+p/2048 .
+\]
+Dropping the restriction to the retained pairs in bounding the event that both endpoints have the pole, applying \eqref{ln:norm} and averaging over $B$ yields
+\begin{equation}\label{ln:shared}
+           t_0v\le\langle f,Sf\rangle+\delta p.
+\end{equation}
+This uses nonnegative edge weights. For larger $p$ it is useful instead to estimate the event of losing the pole. Test the pole indicator at the first endpoint and its complement at the second, and then interchange them. Restrict the two inputs to the paired cells of side $s$ in each test and sum over those pairs. The total operator error costs at most $\delta\sqrt{p(1-p)}$ by Cauchy--Schwarz and disjointness on each side. In the first comparison, before removal of pairs, allow the complement to equal one outside the domain and the indicator to equal zero there. The target mean, averaged over $B$, is then $p-\langle f,Sf\rangle$. Keeping only the specified cell pairs loses at most $2d/T+8dh/s$. The reverse comparison has the same lower bound by starting at the second endpoint, as the displacement is then negated. Nonnegativity and the upper bound in \eqref{ln:both} give
+\begin{equation}\label{ln:leave}
+ (1+\delta)w\ge p-\langle f,Sf\rangle
+                  -\delta\sqrt{p(1-p)}-2d/T-8dh/s .
+\end{equation}
+Both bounds allow the normalizing mass $t_B$ to depend on $B$.
+
+We record the resulting estimates in a table. Throughout a column use $\delta\le1/8$ for $k\ge2$ or $\delta\le1/50$ for $k\ge5$.
+\begin{equation}\label{ln:vtable}
+\begin{array}{c|cc}
+        & k\ge2& k\ge5\\ \hline
+ p\le2^{-16}
+   & v\le(22/125)w+(9/100)I+2700D_j
+   & v\le(23/1000)w+I/15+350D_j\\[2pt]
+ p\le1/2
+   & v\le(21/10)w+(19/20)I+15000D_j
+   & v\le(6/5)w+(74/100)I+15000D_j
+\end{array}
+\end{equation}
+Indeed for the first row substitute the last bound in \eqref{ln:binary} in \eqref{ln:shared}. For the second row when $p\le1/10$, use $p^2\le p/10$ in the variance bound. In each case a bound $t_0v\le b_0p+c_0I$ gives
+\[
+   (t_0-1.01b_0)v\le 1.01b_0 w+c_0I+15000b_0D_j.
+\]
+For $1/10\le p\le1/2$ use \eqref{ln:leave}. The quantity $1-p-\delta\sqrt{(1-p)/p}$ is at least $1/2-\delta$ by concavity on this interval and the endpoint values. Indeed the second derivative of the square root factor has the sign of $3-4p$. The combined loss $p/2048+2d/T+8dh/s$ is less than $p/512$. Thus
+\[
+        (1/2-\delta-1/512)p\le(1+\delta)w+(7/20)I.
+\]
+Use $v=a-w$ and the bound on $a$ in \eqref{ln:binary}. This gives the second row of \eqref{ln:vtable}.
+
+\subsection{Entropy at a single prime}
+
+For $q=q_j$ put $\ell_0(q)=\log(q/(q-1))$. Define
+\[
+   A=\begin{cases}15/8&2\le k\le4,\\49/40&k\ge5,\end{cases}
+   \qquad
+   \begin{array}{c|cc}
+       C& k\ge2& k\ge5\\ \hline
+     p_j\le2^{-16}\text{ for all }j & 9/25 & 4/15\\
+     p_j\le1/2\text{ for all }j & 1 & 3/4
+   \end{array}
+\]
+using one row and column throughout. We claim
+\begin{equation}\label{ln:single}
+ \begin{aligned}
+  \mathsf H(Y_j\mid X_j)+v-w\log(q-1)
+      &\le A \ell_0(q)+1024\,1_{\{q\le 2^{42}\}}\ell_0(q)\\
+      &\quad +C I+15200D_j.
+ \end{aligned}
+\end{equation}
+The two terms of the conditional entropy are $(1-a)h_2(w/(1-a))$ and $a h_2(v/a)$, interpreting zero-weighted terms as zero. We use
+\[
+    (1-a)h_2(w/(1-a))+w\log z\le\log(1+z)
+\]
+for $z>0$, by comparison with the Bernoulli law of parameter $z/(1+z)$.
+
+First suppose $p\le2^{-16}$. Then
+\[
+      a h_2(v/a)+v\le w\log(8/7)+4v
+                  \le w\log A+C I+10800D_j
+\]
+by the first row of \eqref{ln:vtable}. In fact $2^{88/125}(8/7)<15/8$ and $2^{23/250}(8/7)<49/40$. Take $z=A/(q-1)$ and use $\log(1+A/(q-1))\le A \ell_0(q)$.
+
+If $p>2^{-16}$, comparison with parameter $127/128$ gives
+\[
+                a h_2(v/a)+v\le7w+(81/80)v.
+\]
+Take $z=1024/(q-1)$. For $q\le2^{42}$ the resulting logarithm is at most $1024 \ell_0(q)$. For $q>2^{42}$ it is at most $2^{-28}\le p/4096$. In both cases the second row of \eqref{ln:vtable} and \eqref{ln:binary} give
+\[
+           (81/80)v+p/4096\le 3w+C I+15200D_j,
+\]
+as $(81/80+1.01/4096)(74/100)<3/4$ and the analogous product with $19/20$ is below one. These estimates prove \eqref{ln:single}.
+
+\subsection{The number of vertices}
+
+We use the elementary estimate
+\begin{equation}\label{ln:euler}
+       \sum_{\ell\le L} \ell_0(\ell)\le\log\log L+6
+                                    \quad (L\ge4)
+\end{equation}
+over rational primes $\ell$, where inside the sum $\ell_0(\ell)=\log(\ell/(\ell-1))$. To prove it, put $\sigma=1+1/\ln L$. The finite product of $(1-\ell^{-\sigma})^{-1}$ is at most $1+\ln L$ by integer factorization and integration. Changing $\sigma$ to $1$ increases its natural logarithm by at most
+\[
+              (\ln L)^{-1}\sum_{\ell\le L}\frac{\ln\ell}{\ell-1}
+                       \le \frac{2\ln2}{\ln L}\lceil\log L\rceil.
+\]
+Indeed the product of the primes in $(n,2n]$ divides $\binom{2n}n\le4^n$, and we sum over powers $n$ of two beginning at one. Convert to base two using $\ln2>2/3$ and $\log(1+\ln L)\le1+\log\log L$.
+
+Every tuple of residues occurs by independence and positivity. Thus $\prod_j q_j\le |V|$. Put $L_0=\log|V|$ and $\Lambda=\log\log L_0$. There are at most $L_0$ listed primes and at most $d$ above each rational prime, since conjugate primes are absent. Terms with $q_j>L_0$ contribute at most three to the first sum below since $\ell_0(q)\le3/q$. Hence \eqref{ln:euler} gives
+\[
+       \sum_j \ell_0(q_j)\le d(\Lambda+6)+3,\qquad
+       \sum_{q_j\le 2^{42}}\ell_0(q_j)\le12d .
+\]
+Use these bounds and \eqref{ln:total} in \eqref{ln:single} and \eqref{ln:budget}. As $\mathsf H(B)=d(3e+4b+3m+45)$, we obtain
+\[
+ \begin{aligned}
+ d(3e+4b+3m+45)
+   &\le 15202+d(m+25)+2Cd(e+3m+46)\\
+   &\qquad+A(d(\Lambda+6)+3)+12288d .
+ \end{aligned}
+\]
+In all four cases $(3-2C)/A\ge\alpha$ and $(6C-2)/A\le6$. Rearranging yields \eqref{ln:lower} and \eqref{ln:broad}.
+
+% Keep the paragraph introducing tau and L_* and the heading of the
+% dependence corollary. Replace its conclusion and proof with the following.
+\[
+                  \log\log L_*\ge\alpha e-6m-30000-16000\tau/d
+\]
+with $\alpha$ as in \eqref{ln:lower} or \eqref{ln:broad}.
+\end{corollary}
+
+\begin{proof}
+The projection of \eqref{ln:kl} to the residues at $Z$ now bounds the divergence against $P_0$ by $1+\tau$, by inserting the ratio $P/P_0$. Thus \eqref{ln:residue} loses an additional $\tau$ and $\sum_j D_j\le1+\tau$. Also $\mathsf D(P\Vert P_0)\le\tau$. Projecting this last inequality to the indicators shows that the sum of their marginal entropies exceeds their joint entropy under $\lambda$ by at most $\tau$, since $p_j$ are the actual marginals. This increases the bound on $\sum_j I_j$ by at most $\tau$. The single-prime calculations use the actual marginals and remain unchanged. Use $L_*$ instead of $L_0$ to bound the number of primes and their sum as before. The total extra cost on the right of the final entropy estimate is at most $(1+15200+C)\tau\le16000\tau$.
+\end{proof}
+
