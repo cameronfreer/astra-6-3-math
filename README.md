@@ -6,7 +6,7 @@ Each project contains a manuscript and its verification record. The research gui
 
 These supplements accompany the existing releases under the [research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md#publish-the-cumulative-research-handoff). The original tags and release inventories are unchanged. Each guide identifies the available source material, edits and missing history. A reconstruction describes what the surviving evidence supports. The research archive does not confer a new mathematical review.
 
-The index covers **18 projects and 28 release tags**. The [coverage and omissions table](research/COVERAGE.md) identifies the recoveries, edits and missing history for each project.
+The index covers **19 projects and 29 release tags**. The [coverage and omissions table](research/COVERAGE.md) identifies the recoveries, edits and missing history for each project.
 
 | Paper | Research | Materials | Releases covered |
 | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The index covers **18 projects and 28 release tags**. The [coverage and omission
 | [Countable covers of the reals in L(S, ℝ)](countable-covers/) | [Research guide](research/countable-covers/RESEARCH.md) | Original notes and guide | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/countable-covers-v1.0.0/countable-covers) |
 | [Pairing, halving and doubling infinite sets in ZF](evenness/) | [Research guide](research/evenness/RESEARCH.md) | Originals and provenance | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/evenness-v1.0.0/evenness) |
 | [Forceable HOD and the order of grounds](forceable-hod/) | [Research guide](research/forceable-hod/RESEARCH.md) | Originals and edited copies | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/forceable-hod-v1.0.0/forceable-hod) |
+| [Finite unit-distance graphs and the Hadwiger–Nelson problem](hadwiger-nelson/) | [Research guide](research/hadwiger-nelson/RESEARCH.md) | Articles, original notes and edited extracts | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/hadwiger-nelson-v1.0.0/hadwiger-nelson) |
 | [Non-tightness of Kelley–Morse theory with Global Choice](km-nontightness/) | [Research guide](research/km-nontightness/RESEARCH.md) | Originals and one edited note | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/km-nontightness-v1.0.0/km-nontightness) |
 | [Tightness and Power Set over Kripke–Platek theory](kp-power-set/) | [Research guide](research/kp-power-set/RESEARCH.md) | Originals and one edited note | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/kp-power-set-v1.0.0/kp-power-set), [v1.0.1](https://github.com/elliotglazer/astra-6-3-math/tree/kp-power-set-v1.0.1/kp-power-set) |
 | [Lebesgue measurability and a charge on the integers](lm-charge/) | [Research guide](research/lm-charge/RESEARCH.md) | Originals, recoveries and an edited outline | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/lm-charge-v1.0.0/lm-charge), [v1.1.0](https://github.com/elliotglazer/astra-6-3-math/tree/lm-charge-v1.1.0/lm-charge) |
