@@ -1,11 +1,11 @@
 # Computational evidence
 
-The mathematical implications in §§1–30 and Appendices A–B are proved on paper. None takes a numerical experiment or an unproved computer search as a premise. The formal assertions in §31 have the more limited meaning set out there and in [C50](CLAIMS.md). The following procedures distinguish a rebuild of proofs, a replay with the same kernel, and an integrity check on archived transcripts. All paths are relative to the directory containing [PROJECT.md](../PROJECT.md).
+The mathematical implications in §§1–30 and Appendices A–G are proved on paper. None takes a numerical experiment or an unproved computer search as a premise. The formal assertions in §31 have the more limited meaning set out there and in [C50 and C68](CLAIMS.md). The following procedures distinguish a rebuild of proofs, a replay with the same kernel, and an integrity check on archived transcripts. All paths are relative to the directory containing [PROJECT.md](../PROJECT.md).
 
 ## E01 · Reproduction environment
 
-* The release runs used Windows x86-64, Python 3.12.14 with the standard library, and Git 2.50.1.windows.1. All Lean invocations used the actual compiler paths. Supply the corresponding absolute paths including `.exe` on Windows. Use an empty work directory outside the release. The two sets of local object files are incompatible.
-* The [standalone project](lean/Pivot/README.md) used Lean 4.33.0, `d8b18978322de05a8f3dba51ef03cf5461676c17`. The [ordinal adapters](lean/Ordinal/README.md) and both theorem projects used Lean 4.33.0-rc1, `62eed1db4d67327ec8120be05f1a1b0847d74561`. The target in both cases was `x86_64-w64-windows-gnu`. Each toolchain supplies its own `leanchecker`. No local proof build requires a network connection after dependency preparation.
+* The release runs used Windows x86-64, Python 3.12.14 with the standard library, and Git 2.50.1.windows.1. All Lean invocations used the actual compiler paths. Supply the corresponding absolute paths including `.exe` on Windows. Use an empty work directory outside the release. Build each of the three developments in its own empty directory. Files produced by the two Lean versions are incompatible.
+* The [standalone project](lean/Pivot/README.md) and the [induction and graph proofs](lean/Induction) used Lean 4.33.0, `d8b18978322de05a8f3dba51ef03cf5461676c17`. The [ordinal adapters](lean/Ordinal/README.md) and both theorem projects used Lean 4.33.0-rc1, `62eed1db4d67327ec8120be05f1a1b0847d74561`. The target in both cases was `x86_64-w64-windows-gnu`. Each toolchain supplies its own `leanchecker`. No local proof build requires a network connection after dependency preparation.
 * The following commands use shell notation. Change the first three values. The Python drivers set the library search paths for the chosen builds. If using Elan, `elan which` with the appropriate toolchain can locate the compiler. Supply the resolved binary, since the replay driver finds the checker in the same directory.
 
 ```sh
@@ -105,7 +105,7 @@ python -B verification/check.py
 python -B verification/check.py --negative --rebuild
 ```
 
-The [inventory check](check.py) requires all released files in the manifest other than the manifest itself. It excludes Git metadata and Python bytecode cache directories. It checks the article's literal label and citation syntax, the local modules, the logs, the aggregate statement inventories, the generated source digests, the kernel records and the external pin table. This compares archived data. E02–E05 are needed to rerun the proofs.
+The [inventory check](check.py) requires all released files in the manifest other than the manifest itself. It excludes Git metadata and Python bytecode cache directories. It checks the article's literal label and citation syntax, the local modules, the logs, the aggregate statement inventories, the generated source digests, the kernel records and the external pin table. This compares archived data. E02–E05 and E07 give the commands to rerun the proofs. E09 covers the further checks in this release.
 
 The negative tests use temporary files or in-memory copies. The script rejects each of the following and checks the corresponding positive controls where applicable.
 
@@ -121,4 +121,63 @@ The negative tests use temporary files or in-memory copies. The script rejects e
 
 The rebuild uses MiKTeX-pdfTeX 4.21 (MiKTeX 25.3), the installed AMS article class, fonts and packages, and Poppler `pdftoppm` 26.11.0. No supplemental bibliography or figure files are needed. The driver runs three passes of `pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error Z2.tex` on the exact source in an empty temporary directory. It examines the final log, allowing the MiKTeX message that shell escape is disabled. It renders the archived and rebuilt PDF with `pdftoppm -scale-to 1200` and compares the SHA-256 of every PPM file in numerical order.
 
-The last source has 209 distinct labels and 16 bibliography entries. All nine rejection tests passed. All 100 page images agreed. The SHA-256 of the ordered list of lowercase page hashes, each terminated by LF, is `ecb355312459fcb6e208d69ca9b02756001a52cf92a60747bf0174a2208f48a9`. Document dates can alter PDF bytes. Different fonts or renderers can change page images. Inspect differences before attributing them to the mathematics.
+In [release 1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/z2-ordinal-analysis-v1.0.0/z2-ordinal-analysis) the source had 209 distinct labels and 16 bibliography entries. All nine rejection tests passed. All 100 page images agreed. The SHA-256 of the ordered list of lowercase page hashes, each terminated by LF, is `ecb355312459fcb6e208d69ca9b02756001a52cf92a60747bf0174a2208f48a9`. Document dates can alter PDF bytes. Different fonts or renderers can change page images. Inspect differences before attributing them to the mathematics.
+
+## E07 · Induction, networks and the crossing condition
+
+Use the release directory and the variables of E01. The new development uses the same Lean 4.33.0 binary as the standalone reduction, without Mathlib or the separate ordinal projects.
+
+```sh
+python -B "$B/Induction/check.py" --lean "$LEAN" --build "$W/induction" --compare
+```
+
+For just the first stage use a different empty directory.
+
+```sh
+python -B "$B/Induction/check.py" --lean "$LEAN" --build "$W/graphs" --graphs-only
+```
+
+The [driver](lean/Induction/check.py) reads the pinned Pivot source table to check the inputs. It copies only the [18 files in the first stage](lean/evidence/Induction-isolated.txt) to the isolated source directory, with the work directory as the only additional Lean search path. Thirteen graph and tree files come from Pivot. The five others are Permissions, Networks, FreeGraphs, NetworkTermination and ActiveLetters. The replay `leanchecker --fresh ActiveLetters` exited 0 with empty output before any BM4 or sequent module was compiled in that build. The optional first-stage command ends here. The standard library, kernel and the assumptions used by Lean remain in scope. This is a check on mathematical dependencies. The Python build driver can read the release.
+
+The full build continues to 69 modules in total. Of these 59 are pinned inputs from Pivot and ten belong to [Induction](lean/Induction). The resulting reports are the [module table](lean/evidence/Induction-modules.tsv), [local logs](lean/evidence/Induction-logs.txt), [32 statement and axiom checks](lean/evidence/Induction-statements.txt), [aggregate replay](lean/evidence/Induction-kernel.txt) and the first-stage record above. The aggregate source is regenerated by [replay.py](lean/replay.py). Its replay `leanchecker --fresh ProofInventoryInduction` returned 0 with empty output. A second run from a separate empty directory with `--compare` matched the archived reports. SHA-256 of the statement transcript is `57d139c77e30d2a423abb97afb427b3dc1044af603a128bfb79bcea7f1b8c556`.
+
+[CheckInduction](lean/Induction/CheckInduction.lean) has 16 type ascriptions and traverses proof dependencies for 12 declarations. For the latter it checks a list of required operations and excludes specific prior general termination and clock theorems. For example the changing-budget comparison uses the finite prefix calculation. The scan follows opaque values as well as types. These tests can detect an unintended argument via known termination theorems. They do not exclude every conceivable proof using other results of similar strength. See §31 and C68 for the formal statements, offsets, and remaining paper proofs.
+
+## E08 · Finite probes
+
+```sh
+python -B verification/networks.py --example
+python -B verification/networks.py
+python -B verification/identity.py
+```
+
+The [network calculation](networks.py) compares reachability with a search on pairs of a vertex and a bit recording whether a mark has been seen. For Example E.4 it prints weights 2, 2, 1 and widths 2, 2, 3, 2, 1, 0. The added return permits a loop. At budgets 1, 0, 0, 0 the two resulting widths at each successive time are (3,4), (2,3), (1,2), (0,1). This checks the counterexample following Lemma G.1. Five malformed inputs are rejected. Replacing strict reachability by weak reachability allows the forbidden one-letter loop.
+
+The full run counted the following objects. Each range is finite and stated so the output can be checked independently.
+
+| Inputs | Check | Counts |
+|---|---|---|
+| All pairs of adjacency tables on 0, 1 or 2 letters | Cycle criterion and weights | 261 tables, 35 safe. Across the tables, 98 safe letters and 418 unsafe ones. |
+| Widths 1 through 3, all starts with safe active table, digits 0 and 1 | Projection of all legal replies to a numerical cover | 1,951 starts, 16,769 replies |
+| All safe tables above, triangles of width 3 within table height, digits 0 and 1 | Realize free moves by a chain | 1,585 moves |
+| All safe tables, maximum widths 0 through 2, initial budgets 0 and 1 | Compare the first empty levels through step 5 with greedy deadlines | 210 comparisons, all reached the empty level |
+| Same widths, binary budgets of lengths 0 through 4 | Compare against the running maximum. Require equivalence for each nondecreasing list. | 3,255 lists with table and width, 1,575 nondecreasing |
+| All triangles of widths 0 through 4 with entries 0 through 3, digits 0 through 3 | Line rule, inverse by reading the two heads, local order and first unequal entry | 4,166 starts, 60,055 moves and 27,945 adjacent threshold splits |
+
+The last check also tries a line move from the two-vertex start of height two at digit two with the crossing from 0 to 2 erased. The pair of first heads still has entry one. Replaying that free move would give a one at the erased pair. The example is a legal network move outside the image of the free embedding.
+
+The [equation checker](identity.py) uses the fragment of the calculus of D.2 needed for the width recurrence of the changed rule in Appendix F. It builds and checks 50 lines concluding that the empty-width indicator vanishes with time free. It also tests simultaneous substitution and rejects 13 damaged certificates or conclusions. The identification with the modified graph rule uses the proof of completeness of each successive graph in F.2. The file does not implement the full transformations of D.3–D.6. Neither sample run is a premise for a universal assertion.
+
+## E09 · Protocol and release verification
+
+```sh
+python -B ordinal-analysis-protocol/audit.py selftest
+python -B ordinal-analysis-protocol/audit.py check verification/ORDINAL-ANALYSIS.md --require full
+python -B verification/check.py --negative --examples --rebuild
+```
+
+The [portable checker](../ordinal-analysis-protocol/audit.py) checks fields and profile membership. Its synthetic tests reject the blank form and five corruptions. They change each of the 22 statuses in turn to each nonpassing status, checking all six profiles. The command-line tests also exercise initialization, rejection of an unfilled form and refusal to overwrite. With just OA10 open a record can support the Gentzen wording but cannot support the evidence or full wording. The [completed run](ORDINAL-ANALYSIS.md) has 22 author passes at their specified scopes. No statement is verified by counting these passes.
+
+This version repeats E02–E04 against the archived reports and includes the new build in E07. The file checker now includes the isolated graph report and the twelve dependency summaries. Two additional deliberate failures substitute a wrong isolated input and remove the closing report line. It checks local links, entry numbering, manuscript file hashes and the six profiles required by the reported statuses. The eleven rejection tests are separate from E08 and the protocol self-test.
+
+In version 1.1.0 the source has 254 distinct labels and 17 bibliography entries. With the settings of E06 all 129 rendered pages agreed on a clean build. The SHA-256 of the ordered LF-terminated list of page hashes is `a76761d24c34435ba3bbba2173eae6dc7dd8fe5c84134940c083606e65d3f48d`.

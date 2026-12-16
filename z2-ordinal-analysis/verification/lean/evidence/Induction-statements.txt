@@ -1,0 +1,144 @@
+FiniteCopy.CopyInduction.fixed_cut (h : Nat) (pos : 1 ≤ h) :
+  (∀ (x : Nat), ∃ t, FiniteCopy.EmptyAt h x t) ↔
+    ∀ (x : Nat),
+      FiniteCopy.CopyInduction.inductionOn (FiniteCopy.CopyInduction.cut h) fun M =>
+        FiniteCopy.CopyInduction.marked h x M = false
+FiniteCopy.CopyInduction.visible_within {h x j w : Nat} (small : List.length (FiniteCopy.CopyInduction.run h x j) ≤ w)
+  (nz : FiniteCopy.CopyInduction.run h x (j + w) ≠ []) :
+  ∃ k, j < k ∧ k ≤ j + w ∧ k ≤ List.length (FiniteCopy.CopyInduction.run h x k)
+FiniteCopy.CopyInduction.whole_order :
+  (∀ (h : Nat), 1 ≤ h → ∀ (x : Nat), ∃ t, FiniteCopy.EmptyAt h x t) ↔
+    ∀ (h x : Nat),
+      FiniteCopy.CopyInduction.inductionOn FiniteCopy.Matrix.Generated fun M =>
+        FiniteCopy.CopyInduction.marked h x M = false
+FiniteCopy.FreeGraphs.arbitrary_graph {h : Nat} {G : FiniteCopy.Graph} (z : G.Ordered) (ht : G.Height h) :
+  Acc (FiniteCopy.FreeGraphs.Move 0) G
+FiniteCopy.FreeGraphs.weak_not_accessible : ¬Acc (FiniteCopy.FreeGraphs.Move 1) (FiniteCopy.Graph.seed 1)
+FiniteCopy.FreeGraphs.weak_same : (FiniteCopy.Graph.seed 1).Same ((FiniteCopy.Graph.seed 1).copy 0 2 1)
+FiniteCopy.Permissions.Palette.path {α : Type} {D : FiniteCopy.Permissions.Table α} {A B : FiniteCopy.Graph} {h : Nat}
+  {u : List Nat} (p : FiniteCopy.Permissions.Palette D h) (w : A.Path u B) (ht : A.Height h) :
+  FiniteCopy.Permissions.Trail D (p.read A) u
+FiniteCopy.Permissions.Scale.section_at {α : Type} {D : FiniteCopy.Permissions.Table α}
+  (s : FiniteCopy.Permissions.Scale D) (a : α) :
+  ∃ f,
+    f (s.weight a) = a ∧
+      (∀ (i : Nat), 0 < i → i ≤ s.weight a → s.weight (f i) = i) ∧
+        ∀ (i j : Nat), 0 < i → i < j → j ≤ s.weight a → FiniteCopy.Permissions.Strict D (f j) (f i)
+FiniteCopy.Permissions.Step.map {α β : Type} {D : FiniteCopy.Permissions.Table α} {E : FiniteCopy.Permissions.Table β}
+  {f : α → β} {F G : FiniteCopy.Permissions.Network α} {v : Nat} (p : FiniteCopy.Permissions.Step D F G v)
+  (r : FiniteCopy.Permissions.Respects D E f) :
+  FiniteCopy.Permissions.Step E (FiniteCopy.Permissions.Network.map f F) (FiniteCopy.Permissions.Network.map f G) v
+FiniteCopy.Permissions.Step.project {α : Type} {D : FiniteCopy.Permissions.Table α}
+  {F G : FiniteCopy.Permissions.Network α} {v : Nat} (p : FiniteCopy.Permissions.Step D F G v)
+  (s : FiniteCopy.Permissions.Scale D) :
+  FiniteCopy.FreeGraphs.Move 0 (FiniteCopy.Permissions.graph s F) (FiniteCopy.Permissions.graph s G)
+FiniteCopy.Permissions.Trail.native {α : Type} {D : FiniteCopy.Permissions.Table α}
+  {G : FiniteCopy.Permissions.Network α} {s : FiniteCopy.Permissions.Scale D} {A : FiniteCopy.Graph} {h i : Nat}
+  {u : List Nat} {f : Nat → Nat} (play : FiniteCopy.Permissions.Trail D G u) (p : FiniteCopy.Permissions.Cover s G A)
+  (forest : A.Forest) (ht : A.Height h) (r : FiniteCopy.Permissions.Rising f)
+  (bound : FiniteCopy.Permissions.Under f i u) :
+  ∃ B w, A.Path w B ∧ u.length ≤ w.length ∧ FiniteCopy.Permissions.Under f i w
+FiniteCopy.Permissions.at_network {α : Type} (D : FiniteCopy.Permissions.Table α) (l : List α) (all : ∀ (a : α), a ∈ l)
+  (G : FiniteCopy.Permissions.Network α) :
+  Acc (FiniteCopy.Permissions.Move D) G ↔
+    ∀ (i j : Nat),
+      i < j →
+        j ≤ G.last →
+          ∀ (a : α),
+            G.label i j = some a → ∀ (z : α), FiniteCopy.Permissions.Reach D a z → ¬FiniteCopy.Permissions.Strict D z z
+FiniteCopy.Permissions.classification {α : Type} (D : FiniteCopy.Permissions.Table α) (l : List α)
+  (all : ∀ (a : α), a ∈ l) :
+  WellFounded (FiniteCopy.Permissions.Move D) ↔ ∀ (a : α), ¬FiniteCopy.Permissions.Strict D a a
+FiniteCopy.Permissions.deadline_zero {α : Type} (D : FiniteCopy.Permissions.Table α) (b t : Nat) :
+  FiniteCopy.Permissions.Deadline D 0 b t
+FiniteCopy.Permissions.exact_clock {α : Type} {h : Nat} (D : FiniteCopy.Permissions.Table α)
+  (z : FiniteCopy.Permissions.MarkHeight D h) (m b t : Nat) :
+  FiniteCopy.Permissions.Deadline D (m + 1) b t ↔ FiniteCopy.UnitStart.emptyWidth h m b t
+FiniteCopy.Permissions.exact_schedule {α : Type} {h : Nat} {f : Nat → Nat} (D : FiniteCopy.Permissions.Table α)
+  (z : FiniteCopy.Permissions.MarkHeight D h) (r : FiniteCopy.Permissions.Rising f) (m i t : Nat) :
+  (∀ (G : FiniteCopy.Permissions.Network α),
+      G.last ≤ m →
+        ∀ (w : List Nat), FiniteCopy.Permissions.Trail D G w → FiniteCopy.Permissions.Under f i w → w.length < t) ↔
+    FiniteCopy.Matrix.play (FiniteCopy.Matrix.play (YesMetaZFC.BMS.seed (h + 1)) [m])
+        (FiniteCopy.Permissions.digits f i t) =
+      []
+FiniteCopy.Permissions.greedy_prefix {A B : FiniteCopy.Graph} {M : YesMetaZFC.BMS.BMSArray} {i t : Nat} {f : Nat → Nat}
+  (r : FiniteCopy.Permissions.Rising f) (p : A.Initial B) (forest : B.Forest) (d : FiniteCopy.Matrix.Exact B M)
+  (done : FiniteCopy.Matrix.play M (FiniteCopy.Permissions.digits f i t) = []) (u : List Nat) (C : FiniteCopy.Graph) :
+  A.Path u C → FiniteCopy.Permissions.Under f i u → u.length < t
+FiniteCopy.Permissions.map_section {α : Type} {h : Nat} {q : α → Fin h} {u : Fin h → α}
+  (ret : ∀ (i : Fin h), q (u i) = i) (A : FiniteCopy.Permissions.Network (Fin h)) :
+  FiniteCopy.Permissions.Network.map q (FiniteCopy.Permissions.Network.map u A) = A
+FiniteCopy.Permissions.renew {α : Type} {D : FiniteCopy.Permissions.Table α} {a b : α}
+  {G : FiniteCopy.Permissions.Network α} {i : Nat} (lt : i < G.last) (e : G.label i G.last = some a)
+  (p : FiniteCopy.Permissions.Reach D a b) (bad : FiniteCopy.Permissions.Strict D b b) :
+  ∃ F, FiniteCopy.Permissions.Step D F G 1 ∧ i < G.last ∧ G.last ≤ F.last ∧ F.label i G.last = some b
+FiniteCopy.Permissions.repeat_one {α : Type} {D : FiniteCopy.Permissions.Table α} (a : α)
+  (cycle : FiniteCopy.Permissions.Strict D a a) :
+  FiniteCopy.Permissions.Step D (FiniteCopy.Permissions.two a) (FiniteCopy.Permissions.two a) 1
+FiniteCopy.Permissions.retract {α : Type} {D : FiniteCopy.Permissions.Table α} (s : FiniteCopy.Permissions.Scale D)
+  (a : α) (high : ∀ (x : α), s.weight x ≤ s.weight a) :
+  ∃ q u,
+    FiniteCopy.Permissions.Respects D (FiniteCopy.Permissions.line (s.weight a)) q ∧
+      FiniteCopy.Permissions.Respects (FiniteCopy.Permissions.line (s.weight a)) D u ∧
+        (∀ (i : Fin (s.weight a)), q (u i) = i) ∧ ∀ (i : Fin (s.weight a)), ↑i + 1 = s.weight a → u i = a
+FiniteCopy.Permissions.scale_exists {α : Type} {D : FiniteCopy.Permissions.Table α} (l : List α)
+  (all : ∀ (x : α), x ∈ l) (ok : FiniteCopy.Permissions.SafeTable D) : Nonempty (FiniteCopy.Permissions.Scale D)
+FiniteCopy.Permissions.stop_of_clock {α : Type} {D : FiniteCopy.Permissions.Table α} {h t b m : Nat}
+  (s : FiniteCopy.Permissions.Scale D) (bound : ∀ (c : α), s.weight c ≤ h)
+  (done : FiniteCopy.UnitStart.emptyWidth h m b t) : FiniteCopy.Permissions.Deadline D (m + 1) b t
+FiniteCopy.Permissions.survive {A : FiniteCopy.Graph} {M : YesMetaZFC.BMS.BMSArray} {i t : Nat} {f : Nat → Nat}
+  (d : FiniteCopy.Matrix.Exact A M) (forest : A.Forest)
+  (alive : FiniteCopy.Matrix.play M (FiniteCopy.Permissions.digits f i t) ≠ []) :
+  ∃ B w, A.Path w B ∧ w.length = t ∧ FiniteCopy.Permissions.Under f i w
+FiniteCopy.UnitStart.fixed_positive (b : Nat) (pos : 0 < b) :
+  (∀ (h : Nat), 1 ≤ h → ∃ t, FiniteCopy.EmptyAt h b t) ↔ ∀ (h : Nat), 1 ≤ h → ∀ (x : Nat), ∃ t, FiniteCopy.EmptyAt h x t
+FiniteCopy.UnitStart.fixed_width_budget (h b : Nat) :
+  (∀ (m : Nat), ∃ t, FiniteCopy.UnitStart.emptyWidth h m b t) ↔
+    ∀ (m x : Nat), ∃ t, FiniteCopy.UnitStart.emptyWidth h m x t
+FiniteCopy.UnitStart.trade {h b t k : Nat} (pos : 0 < b) (done : FiniteCopy.EmptyAt (h + k) b t) :
+  k < t ∧ FiniteCopy.EmptyAt h (b + k) (t - k)
+FiniteCopy.UnitStart.transfer {h b t x : Nat} (pos : 0 < b) (done : FiniteCopy.EmptyAt (h + x) b t) :
+  FiniteCopy.EmptyAt h x t
+FiniteCopy.UnitStart.unit_induction :
+  (∀ (h : Nat), 1 ≤ h → ∃ t, FiniteCopy.EmptyAt h 1 t) ↔
+    ∀ (h x : Nat),
+      FiniteCopy.CopyInduction.inductionOn FiniteCopy.Matrix.Generated fun M =>
+        FiniteCopy.CopyInduction.marked h x M = false
+FiniteCopy.UnitStart.width_seed (h b : Nat) :
+  (∀ (m : Nat), ∃ t, FiniteCopy.UnitStart.emptyWidth h m b t) ↔ ∀ (x : Nat), ∃ t, FiniteCopy.EmptyAt (h + 1) x t
+FiniteCopy.UnitStart.width_trade {h b t k m : Nat} (d : FiniteCopy.UnitStart.emptyWidth h (m + k) b t) :
+  k < t ∧ FiniteCopy.UnitStart.emptyWidth h m (b + k) (t - k)
+FiniteCopy.UnitStart.zero_start (h : Nat) : FiniteCopy.EmptyAt h 0 2
+'FiniteCopy.CopyInduction.fixed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.CopyInduction.visible_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.CopyInduction.whole_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.FreeGraphs.arbitrary_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.FreeGraphs.weak_not_accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.FreeGraphs.weak_same' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Permissions.Palette.path' depends on axioms: [propext]
+'FiniteCopy.Permissions.Scale.section_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.Step.map' does not depend on any axioms
+'FiniteCopy.Permissions.Step.project' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Permissions.Trail.native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.at_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.deadline_zero' does not depend on any axioms
+'FiniteCopy.Permissions.exact_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.exact_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.greedy_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.map_section' depends on axioms: [Quot.sound]
+'FiniteCopy.Permissions.renew' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Permissions.repeat_one' does not depend on any axioms
+'FiniteCopy.Permissions.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.scale_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.stop_of_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Permissions.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.UnitStart.fixed_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.UnitStart.fixed_width_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.UnitStart.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.UnitStart.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.UnitStart.unit_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.UnitStart.width_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.UnitStart.width_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.UnitStart.zero_start' depends on axioms: [propext, Classical.choice, Quot.sound]

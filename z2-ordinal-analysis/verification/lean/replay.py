@@ -23,11 +23,17 @@ CORE = runpy.run_path(str(PIVOT / "check.py"))
 ADAPTER = runpy.run_path(str(ORDINAL / "check.py"))
 UP = runpy.run_path(str(HERE / "rebuild_upstream.py"))
 VERSIONS = {"Pivot": "d8b18978322de05a8f3dba51ef03cf5461676c17", "Ordinal": UP["RC1"]}
-EXTRA = {"Pivot": ["FiniteCopy.Proof.extract_result", "FiniteCopy.Proof.height_barrier"],
+VERSIONS["Induction"] = VERSIONS["Pivot"]
+EXTRA = {"Induction": [], "Pivot": ["FiniteCopy.Proof.extract_result", "FiniteCopy.Proof.height_barrier"],
          "Ordinal": ["Z2BM4.z2_eq_bm4", "BMSBounds.pto_eq_next_row"]}
 
 
 def modules(kind):
+    if kind == "Induction":
+        return {m: HERE / "Induction" / (m + ".lean")
+                for m in ("Permissions", "Networks", "FreeGraphs", "NetworkTermination",
+                          "ActiveLetters", "MatrixInduction", "UnitStart", "NetworkClock",
+                          "DigitBounds", "CheckInduction")}
     if kind == "Pivot":
         order, _ = CORE["ordering"](PIVOT)
         return {m: PIVOT / (m + ".lean") for m in order}

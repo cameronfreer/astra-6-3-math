@@ -20,7 +20,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "verification/lean"
 OK = {"propext", "Quot.sound", "Classical.choice"}
-VERSIONS = {"Pivot": (195, 123), "Ordinal": (73, 10)}
+VERSIONS = {"Pivot": (195, 123), "Ordinal": (73, 10), "Induction": (10, 32)}
 
 
 def require(test, message):
@@ -65,7 +65,7 @@ def tex_check(tex):
     require(len(labels) == len(set(labels)), "non-unique TeX label")
     require(set(refs) <= set(labels), "missing TeX label " + str(set(refs) - set(labels)))
     require(len(keys) == len(set(keys)) and set(keys) == used, "citation key mismatch")
-    require(len(re.findall(r"^\\section\{", tex, re.M)) == 33, "expected 31 sections and 2 appendices")
+    require(len(re.findall(r"^\\section\{", tex, re.M)) == 38, "expected 31 sections and 7 appendices")
     require(r"\title[An ordinal analysis of $Z_2$]" in tex, "wrong manuscript title")
     require(tex.rstrip().endswith(r"\end{document}"), "truncated manuscript")
     return len(labels), len(keys)
@@ -76,8 +76,8 @@ def verify_records(tex):
     chapters = tex.splitlines()
     targets = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*")}
     verify = ROOT / "verification"
-    for filename, prefix, end in (("CLAIMS", "C", 51), ("SOURCES", "S", 9),
-                                  ("COMPUTATIONS", "E", 6), ("FINDINGS", "F", 19)):
+    for filename, prefix, end in (("CLAIMS", "C", 69), ("SOURCES", "S", 11),
+                                  ("COMPUTATIONS", "E", 9), ("FINDINGS", "F", 30)):
         body = (verify / (filename + ".md")).read_text(encoding="utf-8")
         ids = re.findall(r"^(?:## |\*\*)(" + prefix + r"\d\d) ·", body, re.M)
         require(ids == [f"{prefix}{i:02}" for i in range(1, end+1)], "entry list of " + filename)
@@ -161,6 +161,52 @@ def verify_lean(kind):
           len(allnames), "aggregate reports")
 
 
+def check_isolation(lines, inputs, revision):
+    rows = ["command leanchecker --fresh ActiveLetters", "Lean revision " + revision]
+    rows += [h + "  " + name for name, h in sorted(inputs, key=lambda row: row[0].casefold())]
+    rows += ["exit 0", "combined output SHA-256 " + sha(b"")]
+    require(lines == rows, "isolated graph input or replay mismatch")
+
+
+def verify_isolation():
+    folder = LEAN / "Induction"
+    cfg = runpy.run_path(str(folder / "check.py"))
+    rp = cfg["RP"]
+    _, inputs = cfg["inputs"](True)
+    _, full = cfg["inputs"](False)
+    require(len(inputs) == 18 and inputs[-1][0] == "ActiveLetters" and
+            full[:len(inputs)] == inputs and len(full) == 69, "unexpected isolated inputs")
+    rows = [(p.name, rp["UP"]["digest"](p)) for _, p in inputs]
+    report = (rp["EVIDENCE"] / "Induction-isolated.txt").read_text(encoding="utf-8")
+    check_isolation(report.splitlines(), rows, rp["VERSIONS"]["Induction"])
+    logs = (rp["EVIDENCE"] / "Induction-logs.txt").read_text(encoding="utf-8")
+    data = log_blocks(logs)["CheckInduction"]
+    checked = re.findall(r"^FiniteCopy\.(\S+): \d+ project declarations,", data, re.M)
+    required = (["CopyInduction.fixed_cut", "CopyInduction.whole_order", "Permissions.exact_clock",
+                 "Permissions.exact_schedule"]
+                + ["UnitStart." + s for s in ["zero_start", "trade", "transfer", "fixed_positive",
+                   "unit_induction", "width_trade", "fixed_width_budget", "width_seed"]])
+    require(Counter(checked) == Counter(required), "incomplete dependency scan")
+    print("Graph isolation OK for 18 sources and dependency reports OK for 12 declarations.")
+
+
+def check_record():
+    driver = ROOT / "ordinal-analysis-protocol/audit.py"
+    assessment = ROOT / "verification/ORDINAL-ANALYSIS.md"
+    tool = runpy.run_path(str(driver))
+    states, errors = tool["inspect_run"](assessment.read_text(encoding="utf-8"))
+    require(not errors, "record errors " + str(errors[:4]))
+    missing = tool["missing"](states, "full")
+    require(not missing, "run does not support the release wording " + str(missing))
+    print("Protocol record complete. This checks the reported statuses, not their truth.")
+
+
+def examples():
+    for name in ["networks", "identity"]:
+        subprocess.run([sys.executable, "-B", str(ROOT / "verification" / (name + ".py"))],
+                       check=True)
+
+
 def verify_pins():
     with (LEAN / "evidence/upstream-sources.tsv").open(encoding="utf-8", newline="") as stream:
         table = list(csv.DictReader(stream, delimiter="\t"))
@@ -224,7 +270,18 @@ def test_rejections():
         fail_test(lambda: axiom_check(control + bad, ["T"]), "extra axiom report")
     paper = (ROOT / "manuscript/Z2.tex").read_text(encoding="utf-8")
     fail_test(lambda: tex_check(paper.replace(r"\label{graphs}", "", 1)), "missing TeX label")
-    print("All nine rejection tests and the positive controls passed.")
+    revision = "test"
+    example = [("Example.lean", sha(b"test"))]
+    lines = ["command leanchecker --fresh ActiveLetters", "Lean revision test",
+             sha(b"test") + "  Example.lean", "exit 0", "combined output SHA-256 " + sha(b"")]
+    check_isolation(lines, example, revision)
+    fail_test(lambda: check_isolation(lines, [("Other.lean", sha(b"test"))], revision),
+              "isolated graph input or replay mismatch")
+    fail_test(lambda: check_isolation(lines[:-1], example, revision),
+              "isolated graph input or replay mismatch")
+    print("All eleven rejection tests and the positive controls passed.", flush=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "ordinal-analysis-protocol/audit.py"),
+                    "selftest"], check=True)
 
 
 def compare_pages(released, built, tmp):
@@ -267,8 +324,9 @@ def rebuild():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--negative", action="store_true", help="exercise nine invalid inputs")
+    parser.add_argument("--negative", action="store_true", help="exercise invalid inputs and the protocol checker")
     parser.add_argument("--rebuild", action="store_true", help="build and compare every rendered page")
+    parser.add_argument("--examples", action="store_true", help="check the two finite examples")
     args = parser.parse_args()
     print("SHA256SUMS OK for", verify_manifest(ROOT), "files")
     tex = (ROOT / "manuscript/Z2.tex").read_text(encoding="utf-8")
@@ -279,8 +337,13 @@ def main():
     for kind in VERSIONS:
         verify_lean(kind)
     verify_pins()
+    verify_isolation()
+    check_record()
     if args.negative:
         test_rejections()
+    if args.examples:
+        sys.stdout.flush()
+        examples()
     if args.rebuild:
         rebuild()
 
