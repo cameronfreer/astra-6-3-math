@@ -1,0 +1,916 @@
+% Standalone manuscript. Run pdfLaTeX until the cross-references stabilize.
+\documentclass[11pt,reqno,oneside,letterpaper]{amsart}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[letterpaper,textwidth=6.23in,textheight=8.97in,headheight=14pt,headsep=14pt,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Counting complex structures on a fixed manifold},
+ pdfauthor={},pdfsubject={Complex manifolds and the perfect set dichotomy},
+ pdfkeywords={complex structure, biholomorphism, Hartogs extension, Silver dichotomy}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cont}{\mathfrak c}
+\newcommand{\types}{\mathcal C}
+\newcommand{\atlas}{\mathcal A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\begin{document}
+\title{Counting complex structures on a fixed manifold}
+\date{December 15, 2026}
+\begin{abstract}
+If a fixed manifold carries uncountably many complex structures up
+to biholomorphism, there is a Cantor set of pairwise inequivalent
+atlas codes. Thus the existence of a manifold with exactly $\aleph_1$
+types is equivalent to the continuum hypothesis.
+In complex dimension at least two, every connected noncompact complex
+manifold admits a smooth family of integrable structures in which each
+type occurs at most countably often. The construction deletes a proper
+ray. A local Hartogs extension recovers a parameter from the contact
+of the ray with the complex line spanned by its endpoint tangent.
+On the space of connected compact complex manifolds of each fixed
+dimension at least two, biholomorphism is Borel and admits no Borel
+complete invariant with values in a Polish space.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How many complex structures can a single manifold carry? We count two
+structures as equivalent if there is any biholomorphism between them.
+In particular, we impose no marking, orientation, or restriction at
+infinity. A complex structure is a maximal atlas with holomorphic
+transition maps.
+
+We work in ZFC. Manifolds are Hausdorff and second countable, of
+fixed finite dimension, without boundary. For a topological manifold $M$
+write $\types(M)$ for the set of equivalence classes of complex
+structures inducing its topology. If a smoothing of $M$ is specified,
+we count only structures inducing that smoothing. In both conventions
+we represent structures by countable atlases on a fixed countable basis,
+as made precise in Section~\ref{codes}. Put $\cont=2^{\aleph_0}$.
+
+\begin{thm}\label{main}
+For either convention, exactly one of the following holds.
+\begin{enumerate}
+\item The set $\types(M)$ is at most countable.
+\item There is a Cantor set of atlas codes on $M$ representing pairwise
+inequivalent complex structures. In this case $|\types(M)|=\cont$.
+\end{enumerate}
+\end{thm}
+
+\begin{cor}\label{ch}
+There exists a manifold with exactly $\aleph_1$ complex structures up
+to biholomorphism if and only if the continuum hypothesis holds. The
+same equivalence holds with the manifold prescribed to be standard
+$\R^4$.
+\end{cor}
+
+Even under the continuum hypothesis the perfect set conclusion carries
+information. An equivalence relation is called \emph{thin} if it admits
+no nonempty perfect set of pairwise inequivalent points. Theorem~\ref{main}
+excludes a thin uncountable quotient on any fixed manifold.
+
+For connected compact manifolds and for Riemann surfaces the space of
+biholomorphisms between any two fixed structures is $\sigma$-compact.
+This gives a Borel equivalence relation to which Silver's theorem
+applies. Hjorth and Kechris proved Borelness for Riemann surfaces
+in a parametrization allowing the surface to vary
+\cite[Theorem~4.1]{HK}. In Section~\ref{global} we return to their
+parametrization for compact complex manifolds. We address the
+Borelness and real classification questions in
+\cite[Problem~6.4]{HK}, leaving the precise Borel reducibility degree
+undetermined.
+
+The noncompact case in higher dimension has a geometric explanation.
+It is enough to start with a single complex structure. The next result
+uses the topology of $C^\infty$ convergence on compact sets for tensor
+fields. A smooth family means that the tensor depends smoothly on the
+point and on the real parameter.
+
+\newpage
+\begin{thm}\label{open}
+Let $X=(M,J)$ be a connected noncompact complex manifold of complex
+dimension $d\geq 2$. Given any compact $A\subset M$, there is a smooth
+family $(J_t)_{1\leq t\leq 2}$ of integrable complex structures on $M$
+with the following properties.
+\begin{enumerate}
+\item They agree with $J$ on a common neighborhood $U$ of $A$.
+\item Every biholomorphism type occurs for at most countably many $t$.
+A Cantor set of parameters gives pairwise inequivalent structures.
+\item Each $J_t$ is a limit of pullbacks of $J$ by diffeomorphisms
+isotopic to the identity through diffeomorphisms fixing $U$ pointwise.
+\end{enumerate}
+\end{thm}
+
+In particular, every neighborhood of $J$ contains a Cantor set of
+pairwise inequivalent structures in the closure of its orbit. Indeed,
+a basic neighborhood only tests derivatives on a compact set. On the
+Cantor set in the theorem, the map $t\mapsto J_t$ is continuous and
+injective, hence an embedding. Applying the theorem to $\C^2$, and
+using the upper bound from Theorem~\ref{main}, gives
+$|\types(\R^4)|=\cont$ in either convention. This proves
+Corollary~\ref{ch} once the two theorems are established.
+
+The key issue is that a biholomorphism between two complements of rays
+need not come with any control near the missing endpoints. We compare
+maps to a common target on one compact set. Two sufficiently close
+maps yield a comparison map to which a local Cauchy integral applies.
+Only this comparison map needs to extend.
+
+\section{Ray complements}\label{raysec}
+
+Write $I=[1,2]$. Fix $X$, $J$ and $A$ as in Theorem~\ref{open}.
+We write $\Delta_a=\{z\in\C:|z|<a\}$, $P_a=\Delta_a^d$ and use
+coordinates $(z,w,\zeta)\in\C\times\C\times\C^{d-2}$, suppressing
+$\zeta$ when $d=2$.
+
+\subsection{Smooth excision}
+Choose a proper smooth embedded ray $\Gamma$ missing $A$. We give
+details of the ray and tubular neighborhood constructions in
+Appendix~\ref{tubes}. Choose holomorphic coordinates at its endpoint
+outside $A$. After modifying the initial arc and rescaling we may assume
+that the chart contains $\overline P_4$ and
+\[
+ \Gamma\cap\overline P_4=\{(x,0,0):0\leq x\leq 4\}.
+\]
+Indeed, align the positive tangent with the positive real $z$-axis
+by a complex linear change. Proper embeddedness isolates an initial
+arc. It is a smooth graph over $x=\Rea z$, so we can multiply its
+transverse coordinates by a cutoff which vanishes near zero and is
+one farther along the arc. This keeps it embedded. Take the chart
+small enough to miss $A$ and the rest of the ray.
+
+We first construct a diffeomorphism $h:M\to M\setminus\Gamma$.
+Use tubular coordinates $(u,v)\in(-1,\infty)\times B$, where $B$ is
+the open unit ball in $\R^{2d-1}$, with $\Gamma$ given by $u\geq0$,
+$v=0$. The tube misses $A$ and extends to a proper embedding on
+$[-1/2,\infty)\times\overline B$ with image disjoint from $A$.
+Choose an increasing diffeomorphism $b:(-1,\infty)\to(-1,0)$ equal
+to the identity up to $-1/2$. For example its inverse can be taken
+to be $r\mapsto r+\eta(r)/(-r)$, with $\eta$ smooth, nondecreasing,
+zero up to $-1/2$ and one near zero. Choose a smooth compactly supported
+$\chi:B\to[0,1]$ taking the value one precisely at zero. Put
+\[
+ h_s(u,v)=\big((1-s\chi(v))u+s\chi(v)b(u),v\big),\qquad 0\leq s\leq1,
+\]
+and use the identity elsewhere. All changes take place in a fixed
+closed subset of the open tube, disjoint from $A$, by properness on
+the indicated closed subtube. This gives a smooth extension.
+The first coordinate has positive $u$-derivative. Its range is
+$(-1,\infty)$ except for $s=1$ and $v=0$, when it is $(-1,0)$.
+Thus $h_0=\id$, each $h_s$ for $s<1$ is a diffeomorphism of $M$,
+and $h=h_1$ is the desired map.
+
+\subsection{Varying the endpoint germ}
+Let $\rho$ be a smooth function supported in $P_3$, with values in
+$[0,1]$ and equal to one on $\overline P_2$. Choose
+\[
+ 0<c<\min\left\{\frac18,\,
+ \frac{1}{2(1+\norm{\partial\rho/\partial(\Rea w)})}\right\},
+ \qquad
+ p_t(x)=
+ \begin{cases}
+ c\exp(-x^{-t})&x>0,\\
+ 0&x\leq0
+ \end{cases}
+ \quad(t\in I).
+\]
+The function $p_t(x)$ is jointly smooth, with all its derivatives zero
+at $x=0$. On compact parameter intervals in $t>0$ the exponential
+dominates all powers of $1/x$ and $|\log x|$ arising in derivatives.
+In the chart define
+\[
+ \Phi_{t,s}(z,w,\zeta)=
+ \big(z,w+s\rho(z,w,\zeta)p_t(\Rea z),\zeta\big),
+ \qquad 0\leq s\leq1,
+\]
+and use the identity elsewhere. Extend $\rho$ by zero to $\C^d$. On each line parallel
+to the real $w$-axis the varying coordinate has derivative greater
+than $1/2$ and is unchanged off a compact interval. These maps are
+diffeomorphisms, with inverses smooth in all variables. Set
+\[
+ \Gamma_t=\Phi_{t,1}(\Gamma),\qquad X_t=X\setminus\Gamma_t,\qquad
+ H_t=\Phi_{t,1}\circ h,\qquad J_t=H_t^*J .
+\]
+Inside $P_2$ the ray is exactly
+\begin{equation}\label{curve}
+ \gamma_t(x)=(x,p_t(x),0),\qquad 0\leq x<2.
+\end{equation}
+Indeed, the $z$-coordinate is unchanged and all moving points of the
+original ray lie on the straight segment. The map $H_t$ identifies
+$(M,J_t)$ biholomorphically with $X_t$. Since $\overline P_3$ and
+the closed support bound for $h_s$ miss $A$, all the maps fix a common
+neighborhood of $A$. The pullbacks by $\Phi_{t,s}\circ h_s$ for $s<1$
+converge smoothly on compact sets to $J_t$ as $s\uparrow1$. This proves
+the first and third assertions of Theorem~\ref{open}.
+
+\begin{lem}\label{germ}
+Let $t,r\in I$. If a local biholomorphism $G$ at zero carries a
+nontrivial initial segment of $\gamma_t$ into $\gamma_r([0,2))$, then $G(0)=0$
+and $t=r$.
+\end{lem}
+
+\begin{proof}
+The target curve is regular and real analytic at every positive
+parameter. If $G(0)$ were such a point, the inverse image of that
+arc would be a regular real analytic curve containing the source
+germ. Its tangent at zero is the real $z$-axis, so it is a real
+analytic graph over $\Rea z$. This is impossible since $p_t$ is
+flat at zero and positive to its right.
+
+Thus $G(0)=0$. Write $G(\gamma_t(x))=\gamma_r(u(x))$. Taking the
+first real coordinate shows that $u$ is smooth. Differentiation at
+zero gives $u(x)/x\to a>0$, since $DG(0)$ is invertible and $u(x)\geq0$.
+Let $L=\{(z,0,0):z\in\C\}$. The transverse components of $G(x,0,0)$
+are $O(p_t(x)+p_r(u(x)))$ by a local Lipschitz bound for $G$. This
+quantity decays faster than every power of $x$. The components
+restricted to $L$ are holomorphic functions of one variable, so they
+vanish identically near zero. Invertibility now gives $G(L)=L$ as germs.
+
+Both $G$ and its inverse are locally Lipschitz. Comparing a point
+with its projection to $L$ and doing the same in the target gives
+\[
+ C^{-1}p_t(x)\leq p_r(u(x))\leq C p_t(x)
+\]
+for some $C\geq1$ and all sufficiently small positive $x$. Taking
+logarithms yields $x^{-t}-u(x)^{-r}=O(1)$. Since $u(x)\sim ax$,
+multiplication by $x^{\max(t,r)}$ rules out $t\ne r$.
+\end{proof}
+
+\section{A compact test for biholomorphisms}\label{comparison}
+
+All the complements $X_t$ contain the compact set
+\[
+ K=\{(z,w,\zeta)\in\overline P_1:|w|=1
+             \ \text{or}\ |z+1/2|\leq 1/8\}.
+\]
+It contains a circle in each $w$-fiber and a full disk in each fiber
+over a smaller region on the left. We use the maximum norm in the chart.
+
+\begin{lem}\label{test}
+Suppose $F:X_t\to X_r$ is a biholomorphism with $F(K)\subset P_2$
+and
+\[
+ \sup_{q\in K}\norm{F(q)-q}<\epsilon,\qquad \epsilon=\frac1{100d}.
+\]
+Then $t=r$.
+\end{lem}
+
+\begin{proof}
+We have coordinate functions for $F$ near $K$. On
+$Q=\Delta_1\times\Delta_{1/2}\times\Delta_1^{d-2}$ define
+\[
+ G(z,w,\zeta)=(z,w,\zeta)+\frac1{2\pi i}
+ \int_{|\xi|=1}\frac{F(z,\xi,\zeta)-(z,\xi,\zeta)}{\xi-w}\,d\xi .
+\]
+The integral is holomorphic in all variables. Since $|\xi-w|>1/2$,
+we have $\norm{G(q)-q}\leq2\epsilon$ on $Q$, hence $G(Q)\subset P_2$.
+Cauchy's estimates bound each entry of $DG(0)-I_d$ by $4\epsilon$.
+The maximum row sum is at most $4d\epsilon<1$, so $G$ is locally
+biholomorphic at zero.
+
+For $|z+1/2|<1/8$ the whole closed $w$-disk of radius one lies in $K$,
+and Cauchy's formula gives $G=F$ on that part of $Q$.
+The domain $Q\setminus\Gamma_t$ is connected. Each $w$-disk loses at
+most one point and each remaining point can be joined in that fiber to
+the common slice $w=i/4$. The identity theorem for maps into $X$ gives
+$G=F$ on $Q\setminus\Gamma_t$. This is where the argument passes
+from the coordinate chart to the ambient complex manifold.
+
+For $q\in Q\cap\Gamma_t$, approach $q$ by points
+$q_j\in Q\setminus\Gamma_t$. If $G(q)\in X_r$, continuity of $F^{-1}$
+there would give $q_j=F^{-1}(G(q_j))\to F^{-1}(G(q))\in X_t$,
+contradicting uniqueness of the limit in $X$. Thus $G$ carries
+$Q\cap\Gamma_t$ into $\Gamma_r$. Since $G(Q)\subset P_2$, the target
+arc is the one in~\eqref{curve}. Lemma~\ref{germ} applies.
+\end{proof}
+
+\begin{prop}\label{discrete}
+For every complex manifold $Y$, at most countably many $t\in I$
+give a manifold $X_t$ biholomorphic to $Y$.
+\end{prop}
+
+\begin{proof}
+For each such $t$, fix one biholomorphism $f_t:X_t\to Y$.
+For a fixed $r$ among these parameters, the maps $g\in C(K,Y)$ for
+which $f_r^{-1}\circ g$ satisfies the two conditions on $K$ in
+Lemma~\ref{test} form an open neighborhood of $f_r|_K$. This uses
+continuity of postcomposition in the compact-open topology. If
+$f_t|_K$ belongs to this neighborhood, apply the lemma to
+$f_r^{-1}\circ f_t$ to conclude $t=r$. Thus the restrictions are
+distinct and form a discrete subset of $C(K,Y)$. This space is second
+countable, since $K$ is compact metrizable and $Y$ is second countable.
+The conclusion follows by choosing an isolating basis element for
+each restriction.
+\end{proof}
+
+This already proves that the family contains $\cont$ types. We include
+the category argument for the Cantor conclusion to avoid any need to
+decide Borelness of biholomorphism in higher dimensions on open manifolds.
+
+\begin{lem}\label{category}
+Let $W$ be Polish. If $E\subset I^2$ is the projection of a closed
+subset of $I^2\times W$ and every vertical section of $E$ is countable,
+then some Cantor set $D\subset I$ satisfies
+$(x,y)\notin E$ whenever $x,y\in D$ are distinct.
+\end{lem}
+
+\begin{proof}
+Write $E=\pi(F)$ with $F$ closed. We first show that $E$ is meager.
+Suppose otherwise. A nonmeager set in an open region is nonmeager
+on every nonempty open subset of some smaller open region. Indeed,
+remove the union of the basic open sets where it is meager. The
+remainder must have interior relative to the original region.
+Apply this to $E$ to get an open rectangle $V$ of persistent
+nonmeagerness.
+
+Fix a complete metric on $W$. Start with $V$ and witness set $W$.
+At a node consisting of an open set $O$ and a closed witness set $B$,
+the projection of $F\cap(I^2\times B)$ is nonmeager in every nonempty
+open subset of $O$. Cover $B$ by countably many closed subsets of
+diameter at most $2^{-n}$ at step $n\geq1$. Inside every nonempty
+open part of $O$ one of these subsets still gives a nonmeager
+projection. Shrink the open part as above to obtain the node property.
+Choose a maximal disjoint family of such child open sets, each with
+its chosen witness set. The family is countable with dense union in $O$.
+
+The intersection of the successive dense open unions in $V$ lies
+in $E$. Indeed, each point therein follows a branch. In each node
+along it there are points of the projection arbitrarily close to the
+given point. Choose them converging to it. Their witnesses converge
+by completeness and the nested diameter bounds, and $F$ is closed.
+A countable intersection of dense open sets in a rectangle has a
+section containing a dense $G_\delta$ in the second interval. To see
+this, intersect in the first interval the open dense projections of
+each open set restricted to each basic subinterval of the second.
+The Baire theorem now contradicts countability of the sections.
+
+Cover $E$ by an increasing sequence of closed nowhere dense sets $N_n$.
+At stage $n$ split each current interval into two disjoint closed
+nondegenerate subintervals of diameter at most $2^{-n}$ in its interior,
+so that all ordered products of distinct new intervals avoid $N_n$.
+Such choices exist because, in the finite product of the parent
+interiors with one coordinate per child, projection onto any two
+different coordinates is open. Excluding coincidences and the finitely
+many inverse images of $N_n$ leaves a dense open set of choices of
+centers. Shrink about the centers. The resulting Cantor set works.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{open}]
+Give $\Homeo(M)$ the topology of pairs of inverse maps in $C(M,M)^2$,
+with the compact-open topology on each factor. This is Polish, as
+detailed in Section~\ref{codes}. On $I^2\times\Homeo(M)$ the condition
+that
+\[
+ H_r\circ g\circ H_t^{-1}:X_t\longrightarrow X_r
+\]
+be biholomorphic is closed. Indeed, if $t_j\to t$, every compact subset
+of $X_t$ eventually lies in $X_{t_j}$ and $H_{t_j}^{-1}$ converges
+uniformly there to $H_t^{-1}$. This follows from
+$H_t^{-1}=h^{-1}\circ\Phi_{t,1}^{-1}$, since the image of the compact
+set under $\Phi_{t,1}^{-1}$ misses the closed ray $\Gamma$.
+For converging triples the displayed maps and their inverses thus
+converge locally uniformly on their respective limiting domains as
+maps into $X$. In local coordinates, holomorphy passes to these limits.
+The projection is exactly biholomorphism of $X_t,X_r$, because $H_t$
+and $H_r$ are diffeomorphisms onto these domains. Proposition~\ref{discrete}
+and Lemma~\ref{category} prove the remaining assertion.
+\end{proof}
+
+\section{The space of atlases}\label{codes}
+
+Fix a nonempty $2d$-manifold $M$, $d\geq1$, and a countable basis
+$\mathcal U$ of relatively compact coordinate neighborhoods, each
+contained in a single component. We can use any such basis. All
+continuous mapping spaces below have the compact-open topology.
+
+We recall a few details about the topologies used here. A second
+countable manifold admits a compact exhaustion with each member in
+the interior of the next, by taking successively larger finite unions
+of compact neighborhoods, including the first $n$ members of a
+precompact basis at step $n$. It is metrizable, for instance by embedding
+in a countable cube using continuous bump functions supported on basis
+neighborhoods and equal to one on smaller sets covering each. Adding
+a continuous proper exhaustion function as a real coordinate makes
+the image closed in the product with $\R$. Such a function is obtained
+by summing cutoffs that vanish on the successive compact sets and
+equal one outside the next. In particular, every such manifold is
+Polish.
+
+For a locally compact second countable metrizable space $D$ and a
+Polish space $Y$, $C(D,Y)$ is Polish. Uniform convergence on compact
+sets is completely metrizable by using a complete target metric and
+a compact exhaustion. A countable subbasis is obtained by mapping
+closures of relatively compact basic open sets into target basis
+elements, using finite covers of compact sets. Composition is continuous
+for locally compact intermediate spaces, since images of a compact
+set under a converging sequence eventually lie in a common compact
+neighborhood. Thus the inverse equations defining $\Homeo(M)$ in
+$C(M,M)^2$ are closed.
+
+\begin{lem}\label{polish}
+There is a Polish space $\atlas(M)$ of countable atlas codes representing
+all the permitted structures. In $\atlas(M)^2\times\Homeo(M)$ the set
+of triples $(a,b,g)$ for which $g$ is a biholomorphism from the
+structure coded by $a$ to the one coded by $b$ is closed.
+\end{lem}
+
+\begin{proof}
+Use sequences in the disjoint union of $C(U,\C^d)$ over
+$U\in\mathcal U$. If a smoothing is prescribed, use $C^\infty(U,\C^d)$
+with convergence of all derivatives on compact sets. These spaces
+are also Polish. Record the maps and their partial derivatives in a
+fixed countable smooth atlas. Agreement of values on overlaps and
+the derivative identities are closed conditions, the latter by
+integration on coordinate segments.
+
+Require each chart map to be injective. This is a $G_\delta$ condition,
+by requiring a positive minimum of $|a(x)-a(y)|$ on each compact set
+in an exhaustion of $(U\times U)\setminus\{(x,x):x\in U\}$.
+Invariance of domain \cite[Theorem~2B.3]{H}, applied in real charts,
+makes each map an open embedding. In the smooth case impose
+nonsingularity of the derivative as well, again a $G_\delta$ condition
+by compact exhaustion. For coverage require every compact set in an
+exhaustion of $M$ to be covered by a finite initial list of domains.
+This is $G_\delta$ since domain indices are discrete.
+
+We verify continuity of chart inversion on moving images. Suppose
+embeddings $a_j$ on $U$ converge locally uniformly to an embedding
+$a$. For every compact $D\subset a(U)$ the inverses $a_j^{-1}$ are
+eventually defined on $D$ and converge uniformly there to $a^{-1}$.
+Indeed, $a_j a^{-1}$ tends uniformly to the identity on a compact
+neighborhood of $D$ in $a(U)$. For every sufficiently small $\delta>0$
+and all large $j$, uniformly for $y\in D$, the map
+\[
+ v\longmapsto v-a_j a^{-1}(v)+y
+\]
+takes the closed ball of radius $\delta$ about $y$ into itself.
+Brouwer's theorem \cite[Corollary~2.15]{H} gives a preimage of $y$
+under $a_j a^{-1}$ within $\delta$ of $y$. Now use uniform continuity
+of $a^{-1}$ on the compact neighborhood.
+
+For individual charts $a:U\to\C^d$, $b:V\to\C^d$ and $g\in\Homeo(M)$,
+consider holomorphy of $bga^{-1}$ on $a(U\cap g^{-1}V)$. In a convergent
+sequence of such data the domain indices are eventually fixed.
+On each closed polydisk in the limiting domain the coordinate
+expressions are eventually defined and converge uniformly, by the
+inversion assertion and compact neighborhoods inside $U$ and $V$.
+Holomorphy therefore passes to the limit. Taking $g=\id$ and all
+ordered pairs in a single atlas imposes holomorphic transition maps
+by a relatively closed condition. This gives a Polish space, since a
+$G_\delta$ subspace of a Polish space is Polish. Testing both $g$ and
+$g^{-1}$ between atlases gives the required closed set of triples.
+Restriction to basis elements supplies a code for every structure.
+\end{proof}
+
+\begin{prop}\label{borel}
+If $M$ is connected and either compact or of real dimension two,
+biholomorphic equivalence on $\atlas(M)$ is Borel. Consequently it has
+at most countably many classes or admits a Cantor set of pairwise
+inequivalent codes.
+\end{prop}
+
+\begin{proof}
+For fixed coded manifolds $X,Y$ on $M$ we show that the space of
+biholomorphisms from $X$ to $Y$ is $\sigma$-compact in $\Homeo(M)$.
+
+If $M$ is compact, choose Riemannian metrics separately on $X$ and
+$Y$. Smoothness and compactness give a finite common Lipschitz
+bound for any one biholomorphism and its inverse, using the induced
+distances. For each integer bound the set of inverse pairs satisfying
+it is compact by Arzel\`a--Ascoli and Lemma~\ref{polish}. The metrics
+need only be chosen for this one pair of codes.
+
+It remains to consider noncompact Riemann surfaces. If a biholomorphism
+exists, composition with one identifies the space in question with
+$\Aut(X)$. Write $p:S\to X$ for the universal covering, with complex
+charts lifted from $X$, and $\Lambda$ for its deck group.
+The covering and lifting results apply because $X$ is connected and
+locally a disk \cite[Propositions~1.30, 1.31, 1.33, 1.34 and Theorem~1.38]{H}.
+The cover is second countable. Indeed, take a countable covering of
+$X$ by disks. The group $\pi_1(X)$ is countable, since a based loop
+is determined up to homotopy by a finite list of successive disks
+together with the components of consecutive intersections at its
+breakpoints. There are countably many such components. Breakpoints
+can be joined inside their components and the resulting arcs compared
+in disks. Thus there are only countably many sheets.
+
+By uniformization \cite[p.~xxix]{S}, $S$ is the disk or the plane
+after a possible Cayley transform. The sphere is excluded by
+noncompactness of $X$. In each case $\Aut(S)$ is $\sigma$-compact
+in the topology of inverse pairs, by the usual formulas for disk
+automorphisms and affine maps of the plane. The group $\Lambda$ is
+closed by the equation $p\circ f=p$. Its normalizer is closed as well,
+by testing conjugation in both directions. Descent induces a continuous
+surjection
+\[
+ N_{\Aut(S)}(\Lambda)\longrightarrow\Aut(X).
+\]
+Indeed, the deck group is transitive on each fiber by lifting $p$
+with different choices of initial point. Every automorphism of $X$
+lifts to $S$, and lifting its inverse with matching initial points
+shows that the lift is an automorphism. It normalizes $\Lambda$
+by the lifting equation. Conversely a normalizing automorphism and
+its inverse preserve the fiber partition and descend holomorphically.
+Continuity follows using local sections of $p$ on finitely many
+compact patches covering a given compact set, for maps and inverses.
+This proves $\sigma$-compactness.
+
+Apply the Arsenin--Kunugui projection theorem
+\cite[Theorem~6.9]{KKR} to the closed set of Lemma~\ref{polish}
+over $\atlas(M)^2$, with witness space $\Homeo(M)$. Its projection
+is Borel. Silver's dichotomy \cite[p.~270]{L} applies to this Borel,
+hence coanalytic, equivalence relation on a Polish space.
+\end{proof}
+
+\section{The perfect set conclusion}\label{perfect}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+An empty manifold or a zero-dimensional manifold has a unique structure.
+A nonempty odd-dimensional manifold has none. In positive even dimension
+there are at most $\cont$ codes by Lemma~\ref{polish}. We may assume that
+at least one structure exists.
+
+Suppose first that $M$ is connected. Proposition~\ref{borel} handles
+the compact case and complex dimension one. In all other cases apply
+Theorem~\ref{open} to one structure $X$ on $M$. It remains to realize
+the family by codes continuously on a Cantor set. Start with the Cantor
+set $D$ of inequivalent parameters and the maps $H_t:M\to X$ of
+Section~\ref{raysec}. Fix a countable atlas $(V_j,b_j)$ of $X$.
+For $U\in\mathcal U$ consider the test
+\[
+ H_t(\overline U)\subset V_j .
+\]
+This is relatively open in $D$. Remove the relative boundaries of all
+the tests, and take a Cantor subset $D'$ of the resulting dense
+$G_\delta$. Such a subset is obtained by successive binary splitting
+inside the dense open sets, with disjoint closures and diameters
+tending to zero. On $D'$ all the tests are clopen. In a fixed
+enumeration of the pairs $(U,j)$, with repetitions, retain the
+successful charts $b_j H_t|_U$. They cover $M$ by local compactness
+and the basis property. Each retained index is locally constant,
+since its position is determined by finitely many tests. The chart
+maps vary continuously in the required topology, even in the smooth
+topology for the smoothing induced by $X$. Thus we have a continuous
+injection of $D'$ into $\atlas(M)$ with inequivalent values.
+
+In general $M$ has at most countably many components, all open.
+If one component has a Cantor set of inequivalent codes, fix codes
+on all the other components and omit the countably many parameters
+whose type occurs there. The remaining set still contains a Cantor
+set by the same splitting argument. Interleaving the component
+atlases in fixed order gives a continuous family of global codes,
+and the varying type distinguishes their classes even under arbitrary
+component permutations.
+
+Suppose instead that each component has at most countably many
+types. Group the components by homeomorphism type, or by
+diffeomorphism type for a specified smoothing. A biholomorphism can
+match components only in the same group. Within a group the available
+complex types are the same, by transport of structure, and their
+multiplicities determine the resulting disjoint union. If infinitely
+many groups allow a choice, select two types in each such group and
+use one bit to choose a common type for all its components. If one
+group has both infinitely many components and infinitely many types,
+enumerate those components and reserve a disjoint pair of types for
+each. Independent binary choices again give inequivalent structures.
+In either construction use fixed codes for each choice and interleave
+them, giving a continuous injection of Cantor space. In all remaining
+cases only finitely many groups allow choices. Each of them has either
+finitely many components or finitely many types, hence only countably
+many possible lists of multiplicities. This gives at most countably
+many global types.
+\end{proof}
+
+\section{Varying the compact manifold}\label{global}
+
+Hjorth and Kechris ask about the complexity of biholomorphism of
+compact complex surfaces \cite[Problem~6.4]{HK}. They point out two
+questions, concerning Borelness and the possibility of concrete
+classification. In the terminology of \cite[Definition~2.3]{HK},
+a relation is \emph{smooth} if some Borel map to a Polish space takes
+equal values exactly on equivalent pairs. This use of smoothness
+concerns classification, independently of differentiability.
+
+\begin{thm}\label{hk}
+In the parametrization of \cite[Definition~7.6]{HK}, the locus of
+compact complex $d$-manifolds is Borel, and biholomorphism on this
+locus is Borel for every $d\geq1$. For $d\geq2$ this equivalence
+relation is not smooth. The failure of smoothness already holds for
+complex tori on the fixed smooth manifold $\R^{2d}/\mathbb Z^{2d}$.
+\end{thm}
+
+We give the details for this parametrization, in which the manifolds
+are connected. A count of possible underlying manifolds would by
+itself give no uniform Borel procedure for passing to fixed spaces.
+We use the usual typing of the transition maps in
+\cite[Definitions~3.1 and 7.6(vii)]{HK}. For charts
+$\phi_j:U_j\to V_j$ the target of $\phi_j\phi_i^{-1}$ on the
+overlap is $\phi_j(U_i\cap U_j)$.
+
+\subsection{Reading the codes}
+The data are the distances $d_{il}$ of distinct enumerated dense
+points $a_i$ in a completion $P$, and, for each chart $j$, a set
+$A_j$ of indices and coordinate values $\xi_{ji}\in\C^d$ for $i\in A_j$.
+Any unused entries play no role. We describe Borel tests on these
+arrays for the compact part of the definition.
+
+First require a metric on the indices and total boundedness. The latter
+is tested by finite nets of dense points for each positive rational
+radius. The completion is then compact and the local precompactness
+condition is automatic. For a chart index set $A$ put
+\[
+ \delta_A(x)=\min\big(1,\inf_{i\notin A}d_P(x,a_i)\big),
+ \qquad U_A=\operatorname{int}\overline{\{a_i:i\in A\}},
+\]
+using $\inf\varnothing=+\infty$. Require that $a_i\in U_A$ exactly
+for $i\in A$. Membership means that for some positive rational radius every
+dense point in the corresponding open ball is arbitrarily close
+to points indexed by $A$. This expresses the regular open condition
+by countable tests. We then have $U_A=\{\delta_A>0\}$, since the
+dense points outside $A$ are dense in the complement of $U_A$.
+Indeed, every neighborhood of a point outside $U_A$ contains an open
+piece missing the defining closure. Retain the pairwise distance
+test $d_{il}<1$ for $i,l\in A$. Coverage is equivalent to a finite
+list of charts for which the maximum of their $\delta_A$ is bounded
+below by some positive rational at every dense point. This uses
+compactness and continuity. It also gives the finite covers required
+in \cite[Definition~7.6(ix)]{HK}.
+
+Require the listed coordinates of each chart to lie in and be dense
+in an open Euclidean ball $V$ of rational center and radius. Such a ball
+is unique, being the interior of the closure of the listed values.
+Test that the assignment
+$a_i\mapsto\xi_{ji}$ extends to a homeomorphism $U_A\to V$ as follows.
+Require injectivity on the listed points. For every $k\geq1$, on the
+listed points where $\delta_A\geq1/k$ require uniform continuity and
+a positive lower bound on the distance of the values from $\C^d\setminus V$.
+Impose the reverse tests as well, using distance to $\C^d\setminus V$
+for the source margin and $\delta_A$ for the target margin. All tests
+use only countably many inequalities. They are necessary by compactness
+of the sets cut out by positive margins. They suffice because any
+sequence of listed points tending to an interior point eventually has
+a common positive margin. Its images converge in the other open set,
+independently of the sequence by interleaving. The extensions are
+continuous by the same estimates and inverse by density. With these
+charts, connectedness is the connectedness of their intersection
+graph. Intersections are tested on dense points.
+
+\subsection{Maps between codes}
+A point $x$ of a completion is encoded by the vector $(d_P(x,a_i))_i$.
+The possible vectors $u$ are characterized by
+\[
+ u_i\geq0,\qquad \inf_i u_i=0,\qquad
+ |u_i-u_l|\leq d_{il}\leq u_i+u_l .
+\]
+Indeed, a sequence of indices with entries tending to zero determines
+a Cauchy sequence with the required limit. Distance between two such
+vectors is the supremum of the coordinate differences in absolute
+value, by density. On $U_A$ a chart value is Borel in the data and the
+point. Take the limit of values at the first listed point within
+$1/k$ for each $k$.
+
+For two compact completions $P,Q$ with dense points $a_i,b_l$, use
+two arrays of such vectors to record $F(a_i)\in Q$ and $G(b_l)\in P$.
+The witness space is a fixed countable product of real lines.
+Require uniform continuity of both assignments on the dense sets.
+This gives continuous extensions. Evaluation at an arbitrary encoded
+point is Borel by the same approximation procedure. Require $GF$ and
+$FG$ to be the identity on the respective dense sets. These Borel
+tests give precisely the inverse pairs.
+
+Here is one more countable test, valid both for $F$ and for the identity
+map used to test transitions within a single code. Fix a source chart
+$\phi:U\to V$ and a target chart $\psi:U'\to V'$.
+Run over closed polydisks $D$ with rational data and positive radii
+contained in $V$. The condition $F\phi^{-1}(D)\subset U'$ is equivalent
+to a uniform positive lower bound on the target margin
+$\delta_{A'}(F(a_i))$ at listed source points with $\phi(a_i)\in D$.
+Indeed these coordinates are dense in $D$ and the margin is continuous.
+When the condition holds,
+require that for each integer $k\geq1$ a vector of polynomials $p$
+with coefficients in $\mathbb Q+i\mathbb Q$ satisfy
+\[
+ \norm{p(\phi(a_i))-\psi(F(a_i))}\leq 1/k
+ \qquad\text{at all these points}.
+\]
+This is equivalent to holomorphy on the chart overlap. Necessity uses
+Taylor approximation on a slightly larger concentric polydisk in the
+overlap, followed by approximation of coefficients. Conversely the
+inequality extends to $D$ by continuity, so the map is holomorphic on
+its interior by locally uniform convergence. These interiors cover the
+overlap.
+
+The identity test in both orders completes the Borel test for the
+compact codes. Every compact complex manifold has such a code. Rescale
+a compatible metric to diameter less than one and restrict coordinate
+charts to inverse images of rational balls with closure inside their
+images. These domains are regular open. Any countable dense sequence
+without repetitions now gives the required arrays.
+
+Applying the holomorphy test to $F,G$ gives a Borel set of triples consisting of
+a pair of compact codes and a witness. For a fixed pair of codes its
+section is the continuous image of the space of biholomorphisms by
+recording the two distance arrays. There is no additional choice
+of approximations in a witness. The section is therefore
+$\sigma$-compact by the compact argument in Proposition~\ref{borel}.
+Arsenin--Kunugui gives the asserted Borelness, taking empty sections
+off the valid codes in the ambient product of arrays.
+
+\subsection{A family of tori}
+For $t\in\R$ take the real linear isomorphism
+\[
+ L_t(x_1,x_2,x_3,x_4)=(x_1+i x_2+t x_4,\ x_3+i\sqrt2\,x_4)
+\]
+and the torus $T_t=\C^2/L_t\mathbb Z^4$. For $d>2$ append the
+standard identification of $\R^{2d-4}$ with $\C^{d-2}$ to $L_t$
+and use $T_t=\C^d/L_t\mathbb Z^{2d}$. The identification by $L_t$
+on the fixed real torus gives $J_t=L_t^{-1}iL_t$.
+
+These families have Borel codes in both parametrizations. On the fixed
+torus use the members of the chosen basis contained in evenly covered
+neighborhoods, fix lifts of those sets and apply $L_t$ to the lifts.
+For \cite[Definition~7.6]{HK}, use the flat quotient
+metric rescaled to diameter less than one and enumerate the rational
+points of the real torus without repetition. Take all rational balls
+in $\C^d$ whose inverse images under $L_t$ have Euclidean diameter
+strictly less than $1/2$. This is a Borel test by the operator norm.
+Projection to the real torus embeds the closed ellipsoids, so the
+open chart domains are regular open. Arbitrarily small rational balls
+around each point are eligible, so
+the domains cover and give the required finite subcovers by compactness.
+For each dense point the unique
+integer translate of its chosen lift in a given eligible ellipsoid, when
+it exists, gives its coordinate by applying $L_t$. All these choices
+are Borel by enumeration.
+
+The lattices for $t$ and $t+1$ agree. The complex linear shear
+$(z,w)\mapsto(z+iw,w)$, extended by the identity, carries the lattice
+at $t$ onto that at $t-\sqrt2$. In fact it takes $(0,1)$ to $(i,1)$
+and $(t,i\sqrt2)$ to $(t-\sqrt2,i\sqrt2)$, fixing the first two
+generators. Thus every invariant of the types has the dense group
+of periods $\mathbb Z+\sqrt2\,\mathbb Z$.
+
+On the other hand, each type occurs at most countably often. A
+biholomorphism lifts to an affine isomorphism of the universal covers.
+Indeed, its derivative is lattice periodic and bounded on a compact
+fundamental parallelepiped, so it is constant by Liouville's theorem
+on complex lines. The linear part takes one lattice onto the other.
+In real torus coordinates this gives conjugacy of the two tensors
+by a matrix in $\operatorname{GL}(2d,\mathbb Z)$. This group is countable,
+and the tensors are distinct since
+$J_t e_3=(-t e_1+e_4)/\sqrt2$.
+
+Finally, any Borel subset of $\R$ invariant under a countable dense
+group of translations is meager or comeager. If nonmeager it is
+comeager in some open interval by the Baire property, and translates
+of that interval cover $\R$. For a Borel invariant with values in
+a Polish space apply this observation to the inverse images of a
+countable basis. On a comeager set all basis membership tests are
+constant, so the invariant is constant there. Such a set is uncountable
+and cannot lie in a single type. This proves Theorem~\ref{hk}.
+
+\appendix
+\section{A proper ray and a tube}\label{tubes}
+
+For completeness we give the smooth constructions used in
+Section~\ref{raysec}. Only real dimension $m\geq3$ is needed here.
+
+\subsection{The ray}
+A connected noncompact smooth $m$-manifold has a countable locally
+finite cover by relatively compact coordinate balls. Indeed, for a
+compact exhaustion $K_n\subset\operatorname{int}K_{n+1}$, cover
+$K_n\setminus\operatorname{int}K_{n-1}$ by finitely many such balls in
+$\operatorname{int}K_{n+1}\setminus K_{n-2}$, starting with empty
+sets for nonpositive indices. The intersection graph is connected,
+infinite and locally finite. Shortest paths from a fixed ball to
+vertices at arbitrarily large distances admit an infinite sequence
+of compatible initial segments, by finite branching. This gives
+distinct balls $B_0,B_1,\ldots$ with consecutive balls intersecting
+and nonconsecutive balls disjoint.
+
+Join two distinct points in $B_0$ by a straight segment in ball
+coordinates, ending in $B_0\cap B_1$.
+Inductively extend the arc in $B_i$ from its current endpoint to a
+new point of $B_i\cap B_{i+1}$. In ball coordinates choose a broken
+line of two segments which avoids the previous arc except at the
+initial endpoint, with no collinear consecutive tangents at the
+joins. Here are details of the choice. A finite piecewise smooth
+arc inside a chart, including the part of an arc lying in the chart,
+is covered by countably many compact smooth pieces. It has empty
+interior. Having chosen the new endpoint off the old arc, the forbidden
+intermediate vertices lie in the cones from the two endpoints through
+the old arc, together with finitely many lines. These cones are
+countable unions of compact Lipschitz images of bounded rectangles
+in $\R^2$, using bounded ranges of the ray parameter. Such images
+have zero $m$-dimensional volume for $m>2$, by covering a rectangle
+with $O(k^2)$ squares of side $1/k$. Thus a vertex exists inside the
+coordinate ball.
+
+The resulting piecewise smooth arc escapes every compact set by local
+finiteness. Smooth its corners in disjoint locally finite small
+neighborhoods meeting only the incident arcs. In coordinates choose
+a linear functional positive on both oriented one-sided tangents.
+The two pieces form a graph over that coordinate. Extend both smooth
+graphs a little past the corner and interpolate between them with
+a smooth cutoff on a small interval. This preserves embeddedness,
+and the changes can stay within the incident coordinate balls.
+Parametrize the resulting smooth arc by length, rescaling the parameter
+interval to $[0,\infty)$ if necessary. A tail misses any prescribed
+compact set. The endpoint has a short embedded backward extension.
+
+\subsection{The tube}
+After the straightening in Section~\ref{raysec}, take the extended
+ray $e:(-2,\infty)\to M$ parametrized so that $\Gamma=e([0,\infty))$.
+We take $e$ proper on $[-1,\infty)$ with image there disjoint from $A$.
+Choose a smooth frame $V_1,\ldots,V_{m-1}$ complementary to $e'$.
+For instance, take a smooth Riemannian metric by adding locally finite
+nonnegative multiples of coordinate metrics using bump functions
+positive on a smaller cover. The
+orthogonal complements of $e'$ have local smooth frames. They admit
+a frame on the interval by continuing across successive overlapping
+subintervals. On a small overlap keep the old frame and then extend
+its change-of-frame matrix in the next frame by freezing its argument
+smoothly inside the overlap. This keeps the matrix invertible.
+A locally finite subdivision carries this out on the entire interval.
+
+Here is an explicit local construction near the zero section.
+Let $V(u)v=\sum_j v_j V_j(u)$. Take a locally finite smooth partition
+of unity $\lambda_i$ on the interval with compact supports in intervals
+where $e$ lies in coordinate charts $\psi_i$. Starting with $q=e(u)$,
+translate in index order by the rule
+\[
+ q\longmapsto \psi_i^{-1}\big(\psi_i(q)+
+       \lambda_i(u)D\psi_i(e(u))V(u)v\big).
+\]
+Use the identity off the supports. Locally only finitely many operations
+occur, all defined near $v=0$. The resulting smooth map $T(u,v)$ has
+$T(u,0)=e(u)$ and transverse derivative $V(u)$ there, since the
+derivatives in the displacement variable add. It is locally invertible
+along the zero section.
+
+We detail the shrinking needed on the unbounded interval. Choose a
+continuous proper exhaustion $f:M\to[0,\infty)$.
+First take radii small enough on every compact unit interval
+$[j,j+1]$, $j\geq-1$, to ensure local invertibility, avoidance of $A$
+and $|f(T(u,v))-f(e(u))|<1$. Thus each such interval can interact
+only with finitely many others, since $f(e(u))\to\infty$.
+On the union of any two potentially interacting intervals, including
+an interval with itself, $T$ is injective for some uniform positive
+radius. Otherwise two distinct points with the same image and
+transverse coordinates tending to zero would have a subsequential
+limit on the same point of the zero section, by injectivity of $e$.
+This contradicts local invertibility. Take the finitely many resulting
+bounds on each interval, then a smooth positive minorant by a locally
+finite partition of unity. For the latter, use neighborhoods meeting
+only intervals which contain their center and take the minimum of
+those finitely many bounds as local weight. Rescale $v$ by half this minorant to obtain
+the required tube for $|v|<1$. The map extends over $|v|\leq1$ and
+is proper there for $u\geq-1/2$ by the bound involving $f$.
+
+\begin{thebibliography}{99}
+
+\bibitem{H}
+A.~Hatcher,
+\emph{\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}},
+Cambridge University Press, Cambridge, 2002.
+
+\bibitem{HK}
+G.~Hjorth and A.~S. Kechris,
+\href{https://doi.org/10.1215/ijm/1255984956}{The complexity of the
+classification of Riemann surfaces and complex manifolds},
+\emph{Illinois J. Math.} \textbf{44} (2000), 104--137.
+
+\bibitem{KKR}
+J.~Koivisto, D.~Kyed and S.~Raum,
+\href{https://doi.org/10.4171/GGD/597}{Measure equivalence and coarse
+equivalence for unimodular locally compact groups},
+\emph{Groups Geom. Dyn.} \textbf{15} (2021), 223--267.
+
+\bibitem{L}
+A.~Louveau, \href{https://www.imj-prg.fr/wp-content/uploads/2020/prix/louveau1994.pdf}{On the size of quotients by definable equivalence relations},
+in \emph{Proceedings of the International Congress of Mathematicians,
+Z\"urich, 1994}, vol.~1, S.~D. Chatterji (ed.), Birkh\"auser, Basel,
+1995, 269--276.
+
+\bibitem{S}
+H.~P. de Saint-Gervais,
+\emph{\href{https://doi.org/10.4171/145}{Uniformization of Riemann Surfaces}},
+translated by R.~G. Burns, European Mathematical Society, Z\"urich, 2016.
+
+\end{thebibliography}
+\end{document}
