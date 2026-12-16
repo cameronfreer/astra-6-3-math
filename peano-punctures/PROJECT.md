@@ -1,14 +1,28 @@
 # Planar Peano punctures · target and evidence ledger
 
+## Scope and trust boundary
+
+This is local, unpublished work toward [Protocol A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md)
+with a Lean supplement. No public branch, PR, tag or release is planned at this stage.
+The [new paper](manuscript/peano-punctures.pdf) targets the planar result.
+The [transcription](notes/peano-notes.pdf) preserves the other arguments for reference.
+Neither artifact is a claim of completed Protocol A review.
+
 ## Target PP
 
 Source is *Punctures of Peano continua*, December 2026, Theorem 2.4 on pp. 13–14,
 using §1 and Theorems 2.1–2.2 with Lemma 2.3. The supplied PDF has SHA-256
 `5830df271726eef1fd853c269df1c5f3e9db57a55c5afe1b15f316fec8cc2f68`.
-The note is a proposed proof. It is outside this repository. Confirm attribution
-and redistribution terms before including any manuscript.
+The original PDF remains outside the repository. Verify attribution and redistribution
+terms before any public release. The transcription at `4352760` is a reading aid.
 
-Assume a thin infinitary sentence with uncountably many countable model types.
+The original target assumes a thin infinitary sentence with uncountably many
+countable model types. Theorem 1 of the new manuscript at `49bd63f` explicitly
+assumes the intermediate order hypothesis. For one countable pair coloring of the
+interior rationals the action on the completed interval must have uncountably
+many point orbits, with thinness and at most ℵ₁ orbits in each positive finite
+power. The bridge from the original hypothesis remains open for review.
+
 Construct **one** compact, connected, locally connected metrizable subspace X of the
 plane of covering dimension exactly one. Require no free arcs and connected
 complement in X of every finite subset, including the empty set. For every positive
@@ -20,9 +34,9 @@ nonempty perfect antichain, even under CH.
 * Unordered k-element subsets of X, identified when the remaining spaces are
   homeomorphic. All homeomorphisms of the remaining spaces count.
 
-Use injective tuples in the ambient product as codes for k-element sets. An
-alternative formulation using the hyperspace of finite subsets needs a separate
-comparison of perfect-set statements. The CAT(0) construction and the negative
+Use injective tuples in the ambient product as codes for k-element sets. Proposition 3
+also proves thinness informally on the Vietoris hyperspace using local continuous
+enumerations near any set of the prescribed size. The CAT(0) construction and the negative
 results are outside PP.
 
 ## Checked units
@@ -36,31 +50,51 @@ name proof units, not review approvals. See [reproduction commands](README.md).
 | E2 | [Orbits](formal/PeanoPunctures/Orbits.lean) | Finite good sets can be checked point by point. Their complement relation is ambient set equivalence. An infinite family of inequivalent good points supplies equally many distinct complement types at size k+1 by reserving k distinct orbits for fixed deletions. Includes k = 0. Used in E4. |
 | E3 | [Attachments](formal/PeanoPunctures/Attachments.lean) | In a T1 space, iterate deletion on an infinite connected piece with no local cuts. A base and any family of such sectors remain connected after every finite deletion if each seam is infinite. Used in G2. This does not assert that the union has no local cuts. |
 | E4 | [Spectrum](formal/PeanoPunctures/Spectrum.lean) | Given ℵ₁ inequivalent good points and the tuple upper bound, E2 gives exact cardinality on unordered deletions. For the upper bound, choose a tuple per complement class. For thinness, any perfect antichain on injective codes would already be a tuple antichain. No measurable choice is used in the count. |
+| E5 | [Square](formal/PeanoPunctures/Square.lean) | Countability and density of the interior rationals, product splitting, and both directions of the labeled-square characterization. The map need only preserve each union of lines. The comparison is part of the label. |
+| E6 | [Descent](formal/PeanoPunctures/Descent.lean) | One horizontal and one vertical identification generate each product fiber. A homeomorphism preserving and reflecting both relations descends uniquely. The distinct-partner test supplies the unions of lines used in E5. |
+| E7 | [Split](formal/PeanoPunctures/Split.lean) | The closed bit model is compact. Each marked fiber has two choices and every other fiber one. E6 yields the unique increasing action in Lemma 4 once the endpoint relations and labels are given. |
 
 The [audit](formal/Audit.lean) covers the main conclusions. At commit `53bef94`
 the default Lake build passed and the audit reported only the three standard
 Lean axioms listed in the README. No external mathematical premises are added
-as axioms. Published results below are candidates for future work.
+as axioms. At `b8c0225` the build and all 14 inspected declarations passed
+with the same axiom list, including E5–E7. No external solver or numerical
+computation enters the argument. The checks were repeated at `49bd63f`.
 
-## Open units in dependency order
+## Remaining Lean work and review obligations
 
 | ID | Obligation | Why it needs review |
 | --- | --- | --- |
 | M1 | From the infinitary input obtain a countable pair coloring of the ordered rationals with thinly ℵ₁ completed tuple orbits in every positive arity. | The [existing supplement](../smoothings-and-vaught/formal/README.md) covers the input sentence. The cut transfer, finite powers, incidence coding, completion and dense fibers need proofs. |
 | G1 | Construct the Cantor grid, marked disks, residual carpet and null family of carpet sectors with prescribed branch numbers. | Verify disjointness, density, diameter control and accumulation on the intended sides simultaneously. |
 | G2 | Prove the Peano and dimension claims, no free arcs, the hypotheses of E3, and good singleton deletions on the grid. | Check punctured neighborhoods at seam endpoints and limits of distinct sectors. Local connectedness alone does not give E1. Check the carpet facts and the countable closed sum theorem for covering dimension. |
-| G3 | Recognize the grid and codes intrinsically and descend every ambient map to the labeled square. | Recover the apexes and their branch counts, horizontal versus vertical sides, gap-endpoint quotient and diagonal increasing order action. With M1 and G2 this should supply E2's good points. |
+| G3 | Recognize the grid and codes intrinsically and descend every ambient map to the labeled square. | Recover the apexes and their branch counts, and the horizontal versus vertical segments. Identify the resulting endpoint relations with E6. The quotient action is now checked in E5–E7. With M1 and G2 this should supply E2's good points. |
 | G4 | Lift all required actions with finite-point control. | Audit Banakh–Repovš, Theorem 2, against Lemma 2.3, including tameness, vanishing and continuity at the boundary. Check crosscuts and uniform control in long thin rectangles separately. Nullness of the disks does not imply nullness of the rectangles. |
 | D1 | Bound tuple orbits and prove thinness, then assemble PP via E3 and E4. | Give Borel records and prove countable refinement orbit by orbit. Check analyticity, category and the Mycielski argument of §1. A cardinal bound alone cannot prove thinness. |
 
-A useful next milestone is the G3 descent for a labeled square with its two
-rational line families already distinguished. It isolates the order argument
-from carpet topology. In parallel mathematically, G2 must produce exactly
-`GoodDeletion {x}` at grid points and `NoLocalCuts` on each individual carpet.
+Next formalization step is the weighted embedding of E7 into the line in §2.
+Check the gap endpoints, absence of other gaps and the action on the bits before
+identifying the open segments in the planar grid.
 
-## Review investigation
+## Application and findings ledger for the focused draft
 
-The adjacent [SV project](../smoothings-and-vaught/PROJECT.md) declares
+Evidence below concerns `49bd63f` with Lean sources at `b8c0225`. It records
+author-side checks only. Open source checks and incomplete formalization are
+different statuses. No outside reports have been received.
+
+| ID | Location | Check and outstanding work |
+| --- | --- | --- |
+| A1 | Theorem 1, §§1–5 | Proposition 5 supplies finite connectivity and good points. Corollary 6 uses Lemma 4 to separate good orbits. Lemmas 7–9 supply lifts for the count in §5. Lemma 10 and Proposition 3 transfer thinness and the bounds. Recheck assembly after the following source and geometry checks. |
+| A2 | Proposition 5 | Read Bonk, [ICM 2006, vol. II, p. 1363](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2006.2/ICM2006.2.ocr.pdf#page=1373), Theorems 7.1–7.2. Include the exterior Jordan domain on the sphere. The interiors are dense, closures disjoint and diameters null. The resulting carpet is a planar locally connected continuum of dimension one without local cuts. Check corrections, the countable closed sum theorem and the interval parametrization theorem against published sources. |
+| A3 | Lemma 9, §§4–5 | Read Banakh–Repovš, [CMUC 54 (2013), Theorem 2](https://dml.cz/bitstream/handle/10338.dmlcz/143268/CommentatMathUnivCarolRetro_54-2013-2_5.pdf#page=7). The cover controls the map by intersecting stars of closed components. Lemma 9 proves shrinking at the boundary using the distance-to-complement cover. Check corrections and the conventions for tame balls and vanishing in each use, especially after removing finitely many disks and ordinary points. |
+| A4 | Lemmas 7–8 | Check planar Schoenflies, annulus interpolation, finite motions and the simultaneous crosscut construction. Long rectangles require a separate uniform estimate because a fixed horizontal gap can occur infinitely often. The marked disks and the additional dense family are treated in separate steps. |
+| A5 | Proposition 3, Lemma 10, §§5–6 | The paper now gives the binary avoidance construction and the local Vietoris argument. Verify the background results on Polish hyperspaces, Cantor subsets, analytic Baire property, continuity on a comeager set, Kuratowski–Ulam and countable dense orders. Verify the orbit count after selecting representatives without assuming a Borel transversal. |
+| F1 | §6, Proposition 11 | The source note invokes a companion simultaneous cut theorem. Its TeX and PDF were unavailable. The neighboring [smoothing paper](../smoothings-and-vaught/manuscript/smoothings-and-vaught.tex) v1.3.0, §1 and Appendices A–B, treats individual branches. A single-orbit count alone does not give finite powers. The new draft states the order hypothesis, proves a conditional tree reduction and proposes simultaneous stabilization at one common level. Audit the finite extension and gluing assumptions before claiming the original target. |
+| R1 | Artifacts | Local PDF builds of the paper and transcription used pdfTeX 1.40.25, TeX Live 2023/Debian. Final passes were free of warnings and overfull boxes. The transcription rebuilt with identical extracted text. Reproduction commands are in the [README](README.md). The original note, the paper and the Lean export have distinct scopes. |
+
+## Earlier review investigation
+
+Protocol A plus the formal supplement is the present target. The adjacent [SV project](../smoothings-and-vaught/PROJECT.md) declares
 [Protocol A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md).
 At base `d117bdd` there was no repository-wide contribution guide or PR template.
 No public rule requiring B for this repository was found. The maintainer's
