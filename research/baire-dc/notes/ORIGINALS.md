@@ -32,3 +32,17 @@ These are working texts. The version labels, review scope and corrections are gi
 | [fresh_referee_transfer.md](work/fresh_referee_transfer.md) | 63e49aba3ab02413366acbf29d5eeedb84a2ccf48ced9e1cbc0d2ee9e19dd6db | Original |
 | [countable_generation_and_internal_chang_choice_2026-12-03.md](work/earlier/countable_generation_and_internal_chang_choice_2026-12-03.md) | 89b20dd7555339af92e71f1963682b53205922a73218a8f3f5fa577d33fb89a3 | Original |
 | [symmetric_free_tower_projective_bp_and_choice_boundary_2026-12-02.md](work/earlier/symmetric_free_tower_projective_bp_and_choice_boundary_2026-12-02.md) | c81aad6a39b55ed55e8102dfc47f9ce0d4f999697a67c12aa7a265a4b156c9e3 | Links edited |
+
+## Supplement of 2 December 2026
+
+These five exploratory texts bring the inventory to 33 files. The [guide](../RESEARCH.md#exploratory-notes-from-2-december) identifies their hypotheses and which earlier references they supply. Remarks about missing companions in the first selection reflect its original scope. The final relative link in the Suslin-tree note still resolves to the archived 1 December reordering note.
+
+Four texts are unedited. In the designated-factor note the reference to a separate Universal Meager subiteration argument now points to the scope discussion in the guide. This is the sole edit. Its distributed SHA-256 is ea6d1685ab6b3c62e6360de981c8330fd32a0df08e98f83f23ea45f5f8df5a43.
+
+| Historical text | Source SHA-256 | Copy |
+| --- | --- | --- |
+| [changing_bases_in_free_attachments_2026-12-02.md](work/supplement/changing_bases_in_free_attachments_2026-12-02.md) | 453b5f58d18d1eee2d3d539352ed34e16eacade1599d630509c747734515b376 | Original |
+| [relative_cylinder_certificates_2026-12-02.md](work/supplement/relative_cylinder_certificates_2026-12-02.md) | af23a65e1744011d765577a88f09ee10680b8895332e96f0f0b34759af965965 | Original |
+| [designated_ground_factor_fan_2026-12-02.md](work/supplement/designated_ground_factor_fan_2026-12-02.md) | 4942324ab6db687000e69e95e9ccfae63bf5e8ffd2828ad9bea189f3105c952d | Links edited |
+| [nonabsorption_of_full_um_by_sweet_cohen_continuations_2026-12-02.md](work/supplement/nonabsorption_of_full_um_by_sweet_cohen_continuations_2026-12-02.md) | 1cadc8cef4d978de3bdb978bc508ddecaaedbbd328b2df0446d877d78322185e | Original |
+| [limit_amalgamation_suslin_obstruction_2026-12-02.md](work/supplement/limit_amalgamation_suslin_obstruction_2026-12-02.md) | 165ed9c3014cedb93f1848d46ebbcf32ca5fdf9182a749fe2772db89a5653932 | Original |

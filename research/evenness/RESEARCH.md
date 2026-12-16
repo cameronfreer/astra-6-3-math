@@ -85,7 +85,9 @@ python evenness/scripts/verify.py
 python evenness/scripts/verify.py --require-same-pdf
 ```
 
-The first checks the twelve manifest entries and runs the exact algebra tests, including 128 relative transformations and pullbacks and the missing-term negative control. The second also performs three pdfLaTeX passes and compares PDF bytes using the [documented environment](../../evenness/verification/RELEASE.md#c2-integrity-and-typesetting).
+The earlier 64-case algebra checker was not recovered. The release supplies the 128-case successor.
+
+The first command checks the twelve manifest entries and runs the exact algebra tests, including 128 relative transformations and pullbacks and the missing-term negative control. The second command also performs three pdfLaTeX passes and compares PDF bytes using the [documented environment](../../evenness/verification/RELEASE.md#c2-integrity-and-typesetting).
 
 The working texts have their own [manifest](notes/SHA256SUMS). Run `sha256sum -c SHA256SUMS` inside `research/evenness/notes/` with GNU coreutils, or compare the individual SHA-256 digests using the tool of your choice. The [collection guide](notes/README.md#how-to-use-these-sources) explains how to typeset a standalone text.
 

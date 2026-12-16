@@ -6,12 +6,12 @@ Each project contains a manuscript and its verification record. The research gui
 
 These supplements accompany the existing releases under the [research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md#publish-the-cumulative-research-handoff). The original tags and release inventories are unchanged. Each guide identifies the available source material, edits and missing history. A reconstruction describes what the surviving evidence supports. The research archive does not confer a new mathematical review.
 
-The index covers **18 projects and 28 release tags**. See the individual guides for the limits of historical coverage.
+The index covers **18 projects and 28 release tags**. The [coverage and omissions table](research/COVERAGE.md) identifies the recoveries, edits and missing history for each project.
 
 | Paper | Research | Materials | Releases covered |
 | --- | --- | --- | --- |
 | [The Baire property and dependent choice of length ω₁](baire-dc/) | [Research guide](research/baire-dc/RESEARCH.md) | Originals and linked copies | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/baire-dc-v1.0.0/baire-dc) |
-| [Five pieces from a single free ultrafilter](banach-tarski/) | [Research guide](research/banach-tarski/RESEARCH.md) | Original and hash-matched reconstruction | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/bt-v1.0.0/banach-tarski) |
+| [Five pieces from a single free ultrafilter](banach-tarski/) | [Research guide](research/banach-tarski/RESEARCH.md) | Originals, recovered states and reconstruction | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/bt-v1.0.0/banach-tarski) |
 | [Counting complex structures on a fixed manifold](complex-structures/) | [Research guide](research/complex-structures/RESEARCH.md) | Original and verified recoveries | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/complex-structures-v1.0.0/complex-structures) |
 | [Countable covers of the reals in L(S, ℝ)](countable-covers/) | [Research guide](research/countable-covers/RESEARCH.md) | Original notes and guide | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/countable-covers-v1.0.0/countable-covers) |
 | [Pairing, halving and doubling infinite sets in ZF](evenness/) | [Research guide](research/evenness/RESEARCH.md) | Originals and provenance | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/evenness-v1.0.0/evenness) |
@@ -32,3 +32,5 @@ The index covers **18 projects and 28 release tags**. See the individual guides 
 ## Checking the archive
 
 The [release table](research/RELEASES.tsv) pins each covered tag to its original commit. The [SHA-256 manifest](research/SHA256SUMS) covers the index, release table, guides and accompanying files. From the repository root, run `sha256sum -c research/SHA256SUMS` on a checkout with Git line endings preserved. For the original proof checks, use the instructions in the corresponding tagged project.
+
+The [portable checker](research/verify.py) also verifies the project index. Run `python research/verify.py` from a source archive. In a Git clone with the tags fetched, run `python research/verify.py --tags` to compare version tags with their recorded commits. The checks establish file integrity and coverage only.
