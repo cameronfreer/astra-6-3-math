@@ -1,0 +1,29 @@
+# Project and proof boundary
+
+**Version 1.0.0 · 16 December 2026 · Protocol_A, edition 2**
+
+The paper is [Lebesgue measurability and a charge on the integers](manuscript/charge-and-lebesgue-measurability.pdf), with [standalone TeX](manuscript/charge-and-lebesgue-measurability.tex). The proof checks are in the [inventory](verification/CLAIMS.md).
+
+## Targets
+
+In both constructions a charge is a function $m\colon\mathcal P(\omega)\to[0,1]$ on **all** subsets in the final model, zero on every singleton, of mass one on $\omega$, additive on every disjoint pair. LM means that every subset of the line is Lebesgue measurable for outer measure defined by countable interval covers. DC is dependent choice for arbitrary serial relations on nonempty sets.
+
+**T1 · Finite supports.** Over any ZFC ground construct a symmetric extension satisfying ZF, LM and existence of a charge. Its $\omega_1$ is the ground $\beth_\omega$ and has countable cofinality. Countable choice for sets of reals fails. Show equiconsistency of ZF with ZF plus LM and a charge.
+
+**T2 · Dependent choice.** Over any ZFC ground with a strongly inaccessible cardinal $\kappa$, construct a symmetric extension satisfying ZF, DC, LM and existence of a charge. Its $\omega_1$ is $\kappa$. Prove closure in the full generic extension under sequences of members of the symmetric model indexed by any ordinal $<\kappa$. Show equiconsistency of ZF plus DC, LM and a charge with ZFC plus one strongly inaccessible cardinal. Use the published lower bound in CF-10.
+
+**T3 · Simultaneous agreement and integral identities.** In each construction allow any one prescribed charge of the ground on its old subsets of $\omega$. For each sequence of arbitrary subsets of the line supply a sequence of real Borel codes with all symmetric differences contained in a single Borel null set given by a real code. For the resulting $m$, define $L_m$ on bounded real sequences by uniform approximation from finite-range sequences. Prove the coin-space integral identity for all uniformly bounded sequences of arbitrary real functions. Prove universal measurability on the product cube $[-1,1]^\omega$ and the barycenter formula for every Borel probability, with completed integrals. Obtain the identity for every uniformly bounded sequence of measurable real functions on any complete probability space. Measurability extends to complete σ-finite measures. The integral formula is for finite measures. A shift-invariant version may be obtained by composing with Cesàro averages, which can change the prescribed charge. In particular both consistency strengths are unchanged on asking for a medial limit.
+
+**T4 · Other consequences.** In each extension obtain a total finitely additive isometry-invariant volume on $\mathbb R^3$ agreeing with Borel volume. No finite equidecomposition duplicates a ball of positive finite volume. Check also the introductory ZF observations on the impossibility of two-valued charges under LM and the failure of the Baire property for a particular set given by any charge.
+
+## Parameters and representations
+
+* The two consistency assertions use their stated ground theories, the constructible universe for the reduction from ZF in T1, and the application of Shelah in T2. These are relative consistency results. No countable transitive ground assumption or further conditional mathematical input is required.
+* Write $\Lambda=\omega$ or $\kappa$, respectively. A condition consists of a labelled chart from §2 on fewer than $\Lambda$ distinct labels from $\Lambda$, including the fixed root, and a positive element of its top algebra. The second system permits increasing chains of nonzero limit length below $\kappa$. Types retain ordered inputs, embeddings and occurrences. Supports are given by pointwise stabilizers of sets of labels of size $<\Lambda$.
+* A law is an ultrafilter in a choice world on finite partitions with dyadic endpoints and ordinal tags, with minimum escaping and mesh tending to zero as in §4. Tests use actual finite tables, including boundaries between equal marks. All arities in a kernel are positive and finite. The variance bound (6.1) has constant one for all nonnegative dyadic step weights and all bounded tests with the stated coordinate bounds into separable real Hilbert spaces. The alphabet in the final assignments is $\omega$. Intermediate alphabets range over all nonzero limit ordinals.
+* The proof solves a single assignment problem for all chart types and all ancestor occurrences, first conditionally in Theorem 6.1, then at every finite height in Proposition 9.1 and for both entire systems in Theorem 9.3. No bound on original chart height is assumed in that last step. Agreement is for the specified tests, and the algebraic identities of kernels are identities of full laws as in §6.1.
+* Real parameters and simultaneous representatives use ordinary well-founded codes. Arbitrary members of a Borel sigma algebra in ZF are handled by uniqueness of laws without a global coding assumption. Auxiliary filters and ultrafilters are chosen only in the ground and individual choice extensions. The graph assembled into a single symmetric name is the charge graph.
+
+## Evidence and distribution
+
+The only intended release location is the `lm-charge/` directory of [elliotglazer/astra-6-3-math](https://github.com/elliotglazer/astra-6-3-math) at the tag in [RELEASE](verification/RELEASE.md). That file lists the review scope, audit boundaries and reproduction commands. There is no numerical or computer-assisted premise. [check.py](verification/check.py) tests file integrity, references and optional typesetting. No private logs, credentials, unlicensed copies of external works or unrelated research files are part of the release. Further changes to the main result require a new version with a complete paper.
