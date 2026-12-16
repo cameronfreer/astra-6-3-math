@@ -1,0 +1,137 @@
+\subsubsection*{A rational template for the torsion piece}
+Here we give a finite search for the one block needed in
+Section~\ref{cap}. Merely knowing that some finite description
+exists would leave a choice in the algorithm. All searches below
+take the first successful finite code, in the order specified above.
+
+Write $E=[-6,6]^3\times[-3,3]^2$ with coordinates $(x,y)$.
+Use the part $\|x\|_2\ge1$ as the shell. Inside the hole use a
+three-handle given by a smooth embedding on the closed unit balls
+$(a,b)\in D^3\times D^2$ of the form
+\[
+  (a,b)\longmapsto
+   \left(\frac{p(a,b)}
+   {\sqrt{\|p(a,b)\|_2^2+(1-\|a\|_2^2)q(a,b)}},\,r(a,b)\right),
+\]
+where $p,q,r$ are rational polynomial tuples of lengths $3,1,2$.
+Require $q>0$, positive denominator, $r\in(-1,1)^2$, injectivity
+and nonsingular derivative everywhere. On $\|a\|_2=1,\ b=0$
+require that the first component takes the value $(1,0,0)$ at
+exactly seven points, all regular with positive sign in the usual
+sphere orientations. These are first-order tests over the ordered
+reals. They make the attachment transverse to the inner wall and
+give degree seven by the local degree formula.
+
+For termination start with the smooth neat product neighborhood
+$(f,g)$ of the banded discs of Section~\ref{cap}, using bands away
+from the indicated direction. Shrink the transverse discs as needed.
+The quotient $(1-\|f\|_2^2)/(1-\|a\|_2^2)$ extends smoothly and
+positively across $\|a\|_2=1$ by transversality, by division in a
+collar coordinate. Taking this quotient for $q$, $f$ for $p$ and
+$g$ for $r$ gives the formula before approximation. Approximate
+the three functions together with first derivatives by rational
+polynomials. For example extend smoothly to a box and use Bernstein
+polynomials. Uniform convergence follows by concentration of the
+binomial averages, and the differentiated averages use first
+difference quotients converging uniformly to the derivatives.
+One may then approximate the finitely many coefficients. Embedding
+persists by uniform local invertibility on small convex patches
+and separation of pairs away from the diagonal on this compact
+domain. Regular preimages and their signs persist by the same
+local estimates and compactness off their neighborhoods. Thus a
+successful code exists.
+
+Let $H$ be the closed union of shell and handle. We describe how to
+replace it by a rational polyhedron, unchanged for
+$\|x\|_\infty\ge3/2$. All frontiers for this step are relative to $E$.
+Write $A=\operatorname{Fr}_E H$. Search for a rational polynomial
+vector field $v$ and a positive rational $\epsilon$ such that
+\[
+       (a,t)\longmapsto a+t v(a)
+       \quad(a\in A,\ -\epsilon\le t\le\epsilon)
+\]
+is injective, has image in $E\cap\{\|x\|_\infty<3/2\}$, and its
+open strip is a relative neighborhood of $A$ open in $E$. Require
+that negative parameters lie in the interior of $H$, positive
+ones outside $H$, and that the strip preserves the faces of $E$
+in both directions. Search \emph{simultaneously} for a rational
+piecewise linear function on a finite rational triangulation of
+$E$, positive in the interior of $H$ and negative outside $H$
+off the open strip, with precisely one zero on each segment, separating
+positive from negative in that order. The closed nonnegative region
+is the desired block. The root parameter depends continuously on
+$a$ by compactness and uniqueness. Reparametrize each segment
+linearly on the two parts, fixing the ends and taking zero to that
+root. This gives a homeomorphism of $E$, extended by the identity
+off the strip, carrying $H$ to the new block.
+
+We verify existence of these certificates. Locally the frontier
+is a smooth wall or the crease of two transverse smooth walls.
+At the crease use the maximum of two smooth defining functions
+with the positive side inside. This description follows from the
+product handle coordinates and the transverse attaching face.
+Near the $y$ faces only the cylinder $\|x\|_2=1$ occurs.
+There is a smooth field pointing strictly out across every active
+wall, obtained by averaging local choices on sufficiently small
+patches. Take zero $y$ components near the $y$ faces. Polynomial
+approximation still gives strict inequalities and can preserve
+tangency there by including factors $9-y_i^2$ in the corresponding
+components. For sufficiently small $\epsilon$ the straight segments
+give the stated collar. Indeed the maps $u\mapsto u+tv(u)$ have
+local inverses with derivatives uniformly close to the identity.
+For fixed image point the inverse moves strictly inwards across each
+local wall as $t$ increases, so it crosses the frontier exactly
+once for points near the middle of the strip. This argument also
+works about every interior parameter and relative to the box faces.
+Compactness excludes collisions between separated patches.
+
+For completeness, a rational piecewise linear sign function with
+the required single crossing exists for such a sufficiently thin
+strip. On a finite cover use the local defining functions just
+described, and constants of the correct sign off the frontier.
+Average with a fixed rational piecewise linear partition of unity,
+obtained from the vertex functions of a fine triangulation.
+Near $A$ the local functions decrease along the segments at a
+uniform strictly positive rate in absolute value. The terms from
+differentiating the weights are uniformly small there, since each
+local function vanishes on the frontier in its patch. The same
+strict decrease holds for the following piecewise linear approximation.
+Interpolate each smooth branch on a fine regular grid triangulation
+with rational nodal errors $o(h)$ for mesh $h$, then take the
+indicated maxima. The affine gradients converge uniformly to the
+smooth gradients on each branch by the difference quotient estimate.
+For multiplication by the weights use a piecewise linear interpolant
+of the product on a rational rectangle in two variables, with zero
+on the zero-weight edge. Its slopes converge uniformly to the two
+partial derivatives. Composing and refining gives a rational
+piecewise linear function. On every linear piece along each segment
+the preceding strict derivative bound persists for sufficiently
+fine meshes. Off the open strip uniform approximation preserves
+the strict signs by compactness. This proves termination.
+
+Here is one implementation of the real tests in both searches.
+For eliminating one quantified variable, branch on coefficient
+zeros and degrees. For the nonconstant polynomials take their
+product $f$. Every attainable sign list occurs at a real root of
+$f f'$ or at one of the two infinities, by Rolle's theorem on the
+bounded complementary intervals. If there are no nonconstant
+polynomials use just the constant tests. Take the squarefree part
+$h$ of $f f'$ by Euclidean division. For each product $g$ of the
+tested polynomials with exponents $0,1,2$, take the signature of
+the matrix of the form
+\[
+              (u,w)\longmapsto
+        \operatorname{Tr}(g u w)\quad\text{on }\R[X]/(h)
+\]
+where the trace is that of multiplication. It is the sum of the
+signs of $g$ at the real roots of $h$. Indeed real factors give
+one-dimensional forms and a conjugate pair gives a zero form or
+a plane of signature zero. These sums determine all sign counts,
+since $1,s,s^2$ form a basis of functions on $\{-1,0,1\}$ and we
+can take their products. Polynomial division and symmetric elimination
+with sign and zero tests give finite case distinctions in the other
+coefficients. For a nonzero off-diagonal entry with zero diagonal
+one can first add two basis vectors to obtain a nonzero pivot.
+Positive square roots are specified by their defining equations and
+signs. This eliminates quantifiers successively and decides all
+tests above, including relative openness by the ball criterion.

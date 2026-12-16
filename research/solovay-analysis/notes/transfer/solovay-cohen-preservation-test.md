@@ -1,0 +1,22 @@
+# A sentence-by-sentence forcing criterion
+
+Work first in a transitive ZFC universe V where the reals of each L[d] are countable. Fix Q(x,y) of complexity Π¹₂ with real parameters and put θ = ∀x ∃y Q(x,y). With Cohen forcing C, the following are equivalent:
+
+* The top condition forces θ over V.
+* Every real-coded Cohen reading u has a comeager set of inputs t on which a Borel reading v witnesses Q(u(t),v(t)) in V.
+
+Here readings include all nice names for reals. On the dense Gδ domain of a nice name's antichain computation each bit can be evaluated by search. Conversely an oracle reading total on a comeager set can be represented by such a name, with the error cover included in a real parameter when necessary.
+
+For the forward implication take any input name. By the maximum principle choose one real name for its witness and take a real d coding both nice names and the formula parameters. In L[d] the top condition forces Q of those same names. Otherwise an L[d]-condition would force its negation there; a V-generic through that condition would also be L[d]-generic, contradicting Shoenfield absoluteness between L[d,G] and V[G]. The antichains remain maximal in the smaller ground, since their maximality in the countable Cohen order is arithmetic. Every Cohen real over L[d] now evaluates the names to a successful pair in V, again by Shoenfield absoluteness. Those reals form a comeager set in V.
+
+Conversely, take any input name and use the second clause to choose an output reading. Code the two readings, their domains and the comeager success set (a dense Gδ subset suffices) into d. If any condition forced failure of Q over L[d], take in V an L[d]-Cohen real through it. This real is in the dense Gδ success set, contradicting Π¹₂ absoluteness. Thus the top condition forces success in L[d], and the two names work in V[G] for every V-generic G. This holds for every input name and proves the forward forcing statement.
+
+In particular, for a *fixed* relation total in V, failure of the matched-pair test of solovay-single-cohen-test.md is equivalent to Cohen forcing destroying its totality. Weak homogeneity makes this destruction forced by the top condition for ground real parameters. This identifies what a separating example must do at the level of one specific sentence.
+
+For the boldface scheme, preservation by Cohen forcing of all true Π¹₄ totality sentences gives full one-step Σ¹₄ Cohen absoluteness in this ZFC setting (using the usual prenex projective classes). Negation gives downward absoluteness for Σ¹₄. For upward absoluteness, keep a ground real witnessing the first existential and apply preservation to the remaining Π¹₃ formula with that parameter, padding it to Π¹₄. The converse is immediate. This scheme-level observation uses real parameters even if the particular transfer question is lightface.
+
+Müller and Schlicht give a general ideal-forcing characterization for pointclasses, incorporating regularity of partial domains (Theorem 4.2). They posed the broader question whether projective BP implies projective uniformization up to meager sets (Question 6.2). The fixed-sentence argument above assumes countability of the reals of L[d] and uses ZFC in V. It does not transfer their theorem wholesale to a Henkin model of analysis or derive finite-fragment realizability.
+
+For clarity, if Σ¹₃ sets have BP, total and partial uniformization agree at the level of the *boldface scheme* here. Given a partial Π¹₂ relation R and a nonmeager Borel condition B, its projection D has BP. If B minus D is nonmeager, refine B to a nonmeager Borel subset disjoint from D. Otherwise take a nonmeager Borel A contained in B ∩ D. Extend the restriction of R to A by giving every x outside A the singleton section {0}. This gives a total Π¹₂ relation with Borel parameters. Its comeager uniformizer restricts to a nonmeager Borel subset of A, as required. Conversely local partial uniformization of all Π¹₂ relations applies to each pullback of a total relation. Combine the Borel partial selectors on countably many pieces: a maximal family of nonmeager Borel domains disjoint modulo meager is countable (ccc), and its union is comeager by the local refinement property. Discard the meager intersections to paste the selectors. Thus under the BP hypothesis Theorem 4.2 with n=3 applies to the total-only scheme as well. This argument does not turn a statement about just one Q into a pointclass-wide assumption.
+
+Source: [Müller and Schlicht, Uniformization and Internal Absoluteness](https://arxiv.org/pdf/2108.09688).

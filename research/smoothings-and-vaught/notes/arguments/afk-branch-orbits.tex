@@ -1,0 +1,143 @@
+% Standalone note. Compile with pdfLaTeX twice. No external files required.
+\documentclass[11pt,oneside,letterpaper]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,
+  headheight=14pt,headsep=18pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A fixed tree for the smoothings construction},
+  pdfauthor={ChatGPT},pdfsubject={Branch orbits and the Vaught counterexample of Ackerman, Freer and Knight}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newtheorem*{prop}{Proposition}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\title{A fixed tree for the smoothings construction}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+The auxiliary theory $S$ of Ackerman, Freer and Knight \cite{afk}
+already contains the tree needed to pass from models to cuts in
+\cite{sv}. The key is the order of the quantifiers in their Lemma~3.9.
+We may fix the entire unmarked structure before choosing the system
+to be represented.
+
+\begin{prop}
+There is a computable countable structure $B$ with a distinguished
+rooted tree $P$ of height $\omega$ such that every node has infinitely
+many children, the action of $\Aut(B)$ on $[P]$ has exactly $\aleph_1$
+orbits, and $[P]$ has no nonempty perfect set of pairwise inequivalent
+branches. The levels, parent map and a listing of the children of each
+node are uniformly computable.
+\end{prop}
+
+\begin{proof}
+Use the unmarked construction of \cite[Lemma 3.3 and the proof of
+Proposition 3.6]{afk} over $(\Q,<)$ with $t_i=i$ for $i\ge0$ and no
+unused elements. Retain all the structure except the mark predicates
+$C_i$. In particular retain the thresholds, similarities, edge tables
+and transport maps. Call this structure $B$. Take $P$ to consist of
+the levels $N_i$ for $i\ge1$ with their parent maps and an added root.
+The extension axiom S5 supplies arbitrarily many children of any
+node. One can request a fresh child with no prescribed edge images,
+at similarity $t_0$ to the other nodes at its level in the request.
+
+\smallskip
+\noindent\emph{Recovering a branch.}
+For $b=(b_i)_{i\ge1}\in[P]$, form $B_b$ by putting
+\[
+                 C_i^b=\{x\in N_i:v_i(x,b_i)\ge t_i\},
+                 \qquad v_i(x,x)=\infty .
+\]
+These are compatible balls by the parent inequality in S1. The
+remaining axioms, including S5, ignore the marks, so $B_b\models S$.
+If $c$ is an infinite marked path, then for any $j\ge i$,
+\[
+              v_i(c_i,b_i)\ \ge\ v_j(c_j,b_j)\ \ge\ t_j .
+\]
+The thresholds are cofinal and similarities off the diagonal are
+rational. Hence $c_i=b_i$ for every $i$. Every isomorphism
+$B_b\cong B_c$ therefore carries $b$ to $c$ and restricts to an
+automorphism of $B$. Conversely such an automorphism carries the
+balls to the corresponding balls. Thus
+\[
+       b\mathrel{E_{\Aut(B)}}c\quad\Longleftrightarrow\quad B_b\cong B_c .
+\]
+
+\noindent\emph{Lower bound.}
+Along a marked path, AFK follow hyperedges under the transport maps,
+keep those carried forever and identify eventual equals. The induced
+system of finite blocks is invariant under isomorphism. For every
+countable ordinal $\alpha$, \cite[Lemma 3.16]{afk} gives a countable
+system of deletion height $\alpha$ by taking a linear order with
+well-founded initial segment of type $\alpha$. By
+\cite[Lemma 3.9]{afk}, each such system occurs along a path in this
+very $B$. Distinct heights give distinct orbits.
+\newpage
+\noindent\emph{Upper bound and thinness.}
+By \cite[Lemma 3.1]{afk} each $B_b$ has a graph presentation
+$G_b$ satisfying their graph theory $T$, unique up to isomorphism
+over its centers. Isomorphisms of the graphs induce isomorphisms on
+the centers, and isomorphisms on the centers lift. Consequently
+\[
+                b\mathrel{E_{\Aut(B)}}c
+                    \quad\Longleftrightarrow\quad G_b\cong G_c .
+\]
+The main theorem of \cite{afk} bounds the number of these orbits by
+$\aleph_1$. This argument covers every branch, including those with
+only finitely many survivors.
+
+We can take $b\mapsto G_b$ continuous on a fixed countable domain.
+The atomic diagram of $B_b$ varies continuously since the only
+variable facts are the marks and each depends on a single node.
+In the construction of \cite[Lemma 3.1]{afk} fix the enumeration of
+centers and a fair schedule of finite triangle extensions. Each finite
+step checks only finitely many literals on the centers. Add a blank
+triangle at every stage as well, give successive pairs of tips fresh
+consecutive indices, and leave all unspecified cross-pairs blank.
+No old adjacency changes. Thus each output bit depends locally on
+finitely many input bits. Equivalently, the finite query rule in
+\cite{code} gives such a presentation directly.
+
+A nonempty perfect antichain of branches would contain a Cantor
+antichain, since $[P]$ is Polish. Its continuous image would be a
+Cantor antichain of graphs, by compactness and injectivity on this
+set. This contradicts \cite[Lemma 3.17]{afk}.
+
+\smallskip
+\noindent\emph{Effectivity.}
+Use rational order values and label each element by its sort when
+introduced. Dovetail the finite unmarked extension requests over
+rational parameters while increasing the height. Admissibility is
+decidable by recursion on finite block size. The extension procedure
+in \cite[Lemma 3.3]{afk} uses finite tests and fresh rational values,
+which can be chosen by search. On a given tuple the atomic facts
+are fixed once its entries and the required levels are present.
+This computes the diagram of $B$. Listing children in order of
+appearance terminates for every requested index by S5.
+\end{proof}
+
+\noindent\textbf{Application.}
+Apply the dense rational coloring and lexicographic construction
+of \cite[\S1]{sv} to $P$. Branch cuts give exactly the orbits above.
+The other cuts contribute at most countably many orbits. The
+realization theorem of \cite{sv} therefore gives the example in
+each dimension $n\ge44$. The effective construction can start with
+this same $B$. The general reduction for arbitrary thin infinitary
+sentences in Appendix~A of \cite{sv} is a separate assertion.
+
+\begin{thebibliography}{9}
+\bibitem[AFK]{afk} N.~L. Ackerman, C.~E. Freer and R.~W. Knight,
+\emph{A short counterexample to the first-order Vaught conjecture},
+\href{https://hexagonmath.org/2612.02175v1}{Hexagon 2612.02175v1} (2026).
+\bibitem[Code]{code} N.~L. Ackerman, C.~E. Freer and R.~W. Knight,
+\href{https://github.com/cameronfreer/vc-simpler/blob/main/VCSimpler/FO/AuxiliaryComputablePresentation.lean}{\texttt{vc-simpler},
+\texttt{AuxiliaryComputablePresentation.lean}},
+\texttt{GraphQueries.edge\_iff} and \texttt{graphOfDiagram\_presents}.
+\bibitem[SV]{sv} \emph{An open manifold with exactly $\aleph_1$
+smooth structures up to diffeomorphism}, manuscript, draft D6 (2026).
+\end{thebibliography}
+\end{document}

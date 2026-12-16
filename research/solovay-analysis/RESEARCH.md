@@ -44,7 +44,15 @@ $$
 
 **One bound must work for every real.** In ZF the guards make $a=\omega_2^{\mathrm{HOD}}$ countable. Each $y$ lies in a set-generic extension of HOD inside the universe. Above the size of that forcing the proof finds a club of suitable heights and takes a ground subclub. Covering in HOD bounds the constructible cofinality of a suitable point. A countable hull in a constructible universe over real parameters converts the data into one coded certificate. A separate constructible level can certify the cofinal map. No countable family of choices in ambient ZF is needed. See [A01–A05](../../solovay-analysis/verification/CLAIMS.md), [F01–F04](../../solovay-analysis/verification/FOUNDATIONS.md) and [S01](../../solovay-analysis/verification/SOURCES.md).
 
-## Original notes and changes of strategy
+## Early attempts at projective transfer
+
+The first version of this guide covered the nine notes cited in the release. The [earlier transfer investigation](notes/transfer/README.md) adds 74 working notes dated 10–11 December 2026. The [inventory](notes/transfer/ORIGINALS.md) distinguishes 67 unaltered originals from seven copies with background references edited and records the changes and file digests.
+
+[T19](notes/transfer/solovay-finite-fragment-reflection.md) asks whether SA proves $\theta\to\operatorname{Con}(\Delta+\theta^*)$ for each closed $\Pi^1_4$ sentence $\theta$ and each fixed finite $\Delta\subseteq\mathrm{ZF}$. [T67](notes/transfer/solovay-countable-witness-sections.md) develops a positive argument assuming projectively specified nonempty countable sets of witnesses. [T32](notes/transfer/solovay-bounded-elementary-limits.md) explains why certain directed limits cannot repair failed totality, and [T52](notes/transfer/solovay-conull-section-missed-by-collapse.md) shows how omitting a parameter can leave a conull section entirely out of reach.
+
+The open questions in these notes reflect that stage of the investigation. The paper's counterexample defeats the unrestricted scheme under the stated consistency assumption. Take $\theta=\neg\Phi$ in prenex form and let $\Delta$ support the ZF proof of $\Phi^*$. The conditional arguments retain their individual hypotheses. The release review does not verify this earlier material.
+
+## Nine preparatory notes cited in the release
 
 The nine notes below are unedited copies of the preparatory texts identified as N1–N9 in the [version and findings record](https://github.com/elliotglazer/astra-6-3-math/blob/bfc119c70e98f34e8d1516f3a7aa468820943fe2/solovay-analysis/verification/FINDINGS.md). Their SHA-256 digests were matched against that record. The sequence here follows dependencies among the notes. The identifiers do not establish exact dates of discovery. Remarks about open steps describe the state of work **in that note**.
 
@@ -82,7 +90,7 @@ The [findings](../../solovay-analysis/verification/FINDINGS.md) give the author�
 
 ## Status and next checks
 
-The 12 December 2026 [release record](../../solovay-analysis/verification/RELEASE.md) reports tracked author verification of the assembled AI-generated paper under Protocol A. The two earlier TeX drafts D1 and D2 match the historical digests. The archive here preserves the original preparatory notes. Superseded complete manuscript builds, correspondence, conversations, third-party texts and private working material are excluded. The notes are outside the release manifest. The record establishes neither independent peer review nor proof-assistant certification. This retrospective adds no new verification verdict.
+The 12 December 2026 [release record](../../solovay-analysis/verification/RELEASE.md) reports tracked author verification of the assembled AI-generated paper under Protocol A. The two earlier TeX drafts D1 and D2 match the historical digests. The archive here preserves 83 working notes across the two collections described above. Superseded complete manuscript builds, correspondence, conversations, third-party texts and private working material are excluded. Both collections are outside the release manifest. The record establishes neither independent peer review nor proof-assistant certification. This retrospective adds no new verification verdict.
 
 * **For a fresh audit**, start with Lemma 9.1 at a singular endpoint and reproduce the dependency on Lemma 6.2. Then trace a set generic through (13.1), Theorem 13.4 and Lemma 17.1.
 * **For further research**, the paper leaves minimal projective complexity undecided. A lower-bound project should fix the same translation and parameter conventions, then isolate the fragment below $\Sigma^1_4$ for which realization can be proved. A separate question asks whether the separation persists when attention is restricted to structures with standard integers. The countable-ground argument alone does not settle that restriction.

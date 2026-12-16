@@ -1,0 +1,29 @@
+# Working sources for Smoothings and Vaught
+
+These are historical mathematical files. Start with the [version ledger](https://github.com/elliotglazer/astra-6-3-math/blob/99a2c7c7f521829d96122f5bb322f777369e7480/smoothings-and-vaught/verification/FINDINGS.md) for the changes in the proofs and the [release record](https://github.com/elliotglazer/astra-6-3-math/blob/99a2c7c7f521829d96122f5bb322f777369e7480/smoothings-and-vaught/verification/RELEASE.md) for the scope of author verification. The present inventory was added on 16 December 2026. Earlier drafts retain their own notation, references and provisional claims. Read later corrections before using an intermediate argument.
+
+## Where to read the changes
+
+| Release and tagged manuscript | Working sources | Change to follow |
+| --- | --- | --- |
+| [v1.0.0 · D3](https://github.com/elliotglazer/astra-6-3-math/tree/60bae1401a5cc04a1ee7f4004576f6ada9fefbd8/smoothings-and-vaught) | [D0](drafts/D0.tex), [D1](drafts/D1.tex), [D2](drafts/D2.tex) | D0 used dimension 48. D1 reduced the telescope dimension and made the branch construction central. D2 gives the count spectrum for dimensions from 44. D3 added the effective example. |
+| [v1.1.0 · D4](https://github.com/elliotglazer/astra-6-3-math/tree/e87a54f3bcb4073b030dd234c3fe69af74d2fb35/smoothings-and-vaught) | Compare the tagged D3 and D4 texts, then [D5](drafts/D5.tex) and [D6](drafts/D6.tex) | D4 recast the exposition. The subsequent drafts expand the table and diagram arguments, in particular what a finite match must preserve and when two surviving representatives merge. Both still use dimension 44. |
+| [v1.2.0 · D8](https://github.com/elliotglazer/astra-6-3-math/tree/7100663eced669133c28bbedcde3f01cf5568b62/smoothings-and-vaught) | [D7](drafts/D7.tex) and [construction files](dimension-11/) | Separate the order and torsion pieces and glue their boundary actions. D7 is the first integrated dimension-eleven candidate. D8 changes the lifting argument and checks how the marking moves. |
+| [v1.2.1 · D9](https://github.com/elliotglazer/astra-6-3-math/tree/28489a83997bc24d130992b87a2d6210a9f36432/smoothings-and-vaught) | [First lift](dimension-11/lift1.tex), [second lift](dimension-11/lift2.tex), [comparison of §5.1](arguments/comparison-section-5-1.tex) | Read the early fragments against D9 §4 and findings F27–F34 for the two rims, the full attaching neighborhood and support at infinity. The comparison was written after D9. It explains an alternative proof and checks the general-position assertion. |
+| [v1.3.0 · D10](https://github.com/elliotglazer/astra-6-3-math/tree/99a2c7c7f521829d96122f5bb322f777369e7480/smoothings-and-vaught) | [Thinness note](arguments/thinness-of-smoothings.tex), [compact family](dimension-11/family.tex), [converse](dimension-11/converse.tex) | The standalone note starts from D9. It distinguishes the particular product probability from conclusions for every probability on the atlas codes. D10 develops the consequences under CH and the separate dimension-four obstruction. |
+
+## How the working pieces fit
+
+In `dimension-11/` the fourteen TeX files are fragments. The replacement order was `start`, then `shortcut` and `lin`, then `geom`, `diag`, `lift1`, `lift2`, `glue1`, `action`, `mark`. The remaining replacements were `converse`, `family`, and the pair `template`, `rational`. The intervening old text still matters. D7 is the complete document. Its bibliography and symbols supply context for the fragments.
+
+The supporting files [d13](dimension-11/d13.md), [d45](dimension-11/d45.md), [d7](dimension-11/d7.md) and [d9extra](dimension-11/d9extra.md) develop the component arguments. Their D-numbers refer to sections of the supporting proofs, independently of the manuscript numbering. Some passages subsequently appeared verbatim in the supporting proofs, while others changed.
+
+The [fixed-tree note](arguments/afk-branch-orbits.tex) studies a shortcut specific to the example. Its use of the short Ackerman–Freer–Knight manuscript is separate from the general infinitary construction. The [D2 interface](formal-history/Spectrum.lean) records the existential input before the particular sentence was exposed for the effective construction. Its imports require the upstream development. The [formal supplement](https://github.com/elliotglazer/astra-6-3-math/blob/99a2c7c7f521829d96122f5bb322f777369e7480/smoothings-and-vaught/formal/README.md) explains the later scope and pins. No Lean proof of the manifold theorem is claimed.
+
+## Provenance and limits
+
+The five release links above identify the original tagged sources. Each of the six other TeX manuscripts here matches the corresponding SHA-256 in the version ledger. D0, D2, D5 and D6 survived as files. D1 was recovered from the original source blocks, including their mixed line endings, with an overlap supplied by a parallel working copy. D7 was reassembled from D6 and the surviving fragments, including the matching bibliography in D8. The recorded digests verify the exact bytes of both recoveries. The D2 interface was recovered from its file contents and matches the earlier digest in F12.
+
+The other files are original source files, with one bibliographical edit in the fixed-tree note. Its working revision identifier was replaced by **D6**, the public designation for that same manuscript. The mathematics is unchanged. The section comparison describes a separate audit note, whose PDF fingerprint is in F35. The audit itself and the independent Appendix A expansions are outside this collection.
+
+The archive preserves text sources. It does not include the old PDF builds, a separate source for each typesetting pass, third-party publications or a continuous record of the discovery process. [SHA256SUMS](SHA256SUMS) covers the files in this directory except itself. Hash the bytes directly, without converting line endings.

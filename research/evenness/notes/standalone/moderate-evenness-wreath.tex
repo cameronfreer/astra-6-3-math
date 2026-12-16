@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\St}{\operatorname{Stab}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\e}{\operatorname{exp}}
+\newcommand{\diag}{\Delta}
+\newcommand{\W}{\mathcal W}
+\title{Halving all quotients of finite sequences\\without doubling the underlying set}
+\author{}\date{}
+\begin{document}
+\maketitle
+Call a set \emph{halvable} if it is bijective with $2\times B$ for
+some $B$. A halving consists of two labeled sides and a bijection
+between them. Moderate evenness asserts that every infinite set is
+halvable. Strong evenness requires that one can use the given set
+itself for $B$.
+
+\begin{theorem}\label{pure}
+Relative to the consistency of ZF there is a model of pure ZF with
+an infinite set $X$ satisfying all of the following.
+\begin{enumerate}
+\item The set $X$ has a finite-to-one map to $\omega_1$ and
+there is no injection $2\times X\to X$.
+\item Every infinite image of a subset of $\omega_2\times X^{<\omega}$
+is halvable, with no restriction on the fibers or on tuple lengths.
+\item Every infinite finite-to-one image of a subset of
+$\omega_2\times X^\omega$ is halvable.
+\item An infinite countable-to-one image of a subset of
+$\omega_1\times X^\omega$ fails to be halvable. It has a
+countable-to-one map to $\omega_1$.
+\end{enumerate}
+In this model every infinite set contains a countably infinite subset,
+and every infinite set admitting a finite-to-one map to $\omega_2$
+is halvable.
+\end{theorem}
+
+In particular, even testing all quotients at once on the finite
+sequences of $X$ does not force $X$ to absorb two copies of itself.
+Assertion 4 is an obstruction to using this model for the global
+separation. We give the group calculation producing it in detail.
+Countable-to-one means that each fiber separately admits an injection
+into $\omega$.
+
+\section{A finite group calculation}
+An invariant halving for a group action pairs up isomorphic
+transitive orbits. Conversely, in an ambient universe with choice,
+such a halving exists if every orbit type has even or infinite
+multiplicity, by choosing equivariant bijections on paired orbits.
+Two transitive orbits are isomorphic precisely when their point
+stabilizers are conjugate.
+
+For a finite group $R$ put
+\[
+    \W_r(R)=R^{2^r}\rtimes C_{2^r},
+\]
+with a cyclic shift of the $2^r$ positions. Write $\diag R$ for
+the constant tuples. All wreath products below use this action.
+
+\begin{lemma}\label{parity}
+Let $R,D$ be finite $2$-groups of exponent dividing $2^e$.
+If $r\ge e+\log_2 |R|$, then for every finite
+$(\W_r(R)\times D)$-set $Y$, the points moved by $\diag R$
+as a group admit a $(\diag R\times D)$-invariant halving.
+\end{lemma}
+\begin{proof}
+Induct on $|R|$, with trivial conclusion for $R=1$. Take a central
+subgroup $Z\le R$ of order two, available by the class equation.
+Write $l=2^r$, let $c$ be the cyclic shift and put
+\[
+       J=\diag R\times D,\qquad C=Z^l\rtimes\langle c\rangle.
+\]
+The group $C$ commutes with $J$, so it acts on the $J$-orbits of
+any specified isomorphism type. The non-singleton $C$-orbits in
+this action have even size.
+
+If a $J$-orbit $O$ is fixed setwise by $C$, its action there
+factors through the automorphism group of the transitive $J$-set
+$O$. For a point stabilizer $L$ this is isomorphic to the opposite
+of $N_J(L)/L$, so it has exponent dividing $2^e$. In particular
+$c^{l/2}$ is the identity on $O$. The elementary $Z$ actions at
+opposite positions therefore agree on $O$. Their product fixes
+$O$ pointwise. It follows that $O$ is contained in $Y^{C_*}$, where
+\[
+  Z_*=\{(z,z):z\in Z^{l/2}\},\qquad C_*=\langle Z_*,c^{l/2}\rangle .
+\]
+The subgroup $C_*$ is normal in $C$, since commuting an element
+of $Z^l$ with the half-turn gives a repeated tuple. It centralizes
+$J$. Every $J$-orbit type outside $Y^{C_*}$ thus occurs evenly often.
+
+On $Y^{C_*}$ the base tuples $(v,v)$ for $v\in R^{l/2}$ and $c$ give an
+action of $\W_{r-1}(R/Z)$, commuting with $D$. Indeed the repeated
+base normalizes the subgroup just fixed, and both the repeated
+$Z$ tuples and the half-turn act trivially. Apply induction with
+$R/Z$ and $r-1$. Its diagonal action is the image of $\diag R$.
+This proves the lemma.
+\end{proof}
+
+\section{The permutation model}
+Work first in ZFA with choice. Define $P_0=C_2$ and
+\[
+  e_t=\log_2\e(P_t),\qquad r_t=e_t+\log_2|P_t|+1,\qquad
+  P_{t+1}=\W_{r_t}(P_t).
+\]
+Embed $P_t$ in $P_{t+1}$ diagonally. The numbers $r_t$ tend to
+infinity, the exponents are nondecreasing, and each $P_t$ has
+center of order two. For the last fact, a central element in a
+wreath product here cannot shift positions, and a central base tuple
+must be constant with value in the preceding center.
+
+Use rows $i=(\alpha,h)$ with $\alpha<\omega_1$ and $1\le h<\omega$.
+In row $i$ take a finite set of atoms $X_i$ carrying the regular
+left action of $P_h$. Put $X=\coprod_i X_i$ and
+$G=\bigoplus_i P_h$, the group acting nontrivially on only finitely
+many rows at a time. Define
+\[
+  H_{i,n}=
+  \begin{cases}
+      P_{h-n}\text{ embedded by }n\text{ diagonal steps},& n\le h,\\
+      1,&n>h,
+  \end{cases}
+  \qquad H_{n,E}=\bigoplus_{i\notin E}H_{i,n}
+\]
+for $n<\omega$ and countable sets $E$ of rows. Write
+$H_n=H_{n,\varnothing}$. These groups form a base for a normal
+filter. Take maxima and unions for intersections and add the
+finitely many rows of a conjugator to the exceptions for
+conjugation. Each atom is supported. Use the associated model
+of hereditarily symmetric sets. The well-ordered indices have their
+usual initial ordinals since the pure part is unchanged.
+
+The row map has finite fibers. If an injection $2\times X\to X$
+has support $H_{n,E}$, choose a row $i\notin E$ with $h\ge n$.
+Any nonidentity element of $H_{i,n}$ moves every source atom there
+and fixes all other rows. Equivariance and injectivity force both
+copies of $X_i$ into the one finite row, which is impossible.
+
+\begin{lemma}\label{di}
+Every infinite set in this model contains a countably infinite subset.
+\end{lemma}
+\begin{proof}
+Let $H=H_{n,E}$ support the set. If there is an infinite $H$-orbit,
+choose a sequence of distinct points in it and group elements carrying
+one point to them. Include the countably many rows of these elements
+in the exceptions of a common refinement supporting the one point.
+This refinement centralizes the chosen elements and supports the
+sequence.
+
+Otherwise consider the permutation representation of $H$ on each
+of its finite orbits. Only finitely many factors can have nonabelian
+images in a given finite permutation group. Distinct factors commute,
+so a nonabelian image cannot repeat. For a factor with abelian image
+the next diagonal subgroup maps trivially. Indeed the diagonal
+element has image the $2^{r_t}$-th power of the image of one entry,
+as the entries are conjugate, and $\e(P_t)\mid 2^{r_t}$. A factor
+$P_0$ disappears at the next step. Now choose countably many
+distinct points in the ambient universe. Pass to $H_{n+1,E'}$
+adding the finitely many exceptional factors for each corresponding
+orbit. This supports the sequence.
+\end{proof}
+
+\section{The positive assertions}
+Let $H=H_{n,E}$ support a set and put $K=H_{n+1,E}$.
+For a $K$-orbit call a row active if its factor in $K$ moves
+a point of the orbit. The definition is independent of the point
+and is preserved by equivariant isomorphisms, since each factor
+is normal in $K$.
+
+Suppose an orbit type has a finite nonempty set of active rows.
+Take one such row with largest height, so its factors in $H,K$
+are $P_{t+1},P_t$ respectively. Split the original set into orbits
+under $P_{t+1}$ in that row and all the other factors of $K$.
+In each piece meeting the type, inactive factors act trivially
+by normality. The remaining other factors form a finite $2$-group
+of exponent dividing $2^{e_t}$. Lemma~\ref{parity} applies in
+each such piece. This gives even or infinite multiplicity for
+the specified type.
+
+When the set has a finite-to-one map to an ordinal, include the
+map in the support $H$. Its $H$-orbits are finite, and the
+argument of Lemma~\ref{di} shows that each point has only finitely
+many active rows under $K$. The same finiteness holds for an image
+of a subset of an ordinal times $X^{<\omega}$ when the surjection
+is included in the support, by taking one preimage of the point.
+
+For a finite-to-one surjection from a subset of an ordinal times
+$X^\omega$, take one $H$-orbit of input tuples. Write $J$ for
+the nonexceptional rows used by a representative, omitting trivial
+$H$-factors. This orbit is regular under $H_J$, the direct sum of
+the factors there. Its image is a transitive $H_J$-set with
+finite stabilizer $U$, since the map has finite fibers. All other
+factors act trivially. The group $U$ is supported on a finite
+subset of $J$. For a type with infinitely many active rows, take
+an active row outside this finite subset. The corresponding
+factor $P_{t+1}$ acts as a separate regular factor in $H_J/U$.
+On restricting it to $P_t$ the regular set becomes a positive
+even number of copies of the regular $P_t$-set. Pairing those
+copies works equivariantly for the full $K$ action. Do this
+once per output $H$-orbit using one input orbit above it.
+
+In each case pair isomorphic moving orbits using ambient choice.
+The fixed points can be well-ordered with support $K$. If their
+number is finite odd, take a countably infinite subset of the
+moving part by Lemma~\ref{di} and close it under the involution
+exchanging the paired sides. Re-halve this countable set together
+with the finite remainder. This proves all the asserted halvings
+in the permutation model.
+
+\section{An obstruction across infinitely many rows}
+We construct one set for which no $H_{n,E}$ supports a halving.
+First fix $n\ge1$. We will select countably many rows of increasing
+heights $h\ge 2n+2$. For the moment work in one such row.
+Writing $K=H_{i,n}$ and $Q=P_{h-2n}$, we have
+\[
+          K=Q^{S}\rtimes T,\qquad P_h=K^{D}\rtimes B.
+\]
+Here $S,D$ are the leaf sets of the two successive blocks of
+$n$ wreath steps. Each step makes the prescribed number of copies
+and adds the cyclic permutation of those copies. The associated
+permutation groups $T,B$ act faithfully and transitively. The
+subgroup $H_{i,2n}$ in $K$ is $\diag Q$.
+
+Write $Q=\W_r(R)$ and choose an epimorphism $R\to\F$.
+Such a map exists since $R$ is a nontrivial finite $2$-group.
+Summing this map over the base positions of $Q$ and ignoring the
+shift gives an epimorphism $\phi:Q\to\F$. We have
+\[
+                 C_Q(\ker\phi)=Z(Q),\qquad Z(Q)\le\ker\phi .
+\]
+Indeed the kernel contains the shift and the base tuples with
+an arbitrary common entry at any two distinct positions and
+identity elsewhere. There are at least four positions. Commuting
+with these tuples forces a trivial shift, then central entries.
+Commuting with the shift forces a constant tuple. The even number
+of positions proves the second assertion.
+
+Identify $Z(Q)$ with $\F$. In $K$ put
+\[
+  M=\{z\in Z(Q)^S:\textstyle\sum_{s\in S}z_s=0\},\qquad
+  L_0=\{q\in Q^S:\phi(q_s)\text{ is constant over }S\}.
+\]
+Both are normal, $M\le L_0$ and $\diag Q\le L_0$. Put
+$\bar K=K/M$, $L=L_0/M$ and $Z'=Z(Q)^S/M\cong C_2$.
+Then
+\[
+     C_{\bar K}(L)=Z'\le L,\qquad
+     \bar K/L\cong A(S,T):=(\F^S/\diag\F)\rtimes T.       \tag{1}
+\]
+For the centralizer, test against an element of $\ker\phi$ in
+just one position, using a noncentral such element to exclude
+movement of that position modulo $M$. For instance the shift
+in $Q$ is noncentral. Once all positions are fixed, a commutator
+in one position belonging to $M$ must be trivial. The calculation
+of $C_Q(\ker\phi)$ now applies. Conversely $Z'$ is central because
+the sum of the entries is permutation invariant. The quotient
+formula follows from the definition of $L_0$.
+
+Pass from $P_h$ to the quotient
+$\bar G=\bar K^D\rtimes B$ by factoring out $M^D$. In this quotient
+the old $K$ acts through $\diag\bar K$. By (1),
+\[
+  N_{\bar G}(\diag L)=\diag\bar K\cdot(Z')^D\rtimes B,\qquad
+  N_{\bar G}(\diag L)/\diag L
+        \cong A(S,T)\times A(D,B).                         \tag{2}
+\]
+Indeed the base entries of a normalizing element induce the same
+conjugation on $L$, so their differences lie in $Z'$. The shift
+group commutes with constant tuples. The intersection of the
+diagonal and the central base is $\diag Z'\le\diag L$, giving
+the direct product. The image of $\diag\bar K$ is the first factor.
+
+Choose the successive heights so large that the $n$ cyclic
+degrees forming $S$ at the next row are each divisible by the
+corresponding degree forming $D$ at the present row. This is
+possible by the growth of the $r_t$. With $j$ denoting position
+in this sequence, there are injections
+\[
+       \theta_j:A(D_j,B_j)\longrightarrow A(S_{j+1},T_{j+1}).
+\]
+For a cyclic action of degree $d$ embed it into degree $d'$ by
+rotation through $d'/d$ steps. The larger set splits into identical
+copies of the smaller cyclic set. Recursively at each wreath step
+use this action on the blocks and repeat the old base permutations
+on corresponding copies. This embeds the old permutation group
+and makes the larger leaf set a disjoint union of copies of the
+old action. Repeating functions on the copies gives an equivariant
+linear injection, still injective modulo constant functions.
+
+Let $\bar G_*=\bigoplus_j\bar G_j$ and
+$K_*=\bigoplus_j\diag\bar K_j$. In the direct sum of the
+normalizers in (2) take the inverse image $U$ of the subgroup
+of finite tuples of pairs satisfying
+\[
+             a_0=1,\qquad a_{j+1}=\theta_j(b_j).
+\]
+Then
+\[
+   U\cap \bar G_j=\diag L_j,\qquad
+   U\cap K_*=\bigoplus_j\diag L_j=:L_*,
+   \qquad K_*U=\bigoplus_j N_{\bar G_j}(\diag L_j).
+\]
+The first equality uses injectivity of $\theta_j$. For the last,
+any finite list of second components can be lifted into $U$, and
+the first components then adjusted independently by $K_*$.
+
+In $\bar G_*/U$ the $K_*$-orbit of $U$ is moving and has
+multiplicity one. Its stabilizer $L_*$ is normal in $K_*$. If
+$gU$ has conjugate stabilizer, that stabilizer equals $L_*$.
+Intersecting with each individual diagonal factor gives
+\[
+       \diag L_j=\diag\bar K_j\cap g_j(\diag L_j)g_j^{-1}.
+\]
+The finite orders force $g_j$ to normalize $\diag L_j$. Thus
+$g\in K_*U$, proving the assertion.
+
+\section{One test and transfer}
+For every $n\ge1$ use $\omega_1$ disjoint sequences of the kind
+just constructed, with all sequences disjoint across $n$. For
+example assign each sequence its own first row index $\alpha$,
+varying only the height along it. Regard each coset action as
+a $G$-action by projection and the indicated row quotients.
+Its initial stabilizer contains $H_{2n}$ by $\diag Q\le L_0$.
+
+Here is an explicit internal realization. Take a tuple in
+$X^\omega$ selecting one origin per row of the sequence. These
+countably many rows can all be excepted. The $G$-orbit of the
+tuple is regular under the sum on those rows, and maps onto the
+coset action by taking the corresponding cosets. Use the actual
+fibers as output points. The orbit and the family of fibers are
+$G$-invariant, and each fiber has a support by the stabilizer
+calculation or by excepting the rows. Both this orbit and its
+quotient have internal countable enumerations, since all their
+elements are fixed on excepting the rows. No simultaneous choice
+of enumerations is required.
+
+Take the tagged union over the sequences. This gives the domain,
+map and output of assertion 4, using $\omega_1$ as tag set.
+If a halving has support $H_{n,E}$, increase $n$ to at least one
+if necessary. For this $n$ choose a sequence missing the countable
+set $E$. Its unique moving orbit of the calculated type cannot be
+paired within that tag. Every other tag is fixed pointwise by the
+factors of the chosen sequence, so none can supply a partner.
+This contradicts a supported halving.
+
+For transfer use Pincus's theorem for conjunctions of injectively
+boundable statements. The four assertions about $X$ together
+are boundable. Include the index ordinals through $\omega_2$ and
+the witnesses as parameters. The first initial ordinals can be
+checked using only their predecessors and maps between these
+ordinals. Replace images by partitions of their domains into fibers.
+The domains, equivalence relations, their classes, maps witnessing
+the fiber bounds, and halvings are coded in a fixed iterated
+power-set hierarchy over the parameters and $\omega$. No quantifier
+over arbitrary-rank output sets is needed.
+
+For the two extra assertions quantify over sets $Y$ with injective
+cardinality at most $\omega_2$, meaning that the supremum of the
+initial ordinals injecting into $Y$ is at most $\omega_2$. In that
+range the assertions have a boundable matrix. Every possible
+Dedekind-finite counterexample is in range. If $Y$ maps finite-to-one
+to $\omega_2$, each well-ordered subset embeds in
+$\omega_2\times\omega$ by recording the image and the position
+in the finite fiber within the subset. Hence this clause covers
+all its intended instances as well. Use disjoint tagged copies
+when required by the formulation of transfer. This proves
+Theorem~\ref{pure}.
+
+\smallskip\noindent
+For the transfer theorem see K.~Keremedis, E.~Tachtsis and
+E.~Wajch, \href{https://doi.org/10.1007/s00605-021-01582-0}
+{\emph{Several amazing discoveries about compact metrizable spaces
+in ZF}}, Theorem~2.19.
+\end{document}
