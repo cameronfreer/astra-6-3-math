@@ -5,3 +5,7 @@ import PeanoPunctures
 #print axioms PeanoPunctures.connected_attachments_sdiff
 #print axioms PeanoPunctures.complement_count_eq_aleph_one
 #print axioms PeanoPunctures.complement_thin
+#print axioms PeanoPunctures.Grid.rationals_countable
+#print axioms PeanoPunctures.Grid.rationals_dense
+#print axioms PeanoPunctures.Grid.PreservesLines.split
+#print axioms PeanoPunctures.Grid.square_iff
