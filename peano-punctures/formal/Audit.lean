@@ -1,0 +1,7 @@
+import PeanoPunctures
+
+#print axioms PeanoPunctures.existsUnique_extension
+#print axioms PeanoPunctures.finite_complement_lower_bound
+#print axioms PeanoPunctures.connected_attachments_sdiff
+#print axioms PeanoPunctures.complement_count_eq_aleph_one
+#print axioms PeanoPunctures.complement_thin

@@ -1,2 +1,2 @@
 import PeanoPunctures.Attachments
-import PeanoPunctures.Orbits
+import PeanoPunctures.Spectrum
