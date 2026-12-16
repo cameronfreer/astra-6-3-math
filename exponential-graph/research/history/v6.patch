@@ -1,0 +1,607 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -90,7 +90,27 @@
+ \date{December 16, 2026}
+ \begin{abstract}
+-We give a conditional bound for correcting approximate polynomial equations on the complex exponential graph. In dimension $D$, for data bounded at $H$, all algebraic tests smaller than $\exp(-H^{c(D)})$ can be made zero by a single move of less than $\exp(-H)$ on the graph. The exponent has a primitive recursive bound in $D$. The correction can respect conjugation and comes with a smooth algebraic germ transverse to the independent logarithm equations.
+-We give a primitive recursive reduction to existential formulas for the ordered real field with exponential and arctangent. For this reduction we use a count of ends of real curves and a bound on integer relations between logarithms on sets of small dimension. Combining the reduction with the arithmetic bound gives a primitive recursive decision procedure. The existential reduction extends to unrestricted exponential with restricted Pfaffian chains. A separate corollary computes floors of towers with positive real algebraic bases in primitive recursive time, including towers of $3/2$. In the latter case we bound the bit cost by $F_{12}(n+C)$ as a function of the height $n$, with an absolute constant $C$ and a fixed hierarchy starting at exponentiation.
+-The arithmetic conclusions are conditional on specified inputs from the December 2026 preprints on adelic comparison, monodromy and effective Zilber--Pink. We give the argument passing from fixed data to varying dimension.
++We study how the precision needed to recognize algebraic relations
++on the exponential graph depends on the number of variables. Under
++specified inputs from the December 2026 preprints on adelic comparison,
++monodromy and effective Zilber--Pink, one move of less than
++$e^{-H}$ along the complex graph suffices to annul every polynomial
++test of bounded degree and height with value smaller in modulus than
++$\exp(-H^{c(D)})$. Here $D$ is the ambient dimension and $c$ has a
++primitive recursive bound. At the corrected point we obtain a smooth
++algebraic germ transverse to the independent logarithm equations.
++
++Separately, we construct existential formulas with unique witnesses
++and analytic cell decompositions in primitive recursive time for
++unrestricted real exponentiation with restricted Pfaffian chains.
++This part uses no arithmetic comparison. The main geometric estimate
++bounds the integer coefficients in approximate linear relations
++between logarithms on bounded sets of small dimension.
++
++Combining the two arguments gives a conditional primitive recursive
++decision procedure for the real field with exponential and arctangent.
++A direct arithmetic corollary computes floors of towers with positive
++algebraic bases. For towers of $3/2$ of height $n$ the bit cost is at
++most $F_{12}(n+C)$, with an absolute constant $C$ and a hierarchy
++starting at exponentiation.
+ \end{abstract}
+ \maketitle
+@@ -245,31 +265,96 @@ quantifiers and for numerical decisions. The latter use the
+ finite-precision correction theorem on a complex graph.
+ 
+-Section~\ref{extend} gives a more general form of the first assertion
+-with unrestricted exponential and arbitrary restricted Pfaffian
+-chains, including a PR construction of definable choices. It gives
+-a bounded separation criterion for the corresponding decision
+-problem. No new arithmetic hypothesis is used in the reduction
+-to existential formulas.
+-
+-\subsection*{Relation to finite-precision comparison}
+-
+-The starting point is the finite-precision comparison theorem of
+-\cite[\S7.6(ii)]{Z}. In the Kummer case its graph records $W_i$,
+-$\log W_i$ and $\theta$. Its rank and lifting statements for a
+-fixed system are much more general in the geometry they allow.
+-Fixing the number of logarithms before using that theorem would
+-leave the dependence on $D$ in \eqref{exponent} uncontrolled.
+-
+-Our proof uses a finite induction on the size of a subtuple with no
+-small polynomial relation. At one step it suffices to have separation
+-for one set of free coordinates, at one range of degrees. We build the
+-other coordinates by separate polynomial equations and control arbitrary
+-tests on the same branch by a single finite algebra. A return argument
+-and a Kummer orbit calculation then reduce the rank assertion to a uniform
+-version of the measurement theorem of \cite[\S11]{Z}.
+-The large scale of the return is independent of all limits that take
+-place with this scale fixed. The distinction is essential for the
+-complexity estimate. We give the uniformity argument in the later
+-parts of the paper and specify its imported results separately.
++More generally, Theorems~\ref{pfmc}, \ref{uniq} and~\ref{cells}
++apply to arbitrary restricted Pfaffian chains and unrestricted
++exponentiation together. They give existential formulas with
++\emph{unique} witnesses, choices in definable families, and
++formulas describing analytic cells and connected components.
++The statements are uniform in the differential equations specifying
++the chains, with their functions and coefficients named.
++Proposition~\ref{transfer} gives a bounded separation criterion
++for numerical decision in these languages. We impose this criterion
++only where stated. Arbitrary real constants and solutions of
++differential equations need not even be computable.
++
++\subsection*{Floors}
++
++The motivating problem~\cite{Hand} was to compute, with a primitive
++recursive time bound in $n$, the parity of $\lfloor t_n\rfloor$ for
++$t_0=1$, $t_{n+1}=(3/2)^{t_n}$. Corollary~\ref{points} applies
++to any uniquely defined real number given by an $\Lexp$-formula
++over $\Q$. For towers a direct argument gives a shorter bound,
++using no effective model theory. Corollaries~\ref{mixedtower}
++and~\ref{towercor} cover finite words of positive real algebraic
++bases and in particular give
++\[
++       F_{12}(n+C)\le 2\uparrow^{13}(3(n+C)+2)
++\]
++bit operations for the full floor in the original problem. Here
++$n$ is the numerical height. Proposition~\ref{flogic} gives the
++corresponding bound with fourteen arrows for general first-order
++decision as a function of bit length. Both algorithms can run
++without the unknown absolute constants in the majorants.
++
++\subsection*{Relation to earlier work}
++
++The starting point for the arithmetic part is the fixed-data
++\sourceZ{L2792-L2862}{finite-precision comparison theorem,
++Z, Theorem~7.6(ii)}~\cite{Z}. In the Kummer case the comparison
++graph records $W_i$, $\log W_i$ and $\theta$. The geometric scope
++of that theorem is much wider. Our question concerns the dependence
++on the size of a system allowed to vary. In particular, even
++establishing the existence of a suitable exponent separately for
++each $D$ would leave \eqref{exponent} to be proved.
++
++For context on real exponentiation see Macintyre and
++Wilkie~\cite{MW} on decidability and Wilkie~\cite{Wi} on model
++completeness. The \sourceS{L344-L377}{decision argument in
++OpenAI's Schanuel preprint}~\cite{S} concludes by proof search.
++See also the recent proposal of Goel~\cite{Go} for decision in
++languages with integrals and periods. On effective component
++bounds and decompositions in the Pfaffian setting see Berarducci
++and Servi~\cite{BS}, Gabrielov and Vorobjov~\cite{GV} and
++Binyamini and Vorobjov~\cite{BV}. In particular component bounds
++and cylindrical decomposition for restricted sub-Pfaffian sets
++have a substantial literature. Our construction works directly
++with formulas, including unrestricted exponentiation. Its bounds
++are deliberately large. We use none of these decision or
++decomposition results as inputs.
++
++\subsection*{Organization of the proof}
++
++\begin{itemize}
++\item Sections~\ref{sizes}--\ref{lift} reduce correction to two
++arithmetic inputs, concentration on prescribed sheets and a uniform
++measurement statement U. The first is an assumption. For U, the
++analogue with fixed data is \sourceZ{L6531-L6570}{Z,
++Theorem~11.4}. The later parts give our proof for varying data
++under the hypotheses of Section~\ref{inputs}.
++We induct on the size of a tuple of free coordinates. Separate
++polynomial equations for the other coordinates allow one finite
++algebra to control all tests on a single branch. We then use a
++point returning to many lifts of that branch and measure jets of
++the logarithm equations on its arithmetic orbit. A rank deficit
++would require incompatible sizes for the same test.
++Section~\ref{tower} uses the resulting rank and separation bounds.
++\item Sections~\ref{realtools}--\ref{large} treat real formulas.
++We count end branches of curves to detect nonexistence with bounded
++arguments. We control unbounded arguments by finding successively
++more independent integer linear forms of bounded value. The proof
++of the required logarithm estimate uses bounded slopes on geometric
++pieces and the orders of analytic arcs. Only in
++Sections~\ref{ground}--\ref{cert} do we use arithmetic comparison
++for numerical decision. Sections~\ref{extend}--\ref{strong} give
++the extensions and applications. Section~\ref{levels} collects the
++hierarchy bounds for both arguments.
++\item Sections G1--G8 control the geometric input to U. Sections
++A1--A5 and E1--E4 give the estimates for the two-dimensional grid
++used to measure filtrations. Sections L1--L7 pass to flags, reducing
++U to the comparison at the centers of certain disks. Sections
++R1--R2 give local arithmetic radii. Sections T1--T6 prove the disk
++comparison. The last steps must select simultaneous witnesses for
++tests prescribed before the choice of a grid, even though some
++parameters used to recover a measurement are chosen afterwards.
++\end{itemize}
+ 
+ \tableofcontents
+@@ -2908,6 +2993,6 @@ may always be increased to a positive integer.
+ \subsection{Isolated points}
+ 
+-The following direct consequence of correction will also be used
+-is used in the tower application as Corollary~\ref{isorel}. Suppose $p\in\cG_{a,b}$ is bounded at $H$,
++We recall the estimate of Corollary~\ref{isorel}, also used in the
++tower application. Suppose $p\in\cG_{a,b}$ is bounded at $H$,
+ satisfies a list of equations from $\scrA_D(H)$ and is the only
+ solution on the graph in the open ball of radius $e^{-H}$ at $p$.
+@@ -3515,4 +3600,222 @@ avoiding the choice of a numerical majorant. We make no separation
+ assumption implicitly for arbitrary named functions or constants.
+ 
++\section{Unique witnesses, cells and computation of points}\label{strong}
++
++We record three consequences. The first two apply both in
++$\Lexp$ and in the languages of Theorem~\ref{pfmc}, with no
++arithmetic comparison. The first is often called strong model
++completeness. All parameter assertions below are simultaneous for
++all real values, and the times for the syntactic constructions are PR.
++
++\begin{theorem}\label{uniq}
++For each formula $\varphi(a)$ we can construct a quantifier-free
++formula $Q(a,b,y)$ such that for every $a$ there is \emph{exactly
++one} pair $(b,y)$ satisfying it. Here $b\in\{0,1\}$ is the truth
++value of $\varphi(a)$. In particular $\exists y\,Q(a,1,y)$ has at
++most one witness.
++\end{theorem}
++
++\begin{proof}
++It suffices to treat the truth value of an existential formula by
++our preceding transformations. A fixed finite list of tests with
++unique certificates for their truth values can be made jointly,
++then any Boolean function of the bits can be taken. Conditional
++instructions with a unique active case can use separate witness
++slots for each case, setting every inactive slot to zero. Lists
++bounded in length may use a count and zero padding.
++
++In the box count constructions, certify the \emph{total count}
++and the lexicographically sorted list of all the corresponding
++roots. At length zero the count is given by polynomial sign
++tests. For the inductive step take all the shorter-system lists
++needed to enumerate the frontier points. Filtering, sorting and
++removing duplicates are quantifier-free on these lists, using
++disjunction over the possible comparisons. Incidence and endpoint
++signs are quantifier-free by the diagonal test and direct evaluation.
++Thus they determine the new count. Now require a strictly ordered
++list of this length of regular solutions in the box. It exists
++uniquely because the count is exact. For a closed box the sets of
++face systems are fixed, and all their ordered lists are obtained
++before filtering. This proves the induction. Any intermediate
++bounds on box endpoints, and evaluations on parameters treated as
++new variables, use fixed expressions, with their values imposed by
++equations. Empty boxes and zero-dimensional problems can be handled
++by direct tests. Consequently the bounded nonemptiness test, using
++all the systems supplied by sampling, has a unique certificate of
++its truth value as well.
++
++At one step of Proposition~\ref{largeprop} choose a canonical $T$.
++Take the least $T\ge2$ working for all the finitely many sets
++at this step. To recognize it, test that there is no violation,
++and, if $T>2$, test that some closure of a graph of $r_N$
++from this list contains a point with value $1/T$. The graphs
++use all the bounded coordinates of the compactifications in that
++proposition. Their closures are compact, with the parameters
++including $K$ held fixed, and have sign descriptions by
++Lemma~\ref{closure}. Their value coordinates are bounded away
++from zero whenever nonempty, by Theorem~\ref{trop}. Thus these
++tests characterize the minimum, including the all-empty case.
++They are bounded tests of the type just treated. Use the displayed
++update in Proposition~\ref{largeprop} and a fixed cofactor bound
++after the last step, taking maxima over the prescribed finite lists.
++The resulting bound for the original sample systems is unique.
++The last bounded sign test decides nonemptiness with unique data.
++All steps use the same recursion and list bounds as before, with
++only additional finite comparisons, closure tests and bounded
++tests of the sizes described there.
++\end{proof}
++
++\begin{theorem}\label{cells}
++For any finite list of formulas in variables $x\in\R^d$ with
++parameters $a$ one can construct a cylindrical decomposition
++compatible with the sets they define. The construction can include
++a list of definable functions on specified definable domains.
++The cells and the restrictions of the functions to the cells
++of their domains are real analytic. One can also give formulas for
++the connected components of each of the sets. The time and all
++list lengths are PR in the original descriptions.
++\end{theorem}
++
++Here the output is a list of formulas. Entries may be empty for
++some parameters. In each fiber discard empty entries. Cells over a
++base cell consist of the graphs of an ordered list of continuous
++functions and the open regions between successive graphs, allowing
++unbounded regions. Start in dimension zero with a point. Every
++cell is connected, by induction using paths in the base and a
++continuous section of each open interval, for example its midpoint
++or a point one unit from a single finite endpoint. Projection to
++the coordinates introduced by open intervals identifies the cell
++homeomorphically with an open set in those coordinates. We call
++these the free coordinates of the cell.
++
++\begin{proof}
++First there is a PR bound on the number of connected components
++of any definable set in each fiber. Write its definition in
++existential form and flatten, compactifying ordinary coordinates,
++including output coordinates if necessary. The map back to
++the original variables is continuous on each resulting sign set.
++Each connected component of such a sign set contains a regular
++sample. All successful samples have their function arguments
++bounded by Proposition~\ref{largeprop} and its extension, and
++all remaining coordinates are bounded. The box counts are
++independent of these bounds, and show that the total number
++of sample points is bounded in terms of the format alone. The
++images of the components cover the required set. In particular
++in one real variable this gives finite unions of points and
++intervals, with at most twice this many finite boundary points.
++
++Induct on $d$. For sets alone in dimension $d>0$, take in each
++vertical fiber the union of the boundaries of the given sets in
++the last coordinate. Membership in this boundary list is first
++order, by the two neighborhood tests. Use the one-dimensional
++bound just proved. Partition the base by the number of distinct
++boundary points and by the membership pattern of the points and
++intervening intervals for all the sets. Off the boundary the signs
++of membership are constant on each interval by connectedness.
++The ordered boundary functions on the base pieces are first-order
++definable by enumeration. Apply the induction for sets and functions
++in dimension $d-1$ to these base pieces and functions, all at once.
++Lifting by the ordered functions gives compatible analytic cells
++for sets in dimension $d$. At dimension zero all assertions about
++cells and functions are immediate.
++
++Here are details for adding functions in dimension $d$. At this
++stage we already have the construction for sets alone in all
++dimensions at most $d$. In these dimensions the boundary of
++every definable set has empty interior. Indeed a cell of less
++than full dimension is nowhere dense. Induct on the ambient
++dimension, using projection if the base has smaller dimension.
++Over an open base the graph of a continuous function is relatively
++closed there with empty interior, and the boundary of the open base
++is nowhere dense. Full-dimensional cells are open and have nowhere
++dense boundaries. This proves the assertion by finite decomposition.
++
++A definable map on an open set in these dimensions is continuous
++on a dense open subset. For each component function, remove the
++boundaries relative to the domain of the inverse images of intervals
++with rational endpoints. Outside their union each function is
++continuous. This complement is dense, as is seen by choosing nested
++closed balls of radii tending to zero, each in the preceding interior
++and avoiding the next closed nowhere dense set. The discontinuity
++set itself is definable by the neighborhood criterion. Since it has
++empty interior, its closure has empty interior by the boundary
++assertion. Using the free coordinates gives the same conclusion
++relative to each cell.
++
++For each given function take its graph, with the input as a
++parameter. Use the ordered choice of a successful regular sample
++as in Theorem~\ref{pfmc}, recording the case and the entire tuple
++of unknowns, including compactification variables. In doing this
++flatten \emph{all} function evaluations into copies in the unknowns,
++so that the input occurs polynomially in the signs. Thus for each
++fixed case the equations of the sample are analytic jointly near
++every selected tuple, with invertible Jacobian in the unknowns.
++Here one uses the analytic extensions at faces of argument boxes.
++The coordinates of the tuple, as functions of the input on the
++case, are definable. On any analytic cell in that case where the
++tuple is continuous it follows a local analytic solution by the
++implicit function theorem. The original function on the cell is
++then analytic, since recovery from the tuple is by projection or a
++quotient with positive denominator.
++
++Use the construction for sets on all the domains, cases and
++prescribed sets. On each cell take the joint discontinuity set
++of the relevant tuple maps restricted to it. Decompose again by
++the construction for sets, with all old cells and discontinuity
++sets included as compatibility requirements. On a new cell outside
++the discontinuity set continuity holds. Each new cell contained
++in the discontinuity set has strictly fewer free coordinates
++than the old cell containing it. Indeed the free indices can
++only be lost under inclusion, by the vertical description at
++each coordinate. If their number were unchanged the new cell
++would be relatively open by projection to those coordinates.
++Thus at most $d+1$ refinements suffice. This proves the induction.
++
++The number of successive lower-dimensional calls here is bounded
++in advance. At one dimension, constructing the auxiliary functions,
++the compatibility formulas and the boundary lists uses the preceding
++PR transformations and elementary manipulations of formulas. A
++decomposition for sets uses just one simultaneous lower-dimensional
++call. The at most $d+2$ decompositions for sets in the function step
++therefore give a bound on the number of successive transformations
++by a fixed multiple of $(d+3)!$ when the recursion is expanded.
++Neither the number of cells returned at a stage nor any test on
++parameter values controls the recursion depth.
++
++Finally use a finite graph on the cells in a given set, with an
++edge if one cell meets the closure of the other, in either order.
++These are first-order conditions on parameters. Adjacent cells
++have connected union. The union over each graph component is closed
++relative to the set, by finiteness and the edge condition, and
++its complement is also relatively closed. Thus these unions are
++the connected components. One may index each by the first cell
++in it, using paths of at most the list length. All claims on the
++formulas follow, and one can use Theorem~\ref{uniq} on the output.
++\end{proof}
++
++\begin{corollary}\label{points}
++Under the arithmetic inputs of Section~\ref{inputs}, given an
++$\Lexp$-formula over the rationals for a subset of $\R^d$, one
++can count its connected components and, in each nonempty component,
++compute the coordinate floors of a point and approximate its
++coordinates within $2^{-p}$, in PR time in the description length
++and $p$. The point in a given component can be the same at every
++precision. In particular this applies to the value of any uniquely
++defining formula.
++\end{corollary}
++\begin{proof}
++Use Theorem~\ref{cells} and the decision algorithm to discard empty
++entries. Take the choice of Theorem~\ref{pfmc} for each remaining
++formula, using the same construction for $\Lexp$. For its graph
++at these fixed data the witness bounds at the end of
++Section~\ref{ground} apply. In recovering a coordinate $u/v$ use
++also the nonzero lower bound for $v$. Thus coordinate magnitudes
++have PR bounds. Without knowing them, find bounding signed powers
++of two by doubling and deciding inequalities. Use binary search
++with comparisons at dyadic rationals, retaining equality on the
++lower side. This gives both the exact floors and the approximations.
++The number of tests and their input lengths are PR bounded.
++\end{proof}
++
+ \Part{Bounds on the constructions}
+ 
+@@ -3680,4 +3983,129 @@ Sections~\ref{ground}--\ref{cert} use further primitive recursions.
+ They play no role in the level used for Corollary~\ref{towercor}.
+ 
++
++\subsection{Costs for real formulas}
++
++\begin{proposition}\label{flogic}
++The transformations to existential form and to unique witnesses
++are in $\mathcal C_8$, and the construction of cells and components
++is in $\mathcal C_9$. These bounds include the descriptions of the
++chains used. For the rational language $\Lexp$ under the arithmetic
++hypotheses, an upper bound on the decision time, and also on the
++time in Corollary~\ref{points}, is
++\[
++          F_{12}(F_{10}(L+C))\le F_{13}(L+C)
++                   \le 2\uparrow^{14}(3(L+C)+2)
++\]
++for an absolute integer $C$. Here $L$ includes the formula length
++and any requested precision $p$ in unary.
++\end{proposition}
++
++\begin{proof}
++We give the accounting including the order of the numerical
++bounds, since treating every call to correction as a new iteration
++of $F_{12}$ gives a larger estimate.
++
++\paragraph{Formulas.}
++Taking a derivative on a smooth chart and clearing denominators
++has an elementary bound, as does the multiplicity estimate
++\eqref{mult} with general differential degree. Forming all the
++derivatives through that order is in $\mathcal C_1$. Successive
++rank increases in Lemma~\ref{pieces} thus cost $\mathcal C_2$,
++and repeating the rank partition in decreasing dimension costs
++$\mathcal C_3$. Sampling costs $\mathcal C_4$. Closure uses
++a fixed number of these constructions, Taylor coefficients and
++polynomial eliminations, so is still in $\mathcal C_4$.
++
++The format change for one step \emph{before} the smaller-count
++calls in Section~\ref{bounded} is in $\mathcal C_4$, including
++the single list of faces in Section~\ref{extend}. The count bounds
++in both directions of the recursion are in $\mathcal C_5$. The
++number of levels is at most twice the starting total chain length
++plus two. After fixing those bounds, the tests with copies for a
++diagonal closure, enumeration of the lists and exact-count formulas
++cost at most $\mathcal C_6$. This uses the same count bound for
++all choices of a parameter in a lower system. The formulas for a
++closure with many copies make no count calls.
++
++Likewise the induction for the coefficient bound of
++Theorem~\ref{trop} uses changes of format in $\mathcal C_4$ on
++descent. On ascent only determinant and order bounds and finite
++maxima are needed. This gives $\mathcal C_5$. Allow $\mathcal C_7$
++for the iteration over the exponential rows in
++Proposition~\ref{largeprop}, including the bounded tests on the
++resulting lists and on the closures used for uniqueness.
++An existential complement is therefore in $\mathcal C_7$.
++Iteration over the syntax tree gives $\mathcal C_8$, also for the
++final uniqueness construction and for choice. For
++Theorem~\ref{cells} the bound for components in dimension one
++uses the same transformations with the box counts, and the
++factorial bound on the number of successive transformations
++costs at most one further level. This also pays for writing the
++output descriptions, including the paths in the finite graph.
++
++\paragraph{Numerical bounds.}
++First count formats treating any scalar numerical bounds as real
++parameters. In Proposition~\ref{boundedgap} the box endpoints,
++dyadic slices and denominators are such parameters. All lower-step
++equations and tests, including cleared determinant tests, have
++formats in $\mathcal C_4$ in the preceding format. Along each path
++the number of functions decreases. The formats and hence the
++dimensions in \eqref{atanenc}, including a single additional
++evaluation, have bounds in $\mathcal C_5$. In the unbounded
++argument procedure the integers $N$ and the lists of rows can
++likewise be bounded before any numerical $T$ or $K$ is found.
++Neither $T$ nor $K$ enters a polynomial degree there. In particular
++the graph of \eqref{ratiot} has powers determined by $N$ alone.
++The bounds on the dimensions used for correction in the whole
++procedure, including those for the final application of the germ
++theorem, are in $\mathcal C_9$ after the formula constructions.
++For point computation, first transform the comparison formulas
++and their negations with the dyadic threshold as a free parameter.
++Specialize it only after the existential transformation. Thus its
++bit length does not affect this dimension estimate.
++
++Let $D_0$ dominate these dimensions. For the remaining size
++calculation take $c(D_0)$ as \emph{one additional input}. Then
++raising a numerical height bound to $c(D)$, $D\le D_0$, costs
++only an elementary bound in the enlarged inputs. This holds
++for bounds used in the proof even though we never compute
++$c(D_0)$ in the search. To detail this separation, the function
++$P_1$ in the two-stage recurrence of
++Proposition~\ref{boundedgap} now needs only the $\mathcal C_4$
++format operations with their actual coefficient arithmetic, the
++cofactor and analytic derivative estimates, and elementary powers,
++including the new exponent. It can propagate the additional
++input unchanged, or overestimate it by the current size. Thus
++$\mathcal C_5$ suffices for the unrolled recurrence, whose
++number of iterations is at most $4\cdot 2^m$ for $m$ functions.
++Closure, critical samples and this bound give
++Corollary~\ref{numerict} with the $\mathcal C_5$ operations on
++the given bounded problem. Allow $\mathcal C_7$ for the successive
++numerical updates, the final box and the determinant estimates.
++In particular the iteration uses the already bounded row formats
++even if the numerical boxes grow.
++
++The certificate size and precision estimates of
++Section~\ref{cert} use only elementary bounds on the resulting data
++and the same common exponent. Exhaustion through a given bit length
++is elementary in that length, and polynomial elimination for a
++candidate is in $\mathcal C_1$. For the component computations
++a bound for the number and bit lengths of comparison thresholds
++follows first from the regular witness bound with this same extra
++input. Then apply the decision estimate to each specialized
++existential pair. Taking products for the total cost introduces
++no iteration of the decision bound. This proves that $\mathcal C_9$
++suffices throughout on the enlarged inputs.
++
++Finally $Y=F_{10}(L+C_0)$ with a sufficiently large absolute
++$C_0$ dominates $D_0,c_*$ and the initial inputs. Thus
++$c(D_0)\le F_{12}(Y)$. A fixed number of applications of $F_9$
++on this enlarged size is absorbed by
++$F_{11}(F_{12}(Y))\le F_{12}(Y+1)$. Increase the absolute constant
++in the argument of $F_{10}$ to obtain the stated bound. The last
++two inequalities in the proposition follow by monotonicity and
++the arrow calculation in Section~\ref{tower}.
++\end{proof}
++
+ \Part{Quantitative geometric constructions for Kummer jet flags}
+ 
+@@ -4284,5 +4712,5 @@ For $D\le k^\gamma$, $S=k^\beta$, $\beta-\gamma$ a margin, the displacement on $
+ 
+ 
+-In this part we use A, \emph{Adelic comparison for tensors and Hodge filtrations} and Z, \emph{Effective Zilber--Pink for mixed Shimura varieties}. Sections and equation numbers with prefix A or Z are those of the corresponding manuscript. We work toward U in Section~\ref{U}. The main conclusion of this part is the list in \sourceZ{L6792-L6830}{Z, lines~6792--6830} with index range $P$ in $I$ and errors negligible relative to $I$.
++In this part we use A, \emph{Adelic comparison for tensors and Hodge filtrations} and Z, \emph{Effective Zilber--Pink for mixed Shimura varieties}. As in Section~\ref{inputs}, A \S{}D7 refers to the preprint, while A1 refers to a section here. We work toward U in Section~\ref{U}. The main conclusion of this part is the list in \sourceZ{L6792-L6830}{Z, lines~6792--6830} with index range $P$ in $I$ and errors negligible relative to $I$.
+ 
+ We use the definitions and fixed-input results of A in this part. To locate the argument, the states are points of the metric spaces in A, with products on independent uniform alphabets. The anchors $c_t$ are points on a line of speed $\sqrt{\log|U|}$ for an alphabet of size $|U|$. A \emph{reading} is the associated ray for observing a specified statistic. Its Busemann function is scaled by the reading speed. For the whole alphabet, the negative of this function is the affine length $L$. The order compares states by the entropy difference for subtracting one label from another. A comparator is the simultaneous quotient by the difference map and restriction to its kernel, giving a lower and an upper output. At zero normalized self-defect for both signs these are the meet and join. A map is tested by its shear on labels. Throughout, $W$-interpolation, including a $W$-disk center, has the meaning of \sourceA{L4522-L7468}{A, Sections C4--C11}. It is distinct from ordinary barycentric averaging. We use both operations.
+@@ -4798,5 +5226,5 @@ for some $C'\in I$. The first supremum is over all turns in $w$. The center repr
+ \renewcommand{\thesection}{L7}\section{Deduction of U from the disk assertion}\label{l7}
+ 
+-For $\alpha=1-8\lambda$ choose for example $\alpha'=1-6\lambda$ and $\gamma=1-4\lambda$. Shrink the given exponent interval by a quarter at either end. These choices have the required gaps. Obtain simultaneous presentations on the strata in G1--G5, including direct presentations of the original Hodge systems. The common field degree for this fixed data and the flag range are in $I$, since the finite construction bounds are primitive recursive and the hierarchy level is chosen sufficiently high. An enlargement trivializing the finite fibers \emph{after} the calls has no degree constraint.
++For $\alpha=1-8\lambda$ choose for example $\alpha'=1-6\lambda$ and $\gamma=1-4\lambda$. Shrink the given exponent interval by a quarter at either end. These choices have the required gaps. Obtain simultaneous presentations on the strata in G1--G5, including direct presentations of the original Hodge systems. The common field degree for this fixed data and the flag range are in $I$ by the construction estimates in Section~\ref{levels}. An enlargement trivializing the finite fibers \emph{after} the calls has no degree constraint.
+ 
+ Lift each distinct call once, extending fields with all lifts of the packets, as in \sourceZ{L8539-L8566}{Z, lines~8539--8566}. Each gives $O_I(1)$ centers and section points of heights $O_I(1+h)$ by the rational chart and finite-map bounds. Include the inverses used in the depth estimates. The expected maximum of all their depths under uniform embeddings is $\le O_I(\delta k^\alpha)$ by the height budget on distinct calls, $\delta$ the least packet mass. The fraction above $k^\gamma$ in each packet is $O_I(k^{\alpha-\gamma})=o_I(1)$. Discard them. The remaining masses are at least $\delta/2$ and $\alpha'$ absorbs all the fixed losses.
+@@ -4881,5 +5309,5 @@ The tensor functionals, log volumes, centered cloud geometry and gap identities
+                 v=\frac{f\bigl(\begin{smallmatrix}E\\P\end{smallmatrix}\bigr)-f(E)}{\dim(\text{output})}.
+ \]
+-Here $f$ on the empty row system is zero. An invertible output change $g$ adds $\lambda_B\log|\det g|/\dim(\text{output})$. A raw shift by $t$ uses the output factor $e^{t/\lambda_B}$. A join allows a sum of independent outputs, and a meet uses equal outputs. The gap from $x$ to $y$ is $v(y\vee x)-v(y)$. For an ordered pair let $F_{xy}(v)$ denote the directed gap after shifting $x$ by $-v$, in the units of the threshold. The laws of the relative variables give
++Here $f$ on the empty row system is zero. If the output dimension is $d$, an invertible output change $g$ adds $(\lambda_B/d)\log|\det g|$. A raw shift by $t$ uses the output factor $e^{t/\lambda_B}$. A join allows a sum of independent outputs, and a meet uses equal outputs. The gap from $x$ to $y$ is $v(y\vee x)-v(y)$. For an ordered pair let $F_{xy}(v)$ denote the directed gap after shifting $x$ by $-v$, in the units of the threshold. The laws of the relative variables give
+ \[
+   F_{xy}(v)=\mathbb E(\xi_{xy}-v)_+,\quad
+@@ -5025,5 +5453,5 @@ Here the first supremum includes every sheet of the common root cover and $C'$ c
+ 
+ 
+-This part concludes the proposed uniform input U of Section~\ref{U}. We prove the arithmetic comparison stated at L6. Use the notation of T1--T4, the height estimate (T.4) there and the internal linear presentation calculus of \sourceZ{L8680-L8869}{Z, \S{}13.1}. Here $P$ will be a number of Fourier windows. Unlike a flag range, this number is allowed to exceed the cut.
++This part concludes the proof of U of Section~\ref{U}. We prove the arithmetic comparison stated at L6. Use the notation of T1--T4, the height estimate (T.4) there and the internal linear presentation calculus of \sourceZ{L8680-L8869}{Z, \S{}13.1}. Here $P$ will be a number of Fourier windows. Unlike a flag range, this number is allowed to exceed the cut.
+ 
+ \renewcommand{\thesection}{T5a}\section{From the arithmetic expressions to a distance test}\label{t5a}
+@@ -5081,5 +5509,5 @@ Indeed in raw units the triangular window after local diagonal rescaling is a co
+          \bigvee_{v\in\mathcal M}\big(X[av]\wedge Y[-(1-a)v]\big)
+ \]
+-on a mesh $\mathcal M$ of $[-2MR,2MR]$, then clip again. In the two-chain description the unmeshed maximum gives $a\xi$ at $v=\xi$ for relative variable $\xi$. Hence a mesh spacing $\omega R$ costs at most $\sqrt2\omega$ in macroscopic distance per operation. Use $\omega$ a margin smaller than $\epsilon$ divided by ten times the number of operations. Convexity and nonexpansion of clipping allow summing these errors. Numbers of operations and the expanded tree size stay in $I$, by finite products, powers and primitive recursion. These constructions can be made by fixed numerical rules for each given format. They preserve the phase continuity of T3 at fixed $k,n$.
++on a mesh $\mathcal M$ of $[-2MR,2MR]$, then clip again. In the two-chain description the unmeshed maximum gives $a\xi$ at $v=\xi$ for relative variable $\xi$. Hence a mesh spacing $\omega R$ costs at most $\sqrt2\omega$ in macroscopic distance per operation. Use $\omega$ a margin smaller than $\epsilon$ divided by ten times the number of operations. Convexity and nonexpansion of clipping allow summing these errors. Numbers of operations and the expanded tree size stay in $I$, by the elementary bounds on products, powers and tree expansion of Section~\ref{levels}. These constructions can be made by fixed numerical rules for each given format. They preserve the phase continuity of T3 at fixed $k,n$.
+ \end{itemize}
+ 
+@@ -5226,5 +5654,5 @@ The selection in \sourceZ{L10590-L10699}{Z, lines~10590--10699} is modified to a
+ This proves the disk comparison of L6. L7 now proves Proposition~\ref{avail} under the hypotheses of Section~\ref{inputs}. None of the block length, Taylor degree in the transport operators, choice of replica number, or denominators of a high-level frame occur in the external hierarchy majorant. Only the fixed primitive recursive bounds on finite constructions, and a fixed finite number of additional levels for the cut induction in A1, enter that majorant.
+ 
+-\begin{thebibliography}{10}
++\begin{thebibliography}{MW}
+ \bibitem[A]{A}
+ OpenAI, \emph{Adelic comparison for tensors and Hodge filtrations},
+@@ -5235,7 +5663,23 @@ E.~Bierstone and P.~D.~Milman,
+ \href{https://www.numdam.org/item/PMIHES_1988__67__5_0.pdf}{Semianalytic and subanalytic sets},
+ Publ. Math. IH\'ES \textbf{67} (1988), 5--42.
++\bibitem[BS]{BS}
++A.~Berarducci and T.~Servi,
++\href{https://doi.org/10.1016/j.apal.2003.08.001}{An effective version of Wilkie's theorem of the complement and some effective o-minimality results},
++Ann. Pure Appl. Logic \textbf{125} (2004), 43--74.
++\bibitem[BV]{BV}
++G.~Binyamini and N.~Vorobjov,
++\href{https://doi.org/10.1093/imrn/rnaa285}{Effective cylindrical cell decompositions for restricted sub-Pfaffian sets},
++Int. Math. Res. Not. IMRN \textbf{2022} (2022), 3493--3510.
+ \bibitem[G]{Gab}
+ A.~Gabrielov, \href{https://doi.org/10.1007/PL00009371}{Frontier and closure of a semi-Pfaffian set},
+ Discrete Comput. Geom. \textbf{19} (1998), 605--617.
++\bibitem[Go]{Go}
++D.~Goel,
++\href{https://hexagonmath.org/2612.01788v1}{The real exponential field expanded by semialgebraic integrals and restricted periods is decidable},
++preprint, Hexagon 2612.01788v1, December 2026.
++\bibitem[GV]{GV}
++A.~Gabrielov and N.~Vorobjov,
++\href{https://doi.org/10.1016/S0022-4049(00)00149-3}{Complexity of cylindrical decompositions of sub-Pfaffian sets},
++J. Pure Appl. Algebra \textbf{164} (2001), 179--197.
+ \bibitem[H]{Hand}
+ \emph{Primitive-recursive parity of rational tetration}.
+@@ -5245,4 +5689,14 @@ OpenAI, \emph{Monodromy and algebraic relations among periods},
+ December 9, 2026, in the December 11 directory,
+ \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex}{pinned TeX source}.
++\bibitem[MW]{MW}
++A.~Macintyre and A.~J.~Wilkie, \emph{On the decidability of the real exponential field},
++in P.~Odifreddi (ed.), \emph{Kreiseliana}, A~K Peters, 1996, 441--467.
++\bibitem[S]{S}
++OpenAI, \emph{Schanuel's conjecture},
++December 9, 2026, in the December 11 directory,
++\sourceS{L1}{pinned TeX source}.
++\bibitem[Wi]{Wi}
++A.~J.~Wilkie, \href{https://doi.org/10.1090/S0894-0347-96-00216-0}{Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function},
++J. Amer. Math. Soc. \textbf{9} (1996), 1051--1094.
+ \bibitem[Z]{Z}
+ OpenAI, \emph{Effective Zilber--Pink for mixed Shimura varieties},
+@@ -5251,5 +5705,5 @@ December 11, 2026,
+ \end{thebibliography}
+ \noindent
+-All three preprint links use the same revision of the
++All four OpenAI preprint links use the same revision of the
+ \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676}{OpenAI mathematics repository},
+ \texttt{d8a83e95f2784780115951f4e26343f0de305676}.

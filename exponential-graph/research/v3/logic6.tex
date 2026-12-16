@@ -1,0 +1,150 @@
+
+\section{A decision algorithm without the threshold}\label{cert}
+
+The last bounds involve the existence constant $c_*$ of
+Theorem~\ref{correction}. We give a specific search algorithm that
+does not need it. The following details ensure that the search for
+positive witnesses, including exact zero tests, has a PR time bound.
+
+\begin{proof}[Proof of Theorem~\ref{decision}, second assertion]
+Transform the sentence and its negation to existential form by
+the first assertion. Flatten over the rationals, normalize
+arctangents, compactify free variables and choose disjunctive normal
+forms. For either sentence a prospective witness consists of a
+choice of basic signs and the certificates below. Work in the
+ambient complex graph coordinates of Section~\ref{ground}, with
+the indicated involution $\iota$. Include the polynomial equations
+of the encoding and all the zero signs in a list $\mathcal E$.
+Keep all the strict tests, including $|a|<1$ for each arctangent
+value and the domain restrictions on its argument (weak signs are
+split into cases). At a fixed graph point these algebraic equations
+and signs enforce the real formula. Indeed the only real value
+with $|a|<1$ satisfying \eqref{atanenc} for $|h|\le1$ is $\atan h$.
+
+\paragraph{The certificate.}
+Specify a center $b$ with dyadic real and imaginary parts, fixed by
+$\iota$, and a positive dyadic radius $\rho$. Write $\mathcal B$
+for the closed complex polydisk about $b$ of this radius. Specify
+integer polynomials $R_\nu$, a subset $J$ of endpoints and, for each
+$j\notin J$, integers $n,v$ supported as in Theorem~\ref{germ},
+with $n_j\ne0$. Require that
+\[
+       \mathcal F=( (R_\nu)_\nu,\ U-\theta,\
+                                      (W_i-e^{Z_i})_{i\in J})
+\]
+be a square system. Supply an invertible dyadic complex matrix $L$
+and verify
+\begin{equation}\label{newton}
+     \supnorm{L\mathcal F(b)}<\rho/3,\qquad
+     \sup_{x\in\mathcal B}\|1-L\,d\mathcal F(x)\|_\infty<1/2 .
+\end{equation}
+The matrix norm is the induced one. On $\mathcal B$ verify
+nonvanishing of the $W_i$, the required strict signs on real
+parts of the corresponding expressions, and
+\[
+                   |e^{Z_j}/W_j-1|<1/|n_j| \quad(j\notin J).
+\]
+Finally verify by real polynomial elimination on real and imaginary
+coordinates that everywhere in $\mathcal B$ the equations $R_\nu=0$
+imply the following polynomial equations:
+\begin{enumerate}
+\item $\mathcal E$ and $\overline{R_\nu(\iota\,\cdot\,)}=0$ for
+all $\nu$,
+\item $W^{n^+}=W^{n^-}$ and $\sum_i n_i Z_i=vU$ for the data of
+each omitted $j$.
+\end{enumerate}
+The box is specified by polynomial weak inequalities.
+
+\paragraph{Soundness.}
+The map $x\mapsto x-L\mathcal F(x)$ is a contraction of $\mathcal B$
+into itself. At its unique zero of $\mathcal F$ the algebraic
+conditions give $(e^{Z_j}/W_j)^{n_j}=1$. A nontrivial $m$th root
+of unity for $m\ge2$ is at distance at least $2\sin(\pi/m)\ge4/m$
+from one. Thus all graph equations hold. Applying $\iota$ gives
+another point in $\mathcal B$ satisfying the graph and the $R_\nu$.
+By uniqueness the point is fixed, so the verified signs and equations
+give a real witness.
+
+\paragraph{Existence with PR size.}
+For the true sentence take a regular sample as at the end of
+Section~\ref{ground}. Use its regular equations as well as its zero
+tests in applying \eqref{isolated}. They isolate its encoded point $p$
+in the complex graph, with a PR bound on $H$. Theorem~\ref{germ}
+therefore gives data \emph{at $p$} with PR bounds, including
+$B\le H^{c(D)}$. The dimension $r'-1-|J|$ is zero since all the
+isolating equations vanish on $V$. Hence $\mathcal F$ is square.
+At $p$ its determinant has a PR lower bound, since the last rows
+are $-W_i\omega_i$ there and the minor bound of the theorem applies.
+Its inverse norm is bounded by cofactors. On a unit neighborhood
+the first and second derivatives, and the reciprocal moduli of the
+$W_i$ on a smaller neighborhood, have PR bounds. The strict signs
+have PR lower bounds at $p$ by Proposition~\ref{boundedgap}, including
+the arctangent margin and the compactification conditions.
+
+We spell out why polynomial elimination works on a box of controlled
+radius. The independent equations $R_\nu(T,Y_\nu)$ have diagonal
+$Y$-Jacobian with inverse norm at most $e^B$ at $p$. Take a common
+integer $M_1\ge2$ bounding this norm and the first two derivative
+norms of the list on the unit ball, increasing it for dimension
+factors. With this block frozen, for
+$\supnorm{T-T(p)}\le(10M_1)^{-6}$ the Newton map contracts the
+closed $Y$-ball of radius $(10M_1)^{-3}$ about $Y(p)$ into itself.
+The derivative bound follows from the second derivative bound times
+the inverse norm and the radius, and the center displacement is at
+most $M_1^2(10M_1)^{-6}$. Thus every solution there belongs to a
+single holomorphic sheet. The required implications hold on its germ
+by Theorem~\ref{germ}, including the reflected equations. They hold
+on the sheet by analytic continuation. If there are no $R_\nu$,
+the implications are polynomial identities outright.
+
+Consequently we can take $\rho$ with PR bit cost, and $b$ fixed by
+$\iota$ sufficiently close to $p$, so that the box lies within this
+neighborhood. Approximate the inverse Jacobian at $p$ by a dyadic
+matrix $L$. For explicit slack in \eqref{newton}, first take a
+common bound $M_2\ge2$ on the inverse norm and the first two
+derivative norms of $\mathcal F$ on the indicated domains
+(the inverse is only needed at $p$).
+Choose the error in $L$ below $(100 M_2)^{-2}$ and $2\rho$
+below $(100 M_2)^{-3}$. Choose
+$\supnorm{b-p}<\rho/(100 M_2)^3$. The two left sides are then below
+$\rho/6$ and $1/4$. Further shrinking $\rho$ and the center error
+allows slack in all strict tests, using the derivative and sign
+bounds and the integer relation bounds. Rounding paired coordinates
+together gives such a fixed center. All these bounds, including the
+needed negative logs of radii, are PR in the initial input.
+
+\paragraph{Verification and search.}
+All nonalgebraic checks can use rational enclosures. For precision
+$p_1$ at a dyadic center evaluate exponentials by their Taylor sums,
+bounding the tail beyond degree $q$ by
+$2|Z|^{q+1}/(q+1)!$ for $q+2\ge2|Z|$.
+For example $q\ge 10(1+\lceil|Z|\rceil+p_1)^2$ suffices for
+error $2^{-p_1}$ by the factorial bound. Evaluate $\pi$ by
+$4\atan(1)$ with the alternating series error. Over a ball one
+can bound variations from the center by $\rho$ times the first
+derivative bounds or, for Jacobian entries, second derivative bounds,
+using sums of absolute coefficients, powers of coordinate upper
+bounds and $2^{2\lceil|Z|+2\rceil}$ for exponential norms on
+unit balls. Use the center error as well in these enclosures.
+In testing the norm of $1-L\,d\mathcal F$ take the matrix difference
+at the center before bounding the variation. Rational upper bounds
+for complex moduli by the sum of absolute parts and lower bounds
+by the larger absolute part suffice with smaller slack constants.
+For divisions one can multiply the strict modulus inequality by
+the nonvanishing denominator. All enclosure bounds are valid by the
+triangle inequality. Shrink the witness radius in the preceding
+construction using these coefficient bounds, and take $p_1$ large
+enough to make the center errors smaller than the remaining slack
+after the matrix products. Their bit costs still have PR bounds.
+
+Enumerate candidates for the two sentences in order of total binary
+length, including the enclosure precision and the discrete choices.
+Use any fixed length-delimited coding of lists of signed integers
+and dyadics. Reject malformed inputs. All operations per candidate
+have PR bounds in the candidate and sentence lengths, including
+polynomial elimination. Stop at the first verified certificate and
+answer according to its sentence. Exactly one side can certify, and
+one has a certificate of PR length. This proves the required time
+bound.
+\end{proof}
+

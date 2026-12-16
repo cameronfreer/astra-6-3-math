@@ -1,0 +1,1044 @@
+\renewcommand{\thesection}{X3}\section{Phase tests and activation}\label{xphase}
+
+We verify the fixed gate estimates of
+\sourceA{L10185-L11216}{A, lines 10185--11216}.
+We use Lemma~\ref{tensor:wire} and the holomorphic
+gauge inequality following Lemma~\ref{tensor:W}.
+All gates here are first applied
+at fixed finite alphabets in the block-length limit,
+before the unbounded-bottom limit or exhaustion of
+bands. Quantitative claims concern the bounds surviving
+these limits. In particular strong continuity below
+concerns varying gate parameters \emph{inside} a
+block-length limit.
+
+\subsection*{Holomorphic action and matched gates}
+
+Ignore scalar factors of gates, normalizing determinant
+to modulus one. For holomorphic families normalize to
+determinant one on a disk using the analytic root.
+The drift is the root mean square of the centered
+log singular values times $B^{-1/2}$ in raw units.
+For the $B$-fold power this is the standard deviation
+of the single-site log singular values by independence,
+using uniform multiplicity. As with distance, multiply
+by $\sqrt2/(k\sqrt n)$ for $n$ exposed replicas.
+Write $\operatorname{disp}_x(g)=d(gx,x)$.
+
+We recall exactly the use of the gauge inequality.
+Take a holomorphic family of invertible matrices on
+the block registers, continuous on the closed disk,
+whose drift stays bounded even when the parameters
+are selected separately for each $B$ in that disk.
+Let $x$ be boundary data for a $W$ map. Assume that
+for every boundary parameter $\zeta$ the displacement
+by $g_B(\zeta)^{-1}g_B(\zeta'_B)$ at $x(\zeta)$
+can be made arbitrarily small by taking \emph{all}
+$\zeta'_B$ in a sufficiently small neighborhood of
+$\zeta$.
+
+Then the transformed data are continuous by isometry,
+and filling them gives at zero exactly the transformed
+center. Indeed apply the gauge inequality with the
+second boundary equal to the transformed first one
+and with majorant zero. Its boundary tests include
+all sequences tending along the block ultrafilter to
+a given parameter. They satisfy the required equality
+by the uniform hypothesis, since one may replace values
+off a set in the ultrafilter arbitrarily. Thus we have
+the case needed here of the source
+\texttt{GateCosts.disk\_action} rule. The uniform
+hypothesis passes from
+generators to the hull by convexity and $W$ comparison
+for each fixed sequence of relative gates. Applying
+the same reasoning on interior disks gives a $W$ map
+after the change. The hulls and continuity here are
+taken at each fixed bottom.
+
+Suppose the two unitary factors of a singular value
+decomposition of $g$ fix $p$, and every imaginary
+power of the positive diagonal fixes $p$, even at
+exponents varying with $B$. Then displacement of
+$p$ is at most the limiting drift. This is
+the case of
+\xLean{GateCosts/MatchedCosts.lean\#L264-L280}
+{\texttt{GateCosts.fare\_matched}} needed here.
+Here is a direct deduction with the same hypotheses.
+
+Let $g$ be the normalized positive diagonal and fix
+$N>1$. Take a smooth circle function in $[0,N]$
+with mean one, equal to zero or $N$ outside arbitrarily
+short transition arcs. For example smooth $N$ times
+the indicator of a fraction $1/N$ by a smooth kernel
+of mass one supported on a short arc. It is the real
+boundary part of a holomorphic $f$ with $f(0)=1$,
+continuous on the closed disk. Use twice its positive
+Fourier coefficients and the constant term, with
+absolute convergence by two integrations by parts.
+For $g^{f}$ the gauge inequality against the constant
+data $p,p$ on the two sides has required majorant
+zero on the open zero arcs and
+$\operatorname{disp}_p(g^N)$ on the open $N$ arcs.
+This follows even for varying sequences by the power
+hypothesis. Everywhere the drift bound at the origin
+$O$ gives a common bound
+$2d(p,O)+N\,\operatorname{drift}(g)$.
+Use this on the transitions, interpolating continuously
+within arbitrarily short extra arcs. Shrinking the arcs
+gives
+\[
+   \operatorname{disp}_p(g)\le N^{-1}
+                     \operatorname{disp}_p(g^N).
+\]
+Comparison through $O$ and $N\to\infty$ prove the
+claim. For a fixed one-copy gate repeated independently
+the corresponding origin distances are exact, since
+the centered log sums after scaling have bounded
+fourth moment by expansion. Thus the reverse triangle
+comparison through $O$ for large integer powers and
+subadditivity give equality. In particular positive
+diagonal powers on states fixed by their phases
+trace geodesics at the drift speed.
+
+These tests apply on a quantum register $Q$ at any
+tap. A statistic read at the quantum temperature
+controls the unitaries on it. For nonbalanced
+statistics use the balanced word encodings of X1,
+since a vanishing rank fraction of unitary error
+acts trivially. Scalars on labels alone also qualify
+when the label phases are available at a common tap.
+A fixed conditional operation with bounded drift
+extends to the pointed bottom limit by testing its
+displacement when all labels are read at the ghost
+temperature. The reference distance at fixed finite
+alphabet between this and the original anchor is
+bounded independently of the bottom. Extra registers
+may be adjoined using the stabilization of X1.
+
+\subsection*{A bit at a different temperature}
+
+Suppose a label $X$ can control diagonal
+$\mathrm{SU}(2)$ operations at a tap $l$. For a
+quantum bit at $u$ in the bounded range of C3, and
+either off-diagonal matrix unit $E$, we prove
+\[
+      \operatorname{disp}(1+f(X)E)
+                \le 2^{128} e^{-a/4096},
+      \qquad |f|\le e^{-ak},\quad a\ge0 .
+      \tag{XP.1}
+\]
+Use $k\ge64$. The same argument works for varying
+functions when the controls include their varying
+phases. This calculation of
+\sourceA{L10313-L10519}{A, lines 10313--10519}
+uses the scored exterior bound of
+Lemma~\ref{tensor:exterior}. We give the reductions
+to it since its dependence on $a$ is important.
+
+\paragraph{An exterior gate.}
+First take a register of $B$ modes at each temperature.
+Their occupation basis, ordered by the two sets of
+modes, gives the product of the quantum bits repeated
+$B$ times, of dimension $D=4^B$. Apply the exterior
+algebra action of the same shear to each corresponding
+pair of modes. Denote the switch between the original
+and transformed presentations by $S(z)$ for shear
+parameter $z$, with both tags on the cloud.
+
+The inputs have volume zero. The limiting normalized
+switch volume at $\epsilon=e^{-ak}$ is therefore
+the zero-threshold integral of the centered relative
+law, in raw units. We use here the register and
+volume conventions of Propositions~\ref{tensor:present}
+and \ref{tensor:price}.
+
+We make a small rational contraction on the hub so
+the shear has norm at most one on $|z|=\sqrt\epsilon$.
+For the simultaneous action write $H_0,E_+,E_-$ for
+the infinitesimal diagonal of weights $1,-1$ and
+the two off-diagonal matrix units. In the exterior
+occupation basis $H_0$ is diagonal integral and the
+two other matrices are transposes with integer entries.
+They satisfy $[H_0,E_\pm]=\pm2 E_\pm$ and
+$[E_+,E_-]=H_0$. Starting at a highest weight $s$
+on an invariant subspace stable under adjoints,
+take an eigenvector $\xi$ of weight $s$. Then
+\[
+          E_+ E_-^j\xi=j(s-j+1)E_-^{j-1}\xi
+\]
+by induction, so the first vanishing power has
+$j=s+1$. The string spans an invariant space of
+weights $s,s-2,\ldots,-s$. Repeat on its orthogonal
+complement. The operator $H_0^2+2H_0+4E_-E_+$
+acts by $s(s+2)$ on the string. Interpolation at
+its distinct eigenvalues gives rational orthogonal
+projections to each combined weight type. On that
+summand the shear norm is at most $e^{s\sqrt\epsilon}$
+by singular value decomposition in two dimensions.
+Indeed the unitary factors may be chosen in
+$\mathrm{SU}(2)$ and the positive diagonal has
+log entries of modulus $\le\sqrt\epsilon$. Diagonal
+phases and real rotations generate $\mathrm{SU}(2)$
+by reducing the first column, and preserve these
+summands by the infinitesimal action.
+
+Multiply each summand by a positive rational just
+below $e^{-2s\sqrt\epsilon}$, incurring arbitrarily
+small logarithmic rounding error, and write $C$
+for this change. The mean of $s$ weighted by dimensions
+is at most twice the mean absolute weight by the
+weight lists. The full weight is the difference of
+two independent binomial counts on $B$ fair bits.
+The determinant rule for hub volume thus bounds the
+loss by $4\sqrt\epsilon$ up to rounding, as in C3.
+
+On $|z|=\sqrt\epsilon$ the tensor power
+$(C S(z))^{\otimes m}$ has Frobenius norm at most
+$(2D)^{m/2}$ by tag orthogonality. For the coefficient
+of degree $j$ the bound is multiplied by
+$\epsilon^{-j/2}$ by Cauchy's formula. Denote the
+coefficient before damping by $T_{m,j}$. The actual
+damped coefficient is rational, of geometric value
+at most $H(T_{m,j})$ by restriction. At $\epsilon$
+its scalar factor is $\epsilon^j$, so the bound
+$P\le H+\lambda\log F_v$ on rational tensors and
+the ordinary sum inequality give, at fixed $B$ and
+final hub coordinate $R$,
+\[
+ P(CS(\epsilon))\le \frac\lambda2\log(2D)
+    +\limsup_{m\to\infty}\frac1m\max_j
+       \big(H(T_{m,j})-jp\big),\qquad
+             p=\frac{ak}{2\sqrt B}.
+\]
+Indeed the polynomial degree is at most $Bm$, so
+the log cost of summing coefficients divided by $m$
+vanishes. Here $H$ denotes the geometric functional.
+
+To bound $H$ first evaluate at two temporary hub ports
+at horizontal coordinate $h>0$, each at the height
+of its own cloud point. Resolve the binary tags.
+For a branch with $b$ active gates the $m-b$ unchanged
+ones contribute $(m-b)h\log D$. For the rest resolve
+the four total exterior degrees at the input and output,
+distinguishing target and source. In each sector $j$
+is the gain in target occupation, so we may take the
+coefficient from the shear at one.
+
+For $b>0$ use $Bb$ colors and columns, in order
+hub target, hub source, cloud target, cloud source,
+\[
+                 e_t,\quad e_s,\quad e_t,\quad e_s+e_t
+\]
+in the two-dimensional space with basis $e_t,e_s$.
+Select complements of output occupation subsets at
+the hub, and the input subsets on the cloud. Expanding
+the determinant on the coordinate columns leaves
+the minor of the shear in question. In several factors
+the determinant is zero unless each block is square.
+When it is square, grouping by block gives the product
+of minors. Signs within a port from taking complements
+are local sign changes. Signs from interchanging blocks
+from different ports depend only on the degrees modulo
+two, since interchanging lists of lengths $d,d'$ costs
+$(-1)^{dd'}$. Thus after resolving the degree residues
+per factor the sign corrections are local. Each such
+resolution is by restriction at the ports. This is the
+tensor to which we apply the scored exterior inequality.
+
+Assign price $p$ to each target column and subtract
+$p$ per color. The selected target count is $Bb-j$,
+giving exactly the subtraction $-jp$. For a random
+vector $Z$ of Lemma~\ref{tensor:exterior}, bases
+using a source and a target can choose either horizontal
+endpoint independently on the two rows. Their maximum
+therefore has expected adjusted score $2h\log2$ per
+color, since the vertical terms have mean zero and
+$\mathbb E(Z_x)_+=\log2$. The two targets are dependent.
+The only other basis consists of the two sources.
+Its positive excess is
+\[
+             (\Delta Z_y-h|Z_x|-p)_+,
+\]
+where $\Delta$ is the height of the source less that
+of the target. Thus the expectation estimate in C3
+applies with $|\Delta|\le4k/\sqrt B$. The scored bound
+gives $bh\log D$ plus at most
+$2^{14}b k^2 e^{-a/32}/h$ before the tag and degree
+costs. The same expression works at $b=0$, then only
+$j=0$ occurs.
+
+The sum costs bounded in C3 use width
+$w\le h+8k/\sqrt B$. Their total is at most
+$2mw+8bw+4w\log(1+Bm)$.
+Moving both hub ports to $R$ adds at most
+$m(R-h+o(1))\log D$ as $R\to\infty$ at fixed $B$,
+since their dimensions multiply to $D^m$. The
+$h\log D$ terms thus cancel in the volume after
+subtracting $(R+\lambda/2)\log D$. Take first
+the tensor power limit in the bound, then the hub
+limit, then $B\to\infty$, restoring the damping
+loss. C3 gives a raw tail integral at most
+$2^{20}k e^{-a/64}$ on choosing $h=k e^{-a/64}$.
+
+For the centered relative variable $Z'$ the first
+absolute moment is twice this integral. Its fourth
+norm is at most $32k$ by comparison through the
+origin before and after the shear. On each original
+wire use the Gaussian law, and at the origin use the
+sum of independent centered log singular values of
+the pairs of modes, as computed in C3. The triangle
+comparison by convex domination bounds the fourth
+norm by the sum of those norms. Now
+$\|Z'\|_2\le\|Z'\|_1^{1/3}\|Z'\|_4^{2/3}$.
+Converting to base units thus gives displacement
+at most $2^{16}e^{-a/192}$.
+
+\paragraph{Recovering the controlled bit.}
+Take one mode per site at $l$ and two at $u$, ordered
+with the first register before the adjacent pairs in
+the two others. Either exterior transfer between the
+first and one of the last registers has the preceding
+bound, since the signed rearrangements on the two
+hot registers are unitaries preserving their common
+quantum template. Conjugation by the controlled
+diagonal special unitary at $l$ changes the transfer
+coefficient by any prescribed phase at each site.
+Indeed on the occupation states it is a mode scaling
+up to a scalar on each controlling label, which cancels
+in conjugation. Use two transfers of modulus
+$e^{-ak/2}$, one from the last mode to the first and
+one from the first to the middle. Their commutator
+maps the last to the middle by an elementary shear
+with coefficient their product, by multiplying the
+three by three matrices. This identity persists under
+the exterior representation and conditional phases.
+Two such coefficients sum to any desired coefficient
+of modulus $\le e^{-ak}$. Since the pair at $u$ is
+adjacent, on occupations this is the bit transfer
+between the two states of weight one with no
+intervening sign. Use two disjoint transfers after
+permuting the four basis states to obtain the
+required elementary operation tensored with one
+idle bit. Summing the displacement costs proves (XP.1).
+
+\subsection*{Phases, shifts and entropy}
+
+A phase is the diagonal $\Phi_z(w)=\exp(kwz)$ at
+a quantum ghost $Q(ku)$, $z$ a complex function
+of the labels. A finite frequency list $w$ of
+dyadic size is sampled uniformly with multiplicities.
+The drift in base units is at most
+$\sqrt2\,\|wz\|_2$ at replica level one.
+
+For strong continuity on fixed finite alphabets use
+a product of GHZ labels admitting a common tap $l$.
+Conditional gates close to the identity on the
+quantum register have small displacement even with
+entries varying with $B$. Remove a conditional scalar
+by the matched estimate, choosing the determinant
+root near one. Elimination with pivots near one
+expresses the determinant-one part as elementary
+shears tending to zero and a diagonal tending to
+one. Split that diagonal into paired inverse entries.
+In two dimensions the factorization in C3 with
+$N=\frac12\left(\begin{smallmatrix}1&1\\-1&-1\end{smallmatrix}\right)$
+expresses each paired matrix near one as three
+elementary operations in fixed unitary bases with
+coefficients vanishing at the identity. Here $N$
+is a unitary conjugate of an elementary matrix unit
+by its orthonormal image and source vectors.
+For an isolated operation on any one pair, apply
+the corresponding half-coefficient bit operation
+on all pairs twice, conjugating one application by
+diagonal signs that reverse its coefficient elsewhere.
+Equation (XP.1) gives a bound tending to zero at
+each fixed $k$. These operations use control at
+$l$ throughout. This proves strong continuity for
+analytic gates on such data by taking the relative
+gate, including on their hull as above. It also
+justifies passage through a convergent product of
+these matrices at fixed alphabet.
+
+For uniform displacement, pair a symmetric list
+into frequencies $w,-w$, duplicating by an idle bit
+if necessary. The two-dimensional phase matrices
+then have determinant one. Factor them by the same
+three elementary operations in each pair.
+For unit frequencies each resulting coefficient
+has Taylor bounds $(8k)^j$ in the parameter $z$
+as in C3. More generally for bit matrices with
+initial Taylor bounds $D^j$ and constant term
+the identity the new bounds are $(8D)^j$.
+For each $j$ divide the coefficients by these bounds
+and write them as sums of two unit complex numbers.
+These depend only on the pair index of the ghost,
+so are implemented by fixed unitary conjugations
+on it. Two applications of (XP.1) suffice for the
+$j$th term simultaneously across the list. The
+nilpotent has square zero, so the sum of terms is
+realized by their product of elementary operations.
+For $|z|\le e^{-\alpha k}$, $\alpha\ge1$, $k\ge64$,
+the phase case uses exponents $\alpha j/2$.
+The cost is at most $2^{150}e^{-\alpha/8192}$
+by C3. The matrix case on $|\delta|\le e^{-2k}$
+uses exponents $j$ once $k\ge\log(8D)$.
+No list-size bound enters. Increase a frequency
+bound to $v\ge1$ by applying the estimate to
+frequencies divided by $\lceil v\rceil$ and repeating
+the action that many times.
+
+For a diagonal operation depending on the ghost
+through a statistic $T_1$, there is the alternative
+bound by drift plus $2\sqrt2\,|u-l|\sqrt{H(T_1)}$
+in base units. Compress the ghost statistic into
+a balanced coordinate by the construction in X1.
+On the exceptional cells replace the already normalized
+gate entries by one. This has no limiting cost by
+the negligible rank rule. Indeed the exceptional
+mass $\epsilon_B$ tends to zero, and the scaled
+log moduli on it have bounded second moment.
+
+The scaled mean removed in recentering changes by
+at most the old drift times $\sqrt{\epsilon_B}$.
+Trimming to zero and recentering cannot increase
+the second moment. Move only the compressed ghost
+coordinate to $l$, apply the matched gate, and move
+it back. Its rate is $H(T_1)$ and its speed is the
+quantum wire speed, giving the stated cost.
+Dually when $S$ is read at $u$ and the remaining
+labels at $l$, $u\ge l$, a diagonal operation
+depending on the labels through $T_1$ costs at most
+drift plus $2(u-l)\sqrt{H(T_1\mid S)}$.
+Refine the reading by $T_1$, use the matched operation
+and compare back by (X.1). All entropy costs use
+the divisor for squared distances at a replica level.
+
+\paragraph{Using just the lower cap.}
+On any state with lower cap $l$, the label controls
+conditional special unitaries at $l$ on the fresh
+quantum bit. Add the label $X$ to a fresh label $Y$
+read at $l$. Both $Y$ and $Y+X$ can therefore control
+arbitrary unitaries. A commutator supported respectively
+at $Y=y$ and $Y+X=y+x_0$ acts only at $X=x_0,Y=y$.
+Every diagonal special unitary on the bit is a
+commutator of a diagonal and the exchange, using
+the square root on the diagonal. Unitary conjugation
+gives all special unitaries by diagonalization.
+Take products on all indicated values, canceling the
+fresh factor afterwards. The argument also works on
+each pair of ghost indices separately.
+
+For bounded symmetric frequencies put
+$A=\|w\|_\infty\|z\|_\infty$. At tap $l$ each
+phase block on the pair $w,-w$ can be obtained
+with conditional special unitaries and two fixed
+positive diagonals of log entries $\pm kA$. Indeed
+inserting a rotation between the diagonals varies
+the larger log singular value continuously between
+$2kA$ and zero. Left and right special unitary factors
+then suffice, since determinants are one. Thus the
+displacement at that temperature is at most
+$2\sqrt2 A$ by the matched estimate.
+
+If $z$ is determined by $T_1$, flow toward a reading
+of $T_1$ or any refinement while increasing the ghost
+temperature at the same rate. Displacement of the phase
+is convex and bounded along this ray. For boundedness
+compare to the ray from the anchor at $l$, always at
+bounded distance, on which the moving reading matches
+the moving ghost. Thus displacement does not increase.
+Stopping after $u-l$ and comparing back on labels alone
+adds at most $2(u-l)\sqrt{H(T_1)}$ when using
+$T_1$ itself. With a fixed ghost any further coordinate
+flow also cannot increase the displacement. Compare
+instead to the parallel ray starting with all labels
+at the ghost temperature, where their common tap
+at that temperature persists. Comparing similarly
+for addition into a fresh anchor at $l$ shows that
+coordinate flow preserves lower control. These
+arguments use the anchor parallel set of X1 and
+the end flow speed $\sqrt{H(T_1)}$.
+
+\subsection*{Crossing and the lower test}
+
+Write $X[a,b]$ for the GHZ register with endpoints
+$a,b$ in the indicated label. Let $X,Y$ be labels
+of the same dyadic cyclic size and put $P=Y-X$.
+The following paths are geodesics, also for products
+of such pairs. In the first formula $a\le b\le c$,
+in the second $a\le c\le d$.
+\[
+ \begin{array}{ll}
+ X[a,h]\otimes Y[b,c]& a\le h\le c,\\
+ X[a,c]\otimes P[b,h]& c\le h ,
+ \end{array}
+ \qquad
+ \begin{array}{ll}
+ X[a,c]\otimes Y[h,d]& a\le h\le d,\\
+ P[h,c]\otimes Y[a,d]& h\le a .
+ \end{array}
+ \tag{XP.2}
+\]
+Use the formal proof
+\xLean{Crossing/CyclicCrossingProofs.lean\#L24-L27}
+{\texttt{Crossing.Claims.holds}}
+at the thermal system of Lemma~\ref{tensor:wire}.
+For size $K$, take the group of $B$-words in
+$\mathbb Z/K$, with componentwise cyclic operations.
+It is a warm register. Its rate before replica scaling
+is $\lim B^{-1}\log K^B=\log K$, and its dimensions
+divide powers of the allowed integer two. Use the
+permutation $(X,P)\mapsto(X,X+P)$ for the upper path
+and $(Y,P)\mapsto(Y,Y-P)$ for the lower. In each case
+for every fixed second input the second output is a
+bijection of the first input, the required Latin-square
+condition. The second formula has been reordered back
+to $X,Y$. The asserted squared distance in this
+formal result is the square of the parameter difference
+times half the rate, with all temperatures in raw
+template units, including at the joint. Thus on
+replacing parameters by $k$ times the displayed
+temperatures and rescaling distances it gives exactly
+the squared speed $\log K$ before replica division.
+The isometric inclusion in the stabilized space
+preserves the conclusion.
+
+Test $s$ disjoint scalar rows $x+\tau y$ with $x,y$
+the fractional parts of real labels, allowing $y$
+absent. Use common $k\le K<2k$ dyadic. For each
+first wire let $j$ be the integer determined by
+its first $\log_2 K$ fractional bits, and $J_0$
+the joint word of these digits over the rows.
+Let $q$ consist of all lower bits on the first wires
+and all labels on the other wires. Flow the state
+and the step $p_0$ towards the $q$ reading. For
+times $\ge T=u-l$ the step still reads $J_0$
+at $l$. The original phase displacement cannot
+increase, and its replacement by the query $j/K$
+costs at most the shifting bound, since the omitted
+term is determined by $q$.
+
+Use frequencies $2\pi i m/k$ for $-K/2\le m\le K/2$,
+with the endpoints taken once and all other integers
+twice. Each residue occurs twice. A unitary relabeling
+and finite Fourier transform, which fix the quantum
+register, turn this phase into translation by $j$
+on a $K$-letter register, with an idle bit. Indeed
+on the characters this translation has eigenvalues
+$\exp(2\pi i mj/K)$ with the Fourier sign chosen
+accordingly. Tensor over the rows. Write $E/2$
+for an upper bound on the sum of the resulting
+displacement bounds.
+
+Transfer this translation to a classical anchor
+by the upper path of (XP.2), with $a$ the common
+bottom, $b=c=u$, starting at $h=l$.
+Take $X$ fresh and $Y$ the quantum register.
+The simultaneous translation by $J_0$ of both has
+initial displacement at most $E/2$ by lower control.
+For $h\ge u$ only $X$ changes, since $P$ is fixed.
+Thus the displacement is convex on the ray and
+bounded, hence nonincreasing. The ray passes to
+the unbounded-bottom limit since the distances to
+its joint are independent of that bottom. Cancel
+the quantum translation at $h=u$. This leaves
+a translation on a classical anchor there with
+displacement at most $E$.
+
+With $L=s\log K$ and fresh hot label $T_0$ the
+entropy of $J_0+T_0$ differs from that of $T_0$
+by at most $E\sqrt L$ by the reading speed.
+Since
+\[
+ h(J_0)+h(T_0)=h(J_0,T_0)
+              \le h(J_0+T_0)+h(T_0),
+\]
+we obtain $h(J_0)\le-uL+E\sqrt L$.
+The corresponding value on the flowed step is
+$-lL$. By contraction of flow the initial distance
+is at least $T\sqrt L-E$. The same estimate holds
+at midpoints with these common hypotheses by
+convexity of displacement. Squared-distance
+comparison gives the uniqueness estimate of C3
+when two inputs almost attain this bound. When
+the upper cap also holds, take kernel degree at
+$q$ and then quotient degree $J_0$ therein.
+Projection to split products can only decrease
+$h(J_0)$ by comparison with its split reading,
+and shifting $q$ back has no effect on it.
+Passing to the grading limit, the resulting
+length on $J_0$ is between $uL-E\sqrt L$ and
+$uL$ by the cap and length rules of X1.
+
+\subsection*{Disks near a prescribed grid}\label{xdisk}
+
+We give an elementary finite-disk version of the exit
+argument. This will also be used for theta interpolation
+and for (A.5). We need moments of the boundary
+displacement and the ability to make the bad fraction
+arbitrarily small at fixed truncation. All the maps
+below are holomorphic on a neighborhood of the closed
+disk.
+
+First let $\Omega$ be a bounded plane domain and fix a
+center in it. For any $\delta>0$ there is a map $h$
+of the closed unit disk into $\Omega$ with this center
+such that the fraction of angles where $h$ is at
+distance $>\delta$ from $\partial\Omega$ is less than
+$\delta$. Normalize the domain inside the unit disk
+with center zero by translation and a positive dilation,
+taking correspondingly smaller tolerances as needed.
+
+For a current domain $\Omega_j$ containing zero, let
+$r_j$ be its inradius at zero, with $\Omega_0=\Omega$.
+If $r_j<1$, choose a missing point of modulus $r_j$.
+Take a quadratic disk map $p_j$ onto the disk branched
+at this value, fixing zero. For missing value $r_j$
+positive use
+\[
+     p_j(z)=\frac{r_j-w^2}{1-r_j w^2},\qquad
+     w=\frac{z+\sqrt{r_j}}{1+\sqrt{r_j}z}.
+\]
+Rotate the output as required. Its derivative modulus
+at zero is $2\sqrt{r_j}/(1+r_j)$. Put $\Omega_{j+1}$
+equal to the component of $p_j^{-1}\Omega_j$ through
+zero. When $r_j=1$ continue by identities.
+We have $r_{j+1}\ge r_j$ by Schwarz's lemma.
+
+Each composite $P_j=p_0\circ\cdots\circ p_{j-1}$
+has a disk-valued inverse branch on any open disk
+in $\Omega$ centered at $P_j(z)$ with prescribed lift
+$z\in\Omega_j$. Indeed successively invert the fractional
+linear maps and take holomorphic square roots.
+
+At each step the preceding lift maps the parameter
+disk into the corresponding component, avoiding the
+omitted branch value. The square root can be defined
+by integrating half the logarithmic derivative on the
+parameter disk and prescribing the initial value.
+Schwarz's lemma applied to this inverse after sending
+$z$ to zero gives
+\[
+   \operatorname{dist}(P_j(z),\partial\Omega)
+            \le (1-|z|^2)|P_j'(z)|.
+            \tag{XD.1}
+\]
+At zero the product of the derivative factors is
+thus at least $r_0$. This forces $r_j\uparrow1$.
+For any $b<r_j$ we have
+\[
+   \int_0^b(b-r)\,\mathbb E_\theta
+               |P'_j(r e^{i\theta})|^2\,dr\le1.
+\]
+Indeed for coefficients $c_n$ of $P_j$ the left side
+is $\sum_{n\ge1}n|c_n|^2 b^{2n}/(2(2n-1))$ by
+orthogonality, and $\sum |c_n|^2 b^{2n}\le1$.
+On $[0,2b-1]$, $b-r\ge(1-r)/2$. As $b\uparrow1$
+the integral of $dr/(1-r)$ over this interval diverges.
+Hence $(1-r^2)^2\mathbb E_\theta |P_j'(re^{i\theta})|^2$
+can be made arbitrarily small at a suitable radius
+$r<r_j$. Apply (XD.1) and Markov's inequality, taking
+$h(\zeta)=P_j(r\zeta)$ and undoing the normalization.
+
+\paragraph{Moment bound.}
+Suppose the omitted closed disks are centered at
+a translate of a lattice of covering radius at most
+$d_0\ge1$, $\log(2d_0)\le k$, $k\ge1$. Take their
+radii to be $(3/4)e^{-2k}$ and truncate at a large
+parallelogram. Assume the disks separated and the
+outer boundary away from them as in our applications.
+
+For any such disk map $h$, let
+$D_*=|h(e^{i\theta})-h(0)|$ with uniform angle.
+Then for $A\ge1$
+\[
+       \Pr(D_*>32d_0A\sqrt k)\le 5 e^{-A/5}.
+       \tag{XD.2}
+\]
+We prove this without a boundary regularity or
+Brownian motion assumption.
+
+Take an integer $N$ tending to infinity, put
+$\lambda=N^{-3}<1/100$, and let $M\ge1$ bound the
+Lipschitz constant of $h$ on the unit disk. Start a
+walk at zero in that disk. In each of at most $N$
+stages fix a lattice center $c$ nearest the current
+image. Until the parameter reaches modulus
+$\ge1-\lambda$ or the distance of its image from $c$
+reaches $(2-\lambda)d_0$, take steps of length
+$\lambda/(2M)$ with independent uniform directions.
+Force termination if neither happens within
+$\lceil 4M^2\lambda^{-3}\rceil$ steps in a stage.
+Continue to another stage only when the image
+distance threshold was reached and the parameter
+is still within $1-\lambda$. After stopping keep
+the parameter fixed. Each sampled circle is inside
+the disk, and the image throughout a stage stays
+within $2d_0$ of its chosen $c$. The probability of
+forced termination per stage is at most $\lambda$,
+since the mean increase of the squared parameter
+modulus per actual step is $(\lambda/(2M))^2$ and
+the total increase in expectation is at most one.
+
+A stage starting within $d_0$ of $c$ ends within
+the same annulus outside the omitted hole.
+The logarithm of the image distance to $c$ has the
+harmonic mean property, including when $c$ lies
+outside the truncation, where its disk is likewise
+avoided. Thus the conditional chance of stopping
+(including forced termination) is at least
+\[
+    \frac{\log(2-\lambda)}
+         {\log((2-\lambda)d_0)+2k+\log(4/3)}
+    \ \ge\ \frac{1}{5k}.
+\]
+
+Indeed the initial mean is at most $\log d_0$,
+the value on continuation is at least
+$\log((2-\lambda)d_0)$ and the global lower bound is
+$\log(3/4)-2k$. Each stage displacement in either
+real coordinate of $h$ has conditional mean zero
+by the harmonic mean property and modulus at most
+$3d_0$. For a centered variable $Z$ in $[-a,a]$
+convexity gives
+$\mathbb E e^{tZ}\le\cosh(ta)\le e^{t^2a^2/2}$
+by the power series. Multiplying conditional
+bounds and optimizing Markov's inequality shows
+that either signed coordinate sum over $m$ stages
+exceeds $u>0$ with probability at most
+$\exp(-u^2/(18m d_0^2))$.
+Take $m=\lceil Ak\rceil\le N$ and
+$u=32d_0 A\sqrt{k/2}$. Sum over the four tests and
+add the probability of surviving $m$ stages.
+This gives at most $4e^{-11A}+e^{-A/5}$ for the
+terminal displacement to exceed $32d_0 A\sqrt k$.
+
+The terminal parameter has, as $N\to\infty$, the
+limiting law of the uniform circle. Its modulus is
+at least $1-\lambda$ except on fraction at most
+$N\lambda+e^{-N/(5k)}$, and every positive power
+has mean zero by the same centered sampling.
+Thus continuous circle tests converge in mean by
+trigonometric approximation. For completeness convolve
+with the normalized kernels $|\sum_{j=0}^{m-1}
+e^{ij\theta}|^2/m$ against uniform measure. These
+have mass one and converge uniformly to zero off
+any neighborhood of zero, proving uniform approximation.
+The same convergence applies to continuous tests on
+the closed disk by uniform continuity at the boundary.
+Approximate the indicator of a strict displacement
+excess from below by continuous piecewise linear ramps
+in the displacement. This proves (XD.2).
+
+By integration the moments of orders $j=2,4$ are
+at most $2^{40} d_0^j k^{j/2}$. A starting point
+within $e^{-2k}$ of a center can use the constant
+disk with that center recorded. Otherwise the preceding
+construction gives a boundary within $e^{-2k}$ of
+a center except near the outer boundary or on a
+fraction as small as desired. In fact take the
+boundary tolerance less than $e^{-2k}/4$. At fixed
+$k$ the outer probability decays exponentially in
+the truncation radius for similar expanding
+parallelograms by (XD.2). The additional exceptional
+fraction can be taken arbitrarily small after choosing
+the truncation, simultaneously for every member of
+any prescribed finite list by a union bound.
+No independence between the holomorphic disks is used.
+
+The resulting finite-valued records on the boundary
+are constant on finitely many arcs up to endpoints.
+The success tests use real analytic functions there,
+so their threshold sets have finitely many endpoints
+unless the function is identically at threshold, when
+a fixed convention suffices. Use continuous geodesic
+joins across arbitrarily short arcs at the jumps.
+$W$ comparison makes the centers Cauchy, and the
+submean bounds pass to the limit. In particular for
+bounded analytic gates with strongly continuous action
+up to the chosen boundary, the gate inequalities pass
+to these centers by comparison to a fixed point,
+isometry and the vanishing length of the modified arcs.
+All approximants stay in the closed convex hull where
+the corresponding estimates hold. For maps used in
+the lower-temperature limit the approximation error
+is uniform as soon as the boundary states have uniformly
+bounded distance from their common reference.
+
+\subsection*{Attaining the lower bound}
+
+Let $z=x$ or $x+iy$ on fractional labels as in
+E1. Truncate at $R=\lceil4k\rceil$ bits to obtain
+$z_R$. Apply the preceding disk construction to
+each $\sqrt k\,z_R$, with the unit square lattice
+and a common large truncation. At each boundary
+parameter read at $u$ the old coarse labels and
+the lattice point reached within $e^{-2k}$. On
+failure read the truncated fractions and a flag
+instead. The records depend only on finitely many
+labels. The displacement and entropy bounds are
+uniform under extensions of the band, and the
+$W$ center $v$ of these readings belongs to the
+starting hull in X2. The finite-valued approximation
+described above permits taking this center before or
+after the bottom limit by uniform comparison.
+
+The mean additional entropy is at most $r+2^{46}$
+by C3. Indeed condition on the boundary and the
+coarse labels, bound the second moment by (XD.2),
+compare the lattice-point law with weights
+$e^{-|j|^2/k}$, and take failure small enough to
+send the truncated fractions at bounded mean cost.
+At each parameter the new reading refines the old
+coarse one. By (X.1) its squared distance from the
+step is $T^2$ times this additional entropy and its
+length gain is $T$ times the entropy. Squared
+distance is submean and length harmonic on filling,
+giving the two upper bounds in C3.
+
+For unit symmetric frequencies vary the query gate
+using $h/\sqrt k$ on these disks. Relative gates
+commute and the strong continuity just proved
+applies at every reading. The displacement for
+$z_R$ at $v$ is thus bounded by the mean boundary
+displacement. For the latter replace $h$ by the
+knot on success and retain $h$ on failure.
+At each boundary parameter these replacement values
+are read at $u$, so the matched gate estimate and
+(XD.2) apply. The error divided by $\sqrt k$ is
+at most $e^{-k}$, and so is the truncation error
+$|z-z_R|\le2\cdot2^{-R}$. Thus the uniform phase
+estimate gives the bound $2^{153}$ of C3.
+For symmetric frequencies with second moment
+at most four, round to Gaussian integers with
+symmetric ties. The error has modulus at most one
+and the integer part has bounded second moment and
+entropy as in C3. By the ghost statistic estimate
+on the readings, then by convexity and $W$ comparison
+on $v$, the resulting bound is $2^{156}$.
+
+\subsection*{Invariance under rotation projection}
+
+Apply X2 to $v$ and call the result $a$. We show
+that the phase estimate is preserved in the upper
+limit over bands with an absolute enlargement of
+its constant. The additional uniformity in exposed
+copies needs a proof since the individual frequencies
+need no longer be independent after a linear change.
+
+Take $n$ exposed replicas, with a ghost also
+refolded as in X1. In the finite approximations
+of X2 denote the labels by $X$ before and $Y$ after
+a pool translation followed by an orthogonal or
+unitary transformation $G$ on replicas. The phase
+gate on the latter labels pulled back to the former
+has exponent $k w^t z(Y)$, with $w$ a list of
+vectors of independent frequencies. The ghost
+entries have mean zero by symmetry. Use unit
+frequencies here. All limiting statements in the
+next calculation first exhaust bands at fixed
+$n,k$. The squared distances and entropies for
+these computations are divided by $n$.
+
+The vector $b=z(Y)-Gz(X)$ is determined up to
+$O_n(2^{-N})$ at band radius $N$ by the pool,
+the affine piece and the two sets of coarse
+labels, off the exceptional cells of X2. This
+follows by taking the difference before and
+after deleting integral coordinates. On exceptional
+cells send all the labels. On any tensor product
+of generating readings we already read the pool
+and the old coarse labels. Therefore X2 at $i=0$
+bounds the extra entropy for this record by $36$
+in the upper limit. Since
+\[
+  n^{-1}\mathbb E_w|w^t b|^2
+          =n^{-1}\mathbb E |w_1|^2\|b\|^2\le8,
+\]
+the drift on the recorded approximation has upper
+limit at most four. Use the refinement estimate
+and discard the residual by the uniform phase
+estimate, summing at fixed $n,k$. Thus displacement
+for the correction is bounded by $32$, also on
+$v^{\otimes n}$ with the pool by interpolation in
+each factor.
+
+It remains to estimate the phase for $k w^tGz(X)$.
+On $v^{\otimes n}$ consider the displacement
+functional for $k w^t z(X)$ as a function of the
+jointly symmetric law of $w$, now allowing dependence.
+It depends only on that law since repeating all
+entries, adjoining idle registers or conjugating by
+ghost permutations does not change displacement.
+For any jointly symmetric dyadic coupling,
+realize both lists by simultaneous labeling on
+the ghost. The displacement for a sum is at most
+the sum of the two values, and the displacement
+for the difference bounds the absolute difference
+of the two values. To use couplings of two fixed
+dyadic lists one may approximate any coupling by
+dyadic couplings. Round down its matrix entries at
+mesh $2^{-j}$ and fill the row and column deficits
+in mesh units by pairing the outstanding units.
+Then average with the simultaneous negative, if
+needed.
+
+At fixed $n,k$ the functional tends to zero with
+the second moment, uniformly in the bands.
+Indeed round to a fixed fine lattice symmetrically.
+The second moment of the rounded part is at most
+four times that of the input by nearest rounding.
+Hence its entropy tends to zero by comparing with
+weights $\exp(-A\|w\|^2)$ on that lattice, first
+letting the second moment go to zero and then
+$A$ to infinity. The ghost statistic bound on
+the readings thus tends to zero, and the residual
+has arbitrarily small displacement by the phase
+estimate at sufficiently fine mesh, summing over
+the fixed coordinates.
+
+It follows that the functional extends to symmetric
+laws of finite second moment by approximation in
+mean square. For clarity, cut off tails to zero,
+round on a bounded box, approximate finite frequencies
+of occurrence by dyadic ones, and couple by moving
+only the excess mass, symmetrizing throughout.
+These finite approximations can all be realized as
+measurable functions of the original variable and
+extra independent uniform variables. The triangle
+bound for the mean square norm therefore makes any
+two approximations close under a coupling, and the
+preceding difference estimate applies. Approximate
+a joint law in the same way to preserve the sum
+inequality.
+
+For independent circular complex Gaussians of density
+$\gamma(z)=\pi^{-1}\exp(-|z|^2)$ the vector $G^tw$
+has the same law, since transpose is still unitary.
+Approximate by independent symmetric dyadic entries
+of second moment at most four. Squared distances
+add before division by $n$, so the displacement for
+this Gaussian vector is bounded by $2^{156}$.
+
+For one symmetric frequency $b'$ in the unit disk
+choose one of $128$ indices independently and uniformly.
+At that index take the pair of variables
+$\xi+b'/2,\xi-b'/2$ with common independent symmetric
+noise $\xi$ as in C3. The marginal density $f$
+conditional on selection is the same for both by
+symmetry of $b'$, with $f\le128\gamma$ by C3.
+For each unselected index take both entries equal
+with common density $(128\gamma-f)/127$. This
+makes a jointly symmetric list of pairs with
+standard Gaussian marginals whose differences sum
+to $b'$. Repeat independently on the $n$ coordinates,
+then apply $G^t$ and the sum inequality. Including
+the correction above, the resulting bound is $2^{166}$.
+
+Thus the estimate holds uniformly on each orbit
+in X2 at fixed $n$, before taking the barycenters
+for upper projection. It survives the latter and
+the spectator limit by convexity of displacement
+and continuity. Canonical restrictions differ
+from these presentations of the orbit by distances
+tending to zero. Any finite geodesic construction
+in the orbit is approximated by the same construction
+at increasing band radii, by contraction in common
+bands. The upper limit of displacement therefore
+satisfies the same bound throughout the closed
+convex hull, since displacement changes by at most
+twice the distance. X2 places $a$ in this hull.
+In particular we have both the projected test bound
+and the midpoint comparison between $a,v$ in C3.
+
+For a change of frame by a real $2\times2$ matrix
+$G$ with $|\det G|=1$ on one complex label, test
+on the row $(1,i)G^{-1}$. Realize the action in
+large bands. Use $v$ instead of $a$ at the cost
+of twice their distance in the displacement.
+The pullback to $v$ is the original test plus
+the correction from affine pieces and integral
+digits, exactly as above with row $(1,i)G^{-1}$.
+
+On a fixed piece the predictions and drifts are
+bounded in terms of $G,G^{-1}$ as in C3. The step
+moves by a bounded amount by (X.1) with prediction
+in both directions. This proves also the normalized
+row assertions of C3 and E1.
+
+\subsection*{The activation square}
+
+In the order units of X2 use $m_0=m$ or $m^{\otimes 2}$
+as the marker, $R$ for the real activation and
+$A^+,A^-$ for the complex activation and its image by
+reflection of the second real coordinate. The last
+passes for $x-iy$ by the frame calculation. Complex
+conjugation normalizes the unitary group, so it
+preserves the Maxwell property.
+
+Each activation $a$ is above $m_0$ by the high-tail
+test of X2. For the reflected state use that reflection
+is a label sign on the second coordinate, preserving
+the marker and the order. In particular we may compare
+to $m_0$ in the phase lower bound since its base
+distance to the step is bounded. The chord estimate
+of A2 and C3 now gives
+\[
+    T^2\le d(a,m_0)^2\le T(\ell(a)-\ell(m_0))\le T^2
+\]
+up to vanishing errors in these units. This proves
+saturation and purity by X1. The real activation
+gains $T$ on the residue band
+$[-\log_2 K,0)$ alone, by the hot digit estimate
+above and the cold bound for the marker in X2.
+This is the canonical restriction by nested grading,
+with $\log K/r\to1$.
+
+Passing persists under moving up in order. For $a\le b$
+add the label of $b$ into that of $a$ on their product.
+The normalized displacement is negligible by X1.
+Conjugate the test on $a$ by this shear, then cancel
+the old phase. This gives the test on $b$ except
+for the carries in taking fractional parts. They
+take at most two values per coordinate and the
+associated query is bounded, so the lower-cap shifting
+estimate on the joint state applies. This uses the
+ordinary finite-band additions, which give exactly
+the same carries after modular reduction.
+
+The join of $A^+$ and $A^-$ thus passes both
+conjugate tests, hence both real coordinate tests
+by adding and subtracting with bounded multipliers.
+Its length gain over the marker is at most $2T$ by
+valuation since the meet is above the marker.
+The preceding estimates with two tests prove purity
+and gain $2T$. The tensor square of $R$ attains
+the same bounds. Midpoint comparison gives equality
+in distance and the last order test of X1 gives
+equality in order, since (N.2) permits all positive
+margin shifts between the two. Valuation then proves
+\[
+   A^+\vee A^-=R^{\otimes 2},\qquad
+   A^+\wedge A^-=m^{\otimes 2}.
+\]
+The two upper edges are also saturated by the chord
+profile for a comparable pure pair. Alternatively
+their lengths and distances are those of the
+opposite sides by the comparator inequalities.
+
+Finally the marker clips to the narrower marker
+by both tails. To clip a pure activation at the top,
+use the interpolation with the cold anchor of X1
+and move the ghost from that temperature to the old
+upper one at the same interpolation fraction.
+At the initial endpoint the drift estimate applies,
+so convexity of displacement preserves passing.
+For bottom clipping interpolate toward the hot
+anchor, keeping the ghost hot. Equality in order
+of the interpolated representatives suffices by
+the exchange distance bound. The clip length formulas
+give the same optimal upper length and purity in the
+narrower interval, so the preceding uniqueness test
+identifies each clip. All these calculations use the
+order and error estimates before passage to limits,
+as quantified in C3.

@@ -1,0 +1,884 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -586,6 +586,6 @@ equations on the logarithms vary.
+ \subsection*{Floors}
+ 
+-The motivating problem~\cite{Hand} was to compute, with a primitive
+-recursive time bound in $n$, the parity of $\lfloor t_n\rfloor$ for
++The question that motivated this work asks for a primitive
++recursive time bound in $n$ for computing the parity of $\lfloor t_n\rfloor$ for
+ $t_0=1$, $t_{n+1}=(3/2)^{t_n}$. Corollary~\ref{points} applies
+ to any uniquely defined real number given by an $\Lexp$-formula
+@@ -1658,4 +1658,20 @@ The value of the integer polynomial therefore has modulus
+ $\le\exp(2k^{1/100}-m k^{1-2v})<\exp(-H_2^c)$, contradicting
+ \eqref{sep}.
++To see the normalization, first clear the denominators in
++$\Z[i]$ and then divide by a greatest common divisor. Division
++with remainder in this ring follows by rounding both coordinates
++of the quotient to nearest integers, giving relative error in
++modulus at most $1/\sqrt2$. Hence the primitive coefficients
++generate the unit ideal and have maximum norm one at every
++finite place. At the two complex embeddings the maxima are
++equal, giving the asserted formula. If $A$ denotes this
++primitive polynomial, $A\bar A$ has integral rational coefficients
++by conjugation invariance. Its log coefficient bound is
++$2m k^{4v}+r\log(m+1)$, and
++\[
++ \log|\bar A(t')|
++ \le m k^{4v}+r\log(m+1)+m(H_\infty+2).
++\]
++Here the bar conjugates coefficients only.
+ 
+ Otherwise choose a variable of degree $d\ge m/r$. Form the nonzero
+@@ -1786,4 +1802,17 @@ we will use the weaker consequence
+ \end{equation}
+ 
++For the positive-dimensional case put $\zeta=\xi/10^4<\lambda$.
++In the last inequality of the proof of Lemma~\ref{sample}
++we may take $e/b_0\le k^\zeta$ and
++$h(p_0)\le k^\zeta(M+2)$. Since
++$\xi/2-\epsilon-2\zeta>\xi/4$, the right side dominates
++$k^\zeta(M+2)+k^\epsilon$ uniformly for all $M\ge0$.
++For $b_0\le k^\lambda$ this even gives
++\[
++         h(p_0)+k^\lambda\le\delta k^{1-99\lambda}
++\]
++since $\epsilon=100\lambda$. For the applications we retain
++only \eqref{costret}.
++
+ \section{Multiplicative relations and the arithmetic orbit}\label{kummer}
+ 
+@@ -2105,5 +2134,15 @@ Clearing the nonvanishing $W_i$ gives small integer polynomials.
+ By Lemma~\ref{branch} the rank is constant on the sheet, including
+ in the germ at every point of it, and equals the generic rank.
+-Suppose it is $\le h-1$.
++
++Indeed a cleared minor which vanishes at $q$ vanishes
++identically on $V$. A minor nonzero at $q$ stays nonzero on
++the whole sheet by the derivative estimate following
++\eqref{disk}. This transfers the assumed rank bound at $q$
++to every packet point on the sheet. In the size lower bound
++below, $h_F$ will denote the index sum at the selected source
++embedding only. The other embeddings need only the vanishing
++of evaluation at the identity on their own first active steps.
++
++Suppose the rank is $\le h-1$.
+ 
+ At the points of this sheet the Hodge indices on $\cW$ have
+@@ -2216,9 +2255,24 @@ $\Lambda_{\rm Kum}$ on the loop gives $\theta$, so these columns
+ give full jet rank. At $y=\mu(b)$ restrict each $w_M$ to the
+ integral relation line for $y\,2^{-e}S^{-v}=1$ with zero logarithm
+-at the center. Its path coefficients are those of the relation
+-and there is a unique loop correction. The vector is arithmetic
+-because the same corrected product of the compatible roots is
+-one at every dyadic level. It is of Hodge type $(0,0)$ and
+-the coefficient of the $y$ path is one. Its horizontal log is
++at the center. The path coefficients of the relation are
++$1$ at $y$, $-e$ at $2$ and $-v_i$ at $S_i$.
++For arbitrary compatible path choices the corresponding product
++of the dyadic roots belongs, at each level, to the roots of unity
++of that level. There is a unique correction in the shared
++dyadic loop module making this product one at every level.
++The resulting vector is independent of the path choices and is
++fixed over the call field by uniqueness. In any analytic marking
++its loop coefficient is the integer
++\[
++          -\bigl(\log y-e\log 2-\textstyle\sum_i
++                      v_i\log S_i\bigr)/\theta
++\]
++at the center, since this choice gives the same correction
++at every finite level. Its modulus is controlled by the
++arguments of the chosen logarithms. Thus the arithmetic
++restriction can be specified before selecting the embeddings,
++while each analytic realization uses an integral primitive
++vector with $y$ coefficient one.
++The resulting vector is of Hodge type $(0,0)$. Its horizontal log is
+ $\tau=\log(y/\mu(S))$, vanishing at the center. The multiples
+ $M\tau$ span the ideal $(\tau)$ in the enlarged jet ring. Projection
+@@ -2280,4 +2334,18 @@ arguments and the arithmetic instructions for using them may
+ depend on those coefficients.
+ 
++More explicitly, let $T_0$ count the distinct exponent
++tuples, let $z_0$ bound their entries in modulus and take
++$L_0$ as in \eqref{costret}. The shifted coordinates satisfy
++$h(S_j)\le h(p_0)+\log 2$. The affine height of the tuple
++consisting of these coordinates, $\mu$, their fourth roots
++and the fixed endpoints is at most
++$10(D+2)(1+z_0)L_0$ by the separate scalar height bounds.
++Use one call per distinct tuple, the first template and
++the free units, charging the ambient point once for each
++template used. Thus after increasing $k$ to have
++$1+\log k\le k^\lambda$, a total multiplier
++$100(D+2)(1+z_0)(T_0+2)$ on $L_0$ suffices for
++\eqref{ucost}. This bound is independent of $N$.
++
+ 
+ 
+@@ -2387,8 +2455,25 @@ flag on $N$ copies by U.
+ \subsection*{Short digit intervals}
+ 
+-To specify the order of choices, take the degrees, templates and
+-required initial field first. Include this field in $E$ with $K$
+-and the field of definition of $V$. This still has subpower degree.
+-Apply Lemma~\ref{rows} over $E$.
++One can make the field choices in two steps. First use the
++compositum $E_0$ of $\Q(i)$ and a field of definition of $V$
++of degree at most $d_0$. Choose $J$ and the identities
++\eqref{constmon} over $E_0$. Multiplicative independence
++modulo torsion is unchanged by extending the constants, since
++it is the absence of identities $(W^n)^e=1$ with $e>0$
++and $n\ne0$. The identities already found persist. After choosing
++the templates for these indices and shifts, adjoin the prescribed
++initial field and the fixed level constants to $E_0$, with the
++given complex embeddings. Call the result $E$. Its degree is at
++most $2d_0$ times the product of the latter field degrees.
++Geometric integrality ensures that $[E(V):E(T)]$ is unchanged.
++Each original order comes from a substitution
++$E_0(V)\hookrightarrow\C((t))$. The substitution extends
++with the prescribed constants, since the natural map from
++the field $E\otimes_{E_0}E_0(V)$ to $\C((t))$ is nonzero,
++hence injective. Thus the original order entries and pivot
++determinant are preserved.
++Apply Lemmas~\ref{index} and~\ref{rows} over this $E$
++before choosing the marking cover and its sample. Further
++extensions used for the calls never enter these index estimates.
+ Choose a margin $\tau_0$ with $\tau_0 q_*^2<\lambda/2$. Mark the
+ monomial basis of $\cW$ modulo $2^v$,
+@@ -2753,5 +2838,5 @@ zero and $B_n$, gives in the nonintegral case
+ 
+ \paragraph{Outward rounding.}
+-Here is the extension of the rational procedure of \cite{Hand}.
++We extend the rational grid procedure supplied with the original question.
+ For the nonintegral case set $C'_0=1$,
+ $C'_{j+1}=B_{j+1}C'_j+2$. For $p=1,2,\ldots$ take
+@@ -2867,5 +2952,5 @@ For $n=1$ the same inequality is immediate.
+ 
+ \paragraph{Integer algorithm.}
+-We adapt outward rounding from \cite{Hand}, using square
++We adapt this outward rounding procedure, using square
+ roots to keep the bit cost polynomial in the working precision.
+ Return $1$ for $n=0$. Otherwise try $p=16,32,64,\ldots$,
+@@ -3006,6 +3091,6 @@ give the floors
+   1,\ 1,\ 1,\ 2,\ 2,\ 2,\ 2,\ 3,\ 3,\ 4,\ 5,\ 10,\ 86,\ 1499263005586576
+ \]
+-at heights $0$ through $13$, agreeing with the positive-height
+-controls in \cite{Hand}. These finite checks need no arithmetic
++at heights $0$ through $13$.
++These finite checks need no arithmetic
+ hypothesis. At height $13$ the last trial uses $p=128$.
+ \Part{Real exponential formulas}
+@@ -4538,9 +4623,21 @@ piece containing a minimizer. On that piece the objective is a
+ polynomial in the chain.
+ 
+-The fixed analytic functions and constants have finite magnitude
+-bounds on their domains. With these fixed integers,
+-\eqref{pfch} bounds the first derivatives, and hence we have PR
+-Lipschitz bounds for the objectives, by the polynomial formulas
+-and the Lipschitz constant one of the negative-part operation.
++Even the fixed integer bounds on the named functions can be
++found using their approximation procedures. Bound the absolute
++coefficients in \eqref{pfch} by unit-accuracy approximations plus
++one. On successively finer dyadic grids of each cube, obtain
++the values of every chain member to absolute error at most one.
++Let $M$ be two plus the largest absolute reported value, rounded
++up. Use the differential polynomials to bound each gradient
++in the sum norm by $L$ while all values have modulus at most
++$M$. Stop when $L$ times the mesh is less than one. This
++terminates since the fixed functions are bounded on their
++compact cubes, so $M,L$ stay bounded using the monomial
++estimates. A first exit at modulus $M$ on a segment from
++a nearest grid point is impossible by the gradient bound.
++For the fixed language this preparation has constant cost.
++Thus we have PR Lipschitz bounds for the objectives by the
++polynomial formulas and the Lipschitz constant one of the
++negative-part operation.
+ Use a dyadic grid of mesh less than one eighth of the lower bound
+ divided by one plus a common Lipschitz bound in the maximum norm.
+@@ -4739,9 +4836,15 @@ the compatibility formulas and the boundary lists uses the preceding
+ PR transformations and elementary manipulations of formulas. A
+ decomposition for sets uses just one simultaneous lower-dimensional
+-call. The at most $d+2$ decompositions for sets in the function step
+-therefore give a bound on the number of successive transformations
+-by a fixed multiple of $(d+3)!$ when the recursion is expanded.
+-Neither the number of cells returned at a stage nor any test on
+-parameter values controls the recursion depth.
++call. Write $U_d$ for the maximum number of successive
++transformations in the construction with functions. The at most
++$d+2$ successive decompositions for sets in that step give
++\[
++                 U_d\le(d+2)(U_{d-1}+b)+b
++\]
++for an absolute $b$, since at each stage all current cells
++can be treated together. Dividing by $(d+2)!$ and summing gives
++$U_d=O((d+2)!)$. Neither the number of cells returned at a
++stage nor any test on parameter values controls the recursion
++depth.
+ 
+ Finally use a finite graph on the cells in a given set, with an
+@@ -6559,8 +6662,7 @@ those coordinates on each irreducible component of $V$. Use
+ the product of their nonzero relations.
+ For explicit bounds one may use the proof of Lemma~\ref{pieces}
+-with only zero and nonzero tests. Use the complex version of the
+-order estimate with chain length zero, giving at most $b_0^D$
+-for an equation and a chart list of degrees at most $b_0\ge1$.
+-The proof by restriction to a line is unchanged. All chart
++with only zero and nonzero tests. The complex order estimate
++needed here is verified below. It gives at most $b_0^D$ for an
++equation and a chart list of degrees at most $b_0\ge1$. All chart
+ derivatives use \eqref{chartder} with cleared denominators.
+ There are at most $D$ rank increases. Even for arbitrarily
+@@ -6581,4 +6683,35 @@ field degrees thus give a computable enlarged height polynomial
+ for $D$, without any arithmetic hypothesis.
+ 
++Here is a direct verification of the complex polynomial order
++bound used in these constructions. In $N$ variables let an
++independent chart and one more polynomial have degrees at most
++$B\ge1$. Suppose the restriction of the polynomial has finite
++positive order $h$ at a point of the chart. Take a line in the
++free coordinates through the point on which the leading Taylor
++form is nonzero. The line conditions are affine equations in
++the ambient coordinates. Along the lifted line the function is
++$t^h$ times a holomorphic unit. A local $h$th root of the unit
++and the inverse function theorem show that replacing the value
++zero by a small nonzero value gives $h$ distinct simple solutions
++of the resulting square polynomial system.
++
++For any square system $P_1,\ldots,P_N$ of degrees at most $B$,
++any finite list of distinct simple solutions persists for small
++$\lambda$ under the perturbation
++$P_i^\lambda=(1-\lambda)P_i+\lambda X_i^B$.
++In each degree $e\le N(B-1)+1$, the span of monomial multiples
++of the degree $B$ parts of $P_i^\lambda$ has, for all but
++finitely many $\lambda$, rank at least its rank at $\lambda=1$,
++by minors. Thus in the quotient by $P_i^\lambda$, filtered by
++degree, the degree $e$ graded piece has dimension at most the
++number of monomials of degree $e$ with each exponent less than
++$B$. Indeed the displayed span lies in the kernel from homogeneous
++polynomials to that graded piece. At $N(B-1)+1$ the span is
++everything, hence also in all higher degrees by multiplication.
++The quotient has dimension at most $B^N$. Evaluations at distinct
++solutions are independent by interpolation. Taking a sufficiently
++small nonexceptional $\lambda$ bounds the original list by $B^N$,
++so $h\le B^N$. In dimension zero the value alone tests vanishing.
++
+ There are only finitely many initial polynomials, since every
+ coefficient has a primitive polynomial of degree at most $H$
+@@ -7355,5 +7488,5 @@ requirement of independence between the bases or the words.
+ 
+ \paragraph{Example.}
+-Consider the dependence in the handoff~\cite{Hand}.
++The following example also comes from the original question.
+ With $a=3/2$, let $x=t_3(a)$ and $y=t_3(a^2)$ for the
+ two constant bases and top one. Since
+@@ -7605,6 +7738,6 @@ Theorem~\ref{split} also gives a quantitative form of
+ Zilber--Pink for tori. We give the details to distinguish
+ two bounds. With arithmetic data we obtain polynomial estimates
+-for fixed ambient dimension, including the orders of torsion
+-translations. Over $\C$ we give a PR bound on the sum of
++for fixed ambient dimension, including the least possible orders
++of translating torsion points. Over $\C$ we give a PR bound on the sum of
+ degrees without using heights. Here we use the family argument of
+ \sourceZ{L1009-L1168}{Z, lines 1009--1168}, with an elementary
+@@ -7669,4 +7802,19 @@ complexity. A bound on the equations for an open restriction
+ itself would have to take that complexity into account.
+ 
++The order bound concerns the class of the special closure modulo
++its underlying subtorus. Indeed $\Lambda(C)=\Lambda(Y)$ for
++the smallest torsion coset $C$ containing $Y$, by the two
++inclusions in its construction. If a basis has $q>0$ rows of
++entry bound $L$, its positive Smith diagonal entries $d_i$
++have product at most $q! L^q$. The product divides every
++$q$-row minor, since the ideal of these minors is unchanged
++by reversible integer row and column operations, and at least
++one minor is nonzero. In the corresponding torus coordinates,
++$C$ fixes $q$ entries to roots of unity of orders dividing the
++respective $d_i$. Taking the other entries equal to one gives
++a translating point of least possible order, bounded by this
++product. For $q=0$ take the identity.
++
++
+ \subsection{Elementary facts about the algebraic calculations}\label{torusgeom}
+ 
+@@ -8687,5 +8835,6 @@ An integral unimodular change of coordinates puts $M$
+ in the form of fixing $a-k$ rational coordinates. Thus
+ $\exp(\theta M)$ is a torsion coset of dimension $k$.
+-The indicated $\Qbar$-closure consists of all pairs
++Back in the original torus coordinates the indicated
++$\Qbar$-closure consists of all pairs
+ $(w,cw)$ with $w$ in this coset and $c\in\C^\times$.
+ Indeed $\theta$ is transcendental by Corollary~\ref{funcsc}
+@@ -10368,12 +10517,30 @@ restriction at $a_i$, equal by homotopy, and the common connecting
+ map for $X\setminus U\subset X$. The sum-zero subspace therefore
+ injects into central cohomology in characteristic zero, and into
+-the neighboring smooth cohomology by specialization. On a compact
+-support over $U_i$, specialization is displacement along the simple
+-horizontal branch. To check this, represent the class on a relatively
+-compact open containing the support, use the smooth family chart to
+-extend with support over a small disk and extend by zero. Its central
+-restriction is the class just used in the exact sequence. This
+-description also computes its pairing with every neighboring middle
+-class by ordinary integration on that displaced branch.
++the neighboring smooth cohomology by specialization.
++
++For clarity fix an index $i$. On any relatively compact open
++$W\subset U$, the simple root at $a_i$ gives a product chart
++$W\times\Delta\hookrightarrow\mathcal Y$ over a sufficiently small
++disk, after decreasing the disk using $\overline W$. Use the graph
++of the unique root in a fixed small disk about $a_i$. This works
++also after power pullback. Displace a finite integral cycle in $U$
++by this graph and mark the resulting nearby class by the positive
++ray. This gives an integral homology map, since one can include
++any bounding chain in the same construction and restrictions to
++smaller disks agree by transport. It is invariant under the
++meridian since the graph is single-valued. Denote the rational
++dual in degree $d$ by $r_i$.
++
++More precisely, represent a compact support class by a class of
++$(U,U\setminus K)$, with $K\subset W$ compact. By product and
++excision this gives a class with support in the closed graph over
++$K\times\Delta$ in the total space. Forgetting support and
++restricting at zero gives the preceding extension by zero into
++$Y_0$. Restricting at a nearby point gives extension by zero on the
++displaced branch. Thus this is its specialization, also with finite
++coefficients. Its cup and trace pairing with a nearby class is the
++pairing with the restriction of that class on the graph, by excision
++and the complex orientation. This computes the transpose as $r_i$
++over $\Q$.
+ 
+ Duality now gives surjectivity of
+@@ -10417,34 +10584,56 @@ marked fiber, and conjugation acts on its generator by the cyclotomic
+ character as is seen on the roots of $w$.
+ 
+-At level $2^a$ use the cohomology sheaf of the entire projective
+-family after such a power pullback, with $j$ the punctured inclusion
+-on the curve. For this sheaf $\mathcal H^d$ take the map
+-\[
+-      (\mathcal H^d)_0\longrightarrow
+-                (j_*j^*\mathcal H^d)_0 .
+-\]
+-By proper base change the source is central cohomology. The target
+-is the tangential fiber because the pulled back system has trivial
+-meridian and equals the restriction of its extension. For a lisse
+-extension the adjunction map is an isomorphism, as may be checked
+-locally on a constant sheaf across a smooth divisor. The comparison
+-of direct images identifies the arrow with ordinary specialization,
+-namely restriction of a class represented on a neighborhood to a
+-nearby fiber. Central cohomology is unchanged by the power pullback.
+-Maps at different coefficient levels are compatible by passing to
+-a common power before reduction.
+-
+-The map $H_c^d(U_i)\to H^d(Y_0)$ is arithmetic by the relative
+-sequence and extension by zero. So is its composite with the
+-specialization just described. After passage to $\Q_2$, its
+-transpose under the cup and trace pairings is exactly $r_i$, by
+-the displaced compact supports calculation. Both pairings take
+-values in the same Tate object $\Q_2(-d)$, so this transpose has
+-no extra twist. The restrictions are invariant under inertia
+-since the displaced supports are single-valued. This verifies
+-the original arithmetic action on the quotient, before any
+-enlargement of the number field for lattice stabilization. The
+-maps in varying parameters are arithmetic by flatness and the
+-rational point criterion above.
++One can make the specialization over a whole smooth parameter
++stratum $S$ over the field of definition, with the horizontal points
++labelled. Work in the open of $S\times\A^1$ obtained by deleting
++other singular parameters, retaining the zero section. Use
++$\Lambda=\Z/2^b$, and take $w=v^m$ as above for the degree $d$
++system at this level. Let $f_m$ be the resulting projective map,
++$f_0:Y_0\to S$ its central family, $\iota$ the zero section and $j$
++its open complement on the new base. With $h_i:U_i\to Y_0$ the
++open inclusion, take the arithmetic sheaf maps
++\[
++ R^d f_{0*}(h_i)_!\Lambda\longrightarrow R^d f_{0*}\Lambda
++ \simeq \iota^* R^d f_{m*}\Lambda
++ \longrightarrow \iota^*j_*j^*R^d f_{m*}\Lambda.
++\]
++These are extension by zero followed by forgetting supports,
++proper base change, and ordinary adjunction on a cohomology sheaf.
++The target is the restriction of the lisse extension, since
++adjunction for that extension is an isomorphism. This is local on
++a trivializing cover, where a punctured smooth local neighborhood
++is connected. Pullback to a common further power identifies these
++maps by proper base change and functoriality of adjunction, so
++coefficient reductions are compatible. The deck action on the target
++is the meridian action up to choice of generator. The source is
++fixed under it and the arrows are equivariant.
++
++The source is the compact support system of $U$. Indeed one may
++first extend by zero into the horizontal copy of $X$ and then push
++forward along its closed immersion. To compare with the relative
++normal crossings model of G2 use the closure of the graph of the
++identity on $U$ in the product of the two compactifications. Both
++projections are proper and are isomorphisms above $U$, by
++separatedness. For either projection the derived pushforward of
++the extension by zero on the graph closure is the extension by zero
++on the corresponding compactification, by proper base change on
++geometric stalks. Thus the source is lisse by the comparison for
++pairs above. None of this requires smoothness of $Y_0$.
++
++The SGA~4 comparisons above give these same maps on complex
++sheaves, using for extension by zero the kernel of restriction to
++the closed complement. On a stalk the last arrow restricts a
++class represented over a neighborhood to a nearby fiber.
++Consequently the composite is the displaced compact support map
++just computed. Pass to the inverse limit on fibers and tensor with
++$\Q_2$ as above. The two cup and trace pairings are arithmetic
++and perfect, with common target $\Q_2(-d)$. Indeed use extension
++to $\PP^d$ for the compact support trace and the hyperplane
++normalization on the smooth projective fibers for the other,
++followed by the tangential functor. Perfection follows by the
++Betti comparison and duality. Hence the transpose is precisely
++$r_i\otimes\Q_2$, with no extra twist. This proves arithmetic
++compatibility and inertia invariance on the whole stratum,
++before the lattice enlargement of G3.
+ 
+ \paragraph{The Hodge filtration.}
+@@ -10510,4 +10699,23 @@ variation of module weight $d+1$ survives, by exactness and
+ vanishing of nearby cycles on point supports.
+ 
++To check the marking, use Saito~\cite{SaitoPure},
++\S3.4.3 and Proposition~3.4.12, the comparison used in
++\cite[(2.2.6)]{SaitoMHM}. Write $T_{\rm flat}$ for continuation
++of multivalued flat sections and $A=\log T_{\rm flat}/(2\pi i)$.
++For such a section $v$ write $\widetilde v=e^{-A\log w}v$.
++In the comparison at index $-1$ the horizontal representative is
++\[
++    \sum_{j\ge0}(dw\otimes A^j\widetilde v)
++                     \frac{(\log w)^j}{j!}.
++\]
++This finite sum is horizontal by differentiation. The map
++$B_{-1}$ reads the flat section on the universal cover and
++$A_{-1}$ reads its constant logarithmic coefficient modulo $w$,
++namely $dw\otimes\widetilde v(0)$. Thus these are exactly the
++same markings. The flag in flat coordinates transforms by
++$T_{\rm flat}^{-1}$ under a positive circuit, since the marking
++took the inverse of flat transport. This accounts for the sign
++in untwisting.
++
+ On the right, near $U_i$, the map is a submersion. In product
+ coordinates the same calculation is the constant system with
+@@ -10523,4 +10731,18 @@ filtrations, by untwisting the smooth projector and taking the
+ limit. This gives the same conclusion on the seed.
+ 
++To see the rational identification explicitly, restrict to one
++of the preceding product charts over $W$ containing a given
++cycle. Rational nearby cycles are restriction of the derived
++direct image from the punctured family on the universal cover.
++Over the chart this is the constant complex with the indicated
++shift, since the lifted disk is contractible. The proper comparison
++map is given on these complexes by restriction to neighborhoods
++of the central fiber. Its further restriction to the chart is
++therefore restriction of a nearby cohomology class to the displaced
++graph over $W$, using the selected lift of the ray. Evaluation on
++all finite cycles gives precisely the rational dual already
++defined, so there is no undetermined automorphism of the source
++or target.
++
+ \paragraph{Combining presentations.}
+ Sums and tensor products use the usual convolutions on the limits.
+@@ -10550,4 +10772,18 @@ tensor products of the marked cycles, supplies a spanning list on
+ the product. G3 gives the bounded data for these operations.
+ 
++Over a varying base, for $w=z\,u(z)$ with $u(0)$ a unit,
++work at each finite level after adjoining an $m$th root of
++$u(0)$, a finite \'etale cover. The root extends uniquely in a
++henselian neighborhood of the section with that initial value,
++since its polynomial has invertible derivative. Thus the two
++power covers are identified there by multiplying the root of $z$
++by this unit root. Two identifications differ by a deck action.
++An invariant rational chain descends under these changes, and
++the identification of a quotient with trivial inertia is
++independent of them. For an inverse system use compatible roots
++on geometric fibers and the resulting inertia cocycle. In
++particular this argument imposes no common number field of
++definition for infinitely many roots.
++
+ \subsection*{Polarized limits and metric estimates}\label{geom:orbits}
+ We supply the qualitative degeneration statements used for G6--G8.
+@@ -11124,4 +11360,32 @@ Only a field degree bound is needed for this last enlargement.
+ The checkpoint, shuttle and seed system here can be chosen separately for each prescribed bidegree. The varying coefficients of the principal open affect only the bridge. The checkpoint is fixed. This distinction is important for height estimates. When an auxiliary family varies through an arc we require the bridge data to extend through the center of the arc as data over the arc parameter. In the construction on a parameter open this just means choosing the center in that open and lifting the arc at a chosen point of the finite étale cover. This requirement is included in selecting generic centers below.
+ 
++Here all factors and summands are ordered. Choose the checkpoint,
++its two linear subspaces and the shuttle over a common field of
++definition for each bidegree. The section at bridge coordinate
++$1$ is the constant map to this checkpoint, also after the power
++and coordinate changes. Its finite frame systems are therefore
++pulled back from the field. The original difference of cycle
++classes is integral modulo torsion, and is in the orthogonal
++complement itself since the two ambient restrictions on the linear
++spaces have the same integrals. After twisting it is of type $(0,0)$
++by the smooth Gysin map and is arithmetically fixed by the local
++Kummer calculation above. This also gives a fixed functional by
++the polarization. For different commensurable lattices clear the
++fixed denominators first.
++
++Only these original vectors and functionals and their ordered
++products require such fixedness. A shuttle translate is obtained
++by inverse travel, the original shear, and return. Neither Hodge
++type nor arithmetic fixedness is imposed on the translated vector.
++Indeed in a chosen finite frame $\xi$ over the checkpoint the
++coordinates of the original vector are in a constant finite module.
++Conjugating the frame and the point over the field of definition
++leaves those coordinates unchanged. Frame changes act on vectors
++by the ordinary matrices and on labels by the inverse transposes.
++At a repeated visit use the same lift, so intermediate changes
++cancel in a composition. This allows arbitrary permutations of
++the lifts under field embeddings, even when the frame cover is
++disconnected.
++
+ \renewcommand{\thesection}{G4}\section{Finite tests in the moving parameters}\label{g4}
+ 
+@@ -11548,5 +11812,6 @@ dimension $d$ a distance $a$ costs at most $a\log d$.
+ The function $H$ is sublinear in all placements jointly for a fixed
+ nonzero tensor, positively homogeneous and translation invariant.
+-\item For a direct sum with disjoint local blocks at \emph{every}
++\item Let $S$ be a nonempty finite set in the plane.
++For a direct sum with disjoint local blocks at \emph{every}
+ point of $S$, the two combining functions are $\mathcal S_{W(S)}$
+ and $\mathcal S_{W(S)+\lambda/2}$. For an ordinary sum on $S$ the
+@@ -13864,5 +14129,5 @@ sizes on a complementary set. Center after completing
+ the auxiliary construction. For represented points
+ adjoining an origin preserves centering by additivity
+-of the scalar coordinate.
++of the Hilbert-valued center in Lemma~\ref{tensor:cat}.
+ A template presented with some extra origin registers is
+ unchanged by exchanging them with new origin registers.
+@@ -14694,8 +14959,10 @@ variation. Splitting off both high blocks as hot now
+ bounds the displacement of the resulting permutations.
+ 
+-After undoing the operations in this description the
+-remaining permutation moves grid points by boundedly
+-many mesh units modulo one, except on an exponentially
+-small fraction. Thus it fixes the blocks given by
++Compose the actual permutation on the right with
++the inverse of the predicted permutation. This
++residual moves grid points by boundedly many mesh
++units modulo one, except on an exponentially small
++fraction, since the predicted output is uniform.
++Thus it fixes the blocks given by
+ all digits except the lowest $p$ on each coordinate,
+ up to another exponentially small fraction. Complete
+@@ -14892,5 +15159,8 @@ Pairs crossing a boundary form a matching of fixed
+ difference after orientation and have exponentially small
+ fraction by counting the starting labels within one unit
+-of a block boundary. Apply the first small-support bound.
++of a block boundary. Apply the first small-support
++bound to the entire capped register, including the
++fresh cold controlling bit, with zero difference
++on that bit.
+ Exchange the roles if $Y$ has the given low tail.
+ For the higher output one changes both inputs by the
+@@ -15293,7 +15563,7 @@ monodromy becomes integral.
+ We verify the fixed gate estimates of
+ \sourceA{L10185-L11216}{A, lines 10185--11216}.
+-We use the template theorem of Lemma~\ref{tensor:wire}
+-and the holomorphic gauge inequality of
+-Lemma~\ref{tensor:W}. All gates here are first applied
++We use Lemma~\ref{tensor:wire} and the holomorphic
++gauge inequality following Lemma~\ref{tensor:W}.
++All gates here are first applied
+ at fixed finite alphabets in the block-length limit,
+ before the unbounded-bottom limit or exhaustion of
+@@ -15440,6 +15710,6 @@ switch volume at $\epsilon=e^{-ak}$ is therefore
+ the zero-threshold integral of the centered relative
+ law, in raw units. We use here the register and
+-volume conventions of Lemma~\ref{tensor:cat}
+-and Proposition~\ref{tensor:price}.
++volume conventions of Propositions~\ref{tensor:present}
++and \ref{tensor:price}.
+ 
+ We make a small rational contraction on the hub so
+@@ -16846,5 +17116,5 @@ $[-D,1]$ on $a+n(f)$ with the other factors unchanged.
+ 
+ Use the end of the
+-\xLean{CentroidCosts/BottomRays.lean\#L59-L94}
++\xLean{CentroidCosts/BottomRays.lean\#L59-L90}
+ {ray} decreasing the bottom on
+ \[
+@@ -16879,4 +17149,24 @@ this is the required form with
+ $\alpha=-t\circ e_0^{-1}$.
+ 
++For clarity the formal \texttt{Ray.flow} at time
++$t$ from $x$ minimizes $d(x,p)^2+2t b(p)$, where
++$b$ is the scaled Busemann function for the given
++ray $R$ with speed $v$. This is the end flow used
++here. Indeed the chord point at fraction $t/s$ from
++$x$ to $R(s)$ for $s>t$ minimizes
++\[
++ (1-t/s)d(x,p)^2+2t b_s(p),\qquad
++ b_s(p)=\frac{d(R(s),p)^2-v^2s^2}{2s},
++\]
++by the two-point variance formula. We have
++$b_s(p)\ge b(p)$ by expanding the square around
++$vs$, with pointwise convergence as $s\to\infty$.
++The chord points stay bounded. Comparing first at
++them and then at the limiting minimizer proves they
++are a minimizing sequence for the limiting cost,
++hence converge to its minimizer by strong convexity.
++Rescaling the distance multiplies both terms of
++that cost by the same factor.
++
+ Tensor $\psi$ with the mask and apply this motion
+ to the entire field. This does not raise $J$.
+@@ -17688,8 +17978,14 @@ wire-to-label convention. In the complexified two real
+ wires use columns $(1,-i)/\sqrt2,(1,i)/\sqrt2$ as
+ a new wire basis. The real determinant-one action
+-becomes the disk action. Indeed the second line
+-moves to $\mathbb C(1,\tau)$ holomorphically, and
+-the symplectic form times $i$ gives the preserved
+-Hermitian form of signature $(1,1)$ in this basis.
++becomes the disk action. Indeed on wires the matrix
++for $\gamma=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$
++is $L_\gamma^{-\mathsf t}
++=\left(\begin{smallmatrix}d&c\\ b&a\end{smallmatrix}\right)$
++in the old basis by X4. It sends $\mathbb C(1,\tau)$
++to $\mathbb C(1,\gamma\tau)$. Thus the second line
++moves holomorphically and the symplectic form times
++$i$ gives a preserved Hermitian form of signature
++$(1,1)$ in the new basis, with negative second line
++on choosing the sign of the form.
+ With the real labels of the two copies denoted
+ $x_j,y_j$, put $z_j=x_j+i y_j$, $U=x_1+i x_2$,
+@@ -18633,4 +18929,17 @@ the change in $\lambda$. The assertion allows convergence of the
+ centers in the inner limit with the given limiting data.
+ 
++Explicitly, in the coordinates $\zeta=(z-p)/\rho$ and
++$\omega=(z-q)/\rho$, a prescribed coefficient $c_j$ of
++$\zeta^{j-D}$ is obtained by taking
++$v_j=\rho^{D-j}c_j$ in $P$. For the operator on the original
++input $v_j$ apply the diagonal $\rho^{j-D}$ first, and for
++the unscaled Taylor coefficients at $q$ multiply the
++$\omega^i$ coefficients by $\rho^{-i}$. On a fixed cover these
++diagonals commute with the change of flat frame on the labels.
++For a parameter-dependent affine coordinate, keep that
++coordinate fixed at the chosen phase throughout the block
++limit. In particular the test in T4 at a mesh point uses
++zero center translations in the principal-part theorem.
++
+ It remains to change the two circle normalizations, multiply
+ at $q$ by $(z-p)^D$, then translate the Taylor polynomial and
+@@ -19447,5 +19756,5 @@ Apply \sourceA{L12118-L12184}{A \S{}F14} to the initial homogeneous field from t
+        \Delta^2/r\le o_I(1)+C/r+C/H_0
+ \]
+-by the area bound on the removed cusps. The scalar Poincaré constant refers only to the base curve. On the tails the proof in A uses radial integration with convolution kernel $e^{-s/2}\mathbf 1_{s\ge0}$ after multiplication by the square root of the area density, and starts on a fixed collar. A limsup over the band can be taken here. For $t=k r^{3/5}$ use the heat bounds
++by the area bound on the removed cusps. The scalar Poincaré constant refers only to the base curve. X4 and the vertical integral estimate in C3 give this assertion, starting on a fixed collar. A limsup over the band can be taken here. For $t=k r^{3/5}$ use the heat bounds
+ \[
+        2\Delta+\sqrt{2t J_0},\qquad J_0+\Delta^2/(2t)
+@@ -19602,5 +19911,31 @@ Here and below a band $[a,b]$ uses digit positions $\lfloor a\log_2 k\rfloor$ th
+                          +\eta h(F)+(1-\eta)h(G)\right). \tag{L.4}
+ \]
+-In particular for Hodge gauges the graded polarizations, with their rational determinant bounds from G1 and G3, and functorial real splitting give log covolume $r h(G)+O_I(N)$ when $G$ is the Hodge flag. Indeed $2h(G)=\sum_m m\dim\operatorname{Gr}^W_m$ and a split lift does not change the determinant of a weight-adapted basis. The fixed lattice factors per summand have log size $O_I(1)$. Thus the two terms after $bn$ combine to $\eta(h(F)-h(G))$ up to $O_I(N/r)$.
++For the Hodge gauges on the fixed graded lattice systems of
++G1 and G3, including their designated subquotients, the log
++covolume is $r h(G)+O_I(N)$ when $G$ is the Hodge flag. The
++three terms after $bn$ then combine to $\eta(h(F)-h(G))$
++up to $O_I(N/r)$.
++Here the use of fixed graded lattice data is essential.
++Indeed choose lattice bases adapted to the saturated weight
++steps. Relative to the resulting bases on the grades, lifts by
++the real splitting have block triangular change matrix with
++diagonal identity. On grade $m$ of dimension $d_m$, the
++unscaled metric determinant has absolute value $|\det Q_m|$
++for the chosen polarization matrix $Q_m$, since the Weil
++operator has eigenvalues of modulus one. Any fixed normalization
++of the pairing is included in $Q_m$. Scaling the norm by
++$k^{m/2}$ therefore contributes $m d_m r/2$ to log covolume
++in addition to $\frac12\log|\det Q_m|$. Hodge symmetry gives
++$\sum_m m d_m/2=h(G)$. In the fixed systems and their specified
++chains these additional terms are $O_I(1)$ per summand, hence
++$O_I(N)$ in total. For other rational subspaces (L.4) retains
++the actual covolume, even for a polynomially bounded choice of
++basis. In summing the edge increments, a change of at most
++$\epsilon$ in the common coefficient $\eta$ contributes at
++most $4P\epsilon\operatorname{rk}(\Lambda)/N$ to (L.4), since
++$|h(F)-h(G)|\le 2P\operatorname{rk}(\Lambda)$.
++For example, the primitive line generated by $(k,1)$ in
++a Euclidean lattice of weight zero has log covolume
++$\tfrac12\log(1+k^2)$ and index sum zero.
+ 
+ Here are the checks for the residue and change-of-gauge rules of \sourceZ{L6351-L6474}{Z, lines~6351--6474}.
+@@ -19609,4 +19944,32 @@ Here are the checks for the residue and change-of-gauge rules of \sourceZ{L6351-
+ 
+ \item For a rational subspace, first put it in coordinate position by the allowed integral basis change. In Euclidean coordinates take the measurement whose assignments are top on that subspace and bottom elsewhere. The common-frame calculation in L3 with this assignment gives the desired induced flag on the subgroup by meeting and on the quotient by joining. In fact at every index in the range above the bottom the second flag step is precisely the subspace. Intersecting gives the restricted flag and adding takes the full inverse image of the projected flag. Subgroup grading preserves this meet and quotient grading this join by the universal properties in A2. For a general gauge take $D$ block upper triangular first along that subspace, then along its gauge-orthogonal complement. The diagonal blocks give the induced gauges, and coordinate grading is equivariant by \sourceA{L9160-L9427}{A \S{}E4}. The additional factor in the frame bound is polynomial with exponent in $I$. Grading the whole pad and then restricting gives the same middle pieces as restricting first. To verify it, interchange the two ordered triples of tails and middle bands as in \sourceZ{L8001-L8024}{Z, lines~8001--8024}. In each adjacent switch the old subgroup is hot or the old quotient cold, so the two opposite inequalities between old and new residues force equality on one piece and then both by length conservation. Only a fixed number of switches are needed.
++
++More explicitly, in the coordinate basis denote the lower,
++middle and upper digit pieces of the subspace by $a_-,a_0,a_+$
++and those of the complement by $b_-,b_0,b_+$. Work first on
++a common finite exhaustion. Starting in subgroup-to-quotient
++order
++\[
++            a_-,a_0,a_+,b_-,b_0,b_+ ,
++\]
++move $b_-$ left across $a_+$ and then across $a_0$.
++Next move $a_+$ right across $b_0$. This gives the order
++$a_-,b_-,a_0,b_0,a_+,b_+$. At a switch of two pieces in
++different coordinate blocks, the relevant two-step section
++has underlying group the direct sum of those pieces. The old
++subgroup residue maps to its new quotient residue by inclusion
++then projection, while the reverse comparison holds on the
++other piece. The old quotient $b_-$ is cold before the first
++switch and stays cold since its new residue is below it.
++The companion comparison is an equality by conservation.
++In particular $a_+$ is still hot at its switch with $b_0$,
++so that comparison is an equality as well.
++Here cold and hot mean equality in order, using the tail
++length differences of the two induced pad assignments on the
++resolving band enlarged for their gauges. Thus the errors in
++the two middle comparisons involve a fixed sum of the signed
++self-defects and the tail length errors. This argument neither
++requires a splitting of a cyclic digit extension nor interchanges
++the two gradings as literal operations.
+ \item For an isogeny of log index $o_I(Nr)$ identifying the flags and matching gauges up to subpower factors, the kernel and cokernel log orders are $o_I(Nr)$. The log covolumes change by the log index up to a sum of $O_I(N)$ terms each $o_I(r)$ from the norm comparison, so (L.4) gives equal sizes on the large band. The isogeny gives an arrow by the integral map rule and the A2 image loses negligible size there. The same kernel bound holds on each subband. On subdividing the large band the source sizes therefore differ from the sizes of the individual images by $o_I(1)$ in total, since the number of pieces is in $I$. The deficits of the latter from the target sizes are nonnegative and sum to zero modulo $o_I(1)$. This permits denominator clearing of log cost $O_I(N)$.
+ \item For a gauge reset use an available measurement in the first gauge and a second measurement in the desired gauge with the same dormant flag and the top active index on every coordinate. Shift the first gauge downward by an $I$-bounded number of units in $\log_2 k$ scale until it is at most the second. Take the diagonal subgroup on the sum, with the second active flag concentrated at the maximal index. The induced gauge is within $\sqrt2$ of the second and the active flag is the first. For a lattice-coordinate orthonormal basis $v_i$ adapted to the first flag use $(v_i,v_i),(0,v_i)$, and the same construction separately for the dormant flag. These frames and the integral diagonal change have bounded condition independently of $N$.
+@@ -19653,4 +20016,28 @@ profile by A2.
+ At the cusp use (G.6)--(G.7) of the metric estimates to replace the smooth metric by the limit gauge and the flags by $\exp(\tau N_0)F_\infty$, where $N_0$ is the monodromy logarithm. The norm factors are $O_I(1)$, the polynomial exponents in $I$ can be chosen independently of $C$, and the error is $\le e^{-v Ck}$ for a margin $v$ independent of $C$ for large $C\in I$. Choose $C$ above the stability threshold in L3 divided by $v$. The order of choices is valid since the orbit exponent is bounded in terms of the grid range, and the polynomial gauge cost is absorbed by the exponential margin. The adapted frames for the chain have polynomial condition, and the integral bases have $I$-bounded data. Hence the residue calculations in L4 apply. The logarithm preserves the chain and acts by zero on the resulting subquotient. This gives the desired flag at the limit with its induced gauge up to $O_I(1)$ factors. Additional turns act by the integral monodromy on the original state and trivially after these residues. Thus the assertion is uniform over all turns.
+ 
++For precision, let $U_0\subset U_1$ be the stable chain,
++$\Lambda_i=U_i\cap\Lambda$ and $M$ the integral inertia
++matrix. On taking a further $j$ turns use the transported
++orthonormal frame in the smooth assignment, including the
++transported metric. It is obtained by $M^j$ on the wires,
++up to a change of the orthonormal bases in the equal-type
++summands. The latter change fixes the assignment. The former
++acts exactly on the common digit band since it is integral
++unimodular. The two saturated lattices are preserved in both
++directions and
++\[
++                  (M^j-1)\Lambda_1\subseteq\Lambda_0
++                          \qquad(j\in\mathbb Z).
++\]
++In a basis adapted to the chain the two inclusions of
++saturated sublattices stay injective modulo every power of two.
++Thus on grading first by $\Lambda_1$ and then by $\Lambda_0$
++the induced permutation on the doubled band of
++$\Lambda_1/\Lambda_0$ is the identity. Apply equivariance
++of grading at these finite levels. The metric and flag
++estimates in the preceding argument are needed only for the
++bounded determination of the argument. There is no factor
++$\|M^j\|$ in their errors.
++
+ On intermediate subobjects and quotients the exponential induces the identity on weight grades. The sum of indices of the resulting flag equals the sum for the limit flag by taking associated graded dimensions for the two filtrations. Hodge symmetry and (L.4) therefore give size $2b\dim E$ modulo $o_I(1)$ for each such space $E$ in scalar units on a large band ending at $b$. A saturated subspace maps injectively on the lower band to a cold object, so is cold there by the image bound, whence hot above by size. A saturated quotient receives a surjection from a hot object above, hence is hot there and cold below. Isogenies and further grading preserve the resulting profile. Products of $O_I(N)$ summands are controlled by the worst scalar error, with log index costs $O_I(N)$.
+ 
+@@ -19687,5 +20074,32 @@ Lift each distinct call once, extending fields with all lifts of the packets, as
+ Choose the band and $C$ in advance as in L4--L5. By G8, on the sampling circle each active Laurent calculation has simultaneous frame bounds $e^{O_I(k^\gamma)}|s|^{-O_I(1)}\le t^{-O_I(1)}$. Central dormant Hodge subobjects have polynomial bounds in $k$ by G7--G8. Moving Hodge flags can be replaced in the dormant slot by their central ones since $e^{-S+O_I(k^\gamma)}\le t^{1/2}$, and the gauges agree up to $O_I(1)$ factors. Thus the pre-limit calculations use only products, grading, integral identifications and isogeny pushforwards as in \sourceZ{L8568-L8611}{Z, lines~8568--8611}. These instructions are arithmetic in the tangential fibers at the center. They are independent of the choice of embeddings and of all turns by the stable chains with trivial final inertia. In particular a lattice isogeny $f$ acts by the quotient for $[f,1]$ with a cold input. This works also when $f$ is singular modulo the level. Saturated intersections commute with extension to $\Z_2$ by an adapted integral basis. At a Laurent specialization use L6, justified by the transversality, disk radius and derivative bounds in G8. Post-limit calculations again use L4 with condition bounds $e^{O_I(k^\gamma)}$ for the active subspaces, then the specified band restrictions and final tests.
+ 
+-For the reduction to diagrams group the $O_I(N)$ summands by their $I$-boundedly many construction types and act on their direct sums. If some types require fewer operations they may be left unchanged. On each side of specialization duplicate reused inputs, pull back the chains through projections and take direct sums of the chains, as in \sourceZ{L8622-L8647}{Z, lines~8622--8647}. A circuit with size and maximum arity in $I$ has a tree expansion of size in $I$, preserving the $O_I(N)$ bound on summands. A2 justifies transitivity for these operations. Alternatively, the error at each step in comparison with the intended output propagates through restriction, transport and products by nonexpansion and addition of squared distances, with $I$-bounded total multiplicity. No direct sum uses a cost proportional to $N$ in the height budget. The arithmetic disk assertion therefore gives agreement of the requested sizes. The Hodge profiles follow from the direct presentations in L5 and the lower bound for $\eta$ from (L.3). This proves U conditional on the disk assertion.
++For the reduction to diagrams group the $O_I(N)$ summands by their $I$-boundedly many construction types and act on their direct sums.
++Fix one scalar grid per selected embedding and use that
++grid for every summand there. The worst operator norms
++of the orthogonal direct sums, including the inverse bounds
++when present, are the maxima of the block norms. Thus
++the sources of the exponent bounds in G7--G8 are the fixed
++construction types. Bounds on the sampling circle apply
++throughout the prescribed exponent interval before the
++midpoint is chosen. All polynomial losses are absorbed using
++the lower gap from $\gamma$, and the logarithms of the
++allowed contraction powers give shifts bounded by
++$\log(v)/r$ in C4 after increasing $v$ for the largest
++type. In particular neither the exponent interval nor the
++choice in (L.2) is subdivided once per occurrence.
++For a list of $m_0$ seed summands, use a common bound
++$\epsilon$ for the scalar signal errors. The product error
++in signal distance is at most $\sqrt{m_0/N}\,\epsilon$,
++and the corresponding normalized length or defect error is
++at most $(m_0/N)\epsilon$ when each scalar length or defect
++error is at most $\epsilon$. The constants can use the
++maximum over the internal list. The disk and frame
++constructions requiring rank in $I$ are applied to the
++individual bounded-rank systems before this step. Arbitrary
++maps on the resulting sums use the block or finite-group
++rules, with no choice of a frame by elimination in rank
++$m_0$.
++
++If some types require fewer operations they may be left unchanged. On each side of specialization duplicate reused inputs, pull back the chains through projections and take direct sums of the chains, as in \sourceZ{L8622-L8647}{Z, lines~8622--8647}. A circuit with size and maximum arity in $I$ has a tree expansion of size in $I$, preserving the $O_I(N)$ bound on summands. A2 justifies transitivity for these operations. Alternatively, the error at each step in comparison with the intended output propagates through restriction, transport and products by nonexpansion and addition of squared distances, with $I$-bounded total multiplicity. No direct sum uses a cost proportional to $N$ in the height budget. The arithmetic disk assertion therefore gives agreement of the requested sizes. The Hodge profiles follow from the direct presentations in L5 and the lower bound for $\eta$ from (L.3). This reduces U to the disk assertion proved in T1--T6.
+ 
+ \Part{Controlling the first finite cover in the local radius estimates}
+@@ -19910,9 +20324,15 @@ hold coefficientwise. They give an actual splitting on every
+ sufficiently small punctured disk at finite places. At another
+ complex embedding use the same equations for the conjugate cover.
+-The analytic splittings constructed there give all formal solutions
+-over the fraction field of $\C[[s,t]]$, since their number is the
+-degree. Here the algebraic parameter sheet at a specified point
+-is fixed by ordinary implicit recursion. Thus the conjugate
+-series agree with the analytic expansions after a permutation.
++The algebraic parameter sheet at a specified point
++is fixed by ordinary implicit recursion.
++To avoid presupposing the order of inertia at the second
++embedding, first pull both splittings back by
++$z_0=(t')^{e'}$ with $e'=e|\Gamma|$, which kills the
++conjugate inertia as well. Over the fraction field of
++$\C[[s,t']]$ the analytic splitting accounts for all formal
++solutions, so it agrees with the transported splitting up
++to permutation. The latter uses only powers of $t'$ divisible
++by $e'/e$. Its convergent series therefore descend to
++$t=(t')^{e'/e}$, allowing the same fixed pole.
+ The pole-cleared expansions extend throughout any smaller product
+ neighborhood satisfying the stated conditions on the base, by
+@@ -20832,4 +21252,12 @@ equal to its covering degree. The additional divisor is the
+ sum of the pullbacks of the individual frame pole bounds,
+ as the polynomial divided by $(z-p)^D$ vanishes at infinity.
++The formula of T3 on the whole replicated label uses each
++frame coefficient once. We take the maximum of its pole
++orders within each frame before adding the pullbacks. The
++affine coordinate at a fixed mesh point is independent of
++$B$. The maps to the individual covers preserve each normalized
++port coordinate and are unramified there. Branching elsewhere
++does not affect the pullback of the energies in
++\S\ref{tensor:J}.
+ 
+ At fixed internal data and $n$ the mode counts times $\lambda_B$ stay in a compact subinterval of $(0,\infty)$ as $B$ varies. All frame offsets are independent of $B$. Thus the meromorphic transport estimate used in \sourceZ{L9739-L9786}{Z, lines~9739--9786} applies internally, and the same computation as in (E.2) bounds the normalized leak by
+@@ -20861,5 +21289,16 @@ This uses (T.5) and $d(P,E(Z_0))^2=D_0^2+(Z_0-1)^2a^2$ by the product rule. It r
+ For clarity on the order of choices, fix $\eta_0$ as in (T.6) and use T3 to take an internal net on the covered torus with changes at most $1/k$ for $A$ uniformly in $n$ and for the recentered disk. Apply Section~\ref{arrays:fixed} to realize the geometric comparisons at the net, including a separate fine boundary mesh for the full $|s|\le e^{-4S/5}$ disk and the clipping tests below. After choosing any sufficiently large dyadic $n$, apply the matrices and the preceding calculation. At each net point leaf errors sum by convexity and by varying one product factor at a time. The approximation to the realized disk is within $2\epsilon/10+o_I(1)$ at the net, hence on the torus by the uniform modulus and disk comparisons. At the center the reference distance agrees with $d_*$ to $o_I(1)$, and the inner oscillation bound passes as well.
+ 
+-We need a disk bounded in the order on presentations, with cutoff prescribed in advance. The following is \sourceM{L7799-L7871}{M, lines~7799--7871} with the tail bounds made explicit. Write $T_b=\int_b^\infty(F_{xy}+F_{yx})(v)\,dv$ in macroscopic units, so $2T_0=d^2$. The tail inequality along a chain of $p$ steps gives $T_b\le p\sum T_{b/p}$ over the links. At a boundary vertex use the capped point on one register and $m$ identical bottom anchors. Each signed swap with one anchor factors as three shears. One direction fixes by the lower cap. For the other, insert a comparison from bottom to top, use the upper cap, then return. After recentering and realization with the specified tests, every link is consequently a comparison of anchor templates up to a common isometry or has arbitrarily small distance. The former has fourth moment $\le C$ for an $I$-bounded $C$ known from T1, so $T_b\le C/(2b^2)$ there. 
++We need a disk bounded in the order on presentations, with cutoff prescribed in advance. The following is \sourceM{L7799-L7871}{M, lines~7799--7871} with the tail bounds made explicit. Write $T_b=\int_b^\infty(F_{xy}+F_{yx})(v)\,dv$ in macroscopic units, so $2T_0=d^2$. The tail inequality along a chain of $p$ steps gives $T_b\le p\sum T_{b/p}$ over the links.
++For clarity the tail integral is jointly convex on pairs
++of segments. In the two-chain description of Lemma~\ref{tensor:cat}
++each interpolant is order preserving in both endpoints, by the
++join of shifted meets, and commutes with a common shift. Thus
++the join of interpolants at the same fraction is below the
++interpolant of joins. Use affine volume and subtract the affine
++volume of the unshifted comparison segment. This gives convexity
++of either directed call at fixed threshold, hence of $T_b$ by
++integration.
++
++At a boundary vertex use the capped point on one register and $m$ identical bottom anchors. Each signed swap with one anchor factors as three shears. One direction fixes by the lower cap. For the other, insert a comparison from bottom to top, use the upper cap, then return. After recentering and realization with the specified tests, every link is consequently a comparison of anchor templates up to a common isometry or has arbitrarily small distance. The former has fourth moment $\le C$ for an $I$-bounded $C$ known from T1, so $T_b\le C/(2b^2)$ there.
+ 
+ Thus for each swap $T_b\le C_4/b^2$ up to realization error with $C_4\in I$ independent of $m$. Take the successive geodesic mean of the $m$ moved points. Convexity of the tail integral gives the same bound against the starting point. Before realization the initial capped state has bounded distance to bottom, since the squared signed swap distance is twice this squared distance by the product rule. In the mean each of the last $m$ factors is at fraction $1/m$ of the way from bottom to the state. The mean has squared distance at most $C_5/m$ from all bottom by product geometry and the cap comparison, up to realization error. Apply the chain bound with two links and cancel common factors. This bounds the tail against bottom by $O_I(b^{-2}+m^{-1})$ with coefficients independent of $b,m$ and the phase mesh. Choose $m$ and then $b=\sqrt2 L$ with $L\in I$ so the squared clipping cost $2T_b$ is less than $(\epsilon/10)^2$ after allowing sufficiently small realization errors. The bound extends along the boundary segments by convexity. Interpolate the clipped boundary. Comparison and subharmonicity of the gaps preserve both the uniform error cost and the order bounds inside. Carry out this clipping before adjoining any common ancillary factors, then adjoin them to both the lower and the upper bounds. The distance and center errors from clipping are each at most $\epsilon/10$ and the oscillation error is at most $2\epsilon/10$. This proves that $L$ can be fixed from the format and tolerance before choosing thermal data.
+@@ -22116,5 +22555,5 @@ controlled permutation fixes the split product. In A,
+ lines~9443--9495, at depth $i$ beyond a common threshold
+ use $p=\lfloor i/2\rfloor$ buffer bits. The high test has
+-one borrow bit per coordinate of probability at most
++one borrow-prediction error per coordinate of probability at most
+ $2^{-p}$. Addition of the correction to an arbitrarily long
+ fresh register costs at most twice the square root of
+@@ -26036,5 +26475,9 @@ P.~Deligne,
+ Publ. Math. IH\'ES \textbf{44} (1974), 5--77.
+ 
+-\bibitem[Sai]{SaitoMHM}
++\bibitem[Sai1]{SaitoPure}
++M.~Saito, \href{https://ems.press/journals/prims/articles/3445}{Modules
++de Hodge polarisables}, Publ. Res. Inst. Math. Sci.
++\textbf{24} (1988), 849--995.
++\bibitem[Sai2]{SaitoMHM}
+ M.~Saito, \href{https://ems.press/journals/prims/articles/3552}{Mixed
+ Hodge modules}, Publ. Res. Inst. Math. Sci. \textbf{26} (1990), 221--333.
+@@ -26068,7 +26511,4 @@ A.~Gabrielov and N.~Vorobjov,
+ \href{https://doi.org/10.1016/S0022-4049(00)00149-3}{Complexity of cylindrical decompositions of sub-Pfaffian sets},
+ J. Pure Appl. Algebra \textbf{164} (2001), 179--197.
+-\bibitem[H]{Hand}
+-\emph{Primitive-recursive parity of rational tetration}.
+-Earlier project problem and bounded evaluation notes, December 2026.
+ \bibitem[KZ]{KZ}
+ J.~Kirby and B.~Zilber,
+@@ -26076,7 +26516,7 @@ J.~Kirby and B.~Zilber,
+ Bull. London Math. Soc. \textbf{38} (2006), 568--570.
+ \bibitem[Lean]{Lean}
+-OpenAI, \emph{Mathematics}, Lean proof sources at
+-\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence}{NumberTheory/Transcendence},
+-revision \texttt{d8a83e95f2784780115951f4e26343f0de305676}.
++OpenAI, \emph{Mathematics},
++\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence}{Lean proof sources for transcendence theory},
++at the common revision below.
+ For verification of the underlying development see A.~V.~Sutherland,
+ \href{https://math.mit.edu/~drew/zilber-pink/}{Effective Zilber--Pink}

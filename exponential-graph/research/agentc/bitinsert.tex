@@ -1,0 +1,68 @@
+% Optional implementation details for the tower bound, now in arrow notation.
+% Any integer c >= 3 for which the displayed stopping rule works
+% may replace c_* here, including the search output of tower_search.py.
+Set
+\[
+ M=2^{P_*+1}(C'_n+1)B_n,\qquad
+ C=\min\{b\ge1:2\uparrow^{12}(b+2)>c_*\}.
+\]
+The minimum is bounded by $c_*$, so the conversion of constants is
+primitive recursive. We give details to avoid a further implicit
+machine constant. Use a deterministic multitape machine with
+binary input and output, counting individual bit reads, writes and
+head moves, with finite control. Use one tape per register, with
+least significant bit first, blank and start symbols, all four
+symbols in two bits. The input is canonical. Reversing a word
+at either end takes two scans. Use distinct registers for the old
+and new endpoints. Recompute the running $B_j$ in each pass.
+At a step, scan $R$ from zero through $QB_{j+1}$, keeping the
+last weak lower comparison and the first weak upper comparison.
+For the final test, scan $0\le h<B_n$.
+
+Here are generous counts for this implementation. Powers use
+repeated multiplication. All their exponents are at most $M$.
+All operands, powers and products are at most $M^{2M}$, so
+$L=4M^2$ bit positions suffice in each register. Copying, clearing,
+comparing, and adding with carry take at most $2^{10}(L+1)$
+operations each. For example, use one forward scan of the operand
+and result tapes, treating exhausted digits as zeros, then erase
+any excess digits and rewind. The last differing digit decides
+a comparison. In school multiplication, for each multiplier bit
+form a shifted copy in a scratch register and add it if that bit
+is set. The shift count can use a separate unary tape. This needs
+at most eight such elementary scans and additions per bit on
+lengths at most $2L+2$, including restoration, hence at most
+$2^{20}(L+1)^2$ operations for the multiplication.
+Allow one preliminary pass and two extra steps per pass for
+initialization and output. At each scan position, including
+the first one for the step setup, fewer than sixteen powers and
+sixty-four other elementary operations or products suffice, including
+loop control. Thus the total cost is at most
+\[
+ 2^{40}(P_*+1)(n+2)(M+1)^6\le (2\uparrow)^{[2]}(M).
+\]
+Indeed $(P_*+1)(n+2)(M+1)$ bounds the scan positions, and $M\ge64$.
+
+For $n\ge1$ we have $B_n\ge8$, $n+1\le B_n$ and
+$C'_n\le (2B_n)^n$. Consequently
+\[
+ \max(B_n,H_n,C'_n)\le (2\uparrow)^{[2]}(B_n)
+                 \le 2\uparrow^2(n+5)\le e_n .
+\]
+Indeed $H_n,C'_n\le B_n^{B_n+3}$ and
+$(B_n+3)\log_2 B_n\le2^{B_n}$. Moreover
+$B_n+2\le 2\uparrow^2(n+3)$ by induction. For the last
+inequality use $2n+1\ge n+5$ for $n\ge4$ and
+$2\uparrow^4 3=2\uparrow^2 65536$ for $1\le n\le3$.
+It follows that
+\[
+ \log_2 M\le 2e_n^{e_n}+2+2\log_2(e_n+1)
+                 \le (2\uparrow)^{[2]} e_n .
+\]
+The cost is therefore at most
+$(2\uparrow)^{[5]}e_n\le 2\uparrow^{10}e_n$.
+From $2\uparrow^{12}(n+C+1)>\max(2n+1,c_*)$ and
+$2\uparrow^{11}(t+1)=2\uparrow^{10}(2\uparrow^{11}t)$,
+the last $n+1$ applications of $2\uparrow^{11}$ yield
+$2\uparrow^{12}(2n+C+2)\ge 2\uparrow^{10}e_n$.
+For $n=0$ the immediate output also satisfies this bound.

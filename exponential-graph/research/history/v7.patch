@@ -1,0 +1,2412 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -99,4 +99,7 @@ $\exp(-H^{c(D)})$. Here $D$ is the ambient dimension and $c$ has a
+ primitive recursive bound. At the corrected point we obtain a smooth
+ algebraic germ transverse to the independent logarithm equations.
++Excess dimension of a complex intersection forces exact integer
++relations, with coefficients polynomial in $H$ in fixed dimension,
++given a size bound at just one point of a connected analytic family.
+ 
+ Separately, we construct existential formulas with unique witnesses
+@@ -109,4 +112,9 @@ between logarithms on bounded sets of small dimension.
+ Combining the two arguments gives a conditional primitive recursive
+ decision procedure for the real field with exponential and arctangent.
++For bounded formulas with a fixed number of variables and quantifier
++depth, the bit cost is polynomial in the formula size, degree and
++bound on exponential arguments. We also give a power inequality
++with constants independent of the number of tests and a tower bound
++for unrestricted existential problems.
+ A direct arithmetic corollary computes floors of towers with positive
+ algebraic bases. For towers of $3/2$ of height $n$ the bit cost is at
+@@ -158,5 +166,5 @@ We use increasing functions
+ \]
+ where brackets mean iteration. Each $F_j$ for \emph{fixed} $j$ is
+-primitive recursive. Write $\ell=10$. This is a generous allowance
++primitive recursive (PR). Write $\ell=10$. This is a generous allowance
+ for the construction bounds of Section~\ref{levels}.
+ 
+@@ -233,4 +241,28 @@ existence constants. We will give an algorithm for the tower that
+ does not use their numerical values.
+ 
++\subsection*{An exact consequence}
++Suppose an algebraic set of dimension $d$ cut out by tests in
++$\scrA_D(H)$ meets $\cG_{a,b}$ in a connected complex manifold
++of dimension $m$ (or contains such a manifold in the intersection).
++If one point on the manifold is bounded at $H$, then
++\emph{one list} of at least $1+a+m-d$ independent integer
++relations on $(\theta,z)$ holds throughout it, with coefficients
++of modulus at most $H^{e(D)}$ for a PR function $e$. This is
++Corollary~\ref{excess}.
++The rank version, Theorem~\ref{shortrels}, allows arbitrary singular
++points and uses the rank on the ambient kernel of the given equations.
++These are conditional results. Their proof uses the real sampling
++argument to pass from a move to a nearby point in Theorem~\ref{germ}
++to exact relations on the original set. Corollary~\ref{isoradius}
++gives a separation estimate at any locally isolated algebraic
++intersection with the graph, without a bound on the isolation
++radius in the input.
++
++Finally Corollary~\ref{searchbound} gives an algorithm for the
++precision in \eqref{corr}. Given $D,H$ it computes the least
++admissible exponent at that size in PR time. These exponents
++are bounded as $H$ varies with $D$ fixed. It also gives a
++definable choice of the simultaneous correction.
++
+ \subsection*{The decision problem}
+ 
+@@ -239,5 +271,5 @@ the real exponential and arctangent. Integers and rationals can be
+ specified in binary, with denominators cleared. We count bit
+ operations on a deterministic Turing machine. By a primitive
+-recursive (PR) time bound we mean a majorant which is a primitive
++recursive time bound we mean a majorant which is a primitive
+ recursive function of the input length. This convention also applies
+ to the time to write output formulas.
+@@ -277,4 +309,47 @@ only where stated. Arbitrary real constants and solutions of
+ differential equations need not even be computable.
+ 
++\subsection*{Bounds for fixed numbers of variables}
++
++Here is a second use of the uniform exponent. Consider real
++formulas built from polynomial signs on variables and their
++exponentials and arctangents. Take rational data, all variables
++in rational boxes and all exponential arguments in $[-H,H]$.
++Let $H$ also cover formula length, degrees and rational bit
++lengths. Let $N$ bound the number of free variables plus
++quantifier depth. For the precise input convention, including
++separate copies of function arguments, see
++Sections~\ref{poly} and~\ref{polycell}.
++
++Under the arithmetic hypotheses, Theorem~\ref{boundedfo} gives
++decision for sentences, analytic cylindrical decomposition and
++component calculations in bit time $H^{e(N)}$ for a PR
++function $e$. For an existential sign problem on an unrestricted
++box, Corollary~\ref{expheight} gives a tower of $s$ exponentials
++to base two applied to $H^{e(N)}$, where $s$ is the number of
++exponential arguments. All algorithms are uniform, including in
++$N$. In particular the polynomial-time procedure at fixed $N$
++needs no table of height exponents.
++
++For a separation estimate one can even let each atom use its
++own bounded field of algebraic coefficients and drop any
++dependence on the length of the list. Theorem~\ref{powergap}
++gives the following quantitative \L{}ojasiewicz inequality.
++For two functions $f,g$ to $[0,1]$ defined by bounded formulas
++of this kind, assume that $g\to0$ implies $f\to0$ along every
++sequence in their common domain. Then
++\[
++            g\ \ge\ \exp(-H^{e(N)})\, f^{H^{b(N)}}
++\]
++with PR functions $b,e$. Here $H$ bounds individual atoms
++and boxes. The exponent of $f$ holds with an unspecified
++positive factor without any arithmetic hypotheses. The
++quantitative factor uses the arithmetic hypotheses. These
++bounds also apply to correcting simultaneous equalities
++and weak inequalities on compact sets.
++
++For readers interested only in estimates for each fixed dimension,
++Proposition~\ref{fixed} specifies an alternative assumption using
++the fixed-template theorem of Z directly.
++
+ \subsection*{Floors}
+ 
+@@ -295,4 +370,6 @@ corresponding bound with fourteen arrows for general first-order
+ decision as a function of bit length. Both algorithms can run
+ without the unknown absolute constants in the majorants.
++Corollary~\ref{wordsize} gives a second time estimate in terms
++of the logarithmic sizes of the intermediate values.
+ 
+ \subsection*{Relation to earlier work}
+@@ -318,6 +395,9 @@ Binyamini and Vorobjov~\cite{BV}. In particular component bounds
+ and cylindrical decomposition for restricted sub-Pfaffian sets
+ have a substantial literature. Our construction works directly
+-with formulas, including unrestricted exponentiation. Its bounds
+-are deliberately large. We use none of these decision or
++with formulas, including unrestricted exponentiation. For bounded
++formulas with exponential and arctangent the arithmetic estimates
++also let us perform the required sign decisions in the bit model.
++Its dependence on dimension is deliberately large. We use none
++of these earlier decision or
+ decomposition results as inputs.
+ 
+@@ -346,5 +426,15 @@ pieces and the orders of analytic arcs. Only in
+ Sections~\ref{ground}--\ref{cert} do we use arithmetic comparison
+ for numerical decision. Sections~\ref{extend}--\ref{strong} give
+-the extensions and applications. Section~\ref{levels} collects the
++the extensions and applications.
++\item Sections~\ref{poly}--\ref{polycell} track the degrees and
++coefficient growth in fixed dimension. A smaller algebraic
++certificate at a regular point and a count by spheres give
++a polynomial bit algorithm. We obtain cylindrical cells by
++tracking the gains and losses of roots of regular systems over
++a base. Section~\ref{loja} bounds the arithmetic size needed
++for one cell, independently of the total number of cells.
++Section~\ref{exception}
++combines correction with regular samples to bound exact relations
++at a rank drop. Section~\ref{levels} collects the
+ hierarchy bounds for both arguments.
+ \item Sections G1--G8 control the geometric input to U. Sections
+@@ -373,5 +463,10 @@ transcendence statement to the validity of the needed comparison
+ estimates.
+ 
+-\paragraph{Concentration.}
++We call the hypotheses H1--H5 below the arithmetic hypotheses.
++For the separate assertion in Section~\ref{fixedalt}, H0
++denotes the alternative fixed-template assumption stated
++there, used with H1 and H2a.
++
++\subsection*{H1. Concentration on sheets}
+ Use the following fixed-data implication of
+ \sourceZ{L10864-L11001}{Z, lines 10864--11001}.
+@@ -408,45 +503,212 @@ witness sizes. It is important that one point works for all the
+ sheets.
+ 
+-\paragraph{Geometry.}
+-Use the realizations and geometric inputs of Z, Sections 6 and 10.
+-These include Betti, algebraic de Rham and arithmetic comparison,
+-their functoriality, Kummer paths with all endpoint symbols retained,
+-and tangential specialization on smooth strata. In path coordinates
+-the loop has period $\theta$ and the dyadic arithmetic action is
+-on compatible roots, as in
++\subsection*{H2. Geometric inputs}
++
++\paragraph{H2a. Realizations.}
++Use the conventions and comparisons for triples of Z,
++Sections 6 and 10, including operations on pairs and
++products, forms, morphisms, lattices modulo torsion,
++subquotients and markings. In path coordinates use the
++Kummer system with distinct endpoint symbols retained,
++the positive loop of period $\theta$, the arithmetic
++action on compatible roots, the suspension presentation
++and the integral relation lift, as in
+ \sourceZ{L3970-L4028}{Z, lines 3970--4028} and
+-\sourceZ{L12428-L12461}{lines 12428--12461}.
+-We assume the fixed geometric theorems used there for the seed
+-construction, the monodromy and filtration tests, and the
+-degeneration estimates, in the precise uses described in
+-G1--G8. This includes the classical geometric results entering
+-those applications. We do not assume estimates for varying
+-dimension on the formats of families, generating instructions,
+-metric constants, orders of approximation or changes of basis.
+-
+-\paragraph{Measurement and analysis.}
+-Use the fixed-data tensor spaces, metric estimates and comparison
+-inequalities of A, including the constructions on finite alphabets,
+-the interpolation and transport inequalities, changes of frames,
+-the elliptic inputs and the arithmetic tensor inequality. Use the
+-fixed-data calculations of M and Z with those constructions.
+-The specific results and the normalizations used are given at the
+-applications in A1--A5, E1--E4, L1--L7 and T1--T6 below.
+-A letter followed directly by a number, such as A1, denotes a
+-section of the present paper. A reference such as A \S{}D7
+-denotes a section of the source.
+-All constructions or limits used \emph{at fixed input} are taken
+-in their original sense before changing the scale. This includes
+-existence with arbitrarily large finite auxiliaries when only a
+-limit at fixed input is used. Estimates with errors involving the
+-scale, in contrast, are justified separately below.
+-
+-\paragraph{Arithmetic comparison.}
+-Use the fixed-input arithmetic and local analytic results in
+-A \S\S{}A,H, M \S\S{}10--13 and Z \S13, as specified in R1--R2
+-and T1--T6. These include the volume comparison and its probability
+-law, dyadic marked lifting, and the identities for the linear and
+-Fourier presentations of products. The argument below gives the
+-bounds on the usable radii, errors, lists and simultaneous choices.
++\sourceZ{L12428-L12472}{lines 12428--12472}.
++These inputs include the extension at coincident endpoints,
++the level covering and the tensor and specialization rules
++there. This is the part of H2 used directly in
++Sections~\ref{kummer}--\ref{lift}.
++
++\paragraph{H2b. Cohomology.}
++For G1--G5 and the associated families use the qualitative
++geometric inputs of Z, including
++\sourceZ{L3780-L3904}{lines 3780--3904}, 4534--4550 and
++4942--4969. Explicitly include the following classical
++background among the hypotheses. Use the singular, simplicial,
++relative and compactly supported cohomology comparisons, duality,
++products, trace, compactly supported cycle classes, residues
++with twist and their functoriality. Use local triviality on
++the smooth relative normal crossings loci, affine vanishing
++above the complex dimension for smooth affine varieties and
++the algebraic de Rham comparison by integration. Include the
++logarithmic complexes and boundary twists with their Hodge and
++Gauss--Manin descriptions, strictness in mixed Hodge structures
++and coherent cohomology by affine \v{C}ech covers with higher
++vanishing on affine intersections. For the compactifications
++in G1 use resolution with boundary for a single fixed family,
++spreading on a dense open, and ampleness after the indicated
++twist. We use no complexity estimate for resolution in
++varying dimension.
++
++\paragraph{H2c. Detection.}
++Use the detection calculation of
++\sourceZ{L4902-L5101}{Z, lines 4902--5101} for the constant
++rank-one coefficient system with base a point. In particular
++use the constant quotient through which restriction factors,
++the bounds on the top Hodge step of its kernel, and the
++translations of the quotient into the kernel specified there
++and in G2. Use the triple, flag and specialization operations
++of Z, lines 5103--5250. G2 proves the further assertion about
++maps defined on the span $P$, and G4--G5 bound the finite
++tests needed.
++
++\paragraph{H2d. Seed families.}
++Use the geometric conclusions in
++\sourceZ{L4447-L4784}{Z, lines 4447--4784} for the systems of
++G3. Include the incidence, marked cycle, polarization and
++line monodromy statements, the proper specialization and
++difference surjection compatible with local systems, Hodge
++filtrations and dyadic realizations, and the torus dual.
++Use the tangential realization with quasi-unipotence and
++the rules for combining presentations. The precise linear
++systems and multiplicities are addressed in G3.
++
++\paragraph{H2e. Norms and degenerations.}
++Use the metric connection decomposition, the real splitting
++with its negative bidegrees, subharmonicity for flat log norms
++on curves, the several-variable orbit after imaginary
++translation, the first-rate assertion at lines 5537--5544,
++holomorphic extension of the untwisted flag and the real
++one-variable limit theorem with primitive polarizations,
++as in \sourceZ{L5450-L5871}{Z, lines 5450--5871}. The
++estimates needed on changing data are given in G6--G8.
++
++\subsection*{H3. Tensor geometry and analytic estimates}
++
++For H3--H5, use the indicated assertions at \emph{fixed
++input}, including inequalities with their stated constants,
++in the normalizations given at the applications below.
++Existence of arbitrarily accurate approximation by auxiliary
++finite constructions at fixed input is included. All uses
++of such a limit precede the outer limit that varies the
++arithmetic data. A letter followed directly by a number,
++such as A1, denotes a section of this paper. A reference
++such as A \S{}D7 denotes a section of the source.
++
++\paragraph{H3a. Clouds and interpolation.}
++Use the tensor spaces, gates, stabilizations, relative laws and
++template theorem of A \S\S{}B2--B10, especially
++\sourceA{L2369-L2425}{lines 2369--2425}, 3080--3110 and
++3972--4012. Include the singular-value, tail, mixture and
++cancellation inequalities, the nonpositive curvature properties,
++controlled permutations, the Gaussian wire law and the top
++and bottom motions. Use the $W$ interpolation, energy, heat,
++contraction, gluing, gauge and leakage estimates of
++A \S\S{}C4--C12, including the disk survival and
++principal-part estimates at lines 7022--7052 and 7229--7260.
++
++\paragraph{H3b. Finite registers.}
++Use A \S\S{}D1--D9, lines 7500--8701, on the finite groups
++and caps, controls, shear and grading operations, lengths
++and entropy, and the fixed pad and exhaustion calculations
++of \S\S{}E1--E9, lines 8730--10127. These include Maxwell
++states and anchors, the permutation and scalar extension
++rules, slicing and clamping and the scalar and determinant
++identities. The two-real-copy normalization is that of
++Z, lines 6103--6295 and 6690--6830.
++
++\paragraph{H3c. Two-node calculation.}
++Use the form, first variation, diagonal and triangular
++comparison, profile minimization and shift calculation of
++A \S\S{}G2--G4, lines 12266--12425 and 12552--12777.
++Use the heat and clamp inequalities of \S{}G5, lines
++12779--12921, the shear orientation and disk exit law at
++13080--13095 and 13120--13143 and the finite comparator
++and interval calculations through line 13391. The long
++iteration will be treated separately in A1 and A4--A5.
++
++\paragraph{H3d. Elliptic input.}
++Use the phase, bit, drift, crossed Fourier and flow tests,
++disk and frame calculations of A \S\S{}F1--F8, lines
++10185--11216. Include the theta matrix and its divisor,
++determinant, monodromy and cusp calculations of
++\S\S{}F9--F10, lines 11297--11713. Use the modifications,
++interpolation and heat comparisons of \S\S{}F11--F14,
++lines 11715--12184, including the scalar Poincar\'e input,
++and the dual Cayley convention at lines 12878--12907.
++
++\paragraph{H3e. Transport.}
++Use the recentering, tangent entropy, robustness and
++distance-difference inequalities, realization of finite
++diagrams and Cauchy operators of A \S\S{}H2--H4, lines
++14011--15048. These include the two-sector, frame,
++short-step, hole and determinant estimates, and we use
++the fixed modular curve and loop at lines 15060--15121.
++Use distances divided by the square root of the common
++level and energies divided by that level as specified in E4.
++
++\subsection*{H4. Flags, covers and radii}
++
++\paragraph{H4a. Linear actions.}
++Use the linear, restriction and grading calculations of
++A \S\S{}E3--E9, particularly lines 9226--9349 and
++9840--10127. Apply the phase and holomorphic action
++identities in the fixed-alphabet setting of Z, lines
++6752--6787 and 7353--7561, including the conditional
++translations and new alphabets of 7464--7509.
++
++\paragraph{H4b. Checkpoints.}
++Use the connection and energy identity of A \S{}G9,
++lines 13400--13555, the carry estimate at 14199--14220,
++and the two-hole comparison in the form at Z, lines
++8085--8203. Use scalar Dirichlet comparison against a
++parallel anchor, the fixed-disk Poincar\'e inequality and
++the cap, submean and conjugation rules on $W$ maps in A.
++Use the flag disk inequality at Z, lines 8358--8369.
++
++\paragraph{H4c. Covers.}
++For R1--R2 and T3 include the ordinary theory of finite maps
++of curves in characteristic zero, normalization in separable
++algebras, smoothness of normal curves over algebraically
++closed fields, analytic continuation off ramification and
++local root coordinates over $\C$. Use the tame root and
++purity input on a regular surface with a smooth divisor at
++\sourceZ{L9214-L9240}{Z, lines 9214--9240}, the ordinary
++nonarchimedean analytic theory of disks with the Gauss norm,
++and the marked-torsor radius assertion of
++\sourceA{L15517-L15585}{A, Lemma~H.13}. The arithmetic
++dependence of the radius needed here is treated in R1--R2.
++
++\subsection*{H5. Presentations and arithmetic comparison}
++
++\paragraph{H5a. Presentations.}
++Use the presentation, completion, common factor and affine
++center rules in A \S\S{}B1--B6 and B10, and H3 above for
++the Busemann calculations of Z, lines 8680--8908. Use
++the recentering and geodesic removal constructions of
++Z, lines 8919--9043 and M, lines 6528--6623, 6838--7011.
++
++\paragraph{H5b. Equivariant frames.}
++Use the fixed equivariant group algebra frame assertion of
++\sourceZ{L9077-L9112}{Z, lines 9077--9112}, including
++extension by double dual on a regular affine surface, the
++semisimple decomposition and the vector bundle extension
++from the smooth curve. Use the ordinary meromorphic and
++Cauchy calculations with H4c in T3.
++
++\paragraph{H5c. Finite diagrams.}
++Use the realization and recentering rules of M, lines
++7700--7905, with H3--H4 for the fixed meromorphic
++transport inequality of A, lines 14923--15003 and the
++finite-cover, product and interpolation operations.
++
++\paragraph{H5d. Arrays.}
++Use the polynomial array and conditioning rules in
++\sourceM{L8427-L8626}{M, lines 8427--8626}, holomorphic
++presentation approximation at 8661--8704, and the maximum
++principle, determinant, apartment and array operations at
++8705--8914, 8978--9066 and 9230--9277. The window counts
++and rank losses are estimated in T5a--T5b.
++
++\paragraph{H5e. Arithmetic tensors.}
++Use \sourceA{L326-L414}{A, Theorem~A.1 and its place,
++width and grouping conventions}, the sum estimate at lines
++1858--1873, \sourceA{L1920-L1941}{Proposition~A.12},
++the normalization at 2048--2073 and the simultaneous
++admissibility tests at 3962--4012. Include the fixed
++placement calculations at M, lines 9532--9655 and Z,
++lines 10337--10588. T5c--T6 give the estimates for
++simultaneous selection and the order of the choices.
+ 
+ The conditional inputs and their application locations are recorded
+@@ -581,5 +843,8 @@ The two copies are used for complex measurements. Endpoints are
+ $I$-bounded. A cut puts the lower digits on the subgroup and the
+ upper on the quotient. Integral and dyadic-integral maps act in
+-parallel on both copies.
++parallel on both copies. A dyadic-integral map here has entries
++in $\Z_2$. In particular we use the action on each digit band modulo
++the power of two given by its width. The norm condition for the
++flag-preserving map rule below concerns ordinary integral maps.
+ 
+ The lattice has a Euclidean norm, the gauge, within $k^{O_I(1)}$
+@@ -607,5 +872,5 @@ in the active flag of distance less than $e^{-Ck}$ for every
+ $C\in I$ leaves the measurement unchanged. Distance is the maximum
+ operator distance between orthogonal projections in lattice
+-coordinates. A map of lattices respecting both flags with norm
++coordinates. An integral map of lattices respecting both flags with norm
+ at most $k^{o_I(1)}$ in the gauges gives an arrow. In particular
+ the size of the image of the source is at most the target size.
+@@ -632,5 +897,5 @@ $\Gr_j f$ for the map on the graded groups. We use
+ All lists of maps and cuts here have length in $I$.
+ \end{enumerate}
+-More generally the finite groups used have generator rank $O_I(N)$
++More generally the finite abelian $2$-groups used have generator rank $O_I(N)$
+ and log order $O_I(N\log k)$. Products, transport by isomorphisms,
+ grading along subgroups and the empty and full observations
+@@ -1439,5 +1704,5 @@ to a rational symmetric splitting uses at worst the factorial
+ and dimension factors in $I$. In particular the path norm
+ comparison costs at most $k^2$ in each direction, after which
+-these factors can be absorbed in $k^{C_0d}$.
++the remaining factors can be absorbed in $k^{C_0d}$.
+ These observations give the asserted estimates after enlarging $C_0$.
+ 
+@@ -1838,4 +2103,78 @@ of the sequence of counterexamples and proves Proposition~\ref{step}.
+ Thus Theorems~\ref{correction} and~\ref{germ} follow subject to U.
+ 
++
++\subsection{The distinction at fixed dimension}\label{fixedalt}
++
++There is a shorter conditional route to the estimates with the
++dimension fixed. We include it to separate the issue of uniformity
++in the arithmetic argument. For this subsection only, take as
++an alternative hypothesis the
++\sourceZ{L6531-L6570}{fixed-template availability theorem of Z,
++Theorem~11.4}, with its rules in
++\sourceZ{L6103-L6429}{Z, lines 6103--6429}, in the ordinary
++ultrapower setting of \sourceZ{L2241-L2264}{Z, lines 2241--2264}.
++Use also the concentration hypothesis and the fixed Kummer
++presentations, comparisons and tensor operations of
++Section~\ref{inputs}. These include the suspension and
++shared-loop systems in \sourceZ{L3970-L4028}{Z, lines 3970--4028}
++and the presentation and marking conventions of
++\sourceZ{L1731-L1778}{Z, lines 1731--1778}.
++
++\begin{proposition}\label{fixed}
++Under these alternative hypotheses, for each fixed $D$ the
++conclusions of Theorems~\ref{correction} and~\ref{germ} hold
++with some integer $c(D)$ independent of $H$. This assertion
++makes no estimate on $c(D)$ as a function of $D$.
++\end{proposition}
++\begin{proof}
++Induct at the fixed $D$ on $r$ in Section~\ref{descent}.
++Given a standard exponent $c$ for $r-1$, if no standard exponent
++works at $r$, take an unbounded sequence of failed exponents
++and use its class as $C$. Use the ordinary finite integers for
++the cut in Sections~\ref{descent}--\ref{lift}. Still
++$\log k$ exceeds this cut and the inequalities involving $H_1$
++are unchanged. All the estimates in those sections now have
++their ordinary subpower or constant interpretations. In particular
++$\xi,\lambda$ are positive standard numbers, and the choices
++of $A,d,m$ in Section~\ref{jet} can be made standard.
++
++Only the application of U needs checking. The lattice of
++symmetric powers is stable on dyadic fibers by functoriality
++of the quotient from tensor powers. The two types of templates
++are fixed after choosing the shifted coordinates and jet orders,
++with the algebraic transverse filtrations proved there. The
++suspension supplies the path-geometric presentation on a dense
++open, with the indicated extension at coincident endpoints.
++The finite choices of shifts and indices can all be included.
++The fourth roots give level and on torus sectors all powers
++called on the retained embeddings have logarithmic depths of
++subpower size by the bounds on the monomials. Heights in any of
++these fixed torus embeddings, including inverses, have the same
++cost bound with a constant factor, absorbed by the spare power
++in \eqref{costret}.
++
++Use $\alpha=1-8\lambda$ and an open interval with closure inside
++$(1-7\lambda/4,1-5\lambda/4)$ in Z. Its lower endpoint exceeds
++both $7/10$ and $(1+\alpha)/2$. The active length is at least
++$1-\operatorname{st}\beta>\lambda$. The rules for products,
++small perturbations, residues and graded images have exactly
++the bounds needed in the jet proof, with $t^{-1}=\exp(k^\beta)$
++in the active frame rule. In particular the normalization uses
++$N\log k$ with no bound on $N$. The distinct-call sum has
++already been estimated, and the packet count, flag range,
++number of subbands and instructions per test are standard
++bounded. Thus the same contradiction and correction prove the
++step with some standard exponent at $r$.
++\end{proof}
++
++Consequently the fixed-dimension polynomial estimates below
++also have a version under these alternative arithmetic hypotheses,
++with exponents depending on the dimension and no PR assertion
++about that dependence. Indeed their uses of correction are
++in dimensions bounded in terms of the initial dimension alone.
++This shorter route would not supply the time majorant for
++words of unbounded length. For all the uniform claims we use
++the proof of U in the later parts of the paper.
++
+ \section{Isolated exponential values and towers of powers}\label{tower}
+ 
+@@ -3818,4 +4157,1750 @@ The number of tests and their input lengths are PR bounded.
+ \end{proof}
+ 
++\Part{Polynomial dependence at fixed dimension}
++\section{Height bounds for regular samples}\label{poly}
++
++We now sharpen the dependence on degree, height and the size of
++a box. This gives a different algorithm for bounded systems and
++will also allow us to estimate the coefficients of exact relations
++on positive-dimensional sets. The only function symbols here are
++the exponential and arctangent. We keep separate the number of
++coordinates, which can enter an exponent, and the size of the
++polynomial data, which must stay in its base.
++
++For a positive integer $N$ write \emph{polynomial for $N$} for
++an upper bound
++\begin{equation}\label{polyN}
++                      H^{e(N)},\qquad H\ge2 ,
++\end{equation}
++where $e$ is a PR function independent of $H$, allowed to change
++between bounds. Here $N$ controls the number of variables,
++including any formal parameters counted as indeterminates.
++It is harmless to change this number to a PR function of $N$.
++We may compose bounds of this kind a PR number of times in $N$
++when a single PR rule for the changes in the dimension and exponent
++is given. Indeed the successive exponents multiply. The number
++of such compositions cannot be allowed to grow with $H$ by
++this rule alone. Enumerating a polynomial number of alternatives
++at a given size uses the sum of the costs of processing them.
++
++Take the sign problems of Section~\ref{realtools} in at most $N$
++variables. Unless qualified otherwise, size $H$ means at most $H$
++signs and Boolean operations, degrees at most $H$, and coefficients
++in a common field of real algebraic numbers of degree at most $H$,
++each of absolute logarithmic height at most $H$. Boxes will have
++\begin{equation}\label{polybox}
++            |z_i|\le H,\qquad |y_j|\le e^H
++                       \quad\text{for all coordinates $y_j$}.
++\end{equation}
++Only the arguments $z_i$ of exponentials have the smaller bound.
++These conventions also apply to tests used at a root. In bit
++algorithms here use rational coefficients with numerator and
++denominator bit lengths at most $H$, and dense representation
++or explicit monomials. Replacing $H$ by a polynomial for $N$
++in any of these conventions causes no difficulty.
++
++\subsection{Polynomial signs in fixed dimension}
++
++\begin{lemma}\label{cad}
++For polynomial signs in at most $N$ real variables, free and
++quantified together, polynomial elimination, the number of
++realizable sign patterns, and cylindrical decomposition all have
++bounds polynomial for $N$. These include the degrees, numbers and
++coefficient heights of the resulting tests. They include bit time
++for rational data, with samples approximable to $p$ bits of
++absolute precision in time polynomial for $N$ in $H+p$. The
++decomposition can have cells described by conjunctions of signs.
++\end{lemma}
++
++\begin{proof}
++We supply details of this algebraic calculation because the
++elimination by all products in Section~\ref{realeq} would be
++too expensive here.
++
++\paragraph{Projection.}
++Along with each polynomial take all its derivatives in the last
++variable, through its degree. Project all their coefficients.
++For each pair of members of this enlarged list, and each choice
++of their positive specialized degrees, use the Sylvester matrix
++for the corresponding truncations. Project the coefficients of
++the characteristic polynomial of its real Gram matrix. These
++give the rank by the multiplicity of zero, hence the degree of
++the gcd. Indeed the polynomial syzygies in the Sylvester kernel
++are multiples of the relatively prime pair after removing the
++gcd, with the multiplier of degree less than the gcd degree.
++The derivative of every nonconstant member occurs too, with
++constant derivatives needing no gcd test.
++
++Over a connected base cell with these signs fixed, degrees and
++numbers of distinct complex roots of the nonzero polynomials
++are constant. Locally take disjoint disks around the union of the
++roots in a fiber. Root counts with multiplicity are locally
++constant in each disk by continuity on the circles. No root of
++one polynomial can split since its distinct-root count is
++constant. Nor can two coincident roots separate, by the constant
++gcd degree for the pair. Conjugation now gives a constant number
++of distinct real roots. In increasing order these define continuous
++functions on the cell, with fixed coincidences and multiplicities.
++Their graphs and the intervening open regions, including the outer
++ones, are connected and have constant signs. They are distinguished
++by the enlarged signs. For a single real univariate polynomial
++each sign vector of it and its successive derivatives is realized
++on an interval or point if nonempty, by induction using monotonicity
++on an interval for the derivative signs. Intersect these intervals
++for the list. No graph of a root of a nonzero polynomial can
++then have the same vector as a neighboring interval. Thus a
++conjunction, including the base signs, describes each cell.
++
++Induct from dimension zero and read truth on this decomposition,
++taking unions or intersections of truth values on the lists above
++a base cell for the quantifier steps. Put formulas in prenex form
++with distinct bound variables, counting each of these variables
++in $N$. All extended signs are available on the base for the
++output. The one-step counts, degrees and heights are polynomial
++for $N$. For instance a determinant of side $b$ has degree at
++most $b$ times the entry degree. Each archimedean coefficient
++bound costs at most $b$ times the entry log bound, plus $\log b!$
++and $b$ times the log monomial count. At finite places use the
++maximum norm. The joint height of all input coefficients is
++at most the sum of their affine heights. There are polynomially
++many monomials for $N$. These operations preserve the coefficient
++field, and at most $N$ projections are used. At a lift there are
++at most twice the sum of degrees plus one cells per base cell,
++omitting identically zero polynomials. This proves the indicated
++bounds on the formulas and patterns.
++
++\paragraph{Bit calculations.}
++With rational input clear denominators. Polynomial determinants
++can for example be computed by evaluation and interpolation on
++integer grids through their degree bounds, including the variable
++of the characteristic polynomial. The grids have polynomial size
++for $N$. Ordinary rational linear algebra takes polynomial bit
++time here, since after pivoting, entries in elimination are ratios
++of minors and those have the determinant bounds just given.
++
++For clarity we detail the samples in lifting. At a base sample
++hold an ordered list of algebraic coordinates. Each next sample
++is a real root, a midpoint of neighboring roots, a unit beyond
++an outer root or zero. By the root bound of Section~\ref{sizes}
++the field degree and the heights of this tuple are polynomial
++for $N$. At each step adjoining two roots costs at most the
++product of their individual degree bounds over the old field.
++In evaluating a polynomial use the joint coefficient height,
++the degree times the sum of the argument heights and the
++log monomial count, by the local triangle inequalities. The same
++estimates apply to any two roots of polynomials of the lifting
++list, including its derivatives, and to values of the list at
++one such root. Absolute values are bounded above by the exponential
++of degree times height, and below by its reciprocal for nonzero
++values, by the product formula. These estimates give explicit
++polynomial bit budgets for distinguishing roots, zero values and
++strict signs. For instance one can bound the absolute values of
++an expression and of its inverse when nonzero by $2^{2dh+2}$
++given integer upper bounds $d,h$ on field degree and height.
++For approximating a polynomial value in these tests, increase the
++working precision by the log of a derivative bound on a unit
++enlargement, obtainable by summing absolute monomial bounds.
++
++Isolate real roots by ascending from the highest derivatives.
++Between consecutive real roots of a derivative the polynomial
++is strictly monotone. Test its signs at those roots and at
++outer rational endpoints beyond the root bounds. A zero at a
++critical point is retained directly. For each strict crossing
++use bisection, with disjoint isolating intervals at the critical
++points already shorter than a quarter of the common separation
++bound. At a nonzero critical value one can start with the
++appropriate rational ends of these intervals, since no root
++of the polynomial lies in them. A critical zero already excludes
++an interior crossing in either adjacent monotone interval.
++Use the same target interval length for all derivatives, also
++small enough for the sign tests at their roots. At dyadic
++bisection points the further sign precision follows from their
++bit lengths and the same algebraic estimates, requiring only
++finer precision in the \emph{base} coordinates. Thus no repeated
++loss of precision through the degree-many derivatives is needed.
++For multiple polynomials use the common separation bound to
++identify equal roots. Signs at samples between them follow by
++testing there or by the ordered roots and multiplicities.
++Recomputing base coordinates as needed takes at most $N$ levels
++of this recursion. At each level the number of calls, arithmetic
++cost and requested bit lengths are polynomial for $N$ in the
++incoming sizes and precision, by the preceding estimates. This
++proves the bit assertion and also permits using symbolic cells
++over a tuple of parameters with unknown values.
++\end{proof}
++
++\subsection{Charts and closure}
++
++\begin{lemma}\label{polygeo}
++For the sign problems of size $H$ in at most $N$ variables
++the constructions of Lemmas~\ref{pieces}, \ref{sampling}
++and~\ref{closure}, including the rank partitions used there,
++have bounds polynomial for $N$. Here any prescribed map
++also has size $H$ and at most $N$ components. A component given by
++a quotient is used on a chart where its denominator is nonzero.
++The bounds hold for bit time with rational input and for formulas
++with formal parameters counted among the variables. This assertion
++does not require the arithmetic hypotheses.
++\end{lemma}
++\begin{proof}
++In splitting into basic signs, keep only sign patterns realized
++when all coordinates and function values are treated as independent
++real variables. There are at most $2N$ of them as variables.
++Use Lemma~\ref{cad}. This gives enough patterns, whether or not
++they are realized on the function graphs.
++
++At one stage of Lemma~\ref{pieces} the multiplicity bound
++\eqref{mult} is polynomial for $N$ in the current degrees.
++We detail the cost of derivatives to that order. Adjoin the
++function values as slots. In the chart a differentiation has
++the form $V/\Delta$, where $V$ is a polynomial vector field
++on these slots and the coordinates. Take a common $\Delta$ for
++the coordinate differentiations by clearing the chart minor and
++the arctangent denominators. For a polynomial $P$ we have
++\begin{equation}\label{chartder}
++      (V/\Delta)(P/\Delta^j)
++             =\big(\Delta VP-j P V\Delta\big)/\Delta^{j+2}.
++\end{equation}
++Thus numerator degrees increase additively at each step by
++at most the sum of the fixed vector field and denominator
++degrees. At every place the new maximum coefficient norm
++is bounded by the preceding one times the fixed field and
++denominator norms (enlarged to at least one), with an extra
++factor at infinity bounded by the product of dimension, term
++counts, degrees and $2+j$, up to absolute powers. This follows
++by expanding the two terms. Consequently heights grow by at most
++an additive polynomial for $N$ per step. Use a fixed order of
++differentiation per multi-index. There are at most $(m+1)^N$
++multi-indices through order $m$. This calculation also applies
++to Taylor coefficients by dividing by factorials and works
++over the complex numbers for polynomial charts.
++With rational input use dense arithmetic and reduce coefficients
++after each operation, or use a common denominator raised by a
++bounded extra power at each step of \eqref{chartder}.
++
++For a fixed basic set one branch of a rank increase specifies
++a pivot minor and the first nonvanishing derivative with its
++sign. Earlier tests for this choice are equations, and the
++open case uses zero tests on the whole derivative list.
++The number of children and sizes of their descriptions are
++polynomial for $N$. There are at most $N$ increases. Taking ranks
++of maps uses minors of bounded side. Iterating in decreasing
++dimension and then using the products and critical loci of
++Lemma~\ref{sampling} involves only a bounded number of nested
++dimension descents, each with at most $N+1$ steps. Products
++there have polynomially many factors for $N$ and are estimated
++by adding degrees and heights with the log term counts.
++This proves the estimates up through sampling.
++
++For closure the two extremal tests in Lemma~\ref{closure}
++use these constructions and the order bounds twice in succession.
++Thus $l,L$ there are polynomial for $N$. Compute the Taylor
++polynomials by \eqref{chartder} on the ambient space and clear
++denominators. In the elimination for accumulation the proposed
++center, function values there, original parameters, test point
++and radius are only a bounded number of tuples of length at
++most $N+1$. One substitutes the Taylor coefficient expressions
++\emph{before} using Lemma~\ref{cad}. This proves the assertion.
++\end{proof}
++
++\subsection{The gap at regular roots}
++
++\begin{proposition}\label{polygap}
++Assume Theorems~\ref{correction} and~\ref{germ}. At a regular root
++of a system of size $H$ in at most $N$ variables subject to
++\eqref{polybox}, every nonzero polynomial test of that size in
++the coordinates and function values has modulus at least
++\[
++                         \exp(-H^{e(N)})
++\]
++for a PR function $e$. In a nonempty bounded sign problem with
++the same data there are samples with this separation for all
++strict signs in every connected component. Their regular systems
++can be taken from the lists in Lemma~\ref{polygeo}.
++\end{proposition}
++
++\begin{proof}
++We check the induction of Proposition~\ref{boundedgap} with the
++new sizes. For no functions use Lemma~\ref{cad} over the given
++real number field for the projection. The nonzero polynomials
++giving the finite set of test values have coefficient heights
++and degrees polynomial for $N$. The field degree, root bound
++and product formula give the conclusion.
++
++For the inductive step take rational open boxes of radius $H+1$
++in the exponential arguments and $2^{2H+2}$ in all other
++coordinates. For a released exponential use the same interval
++$(2^{-2H-4},2^{2H+4})$ for $w$ as in
++Proposition~\ref{boundedgap} with $M=H$. This contains all
++the required values and has positive left endpoint. The
++released argument still has bound $H+1$. A released arctangent
++uses $(-2,2)$. The logarithms of all coordinate bounds, of the
++inverse positive $w$ bound in the exponential case and of the
++Lipschitz and derivative bounds in that proof are polynomial
++for $N$. For derivatives use the coefficient and monomial
++bounds on a complex neighborhood of radius $1/8$ about the
++real box. The exponential arguments there have real parts
++of modulus at most $H+2$. The arctangent values and reciprocals
++are bounded on this neighborhood by the argument following
++\eqref{atanenc}.
++
++The endpoint systems and their determinant tests have polynomial
++sizes for $N$ by Lemma~\ref{polygeo}, in one more coordinate and
++with one fewer function. Cleared powers of $1+h^2$ cost only
++a polynomial for $N$ in log modulus. Induction gives the
++required determinant bounds. The isolation argument of
++Section~\ref{ground} uses only cofactor and derivative bounds
++and the inverse determinant. Thus the height argument needed
++in \eqref{isolated} is polynomial for $N$. The original algebraic
++coefficients may be used directly, adjoining $i$ and taking
++joint height at most the sum of the individual heights.
++The dimension of the encoding, including one additional evaluation,
++is bounded in terms of $N$ alone, for example by $10(N+2)$.
++The power $c$ applied here is therefore bounded by a PR function
++of $N$. This gives the endpoint gaps with negative logs polynomial
++for $N$. The dyadic slices can consequently be chosen with
++polynomial bit lengths for $N$, even when some free coordinates
++are as large as $2^{2H+2}$. The slice and critical systems still
++have lower function count and polynomial sizes for $N$.
++The minimum argument now gives the assertion at the original root.
++
++In this recursion the total number of variables along any path
++is at most $2N$ before the graph encoding, and there are at most
++$2^{N+1}$ nodes in the two-stage bound recurrence, counting both
++kinds of lower-function requests. The geometric and numerical
++one-step changes in the exponent use only the preceding arithmetic
++of sizes and the PR estimate on $c$. This proves the uniformity
++in \eqref{polyN}. Apply the result to Lemma~\ref{sampling} with
++the bounds of Lemma~\ref{polygeo} for the last assertion.
++\end{proof}
++
++\section{Bit algorithms on bounded boxes}\label{polycount}
++
++A lower bound with an unspecified constant does not by itself
++tell an algorithm when a tested equality is exact. We give a
++uniform procedure that exploits the small support relations
++of Theorem~\ref{germ}. It uses \emph{polynomially many} choices
++of relations at fixed dimension. We will also replace the
++many-copy incidence test \eqref{diag} in root counting. That
++test had a number of variables growing with the degree.
++
++\begin{theorem}\label{fixedexist}
++Under the arithmetic hypotheses of Section~\ref{inputs},
++there is an algorithm for sign problems of size $H$ with rational
++data in $N$ real variables on rational boxes as in
++\eqref{polybox}, with any choice of open and closed ends. It
++decides nonemptiness and gives a finite list of points in the
++set meeting every connected component. It can also list all
++regular roots of a specified square system in such a box.
++The bit time and output length are polynomial for $N$.
++The procedure needs no value of $c_*$.
++\end{theorem}
++
++The endpoints have bit lengths at most $H$. One can always
++increase $H$ first to cover them. A point is represented by
++specified coordinates of a regular root given by rational data
++and an open rational box isolating the regular root. More
++precisely the box has exactly one regular root of that system.
++It suffices that other, singular solutions are excluded from
++consideration by the rank condition. We call such data a
++record. The coordinates of the root and their function values
++can be used as parameters. Blocks of records can be combined,
++including a second system regular in its own unknowns after
++fixing the preceding blocks. The combined Jacobian is block
++triangular, and the combined box still selects a single regular
++root. In counting variables we include all coordinates of the
++records used in a call. An extra function evaluation can use a
++coordinate copy tied by a linear equation, giving it an open
++interval with room to spare. For an exponential its argument
++must satisfy the smaller bound in \eqref{polybox}, allowing an
++increase in $H$.
++
++\subsection{Locating regular roots when their count is known}
++
++\begin{lemma}\label{locate}
++Assume the arithmetic hypotheses. Given the total number $b$
++of regular roots of a square system as above in an open box,
++one can produce disjoint records for all of them and approximate
++them within $2^{-p}$ in bit time polynomial for $N$ in $H+b+p$.
++This includes specialization at previously given records.
++\end{lemma}
++\begin{proof}
++First work without parameters. With a record we are given the
++count one, so this case will also supply approximations to any
++given parameter records. With parameters we use those approximations
++in the active system, whose regular roots are to be found in its
++own open box.
++
++Write $F$ for the active system, $J$ for its Jacobian. The empty
++system in zero variables is immediate. Choose a rational $M\ge2$
++bounding the following norms on the box, also with a unit
++enlargement for estimates of derivatives. Include the first and
++second derivative norms of $F$, the cofactor matrix norm for $J$
++with perturbations of induced norm at most one, and a Lipschitz
++bound for the determinant on those perturbations. Such an $M$
++of bit length polynomial for $N$ is obtained by monomial and
++factorial bounds as above. Use the induced maximum norm and include
++the dimension factors. These estimates can use the entire boxes
++of the parameters.
++
++For an integer $q\ge p+2$ set
++$\epsilon=2^{-q}$, $r=\epsilon^4$. Require $100 M\epsilon<1$.
++Make continuous semialgebraic approximants $\widehat F,\widehat J$
++of uniform error at most $\epsilon^{10}$ in the given norms.
++Piecewise formulas agreeing only to this accuracy are equally
++sufficient. Here and below we use explicit rational error bounds.
++For the exponential use the Taylor estimate of
++Section~\ref{cert}. For the arctangent reduce to $|u|\le1$
++by reciprocation, then use
++\[
++       \atan u=2\atan\big(u/(1+\sqrt{1+u^2})\big).
++\]
++The modulus of the new argument is less than $1/2$, so the
++alternating series gives the precision in a linear number of
++terms in the bit budget. Use the same rule at one for $\pi$.
++A square root in these formulas takes just a nonnegative variable
++with its square prescribed, one per argument. Reciprocals use
++nonvanishing denominators on the respective branches. It suffices
++to approximate all scalar function and parameter inputs with
++$10q$ bits plus the base-two log of a Lipschitz and dimension
++bound for the polynomial evaluations and their cleared derivatives,
++rounded up with two spare bits. This bound is obtained by summing
++absolute monomial derivative bounds on unit enlargements and
++using $1+h^2\ge1$ for the real arctangent derivative. Values
++and derivatives can also use extra slots imposed by equations.
++There are only a bounded number in terms of $N$, since there
++is one slot per function occurrence on a coordinate and per
++entry of the two arrays. All this costs polynomial time for
++$N$ in $H+q$, including dense expansion in a bounded number
++of variables. In the parameter case first approximate the
++combined parameter record by the parameter-free case.
++
++Use Lemma~\ref{cad} to find a center $b_0$ at maximum-norm
++distance greater than $2r$ from the complement of the open box
++satisfying
++\[
++            \supnorm{\widehat F(b_0)}<\epsilon^8,\qquad
++                  |\det\widehat J(b_0)|>2\epsilon .
++\]
++Round to a dyadic center $b_1$ with error less than $r/10$.
++On the closed $r$-box about $b_1$ the Newton map with frozen
++inverse $J(b_0)^{-1}$ contracts strictly into that box. Indeed
++the inverse norm is at most $M/\epsilon$ and the derivative
++of the map has norm at most $2M^2 r/\epsilon$. The displacement
++at $b_0$ is at most $2M\epsilon^7$. These bounds and the
++rounding error suffice. Its root is regular by the derivative
++bound and lies in the open $r$-box.
++
++At the current $q$ repeat with the condition that each new
++$b_0$ have distance greater than $4r$ from every previous
++rounded center. Stop upon finding $b$ boxes, including the
++immediate case $b=0$. If no eligible center exists before this,
++restart with $q$ increased by one. The boxes on a given pass
++are disjoint. When successful they exhaust the regular roots.
++The rounded centers give the required approximations.
++
++To bound the passes, use Proposition~\ref{polygap} on the
++regular roots, including the combined systems in the parameter
++case. The active determinant and the distances to every box
++face have lower bounds with negative logs polynomial for $N$.
++The determinant test clears the arctangent denominators whose
++logs have the same bounds. Distinct regular roots have a common
++separation of this form too. The frozen-inverse estimate on
++a ball about any such root excludes a second root in it.
++Thus for $q$ polynomial for $N$ in $H+p$ all the actual roots
++satisfy the center tests and their mutual distances exceed
++$10r$. Every root not yet found is then eligible. This proves
++the assertion, including the bit costs of the rational boxes
++with an absolute precision applied also at large coordinates.
++\end{proof}
++
++\subsection{An exact sign at a recorded point}
++
++\begin{lemma}\label{polysign}
++Under the same hypotheses, polynomial signs at a given record
++can be found in bit time polynomial for $N$.
++\end{lemma}
++\begin{proof}
++A strict sign can be verified by approximations using
++Lemma~\ref{locate}, with polynomial precision for $N$ by
++Proposition~\ref{polygap}. We give a concurrent test for zero.
++
++Encode the record by the complex graph as in
++\eqref{atanenc}, writing $p$ for the graph point and
++$\mathcal E$ for the polynomial equations. Include the record
++equations and all the identifications of arguments and extra
++variables. Write $Q$ for the tested polynomial after the
++substitutions, and $k_0=1+a$ for the number of logarithmic
++rows. The rows
++\begin{equation}\label{fullrows}
++           d\mathcal E,\ \omega_0,\ldots,\omega_a
++\end{equation}
++span the ambient cotangent space at $p$. Indeed on the graph
++the exponential arguments are fixed by the copying equations.
++At an arctangent the $Z$ identifications and one of the two
++remaining equations in \eqref{atanenc} determine the new value
++locally with nonzero derivative in it, since the exponential
++there has derivative $2iW_+$ in the plus equation and $1-ih$
++is nonzero. After these eliminations the remaining square
++system is exactly the regular system defining the record.
++Choose $D-k_0$ rows from $d\mathcal E$ completing the logarithmic
++ones, and call the corresponding list $E$.
++
++Suppose $Q(p)=0$. The isolation argument with
++Proposition~\ref{polygap} gives an input height polynomial for
++$N$ to the germ theorem at $p$, large enough for
++$\mathcal E,Q$. Here the graph dimension is bounded in terms
++of $N$. The correction must equal $p$ and the germ $V$ has
++dimension $1+|J|$, by isolation. All polynomials in
++$\mathcal E,Q$ and the following polynomials for the omitted
++indices vanish on $V$,
++\[
++     L_j=\sum n_i Z_i-v U,\qquad
++     M_j=W^{n^+}-W^{n^-}.
++\]
++In this display $(n,v)$ is the relation for $j$, with support
++and nonzero coefficient as in Theorem~\ref{germ}. Their integer
++entries have \emph{magnitudes} polynomial for $N$. At $p$,
++\[
++       dL_j-W^{-n^+}dM_j=\sum n_i\omega_i-v\omega_0 .
++\]
++Consequently the rows from $E$ and the $L_j,M_j$ together
++with $\omega_0$ and the $\omega_i$ for $i\in J$ span. We can
++extract $D-1-|J|$ polynomials $R$ from this small list completing
++these latter forms. Their zero set is smooth near $p$ and
++equals $V$ there by inclusion and equal dimension. This step
++avoids enumerating any of the general integer polynomials of
++Theorem~\ref{germ}.
++
++Here is a test that does not presume the proposed relations
++are correct. Use a complex dyadic center $b$ and a closed
++polydisk of dyadic radius $\rho\le1$ known by approximation
++to contain $p$. Check \eqref{newton} on it for \emph{both}
++systems
++\begin{align*}
++       &(E,\ U-\theta,\ (W_i-e^{Z_i})_{1\le i\le a}),\\
++       &(R,\ U-\theta,\ (W_i-e^{Z_i})_{i\in J}).
++\end{align*}
++Check nonvanishing of the $W_i$ and the omitted-index ratio
++tests of Section~\ref{cert}. Check by polynomial elimination
++that $R=0$ on the polydisk implies
++\[
++         \mathcal E=0,\quad Q=0,\quad L_j=M_j=0\quad(j\notin J).
++\]
++The second system has a zero there, satisfying the full graph
++by the root-of-unity argument of Section~\ref{cert}. It is
++therefore a zero of the first system, whose unique zero is
++$p$. This proves $Q(p)=0$.
++
++We describe the precision and search, including a quantitative
++check on the algebraic implication. For the successful rows
++above both determinants are nonzero at $p$. Their negative log
++bounds are polynomial for $N$ by Proposition~\ref{polygap}.
++In fact $W_i$ at $p$ is either a real exponential or a rational
++function as in \eqref{atanenc}, and $Z_i$ is given by coordinates
++and arctangent values. For $\theta$ append $\atan(1)$ on a
++coordinate fixed by a linear equation. Use a nonzero real or
++imaginary part after clearing denominators. The same argument
++applies to a nonzero square pivot minor of $dR$. For $R$ with
++no rows use the empty minor one. The log upper bounds on
++coefficients, first and second derivatives on a unit ball,
++inverse norms at $p$, and reciprocal endpoint moduli are
++polynomial for $N$ by the sizes and cofactor estimates. The
++$Z_i$ have real parts of modulus at most $H$ for original
++real exponentials and zero for the arctangent pairs.
++
++Using the pivot variables as the solved block, the contraction
++calculation with $M_1$ in Section~\ref{cert} gives a single
++holomorphic sheet of $R=0$ near $p$ with negative log radii
++polynomial for $N$. The calculation uses just the inverse bound
++on that block and the two derivative bounds, so also applies
++to this nondiagonal block. The polynomial implications hold
++on the sheet by the identity principle. Thus they work on any
++sufficiently small box about $p$ with these size bounds.
++
++For stages $q=2,3,\ldots$ allow all $J$, support rows with entries
++of modulus at most $q$, and all sublists of the indicated sizes.
++Take $\rho=2^{-q}$ and approximate $p$ with certified maximum
++error less than $2^{-q^2}$. Compute approximate inverse matrices
++by rounding the two Jacobians at the center to dyadic entries
++with error at most $2^{-q^2}$ and inverting by rational arithmetic.
++Skip singular matrices. Use rational enclosures as in
++Section~\ref{cert} with center evaluation errors below $2^{-q^2}$.
++For $\pi$ use the half-angle series in Lemma~\ref{locate} so the
++cost is polynomial in the requested precision. For matrix products
++one can approximate the entries first and propagate all errors by
++absolute sums. Use the same stages for the strict sign test.
++
++For the correct lists, once $q$ dominates the log bounds above
++by a sufficiently large factor, the rounded matrices are invertible
++and the inverse errors are bounded by twice the squared inverse
++norms times the Jacobian errors relative to the values at $p$.
++This follows by a geometric series when the relative errors
++are below $1/2$. The center errors multiplied by the derivative
++and inverse bounds are then less than $\rho/100$, and the
++Jacobian variations on the box times those inverse bounds are
++less than $1/10$. Increasing $q$ a further polynomial amount
++for $N$ suffices also for the coefficient-based enclosures and
++ratio tests. Thus a stage polynomial for $N$ succeeds if the
++sign is zero. Each stage has polynomial cost for $N$ in $H+q$.
++There are at most $(2q+1)^{(a+1)^2}$ relation choices for a
++given $J$, the sublists have bounded size in terms of $N$,
++and the elimination uses Lemma~\ref{cad} in real and imaginary
++coordinates. No radii or coefficients of the original defining
++polynomials of $V$ have to be found.
++\end{proof}
++
++\subsection{Counting without many copies}
++
++\begin{proof}[Proof of Theorem~\ref{fixedexist}]
++Use induction on the number $m$ of functions \emph{in the active
++variables}. We allow additional parameters from records, of
++the indicated types and sizes, with polynomial expressions in
++their entries and function values. In the geometric constructions
++use formal slots for these parameters. They contribute to the
++dimension cost, but not to $m$.
++
++At each $m$ first obtain the exact regular count for open
++boxes. This gives the list of roots by Lemma~\ref{locate}.
++To treat arbitrary sign problems at the same $m$, include
++the box restrictions among the tests and use Lemma~\ref{polygeo}
++to make lists of regular systems. Find all regular roots of
++these systems in a slightly larger open rational box and test the
++required signs by Lemma~\ref{polysign}. Keep all passing points.
++This meets each component, so it lists \emph{all} points if
++the set is finite. It also gives the result for regular roots
++in boxes with faces included, since the regularity condition is
++a sign test and the regular roots form a discrete semianalytic
++set with compact closure. Equality of recorded points is checked
++coordinate by coordinate with the same sign algorithm applied
++to the two records together. In particular repetitions can be
++removed.
++
++At $m=0$ use the cylindrical decomposition of Lemma~\ref{cad},
++with the parameter slots first. The actual parameter cell is
++identified by Lemma~\ref{polysign}. Its stack of successive
++cells counts the regular roots over the given parameter, since
++the cells meeting the regular and box conditions and the
++equations have zero-dimensional fibers. This also bounds the
++count polynomially for the dimension.
++
++For the inductive step make the curve $C$ of
++Section~\ref{bounded} with its open box, using the rational
++bounds on $w$ in the proof of Proposition~\ref{polygap}.
++All regular roots in the original open box are counted by
++\eqref{ends}. Use Lemma~\ref{polygeo} for the finite frontier,
++holding the parameters fixed. The sign algorithm at $m-1$
++just described lists all its points $y$ as records. Use
++Lemma~\ref{polysign} to test the sign of $g(y)$ by a single
++restored function evaluation, including it in the record for
++this calculation. The exponential argument when restored
++still satisfies the smaller size bound.
++
++For each such $y$ choose $\rho=2^{-j}$, $j=1,2,\ldots$, until
++the following two tests succeed.
++\begin{enumerate}
++\item No other frontier point has distance at most $2\rho$
++from $y$ in the Euclidean norm.
++\item On $C$ with $0<R_y\le4\rho^2$ the derivative of
++$R_y=\|\cdot-y\|_2^2$ in the orientation of $g$ never vanishes.
++\end{enumerate}
++The first test uses pairs of records. For the second use the
++sign algorithm at $m-1$ with $y$ an additional parameter record.
++The derivative test uses the two determinants with $dR_y$ and
++$dg$ in the last row. All their entries are expressed with the
++remaining functions and rational operations. At the chosen radius
++the number of ends of each orientation is the number of points of
++$C$ at $R_y=\rho^2$ of the corresponding derivative sign. Indeed
++the radius map over $(0,4\rho^2)$ in squared radius is proper over
++compact subintervals by the first test and regular by the second.
++Its branches continue uniquely along the interval and tend to
++$y$ at zero. Equivalently they are the incident tails of
++Section~\ref{bounded} continued without a critical point.
++Use the lower-function algorithm once more, now for the finite
++sphere intersection, to count these points.
++
++The required $j$ is polynomial for the dimension. Distinct
++frontier points are separated by Proposition~\ref{polygap}
++on pairs of records. On the critical locus for $R_y$ in $C$,
++this function is constant on each connected smooth piece,
++by its differential. For the nonzero critical values take
++samples from Lemma~\ref{polygeo} on such pieces with $R_y>0$.
++They realize all those values in regular systems with $y$
++as parameter, \emph{before} choosing a radius. Apply
++Proposition~\ref{polygap} to the resulting combined records.
++Thus no positive critical value can be smaller than a bound
++with negative log polynomial for the dimension. This proves
++the claim about $j$. Only the existence of the samples for
++these estimates is needed.
++
++For completeness, all the counts and costs in this induction
++are polynomial for $N$. A step produces polynomially many
++frontier systems for the dimension, each having one fewer
++function. The number of regular roots is bounded by the sum
++of their counts times the maximum bound for one sphere system
++at $m-1$, using $F=0,\ R_y=\rho^2$ and the regularity from the
++second test. The frontier and sphere systems use only the
++geometric data apart from the scalar parameters of the sphere.
++One can also apply the induction on bit costs directly. First
++bound all frontier lists and their records at $m-1$. Next the
++distance and critical-value bounds above give a polynomial
++for the dimension for the number of radius trials and their
++bit lengths. Then bound all test and sphere calls at $m-1$
++using these enlarged inputs. They give the count before the
++location step. No call accumulates the whole list of earlier
++roots as parameters. At most a fixed number of records are used
++together, and a point chosen by sampling can be recorded with just
++its square system, isolating box and input parameters. The
++geometric lists add no active variables except the one released
++coordinate in the count descent. Thus the numbers of variables
++including parameters are bounded by a PR function of the original
++dimension, by adding or copying a bounded number of tuples at
++each descent. For example the records of the frontier points
++themselves use only the original parameters and the coordinates
++on the released box. Along a chain of calls the count decreases
++in $m$ after at most the single passage from signs to open counts
++at the same $m$. At each count step the two successive groups
++of smaller calls have polynomial costs for the enlarged dimensions,
++with inputs to each group bounded before performing it. Multiplying
++costs by polynomial list lengths and composing the exponent bounds
++along this recursion preserves \eqref{polyN}. This proves the
++theorem.
++\end{proof}
++
++\section{Bounded quantifiers in fixed dimension}\label{polycell}
++
++We next give a direct cylindrical construction. It will keep
++the degree and coefficient bounds out of the number of variables
++in all the auxiliary sign problems. This issue arises even for
++a projection to the real line, since specifying the position of
++a point among all boundary points by an ordinary list of witnesses
++could introduce many more variables.
++
++Use the following convention for this section. Work on products
++of closed rational intervals of the sizes in \eqref{polybox}.
++Empty or singleton intervals can be treated separately or by
++using guards in larger boxes. Variables have one of three types,
++allowing an exponential, an arctangent or only the coordinate
++itself. Polynomial atoms may involve all these values.
++All additional restrictions, including open ends, can be imposed
++by signs. We allow ordinary first-order quantifiers in these boxes
++and also tests that the number of distinct values of a single
++bound variable satisfying a formula is equal to or at least
++a given nonnegative integer. The integer is given in binary.
++Infinite sets pass every finite lower bound and no equality.
++These counting tests are first-order expressible. We charge
++for them as individual quantifiers, including the bits of the
++integer.
++
++Let $N$ bound the number of free variables plus the maximum
++quantifier depth. Let $H\ge2$ bound the remaining sizes as
++in Section~\ref{poly}, including the formula length, numerical
++degrees and the absolute bounds on arguments of exponentials.
++We take a fixed order of the free variables. At any given depth
++one can use a common coordinate type and common interval in
++all branches of a formula. Indeed cycle through the three
++types with unused steps padded by ordinary existential
++quantifiers over nonempty intervals. Enlarge intervals within
++each type, inserting guards on the active variable as appropriate,
++including inside counting tests. This multiplies depth by at
++most three and causes only polynomial growth in the sizes.
++
++\begin{theorem}\label{boundedfo}
++Under the arithmetic hypotheses, decision of these bounded
++sentences over the rationals takes bit time polynomial for $N$
++in $H$. For formulas with free variables one can compute in the
++same bound a cylindrical analytic decomposition of the free
++box compatible with all the specified sets, sample points in
++the cells and a partition of the cells in each set into its
++connected components. The cells and unions can be given by
++formulas of the indicated language with counting tests. Their
++depth is bounded by a PR function of $N$ alone. The points are
++given by records and can be approximated within $2^{-p}$ in
++time polynomial for $N$ in $H+p$. No value of $c_*$ is needed.
++\end{theorem}
++
++For example, with a fixed number of scalar variables and dense
++polynomials this gives polynomial bit time for arbitrary
++quantifier alternations in the unit boxes, including
++non-strict signs. The size convention on unrestricted degrees
++or on the interval of exponentiation matters. A large degree
++given as one binary exponent need not be polynomial in its bit
++length.
++
++\subsection{Finite regular lists over a base}
++
++A \emph{projected sign set} in a box $X$ is given by a
++bounded sign set in $(x,u)$, $x\in X$, and projection to $x$.
++Auxiliary boxes have the same size conventions. In the
++constructions below allow their dimensions to be bounded by
++a PR function of $N$ and their sizes by a polynomial for $N$.
++A \emph{regular list} over $X$ consists of all regular roots
++in an open bounded box in $u$ of a square system there with
++parameters $x$. The equations use polynomial signs of our kind.
++We also allow labels given by signs on individual roots and
++on pairs of roots in any two lists, allowing both lists to be
++the same. These signs include coordinate comparisons. A label
++does not restrict which regular roots are included.
++
++\begin{lemma}\label{rootvariation}
++For any finite collection of regular lists with labels over $X$
++one can construct a family of projected sign sets in $X$ with
++the following property. On any connected subset $C$ of $X$
++on which their membership is constant, the lists have locally
++continuous enumerations with constant labels. More precisely
++each root locally continues by an analytic implicit function
++in the base, these roots exhaust the lists at all nearby points
++in $C$, and all designated signs are locally constant in those
++enumerations. The numbers, formats and construction costs are
++polynomial for $N$ if the original lists and labels have such
++bounds and their dimensions are bounded as above. This construction
++of the tests needs no arithmetic hypothesis.
++\end{lemma}
++\begin{proof}
++Start with $A=X$. More generally a stage uses a bounded
++semianalytic sign set $A$ in variables $(x,v)$ having finite
++fibers over $x$. Include its projection to $X$ as one of the
++tests. Write $\partial^* S=\overline S\setminus S$ for the
++frontier. Make the following additional sign sets, in the
++spaces with the indicated coordinates, by Lemma~\ref{polygeo}.
++\begin{enumerate}
++\item Take $\partial^* A$.
++\item For each regular list take $\partial^* S$ where $S$
++consists of a point of $A$ together with a root of that list
++over $x$.
++\item Take the analogous frontiers for a point of $A$ with
++one root or a pair as in a label, imposing in addition each
++possible sign of that label separately.
++\end{enumerate}
++Before taking frontier the dimension in all cases is at most
++$\dim A$, by the implicit functions for the regular roots.
++Every nonempty frontier has strictly smaller dimension by
++the semianalytic facts in Section~\ref{realtools}. All the
++sets are bounded, with functions defined on neighborhoods of
++their closures. On each frontier apply Lemma~\ref{sampling}
++piecewise in the fiber over $x$, with $x$ held fixed. Keep the
++point in the frontier among the conditions on a sample.
++This gives sign sets contained in the frontier with finite
++fibers over $x$ whose projections together cover its projection.
++Indeed the samples in a fiber are among regular roots in a
++bounded box, and no extra sample coordinates are needed.
++They are the children of $A$ for the next stage.
++
++Iterate through depth $\dim X$, using the number of coordinates
++of $X$ as an upper bound. Children of zero-dimensional sets
++are empty, so no test for emptiness or dimension is required.
++All operations add at most two root tuples per step to the
++previous dimension, and use the closure and sampling constructions
++on polynomially many separate sets. This proves the size and
++time statements.
++
++Now take any nonempty $C$ as in the lemma. Use a set $A$ of
++greatest depth whose projection contains $C$. One exists by
++the starting test and the constant memberships. No frontier
++on its list projects to a point of $C$, since then some child
++would meet and hence cover $C$ in projection. In particular,
++if $x_\nu\to x$ in $C$, arbitrary lifts to $A$ have a
++convergent subsequence with limit in $A$. Every root at $x$
++persists locally by regularity and the open box. Any sequence
++of extra roots above $x_\nu$ would, by boundedness and passage
++to a subsequence with the lifts, limit to a root at $x$, by
++the second frontier test. This contradicts local uniqueness
++of that branch. Any changing label likewise gives, after passage
++to a subsequence with a fixed different sign, a point of one of
++the last frontiers. This proves all assertions. The argument
++uses only sequences in $C$ and permits singular images of the
++successive projections.
++\end{proof}
++
++\subsection{One cylindrical step}
++
++\begin{lemma}\label{vertstep}
++Suppose a finite collection of projected sign sets is given
++in $X\times I$, where $I$ is a closed interval for the last
++coordinate $t$. There is a projected sign description of finitely
++many cuts in each vertical interval, including its endpoints.
++There is also a collection of projected sign tests in $X$.
++Over any connected $C$ as in Lemma~\ref{rootvariation} for
++these base tests, the ordered distinct cuts are continuous
++functions with locally analytic extensions. Each original
++membership is constant on each cut graph over $C$ and each
++open band between consecutive graphs. The constructions have
++the same bounds and hypotheses as in Lemma~\ref{rootvariation}.
++\end{lemma}
++\begin{proof}
++Represent the original memberships at $(x,t)$ by regular lists
++in $u$ over $(x,t)$ with designated signs. Indeed apply
++Lemmas~\ref{pieces} and~\ref{sampling} with $(x,t)$ fixed and
++use all the resulting square systems in slightly enlarged
++open boxes. A membership holds if some root passes the original
++sign conditions, including the box restrictions. For no hidden
++variables one uses the empty root in dimension zero.
++
++\paragraph{Cuts over a fixed $x$.}
++With $x$ fixed, form the sign sets of $(t,u)$ with $t\in I$
++and $u$ in one such regular list. Also take the subsets for
++each sign of each designated test on it. Every set in this
++collection has dimension at most one by regularity. Its
++frontier, taken with $x$ fixed, is finite. Take as cuts the
++$t$ coordinates of all these frontiers in $I$ and the two
++endpoints. On the open gaps every list varies by implicit
++continuation with its labels locally constant. This is the
++persistence and subsequence argument in
++Lemma~\ref{rootvariation} on an interval with all the projected
++frontiers removed. In particular the memberships are constant
++on each gap.
++
++These are uniform projected sign descriptions of the cuts by
++Lemma~\ref{polygeo}, since closure holds the parameter fixed.
++Moreover, over $x$ the frontier sets in $(t,u)$ are finite.
++Taking regular samples of them over $x$ therefore covers every
++point on them. Use their square systems in enlarged open boxes
++as new regular lists over $x$, now with $(t,u)$ together as
++root variables, labeling by the signs giving the frontiers
++and bounds. Include one-variable regular systems for the two
++constant endpoint graphs. The accepted $t$ coordinates are
++exactly the required cuts.
++
++\paragraph{Labels over a moving $x$.}
++Use the latter lists, with comparisons of their $t$ coordinates
++on all pairs of roots. To control the original memberships
++on the graphs and open bands, include the following additional
++regular lists over $x$. Take any two of the cut lists, with
++independent tuples of root variables and last-coordinate values
++$t_1,t_2$. Adjoin a new variable $s$ with equation
++$2s=t_1+t_2$ and a regular list from the original membership
++test at $(x,s)$, in its own variables. Use a sufficiently
++large open box for $s$ containing $I$ with room to spare,
++enlarging its bound by a constant if it is an exponential
++argument. This is a square triangular system. Its regularity
++is exactly the conjunction of regularity for the three systems
++because the extra diagonal is two. Label by the original
++membership signs at $(x,s)$ and by coordinate comparisons
++identifying the two initial roots with roots of the cut lists.
++This uses pairwise comparisons with the additional list.
++We allow the initial roots to agree, thus including evaluation
++right at a cut. Empty original root tuples are also allowed.
++
++Apply Lemma~\ref{rootvariation} once to these combined lists
++and labels. In the local enumerations, the accepted cuts,
++their coincidences and ordering, and the memberships at their
++pairwise midpoints are fixed data. In particular this holds
++for the two ends of each gap and its midpoint. The ordered
++cut values thus continue globally on $C$, since locally
++the same indices can be used, and the membership bits are
++locally constant and hence constant. Each ordered cut has
++the claimed local analytic extensions by its regular list.
++There are only polynomially many pair choices and additional
++lists for $N$, each with a bounded number of root tuples.
++This completes the step.
++\end{proof}
++
++\subsection{Eliminating the bounded quantifiers}
++
++\begin{proof}[Proof of Theorem~\ref{boundedfo}]
++Use the common order of bounded variables, first the free ones
++and then one at each quantifier depth, with padding as explained
++above. An atomic sign is already a projected sign test without
++hidden coordinates. Place it at the level of its innermost
++enclosing variable, or at the free level. Starting from the
++last level, use Lemma~\ref{vertstep} for the whole collection
++there. Add its projected base tests to the tests already at
++the preceding level. Continue to dimension zero. In particular
++the hidden variables used in a projection are retained in
++its description, without introducing quantifier alternations
++in these successive calls. The test at the next stage is
++again just a projection of a sign set.
++
++Construct the tree of cells upwards, starting at the point.
++Over each cell use the ordered cuts, including endpoints,
++and the intervening bands. They give connected analytic cells
++by induction, since the cut functions are continuous with local
++analytic extensions. The ordering is independent of the
++chosen point of the cell. At its recorded sample, find the
++actual cuts by Theorem~\ref{fixedexist} on the finite frontier
++sets, or by the regular lists and labels in the proof of
++Lemma~\ref{vertstep}. Use Lemma~\ref{polysign} to compare their
++values and remove repetitions. For a section take its cut value
++above the sample. For a band use the midpoint of consecutive
++cuts there. A sample record for the next level needs at most
++two cut records over the preceding sample and one linear
++equation for the new coordinate. The new coordinate can take
++its prescribed type, including function evaluations for use
++at later levels. Its open isolating interval can be enlarged
++beyond the closed box since the equation fixes that coordinate.
++
++Every atom has constant truth on its cells. Evaluate the
++Boolean operations and quantifiers up the tree from the
++deepest scopes. The stack of cells above a cell of one lower
++level describes the entire interval at each base point.
++An accepted band gives infinitely many values. Otherwise
++one counts the accepted sections, so also the counting
++quantifiers have constant computable truth on the base cell.
++Padded branches give their original truth because their
++extra boxes are nonempty. This gives decision and the
++compatible decomposition for free variables.
++
++Here are explicit descriptions of the cells. For the cut
++predicate $U(x,t)$ of Lemma~\ref{vertstep}, use its finite
++disjunction of projected sign descriptions. To specify a
++position in the stack use the truth of $U(x,t)$ and the
++number of $s<t$ in $I$ with $U(x,s)$, conjoined with the
++description of the parent cell. The depth of these descriptions
++is bounded by a PR function of $N$ only. In particular this
++test of an index uses just one extra counted variable.
++The number of cell levels is bounded by $3N$ after padding.
++The geometric construction at each level replaces a dimension
++bound by a PR function of it and of $N$, and the total list
++size by a polynomial for those bounds. The records in a lift
++have the same kind of estimates by the two-cut construction.
++In particular the number of cuts at a sample is bounded by
++the time to list them. Thus the total cost of the tree and
++formula calculations is polynomial for $N$, also for samples
++to $p$ bits with $H+p$ as base. The exponents are uniform
++since all the constructions are iterated a number of times
++bounded in terms of $N$, with a PR majorant for each change
++of exponent.
++
++Finally, apply the decision result just proved to the edge
++tests of Theorem~\ref{cells} for the cells of each set. For
++example, test for a point in one cell such that every
++$0<\epsilon\le1$ admits a point of the other cell within
++$\epsilon$. These are bounded formulas with the new cell
++descriptions, using only a PR function of $N$ for their
++depth. If needed we pad the types in these new formulas
++again. A polynomial number of pairs for $N$ suffices. The
++connected components are the graph components by the proof
++of Theorem~\ref{cells}. Listing their unions gives the required
++formulas and partition.
++\end{proof}
++
++The sign and cut constructions here use only real geometry
++before the numerical steps. Those steps are what turn the
++formal tests into a bit algorithm. In particular, a uniquely
++specified point in a bounded box in this language has a record
++of the indicated cost. Proposition~\ref{polygap} bounds every
++nonzero polynomial value there, including for formulas with
++quantifiers, with just a change of the PR exponent.
++
++\subsection{Unrestricted arguments in an existential problem}
++
++Write $\mathcal T_0(u)=u$ and
++$\mathcal T_{j+1}(u)=2^{\mathcal T_j(u)}$.
++
++\begin{corollary}\label{expheight}
++Under the arithmetic hypotheses, take an existential sign problem
++as in Theorem~\ref{fixedexist}, now allowing unrestricted variables.
++If there are $s$ distinct exponential arguments, one can decide
++nonemptiness in bit time at most
++\begin{equation}\label{sexp}
++                      \mathcal T_s\big(H^{e(N)}\big)
++\end{equation}
++for a PR function $e$. Here $H$ bounds the rational data, degree
++and formula size, without a box bound. The same algorithm can
++return points in the set meeting every connected component.
++\end{corollary}
++\begin{proof}
++As in Section~\ref{ground}, compactify ordinary free coordinates
++and use $[-1,1]$ for arctangent arguments, with reciprocal cases
++and the constant $\atan(1)$ if needed. All the represented sets
++map continuously back to the original space. Apply
++Lemma~\ref{polygeo} to obtain the regular systems. The smooth
++partition and sampling estimates apply before knowing bounds on
++the exponential arguments. They use local multiplicity and
++algebraic operations only. Boundary cases of the compactifications
++are tested explicitly, retaining the positive denominators.
++
++Apply Proposition~\ref{largeprop}. We detail the sharper cost of
++one step. Write $B$ for the integer coefficient bound denoted
++there by $N$. The coefficient construction of
++Theorem~\ref{trop} is polynomial for the dimension in the
++remaining format. Indeed the dimension descent uses only the
++rank and closure constructions of Lemma~\ref{polygeo}, treating
++a derivative threshold as one extra parameter. On ascent the
++bounded integral rays use determinants of side at most the
++dimension. The order test uses \eqref{mult} on equations
++whose degrees also include the powers along those rays.
++Taking common denominators of at most the dimension many
++rational entries and applying Cramer's rule again is still a
++polynomial bound for that dimension. The long monomial-ratio
++list in the final contradiction by arcs is used only for
++existence of a finite error. No order estimate with its length
++as a new dimension is required. These bounds can be formed
++by the displayed degree and size estimates without constructing
++any real sheets or chambers.
++
++Thus the possible row coefficients through all $s$ steps, the
++row list lengths and the formats in \eqref{partrel} are
++polynomial for $N$ in $H$. The current bound $K$ occurs only
++as a scalar there. The graph of $r_B$ from \eqref{ratiot}
++needs just one further coordinate. Specify its value by
++comparison against all the displayed ratios and equality for
++one choice, clearing positive denominators. This uses a
++polynomial number of tests for $N$ and keeps the dimension
++bounded in terms of $N$.
++
++For each step take the first power of two $T\ge2$ with
++$r_B\ge1/T$ on every relevant set. These are bounded tests
++as in Theorem~\ref{fixedexist}, with exponential arguments
++bounded by $K$. By the minimum argument of
++Corollary~\ref{numerict}, using Lemma~\ref{polygeo} and
++Proposition~\ref{polygap} on a regular minimizing sample
++of the closure graph, one has
++\[
++                    \log T\le (H+K)^{e_1(N)}
++\]
++for a PR function $e_1$. Empty sets impose no condition. Thus
++the search takes polynomial time for $N$ in $H+K$, since only
++the bits of $T$ enter these tests. Use the actual implication
++of $r_B\ge1/T$ in the proof of Proposition~\ref{largeprop}.
++It gives error $\log T$ in \eqref{strip}. The minimum $m$
++there is less than one, at most $T$, or satisfies
++$m\le\log T+B\log m$. In the last case $m\le 2T+4B^2$
++by $\log m\le\sqrt m$ for $m\ge1$. We can therefore take
++\[
++                        K_{\rm new}=K+2+3T+4B^2 .
++\]
++Only one exponential of a polynomial for $N$ in $H+K$ is
++needed for this update.
++
++After $s$ updates the cofactor bound and the last application
++of Theorem~\ref{fixedexist} cost at most a polynomial for
++$N$ in the final sizes. In obtaining points, the final bounded
++problem may be taken on the original compactified sign sets,
++with the new bounds imposed. Every original component contains
++the image of at least one bounded sample by the choice of the
++regular systems. Recovered quotients can also be included in
++the records with their defining equations, using a rational
++box found by testing the positive denominator against successive
++dyadic powers. Proposition~\ref{polygap} bounds the bit costs.
++For $s=0$ all the work has polynomial cost for $N$ in $H$.
++For $s>0$ the intervening powers and final costs are absorbed
++in \eqref{sexp} by increasing the initial exponent. For example
++$\mathcal T_j(bu)\ge\mathcal T_j(u)^b$ for integers $b,u\ge1$
++and $j\ge1$, by induction. The number of updates is at most
++$N$, which gives a PR choice of $e$.
++\end{proof}
++
++\subsection{A bound using the sizes along a word}
++
++\begin{corollary}\label{wordsize}
++Under the same hypotheses the floor in
++Corollary~\ref{mixedtower} can also be computed in time at most
++\[
++       \left(2+S+n+
++                \left\lceil\max_{0\le j\le n}|\log t_j|\right\rceil
++       \right)^{f(n)}
++\]
++for a PR function $f$. For the tower of three halves one may
++replace the maximum by $\log t_n$.
++\end{corollary}
++\begin{proof}
++Use only the at most $n$ distinct bases mentioned in the word.
++Specify the positive algebraic top and each such base by its
++defining polynomial and isolating interval. Give each base a
++real logarithm by a new exponential equation. Specify the further
++arguments by the product equations in Corollary~\ref{mixedtower},
++using the corresponding exponentials for the successive values.
++Require every argument to be in $[-K,K]$, and the top and bases
++in $[0,2^{2K+2}]$. Start at $K=2+S+n$ and double until the
++bounded problem is feasible, using Theorem~\ref{fixedexist}.
++All solutions describe the original word, by uniqueness of
++the inputs, logarithms and forward operations. The root bound
++on the inputs and their reciprocals gives absolute logarithms
++at most $2S+4$ after enlarging this constant if necessary.
++Thus $K$ is at most a fixed multiple of the base in the claimed
++bound. Compare the last value to integers by further bounded
++sign tests and use binary search through $[0,2^{2K+2}]$,
++keeping equality on the lower side. This costs only $O(K+1)$
++tests, including the case of an integral value. The number
++of variables is $O(n+1)$ and the data sizes are polynomial in
++$K+S+n$. Finally $t_0=1$ and the map $x\mapsto(3/2)^x$ is
++increasing with $t_1>1$.
++\end{proof}
++
++\section{Separation and a power inequality independent of list length}\label{loja}
++
++There is a useful feature of the cylindrical argument which is
++lost if one bounds a sample using all the signs at once. We can
++keep the height bound for a \emph{single} sample independent of
++the number of signs, even when different atoms use different
++fields.
++
++Use the bounded formulas of Section~\ref{polycell} with the
++following changes. Bound only the number of free variables
++plus quantifier depth by $N$, the closed box sizes as in
++\eqref{polybox} with rational endpoints of bit lengths at most
++$H$, and the size of \emph{each atom} by $H$. In a polynomial
++atom allow real algebraic coefficients of individual heights
++at most $H$ in a field of degree at most $H$. Use a separate
++field for each atom. Use no bound on the length of the finite
++formula, or even on the integers in the counting tests, which
++are used solely as cardinality thresholds. The following are
++bounds on mathematical objects. Reading such an input can
++of course take time depending on its length.
++
++\begin{theorem}[Samples and endpoints]\label{longlist}
++In these conventions the following hold.
++\begin{enumerate}
++\item Each cell of a compatible analytic cylindrical decomposition
++has a sample given by a square regular system over real algebraic
++numbers. The number of variables is bounded by a PR function
++of $N$ and the system size, including the common field degree
++and coordinate bounds in the sense of \eqref{polybox}, is
++polynomial for $N$ in $H$. The cell itself admits a description
++in the same conventions with the same kinds of bounds on depth
++and atom sizes.
++\item Under the arithmetic hypotheses, at the chosen sample
++every nonzero value of \emph{any} polynomial test of the given
++single-atom size on the original coordinates and function
++values has modulus at least
++\begin{equation}\label{longgap}
++                         \exp(-H^{e(N)})
++\end{equation}
++for a PR function $e$. In particular every nonempty such set
++has a sample with this property in each connected component.
++In one variable distinct boundary points of any such sets
++are separated by at least \eqref{longgap}, with a change
++of $e$.
++\end{enumerate}
++\end{theorem}
++
++\begin{proof}
++Run the construction of Theorem~\ref{boundedfo} for \emph{existence}
++over the specified coefficients. Start with one separate
++projected sign description for each atomic test. We maintain
++a bound on the size of each projected description individually.
++This includes its total number of signs and a common field
++for that description, but excludes the number of descriptions.
++Here are the checks on one downward step.
++\begin{enumerate}
++\item For each projected test in Lemma~\ref{vertstep} form its
++own regular lists. Take each frontier in $(t,u)$ separately.
++For a subset given by a label use one sign of one test at
++a time. The descriptions for sampling each frontier therefore
++have polynomial bounds for the dimension in the preceding
++individual sizes, by Lemma~\ref{polygeo}. There is no common
++system involving all the projected tests.
++\item A list for evaluation at a midpoint involves two
++cut lists and one original regular list. Use one label per
++coordinate comparison or other sign. Each such system or
++label thus combines only a bounded number of individual
++descriptions. The field degrees at most multiply, and the
++heights are estimated by polynomial arithmetic.
++\item In Lemma~\ref{rootvariation} a child uses one existing
++set $A$ together with at most two lists and one label. All
++frontier and sampling operations are on this single description.
++Include projections of the individual children as separate
++tests. The total number of ancestors on a path is at most
++the base dimension plus one.
++\end{enumerate}
++This proves the individual bounds by iteration in the number
++of levels. In particular the cut predicate is a disjunction
++of individual projections with the indicated bounds. The
++description of a cell by positions in the successive stacks
++uses these disjunctions and counting tests. Its depth and
++single-atom bounds are therefore as asserted.
++
++To construct a mathematical sample, at any one base sample
++take either one actual cut with its regular system or two
++such cuts and their midpoint equation. The degrees of the
++fields in this path of choices multiply only over the selected
++systems. Variables in records of earlier levels are retained,
++giving a regular triangular system with the required bounds.
++This does not require knowing rational isolating boxes of
++controlled bit length. It proves the first assertion without
++an arithmetic input. For the second, apply
++Proposition~\ref{polygap}, adjoining just the field of the one
++test, uniformly over all tests. Each connected component
++contains a whole cell. In one dimension every finite boundary
++point is a cut, including possible endpoints of the domain.
++Use the difference of the coordinates from two such systems
++in their joint system. This proves the last assertion.
++\end{proof}
++
++\begin{theorem}[Power inequality]\label{powergap}
++Suppose $f,g:S\to[0,1]$ have definable graphs in these
++conventions, and along every sequence in $S$ one has
++\[
++                   g\longrightarrow0\quad\Longrightarrow\quad
++                   f\longrightarrow0.
++\]
++There is a PR function $b$ such that with $L=H^{b(N)}$ one has
++\[
++                    g(x)\ \ge\ c f(x)^L\qquad(x\in S)
++\]
++for some $c>0$. This exponent assertion uses no arithmetic
++hypothesis. Under the arithmetic hypotheses one can take
++$c=\exp(-H^{e(N)})$ for a PR function $e$. Neither estimate
++depends on the formula lengths in the conventions above.
++\end{theorem}
++\begin{proof}
++For $0<r\le1$ define
++\[
++         h(r)=\inf\{g(x):x\in S,\ f(x)\ge r\},
++\]
++with empty infimum given the value one. This is positive
++by the sequence hypothesis and nondecreasing. Its graph has
++a bounded formula by testing lower bounds and arbitrary
++positive tolerances at most one. The depth increase is bounded
++in terms of $N$ alone.
++
++We claim $h(r)>r^L$ for sufficiently small positive $r$ with
++a uniform exponent as above. Use the cylindrical construction
++in the order $(r,t)$ for this graph. A singleton vertical fiber
++must be on a cut, hence among coordinates of regular roots
++over $r$ from a finite collection, including the endpoint
++lists. By the individual bounds just proved, each list uses
++a number of variables bounded in terms of $N$ only and degrees
++polynomial for $N$ in $H$. Choose $L$ larger than all the order
++bounds of Lemma~\ref{orders} for these formats with $t$ as test.
++The bound \eqref{mult} permits $L=H^{b(N)}$.
++
++If the claim fails, take a sequence on one such regular list
++with $r\to0$ and $0<t\le r^L$. All tuples are bounded. Select
++an analytic arc at a subsequential limit on the sign set
++given by this regular list, its box, $r>0$ and $0<t\le r^L$.
++The arc need no longer satisfy the original quantified definition
++of $h$. On the punctured arc the regular equations in the
++root variables have codimension one less than the total
++number of variables including $r$. The proof of
++Lemma~\ref{orders} uses only these independent equations
++and the test $t$ for the multiplicity bound. The extra
++inequality of degree $L$ does not enter. The order of $t$
++is at least $L$ times the positive order of $r$ in the same
++power parameter, a contradiction.
++
++Thus for some $0<r_0\le1$ we have $h(r)>r^L$ for $0<r<r_0$.
++For $r\ge r_0$ use $h(r)\ge h(r_0/2)>(r_0/2)^L$. This
++proves the inequality since $g(x)\ge h(f(x))$ when $f(x)>0$.
++For the quantitative constant take $r_0$ to be the infimum
++of the set $h(r)\le r^L$ in $(0,1]$, or one if empty.
++The infimum in the nonempty case is a positive boundary
++point of a set in the indicated conventions with the new
++polynomial degree $L$. Use Theorem~\ref{longlist} with
++the additional point zero. Then $(r_0/2)^L$ is bounded
++below as claimed.
++\end{proof}
++
++For instance, on a closed bounded definable set take a finite
++list of continuous polynomial tests on coordinates and function
++values with required signs $P_i=0$ or $Q_j\ge0$. Let $g$ be
++the maximum of the violations $|P_i|,\max(0,-Q_j)$, truncated
++at one, and $f$ the distance to the simultaneous solution set,
++also truncated at one and given value one for an empty set.
++An empty violation list gives zero. These definitions use
++arbitrary conjunctions or disjunctions at bounded depth.
++The sequence hypothesis follows by compactness and continuity.
++Thus, under the arithmetic hypotheses, to correct all signs
++within distance $\epsilon\in(0,1)$ it suffices to have
++\[
++        g(x)<\exp(-H^{e(N)})\,\epsilon^{H^{b(N)}} .
++\]
++The same argument gives a common power modulus of continuity
++for any continuous definable function on a compact definable
++set in these conventions, by using pairs of points and truncated
++distances. Complex exponential graphs with bounded arguments
++can be treated in real coordinates by the charts below.
++
++\section{Exact exceptional subspaces for the complex graph}\label{exception}
++
++We return to the complex graph. Here we combine the two parts of
++the argument. A rank drop at an arbitrary point can force integer
++relations with a bound on their coefficients \emph{at that point}.
++We use no isolation radius, no lower bound for a Jacobian at that
++point and no assumption on its Diophantine approximation.
++
++For a list $\mathcal E$ of polynomials vanishing at $p\in\cG_{a,b}$
++write
++\[
++  K_p=\ker d\mathcal E(p),\qquad
++  h_p=\rk_\C\big((\omega_0,\ldots,\omega_a)|_{K_p}\big),\qquad
++  \xi(p)=(\theta,z_1,\ldots,z_a).
++\]
++The first kernel is in the ambient complex tangent space. All
++the forms are defined there since the $W_i$ are nonzero.
++The set of points under consideration may be positive dimensional.
++
++\begin{theorem}[Exact relations at a rank drop]\label{shortrels}
++Assume the arithmetic hypotheses of Section~\ref{inputs}.
++There is a PR function $L(D,H)$ polynomial for $D$ in the sense
++of \eqref{polyN}, with the following
++property. Take any $p\in\cG_{a,b}$ bounded at $H$ and any
++$\mathcal E\subset\scrA_D(H)$ vanishing there. There are at least
++$1+a-h_p$ linearly independent vectors $u\in\Z^{1+a}$ such that
++\[
++                 \supnorm u\le L(D,H),\qquad u\cdot\xi(p)=0.
++\]
++A valid bound can be computed in PR time in $D,H$ by an algorithm
++that does not require $c_*$.
++\end{theorem}
++
++In particular the rank-$\le h$ locus in these logarithmic
++coordinates lies in a finite union of rational subspaces of
++dimension at most $h$, effectively listable from $D,H$. The
++normal vectors can involve the period. This makes the assertion
++applicable to relations that hold only modulo periods in the
++endpoint variables.
++
++\begin{proof}
++Take a sublist $P=(P_1,\ldots,P_s)$ whose differentials are a
++basis of the span of the given differentials at $p$. Thus $s\le D$.
++Write $h=h_p$. The assertion is vacuous if $h=a+1$. The case
++$s=0$ has this property since the $\omega_i$ are independent in
++ambient space. We use a bounded real sign description of
++\begin{equation}\label{rankset}
++ P=0,\qquad \rk dP=s,\qquad
++ \rk(dP,\omega_0,\ldots,\omega_a)\le s+h
++\end{equation}
++on the complex graph. In the last test one may multiply the
++logarithm rows with positive index by their respective $W_i$.
++
++\paragraph{A regular sample on a connected piece.}
++The following description has sizes polynomial for $D$ in $H$,
++and only $O(D)$ real coordinates. Write
++$Z_j=x_j+i y_j$ and choose a chart
++\[
++ y_j=2\atan t_j+k_j\pi,\quad |t_j|\le1,\quad
++ W_j=(-1)^{k_j} e^{x_j}\frac{1-t_j^2+2i t_j}{1+t_j^2}.
++\]
++The intervals in $y_j$ have consecutive endpoints and cover
++$[-H,H]$ with $|k_j|\le H+1$. Use $\pi=4\atan t_0$ with $t_0=1$.
++Impose $U=2\pi i$. Keep $|x_j|,|y_j|\le H$ and $\supnorm X\le 2^{2H}$.
++In particular all graph points here are bounded at $2H$.
++Use the coefficients of the at most $D$ polynomials $P_i$
++directly. Their fields together with their conjugates and $i$
++have compositum of degree at most $2H^{2D}$. Thus the real and
++imaginary parts have heights and common field degree polynomial
++for $D$. Expanding the cleared minors keeps these bounds,
++including their joint heights, by the monomial and determinant
++estimates of Sections~\ref{sizes} and~\ref{poly}.
++The displayed coordinate restrictions give \eqref{polybox} with
++an enlarged size polynomial for $D$. Equations
++for the charts and minors are polynomial signs of the type in
++Section~\ref{realtools}, after clearing the positive denominators.
++
++Take a compatible analytic cell $C$ of
++Theorem~\ref{longlist} through a lift of $p$. Require
++compatibility also with the real and imaginary zero tests
++on the minors of $dP$. Thus on the whole cell a chosen
++$s$-row minor does not vanish. Write $\pi_0$ for the
++projection retaining the original complex graph coordinates.
++By that theorem $C$ has a description with a number of
++variables along each branch bounded in terms of $D$ alone
++and individual atom sizes polynomial for $D$ in $H$.
++
++\paragraph{Avoiding accidental relations.}
++For an integer $B\ge2$ consider every $u\in\Z^{1+a}$ with
++$\supnorm u\le B$ such that $u\cdot\xi\circ\pi_0$ is not
++identically zero on $C$. By analytic continuation on a
++connected real analytic manifold the zero locus of each
++such form has empty interior in $C$ and is closed there.
++The complement of their finite union is nonempty, including
++when $C$ is a point. It is described just by adjoining the
++corresponding strict tests to the description of $C$.
++
++Apply Theorem~\ref{longlist} to this complement. For a PR
++function $E$ of $D$ with $E\ge\max(10,D,c(D))$, one sample
++projects to a point $p_1$ such that, simultaneously,
++\begin{equation}\label{dirbound}
++\begin{aligned}
++              |u\cdot\xi(p_1)|&\ge e^{-J_B}
++                 &&\text{for all the indicated $u$},\\
++              |\text{chosen minor at }p_1|&\ge e^{-J_B},
++                 &\quad J_B&=(H\log(2B))^E .
++\end{aligned}
++\end{equation}
++Use a nonzero real or imaginary part in each case. Here the
++heights for a single form cost only $O(\log(2B))$, and
++the number of forms has no effect on the exponent. We need
++no algorithm to determine which forms are identically zero
++on $C$.
++
++Choose $E$ also large enough that $H^E$ bounds the degrees,
++coefficient field degrees and joint heights in \eqref{rankset}
++after clearing the indicated rows and the log of a Lipschitz
++bound for the chosen minor in a unit neighborhood of the
++chart image. This is possible by the coordinate, coefficient
++and derivative estimates above. Take
++\[
++              K=H^{E^6},\qquad B=K^{c(D)} .
++\]
++Then $J_B\le K^{1/8}$ by $\log(2B)\le 2E^7\log H$ and
++$E(3+7\log_2 E)\le E^6/8$.
++
++\paragraph{Correction.}
++Apply Theorem~\ref{germ} at $p_1$ with height parameter $K$.
++Write $p_2$ for the result and $V$ for its algebraic germ. We
++have $\supnorm{p_2-p_1}<e^{-K^2}$. The $P_i$ and the cleared
++minors giving the rank upper bound in \eqref{rankset} vanish on
++$V$. The chosen minor of $dP$ stays nonzero at $p_2$, since
++its change is at most $\exp(H^E-K^2)<e^{-J_B}$. Hence
++$T_{p_2}V$ is contained
++in $\ker dP(p_2)$ and the rank of the logarithmic forms on this
++tangent space is at most $h$. By the last assertion of the germ
++theorem it is at least $1+|J|$. Each omitted endpoint gives an
++integer relation $u=(-v',n)$ on $\xi(p_2)$ from the identity
++$\sum n_i Z_i=v'U$, with $\supnorm u\le B$. These $a-|J|$
++relations are independent by the support and nonzero coefficient
++at the omitted endpoint. Each satisfies
++\[
++       |u\cdot\xi(p_1)|\le (a+1)B e^{-K^2}<e^{-K}.
++\]
++By the simultaneous avoidance just proved, every such form
++vanishes identically on $C$. This proves the assertion at the
++original $p$.
++
++\paragraph{Finding a bound.}
++The bound just obtained uses an unknown absolute integer.
++We give an algorithm using only $D,H$. For each bound
++$B=1,2,\ldots$ test \eqref{rankset} with $P_i\in\scrA_D(H)$
++for all $a,b,s,h$ in the indicated ranges and all points bounded
++at $H$. Require at least $1+a-h$ independent relations with
++norm at most $B$. Use the exact coefficient test in the proof
++of Corollary~\ref{searchbound} below. This test uses no result
++about rank drops. The real charts above express the graph with
++the exact bound on the complex moduli added. The conclusion is
++a finite disjunction on integer vectors of norm at most $B$,
++with independence checked by integer minors. The assertion uses
++only rational data. By Theorem~\ref{decision} its length and
++decision time are PR in
++$D,H,B$. Stop at the first successful bound. The existence
++estimate shows this is a PR time search. Using the independent
++sublist at the original point proves that the result works for
++any list in the theorem. It is at most the polynomial bound
++just proved since at a point of \eqref{rankset} the actual
++restricted rank for $P$ is at most $h$.
++
++For a \emph{given} rational list of length and coefficient bit
++sizes at most $H$, the search for a valid bound for that list
++takes polynomial bit time for $D$. Test only its sublists of
++at most $D$ members, retaining the graph point conditions for
++the list, and use Theorem~\ref{boundedfo}. There are polynomially
++many sublists for $D$, with heights polynomial for $D$. The
++number of variables for a graph chart is $O(D)$, and all chart
++parameters and possible relation tuples are enumerated within
++a polynomial for $D$ in $H+B$. The free coordinate bound $e^H$
++can use one exponential at a coordinate fixed to $H$ in the
++larger rational box. Thus the algorithm can actually list
++the resulting exceptional subspaces for that input.
++\end{proof}
++
++\begin{corollary}[Isolation with no radius supplied]\label{isoradius}
++Under the same hypotheses let $p\in\cG_{a,b}$ be bounded at $H$
++and be a locally isolated solution of a list from $\scrA_D(H)$
++on the complex graph. For a PR function $b(D)$ the open ball of
++radius $\exp(-H^{b(D)})$ at $p$ contains no other solution on
++the graph. With a change of $b$ every nonzero test from
++$\scrA_D(H)$ at $p$ has modulus at least this radius. The data
++of Theorem~\ref{germ} are available at $p$ itself with $B$
++polynomial for $D$ in $H$.
++\end{corollary}
++\begin{proof}
++Consider all solutions bounded at $H+1$, in the real charts
++above, with the exact modulus bounds imposed. This is a
++bounded definable set in the original coordinates, since one
++can quantify the chart variables, and a bound $e^{H+1}$ can
++use an argument fixed to $H+1$. The atom sizes are polynomial
++for $D$ in $H$ even for the real and imaginary parts of
++individual tests, since adjoining the conjugate field and $i$
++suffices separately at each test. There are finitely many
++isolated points by the finite cell decomposition. Take the
++set of distances at most one between an isolated point
++bounded at $H$ and any different solution in the larger set.
++The isolation predicate uses just an additional radius in
++$(0,1]$ and a universal test on this larger set. All formulas
++therefore have the bounds of Theorem~\ref{longlist}, since
++lists can be included by finite conjunction. If the distance
++set is nonempty, its infimum is positive by isolation and
++finiteness. Apply that theorem to this boundary point and
++zero. Points within distance less than one of $p$ already
++satisfy the larger bounds. Now use Corollary~\ref{isorel}
++with this enlarged height parameter. The power in
++\eqref{exponent} is PR in $D$, so both bounds still have
++the indicated form.
++\end{proof}
++
++\begin{corollary}[Dimension excess]\label{excess}
++Under the same hypotheses, let $V\subset\C^D$ be an algebraic
++set of complex dimension at most $d$ cut out by any list from
++$\scrA_D(H)$. Let $Y$ be a connected complex submanifold of
++$V\cap\cG_{a,b}$ of dimension $m$, containing a point bounded
++at $H$. There are $1+a-(d-m)$ independent integral relations
++on $\xi$ holding throughout $Y$ if this number is positive.
++Their coefficient bound is polynomial for $D$ in $H$ and a
++valid bound
++can be computed in PR time in these two arguments.
++In particular
++\begin{equation}\label{complexdim}
++         \dim_\Q\langle\theta,z_1,\ldots,z_a\rangle_\Q
++                  \le d-m
++         \qquad\text{on }Y.
++\end{equation}
++This includes single points with $m=0$.
++\end{corollary}
++\begin{proof}
++Partition $V$ into smooth locally closed complex pieces defined
++locally by independent polynomial equations over $\Qbar$, with a
++common bound polynomial for $D$ on degrees, field degrees
++and heights of the chart equations.
++For explicit bounds one may use the proof of Lemma~\ref{pieces}
++with only zero and nonzero tests. Use the complex version of the
++order estimate with chain length zero, giving at most $b_0^D$
++for an equation and a chart list of degrees at most $b_0\ge1$.
++The proof by restriction to a line is unchanged. All chart
++derivatives use \eqref{chartder} with cleared denominators.
++There are at most $D$ rank increases. Even for arbitrarily
++long initial lists, the bounds on a \emph{single} chart can
++be calculated without taking the compositum of all fields.
++At each increase select a derivative of one test. All earlier
++zero tests kept on that branch are derivatives of individual
++tests or conditions on chart minors. Over the field generated
++by the chart equations, each remaining test therefore needs
++at most one original coefficient field. A selected derivative
++adjoins at most one such field to that for the chart and its
++previous choices. Equivalently one can track the union of
++the originating fields in each expression, taking the union
++over at most $D$ chart rows and one test per step. This
++number is bounded by a function of $D$ alone. The bound on
++the order, \eqref{chartder} and the multiplicative bound for
++field degrees thus give a computable enlarged height polynomial
++for $D$, without any arithmetic hypothesis.
++
++There are only finitely many initial polynomials, since every
++coefficient has a primitive polynomial of degree at most $H$
++with coefficients of modulus at most $2^H\exp(H^2)$ by factoring
++and the height formula of Section~\ref{sizes}. Thus the cut
++lists are finite, irrespective of their length.
++Take a nonempty open part of $Y$ bounded at $2H$ lying on one
++such piece. Indeed there is an open neighborhood bounded at $2H$
++by the hypothesis at $H$. Avoid there the finitely many cut
++polynomials that are not identically zero on $Y$, using the
++holomorphic identity principle. On the resulting open part the
++tangent to $Y$ is contained in the tangent to the piece and
++annihilated by all the logarithmic forms. Hence their rank on
++the tangent to the piece is at most $d-m$. Apply
++Theorem~\ref{shortrels} to the chart equations with the resulting
++common enlarged height bound. One of the finitely many possible
++lists of relations must hold identically on $Y$, again by the
++identity principle. The dimension inequality follows, including
++the vacuous range $d-m\ge a+1$.
++\end{proof}
++
++\begin{corollary}[Point and functional dimension inequality]\label{funcsc}
++Under the same hypotheses, for any holomorphic tuple $(z,x)$
++on a connected complex manifold, of maximum differential rank
++$m$, one has
++\[
++  \operatorname{trdeg}_{\Q}\Q(\theta,z,e^z,x)
++    \ \ge\  \dim_\Q\langle\theta,z_1,\ldots,z_a\rangle_\Q+m .
++\]
++Here the entries are functions, and one may take the domain to be
++one point. In particular the ordinary Schanuel inequality follows.
++\end{corollary}
++\begin{proof}
++Let $d$ be the transcendence degree on the left. For each subset
++of $d+1$ ambient coordinates choose a nonzero integer polynomial
++relation in those coordinates. The common zero set has dimension
++at most $d$. Otherwise some smooth part of higher dimension
++would project onto an open set in $d+1$ of the coordinates, in
++contradiction to the corresponding relation. In fact one may use
++the same smooth partition as above and just this dimension bound
++on its pieces. Near a point of maximum differential rank the graph
++tuple has as local image a complex submanifold of dimension $m$,
++by the constant rank theorem. Use a connected open part of this
++image in Corollary~\ref{excess}, taking $H$ large enough for the
++finite data and one point. The relations extend to identities
++on the domain. This gives the stated inequality. On a point take
++$x$ empty. For the ordinary inequality one can first apply the
++result to a rationally independent tuple $z$. If $\theta$ is in
++its rational span it costs no transcendence degree. Otherwise
++the extra dimension on the right pays for adjoining $\theta$.
++\end{proof}
++
++\subsection{Computing an exponent at the given size}
++
++\begin{corollary}\label{searchbound}
++Under the hypotheses of Theorem~\ref{correction} there is a
++PR time algorithm on $D,H$ that returns the least positive
++integer $c$ working in \eqref{corr} at this $D,H$, simultaneously
++for all decompositions and allowed real structures, with the
++displacement bound $e^{-H}$. In particular
++$\sup_{H\ge2}c\le c(D)$ for the outputs at each $D$.
++One can also output formulas for a single-valued choice of the
++correcting point as a function of the original point. These
++algorithms do not need $c_*$.
++\end{corollary}
++\begin{proof}
++We first give an exact coefficient test. Use the dense coefficient
++tuple $\alpha=(\alpha_1,\ldots,\alpha_l)$, including zeros.
++Put $K=\Q(\alpha)$, $d=[K:\Q]$. Form the primitive polynomial
++\[
++     B_\alpha(T)=a\prod_{\sigma:K\hookrightarrow\C}
++            (T_0+\sigma(\alpha_1)T_1+\cdots+\sigma(\alpha_l)T_l)
++                     \in\Z[T_0,\ldots,T_l],\qquad a>0.
++\]
++Here primitivity means relatively prime integer coefficients.
++The monic linear factors are distinct and constitute one orbit.
++Thus the polynomial is irreducible over $\Q$, by uniqueness of
++factorization. Conversely, given a primitive irreducible integer
++polynomial of this form, each of its displayed linear factors
++gives a tuple of degree the total degree of the polynomial.
++Indeed specialize all but $T_0$ and one $T_i$ to zero and $T_i$
++to one to see algebraicity of each entry. Distinct conjugates of
++any tuple occurring among the factors give a rational product of
++their monic linear forms dividing the polynomial, so this is
++the entire product after normalization.
++
++The finite-place part of the joint affine height is $(\log a)/d$.
++At each prime use multiplicativity of the maximum coefficient
++norm in the displayed factorization, since the primitive product
++including $a$ has norm one. Consequently the exact height test is
++\[
++               a\prod_{\sigma}\max(1,\supnorm{\sigma\alpha})
++                                      \le\exp(dH).
++\]
++In particular every integer coefficient of $B_\alpha$ has modulus
++at most $(l+1)^d\exp(dH)$ by expansion.
++For $1\le d\le H$ list all degree-$d$ candidates up to
++$(l+1)^d 2^{2dH}$. Primitivity and rational irreducibility can
++be checked by a PR search. Indeed a rational factorization of
++a primitive integer polynomial can be made integral by clearing
++and removing contents, by the prime norm calculation. After this
++each factor has nonnegative logarithmic mean on the unit torus,
++so Section~\ref{sizes} bounds all its coefficients using the sum
++of the separate degrees and the coefficient bound on the product.
++
++In a real formula one can thus specify membership in $\scrA_D(H)$
++by a finite disjunction using the displayed factorization, with
++the first factor giving the requested coefficients. Take real and
++imaginary parts and impose the displayed height test, squaring
++the moduli if desired. The degrees, list lengths and formula sizes
++have PR bounds in $D,H$. This handles a different field for each
++tested polynomial without requiring common coefficient variables.
++
++For each proposed $c=1,2,\ldots$, express the assertion of
++Theorem~\ref{correction} using this membership test, with the
++quantifier over test polynomials \emph{inside} the scope of the
++choice of the corrected point. Use the real charts of
++Theorem~\ref{shortrels} for both points. The corrected point is
++bounded at $H+1$ by displacement. Norm tests and the specified
++real structure are real polynomial conditions apart from the
++explicit real exponentials in the bounds. All these are sentences
++over the rationals in $\Lexp$. Apply Theorem~\ref{decision} and
++stop at the first success. The number of trials is at most
++$c(D)$ by Theorem~\ref{correction}, and each trial has PR cost
++in $D,H,c$. This is a PR bound on actual running time.
++The decision procedure uses the existence of the separation
++exponent in its proof and can run without its value, so the
++search has no recursive call to itself.
++
++For a successful value apply the choice construction of
++Theorem~\ref{pfmc}, in the language $\Lexp$, to the real relation
++between the two points. The formula describes a choice on the
++entire specified domain. This is a symbolic description for arbitrary
++inputs. At points individually defined over the rationals in
++$\Lexp$, Corollary~\ref{points} also supplies numerical approximations.
++\end{proof}
++
+ \Part{Bounds on the constructions}
+ 
+@@ -4380,5 +6465,5 @@ We spell out the bounds needed in \sourceZ{L4447-L4802}{the seed construction of
+ \begin{itemize}
+ \item Take $a$ equal to the larger of three and one plus the degree
+-of the defining polynomial of the open. Homogenizing and using the residual power of the infinity coordinate produces the required vertical support, and using $a$ distinct rational points of the last line produces the required horizontal components. At the checkpoint take a linear $\mathbb P^p$ in the first space at two distinct values in the last coordinate. The ideal of their union is generated by the linear equations of this subspace and a quadratic on the last line. For $a\ge2$ this twisted ideal is generated, including on the conormal fibers. Off the two copies the twisted linear system separates first
++of the defining polynomial of the open. Homogenizing and using the residual power of the infinity coordinate produces the required vertical support, and using $a$ distinct rational points of the last line produces the required horizontal components. At the checkpoint take a linear $\mathbb P^p$ in the first space at two distinct values in the last coordinate. The ideal of their union is generated by the linear equations of this subspace and a quadratic on the last line. For $a\ge3$ this twisted ideal is generated, including on the conormal fibers. Off the two copies the twisted linear system separates first
+ jets, since a nonzero generator still leaves at least one degree
+ in each factor. Along them a singular point imposes $p+1$
+@@ -4407,5 +6492,13 @@ uses the surjection of \sourceZ{L4690-L4776}{Z, lines~4690--4776}.
+ The proper specialization input applies since the checkpoint is
+ smooth and a generic member of the line is smooth. For a rank $r'$ integral local system, quasi-unipotence for this geometric
+-degeneration is part of the fixed input. A root of unity eigenvalue has order $q$ with $\varphi(q)\le r'$, hence $q\le 2(r')^2$ by the elementary prime factor formula. A power bounded by the factorial of that upper bound suffices for unipotence, including the full ordinary middle cohomology. Separate the remaining punctures by squarefree decomposition, stratification and finite covers. The parameter line may be made hyperbolic by deleting extra points. The limiting restriction differences in Z are maps on ordinary cohomology. Their integral matrices can be bounded by displacing compact cycles of the principal open to small positive bridge parameter near two of the horizontal components. The implicit last coordinate is simple there. The allowable displacement is obtained by semialgebraic choice on compact representatives and the transport along the ray by G1. This procedure needs no bound for semistable reduction. Z proves the compatibility with mixed Hodge structures and arithmetic internally.
++degeneration is part of the fixed input. A root of unity eigenvalue has order $q$ with $\varphi(q)\le r'$, hence $q\le 2(r')^2$ by the elementary prime factor formula. A power bounded by the factorial of that upper bound suffices for unipotence, including the full ordinary middle cohomology. Separate the remaining punctures by squarefree decomposition, stratification and finite covers. The parameter line may be made hyperbolic by deleting extra points. The limiting restriction differences in Z are maps on ordinary cohomology. Their integral matrices can be bounded by displacing compact cycles of the principal open to small positive bridge parameter near two of the horizontal components. The implicit last coordinate is simple there. To do this with controlled data, take disjoint affine disks in
++the last line about the two specified coordinates, missing the other
++horizontal components. On a compact semialgebraic representative
++of the principal open the equation has exactly one simple root in
++each of the two disks at parameter zero and hence for all sufficiently
++small parameters, with no roots on the two circles. This last
++condition and a choice of a positive interval are semialgebraic.
++The graph of the unique root gives the displaced cycle map. Use
++the transport along the ray of G1 to compute the restrictions. This procedure needs no bound for semistable reduction. Z proves the compatibility with mixed Hodge structures and arithmetic internally.
+ \item The desired twist is $2p$ whereas the hypersurface supplies $p$.
+ Tensor with $p$ copies of the Tate factor provided by
+@@ -4416,5 +6509,5 @@ Only a field degree bound is needed for this last enlargement.
+ \end{itemize}
+ 
+-The checkpoint, shuttle and seed system here can be chosen separately for each prescribed bidegree. The varying coefficients of the principal open enter the bridge, not the checkpoint. This distinction is important for height estimates. When an auxiliary family varies through an arc we require the bridge data to extend through the center of the arc as data over the arc parameter. In the construction on a parameter open this just means choosing the center in that open and lifting the arc at a chosen point of the finite étale cover. This requirement is included in selecting generic centers below.
++The checkpoint, shuttle and seed system here can be chosen separately for each prescribed bidegree. The varying coefficients of the principal open affect only the bridge. The checkpoint is fixed. This distinction is important for height estimates. When an auxiliary family varies through an arc we require the bridge data to extend through the center of the arc as data over the arc parameter. In the construction on a parameter open this just means choosing the center in that open and lifting the arc at a chosen point of the finite étale cover. This requirement is included in selecting generic centers below.
+ 
+ \renewcommand{\thesection}{G4}\section{Finite tests in the moving parameters}\label{g4}
+@@ -4653,5 +6746,60 @@ We prove the estimates in \sourceZ{L5606-L5628}{Z, lines~5606--5628} for the fam
+ where the $s_m$ are the lifts by Deligne's real splitting. All bounds below are uniform on the charts just constructed. The limit and its splitting in this assertion always refer to the original $w$, even when an auxiliary product chart uses a rescaled coordinate.
+ 
+-\paragraph{Norm and exponential error.} Use the Griffiths--Schmid Schwarz estimate as in \sourceZ{L5662-L5699}{Z, lines~5662--5699}. The curvature constant is bounded in terms of rank by real elimination applied to the minimum of the commutator norm on the unit sphere of nilpotents. Bounds follow for the logarithmic derivative of norms of flat sections, and for small flag displacements in the initial norm. At the checkpoint the marked vectors have bounded norm by the integral polarization, and their spanning translates have $I$-bounded norm after transport by the prescribed loops. The determinant bound gives the reverse estimate. On the distinguished outer circles from G6 one reaches points in a compact interior part of the smooth hypersurface parameter space. The costs of carrying the bound there are in $I$. Indeed one can join to a checkpoint by a projective line avoiding the discriminant except at the deleted points, using boundedly many smooth affine charts. On a compact interior set there is a positive uniform lower bound for a possible path clearance by compactness and local continuation at the endpoints. Semialgebraic paths with this property have bounded format. For a product of seeds move in one factor at a time. For example use line parameters in a fixed bounded disk, avoiding disks of sufficiently small radius about the finitely many deleted points and using circular detours around their union. The endpoint clearance and coefficient bounds follow by restricting the discriminant polynomial to the line with the endpoints represented by unit vectors. Its values at both ends have lower bounds by elimination on the compact set. This allows a disk radius in $I$ with reciprocal in $I$ and a number of detours in $I$. Indeed a union of disks of radius $a$ around at most $d$ zeros has components of diameter at most $2da$. Choose this smaller than the available endpoint clearance. The total detour length is bounded by $2\pi da$ using the outer arcs. For a projective line one can use homogeneous representatives $s_0,s_1$ of the endpoints and the affine path $(1-t)s_0+ts_1$ in the line parameter. Avoiding the zeros of the homogeneous bad-locus equation with this clearance gives a lower bound for its modulus by the root product starting at $0$ (for large roots each quotient factor is bounded below by $1/2$). The paths and the resulting markings can be computed by G1. One can include the zeros of the homogeneous tuple in the excluded set. There is an $I$-bounded chain of disks with $I$-bounded total Poincaré length by G1. The same reasoning applies to the prescribed interior shuttle loops. On a punctured disk the radial distance to logarithmic depth $L$ costs $O(1+\log(2+L))$. Summing in the product in G6 proves polynomial comparison, $k^{O_I(1)}$ in both directions, of smooth and marked lattice norms at the sampling point.
++\paragraph{Norm and exponential error.} Use the Griffiths--Schmid Schwarz estimate as in \sourceZ{L5662-L5699}{Z, lines~5662--5699}. We give the dependence on the rank. Write the flat
++connection on a disk as $D_h+B\,dz+B^*\,d\bar z$, with $D_h$
++unitary preserving Hodge degrees and $B$ strictly lowering the
++first Hodge index. The components of flatness give
++\[
++       (D_h)_{\bar z} B=0,\qquad
++       [(D_h)_z,(D_h)_{\bar z}]=-[B,B^*].
++\]
++Use the Hilbert--Schmidt norm on endomorphisms. At $B\ne0$
++differentiating its log squared norm twice gives
++\[
++ \partial_z\partial_{\bar z}\log\|B\|^2
++ \ \ge\ \frac{\langle [[B,B^*],B], B\rangle}{\|B\|^2}
++       =\frac{\|[B,B^*]\|^2}{\|B\|^2}
++       \ \ge\ c_0^2\|B\|^2 .
++\]
++Indeed the discarded derivative term is the squared norm of
++$(D_h)_z B$ perpendicular to $B$, divided by $\|B\|^2$.
++The minimum $c_0$ of the commutator norm on the unit sphere of
++nilpotents is positive since a normal nilpotent is zero. Its
++reciprocal is bounded by real elimination. If the sphere is empty
++or $B$ vanishes throughout the disk, the estimate is trivial.
++Comparison with $2R^2/(c_0^2(R^2-|z|^2)^2)$ on every smaller
++disk gives this upper bound for $\|B\|^2$ by the maximum principle
++for the log ratio. This bounds logarithmic derivatives of flat
++norms in Poincar\'e length. Comparing with $D_h$-parallel frames
++bounds the flag displacement in the initial norm for lengths
++small compared with $c_0$.
++
++At the checkpoint the marked vectors have bounded norm by the integral polarization, and their spanning translates have $I$-bounded norm after transport by the prescribed loops. The determinant bound gives the reverse estimate. On the distinguished outer circles from G6 one reaches points in a
++compact interior part of the smooth hypersurface parameter space.
++Here are details of the required uniformity. Use a homogeneous equation
++vanishing on the closed bad locus and nonzero at the checkpoint,
++called the discriminant here. Incidence and elimination give such
++an equation. Indeed the incidence of a singular point is a projective
++bundle of dimension one less than the parameter space. The incidence
++of two distinct ones has smaller dimension since bidegree $(a,a)$
++with $a\ge3$ separates first jets at two points, by the linear-form
++argument of G2. Hence the first incidence has hypersurface image.
++For a hypersurface, elimination gives the equation by taking the
++codimension-one factors in the tests for membership.
++For a fixed line presentation evaluate it on the homogeneous lift
++of each component of the bridge, clearing denominators. Keep the
++nonzero value at parameter one and the required coefficient bounds
++among the regular data and units of G6. At the outer circles these
++are bounded in both needed directions by elements of $I$.
++For a root $\alpha\ne0$ of the resulting line polynomial the
++factor $(w-\alpha)/(1-\alpha)$ is bounded below in modulus by
++$\min(1,|\alpha|)/4$ when $|w|\le|\alpha|/2$. Include all these
++roots in choosing the rescaling in G6, also any zeros due to
++a choice of homogeneous lift. The factors at zero contribute
++$|w|$ each. The other punctures stay separated from zero there and
++$|w|$ itself is bounded below by an inverse $I$-constant.
++Thus the discriminant in unit representatives is bounded below
++by an inverse $I$-constant. For a constant component use its
++checkpoint directly. The costs of carrying the bound there are in $I$. Indeed one can join to a checkpoint by a projective line avoiding the discriminant except at the deleted points, using boundedly many smooth affine charts. On a compact interior set there is a positive uniform lower bound for a possible path clearance by compactness and local continuation at the endpoints. Semialgebraic paths with this property have bounded format. For a product of seeds move in one factor at a time. For example use line parameters in a fixed bounded disk, avoiding disks of sufficiently small radius about the finitely many deleted points and using circular detours around their union. The endpoint clearance and coefficient bounds follow by restricting the discriminant polynomial to the line with the endpoints represented by unit vectors. Its values at both ends have lower bounds by elimination on the compact set. This allows a disk radius in $I$ with reciprocal in $I$ and a number of detours in $I$. Indeed a union of disks of radius $a$ around at most $d$ zeros has components of diameter at most $2da$. Choose this smaller than the available endpoint clearance. The total detour length is bounded by $2\pi da$ using the outer arcs. For a projective line one can use homogeneous representatives $s_0,s_1$ of the endpoints and the affine path $(1-t)s_0+ts_1$ in the line parameter. Avoiding the zeros of the homogeneous bad-locus equation with this clearance gives a lower bound for its modulus by the root product starting at $0$ (for large roots each quotient factor is bounded below by $1/2$). The paths and the resulting markings can be computed by G1. One can include the zeros of the homogeneous tuple in the excluded set. There is an $I$-bounded chain of disks with $I$-bounded total Poincaré length by G1. The same reasoning applies to the prescribed interior shuttle loops. On a punctured disk the radial distance to logarithmic depth $L$ costs $O(1+\log(2+L))$. Summing in the product in G6 proves polynomial comparison, $k^{O_I(1)}$ in both directions, of smooth and marked lattice norms at the sampling point.
+ 
+ For $L=-\log|w|\ge k$, moving through $\lfloor L\rfloor$ turns costs bounded Poincaré length. Taking the finite logarithm of the unipotent transport gives $\|N\|_{{\rm Hdg},w}\le M/L$, $M\in I$. On the annulus $(1-\epsilon)L\le-\log|z|\le(1+\epsilon)L$ take $\epsilon>0$ with $1/\epsilon\in O_I(1)$ small enough, using this bound, that $\exp(\tau N)F_e(z)$ stays in a bounded chart of the flag at $w$ in the initial Hodge metric. The Schwarz bound controls the radial and bounded angular changes, and the compensating exponential differs from identity by $O_I(\epsilon+1/L)$. As in \sourceZ{L5712-L5741}{Z, lines~5712--5741}, the nonconstant Laurent terms on the middle half annulus are bounded by a geometric sum with ratio $e^{-\epsilon L/2}$. Changing frames and removing the exponential costs at most powers of $L$ with $I$-bounded exponents. Sum over successive depths $L(1+\epsilon/4)^j$ internally. Restoring the exponential and using holomorphic extension at zero gives
+@@ -4938,4 +7086,6 @@ For the attaining states use \sourceA{L10854-L11137}{A \S{}\S{}F6--F7}. Truncate
+ For the change of frame of A \S{}F7 take $\|G\|+\|G^{-1}\|\le B$, $B\in I$, $|\det G|=1$. The step comparison has $I$-bounded error. Indeed outside exceptional cells the old coarse label predicts the new one with error bounded by $C(1+B)$ from applying $G$ to a unit box and rounding. The reverse prediction uses $G^{-1}$. The number of possible predictions per piece is polynomial in $1+B$ in this fixed dimension. Affine pieces are predicted except on exceptional cells. For each fixed internal matrix the latter have vanishing entropy cost in the band limit. The drift from subtracting the carry row has $I$-bounded second moment for unit frequencies, and the conditional entropy of the carry has the same bound by comparison with a discrete Gaussian. Thus the transformed activation passes for $(1,i)G^{-1}(x,y)^t$, by the comparison with $v$ and isometry. All statements remain valid for $I$-bounded scalar changes with $I$-bounded inverse by changing frequencies.
+ 
++For the order comparison one needs the high tail at zero, even though the low tail is controlled only below a depth of order $k$. Use \sourceA{L9661-L9675}{A, lines~9661--9675} with one or two real wires and $R=\lceil4k\rceil$. Each generating reading includes the coarse labels and uses only the indicated fractional bits. The coarse-label refinement at lines~9787--9791 therefore bounds addition of the high digits at $j\ge0$ into a fresh hot anchor with exponentially decreasing error in $j$, uniformly after refolding. Take the band limit before the rotation limit. Thus the activation and the marker both have the high tail at zero with uniform constants. The lower output against the marker retains this tail, so its length falls short of the step by at most $O(1)$ in base units as in \sourceA{L9951-L9956}{A, lines~9951--9956}. Since the marker has both tails there, this gives the order above the marker by A2.
++
+ Apply the order calculation of \sourceA{L11139-L11216}{A \S{}F8} with A2 of the grid proof. The upper bound on length gain $Tr+O(1)$, the order above the pure marker and the squared distance lower bound give saturation, purity and the lengths. For the real activation the digit estimate accounts for all its gain. In passing up in order the carry has a fixed alphabet. The join of conjugate activations therefore passes both real tests, and its length is bounded by valuation. Saturation and midpoint uniqueness identify it in distance with the tensor square of the real activation. They agree in order as well. For either pure candidate $a$ above the pure marker $m_0$ and the other candidate $b$, the shifted-defect inequality gives $a-h\le b$ for all positive margin shifts $h<1$. Thus $(a-h)\vee m_0\le b$. By saturation its length deficit from $a$ is $h$ times the length gain of $a$ over the marker in unit caps. Vary $h$ to get $a\le b$. Valuation then gives the meet. Clipping preserves the tests by the two interpolations with anchors there. For top clipping interpolate from the cold anchor, taking the ghost from the cold temperature to the upper one simultaneously. For bottom clipping interpolate to the hot anchor with unchanged ghost. These are the geodesic formulas of A2, and at matched endpoints the drift estimate applies. This proves the activation square, including the profiles and restriction statements used for the central nodes.
+ 
+@@ -5189,5 +7339,5 @@ We detail the uniformity in \sourceZ{L8027-L8279}{Z, \S{}12.6}. Use the pure wei
+ There are $I$-boundedly many entries, the hyperbolic area is bounded by $2\pi$ times the number of punctures, and canonical restriction does not increase integrated transport energy. These estimates are uniform on the whole punctured lines. They require no uniform separation of the punctures for the area bound.
+ 
+-At the checkpoint the marked integral Hodge maps into and out of the seed have gauge norms $O_I(1)$ by G3 and G7. Their shears preserve the product with external complex markers up to negligible distance by L4. Use a spanning basis of translates in both directions by the shuttle generators. With separate external coordinates this gives full-rank blocks in both directions and Smith valuations in $I$ by the bounds on the integral matrices. To implement the translated shear, travel, apply the original shear at the checkpoint and return. The generating paths in G3 can be covered by $I$-boundedly many short disks with reciprocal radii and distances between consecutive distinct centers in $I$ in affine coordinates. This follows from the clearance, path length and triangulation bounds of G1 and G7, subdividing with mesh a small fixed fraction of clearance, deleting redundant centers and using additional separated points if necessary. Work with a common subdivision in each direction. On these disks the Taylor mode ratio of E4 can be chosen in $I$: in \sourceA{L14817-L14827}{A, lines~14817--14827} the two coefficient losses per degree are bounded by constants times $1+|\log a|+\log(1+\sup|z|)$ for disk radius $a$ in the flat chart. The frame prefactor may be arbitrary internally. The number of steps and ratios are $I$-bounded, so E4, taking the maximum modified energy error before choosing the common dyadic modes, gives total normalized leakage $o_I(1)$ with a common mode count. The exponential accuracy for the ideal composition is used in the inner limit at fixed data.
++At the checkpoint the marked integral Hodge maps into and out of the seed have gauge norms $O_I(1)$ by G3 and G7. Their shears preserve the product with external complex markers up to negligible distance by L4. On the dual use the flat polarization applied to the same marked vectors, clearing the fixed denominators. The dual translates span by nonsingularity. Select bases from the translates in each direction. For a given direction the shears on separate external coordinates compose by addition of their off-diagonal blocks, as the product of any two such strictly off-diagonal parts is zero. With separate external coordinates this gives full-rank blocks in both directions and Smith valuations in $I$ by the bounds on the integral matrices. To implement the translated shear, travel, apply the original shear at the checkpoint and return. The generating paths in G3 can be covered by $I$-boundedly many short disks with reciprocal radii and distances between consecutive distinct centers in $I$ in affine coordinates. This follows from the clearance, path length and triangulation bounds of G1 and G7, subdividing with mesh a small fixed fraction of clearance, deleting redundant centers and using additional separated points if necessary. Work with a common subdivision in each direction. On these disks the Taylor mode ratio of E4 can be chosen in $I$: in \sourceA{L14817-L14827}{A, lines~14817--14827} the two coefficient losses per degree are bounded by constants times $1+|\log a|+\log(1+\sup|z|)$ for disk radius $a$ in the flat chart. The frame prefactor may be arbitrary internally. The number of steps and ratios are $I$-bounded, so E4, taking the maximum modified energy error before choosing the common dyadic modes, gives total normalized leakage $o_I(1)$ with a common mode count. The exponential accuracy for the ideal composition is used in the inner limit at fixed data.
+ 
+ Take the external reading $x$ hot on the nonnegative band digits. It replaces the recentered markers by contraction and the one-carry bound in A \S{}H2, costing $O_I(1/\sqrt r)$ in scalar signal distance. Use E4 for the test product $(y,x)$, where $y$ is the seed, with the same baseline on both. For the cold baseline use the shear into the seed. The transformed external upper digits have conditional entropy given the original ones at least the upper digit count in nats minus $O_I(1)$, since the transpose sends main labels into external ones and that block has full rank with the stated Smith bound. Indeed its image has index with log bounded by the sum of the valuations times $\log 2$, and projection to upper digits loses at most the log count of the discarded lower digits. For the hot baseline use the reverse shear. Given all main labels and external upper digits, the transformed main labels recover the missing lower digits with ambiguity at most the kernel order of this full-rank block. This costs $O_I(1)$ nats. The external copy has as many coordinates as the seed. The two conditional entropies agree by invertibility of the ideal permutation. The tangent bound gives $d(E,UE)^2\ge2d(x,b_e)^2-o_I(1)$ for either baseline, in E4's notation. The fourth moment and swap comparisons of E4 apply, since the external readings are explicit and have $O_I(r)$ bits. The squared distances of $y$ to each anchor are therefore at least those of $x$ modulo $o_I(1)$. Their sum is at most the hot size, by A2. Equality holds for each.
+@@ -5309,5 +7459,5 @@ The tensor functionals, log volumes, centered cloud geometry and gap identities
+                 v=\frac{f\bigl(\begin{smallmatrix}E\\P\end{smallmatrix}\bigr)-f(E)}{\dim(\text{output})}.
+ \]
+-Here $f$ on the empty row system is zero. If the output dimension is $d$, an invertible output change $g$ adds $(\lambda_B/d)\log|\det g|$. A raw shift by $t$ uses the output factor $e^{t/\lambda_B}$. A join allows a sum of independent outputs, and a meet uses equal outputs. The gap from $x$ to $y$ is $v(y\vee x)-v(y)$. For an ordered pair let $F_{xy}(v)$ denote the directed gap after shifting $x$ by $-v$, in the units of the threshold. The laws of the relative variables give
++Here $f$ on the empty row system is zero. If the output dimension is $d$, an invertible output change $g$ adds $(\lambda_B/d)\log|\det g|$. A raw shift by $t$ uses the output factor $e^{t/\lambda_B}$. A join allows a sum of independent outputs, and a meet uses equal outputs. The gap from $x$ to $y$ is $v(y\vee x)-v(y)$. For any two points in that order let $F_{xy}(v)$ denote the directed gap after shifting $x$ by $-v$, in the units of the threshold. The laws of the relative variables give
+ \[
+   F_{xy}(v)=\mathbb E(\xi_{xy}-v)_+,\quad
+@@ -5384,5 +7534,5 @@ for $i\ge0$, $j\in e^{-1}\mathbb Z$, $j\ge-m_0$, $m_0=O_I(D)+O_k(1)$. The offset
+ \paragraph{Continuity before choosing the replica number.} We use \sourceZ{L9425-L9527}{Z, lines~9425--9527} internally. It is worth specifying why no effective modulus is hidden in this use. At fixed $k,\eta_0$ the norms in (T.3) grow exponentially in $D$. But on a complex line through a phase, the first $m$ nonconstant Taylor coefficients of either bridge operator have images whose sum has dimension $\le C_k(1+m)d_0$, $d_0$ the register dimension without modes. Indeed each corresponding coefficient of $(z-p)^{-D}\Phi_p$ has zero principal part at the input lifts. The pole divisor at the other punctures has degree $O_k(1+m)$. In $v^h=z-z_*(\tau)$ a derivative holding $z$ fixed adds $-z_*'(\tau)v^{1-h}\partial_v/h$, increasing the pole bound by at most $h$. Use the reciprocal coordinate at infinity, where differentiation of the polynomial divided by $(z-p)^D$ preserves vanishing. For coincidences pull the coefficients of each factor back separately to the normalization at the chosen phase. The dimension per component is at most one plus the divisor degree since principal parts have only constants in their kernel. Multiplication by $(z-p)^D$ followed by the output jet is one linear map from this bounded pole space times the register. Neither the divisor bound nor its degree uses the replica number. 
+ 
+-Taking $m=\lfloor cD\rfloor$, choose $c$ internally small to make the rank fraction arbitrarily small. Cauchy's bound for the remaining tail, after taking logs times $\lambda_B$, is at most $\lambda_B D(C_k+c\log q)+o_B(1)$ on a relative phase disk of radius $q$. Here $o_B$ is in the internal limit. The quantity $\lambda_B D$ is bounded above and away from zero at these fixed data independently of $n$. Thus shrinking $q$ beats any prescribed internal clipping threshold. For clarity, the relative matrix for two phases has the form $1+P+E$ with arbitrarily small rank fraction $\sigma$ of $P$, bounded $\lambda_B\log^+\|P\|$ at fixed data, and $\lambda_B\log\|E\|\le -N_0$ at any requested $N_0>0$. Use the telescoping product to get this form on the whole expression of matrices. Between raw shifts $\pm M_*$ of the origin, the leak bound is $\sigma(2M_*+\lambda_B\log^+\|P\|)+o_B(1)$ when $N_0>2M_*$. This follows by applying the singular value formula with source and target at the upper and lower shifts, respectively. For the resulting relative change of $U$ the opposite gap agrees by the determinant, and bounded support after clipping converts the gap to a distance estimate. This comparison gives continuity of the acted-on templates, uniform in $n$, also along phases converging in the cloud limit. The fourth-moment estimate in T1 justifies clipping uniformly. A finite net on the covered torus chosen by this modulus may be arbitrarily large internally. Its only cost is in the threshold for $n$ after selecting thermal data.
++Taking $m=\lfloor cD\rfloor$, choose $c$ internally small to make the rank fraction arbitrarily small. Cauchy's bound for the remaining tail, after taking logs times $\lambda_B$, is at most $\lambda_B D(C_k+c\log q)+o_B(1)$ on a relative phase disk of radius $q$. Here $o_B$ is in the internal limit. The quantity $\lambda_B D$ is bounded above and away from zero at these fixed data independently of $n$. Thus shrinking $q$ beats any prescribed internal clipping threshold. For clarity, the relative matrix for two phases has the form $1+P+E$ with arbitrarily small rank fraction $\sigma$ of $P$, bounded $\lambda_B\log^+\|P\|$ at fixed data, and $\lambda_B\log\|E\|\le -N_0$ at any requested $N_0>0$. Use the telescoping product to get this form on the whole expression of matrices. Between raw shifts $\pm M_*$ of the origin, the leak bound is $\sigma(2M_*+\lambda_B\log^+\|P\|)+o_B(1)$ when $N_0>2M_*$. This follows by applying the singular value formula with source and target at the upper and lower shifts, respectively. For the resulting relative change of $U$ the opposite gap agrees by the determinant. The singular log bounds on both the matrix and its inverse put the clipped input and its image between common enlarged shifts. This gives bounded support for the relative variable at fixed data. The sum of the two gaps is its first absolute moment, so this also controls the second moment. Removing the clipping costs at most twice its error by isometry. This comparison gives continuity of the acted-on templates, uniform in $n$, also along phases converging in the cloud limit. The fourth-moment estimate in T1 justifies clipping uniformly. A finite net on the covered torus chosen by this modulus may be arbitrarily large internally. Its only cost is in the threshold for $n$ after selecting thermal data.
+ 
+ \renewcommand{\thesection}{T4}\section{Recovering the seed product}\label{t4}
+@@ -5498,10 +7648,10 @@ The internal triangular comparison after taking the tolerance to zero gives the
+                \sqrt2\left(2b+\sqrt{(4L+b)(b+8Lf)}\right).
+ \]
+-Indeed in raw units the triangular window after local diagonal rescaling is a common lower bound, on qualifying windows, with normalized log volume at least the central value by subharmonicity applied to scaling the subdiagonals. On the remaining fraction the lower bound loses at most $4LR$ by clipping. The mean log volume before rescaling is the central value by telescoping and harmonicity, up to an error tending to zero with the internal tolerance. Rescaling adds at most $bR/2$ to this mean for each array. Thus the sum of directed gaps has mean at most $(b+8Lf)R$. The displayed bound follows from the support bound $4L+b$ on the relative variable in units of $R$ and this mean gap bound. The two rescalings move the repeated center by at most $2b$ in the same units. Choose $\theta$ and $H_0$ by the two numerical inequalities to make this less than $\epsilon$, using $1/P=o_I(1)$. For example take both $2(C'+1)\theta$ and $24L/H_0$ below $\epsilon^2/(10^5(L+1)^3)$. All prescribed constants and their inverses are bounded in $I$. By (T.7) the resulting root mean square distance is at most $2\epsilon+o_I(1)$.
++Indeed in raw units the triangular window after local diagonal rescaling is a common lower bound, on qualifying windows, with normalized log volume at least the central value by subharmonicity applied to scaling the subdiagonals. In fact, multiply each block $J_{i-j}$ for $i\ge j$ by $v^{i-j}$. At $v=0$ this repeats $J_0$. The diagonal has full row rank, with the constant lower summand still present, and at $|v|=1$ the changes are phases on input and output copies. Thus at each block length one can take a boundary value at least the central one and pass to the limit, where the phases preserve volume. On the remaining fraction the lower bound loses at most $4LR$ by clipping. The mean log volume before rescaling is the central value by telescoping and harmonicity, up to an error tending to zero with the internal tolerance. Rescaling adds at most $bR/2$ to this mean for each array. Thus the sum of directed gaps has mean at most $(b+8Lf)R$. The displayed bound follows from the support bound $4L+b$ on the relative variable in units of $R$ and this mean gap bound. The two rescalings move the repeated center by at most $2b$ in the same units. Choose $\theta$ and $H_0$ by the two numerical inequalities to make this less than $\epsilon$, using $1/P=o_I(1)$. For example take both $2(C'+1)\theta$ and $24L/H_0$ below $\epsilon^2/(10^5(L+1)^3)$. All prescribed constants and their inverses are bounded in $I$. By (T.7) the resulting root mean square distance is at most $2\epsilon+o_I(1)$.
+ 
+ \paragraph{Replacing templates by linear presentations.} Approximate $A(s,w)$ and $D_{\rm ref}$ to error $\epsilon$ each in macroscopic distance by lattice expressions $\mathcal A(s,w),\mathcal D$ on a common product $G_b$ of identity wires, with common origin factors allowed. The operations are joins, meets and raw shifts. We check the size bounds in \sourceZ{L10126-L10173}{Z, lines~10126--10173}.
+ 
+ \begin{itemize}
+-\item The two endpoints of the apartment midpoint in \sourceM{L8978-L9017}{M, lines~8978--9017} use permutations of wire products at temperatures of modulus at most four times the given amplitude. This works for a replicated alphabet of size at least four, which holds in the inner limit for a nontrivial wire. On active and auxiliary labels $x,y$ over the finite field, take top forms $x+y,y$ and bottom forms $x,x+cy$, $c\ne0,1$, on four distinct lines. At amplitude $a_*$, use temperature lists $((0,4a_*),(0,4a_*))$ and $((2a_*,0),(0,2a_*))$. Their midpoint has lists $((a_*,2a_*),(0,3a_*))$. At each endpoint the highest top and lowest bottom lines are distinct, so the temperatures pair in increasing order. At the midpoint $x$ carries the desired template and $y$ the complementary one. Omit trivial alphabets and use origins for zero amplitudes. Label permutations on finite fields have rational permutation matrices. Equalize auxiliary bit counts by origins, concatenate the temperature lists and pad each endpoint by its missing wires, with common subdivision at every breakpoint. This uses $I$-boundedly many groups. All bounds follow by counting the leaves in T4, using a single extra origin of matching size where required in the stabilized template construction. The bit count is $O_I(\rho)nB+o_B(B)$ at fixed $k,n$. The centered auxiliary state at a leaf has squared distance from the origin $O_I(1)$ by the wire and template formulas. Taking $a$ placements on separate copies with all other copies at the origin by successive geodesic means divides this squared error by $a$. Choose $a\in I$ using the worst bound and the number of leaves, accounting for less than $\epsilon/3$ of the error.
++\item The two endpoints of the apartment midpoint in \sourceM{L8978-L9017}{M, lines~8978--9017} use permutations of wire products at temperatures of modulus at most four times the given amplitude. This works for a replicated alphabet of size at least four, which holds in the inner limit for a nontrivial wire. On active and auxiliary labels $x,y$ over the finite field, take top forms $x+y,y$ and bottom forms $x,x+cy$, $c\ne0,1$, on four distinct lines. At amplitude $a_*$, use temperature lists $((0,4a_*),(0,4a_*))$ and $((2a_*,0),(0,2a_*))$. Their midpoint has lists $((a_*,2a_*),(0,3a_*))$. At each endpoint the highest top and lowest bottom lines are distinct, so the temperatures pair in increasing order. At the midpoint $x$ carries the desired template and $y$ the complementary one with bottom $3a_*$ and top $2a_*$, in the apartment convention of M. Omit trivial alphabets and use origins for zero amplitudes. Label permutations on finite fields have rational permutation matrices. Equalize auxiliary bit counts by origins, concatenate the temperature lists and pad each endpoint by its missing wires, with common subdivision at every breakpoint. This uses $I$-boundedly many groups. All bounds follow by counting the leaves in T4, using a single extra origin of matching size where required in the stabilized template construction. The bit count is $O_I(\rho)nB+o_B(B)$ at fixed $k,n$. The centered auxiliary state at a leaf has squared distance from the origin $O_I(1)$ by the wire and template formulas. Taking $a$ placements on separate copies with all other copies at the origin by successive geodesic means divides this squared error by $a$. Choose $a\in I$ using the worst bound and the number of leaves, accounting for less than $\epsilon/3$ of the error.
+ \item The endpoints are now $VG_b$ with $|\det V|=1$. The matrices satisfy (T.3)--(T.4) with constants in the same classes, uniformly for $0<\eta_0\le1$. Clip to $[G_b[-MR],G_b[MR]]$ for an integer $M\in I$. Use the chain $G_b,O,VO,VG_b$ and the fourth moment estimate in T1, giving squared clipping error $\le O_I(1)/M^2$. Choose $M$ to spend less than $\epsilon/3$ distance error.
+ \item For the fraction $a$ of the segment from $X$ to $Y$ in that interval use
+@@ -5566,5 +7716,5 @@ Let $\mathsf T$ be the tensor before scoring and put $\lambda=\lambda_B$ just in
+  E_h=\limsup_{p\to\infty}E_{h,p}.
+ \]
+-We have $i\ge0$, $j\in e^{-1}\mathbb Z$, $j\ge-pm_0$ as in (T.4), with $\lambda m_0=O_I(\sqrt\rho)$ at sufficiently large $B$ by (T.2), uniformly after taking the block-length limit. This last inequality need only hold for each fixed $k,n$ eventually, since $\lambda\,O_k(1)$ tends to zero. All the following tensor inequalities at fixed placements are the internal ones of \sourceA{L386-L414}{A, Theorem A.1}. The geometric functional is unchanged by translation. In fact, for any fixed nonzero tensor over the number field, its geometric value differs from the weighted archimedean sum of the expected local values by $O(\lambda)$ as $\lambda\to0$, by the two inequalities in A, Theorem~A.1(3). For the lower estimate on that sum bound the finite-place excesses by the scaled log norms. Their upper bounds vanish outside finitely many places. The archimedean sum is invariant by stationarity of the laws, proving the assertion.
++We have $i\ge0$, $j\in e^{-1}\mathbb Z$, $j\ge-pm_0$ as in (T.4), rounding the pole bound $m_0$ upward to an integer, with $\lambda m_0=O_I(\sqrt\rho)$ at sufficiently large $B$ by (T.2), uniformly after taking the block-length limit. This last inequality need only hold for each fixed $k,n$ eventually, since $\lambda\,O_k(1)$ tends to zero. All the following tensor inequalities at fixed placements are the internal ones of \sourceA{L386-L414}{A, Theorem A.1}. The geometric functional is unchanged by translation. In fact, for any fixed nonzero tensor over the number field, its geometric value differs from the weighted archimedean sum of the expected local values by $O(\lambda)$ as $\lambda\to0$, by the two inequalities in A, Theorem~A.1(3). For the lower estimate on that sum bound the finite-place excesses by the scaled log norms. Their upper bounds vanish outside finitely many places. The archimedean sum is invariant by stationarity of the laws, proving the assertion.
+ 
+ Gathering the temperature legs to $(R,0)$ costs per copy at most $(R+O_I((\lambda k)^2/R))(\log d_0+O_I(1))$. The gathered value is at most $(h-R)\log d_*$ per copy by rank. Since $\lambda^2\log d_0=O_I(\rho)$, the resulting upper bound per copy is $h\log d_*+O_I(R)$. Here moving an individual leg costs at most the distance times the log dimension by A. The total extra log dimension from the flags per copy is $O_I(1)$, and $d_*=q d_0$. The radial penalty now gives attainment of the maximum, since at fixed $p$ the negative range of $j$ is bounded and the sectors are finite. For a lower bound take the constant coefficient in the sector of balanced counts on the $q$ pivots alone. Each word supplies only identity wires of value at least $ph\log d_0$, and its flags and block indices give a direct sum on all occupied points. If $M_p$ counts those words, the extra gain is at least $h\log M_p$, since the direct sum parameter is the Gaussian width of the placement, at least the separation $h$ between the vertical lines (compare any two points, one on each). Also $\log M_p/p\to\log q$ internally, since balanced counts maximize the multinomial coefficient and there are at most $(p+1)^q$ choices. Subtract the bounded score allowance. This proves $|E_h|\le O_I(R)$ uniformly in $h$, and hub transport gives monotone decrease to $E_\infty$. Comparing these two estimates at any maximizing index, for sufficiently large $p$ at each fixed $h$, gives

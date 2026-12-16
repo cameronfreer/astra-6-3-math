@@ -1,0 +1,591 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -117,5 +117,5 @@ in uniform Schanuel, polynomial in the arithmetic data in fixed
+ dimension. A direct arithmetic corollary computes floors of towers
+ with positive algebraic bases. For towers of $3/2$ of height $n$
+-we obtain $2\uparrow^{12}(2n+3)$ bit operations in Knuth's notation.
++we obtain $2\uparrow^{10}(n+3)$ bit operations in Knuth's notation.
+ \end{abstract}
+ \maketitle
+@@ -170,12 +170,12 @@ and applies that function $a$ times. Every fixed number of arrows
+ gives a primitive recursive (PR) function. These functions are
+ increasing on the positive integers, are at least $2^x$, and
+-are nondecreasing in $j$, by induction. We use $\ell=10$ arrows
++are nondecreasing in $j$, by induction. We use $\ell=8$ arrows
+ for the auxiliary size estimates of Section~\ref{levels}.
+ 
+ \begin{theorem}[Simultaneous correction]\label{correction}
+ Assume the inputs specified in Section~\ref{inputs}.
+-Take $c_*=2\uparrow^{10}4$ and put
++Take $c_*=2\uparrow\uparrow 6$ and put
+ \[
+-               c(D)= (2\uparrow^{11})^{[D+1]}\max\{D,c_*\}.
++               c(D)= (2\uparrow^8)^{[c_*(D+1)]}\max\{D,c_*\}.
+               \tag{1.2}\label{exponent}
+ \]
+@@ -251,7 +251,9 @@ be integers. Suppose $p$ is bounded at $H_\infty$, with
+ $\supnorm{\operatorname{Im} z}\le H$. Put
+ \[
+-   C=c(D,u_0)=(2\uparrow^{11})^{[D+1]}\max\{D,u_0,c_*\},\qquad
+-   H_{\rm out}=\left\lfloor
++\begin{aligned}
++   C=c(D,u_0)&=(2\uparrow^8)^{[c_*(D+1)]}\max\{D,u_0,c_*\},\\
++   H_{\rm out}&=\left\lfloor
+                   \max\{H^C,H_\infty^{1/u_0}\}\right\rfloor .
++\end{aligned}
+ \]
+ Then Theorem~\ref{germ} holds for the tests $\scrA_D(H)$ with
+@@ -529,9 +531,10 @@ and~\ref{towercor} cover finite words of positive real algebraic
+ bases and in particular give
+ \[
+-                 2\uparrow^{12}(2n+3)
++                 2\uparrow^{10}(n+3)
+ \]
+-bit operations for the full floor in the original problem. Here
++bit operations for the full floor in the original problem, with a
++sharper nine-arrow version in \eqref{offset}. Here
+ $n$ is the numerical height. Proposition~\ref{flogic} gives the
+-corresponding bound with thirteen arrows for general first-order
++corresponding bound with eleven arrows for general first-order
+ decision as a function of bit length. Both algorithms can run
+ without evaluating their time bounds.
+@@ -1217,5 +1220,5 @@ $0\le r\le D$, $u_0,c\ge1$, $X_0\ge\max(D,u_0,c,c_*)$,
+ \[
+        \mathcal D(D,r-1,u_0,c)\quad\Longrightarrow\quad
+-       \mathcal D(D,r,u_0,2\uparrow^{11}X_0).
++       \mathcal D(D,r,u_0,(2\uparrow^8)^{[c_*]}X_0).
+ \]
+ \end{proposition}
+@@ -1223,9 +1226,10 @@ $0\le r\le D$, $u_0,c\ge1$, $X_0\ge\max(D,u_0,c,c_*)$,
+ Iterating, starting at $c=\max(D,u_0,c_*)$ and taking $X_0=c$ at every step,
+ gives Theorem~\ref{split}. We prove the proposition by contradiction.
+-If it fails, take counterexamples for arbitrarily large $X_0$ and
+-pass to an ultrapower with $X_0$ infinite. Throughout the proof
++If it fails for every candidate $c_*$, let $c_*$ tend to infinity,
++take a counterexample for each candidate with $X_0\ge c_*$ and
++pass to an ultrapower, so both $c_*$ and $X_0$ are infinite. Throughout the proof
+ use the cut $I=I_\ell(X_0)$ of Section~\ref{sizes} and put
+ \[
+-     C=2\uparrow^{11}X_0,\qquad
++     C=(2\uparrow^8)^{[c_*]}X_0,\qquad
+      k=\max\{H^{\lfloor C/4\rfloor},H_\infty^{1000(c+1)}\},
+ \]
+@@ -1235,4 +1239,6 @@ use the cut $I=I_\ell(X_0)$ of Section~\ref{sizes} and put
+   H_2=\max(H_1,H_\infty).
+ \]
++Since $c_*$ exceeds each ordinary iteration count, $C$ exceeds the
++cut $I_8(X_0)$, as do its first two logarithms.
+ Thus $D,r,u_0,c\in I$, $\log k>I$, $H$ has a subpower bound, and
+ \[
+@@ -2242,6 +2248,9 @@ $v$ is a quotient of the lattice modulo $2^v$, so the stabilizer
+ of the marked basis acts trivially on it. More explicitly, identify
+ a band with digit endpoints $a,a+j$ with the lattice modulo $2^j$
+-by multiplying by $2^{a+j}$. Use a retained source embedding to write
+-the instructions on the arithmetic fiber in the marked basis.
++by multiplying by $2^{a+j}$. Before applying U, fix an arbitrary
++retained source embedding to express the instructions in the marked
++basis. All retained source embeddings give the same instructions
++on these short bands by the root marking, so this does not constrain
++the subsequent choice by U.
+ A packet-$i$ embedding carries the chosen root tuple to the
+ $g_i$-translate in the analytic marking. Thus on this band the
+@@ -2441,6 +2450,6 @@ the inputs to Theorems~\ref{correction} and~\ref{germ}.
+ Suppose $p\in\cG_{a,b}$ is bounded at $H$ and satisfies equations
+ in $\scrA_D(H)$ isolating it on the graph in the open $e^{-H}$
+-ball about $p$. Then each nonzero test in $\scrA_D(H)$ has modulus
+-at least $\exp(-H^{c(D)})$ at $p$. Moreover
++ball about $p$. Then every $P\in\scrA_D(H)$ with $P(p)\ne0$ satisfies
++$|P(p)|\ge \exp(-H^{c(D)})$. Moreover
+ \begin{equation}\label{scloc}
+    \dim_\Q\langle\theta,z_1,\ldots,z_a\rangle_\Q
+@@ -2456,5 +2465,5 @@ $d+1$ coordinates take a nonzero integer polynomial relation.
+ Increase $H$ to include these finitely many witnesses and to ensure
+ isolation. Use the statement $\mathcal D(D,d,1,c)$ of
+-Section~\ref{descent} with $c=(2\uparrow^{11})^{[d+1]}\max(D,c_*)$.
++Section~\ref{descent} with $c=(2\uparrow^8)^{[c_*(d+1)]}\max(D,c_*)$.
+ It gives $p'=p$ with $r'\le d$. By Theorem~\ref{germ} the logarithms
+ and period lie in the rational span of $\theta$ and $z_i$ for
+@@ -2554,5 +2563,5 @@ For an absolute integer $C$ there is an algorithm computing
+ $\lfloor t_n\rfloor$ in at most
+ \[
+-                     2\uparrow^{12}\big(2(n+S)+C\big)
++                     2\uparrow^9\big((c_*+1)(n+S)+C\big)
+ \]
+ bit operations, including arbitrary changes of the base along the
+@@ -2618,5 +2627,5 @@ For the bounds use the original full word. Put
+    K&=2^{2S+4},& B_0&=K+1,& B_{j+1}&=K^{B_j+2},\\
+    r&=n+m+2,& H&=2K B_n+100(r+1)!,&
+-    e&=(2\uparrow^{11})^{[r+1]}\max(D,c_*).
++    e&=(2\uparrow^8)^{[c_*(r+1)]}\max(D,c_*).
+  \end{aligned}
+ \]
+@@ -2669,18 +2678,18 @@ Let $M=2^{P_*+1}(C'_n+1)B_n$. The rounding cost is elementary
+ in $M,n,S$, by the single-variable algebraic tests, with at most
+ $O(M)$ grid comparisons per step. Here and below the word is given
+-by its indices in binary. Write $s=n+S$. With $C$ sufficiently
+-large the first $s+C-3$ iterations of $(2\uparrow^{11})$ at one
++by its indices in binary. Write $s=n+S$. With $C_0$ sufficiently
++large the first $s+C_0$ applications of $(2\uparrow^8)$ at one
+ give a number strictly exceeding $D,c_*,H,C'_n$ and the preliminary
+ cost. Indeed those recursions use a fixed elementary function
+ iterated at most linearly many times in $s$. Such a bound is
+ dominated by two arrows with a sufficiently large linear argument,
+-hence by $2\uparrow^{12}(s+C-3)$. Of the $s+3$ remaining iterations
+-use $r+1\le s+3$ to bound $e$. Since the seed was strictly larger,
+-the result is at least $2\uparrow^{10} e$ and also at least the
+-first seed. More precisely the result dominates ten arrows applied
+-to the maximum of $e$ and that first seed, using
+-$2\uparrow^{11}(t+1)=2\uparrow^{10}(2\uparrow^{11}t)$.
+-This absorbs the elementary expressions for $P_*,M$ and the cost.
+-There are $2s+C$ iterations altogether, as asserted.
++hence by $2\uparrow^9(s+C_0)$. Use $c_*(s+3)$ further
++iterations of eight arrows, of which $c_*(r+1)$ suffice to
++bound $e$. Since the seed was strictly larger, the result is
++at least seven arrows applied to the maximum of $e$ and that seed,
++using $2\uparrow^8(t+1)=2\uparrow^7(2\uparrow^8t)$ and the growth
++from the seed itself. This absorbs the elementary expressions
++for $P_*,M$ and the cost. Enlarging the constant to
++$C=C_0+3c_*$ gives the claimed bound.
+ \end{proof}
+ 
+@@ -2696,5 +2705,5 @@ On input $n\ge0$ the integer algorithm below computes
+ $\lfloor t_n\rfloor$ and hence its parity in at most
+ \[
+-                   2\uparrow^{12}(2n+3)
++                   2\uparrow^{10}(n+3)
+ \]
+ bit operations. If $n\ge1$ and the output integer has $s$ bits,
+@@ -2702,5 +2711,5 @@ a second bound for the same algorithm is
+ \[
+  (4s+20)^{11e_n},\qquad
+- e_n=(2\uparrow^{11})^{[n+1]}\max(2n+1,c_*).
++ e_n=(2\uparrow^8)^{[c_*(n+1)]}\max(2n+1,c_*).
+ \]
+ In particular the floor and parity functions are primitive recursive.
+@@ -2846,9 +2855,6 @@ binary input and output. This is at most $(4s+20)^{11e_n}$
+ since $H_n\le4s+20$, $n\le H_n^{e_n}$ and $H_n^{e_n}>2^{150}$.
+ 
+-To give a bound in $n$ alone, take
+-\begin{equation}\label{offset}
+-     C=\min\{j\ge1:2\uparrow^{12}(j+2)>c_*\}.
+-\end{equation}
+-We have $H_n\le e_n$. Indeed $B_0=2$,
++To give a bound in $n$ alone, note that $H_n\le e_n$.
++Indeed $B_0=2$,
+ $B_{j+1}=2^{B_j+1}$ gives $t_j\le B_j$ and
+ $B_j+2\le2\uparrow\uparrow(j+3)$ by induction.
+@@ -2857,19 +2863,30 @@ $T\le B_{n-1}$ and $2x+16\le 2^x$ at $x=2\uparrow\uparrow(n+2)\ge16$.
+ For $n\ge2$ use $2n+1\ge n+3$, and for $n=1$ use
+ $2\uparrow^4 3=2\uparrow\uparrow 65536$.
+-The cost bound is therefore at most $2^{e_n^3}\le 2\uparrow^{10}e_n$.
++The cost bound is therefore at most $2^{e_n^3}\le 2\uparrow^7 e_n$.
+ 
+-By \eqref{hier} the number $2\uparrow^{12}(2n+C+2)$ starts
+-at one and applies eleven arrows $2n+C+2$ times. For $n\ge1$
+-the first $n+C+1$ iterations give a number strictly greater than
+-$\max(2n+1,c_*)$, by \eqref{offset} and $2^{n+2}>2n+1$.
+-The remaining $n+1$ iterations therefore give at least
+-$2\uparrow^{10}e_n$, since
+-\[
+-       2\uparrow^{11}(t+1)=2\uparrow^{10}(2\uparrow^{11}t).
+-\]
+-By Proposition~\ref{numericalstep} below one may use
+-$c_*=2\uparrow^{10}4$, hence $C=1$. This also covers the
+-immediate output at zero. Bounded simulation of the machine
+-transitions gives primitive recursion.
++We claim the sharper bound
++\begin{equation}\label{offset}
++                 2\uparrow^9\big((c_*+2)(n+1)\big)
++                     \ \le\ 2\uparrow^{10}(n+3)
++\end{equation}
++for the numerical $c_*=2\uparrow\uparrow 6$ justified in
++Proposition~\ref{numericalstep}. In the left side the first
++$n+3$ applications of eight arrows starting at one give a
++number strictly greater than $\max(2n+1,c_*)$. Indeed three
++applications already give $2\uparrow^8 4>2\uparrow\uparrow 6$,
++and each step at least doubles its input. There remain at
++least $c_*(n+1)$ applications for $n\ge1$. By
++\[
++            2\uparrow^8(t+1)=2\uparrow^7(2\uparrow^8 t)
++\]
++the result is at least $2\uparrow^7 e_n$, which absorbs the
++cost. For the last inequality in \eqref{offset},
++$2\uparrow^{10}3=2\uparrow^9 4>2(c_*+2)$, and increasing the
++right argument by one at least doubles the value. Thus
++$2\uparrow^{10}(n+2)\ge(c_*+2)(n+1)$ for $n\ge1$.
++The immediate return at zero trivially satisfies both cost
++bounds, with \eqref{offset} comparing them for positive $n$.
++Bounded simulation of the machine transitions gives primitive
++recursion.
+ \end{proof}
+ 
+@@ -6289,6 +6306,6 @@ and be a locally isolated solution of a list from $\scrA_D(H)$
+ on the complex graph. For a PR function $b(D)$ the open ball of
+ radius $\exp(-H^{b(D)})$ at $p$ contains no other solution on
+-the graph. With a change of $b$ every nonzero test from
+-$\scrA_D(H)$ at $p$ has modulus at least this radius. The data
++the graph. With a change of $b$ every $P\in\scrA_D(H)$
++with $P(p)\ne0$ satisfies $|P(p)|\ge\exp(-H^{b(D)})$. The data
+ of Theorem~\ref{germ} are available at $p$ itself with $B$
+ polynomial for $D$ in $H$.
+@@ -8581,27 +8598,48 @@ order or list. Commutators have at most $2^{m+1}$ terms per test.
+ There is no recursive call to the forcing construction on a newly
+ introduced slot. Allow $\mathcal C_6$ for constructing the lists,
+-expanding their tensor diagrams and using the valuation calculation
+-on the expanded flags. For the simultaneous presentation of all
+-frame vectors and orders and their sums and intersections allow
+-$\mathcal C_7$. These bounds apply on one generic stratum.
+-Restarting on the excluded locus has depth at most the dimension
+-of the original parameter space and costs at most $\mathcal C_8$.
+-All members at the next dimension are bounded by a step applied
+-to the total preceding size.
++expanding their tensor diagrams and using the valuation calculation on the expanded flags.
++The frame vectors, their indices and all the values of $m$
++in the final construction of G5 are specified on the original
++stratum before processing any one of them. Use the same estimates
++in parallel. No computed flag is used as the input transverse
++flag of another construction. Take the common products of the
++covers and perform the last sums and intersections by direct sums,
++the diagonal and addition. This includes the final valuation
++and adaptation tests on the resulting diagram. They amount to
++a further application of G4 on the expanded expressions and
++ordinary operations on lists of matrices. They remain in
++$\mathcal C_6$. Thus this is the bound on one generic stratum
++including all the frame vectors. Restarting on the excluded
++locus has depth at most the dimension of the original parameter
++space and costs at most $\mathcal C_7$. All members at the next
++dimension are bounded by a step applied to the total preceding size.
+ 
+ \paragraph{G6--G8 and R1--R2.}
+-Projection and lifting for the charts use elimination and algebraic
+-functions with a loop through the number of coordinates. For
+-instance the finite root lists and the subdivisions into cones are
+-bounded by determinants, factorials and elimination in the format
+-at that step. The estimates on one chart use the cohomology
+-bounds already counted and real elimination, including for the
+-witnesses of the compactness assertion in G7. Bounding the possible
+-splitting types in R1 requires algebraic elimination on one finite
+-list bounded in advance by the permutation estimate. The
+-specialization and coordinate calculations in R2 use the same
+-polynomial bounds as G1. These operations after the G5 restart
+-are bounded by finite compositions with $\mathcal C_8$, allowing
+-$\mathcal C_9$ also for their use along a list.
++Start with the output of the stratification just made. Each
++subsequent calculation is on these presentations. In particular
++we included the leading coefficients used in G8 among the open
++conditions in G5. Shrinking to keep any further regular data
++invertible for a new finite projection requires only the chart
++construction on its complement. It does not require new
++transverse flags there.
++
++For G6 one coordinate step uses projection, powers, a root
++list by connected components, subdivision by minors and the
++semialgebraic extremum calculation of G1. These are within
++$\mathcal C_4$. Induction on the number of coordinates, with
++the ascent after the descent, costs $\mathcal C_5$. Working on
++finite projections and their complements uses at most
++$\mathcal C_6$, allowing a repetition in every dimension.
++For G7 the paths, matrices, metric constants and witnesses of the
++calibration use the preceding G1 operations and real elimination.
++G8 uses the pivot and valuation data already obtained or one
++more G4 order test and the same bounds. For R1 the permutation
++estimate bounds the list before performing elimination on the
++cover presentations. R2 uses the finite algebra and
++specialization calculations of G1. Thus $\mathcal C_6$ suffices
++on one entry, also for the calculations following the G6
++chart construction. Even processing the whole resulting list
++in sequence uses at most $\mathcal C_7$. Composing this with
++the bound for the stratification stays at $\mathcal C_7$.
+ 
+ \paragraph{Grid, flags and arithmetic.}
+@@ -8625,5 +8663,5 @@ depending on $k$, and the size of the large list used for saturation
+ in T6 are never taken to belong to $I$.
+ 
+-This gives the allowance $\ell=10$ throughout. The reduction of
++This gives the allowance $\ell=8$ throughout. The reduction of
+ Theorem~\ref{decision} and the numerical arguments of
+ Sections~\ref{ground}--\ref{cert} use further primitive recursions.
+@@ -8641,6 +8679,5 @@ hypotheses, an upper bound on the decision time, and also on the
+ time in Corollary~\ref{points}, is
+ \[
+-          2\uparrow^{12}(2\uparrow^{11}(L+C))
+-                   \le 2\uparrow^{13}(L+C)
++          2\uparrow^{11}(L+C)
+ \]
+ for an absolute integer $C$. Here $L$ includes the formula length
+@@ -8649,7 +8686,7 @@ and any requested precision $p$ in unary.
+ 
+ \begin{proof}
+-We give the accounting including the order of the numerical
+-bounds, since treating every call to correction as a new iteration
+-of twelve arrows gives a larger estimate.
++The order of the numerical estimates matters. We bound the
++dimensions in every call to correction before using a single
++common bound on the separation exponents.
+ 
+ \paragraph{Formulas.}
+@@ -8745,18 +8782,13 @@ no iteration of the decision bound. This proves that $\mathcal C_9$
+ suffices throughout on the enlarged inputs.
+ 
+-Finally $Y=2\uparrow^{11}(L+C_0)$ for a sufficiently large
+-absolute $C_0$ dominates $D_0,c_*$ and the initial inputs.
+-Indeed it dominates a fixed number of iterations of ten arrows
+-even after allowing $L$ iterations from one to reach $L$.
+-Then $c(D_0)\le 2\uparrow^{12}(2Y+1)$, allowing $Y$ iterations
+-of eleven arrows from one to attain the starting size and at most
+-$Y+1$ more to form the exponent. A fixed number of applications of
+-ten arrows on the enlarged size is absorbed by one application of
+-eleven arrows. This gives $2\uparrow^{12}(2Y+2)$, which is within
+-the asserted bound after increasing $C$. For the last inequality in
+-the proposition observe that
+-$2\uparrow^{13}(t-1)\ge 2\uparrow^{11} t$ for $t\ge4$, since already
+-$2\uparrow^{13}3=2\uparrow^{12}4\ge 2\uparrow^{11}4$ and each step
+-applies twelve arrows.
++Finally $c(D_0)$ itself has an estimate of class $\mathcal C_8$.
++Its definition iterates eight arrows $c_*(D_0+1)$ times from
++$\max(D_0,c_*)$, with fixed $c_*$. Thus composing with this
++calculation leaves the full bound in $\mathcal C_9$ as a function
++of $L$. For an absolute integer $C$ this is bounded by
++$2\uparrow^{11}(L+C)$. Indeed, in the iteration of ten arrows
++from one, use $L$ steps to reach at least $L$, then a fixed
++number to exceed the starting constants and perform the fixed
++compositions for the class bound.
+ \end{proof}
+ 
+@@ -8768,5 +8800,5 @@ algorithms would only have an existence bound if one stopped with
+ Proposition~\ref{step} without Sections C1--C6. Put
+ \begin{equation}\label{largeexponent}
+- \Phi(v)=2\uparrow^{13}v,\qquad
++ \Phi(v)=2\uparrow^{11}v,\qquad
+  \mathfrak b(N)=\Phi^{[1000]}(N+2^{20}).
+ \end{equation}
+@@ -8968,6 +9000,6 @@ suffices before one regular gap estimate.
+ In total $2^{p^2}$ updates suffice. We may start with $d$ in
+ place of $v$ and include the \emph{fixed number} $c(d)$
+-among the starting data. We have $c(d)\le 2\uparrow^{12}(2d+3)$
+-since $2\uparrow^{12}3>c_*$ and $2^{d+2}>d$.
++among the starting data. We have $c(d)\le 2\uparrow^{10}(d+3)$
++by the comparison in \eqref{offset} with $n=d$.
+ The first $\lfloor v/2\rfloor$ iterations
+ defining $\Phi(v)$ already reach a number $y>2^{p^2+2}+d$.
+@@ -8978,5 +9010,5 @@ $2\uparrow\uparrow\lfloor v/2\rfloor$ exceeds that tower
+ for $v\ge2^{20}$. Also $y>c(d)$ since even the iteration
+ before reaching $y$ exceeds $2d+3$. One additional application
+-of $(2\uparrow^{12})$ gives $y$ iterations of eleven arrows
++of $(2\uparrow^{10})$ gives $y$ iterations of nine arrows
+ \emph{from one}. The first $\lfloor y/2\rfloor$ reach $y$
+ or more, and each further application dominates $U(t)c(d)$
+@@ -10729,25 +10761,17 @@ scale will still play no part.
+ 
+ \begin{proposition}\label{numericalstep}
+-One may take $c_*=2\uparrow^{10}4$ in
++One may take $c_*=2\uparrow\uparrow 6$ in
+ Proposition~\ref{step} and Theorem~\ref{split}.
+ \end{proposition}
+ 
+ \begin{corollary}\label{numericaloffset}
+-The integer tower algorithm in Corollary~\ref{towercor} may be
+-bounded by
+-\[
+-                          2\uparrow^{12}(2n+3)
+-\]
+-bit operations. In \eqref{floorbound} one may take
+-\[
+-         e_n=(2\uparrow^{11})^{[n+1]}
+-                        \max\{2n+1,2\uparrow^{10}4\}.
+-\]
++With $c_*=2\uparrow\uparrow 6$ the algorithm of
++Corollary~\ref{towercor} has the two numerical bounds of
++\eqref{offset} for positive $n$. In particular for all $n\ge0$
++it uses at most $2\uparrow^{10}(n+3)$ bit operations.
+ \end{corollary}
+ 
+-\begin{proof}[Deduction]
+-We have $2\uparrow^{12}3=2\uparrow^{11}4>2\uparrow^{10}4$.
+-Thus \eqref{offset} gives $C=1$.
+-\end{proof}
++The deduction from Proposition~\ref{numericalstep} is given
++at the end of Section~\ref{tower}.
+ 
+ Here and below the budgets are deliberately much larger than needed.
+@@ -10760,6 +10784,6 @@ in an ultrapower alone would give no such numerical conclusion.
+ For this part put
+ \[
+-   b=2\uparrow^6 4,\qquad b_1=2\uparrow^7 4,\qquad
+-   b_2=2\uparrow^8 4,\qquad b_3=2\uparrow^9 4 .
++   b=2^{2^{32}},\qquad b_1=b^8,\qquad
++   b_2=b^{16},\qquad b_3=b^{32} .
+ \]
+ Take integers $x,u$ with $b_3\le x\le u$. The number $x$ bounds
+@@ -10767,5 +10791,5 @@ the sizes that are to stay bounded, and $u$ is the reciprocal of
+ an accuracy requested in the conclusion. In particular an assertion
+ $O_I(1)$ must have a bound depending on $x$ alone if we will use it
+-with an accuracy finer than that bound. For $s=5,10$ we will charge
++with an accuracy finer than that bound. For $s=5,8$ we will charge
+ an estimate $h$ applications of $s$ arrows if the following hold.
+ \begin{enumerate}
+@@ -10902,5 +10926,5 @@ error is at most
+ The last inequality follows as above or by using the first
+ application to exceed $u+a(m+1)$. Thus the propagation consumes
+-only two applications at the outer count of ten arrows.
++only two applications at the outer count of eight arrows.
+ This is ordinary finite induction on the inequalities, even
+ when the errors of the original step enter by roots or through
+@@ -11020,8 +11044,9 @@ ranks and the valuation test & 6\\
+ G5 & Requests for a given vector, expansion of diagrams
+ and evaluation of minors & 7\\
+-G5 & Frame vectors and required indices on the generic stratum & 8\\
+-G5 & Dimension of the remaining parameter space & 9\\
++G5 & Frame vectors and indices in parallel, then sums,
++intersections and final pivots & 7\\
++G5 & Dimension of the remaining parameter space & 8\\
+ G6--G8, R1--R2 & Processing the resulting list, including
+-charts and restricted covers & 10\\
++charts and restricted covers & 8\\
+ \bottomrule
+ \end{tabular}
+@@ -11084,5 +11109,16 @@ bounds apply to an array of formulas for all output tests,
+ including the polynomials for their branches.
+ The order of the loops, in particular the choice of $L_*$
+-before expanding the commutators, is that proved in
++Section~\ref{levels}. In the last three rows the count is by
++composition. For clarity, charge a single list of independent
++vector and index requests with their total length before forming
++the final pivots. Products of covers and the sum and diagonal
++matrices can be formed all at once. On the projected strata the
++coordinate induction in G6 is a loop of operations from the first
++five rows, and its use along the dimension descent for projections
++costs at most seven arrows. Subsequent paths, rank and calibration
++tests, orders and restricted cover calculations require at most
++the first six rows for each item. Processing the resulting lists
++can therefore still use eight arrows. Neither loop goes back to
++the construction of the generic stratum in G5.
+ Section~\ref{levels}.
+ 
+@@ -11229,5 +11265,5 @@ These calculations fit the last row of the table.
+ Consequently all numerical bounds on formats and on the
+ constants in G1--G8 and R1--R2 can use $b_1$ applications
+-of ten arrows in C1. This includes the point-height multipliers,
++of eight arrows in C1. This includes the point-height multipliers,
+ with the actual heights retained as variables, and the application
+ of the power gaps to the analytic estimates. In this last
+@@ -13439,5 +13475,5 @@ the central oscillation test, and the exponents for the
+ speed bounds all admit bounds
+ \[
+-               (2\uparrow^{10})^{[b_1]}x .
++               (2\uparrow^8)^{[b_1]}x .
+ \]
+ This includes the constants in the shuttle and checkpoint
+@@ -13931,5 +13967,5 @@ precision before applying the parallel estimates, and
+ one may repeat the list bound with these enlarged data.
+ Allowing $b$ fixed repetitions of these bounds for the
+-seven sections still fits $b_1$ applications of ten
++seven sections still fits $b_1$ applications of eight
+ arrows. The choices for the preliminary band, the
+ gauge exponents, the bridge circle and the central
+@@ -13958,5 +13994,5 @@ each final measured size to $1/y$ at every pair
+ of the selected embeddings. It suffices to require
+ \[
+-                 r=\log k\ge (2\uparrow^{10})^{[b_2]}y ,
++                 r=\log k\ge (2\uparrow^8)^{[b_2]}y ,
+ \]
+ with input errors and subpower bounds as in C1 at
+@@ -14676,5 +14712,5 @@ before and after a traversal. Each loop can be
+ charged at six arrows by C1. Even allowing $b$
+ successive lists of such traversals in every
+-group, and using ten arrows for each estimate,
++group, and using eight arrows for each estimate,
+ this costs less than $b_1$ applications. The
+ call to C4 uses another $b_1$ applications
+@@ -14682,5 +14718,5 @@ with the increased precision specified above.
+ The final maxima and exponentiations and the
+ backward requirements of C1 are therefore
+-covered by $b_2$ applications of ten arrows.
++covered by $b_2$ applications of eight arrows.
+ This proves the asserted bound in C5.
+ 
+@@ -14690,11 +14726,13 @@ We finish the proof of Proposition~\ref{numericalstep}.
+ In the proof of Proposition~\ref{step} take ordinary integers
+ \[
+-       X_0\ge\max\{D,u_0,c,2\uparrow^{10}4\},\qquad
+-       C=2\uparrow^{11}X_0,\qquad
+-       w_*=(2\uparrow^{10})^{[b_3]}X_0.
++\begin{aligned}
++       X_0&\ge\max\{D,u_0,c,c_*\}, & c_*&=2\uparrow\uparrow 6,\\
++       C&=(2\uparrow^8)^{[c_*]}X_0, &
++       w_*&=(2\uparrow^8)^{[b_3]}X_0 .
++\end{aligned}
+ \]
+-Then $C>2^{2^{w_*}}$. Indeed $X_0\ge 2^{b_3}$,
+-and after the first $\lfloor X_0/2\rfloor$ iterations
+-from one there remain more than $b_3+2$ iterations.
++Then $C>2^{2^{w_*}}$. Indeed $b_3=2^{2^{37}}$,
++while $c_*=2^{2^{65536}}$, leaving more than two
++iterations after reaching $w_*$.
+ For $k$ as in Section~\ref{descent} we have
+ \begin{equation}\label{initialcap}
+@@ -15137,6 +15175,9 @@ lists are of subpower length as estimated
+ above. Take all minors of the one-copy
+ operators and their restrictions, at most
+-$2^{2s_0}$ for each matrix with both sides
+-at most $s_0$. Include this count in the
++$2^{2s_0}$ for each matrix of at most $s_0$ rows and columns.
++Here $s_0$ may be the sum of the dimensions of the domains and
++targets through order $m$, increased to at least $2^{20}$.
++Use at most $(m+1)^{D+1}$ for each jet or unit dimension and
++$q_*$ for the polynomial summand. Include the minor count in the
+ multiplier. Thus the total multiplier of
+ $L_0$ can again be required to be at most
+@@ -15163,6 +15204,6 @@ composition, adjustment of the right
+ hand side or passage to orthogonal
+ summands uses sums of these log bounds
+-and the log of the number of blocks,
+-using the operator norm for the whole
++and the log of the number of distinct layers or summands
++in a sum of operators, using the norm for each whole
+ integer layer. The triangular frame
+ inverse has the negative off-diagonal
+@@ -15187,5 +15228,11 @@ uses the same maximum before and after
+ an integer layer. Alternatively, for
+ a sum of more than two terms add the
+-log arity to the maximum. This proves
++log arity to the maximum. Including both forward passes and
++the frames, $2^{14}\cdot100(D+1)(m+1)$ binary operations
++per path of successive norm bounds suffice. For
++$S=D+m+s_0+1\ge2^{20}$ this is less than $100S^4$.
++Starting with the maximum of one, the normalized arity costs and
++the single-block log bounds, even quadrupling at each operation
++fits the multiplier above. This proves
+ the asserted log bound $k^{1-3\lambda}$
+ by including the multiplier in the
+@@ -15239,7 +15286,7 @@ comparison between embeddings, including
+ the errors in representing the specified
+ flag. This is possible by C2--C5.
+-For example in C5 use $100y$ for the
+-accuracy parameter and include the
+-sizes of the elementary constructions
++For example, increase $v$ first to include the preliminary
++bounds in C5 and the sizes of the elementary constructions
++of A2 in C4, then use $100y$ in C5. Image loss and the two
+ of A2 in C4. Image loss and the two
+ inequalities for lists in U use the
+@@ -15254,5 +15301,6 @@ nested interchanges. If necessary for
+ their individual inputs request the
+ finer $2^{-1000(v+1)^6}/y$ in C4 to
+-pay for the sums, or apply the backward
++pay for the sums, including this as a lower requirement on the
++geometric accuracy in C5, or apply the backward
+ precision rule of C1 to these operations
+ with C3. Only the first precision is
+@@ -15381,9 +15429,9 @@ loops with the bound of C1, including
+ the return over the lists for error
+ requirements. This is less than $b_1$
+-applications of ten arrows per group.
++applications of eight arrows per group.
+ Including C2--C5 and even allowing
+ $b$ uses of these groups both forwards
+ and backwards costs less than
+-$100 b^2 b_2<b_3$ applications of ten
++$100 b^2 b_2<b_3$ applications of eight
+ arrows at $X_0$. In particular all the
+ required lower bounds on $\log k$ and

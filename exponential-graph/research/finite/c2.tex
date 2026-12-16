@@ -1,0 +1,296 @@
+\renewcommand{\thesection}{C2}\section{Costs of the finite geometric data}\label{c2}
+
+We now apply C1 to the finite calculations of
+Section~\ref{levels}. All formats include dimensions, degrees,
+the number of entries, integer bit lengths and the extension
+and chart data of G1. Replace several bounds by their maximum,
+increasing it to include the length of any list to be processed
+as a whole. In this section $v\ge b_3$ is the current bound.
+
+\paragraph{Array operations.}
+We record ample numerical allowances for these operations.
+An array computation on at most $v$ matrices, of side, degree,
+coefficient size in bits, number of variables and field degree
+at most $v$, can use the following estimates.
+\begin{enumerate}
+\item In the calculations on a single array use ordinary dense
+arrays and rational arithmetic. For convenience bound a string
+of at most $2^{2^{v^{100}}}$ scalar rational operations on
+formal polynomials by $(2\uparrow)^{[12]}v$ in output format,
+including all choices of signs or zero pivots. Here a scalar
+operation adds, subtracts, multiplies or divides two fractions,
+without requiring relatively prime displays. At a stage with maximum
+degree and logarithmic coefficient size $l\ge v$, a sum or product
+has these parameters at most $(4l)^4$ by counting
+$(2l+1)^v$ monomials. Powers of $4l$ with exponent multiplied
+by at most eight per operation therefore suffice. More explicitly
+one may use $(8v)^{8^a}$ after $a$ scalar operations.
+The number of branches is at most $3^{a+1}$, and counting even
+dense coefficients through this degree still fits the allowance.
+Treat extension-field entries by their multiplication tables and
+invert by minors. For a rational function field use the displayed
+variables. In each use one can count the base-field operations
+after expanding the table products.
+\item Here are bounds for the operation counts used with that
+rule. Sums, products, derivatives, translations, contractions,
+substitution of a polynomial at each variable, determinants,
+exterior powers and tensor products on the indicated arrays
+can be expanded by choosing at most $v^3$ terms or indices
+from lists of length at most $(2v)^{4v^2}$ in a term. A minor
+uses at most $v!$ summands, and reduction and inversion in
+one extension use at most $(2v)^{4v^2}$ further operations per
+scalar. For a single univariate projection in
+Section~\ref{realeq}, use degrees at most $4(v+1)^2$ for the
+products and root polynomials. Enumerate at most $3^v$ queried
+products. Divisions can use one cancellation per degree, each
+updating the coefficient list. Use powers of the companion
+matrix through the product degree plus twice the quotient
+dimension for the trace, and diagonalize by a pivot or a single
+sum of two vectors per pivot. This takes fewer than
+$3^v(10v)^{30}$ scalar operations before extension arithmetic.
+The same bound suffices for the gcd projection in the complex
+case. In a descent step of the polynomial linear system in G1
+the determinant has degree at most $v^2$, and the remainders
+are taken on products of degree at most $4(v+1)^2$. Recording
+the equations in the new arrays only requires coefficient
+extraction. For a Smith pivot with initial entries of bit size
+$v$ take at most $2^v+1$ reductions, each with at most
+$4(v+1)^2$ row or column operations. Use the same size estimate
+for integers with Euclidean division. Each of these calculations
+fits the operation allowance with room for enumerating all
+indices. If an output array is used as a new input, start the
+estimate again at its new bound.
+\item The elementary numerical root bounds used with elimination
+can use the same allowance per operation. A univariate polynomial
+of size $v$ has root bound $1+2^v$ over the integers. A lower
+bound on the nonzero discriminant of a square-free integer
+polynomial is one. Bounding its other factors by twice the
+root bound and charging the power of the leading coefficient
+costs less than $2^{(10v)^5}$ in reciprocal separation.
+Take the square-free part and clear denominators first, with
+the preceding array estimates. For algebraic data use the
+number-field table and polynomial norm, or include the
+isolating conditions in the elimination. For a semialgebraic
+bound in G1 depending on $R$, use twice one plus the largest
+root bound in $R$ for the nonzero coefficient polynomials.
+Beyond this threshold, bounding each linear factor from below
+by $R/2$ suffices for the power estimate. Bound a finite
+extremum on the remaining interval by a new elimination and
+the same root calculation.
+\end{enumerate}
+
+To clarify the count of such estimates, here is a grouping
+of the iterations. An entry in the middle column specifies
+what is iterated. Calculations on whole arrays with the same
+input bound are performed in parallel, recording their total
+size. The last column gives the number of arrows per application
+for bounding that row. The finite list in a row can also be
+processed sequentially if an iteration over it is indicated.
+\begin{center}\small
+\begin{tabular}{@{}p{.18\linewidth}p{.68\linewidth}r@{}}
+\toprule
+Location & Work and iteration variable & Arrows\\
+\midrule
+G1 & One projection or variable reduction, array and root rules,
+one lattice pivot & 1\\
+G1 & Variables in elimination and membership, lifting in reverse
+order, lattice pivots & 2\\
+G1 & Coordinates for an algebraic sample, dimensions for finite
+projections or triangulation, local clearing and twists & 3\\
+G1 & List of paths or induced maps, resolution and cochain degrees
+for a coherent term & 4\\
+G1--G3 & Form degrees, successive connecting maps, one presentation
+and its pairings and periods & 5\\
+G2--G4 & Words and lists of associated presentations, derivative
+ranks and the valuation test & 6\\
+G5 & Requests for a given vector, expansion of diagrams
+and evaluation of minors & 7\\
+G5 & Frame vectors and required indices on the generic stratum & 8\\
+G5 & Dimension of the remaining parameter space & 9\\
+G6--G8, R1--R2 & Processing the resulting list, including
+charts and restricted covers & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is explicit slack for fixed compositions within the table.
+For one use of the array rules allow $100$ ordinary
+exponentiations. Bundle at most $10^6$ such uses in succession
+before a loop, per pass, and after it. At higher rows allow
+$10^6$ successive operations of the preceding rows or loops of
+them in each of these positions. Each loop folds to two
+applications of the next arrow count by C1. In particular, even
+charging the previous fixed compositions anew at each row costs
+at most $(10^{12})^{20}<b$ applications at the final count.
+The repetitions involving variable dimensions or list lengths
+are essential in this grouping. To spell out why only fixed
+compositions are left, at a projection step use the coefficient
+tests, monic equations, trace radical, primitive coordinate,
+factor equations, new coordinate expressions and nonvanishing
+tests from G1, each by array operations and elimination or
+membership. For a triangulation step replace these by the root
+list, coincidences and signs, interpolation, faces and flags of
+faces. All subsets or branches of one list can be enumerated
+together with their preceding formulas. A sample in an algebraic
+closure over a function field uses projection to one coordinate
+and then the next, bounding algebraic degrees by the degrees
+of the resulting polynomials. Equivalently record the chosen
+finite possibilities as in R1, take all coordinate projections
+and then a primitive linear combination. At a cochain step
+use lifts, the finite Laurent contraction, matrix arithmetic and
+augmentation. The series for the contraction have length at most
+the number of columns plus one. At a form degree use those passes,
+one exterior differential and kernel and image arithmetic.
+At a tensor or flag step use direct sums, projections, graph
+conditions, multiplication, inversion and elimination, with
+one list of minors for each rank calculation. In these lists
+even assigning $100$ batches of array operations to each of
+the indicated tasks uses fewer than $10^6$ per pass. The
+bounds apply to an array of formulas for all output tests,
+including the polynomials for their branches.
+The order of the loops, in particular the choice of $L_*$
+before expanding the commutators, is that proved in
+Section~\ref{levels}.
+
+\paragraph{Fixed data and heights.}
+The compactification and comparison in G2 use equations of degree
+at most four in the indicated local frames. A projective bundle,
+the closure of a graph of a ratio, and the Segre embedding can
+all be presented by the displayed equations and polynomial
+elimination. Take the sixth power and use thirteen copies of the
+old boundary in the second compactification. The bidegree and the
+two marked linear spaces in G3 use only the stated degree plus
+one and a minimum of three. All auxiliary generic choices are
+by elimination on openings or by the degree grids. In G4 use
+the root of unity bound given there. The Tate generator is
+obtained from the same operations by the principal open
+$\Gm^2$. The powers to ensure unipotence, and the field degree
+for the lattice stabilizer, cost a factorial and a finite
+matrix count at the current bounds. For a list of needed
+point heights use the sum of their bounds after each operation.
+For an equation of degree at most $v$ in at most $v$ variables,
+specialization at height $h$ gives coefficient height at most
+\[
+          (2v)^{4v}(1+h)
+\]
+when the integer coefficients and the height and degree of
+the initial coefficient data are bounded in bits by $v$.
+This follows by the monomial count, the local triangle inequality
+and summation over places. For a root use the further $\log 2$ of
+Section~\ref{sizes}. Thus only the multiplier of $1+h$ enters
+the bound on the finite data.
+
+\paragraph{Topological and analytic sizes.}
+For the cutoff in G1 take a smooth function increasing from zero to
+one across the indicated gap with derivative at most four divided
+by the gap, by smoothing a piecewise linear function inside the
+gap. The normalized partition then has derivative bounded by
+$100(d+1)^3$ in the projection coordinates in projective
+dimension $d$. Upper bounds for period integrals use sums
+of absolute values on the chain representatives. After projection
+to any $p$ coordinates in a box of radius $R_0$ use $(2R_0)^p$
+times the bound on the cardinality of a regular fiber.
+Primitives, chain coefficients and pairings are in the table.
+This bounds the constants in $\exp(MD)$ using the semialgebraic
+power rule and taking logarithms, with $D$ the depth. Only
+the semialgebraic sets and the coefficients and derivatives on
+the supports used in G1 enter the bound. The Stokes comparison
+requires no numerical estimate of the subdivision for a homotopy.
+
+In G6 one projection step uses grids, the discriminant,
+factorials, coefficient bounds, simplicial subdivision by
+minors and lifts of a split cover by components. These are
+bounded by the first four rows. The radius margin after
+substituting powers $d!$ can use
+$1-8^{-1/d!}\ge 1/(2d!)$. If the maximum row sum in the
+monomial substitution is $l$ and the available enlargement
+is $1+\epsilon$, $0<\epsilon<1$, one can enlarge the source
+by $1+\epsilon/(4(l+1))$. For a polydisk with a spare radius
+$\eta$ and function bound $M$, first derivatives on the inner
+polydisk cost $M/\eta$ per coordinate. To preserve the lower
+bound $1/M$ for the factors chosen by the nearest-root rule,
+move at most $\eta/(8(d'+1)M^2)$ in $d'$ coordinates, taking
+half the spare radius for derivative estimates. These are
+elementary per projection step. The dimension loop fits five
+arrows. The extra arc chart uses a Jacobian minor and the
+implicit-function estimate of R2, applied also to the finite
+list of open conditions.
+
+In G7 each positive clearance used before applying the Schwarz
+estimate is obtained by real elimination or the path construction
+there. At endpoints of a line parameter with clearance $\eta$
+one may take detour radius $\min(1,\eta)/(16(d+1))$ for $d$ zeros.
+Unit disks rescaled to half this latter radius along the detoured
+path suffice. Subdivide the path by length into pieces of length
+at most a quarter of this radius. Each costs at most four in
+Poincar\'e length. For prescribed bounded semialgebraic shuttle
+loops their length can also be bounded by summing projected
+lengths with multiplicities as in G1. On a punctured disk use
+the coordinate of the upper half-plane. The length along one
+ray between depths $L_1,L_2$ is $|\log(L_2/L_1)|$ and one
+turn at depth $L$ costs $2\pi/L$. In the curvature calculation
+of G7 the reciprocal of $c_0$ is obtained by elimination.
+Consequently a length $l$ changes a flat norm by factors at
+most $\exp(8(1+c_0^{-1})l)$ in either direction. The change
+of the flag relative to unitary parallel transport can be
+bounded by the same exponential minus one in matrix norm,
+by the series for the transport equation. The loop of
+$\lfloor L\rfloor$ turns costs at most $2\pi$. Taking the
+finite logarithm of its matrix, with term count at most
+the rank, therefore gives the constant in the bound for
+$L\|N\|$ by the array rules. One can take $\epsilon$
+in the annulus calculation smaller than
+$1/(10^4(1+c_0^{-1}+L\|N\|)^2)$ using the upper bounds just
+given. This keeps the two changes of frame within $1/10$
+of the identity for $L$ sufficiently large by C1. Graph
+coordinates for subspaces in such a chart have norm at
+most two. The two geometric sums in G7 then give (G.7),
+for example with $c=\epsilon/64$ after using C1 to absorb
+the powers of $L$. A factor $k^M$ in a change of gauge uses
+the same rule. In particular $c$ here is chosen before the
+bridge depth multiplier $C$.
+
+All tests of (G.8), (G.9) and their finite calibration are
+real algebraic after forming the bounded lists of powers,
+flags, matrices and integers there. Choose the witnesses by
+elimination and use the integer upper bounds on those choices.
+The compactness argument is used only for existence in that
+test. The same reasoning applies to the frontier and continuity
+bounds of G8. To use Cauchy's estimate on a disk for the
+transport in G8, shrink first to have radius times coefficient
+bound at most one, giving norm at most three for the transport
+and inverse. A leading coefficient and the maximal order of
+division are bounded by G4. With numerator sup norm $M$ on
+radius $R$, division by $s^a$ at a zero of order at least $a$
+costs $R^{-a}$ by the boundary estimate. If the divided function
+has value of modulus at least $\delta$ at zero, radius
+$R\min(1,\delta R^a/(8M))/2$ suffices for a lower bound
+$\delta/2$ by Cauchy's estimate. Thus all these steps use
+only powers, reciprocal margins and the bounded algebraic
+calculations on the constants in the depth bounds. The factors
+involving the depth itself are retained in the displayed
+exponentials, then compared with the sampling exponent by C1.
+
+For R1 the length of the list to be tested is at most
+$(d!)^{1+\deg R}$, and $2\sum a_i\le d(1+\deg R)$.
+Use all splitting types, the bundle and smoothness equations,
+the separating element and its inverse differences and the
+coordinate-by-coordinate elimination in that order.
+The slope estimate takes the sum of the preceding multipliers
+of $1+h$, and multiplies by four for the splitting disk.
+In R2 include the finite base degree and $2^{d_0^2}$ before
+the factorial. Charge the additional radius loss by
+$e_0d_0^2\nu\log 4$ and use the displayed archimedean radius
+constants. No high-level frame entry enters the multiplier.
+These calculations fit the last row of the table.
+
+Consequently all numerical bounds on formats and on the
+constants in G1--G8 and R1--R2 can use $b_1$ applications
+of ten arrows in C1. This includes the point-height multipliers,
+with the actual heights retained as variables, and the application
+of the power gaps to the analytic estimates. In this last
+count even $b$ successive uses of the whole table, with $b$
+further elementary estimates between uses, cost less than
+$b_1$ by C1. The choices made here are independent of the
+accuracy used later in selecting the measurements.
+

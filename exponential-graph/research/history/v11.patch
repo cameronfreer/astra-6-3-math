@@ -1,0 +1,324 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -131,6 +131,6 @@ branches.
+ A direct arithmetic corollary computes floors of towers with positive
+ algebraic bases. For towers of $3/2$ of height $n$ the bit cost is at
+-most $F_{12}(n+C)$, with an absolute constant $C$ and a hierarchy
+-starting at exponentiation.
++most $2\uparrow^{12}(2n+C+2)$, with an absolute constant $C$
++and Knuth's iterated arrows.
+ \end{abstract}
+ \maketitle
+@@ -172,12 +172,19 @@ of complex conjugate pairs. Fixing a real structure will mean
+ fixing just one such involution.
+ 
+-We use increasing functions
++Use Knuth's arrows, with $j$ recording the number of arrows.
++Throughout, $f^{[a]}$ means $a$ iterations, with $f^{[0]}$
++the identity. In particular
+ \[
+- F_0(s)=2^{s+2},\qquad F_{j+1}(s)=F_j^{[s+1]}(s),
+- \tag{1.1}\label{hier}
++     2\uparrow x=2^x,\qquad
++     2\uparrow^{j+1}x=(2\uparrow^j)^{[x]}1\qquad(j\ge1).
++     \tag{1.1}\label{hier}
+ \]
+-where brackets mean iteration. Each $F_j$ for \emph{fixed} $j$ is
+-primitive recursive (PR). Write $\ell=10$. This is a generous allowance
+-for the construction bounds of Section~\ref{levels}.
++Here $(2\uparrow^j)$ in parentheses denotes the function of
++the right argument. Thus $(2\uparrow^j)^{[a]}x$ starts at $x$
++and applies that function $a$ times. Every fixed number of arrows
++gives a primitive recursive (PR) function. These functions are
++increasing on the positive integers, are at least $2^x$, and
++are nondecreasing in $j$, by induction. We use $\ell=10$ arrows
++for the auxiliary size estimates of Section~\ref{levels}.
+ 
+ \begin{theorem}[Simultaneous correction]\label{correction}
+@@ -185,5 +192,5 @@ Assume the inputs specified in Section~\ref{inputs}.
+ There is an absolute integer $c_*\ge3$ such that the following holds with
+ \[
+-              c(D)= F_{\ell+1}^{[D+1]}(\max\{D,c_*\}).
++               c(D)= (2\uparrow^{11})^{[D+1]}\max\{D,c_*\}.
+               \tag{1.2}\label{exponent}
+ \]
+@@ -258,5 +265,5 @@ be integers. Suppose $p$ is bounded at $H_\infty$, with
+ $\supnorm{\operatorname{Im} z}\le H$. Put
+ \[
+-   C=c(D,u_0)=F_{\ell+1}^{[D+1]}(\max\{D,u_0,c_*\}),\qquad
++   C=c(D,u_0)=(2\uparrow^{11})^{[D+1]}\max\{D,u_0,c_*\},\qquad
+    H_{\rm out}=\left\lfloor
+                   \max\{H^C,H_\infty^{1/u_0}\}\right\rfloor .
+@@ -462,9 +469,9 @@ and~\ref{towercor} cover finite words of positive real algebraic
+ bases and in particular give
+ \[
+-       F_{12}(n+C)\le 2\uparrow^{13}(3(n+C)+2)
++                 2\uparrow^{12}(2n+C+2)
+ \]
+ bit operations for the full floor in the original problem. Here
+ $n$ is the numerical height. Proposition~\ref{flogic} gives the
+-corresponding bound with fourteen arrows for general first-order
++corresponding bound with thirteen arrows for general first-order
+ decision as a function of bit length. Both algorithms can run
+ without the unknown absolute constants in the majorants.
+@@ -852,10 +859,12 @@ in the outer limit will have to be proved separately.
+ For an infinite positive integer $X_0$ in the ultrapower put
+ \[
+-        I=I_\ell(X_0)=\bigcup_{a\in\N}
+-                       [0,F_\ell^{[a]}(X_0)]\cap{}^*\N .
++         I=I_\ell(X_0)=\bigcup_{a\in\N}
++                        [0,(2\uparrow^\ell)^{[a]}X_0]\cap{}^*\N .
+ \]
+ The union is over ordinary integers. We call $I$ a cut. It is an
+-initial segment closed under $F_\ell$, hence under elementary
+-operations, and $F_{\ell+1}(X_0)$ is larger than everything in it.
++initial segment closed under $x\mapsto 2\uparrow^\ell x$,
++hence under elementary operations, and $2\uparrow^{\ell+1} X_0$
++is larger than everything in it. Indeed the first
++$\lfloor X_0/2\rfloor$ iterations from one already pass $X_0$.
+ Write $\log k>I$ for this last type of domination by the logarithm
+ of the integer scale $k$. The estimates on the cut are used only
+@@ -1109,5 +1118,5 @@ $0\le r\le D$, $u_0,c\ge1$, $X_0\ge\max(D,u_0,c,c_*)$,
+ \[
+        \mathcal D(D,r-1,u_0,c)\quad\Longrightarrow\quad
+-       \mathcal D(D,r,u_0,F_{\ell+1}(X_0)).
++       \mathcal D(D,r,u_0,2\uparrow^{11}X_0).
+ \]
+ \end{proposition}
+@@ -1119,5 +1128,5 @@ pass to an ultrapower with $X_0$ infinite. Throughout the proof
+ use the cut $I=I_\ell(X_0)$ of Section~\ref{sizes} and put
+ \[
+-     C=F_{\ell+1}(X_0),\qquad
++     C=2\uparrow^{11}X_0,\qquad
+      k=\max\{H^{\lfloor C/4\rfloor},H_\infty^{1000(c+1)}\},
+ \]
+@@ -2348,5 +2357,5 @@ $d+1$ coordinates take a nonzero integer polynomial relation.
+ Increase $H$ to include these finitely many witnesses and to ensure
+ isolation. Use the statement $\mathcal D(D,d,1,c)$ of
+-Section~\ref{descent} with $c=F_{\ell+1}^{[d+1]}(\max(D,c_*))$.
++Section~\ref{descent} with $c=(2\uparrow^{11})^{[d+1]}\max(D,c_*)$.
+ It gives $p'=p$ with $r'\le d$. By Theorem~\ref{germ} the logarithms
+ and period lie in the rational span of $\theta$ and $z_i$ for
+@@ -2378,6 +2387,6 @@ $i_1,\ldots,i_n$ in $\{1,\ldots,m\}$ put
+         t_0=\alpha_0,\qquad t_j=\alpha_{i_j}^{\,t_{j-1}} .
+ \]
+-All powers use real logarithms. Write $A_q(u)=2\uparrow^q u$ for
+-Knuth's notation, with $A_1(u)=2^u$ and $A_{q+1}(u)=A_q^{[u]}(1)$.
++All powers use real logarithms. We use the arrow convention
++of \eqref{hier}.
+ 
+ \begin{corollary}\label{mixedtower}
+@@ -2385,5 +2394,5 @@ For an absolute integer $C$ there is an algorithm computing
+ $\lfloor t_n\rfloor$ in at most
+ \[
+-        F_{\ell+2}(n+S+C)\le 2\uparrow^{13}\big(3(n+S+C)+2\big)
++                     2\uparrow^{12}\big(2(n+S)+C\big)
+ \]
+ bit operations, including arbitrary changes of the base along the
+@@ -2449,5 +2458,5 @@ For the bounds use the original full word. Put
+    K&=2^{2S+4},& B_0&=K+1,& B_{j+1}&=K^{B_j+2},\\
+    r&=n+m+2,& H&=2K B_n+100(r+1)!,&
+-   e&=F_{\ell+1}^{[r+1]}(\max(D,c_*)).
++    e&=(2\uparrow^{11})^{[r+1]}\max(D,c_*).
+  \end{aligned}
+ \]
+@@ -2500,19 +2509,18 @@ Let $M=2^{P_*+1}(C'_n+1)B_n$. The rounding cost is elementary
+ in $M,n,S$, by the single-variable algebraic tests, with at most
+ $O(M)$ grid comparisons per step. Here and below the word is given
+-by its indices in binary. For $x=n+S+C$ and $C$ sufficiently large,
+-$F_{\ell+1}(x)$ dominates $D,c_*,H,C'_n$ and the preliminary
+-calculation. Indeed these last recursions are bounded by iterations
+-of a fixed elementary function over a linear number of steps.
+-We have $e\le F_{\ell+1}^{[r+2]}(x)$, and one more application
+-absorbs all the elementary expressions for the cost, including
+-$H^e$. As $r\le n+S+2$, the result is at most $F_{\ell+2}(x)$.
+-For clarity the arrow estimate holds already for $x\ge1$.
+-Put $g(x)=2x+3$. We have $g(F_0(x))\le A_1(g(x))$ and inductively
+-\[
+- g(F_{j+1}(x))\le A_{j+1}^{[x+1]}(g(x))
+-   \le A_{j+1}^{[2x+3]}(1)=A_{j+2}(2x+3).
+-\]
+-Indeed $A_{j+1}^{[x+2]}(1)\ge2^{x+2}\ge g(x)$.
+-Take $j=\ell+1$ and use $2x+3\le3x+2$.
++by its indices in binary. Write $s=n+S$. With $C$ sufficiently
++large the first $s+C-3$ iterations of $(2\uparrow^{11})$ at one
++give a number strictly exceeding $D,c_*,H,C'_n$ and the preliminary
++cost. Indeed those recursions use a fixed elementary function
++iterated at most linearly many times in $s$. Such a bound is
++dominated by two arrows with a sufficiently large linear argument,
++hence by $2\uparrow^{12}(s+C-3)$. Of the $s+3$ remaining iterations
++use $r+1\le s+3$ to bound $e$. Since the seed was strictly larger,
++the result is at least $2\uparrow^{10} e$ and also at least the
++first seed. More precisely the result dominates ten arrows applied
++to the maximum of $e$ and that first seed, using
++$2\uparrow^{11}(t+1)=2\uparrow^{10}(2\uparrow^{11}t)$.
++This absorbs the elementary expressions for $P_*,M$ and the cost.
++There are $2s+C$ iterations altogether, as asserted.
+ \end{proof}
+ 
+@@ -2528,5 +2536,5 @@ There is an absolute integer $C$ such that the integer algorithm
+ below computes $\lfloor t_n\rfloor$ on input $n\ge0$ in at most
+ \[
+-           F_{\ell+2}(n+C)\ \le\ 2\uparrow^{13}\big(3(n+C)+2\big)
++                   2\uparrow^{12}(2n+C+2)
+ \]
+ bit operations. In particular both the full floor and its parity
+@@ -2551,5 +2559,5 @@ For a more specific precision bound put
+  B_0=2,\quad B_{j+1}=2^{B_j+1},\quad
+  H_n=2B_n+100(n+1)!,\qquad
+- e_n=F_{\ell+1}^{[n+1]}(\max(2n+1,c_*)).
++ e_n=(2\uparrow^{11})^{[n+1]}\max(2n+1,c_*).
+ \]
+ For $n\ge2$ we can apply $\mathcal D(2n+1,n,1,e_n)$ already at
+@@ -2594,5 +2602,5 @@ algorithm.
+ To give a conversion between constants, take
+ \begin{equation}\label{offset}
+-     C=\min\{j\ge1:F_{\ell+1}^{[j]}(j+1)>c_*\}.
++     C=\min\{j\ge1:2\uparrow^{12}(j+2)>c_*\}.
+ \end{equation}
+ The following generous cost estimate suffices. Put
+@@ -2608,5 +2616,5 @@ and integer powers by repeated multiplication. The number of bit
+ operations is at most
+ \[
+-                   2^{64}(V+1)^{10}\le F_0^{[2]}(M).
++                   2^{64}(V+1)^{10}\le 2^{2^M}.
+ \]
+ Here are implementation details for the first inequality, allowing
+@@ -2626,18 +2634,24 @@ This also covers input and output in binary. For the second
+ inequality use $M\ge64$ and $64+10+40M\log_2 M<2^M$.
+ 
+-The recursions give $H_n,C'_n\le F_0^{[2]}(B_n)\le e_n$.
++The recursions give $H_n,C'_n\le 2^{2^{B_n}}\le e_n$.
+ For example $C'_n\le(2B_n)^n$, $B_n\ge 4(n+1)$ and
+-$B_n\le F_0^{[n]}(2)$. Thus $M\le F_0^{[3]}(e_n)$ and the
+-cost is at most $F_0^{[5]}(e_n)\le F_\ell(e_n)$.
+-For $x=n+C$ with $n\ge1$ the first $C$ iterates of
+-$F_{\ell+1}$ at $x$ give a number strictly greater than
+-$\max(2n+1,c_*)$. The remaining $n+1$ iterates give at least
+-$F_\ell(e_n)$ since
+-$F_{\ell+1}(t+1)\ge F_\ell(F_{\ell+1}(t))$. This proves the time
+-bound for the stated $C$, also covering the immediate output
+-at zero. The arrow estimate follows as in
+-Corollary~\ref{mixedtower}. A PR time bound for the specified
+-algorithm gives primitive recursion by bounded simulation of
+-its transitions.
++$B_n+2\le 2\uparrow\uparrow(n+3)$ by induction.
++For $n\ge4$ use $2n+1\ge n+5$, and for $1\le n\le3$ use
++$2\uparrow^4 3=2\uparrow\uparrow 65536$.
++Thus $M\le 2^{2^{2^{e_n}}}$ and the cost is at most
++$(2\uparrow)^{[5]}e_n\le 2\uparrow^{10}e_n$.
++
++By \eqref{hier} the proposed time bound starts at one and
++applies eleven arrows $2n+C+2$ times. For $n\ge1$ the first
++$n+C+1$ iterations give a number strictly greater than
++$\max(2n+1,c_*)$, by \eqref{offset} and $2^{n+2}>2n+1$.
++The remaining $n+1$ iterations therefore give at least
++$2\uparrow^{10}e_n$, since
++\[
++       2\uparrow^{11}(t+1)=2\uparrow^{10}(2\uparrow^{11}t).
++\]
++This proves the bound, also covering the immediate output at
++zero. A PR time bound for the specified algorithm gives primitive
++recursion by bounded simulation of its transitions.
+ \end{proof}
+ \Part{Real exponential formulas}
+@@ -8165,5 +8179,5 @@ construction of the metric spaces.
+ 
+ Call a size estimate of class $\mathcal C_j$ if it is majorized
+-by a fixed number of iterates of $F_j$ at the maximum of its
++by a fixed number of iterates of $(2\uparrow^{j+1})$ at the maximum of its
+ positive integer inputs and an absolute constant. The following
+ conventions apply also to bounds on the sizes of whole lists.
+@@ -8173,13 +8187,20 @@ composition or maximum at level $j$ stays at level $j$.
+ \item A loop whose initial data, trip bound on the initial data
+ and single-step update are of class $\mathcal C_j$ has a bound in
+-$\mathcal C_{j+1}$. Indeed the number of $F_j$ iterates per update
+-is bounded by some ordinary integer $b$. A first fixed number of
+-applications of $F_{j+1}$ suffices to exceed the starting bound
+-and $b$ times the trip bound. One more application then suffices.
++$\mathcal C_{j+1}$. Indeed the number of applications of
++$(2\uparrow^{j+1})$ per update is bounded by some ordinary integer
++$b$. If the initial size is $t$, let $y$ bound both the starting
++data and the trip count by a fixed iterate at $t$. A fixed number
++of applications of $(2\uparrow^{j+2})$ at $t$ suffices to exceed
++$(b+1)y$. To see this, $t$ applications of $(2\uparrow^{j+1})$
++at one reach at least $t$, and an extra application of
++$(2\uparrow^{j+2})$ supplies any fixed number of further
++iterations for large $t$. Increase the initial constant for small
++inputs. One last application of $(2\uparrow^{j+2})$ now suffices,
++using $y$ iterations from one to attain $y$ followed by $by$ more.
+ In a branching procedure one may update a bound on the total
+ length including all children at a level and use the depth as the
+ trip bound.
+ \item Input sizes in $I_\ell(X_0)$ remain there for every
+-$\mathcal C_j$ bound with $j\le\ell$. The condition
++$\mathcal C_j$ bound with $j<\ell$. The condition
+ $\log k>I_\ell(X_0)$ supplies all the power comparisons used with
+ these estimates. We do not use closure under an algorithm just
+@@ -8330,6 +8351,6 @@ hypotheses, an upper bound on the decision time, and also on the
+ time in Corollary~\ref{points}, is
+ \[
+-          F_{12}(F_{10}(L+C))\le F_{13}(L+C)
+-                   \le 2\uparrow^{14}(3(L+C)+2)
++          2\uparrow^{12}(2\uparrow^{11}(L+C))
++                   \le 2\uparrow^{13}(L+C)
+ \]
+ for an absolute integer $C$. Here $L$ includes the formula length
+@@ -8340,5 +8361,5 @@ and any requested precision $p$ in unary.
+ We give the accounting including the order of the numerical
+ bounds, since treating every call to correction as a new iteration
+-of $F_{12}$ gives a larger estimate.
++of twelve arrows gives a larger estimate.
+ 
+ \paragraph{Formulas.}
+@@ -8434,12 +8455,18 @@ no iteration of the decision bound. This proves that $\mathcal C_9$
+ suffices throughout on the enlarged inputs.
+ 
+-Finally $Y=F_{10}(L+C_0)$ with a sufficiently large absolute
+-$C_0$ dominates $D_0,c_*$ and the initial inputs. Thus
+-$c(D_0)\le F_{12}(Y)$. A fixed number of applications of $F_9$
+-on this enlarged size is absorbed by
+-$F_{11}(F_{12}(Y))\le F_{12}(Y+1)$. Increase the absolute constant
+-in the argument of $F_{10}$ to obtain the stated bound. The last
+-two inequalities in the proposition follow by monotonicity and
+-the arrow calculation in Section~\ref{tower}.
++Finally $Y=2\uparrow^{11}(L+C_0)$ for a sufficiently large
++absolute $C_0$ dominates $D_0,c_*$ and the initial inputs.
++Indeed it dominates a fixed number of iterations of ten arrows
++even after allowing $L$ iterations from one to reach $L$.
++Then $c(D_0)\le 2\uparrow^{12}(2Y+1)$, allowing $Y$ iterations
++of eleven arrows from one to attain the starting size and at most
++$Y+1$ more to form the exponent. A fixed number of applications of
++ten arrows on the enlarged size is absorbed by one application of
++eleven arrows. This gives $2\uparrow^{12}(2Y+2)$, which is within
++the asserted bound after increasing $C$. For the last inequality in
++the proposition observe that
++$2\uparrow^{13}(t-1)\ge 2\uparrow^{11} t$ for $t\ge4$, since already
++$2\uparrow^{13}3=2\uparrow^{12}4\ge 2\uparrow^{11}4$ and each step
++applies twelve arrows.
+ \end{proof}
+ 
+@@ -9177,5 +9204,5 @@ The purpose of the grid is to assign one state to each pair of integer indices.
+ \renewcommand{\thesection}{A1}\section{Transfer rules}\label{a1}
+ 
+-The hypotheses on the hierarchy level in this proof have the following meaning. We use finitely many fixed primitive recursive bounds for the finite calculations. The level actually used for those estimates is counted in Section~\ref{levels}. More generally each PR function is dominated on sufficiently large inputs by some $F_l$ in \eqref{hier}. This follows by induction on composition and primitive recursion, bounding all arguments by the largest one and majorizing a primitive recursion of length $x$ by $x+1$ iterations of a common increasing majorant. A finite composition of already majorized functions can also be absorbed by increasing $l$. Our argument will sometimes require the same estimates on a cut generated by a new starting integer using a lower fixed level. We will indicate where this happens.
++The hypotheses on the hierarchy level in this proof have the following meaning. We use finitely many fixed primitive recursive bounds for the finite calculations. The level actually used for those estimates is counted in Section~\ref{levels}. More generally each PR function is dominated on sufficiently large inputs by some $(2\uparrow^l)$ in \eqref{hier}. This follows by induction on composition and primitive recursion, bounding all arguments by the largest one and majorizing a primitive recursion of length $x$ by $x+1$ iterations of a common increasing majorant. A finite composition of already majorized functions can also be absorbed by increasing $l$. Our argument will sometimes require the same estimates on a cut generated by a new starting integer using a lower fixed level. We will indicate where this happens.
+ 
+ Let $I=I_l(X)$ as in Section~\ref{sizes} and put $r=\log k>I$. Use $o_I$ and $O_I$ throughout. The following conventions are important.
+@@ -9184,13 +9211,13 @@ Let $I=I_l(X)$ as in Section~\ref{sizes} and put $r=\log k>I$. Use $o_I$ and $O_
+ \item At each fixed $k$ use the hypotheses of Section~\ref{inputs} for all the arbitrary finite auxiliary data to which they apply. These fixed-data statements transfer componentwise. In particular all limits taken at fixed $k$ to construct register spaces, group actions, distances, heat operations and tensor functionals are internal. There is no claim about the rates in these limits. The independently variable scale $k$ enters only in the estimates retained after these limits.
+ \item Inequalities in normalized units compare actual internal expressions up to additive $o_I(1)$. For large operands take the difference first. For normalized bounded quantities this is calculation in an ordered field. If an internal error is $o_I(1)$ for every internal choice from an internal set, its supremum is $o_I(1)$ by approximate maximization. Sums over internal lists of length in $I$ preserve this condition. Internal nonnegative error bounds may also be integrated against probability distributions, or measures of $I$-bounded total mass, by the same rule. A factor $k^{-v}$ for $v$ a margin absorbs arbitrary $I$-bounded factors and powers $(\log k)^a$, $a\in I$. In expressions with $e^{-v k^b}$ it similarly absorbs exponential losses with exponents smaller by a power margin. These rules follow by elementary inequalities using $r>I$ and closure of $I$ under exponentiation.
+-\item Conditions for every member of $I$ imposed monotonically on internal data can be met by countable saturation when finitely satisfiable. Use the cofinal sequence $F_l^{[a]}(X)$, $a$ standard, bounding whole internal initial segments at a time. This is not an assertion of saturation for an uncountable list of unrelated parameters. For the countable form, if the first $a$ conditions can be attained together for every standard $a$, choose a representative at input index $n$ attaining the longest jointly attainable prefix of length at most $n$. That length tends to infinity along the ultrafilter. All statements here can equally be interpreted as statements about sequences of ordinary inputs and choices.
++\item Conditions for every member of $I$ imposed monotonically on internal data can be met by countable saturation when finitely satisfiable. Use the cofinal sequence $(2\uparrow^l)^{[a]}X$, $a$ standard, bounding whole internal initial segments at a time. This is not an assertion of saturation for an uncountable list of unrelated parameters. For the countable form, if the first $a$ conditions can be attained together for every standard $a$, choose a representative at input index $n$ attaining the longest jointly attainable prefix of length at most $n$. That length tends to infinity along the ultrafilter. All statements here can equally be interpreted as statements about sequences of ordinary inputs and choices.
+ \end{itemize}
+ 
+-We use the following observation to avoid induction on external predicates. Suppose that a nonnegative internal list $e_0,\ldots,e_m$ has $m\in I$ and $e_0=o_I(1)$. Let $s$ be a fixed level and $l\ge s+2$. Suppose that for any index $i<m$ and any $a\in I$ above a common infinite $I$-bounded floor, for $J=I_s(a)$ the implication
++We use the following observation to avoid induction on external predicates. Suppose that a nonnegative internal list $e_0,\ldots,e_m$ has $m\in I$ and $e_0=o_I(1)$. Let $s\ge1$ be a fixed arrow count and $l\ge s+2$. Suppose that for any index $i<m$ and any $a\in I$ above a common infinite $I$-bounded floor, for $J=I_s(a)$ the implication
+ \[
+               e_i=o_J(1)\quad\Longrightarrow\quad e_{i+1}=o_J(1)
+  \tag{A.1}
+ \]
+-holds. Auxiliary size bounds required for this implication must already be bounded by that floor, and required small errors can be $o_I(1)$. Then all $e_i=o_I(1)$ uniformly. For any prescribed terminal index and $b$ above the floor in $I$, set $a_{\rm end}=b$ and $a_i=F_{s+1}(a_{i+1})$ backwards. All these integers are in $I$ by the iteration bound from $F_{s+2}(\max(m,b))$. The internal inequalities $e_i\le 1/a_i$ imply $e_{i+1}\le1/a_{i+1}$, since $a_i$ exceeds the cut generated at $a_{i+1}$ under $F_s$. More explicitly, if the asserted internal implication failed at any internal $i$, then for that $i$ the first inequality would give $e_i=o_J(1)$, with $J=I_s(a_{i+1})$, whereas $e_{i+1}>1/a_{i+1}$ would violate (A.1). Use ordinary internal induction on \emph{these inequalities}, then vary $b$. The reasoning also works with the maximum error at one level in place of $e_i$. This principle will only be used for a fixed number of nested arguments. It does not put a varying index in the first argument of the hierarchy.
++holds. Auxiliary size bounds required for this implication must already be bounded by that floor, and required small errors can be $o_I(1)$. Then all $e_i=o_I(1)$ uniformly. For any prescribed terminal index and $b$ above the floor in $I$, set $a_{\rm end}=b$ and $a_i=2\uparrow^{s+1}a_{i+1}$ backwards. All these integers are in $I$ by the iteration bound from $2\uparrow^{s+2}(m+b)$. The internal inequalities $e_i\le 1/a_i$ imply $e_{i+1}\le1/a_{i+1}$, since $a_i$ exceeds the cut generated at $a_{i+1}$ under $(2\uparrow^s)$. More explicitly, if the asserted internal implication failed at any internal $i$, then for that $i$ the first inequality would give $e_i=o_J(1)$, with $J=I_s(a_{i+1})$, whereas $e_{i+1}>1/a_{i+1}$ would violate (A.1). Use ordinary internal induction on \emph{these inequalities}, then vary $b$. The reasoning also works with the maximum error at one level in place of $e_i$. This principle will only be used for a fixed number of nested arguments. It does not put a varying index in the arrow count.
+ 
+ \renewcommand{\thesection}{A2}\section{Order and measurements before the grid construction}\label{a2}

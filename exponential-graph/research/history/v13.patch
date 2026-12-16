@@ -1,0 +1,861 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -122,15 +122,11 @@ bound on exponential arguments. We also give a power inequality
+ with constants independent of the number of tests and a tower bound
+ for unrestricted existential problems.
+-For sets defined over the rationals we obtain primitive recursive
+-bounds on generators of the ideal of all algebraic identities.
+-For lists formed by adjoining one exponential pair at a time
+-subject to a polynomial equation over the preceding field,
+-we give an algorithm for these generators that runs without
+-the unknown arithmetic constant, given definable analytic
+-branches.
++We compute generators of the ideal of all algebraic identities of
++a set defined over the rationals in primitive recursive time. For
++successive implicit exponential equations with specified branches
++there is a second algorithm that avoids the large arithmetic bound.
+ A direct arithmetic corollary computes floors of towers with positive
+-algebraic bases. For towers of $3/2$ of height $n$ the bit cost is at
+-most $2\uparrow^{12}(2n+C+2)$, with an absolute constant $C$
+-and Knuth's iterated arrows.
++algebraic bases. For towers of $3/2$ of height $n$ we obtain a
++bound of $2\uparrow^{12}(2n+3)$ bit operations in Knuth's notation.
+ \end{abstract}
+ \maketitle
+@@ -190,5 +186,5 @@ for the auxiliary size estimates of Section~\ref{levels}.
+ \begin{theorem}[Simultaneous correction]\label{correction}
+ Assume the inputs specified in Section~\ref{inputs}.
+-There is an absolute integer $c_*\ge3$ such that the following holds with
++Take $c_*=2\uparrow^{10}4$ and put
+ \[
+                c(D)= (2\uparrow^{11})^{[D+1]}\max\{D,c_*\}.
+@@ -256,7 +252,8 @@ In particular $r'\ge1+|J|$. In this form the conclusion retains the
+ rank information even when the number of tests is large or some
+ vanish to high order. It requires no prior independence conjecture
+-about the starting point. The constants in \eqref{exponent} are
+-existence constants. We will give an algorithm for the tower that
+-does not use their numerical values.
++about the starting point. We first prove \eqref{exponent} with
++an unspecified absolute integer $c_*\ge3$. Sections C1--C6
++give the numerical choice above. The algorithm for the tower
++does not use its value.
+ 
+ \begin{theorem}[Separate bounds for the point and the equations]\label{split}
+@@ -361,6 +358,6 @@ $\Q$ and over $\Qbar$. This includes computing the
+ transcendence degree of a tuple specified by a formula with
+ a unique solution. The algorithm for generators in this
+-generality is an existence result with an unevaluated
+-constant. In the proof the central case is
++generality uses the exponent in \eqref{exponent} via explicit
++bounds for short relations. The central case is
+ Theorem~\ref{alllog}. For an analytic branch cut out on
+ the exponential graph it bounds a basis of the entire
+@@ -372,6 +369,6 @@ degree of its exponential.
+ For functions or numbers obtained by successive algebraic
+ adjunctions and exponential pairs, Theorem~\ref{triangular}
+-gives a PR time algorithm that can be run without the unknown
+-constant. It allows implicit steps $P(z,e^z)=0$ with
++gives a second PR time algorithm that can run without the
++bound in \eqref{exponent}. It allows implicit steps $P(z,e^z)=0$ with
+ coefficients in the field already constructed, given formulas
+ for the chosen branches. It computes generators of all
+@@ -444,5 +441,5 @@ complex inputs in terms of $a$ and degree alone.
+ See Theorems~\ref{arithmeticT} and~\ref{complexT}.
+ The algorithm in Corollary~\ref{listT} for listing all
+-optima uses a relation bound with an unknown absolute constant.
++optima uses an explicit bound for the relation lattice.
+ 
+ Returning to the exponential graph, we can now remove
+@@ -469,5 +466,5 @@ and~\ref{towercor} cover finite words of positive real algebraic
+ bases and in particular give
+ \[
+-                 2\uparrow^{12}(2n+C+2)
++                 2\uparrow^{12}(2n+3)
+ \]
+ bit operations for the full floor in the original problem. Here
+@@ -475,5 +472,5 @@ $n$ is the numerical height. Proposition~\ref{flogic} gives the
+ corresponding bound with thirteen arrows for general first-order
+ decision as a function of bit length. Both algorithms can run
+-without the unknown absolute constants in the majorants.
++without evaluating their time bounds.
+ Corollary~\ref{wordsize} gives a second time estimate in terms
+ of the logarithmic sizes of the intermediate values.
+@@ -561,5 +558,7 @@ bounds from Theorem~\ref{split} and then obtain universal
+ exceptional sets on the exponential graph.
+ Section~\ref{levels} collects the
+-hierarchy bounds used for correction and numerical decision.
++arrow bounds used for correction and numerical decision.
++Section~\ref{parameters} gives exponents for the algorithms
++for ideals and for tori.
+ \item Sections G1--G8 control the geometric input to U. Sections
+ A1--A5 and E1--E4 give the estimates for the two-dimensional grid
+@@ -570,4 +569,6 @@ comparison. The last steps must select simultaneous witnesses for
+ tests prescribed before the choice of a grid, even though some
+ parameters used to recover a measurement are chosen afterwards.
++Sections C1--C6 give a finite version of the scale estimates
++and the starting constant for \eqref{exponent}.
+ \end{itemize}
+ 
+@@ -2533,21 +2534,27 @@ For the specific tower write
+ 
+ \begin{corollary}\label{towercor}
+-There is an absolute integer $C$ such that the integer algorithm
+-below computes $\lfloor t_n\rfloor$ on input $n\ge0$ in at most
++On input $n\ge0$ the integer algorithm below computes
++$\lfloor t_n\rfloor$ and hence its parity in at most
+ \[
+-                   2\uparrow^{12}(2n+C+2)
++                   2\uparrow^{12}(2n+3)
+ \]
+-bit operations. In particular both the full floor and its parity
+-are primitive recursive.
++bit operations. If $n\ge1$ and the output integer has $s$ bits,
++a second bound for the same algorithm is
++\[
++ (4s+20)^{11e_n},\qquad
++ e_n=(2\uparrow^{11})^{[n+1]}\max(2n+1,c_*).
++\]
++In particular the floor and parity functions are primitive recursive.
+ \end{corollary}
+ 
+ \begin{proof}
+-Use $a=n,b=0$ and for $n\ge1$ impose
++We first keep the dependence on $c_*$ visible. Use $a=n,b=0$
++and for $n\ge1$ impose
+ \begin{equation}\label{toweq}
+      2W_1=3,\qquad Z_j=Z_1 W_{j-1}\quad(2\le j\le n).
+ \end{equation}
+ Our point has $Z_1=L$, $W_j=t_j$. It is isolated on the graph
+-within radius one, even over $\C$, by the period of the first
+-logarithm and successive substitution.
++within radius one by the period of the first logarithm and
++successive substitution.
+ 
+ All $t_n$ for $n\ge1$ are nonintegral. Indeed the first two are
+@@ -2555,94 +2562,145 @@ $3/2$ and $3\sqrt6/4$, and the latter is irrational, so the preceding
+ argument also gives algebraic independence of
+ $\theta,L,t_3,\ldots,t_n$ for $n\ge2$.
+-For a more specific precision bound put
+-\[
+- B_0=2,\quad B_{j+1}=2^{B_j+1},\quad
+- H_n=2B_n+100(n+1)!,\qquad
+- e_n=(2\uparrow^{11})^{[n+1]}\max(2n+1,c_*).
+-\]
+-For $n\ge2$ we can apply $\mathcal D(2n+1,n,1,e_n)$ already at
+-$H_n$. Indeed the coordinates are monomials of degree at most two
+-in the $n$ displayed generators, with exponents zero or one and
+-multipliers from $\{1,3/2,3\sqrt6/4\}$. Among any $n+1$ columns
+-of exponents there is a nontrivial integral dependence with
+-coefficients at most $n!$ in modulus, by a maximal minor and one
+-more column (or a zero column). Equating the two products after
+-accounting for the multipliers and squaring gives a nonzero integer
+-binomial after clearing denominators. Its degree is at most
+-$2(n+1)!$ and its coefficient logs at most $10(n+1)!$, by the
+-squared multipliers $1,9/4,27/8$. The input bounds and
+-\eqref{toweq} are covered by $H_n$, since $1\le t_j\le B_j$.
+-Testing the nearest integer, which lies in $[1,B_n]$, gives
++
++\paragraph{Separation in terms of output length.}
++Let
++\[
++                 T=\lceil t_{n-1}\rceil,\qquad H_n=2T+20 .
++\]
++The sequence is increasing by induction, as $t_1>t_0$ and
++$f(x)=(3/2)^x$ is increasing. In particular $Z_j\le T$.
++The nearest integer to $t_n$ is at most $2^T+1$. Also
++$t_n<2^s$ and $\log_2(3/2)>1/2$, so $T\le2s$.
++
++For $n\ge2$ we can apply $\mathcal D(2n+1,n,1,e_n)$ at
++$H_n$. To see the hypothesis on any $n+1$ coordinates,
++if either $W_1$ or $W_2$ occurs use its defining equation.
++Among the remaining coordinates we have $U$, the entries
++$Z_1,Z_2,Z_3$ that occur in the system, and the $n-2$ groups
++\[
++              W_j,\ Z_{j+1}\quad(3\le j\le n),
++\]
++omitting $Z_{n+1}$. The first three arguments are multiples of
++$L$ by $1,3/2,3\sqrt6/4$. Two such arguments give a
++relation by equating their squared ratios to that of their
++multipliers. A pair from one group expresses $L$ as
++$Z_{j+1}/W_j$, so it gives a relation with any of those three
++arguments or with a pair from a second group. After clearing
++denominators these are nonzero integer polynomials of degree at
++most four with coefficients of modulus at most $216$. In the
++absence of these configurations one can take at most $n$
++entries. Thus the extra hypothesis holds. The size bounds
++for the equations \eqref{toweq} and for the nearest integer
++test also hold. Since the correction is the point itself,
+ \begin{equation}\label{floorbound}
+-              \dist(t_n,\Z)\ge \exp(-H_n^{e_n}) .
++               \dist(t_n,\Z)\ge \exp(-H_n^{e_n}).
+ \end{equation}
+-For $n=1$ this inequality is immediate as well.
+-
+-Here the simpler integer version of outward rounding suffices.
+-Return $1$ for $n=0$. Otherwise compute $B_j$ and
+-$C'_0=0,\ C'_{j+1}=B_{j+1}C'_j+2$ through $n$.
+-For $p=1,2,\ldots$ take $Q=2^{p+1}(C'_n+1)$ and restart from
+-$[1,1]$. At each step apply $f(x)=(3/2)^x$ to the two endpoints
+-and round outwards to the $1/Q$ grid. For input $P/Q$ compare
+-$f(P/Q)$ with $R/Q$ by comparing the integers
+-\[
+-                   3^P Q^Q,\qquad 2^P R^Q .
+-\]
+-One can simply scan $0\le R\le QB_{j+1}$ at step $j+1$.
+-Indeed $f([1,B_j])\subset[3/2,2^{B_j}]$ and rounding adds at
+-most one. The derivative is bounded by $B_{j+1}$ on this interval
+-of inputs. Thus each closed bracket contains $t_j$ and has width
+-at most $C'_j/Q$ by induction. At the last step return $h$ if
+-the bracket lies strictly between $h$ and $h+1$. Otherwise try
+-the next $p$. By \eqref{floorbound} this stops by
+-$P_*=2H_n^{e_n}+1$, since $C'_n/Q<2^{-p}$.
+-Neither the exponent nor the existence constant is used by the
+-algorithm.
+-
+-To give a conversion between constants, take
++For $n=1$ the same inequality is immediate.
++
++\paragraph{Integer algorithm.}
++We adapt outward rounding from \cite{Hand}, using square
++roots to keep the bit cost polynomial in the working precision.
++Return $1$ for $n=0$. Otherwise try $p=16,32,64,\ldots$,
++doubling at each retry. Put $Q=2^p$ and start from $[1,1]$.
++Use closed brackets with endpoints on the $1/Q$ grid.
++At each of $n$ steps do the following.
++\begin{enumerate}
++\item If the upper endpoint exceeds $p$, abort this trial and
++start the next from $[1,1]$.
++\item For each endpoint $x$ write
++$x=a+\sum_{i=1}^p d_i2^{-i}$ with $a$ integral, $d_i\in\{0,1\}$.
++To enclose $f(x)$, start at one and multiply by the factors
++$(3/2)^{2^{-i}}$ for $d_i=1$ in order, then by $3^a/2^a$.
++Use the following bounds in place of each root. Set
++$l_0=h_0=3Q/2$ and compute
++\[
++ l_i=\lfloor\sqrt{Q l_{i-1}}\rfloor,\qquad
++ h_i=\lceil\sqrt{Q h_{i-1}}\rceil .
++\]
++Use $l_i/Q$ and round each multiplication down to the grid
++for the lower endpoint, $h_i/Q$ and round up for the upper.
++\end{enumerate}
++After $n$ steps, if the resulting bracket lies strictly between
++$h$ and $h+1$ for an integer $h$, return $h$. Test this with
++$h$ the floor of the lower endpoint. Otherwise try the next
++precision. Only integer operations are needed. The parameters
++$T,H_n,e_n$ never enter the algorithm.
++
++\paragraph{Proof of termination.}
++Each root bracket contains its factor and lies in $[1,\infty)$.
++Its width is at most $4/Q$, since square root has Lipschitz
++constant $1/2$ on this interval and rounding costs at most
++$2/Q$. For one fixed $x$, compare both rounding directions.
++At each product, rounding alone increases the ratio of the
++upper to the lower endpoint by a factor at most $(1+1/Q)^2$,
++since the lower result is still at least one. Each root
++contributes a factor at most $1+4/Q$. The final ratio is thus
++at most
++\[
++ (1+1/Q)^{6p+2}\le\exp(8p/Q)\le 1+16p/Q.
++\]
++In particular the width for one $x$ is at most $16p f(x)/Q$.
++By monotonicity the actual brackets contain the corresponding
++$t_j$. Put $A=2^{T+1}$. While the inputs are at most $T+1$,
++$f,f'$ are at most $A$, so the widths satisfy
++\[
++      \delta_{j+1}\le A(\delta_j+32p/Q),\qquad
++      \delta_j\le 32pj A^j/Q .
++\]
++For $p\ge8H_n^{e_n}$ the latter bound through $n$ is less than
++$\exp(-H_n^{e_n})$. Indeed $\log_2(32p)\le p/4$,
++$\log_2 n+n(T+1)\le H_n^{e_n}\le p/8$, and $5\log2>1$.
++Thus by induction every input upper endpoint is at most
++$T+1\le p$ and there is no abort. By \eqref{floorbound}
++this precision suffices. The last trial has
++$p\le R=16H_n^{e_n}$.
++
++\paragraph{Cost.}
++A generous bound on the total bit operations is
++\[
++                    2^{100}(n+R)^{10}.
++\]
++For clarity, take a fixed multitape machine using binary
++sweeps with a return to the units place. In a trial, the root
++bounds are at most $2Q$ by induction. Every partial product
++before the integral power is at most three, by the same ratio
++estimate and the true product at most $3/2$. Since $a\le p$,
++even the numerator after multiplying by $3^a$ is at most
++$3Q\,3^p$ before rounding. The next input is checked against
++$p$ before further evaluation. Use $m=16(n+p)$ bits for
++operands, squares in integer square root by bisection (initial
++upper bound the radicand plus one), shifted copies, counters
++and scratch results. One sweep with copying, shifting one place,
++comparison or addition, clearing and returning, uses at most
++$100m$ operations. Multiplication by shift and add uses at most
++$20m$ sweeps. Bisection uses at most $m$ steps, each costing
++at most $2^{16}m^2$ operations including the square. A root
++step, bit selection and product with rounding fit in
++$2^{20}m^3$ operations. For example one can shift a copy of
++the fractional bits and use repeated shifts by one for grid
++division. The final multiplication uses at most $p$ successive
++multiplications by three and at most $p$ shifts. With at most
++$R$ trials, $n$ steps per trial and $p$ root steps per endpoint,
++even $2^{24}m^3$ per root step including initialization, final
++multiplication and tests gives the stated bound, including
++binary input and output. This is at most $(4s+20)^{11e_n}$
++since $H_n\le4s+20$, $n\le H_n^{e_n}$ and $H_n^{e_n}>2^{150}$.
++
++To give a bound in $n$ alone, take
+ \begin{equation}\label{offset}
+      C=\min\{j\ge1:2\uparrow^{12}(j+2)>c_*\}.
+ \end{equation}
+-The following generous cost estimate suffices. Put
+-\[
+-       M=2^{P_*+1}(C'_n+1)B_n,\qquad V=M^{4M}.
+-\]
+-All powers, products, loop indices and comparison operands in the
+-algorithm are at most $V$. Indeed $Q,P,R\le M$ and each product to
+-compare is at most $(M+3)^{2M}$. Use binary integers on work tapes,
+-with addition, comparison, shifts and copies by sweeps starting
+-and ending at the units place, multiplication by shift and add,
+-and integer powers by repeated multiplication. The number of bit
+-operations is at most
+-\[
+-                   2^{64}(V+1)^{10}\le 2^{2^M}.
+-\]
+-Here are implementation details for the first inequality, allowing
+-head motions as operations. All elementary sweeps, including return
+-and clearing the destination, cost at most $100(V+1)$ operations
+-for numbers with at most $V+1$ bits. Use a fresh working copy of
+-the multiplicand and a shifting copy of the multiplier, and at
+-most $20$ sweeps for each of at most $V+1$ bits in a multiplication.
+-Each accumulator or shifted operand has fewer than $V+1$ bits
+-even allowing twice the input bit length. Each power costs at most
+-$2^{16}(V+1)^3$ operations including a descending counter. The
+-$B_j,C'_j$ can be recomputed in order for each scan using a fixed
+-number of tapes. The loops over $p,j,R$ and a final scan for $h$
+-cost at most $16(V+1)^3$ visits, each using fewer than $100$ powers,
+-multiplications and other elementary tasks, including bookkeeping.
+-This also covers input and output in binary. For the second
+-inequality use $M\ge64$ and $64+10+40M\log_2 M<2^M$.
+-
+-The recursions give $H_n,C'_n\le 2^{2^{B_n}}\le e_n$.
+-For example $C'_n\le(2B_n)^n$, $B_n\ge 4(n+1)$ and
+-$B_n+2\le 2\uparrow\uparrow(n+3)$ by induction.
+-For $n\ge4$ use $2n+1\ge n+5$, and for $1\le n\le3$ use
++We have $H_n\le e_n$. Indeed $B_0=2$,
++$B_{j+1}=2^{B_j+1}$ gives $t_j\le B_j$ and
++$B_j+2\le2\uparrow\uparrow(j+3)$ by induction.
++Thus $H_n\le 2\uparrow\uparrow(n+3)$, using
++$T\le B_{n-1}$ and $2x+16\le 2^x$ at $x=2\uparrow\uparrow(n+2)\ge16$.
++For $n\ge2$ use $2n+1\ge n+3$, and for $n=1$ use
+ $2\uparrow^4 3=2\uparrow\uparrow 65536$.
+-Thus $M\le 2^{2^{2^{e_n}}}$ and the cost is at most
+-$(2\uparrow)^{[5]}e_n\le 2\uparrow^{10}e_n$.
++The cost bound is therefore at most $2^{e_n^3}\le 2\uparrow^{10}e_n$.
+ 
+-By \eqref{hier} the proposed time bound starts at one and
+-applies eleven arrows $2n+C+2$ times. For $n\ge1$ the first
+-$n+C+1$ iterations give a number strictly greater than
++By \eqref{hier} the number $2\uparrow^{12}(2n+C+2)$ starts
++at one and applies eleven arrows $2n+C+2$ times. For $n\ge1$
++the first $n+C+1$ iterations give a number strictly greater than
+ $\max(2n+1,c_*)$, by \eqref{offset} and $2^{n+2}>2n+1$.
+ The remaining $n+1$ iterations therefore give at least
+@@ -2651,8 +2709,18 @@ $2\uparrow^{10}e_n$, since
+        2\uparrow^{11}(t+1)=2\uparrow^{10}(2\uparrow^{11}t).
+ \]
+-This proves the bound, also covering the immediate output at
+-zero. A PR time bound for the specified algorithm gives primitive
+-recursion by bounded simulation of its transitions.
++By Proposition~\ref{numericalstep} below one may use
++$c_*=2\uparrow^{10}4$, hence $C=1$. This also covers the
++immediate output at zero. Bounded simulation of the machine
++transitions gives primitive recursion.
+ \end{proof}
++
++The supplied integer implementation and separate certificate checker
++give the floors
++\[
++  1,\ 1,\ 1,\ 2,\ 2,\ 2,\ 2,\ 3,\ 3,\ 4,\ 5,\ 10,\ 86,\ 1499263005586576
++\]
++at heights $0$ through $13$, agreeing with the positive-height
++controls in \cite{Hand}. These finite checks need no arithmetic
++hypothesis. At height $13$ the last trial uses $p=128$.
+ \Part{Real exponential formulas}
+ 
+@@ -3697,5 +3765,5 @@ lower bounds for every required strict sign.
+ \section{A decision algorithm without the threshold}\label{cert}
+ 
+-The last bounds involve the existence constant $c_*$ of
++The last bounds involve the starting constant $c_*$ of
+ Theorem~\ref{correction}. We give a specific search algorithm that
+ does not need it. The following details ensure that the search for
+@@ -4686,6 +4754,6 @@ the bounds of Lemma~\ref{polygeo} for the last assertion.
+ \section{Bit algorithms on bounded boxes}\label{polycount}
+ 
+-A lower bound with an unspecified constant does not by itself
+-tell an algorithm when a tested equality is exact. We give a
++One can avoid evaluating the large exponents in the gap
++estimates even when testing exact equality. We give a
+ uniform procedure that exploits the small support relations
+ of Theorem~\ref{germ}. It uses \emph{polynomially many} choices
+@@ -5973,5 +6041,5 @@ original $p$.
+ 
+ \paragraph{Finding a bound.}
+-The bound just obtained uses an unknown absolute integer.
++The preceding estimate depends on the arithmetic exponent.
+ We give an algorithm using only $D,H$. For each bound
+ $B=1,2,\ldots$ test \eqref{rankset} with $P_i\in\scrA_D(H)$
+@@ -6556,11 +6624,7 @@ functions.
+ \end{theorem}
+ 
+-The assertion about an algorithm here is an existence result
+-with an unevaluated constant. We give a procedure with a size
+-bound as an extra input and prove that a PR function suffices
+-for that input. The proof of the bound uses the unknown
+-arithmetic constant. This differs from the algorithms for
+-testing a given identity, deciding formulas and computing
+-floors, which can run without it.
++The algorithm will use a finite list of possible algebraic
++charts, testing identities on each real analytic component.
++We first give the algebraic operations on such charts.
+ 
+ \subsection{Algebraic calculation}
+@@ -6812,19 +6876,61 @@ of the ideals over $\Q$. The empty set has the unit ideal.
+ Lemma~\ref{constructideal} proves the stated generator bounds.
+ 
+-Finally, given an upper bound on these description sizes,
+-enumerate every candidate polynomial up to the bound, retaining
+-all the identities. For algebraic coefficients check their
+-isolating data and quantify the uniquely specified complex
+-numbers in real and imaginary parts. Test vanishing by
+-Theorem~\ref{decision}. For a rational list use rational
+-candidates only. This procedure is PR in the formula and the
+-supplied bound. Its output generates the ideal because it
+-includes a generating list and is contained in the ideal.
+-This proves the claimed PR existence assertion.
++\paragraph{Computing generators.}
++Here is a concrete way to choose the list. In each component $C$,
++obtain the point by definable choice as in Corollary~\ref{points},
++and compute floors of its absolute coordinates. Choose an integer
++$H\ge2$ bounding one plus these floors, $10$ and the sizes of
++the lifted equations. These equations have coefficients in
++$\Q(i_{\C})$, so for their heights one can sum the bit lengths
++of all numerators and denominators plus two per coefficient.
++Increase $H$ also for rational constants in the encoding.
++The logarithmic arguments at the point are then bounded at $H$,
++since $|2\atan y_j|\le\pi$. Take these lifted equations for
++$P$ in \eqref{fullkernel}, which holds by their construction.
++
++For the next instructions let $b=\mathfrak b(D)$ from
++Section~\ref{parameters}. Start with $M=2$. For $a$ rounds set
++\[
++                K=(H+M)^b,\qquad M\ \leftarrow\ 2^{\,4(K+4)^{2b}} .
++\]
++This bounds the norms in a rational basis of $L(Y)$ consisting
++of integral rows. Indeed the two-polynomial additions in
++\eqref{bothrows} and their chart are covered at $K$.
++Lemma~\ref{linchart} gives the bound $\exp(K^b)$ in its case.
++In the other case \eqref{shortest} and its solution give
++$\log R_0\le\max(K+4,4b^2)$, also covered by the update.
++The uniform exponent used in those two estimates is justified
++in Section~\ref{parameters}. The number $q$ of independent
++rows need not be known.
++
++Try every list of at most $a$ independent integral rows with
++the resulting norm bound. For $P$ and the additions
++\eqref{bothrows} try all subsets of at most $D$ equations and
++all choices of a full row minor. For each use the generic
++fiber calculation of Lemma~\ref{chartideal} to list all its
++constructible candidates projected to the desired coordinates.
++If the fiber with the inequation is empty skip that chart.
++In other cases the proof of that lemma applies, since a
++nonzero square minor in the dependent variables always gives
++a finite generic fiber with the minor inverted. For a chart
++with no equations and no dependent variables use the full
++space. Compute generators for each candidate by
++Lemma~\ref{constructideal}. Keep each list all of whose
++generators vanish on the projection of $C$, by
++Theorem~\ref{decision} with the real and imaginary parts of
++algebraic coefficients specified by their isolating data.
++The combined lists generate exactly the required ideal of the
++projection of $C$. They contain generators of the true ideal
++by the final chart of Theorem~\ref{alllog}, and every included
++polynomial belongs to the ideal. Do this for both coefficient
++fields, then intersect over the components by the module
++calculation in Lemma~\ref{constructideal}. All loops have PR
++bounds in the previously specified data, so the entire algorithm
++takes PR time.
+ \end{proof}
+ 
+-For a singleton, for example, this also gives a PR existence
+-bound for computing the transcendence degree of the specified
+-tuple. With ideal generators in hand, test each coordinate
++For a singleton this also computes the transcendence degree
++of the specified tuple in PR time. With ideal generators in hand,
++test each coordinate
+ subset for algebraic dependence by applying
+ Lemma~\ref{constructideal} to the corresponding projection of
+@@ -6837,5 +6943,5 @@ The largest independent subset has the required cardinality.
+ 
+ For many implicit definitions we can dispense with the
+-unknown constant even for generators. Compare Richardson's
++bound on $c_*$ even for generators. Compare Richardson's
+ work on recognizing zero and multiplicative dependence for
+ expressions~\cite{Ric1,Ric2}. Here we allow one new exponential
+@@ -7505,6 +7611,6 @@ optimality. Each equation can be written as a binomial of
+ degree at most $aR$.
+ 
+-Suppose $R>H^{F(a)}$, with the PR function $F$ to be
+-specified below. Take $F\ge1$. There is a nonempty connected
++Suppose $R>H^{\beta(a)}$, with the PR function $\beta$ to be
++specified below. Take $\beta\ge1$. There is a nonempty connected
+ analytic open patch of the smooth locus of $Y$ on which we
+ can take logarithms $z_i$ satisfying
+@@ -7592,11 +7698,11 @@ backwards for $j=a-1,\ldots,0$ take
+  m_j=2m_{j+1} A(a)\max\{1,e(1+2a,u_j)\}.
+ \]
+-These are PR in $a$. Choose $F(a)$ large enough that
++These are PR in $a$. Choose $\beta(a)$ large enough that
+ \[
+-   R>H^{F(a)}
++   R>H^{\beta(a)}
+     \quad\Longrightarrow\quad
+    \max\{H,4,\lceil\log(2a(R+1))\rceil\}\le R^{1/m_0}.
+ \]
+-For instance $F(a)=100(a+m_0+2)^3$ suffices, using
++For instance $\beta(a)=100(a+m_0+2)^3$ suffices, using
+ $\log x\le\sqrt{x}$ for $x\ge1$ on $x=R^{1/m_0}$.
+ At step $j$ take $M=\lfloor R^{1/m_j}\rfloor$.
+@@ -7608,5 +7714,5 @@ independent rows of norm at most $R^{1/m_q}<R$, a
+ contradiction.
+ 
+-We have proved $R\le H^{F(a)}$. The pivot projection
++We have proved $R\le H^{\beta(a)}$. The pivot projection
+ argument in Theorem~\ref{alllog} gives a basis of the
+ \emph{actual} relation lattice with norm at most
+@@ -7616,5 +7722,5 @@ in the quotient by the actual lattice causes no loss.
+ For $q=0$ use the empty list. Now enumerate all lists of
+ at most $a$ independent integer vectors of norm at most
+-$H^{F(a)}$. Each optimum is a component of one of the
++$H^{\beta(a)}$. Each optimum is a component of one of the
+ indicated intersections, including $X$ for the empty list.
+ There are polynomially many lists for $a$, and the
+@@ -7628,7 +7734,6 @@ Given algebraic input in the bit convention of
+ Lemma~\ref{componentT}, one can list all optima, their
+ defects and their special closures in polynomial bit time
+-for $a$ under the arithmetic hypotheses. This is an
+-existence bound on algorithms, using an unevaluated
+-absolute constant. More precisely, given also an integer
++for $a$ under the arithmetic hypotheses. More precisely, given
++an integer
+ bound $L\ge1$ on the norms in a basis of the relation
+ lattice of each optimum, the algorithm below is explicit,
+@@ -7666,6 +7771,17 @@ with the open. The relation bound need only apply to optima
+ of the open restriction, by the correspondence at the
+ start of the section. Theorem~\ref{arithmeticT} supplies
+-a sufficient $L$ of the asserted form. Its proof uses
+-$c_*$ via Corollary~\ref{splitrank}.
++a sufficient $L$. Explicitly, use $A(a)=B(a)=\mathfrak b(a)$
++from Section~\ref{parameters}, and the value of $e(D,u)$
++there for \eqref{newT}. With $\beta(a)$ as above one can take
++\[
++                L=a\,a!\,H^{a\beta(a)} .
++\]
++This uses $c_*$ via Corollary~\ref{splitrank}. The integer
++$H$ for the arithmetic estimate can be increased from the bit
++input size to cover the coefficient bounds, by the elementary
++height estimates in Lemma~\ref{cad}. This increases it only
++polynomially for $a$. Evaluating the exponent is a PR calculation
++in $a$ alone and is absorbed by a further PR increase in the
++time exponent.
+ \end{proof}
+ 
+@@ -8169,10 +8285,10 @@ bound on the list uses no degree or height of $V$.
+ \Part{Bounds on the constructions}
+ 
+-\section{The hierarchy level}\label{levels}
++\section{Counting arrows}\label{levels}
+ 
+ This section accounts for the fixed level $\ell$ of \eqref{hier}.
+ Only bounds used with the cut $I$ are at issue. For example an
+ embedding selected by a probability argument need not be computable
+-within the hierarchy. Its existence for the required finite list is
++with these bounds. Its existence for the required finite list is
+ what the proof uses. The same applies to the inner limits in the
+ construction of the metric spaces.
+@@ -8471,4 +8587,274 @@ applies twelve arrows.
+ \end{proof}
+ 
++\section{Exponents for the two enumeration algorithms}\label{parameters}
++
++We give explicit instructions for the exponents used in computing
++ideals and listing optima. This also identifies which part of the
++algorithms would only have an existence bound if one stopped with
++Proposition~\ref{step} without Sections C1--C6. Put
++\begin{equation}\label{largeexponent}
++ \Phi(v)=2\uparrow^{13}v,\qquad
++ \mathfrak b(N)=\Phi^{[1000]}(N+2^{20}).
++\end{equation}
++Under the same arithmetic assumptions make the following choices.
++\begin{enumerate}
++\item Use $b=\mathfrak b(D)$ in the instructions for
++Theorem~\ref{defideal}. In particular it suffices for the
++exponents of Lemmas~\ref{linchart} and~\ref{newrow} and
++of \eqref{shortest}.
++\item In Corollary~\ref{splitrank} use
++\[
++            E=\mathfrak b(D),\qquad
++            e(D,u)=E^2c(D,4Eu).
++\]
++\item In \eqref{Tbox} and the test sizes before \eqref{newT}
++use $B(a)=A(a)=\mathfrak b(a)$.
++\end{enumerate}
++Here $\Phi$ is used only to bound elementary descriptions,
++heights and exponents in these instructions. We give the size
++calculation, since using a search for a valid bound at
++\emph{one} height would not justify the recurrence following
++\eqref{newT}.
++
++\paragraph{An elementary update.}
++Track a parameter $v\ge2^{20}$ bounding the dimension and
++the exponent on a size variable $h\ge2$. Write $Z=h^v$.
++We charge a list length only when the estimate needs that
++length. For a single description include its numbers of terms,
++degrees, field degree and heights, and the logarithmic coordinate
++bounds of \eqref{polybox}, retaining the actual bound for an
++exponential argument. In an estimate on real values or
++separations we charge the log of an upper bound on the
++magnitude or its reciprocal, as appropriate. The following
++update more than suffices for each individual operation below.
++\[
++                v\ \longmapsto\ U(v)=2^{2^{(1000v)^{1000}}}.
++\]
++To verify this, in each case a bound for the new sizes is
++$Z^{(1000v)^{1000}}$.
++\begin{itemize}
++\item In $v$ variables each polynomial has at most $(2Z)^v$
++monomials. Multiplying at most $Z$ such polynomials or taking
++a determinant of side at most $2Z$ costs degree at most $2Z^2$,
++and joint affine height at most
++\[
++          2Z\big(2Z^2(2Z)^v Z+v\log(2Z)+\log(2Z)\big)
++\]
++for a matrix with entries of individual coefficient heights
++at most $Z$. One may allow a factor four on this bound for
++the entry count. Use the placewise maximum over the coefficients,
++summing their heights for a joint bound. This also covers
++sums with the logarithm of the term count, adjugates, and
++the logarithmic norms on boxes by adding the degree times
++the log coordinate bound and the log monomial count.
++Outputs in parallel incur at most their count for joint
++heights. Evaluation and root heights use the joint coefficient
++height plus the degree times the sum of the argument heights
++and the log term count, with the root bound of
++Section~\ref{sizes}. Adjoining two roots multiplies the
++field degree by at most $Z^2$. Use separate updates for
++forming systems, taking their minors and evaluating them.
++\item A single projection step of Lemma~\ref{cad} uses at
++most $Z(Z+1)$ derivative polynomials, at most their squared
++count times $(Z+1)^2$ degree choices, and Gram determinants
++of side at most $2Z$. Each derivative has an additional
++height cost at most $\log Z!$. The Gram entries use sums
++of at most $2Z$ products and one formal variable for the
++characteristic polynomial. Thus the same update works, or
++one can use three successive updates, for derivatives, Gram
++entries and coefficients of determinants. In a lift use the
++cell count of that lemma and the root and evaluation bounds.
++One polynomial from a projection uses at most two input fields,
++and one sample uses at most two new root fields per lift.
++\item The order in \eqref{mult} is at most $Z^{100v^2}$ when
++$r\le 2v$ and $n\le v$. After computing the order, include it
++and the degrees and heights of $V,\Delta$ of \eqref{chartder}
++in $Z$ by increasing $v$ first. For all derivatives through
++order $Z$, the degrees are now at most $4(Z+1)^2$. At each
++differentiation the joint height contribution of the fixed
++vector field and denominator is at most $4(v+1)(2Z)^v Z$,
++and the extra log cost is at most
++$100(v+1)^2\log(2Z)$ by the monomial count at these degrees.
++This is additive by \eqref{chartder}. Multiply by $Z$ and
++add $\log Z!$ for Taylor coefficients. Count at most
++$(Z+1)^v$ derivatives per equation. For a chart choice use
++at most $2^{2v}$ pivot choices for a fixed independent list
++of at most $v$ equations, and at most $(Z+1)^{2v}$ choices
++even when selecting the rows from a list of length $Z$.
++The field for one expression uses at most the fields of
++the chart rows and the test being processed. Their degrees
++multiply to at most $Z^{v+1}$.
++\item In a linear calculation over a number field of degree
++at most $Z$, the monomials used for a basis in
++Lemma~\ref{linchart} have total degree at most $Z$.
++We need only the heights of the selected ones, bounded by
++$Z^2$ at generator heights at most $Z$. A trace is a sum of
++at most $Z$ conjugates, and logarithmic costs for clearing
++denominators of rational entries are bounded by sums of
++their heights. A determinant estimate as above gives the log
++of the norm of the integer rows.
++\end{itemize}
++These counts also apply to coefficients in $\Q(i)$ and to
++real and imaginary coordinates by taking the initial compositum
++with the conjugate field and adjoining $i$, and doubling the
++coordinates. Use the same updates for the additional factors
++of two. In the numerical proof of Proposition~\ref{polygap},
++a cofactor over the determinant, derivative bound on the
++complex neighborhood, or multiplication by a Lipschitz bound
++combines these log costs by addition. The functions themselves
++cost at most $2Z+10$ in log on the specified neighborhoods,
++also for the reciprocal of the released positive lower bound
++with a factor two allowed. A dyadic separating level uses at
++most four times the sum of the log magnitude and log inverse
++distance bounds plus ten bits. Thus these estimates use the
++same updates except at \eqref{isolated}.
++
++\paragraph{Counting successive updates.}
++Here are details of a common allowance $\Phi(v)$ for each of
++the procedures
++\[
++ \text{polynomial projection and sampling},\quad
++ \text{Lemma~\ref{polygeo}},\quad
++ \text{Proposition~\ref{polygap}},\quad
++ \text{Theorem~\ref{longlist}},
++\]
++starting with parameter $v$. The allowance bounds dimensions
++and exponents in the output. In Theorem~\ref{longlist} charge
++one projected description, one sample system or one atom of a
++cell description at a time as in its proof. In particular the
++counts used in describing a position among cuts do not enter.
++
++First put $d=U(v)$. All dimensions needed within one of the
++procedures are at most $d$, independently of the size updates.
++Indeed the padded starting depth is at most $3v$. At a
++cylindrical step with at most $w\ge 3v$ coordinates per
++description the cut systems still use at most $w+2$, the
++midpoint systems at most $4(w+2)$, and there are at most
++$3v+1$ successive frontier steps each adding at most two
++such systems. Closure eliminates its auxiliary variables and
++sampling in a fiber uses its own coordinates. Thus one can
++replace $w$ by $200(v+1)(w+2)$ at a level. In forming a
++description of a cell one counts cuts by one quantified
++coordinate and individual projections by their own variables,
++using these levels in conjunction. A sample system combines
++at most two cut tuples and an extra coordinate per lift, plus
++previous samples. Allow a further factor $100(v+1)^2$ for
++these operations. In the gap recursion there is at most a
++doubling before the encoding of dimension at most $10(N+2)$
++for current dimension $N$. For a closure calculation the
++elimination uses copies for the center with its function
++values, parameters, a test point and radius variables. Even
++a factor $1000$ for these temporary coordinates, signs treated
++as polynomial signs, graph encodings and two sample systems
++leaves the bound below $d$.
++
++For a count independent of $h$ put $p=(10^6d)^{100}$.
++One can use the following counts of updates to bound the
++successive sizes. A simultaneous estimate on alternatives
++uses the same bounds for each and the product of the branch
++counts for a whole list. Lists selected from separate atoms
++in Theorem~\ref{longlist} remain separate in this count.
++\begin{enumerate}
++\item Polynomial projection and sampling take at most
++$1000(d+1)^2$ updates. There are at most $d$ projections
++and $d$ lifts with the operations just listed, including
++counting and combining cells. This suffices also for sign
++assignments with the function values treated as extra variables.
++\item Smooth pieces use at most $d$ increases of rank, each
++using the order calculation, the cofactors, derivatives, first
++nonvanishing test and the counts above. A constant-rank
++partition can repeat this at most $d+1$ times. Sampling
++makes at most $d+1$ such descents, computing the product
++of signs, its derivatives and the critical sets at each stage.
++Closure uses two such extremum calculations and one Taylor and
++projection calculation, besides partition into basic signs.
++For example one may charge $1000(d+1)^2$ updates for the
++arithmetical operations at a rank increase or on one product
++and its critical sets, in addition to the polynomial sign
++calculation. The fixed lists of formulas at such an increase
++use only the order bound, the derivative rule, polynomial
++products, minors, tests and branch counts just estimated.
++Thus $p$ updates cover Lemma~\ref{polygeo}, including the
++counts on all the branches at a given depth.
++\item The regular gap uses at most $4\cdot 2^d$ stages by the
++two-stage recurrence of Proposition~\ref{boundedgap}. At one
++stage either take a projection, or form the ends, the slice
++and critical sets and their regular equations, determinant,
++isolation and size estimates. Allow $100p^2$ updates at a
++stage, including one use of \eqref{isolated}. This last
++operation multiplies the exponent by at most $c(d)$.
++\item In Theorem~\ref{longlist} there are at most $d$
++cylindrical steps, each with at most $d+1$ frontier steps.
++The cuts need regular lists, closure and sampling. At a
++frontier step combine a previous test with at most two lists
++and a label and use closure and sampling. Charging $100p^2$
++per step, including merges and the return to sample systems,
++suffices before one regular gap estimate.
++\end{enumerate}
++In total $2^{p^2}$ updates suffice. We may start with $d$ in
++place of $v$ and include the \emph{fixed number} $c(d)$
++among the starting data. We have $c(d)\le 2\uparrow^{12}(2d+3)$
++since $2\uparrow^{12}3>c_*$ and $2^{d+2}>d$.
++The first $\lfloor v/2\rfloor$ iterations
++defining $\Phi(v)$ already reach a number $y>2^{p^2+2}+d$.
++For example $d$ is a double exponential of a fixed power
++of $1000v$, hence $2^{p^2+2}+d$ is below a height-ten
++tower of twos started at $v$, and
++$2\uparrow\uparrow\lfloor v/2\rfloor$ exceeds that tower
++for $v\ge2^{20}$. Also $y>c(d)$ since even the iteration
++before reaching $y$ exceeds $2d+3$. One additional application
++of $(2\uparrow^{12})$ gives $y$ iterations of eleven arrows
++\emph{from one}. The first $\lfloor y/2\rfloor$ reach $y$
++or more, and each further application dominates $U(t)c(d)$
++at current parameter $t\ge y$. Thus this covers all the updates.
++This proves the common allowance.
++
++\paragraph{Applications to the exponents.}
++Use a new allowance at the output of any preceding procedure.
++A direct composition of at most $1000$ of the elementary
++updates without one of those procedures may also use one
++allowance. We specify how many are needed so that the
++large exponents do not conceal any further constants.
++\begin{itemize}
++\item For Theorem~\ref{shortrels} use one allowance for
++forming the chart, clearing the rank minors and bounding
++their derivatives, and two successive uses of
++Theorem~\ref{longlist} for the cell and for the sample.
++Use $h=H\log(2B)$ in the second calculation. All new forms
++have individual coefficient log sizes bounded by $2\log(2B)$.
++A further allowance includes $c(D)$, forming $E^6 c(D)$
++for the final exponent on $H$ using the $E$ of that proof.
++For Corollary~\ref{splitrank} the same calculations with
++$h=H_\infty$ or $H_\infty\log(2H_\infty)$ for the sample
++and separately $h=H$ for the ambient minors give its three
++preliminary bounds. Thus ten allowances cover the choice
++of $E$, prior to computing $c(D,4Eu)$.
++\item For Lemma~\ref{linchart} use polynomial sampling, then
++the order, Taylor, trace and minor estimates. For
++Lemma~\ref{newrow} use those derivative estimates with
++$h=K+R$, then the preceding bound of Theorem~\ref{shortrels}
++with the new exponent multiplied in. Taking $R$ there to be
++$2+\lceil\log(2R_0)\rceil$ covers the single linear polynomial.
++For \eqref{bothrows} its two tests have degree at most
++$1+aM$ and coefficient logs at most $\log(2M)$.
++These operations use fewer than twenty allowances, also
++including the initial smooth partition if required.
++\item For \eqref{Tbox} and the equations of the charts use
++$h=R$ and $h=K$, respectively. Reduce the input list by
++linear span for a count as in Lemma~\ref{componentT}. At a
++chart keep the fields as in Corollary~\ref{excess}. The
++charts use the polynomial instance of Lemma~\ref{polygeo}
++and the point bound uses polynomial sampling with the
++single-polynomial field estimates above. For the bound on
++the logarithms multiply degree by height and add ten.
++The binomials have degrees at most $aR$ or $aM$ as applicable,
++and the linear equations in \eqref{linearT} use only the
++logarithm in the definition of $K$. These bounds also take
++fewer than twenty allowances.
++\end{itemize}
++Enlarging the relevant exponents to \eqref{largeexponent}
++is therefore valid. In particular the enumeration instructions
++use only specified integers and functions.
++
+ \Part{Quantitative geometric constructions for Kummer jet flags}
+ 

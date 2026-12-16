@@ -1,0 +1,357 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -112,10 +112,13 @@ the independent logarithm equations. The proof makes uniform
+ a comparison construction of OpenAI for Kummer systems.
+ 
+-We give primitive recursive algorithms for first-order
+-decision and for computing ideals of algebraic identities
+-over the real field with exponential and arctangent. On
+-bounded boxes with fixed variable count and quantifier depth,
+-decision takes polynomial bit time in the input size,
+-degrees and bound on exponential arguments. Our existential
++For formulas over the rationals in the real field with
++exponential and arctangent we give primitive recursive
++algorithms for decision and for computing generators of
++vanishing ideals over $\Q$ and $\Qbar$. For polynomial signs
++in coordinates and their exponentials or arctangents on
++rational boxes, fix the variable count, including argument
++copies, and quantifier depth. Decision then takes polynomial
++bit time in input size, degrees and the bound on exponential
++arguments. Our existential
+ reduction with unique witnesses also covers named restricted
+ Pfaffian chains. We obtain degree bounds for optimal
+@@ -568,5 +571,5 @@ for a PR function $b$. The same kind of bound holds for
+ a basis of each optimal $Y$'s lattice of multiplicative
+ relations. There is also a PR bound for the degree sum on
+-complex inputs in terms of $a$ and degree alone.
++complex inputs in terms of $a$ and defining degree alone.
+ See Theorems~\ref{arithmeticT} and~\ref{complexT}.
+ The algorithm in Corollary~\ref{listT} for listing all
+@@ -584,7 +587,7 @@ Theorem~\ref{relative} and Corollary~\ref{pila} allow
+ the multiplicative projection to be fixed while the
+ equations on the logarithms vary.
+-For arbitrary complex coefficients Theorem~\ref{translates}
+-gives a finite list of translates of connected subtori over
+-a fixed coefficient field of finite transcendence degree.
++For a fixed coefficient field in $\C$ of finite transcendence
++degree, Theorem~\ref{translates} gives a finite list of
++complex translates of connected subtori.
+ Their directions have PR bounds in dimension and defining
+ degree alone. Corollary~\ref{complexusc} applies this to
+@@ -3144,4 +3147,119 @@ at heights $0$ through $13$.
+ These finite checks need no arithmetic
+ hypothesis. At height $13$ the last trial uses $p=128$.
++
++\subsection{Cost close to linear in the sufficient precision}
++
++\begin{corollary}\label{fasttower}
++There is also an integer algorithm for the same tower at $n\ge1$
++taking at most
++\[
++               nP\,2^{O(\sqrt{\log P})}
++                   \qquad(P=H_n^{e_n})
++\]
++bit operations. In particular for each fixed $\epsilon>0$
++it takes $O_\epsilon(nH_n^{(1+\epsilon)e_n})$ bit operations.
++\end{corollary}
++\begin{proof}
++Keep the doubling trials, abort rule and strict final test.
++Replace just the two endpoint evaluations. Put $Q=2^p$,
++$b=2p$, $\delta=2^{-b}$. At $x=a+\xi$ with $a$ an integer,
++$0\le a\le p$, $0\le\xi<1$, use
++\[
++ L_b=\delta\left\lfloor\delta^{-1}\frac25
++           \sum_{j=0}^{p-1}\frac{25^{-j}}{2j+1}\right\rfloor,
++ \qquad y=\delta\lfloor\delta^{-1}\xi L_b\rfloor .
++\]
++The series for $L$ follows by integration as above. Its tail is
++at most $(5/12)25^{-p}<\delta$, so $0\le\xi L-y<3\delta$.
++For $d=1,2,4,\ldots,b$ let $h_d$ be the increase from the
++preceding binary truncation of $y$ to $\lfloor2^d y\rfloor/2^d$,
++starting at zero. We have $L<1/2$, $\sum h_d=y$ and
++$0\le h_d\le2^{-d/2}$. Set
++\[
++     m_d=\left\lceil\frac{2(b+2)}{d}\right\rceil,\qquad
++     g=\frac{3^a}{2^a}
++          \prod_d\left(\sum_{j=0}^{m_d-1}\frac{h_d^j}{j!}\right).
++\]
++The relative loss in each Taylor sum is at most
++$h_d^{m_d}/m_d!\le\delta/4$ by factoring the tail.
++The total relative loss is at most $(3+b/4)\delta<1/(2Q)$.
++Thus the grid enclosure is
++\[
++     \frac{\lfloor Qg\rfloor}Q\le g\le f(x)\le
++       (1+1/Q)g\le \frac{\lceil(Q+1)g\rceil}Q .
++\]
++Since $f(x)\ge1$, the width for one endpoint is at most
++$3f(x)/Q$. This is covered by the width proof for
++Corollary~\ref{towercor}, so $p\le16P$ suffices.
++
++\paragraph{Integer operations.}
++We include a cost justification. Write $M(N)=N2^{O(\sqrt{\log(2N)})}$,
++allowing different absolute constants. Multiply $N$-bit integers,
++$N\ge16$, by fixing $q=2^{\lfloor\sqrt{\log_2 N}\rfloor}$
++for the recursion. On operands of at most $m$ bits use school
++multiplication for $m\le q^5$. Otherwise split into $q$ chunks of
++$\lceil m/q\rceil$ bits as polynomial coefficients. Evaluate at
++$0,\ldots,2q-2$, multiply the values recursively and interpolate.
++Each evaluation uses at most
++\[
++    \lceil m/q\rceil+q\lceil\log_2(2q)\rceil+
++                      \lceil\log_2 q\rceil+1\le 2m/q
++\]
++bits. Interpolation can use common denominator $(2q-2)!$,
++since the individual denominators have moduli $j!(2q-2-j)!$.
++The scaled interpolation constants have $O(q\log q)$ bits
++by expansion. Thus evaluation, interpolation and recombination
++use $q^{O(1)}m$ bit operations by repeated scans, including
++long division by a short integer. On a fixed number of tapes
++keep each data array together and place a child's work area
++after the current frame, copying and returning by the same
++scans. The summed operand length bounds grow by at most a
++factor four per level and the depth is at most
++$1+\log_{q/2}N$. The leaves cost $O(q^5m)$ each. This proves
++the $M(N)$ bound, including smaller $N$ by direct multiplication.
++
++To divide $0\le u<2^N$ by $0<v<2^N$, put $d'=v/2^j\in[1/2,1)$,
++$A=N+8$, $\zeta=2^{-A}$. Starting at $z_0=1$ take
++\[
++    z_{i+1}=\zeta\lfloor\zeta^{-1}z_i(2-d'z_i)\rfloor .
++\]
++For $\epsilon_i=1-d'z_i$ we have $0\le\epsilon_{i+1}\le
++\epsilon_i^2+\zeta$, $\epsilon_0\le1/2$. Thus
++$\epsilon_i\le 2^{-2^i}+4\zeta$ for $i\ge1$ by induction.
++At $i=\lceil\log_2 A\rceil$ the error is at most $5\zeta$,
++so $\lfloor u z_i/2^j\rfloor$ is the correct quotient or one
++less. A product and comparison finish the division. These
++$O(\log(2N))$ operations on $O(N)$ bits are within $M(N)$.
++
++\paragraph{Binary splitting.}
++For the logarithm on $[l,r)$ store
++$\sum_{j=l}^{r-1}25^{l-j}/(2j+1)$ over denominator
++$25^{r-l}\prod_{j=l}^{r-1}(2j+1)$, retaining both denominator
++factors. Add the two half sums with the second scaled by
++$25^{l-c}$ for the split at $c$. Each node uses
++$O((r-l)\log(2p))$ bits. For $h_d=A_d/2^d$ let
++$u_i=A_d/(2^d i)$ for $i\ge1$. Store
++\[
++  B_{l,r}=\prod_{i=l+1}^r u_i,\qquad
++  T_{l,r}=\sum_{j=l}^{r-1}\prod_{i=l+1}^j u_i
++\]
++over the denominator $2^{d(r-l)}\prod_{i=l+1}^r i$.
++Use $B_{l,r}=B_{l,c}B_{c,r}$ and
++$T_{l,r}=T_{l,c}+B_{l,c}T_{c,r}$, giving the desired
++$T_{0,m_d}$. Each node has $O((r-l)(d+\log(2b)))$ bits.
++Since $m_d=O(b/d)$, each balanced tree has
++$O(b\log(2b))$ bits per level with $O(\log(2b))$ levels.
++There are $O(\log(2b))$ trees. The final product including
++the integer power by repeated squaring has $O(b\log^2(2b))$
++bits. Levelwise scans and the integer bounds give cost
++$M(p)$ per endpoint, since powers of $\log(2p)$ are
++absorbed. Summing dyadic trials gives the claim, with
++step counters absorbed since $n\le P$.
++\end{proof}
++
++For example at height $12$ the series method succeeds at
++$p=16$ with bracket $86+[7203,42840]/65536$.
++The separate implementations use integer arithmetic throughout.
++
+ \Part{Real exponential formulas}
+ 
+@@ -9070,5 +9188,8 @@ is one. Thus the translated $P$ is optimal in the ordinary
+ sense. The translation preserves degrees, so Theorem~\ref{complexT}
+ gives the asserted bound. It bounds individual degrees here.
+-All points of a torus are weakly optimal in it.
++There need not be finitely many weak optima. Every point
++of $W_1+W_2=1$ in $T^2$ is weakly optimal in this curve.
++Indeed the curve has $q=2$ by orders at $W_1=0,1$ in
++$\C(W_1)$, so its weak defect is one and that of a point is zero.
+ 
+ For projection retain the corresponding columns and then
+@@ -9262,4 +9383,18 @@ Now use $t_K\le t$, $\eta\ge0$.
+ \end{proof}
+ 
++The translates need not be defined even over the algebraic
++closure of $F$. Put $\alpha=e$, $\beta=e^{\sqrt2}$,
++$F=\Q(\sqrt2,\alpha+\beta)$ and take $Q$ given by
++$w_1+w_2=\alpha+\beta$. At $z=(1,\sqrt2)$ we have
++$t=m=0$, so a proper translate is required. But $\alpha,\beta$
++are algebraically independent by Corollary~\ref{mixedmeasure}.
++For $(p,q)\ne(0,0)$ the rational function
++$X^p(\alpha+\beta-X)^q$ over $F$ has nonzero order at zero
++or at $\alpha+\beta$. Its value at the transcendental
++element $\alpha$ is therefore transcendental over $F$.
++A translate defined over the algebraic closure of $F$ would
++have a point there and would give an algebraic character
++value.
++
+ The list length can depend on the coefficient field even for
+ a fixed $Q$ if $t$ is measured over that field. Take
+@@ -9348,4 +9483,6 @@ dimension at most
+               \rho+f+\sigma_V((y,E(y)))-1-m.
+ \end{equation}
++In particular it is proper in $\exp(\theta M)$ if this bound
++is below $\dim M$.
+ \end{corollary}
+ \begin{proof}
+@@ -9793,7 +9930,8 @@ At a specified embedding first multiply the joint affine
+ height by the coefficient field degree to bound the logarithmic
+ coefficient norm. Then add the degree times the log coordinate
+-bound and the log monomial count for the box. For entries in
+-separate fields apply the embedding bound to each entry
+-before expanding the determinant.
++bound and the log monomial count for the box. For an upper bound on the value with
++entries in separate fields, apply the embedding bound to
++each entry before expanding the determinant. This does not
++bound the compositum degree of an unrestricted list.
+ Outputs in parallel incur at most their count for joint
+ heights. Evaluation and root heights use the joint coefficient
+@@ -10956,7 +11094,12 @@ at every point over $b$ the image of the differential of $f$
+ contains $T_b T$. Indeed stratify $f^{-1}T$ by smooth locally closed
+ pieces, restricting on each dominating irreducible piece to a dense
+-open on which the map to $T$ is submersive. This follows from a
+-separating transcendence basis in characteristic zero and the
+-Jacobian criterion. Discard the image closures of nondominating
++open on which the map to $T$ is submersive. To see the submersion, pull back independent coordinates
++of a transcendence basis on a target chart and complete them
++to a transcendence basis on the graph. Apply the primitive
++element calculation of Section~\ref{torusgeom} with these
++coordinates on both sides. On a common dense open the map
++is locally a projection. The tangent of the piece maps into
++the tangent of the smooth total space. Discard the image
++closures of nondominating
+ pieces and repeat on smaller dimensional remainders. When $c\le p$
+ also arrange that $Y=f^{-1}(b)$ has at most $p$ singular points.
+@@ -11903,5 +12046,21 @@ the transport along the ray of G1 to compute the restrictions. This procedure ne
+ Tensor with $p$ copies of the Tate factor provided by
+ \sourceZ{L4778-L4784}{the two-dimensional torus construction of Z
+-and duality}. Combine products and direct sums as in \sourceZ{L4499-L4514}{Z, lines~4499--4514}. The reparametrizations fixing zero and one avoid collisions of punctures, finitely many open conditions. Twisting the tangent does not change the chain or the trivial action of inertia on its subquotient. Product ranks, shuttles and generating words are bounded by multiplying the preceding bounds. The marked cycles are algebraic over the chosen fields. Lattices in the cohomology realizations may be taken from integral cohomology modulo torsion and saturated intersections. For a commensurable lattice the index of its stabilizer is bounded by the size of the automorphism group of the quotient between two fixed dyadic multiples of the original lattice, as in \sourceZ{L3794-L3803}{Z, lines~3794--3803}. Use this only for geometrically stable lattices, so the stabilizer
++and duality}. Indeed apply the preceding construction at
++$p=1$ to $(\Gm)^2$. The product calculation in G0 gives
++$H^2((\Gm)^2)(1)=\Q(-1)$. The weight-zero seed is identified
++with its dual by the pairing in both realizations and at the
++limit. In the dual, the chain $U_1^\perp\subset U_0^\perp$
++gives the dual of $U_1/U_0$, here $\Q(1)$, with trivial inertia
++on this quotient. Use products and direct sums as in
++\sourceZ{L4499-L4514}{Z, lines~4499--4514}. For two chains use
++$U_0\otimes V_1+U_1\otimes V_0\subset U_1\otimes V_1$,
++whose quotient is the tensor of the quotients by taking adapted
++bases. Products of marked vectors span under shuttles varying
++one factor at a time. The reparametrizations fixing zero and
++one avoid collisions of punctures, finitely many open conditions.
++Changing tangent in the limiting comparison acts by $\exp(cN)$
++for a constant $c$ and nilpotent logarithm $N$, and changing
++compatible roots acts by inertia. Both preserve the chain and
++are trivial on the quotient. Product ranks, shuttles and generating words are bounded by multiplying the preceding bounds. The marked cycles are algebraic over the chosen fields. Lattices in the cohomology realizations may be taken from integral cohomology modulo torsion and saturated intersections. For a commensurable lattice the index of its stabilizer is bounded by the size of the automorphism group of the quotient between two fixed dyadic multiples of the original lattice, as in \sourceZ{L3794-L3803}{Z, lines~3794--3803}. Use this only for geometrically stable lattices, so the stabilizer
+ already contains the geometric group and gives a field extension.
+ Only a field degree bound is needed for this last enlargement.
+@@ -14440,5 +14599,9 @@ integral of the continuous candidate. This proves equality of the
+ densities almost everywhere, since finite signed measures with
+ densities agreeing in integral on dyadic squares agree on open sets
+-by disjoint subdivision, hence on Borel sets. Change to orthonormal
++by disjoint subdivision, hence on Borel sets. For any other
++positive null sequence tile the fixed square by whole
++$h$-squares, leaving boundary strips of area $O(h)$. Their
++contribution tends to zero by the uniform local Lipschitz
++bound, giving the same argument. Change to orthonormal
+ coordinates by the Jacobian rule. In particular the
+ continuous quadratic expression displayed above is nonnegative
+@@ -17290,5 +17453,5 @@ Apply \xLean{ThetaGates/TorusGridsProofs.lean\#L16-L18}
+ {\texttt{Grids.holds}} at level $(N,M)$, both powers
+ of two and hence prime to three. In the
+-\xLean{ThetaGates/ShiftedGrids.lean\#L24-L108}{grid
++\xLean{ThetaGates/ShiftedGrids.lean\#L24-L140}{grid
+ definitions} a plane has coordinates \texttt{false},
+ \texttt{true} in that order. Its frame is a nonzero
+@@ -17321,5 +17484,5 @@ the pair \texttt{evenNorm}. The argument in a row
+ of \texttt{raw} is $f+\sigma w$, with \texttt{false}
+ giving plus and \texttt{true} minus.
+-By \xLean{ThetaGates/TripleProduct.lean\#L241-L274}
++By \xLean{ThetaGates/TripleProduct.lean\#L241-L281}
+ {\texttt{odd\_eq}, \texttt{theta\_zero} and
+ \texttt{theta\_deriv}}, with $X=e(z_f)$ and
+@@ -21349,7 +21512,23 @@ For a compactified cover $\pi:Y\to\mathbb P^1$, the finite algebra $\pi_*\mathca
+               2\sum_i a_i\le d(1+\deg R).
+ \]
+-Indeed the determinant of the trace pairing is a nonzero section of $\mathcal O(2\sum_i a_i)$, with orders supported on the allowed branch set. After passing to the complex numbers, a local component of ramification index $e$ has analytic coordinate map $z=t^e$, by extracting the root of a unit. The analytic direct image agrees here with the analytified algebra bundle. Indeed the analytic summand is free on $1,t,\ldots,t^{e-1}$ by grouping powers modulo $e$. Modulo $z$ the algebraic fiber is the product of the local rings modulo the $e$-th powers of their uniformizers, by R0, using the respective indices. A uniformizer has nonzero linear term in $t$, so its first $e$ powers starting at one give a basis also modulo $t^e$. The comparison of the free modules is therefore invertible by its determinant. In the basis $1,t,\ldots,t^{e-1}$ the trace determinant has order $e-1$ by the discriminant of $T^e-z$. Thus the order at a branch point is at most $d$. This proves the inequality.
+-
+-Fix a possible list of $a_i$. A commutative unital algebra structure is specified by a unit section and multiplication entries from $\mathcal O(-a_i-a_j)$ to $\mathcal O(-a_l)$, thus forms of degrees $a_i+a_j-a_l$, zero in negative degrees. Impose the algebra identities. Require the relative spectrum to be smooth as a curve on both standard charts, and its trace pairing nonsingular outside the permitted branch set. These are first-order algebraic tests of primitive recursively bounded format. Explicitly on an affine chart take the coordinates for the basis elements, with the unit and multiplication table as relations. They present the algebra because they reduce every polynomial to a linear combination of the free basis. Require Jacobian rank equal to the ambient dimension minus one at every solution. Finite flatness implies dimension one there. The trace pairing uses the ordinary multiplication matrices. Its nondegeneracy is equivalent to the geometric fiber being a product of fields, since any nilpotent lies in the trace radical and the converse follows by taking traces on a product of copies of the algebraically closed ground field. For a finite flat map this is precisely the unramified-fiber condition. Thus the test describes precisely the smooth finite compactifications in use. Algebra isomorphism over the line uses a bundle map and an inverse of the indicated degree types, with the unit and multiplication identities. The number and degrees of all variables, equations and quantifiers are bounded by fixed primitive recursive functions of $d,\deg R$.
++Indeed the determinant of the trace pairing is a nonzero section of $\mathcal O(2\sum_i a_i)$, with orders supported on the allowed branch set. After passing to the complex numbers, a local component of ramification index $e$ has analytic coordinate map $z=t^e$, writing $z$ locally for a parameter at the image and extracting the root of a unit. The analytic direct image agrees here with the analytified algebra bundle. Indeed the analytic summand is free on $1,t,\ldots,t^{e-1}$ by grouping powers modulo $e$. Modulo $z$ the algebraic fiber is the product of the local rings modulo the $e$-th powers of their uniformizers, by R0, using the respective indices. A uniformizer has nonzero linear term in $t$, so its first $e$ powers starting at one give a basis also modulo $t^e$. The comparison of the free modules is therefore invertible by its determinant. In the basis $1,t,\ldots,t^{e-1}$ the trace determinant has order $e-1$ by the discriminant of $T^e-z$. Thus the order at a branch point is at most $d$. This proves the inequality.
++
++Fix a possible list of $a_i$. A commutative unital algebra structure is specified by a unit section and multiplication entries from $\mathcal O(-a_i-a_j)$ to $\mathcal O(-a_l)$, thus forms of degrees $a_i+a_j-a_l$, zero in negative degrees. Impose the algebra identities. Require the relative spectrum to be smooth as a curve on both standard charts, and its trace pairing nonsingular outside the permitted branch set. These are first-order algebraic tests of primitive recursively bounded format. Explicitly on an affine chart take the coordinates for the basis elements, with the unit and multiplication table as relations. They present the algebra because they reduce every polynomial to a linear combination of the free basis. Require Jacobian rank equal to the ambient dimension minus one at every solution. For detail, in the local ring the base parameter is a
++nonzerodivisor and its ideal contains a power of the maximal
++ideal, since the fiber is finite. The rank test says the
++cotangent space has dimension one, so the determinant argument
++of R0 gives a generator $s$ for the maximal ideal. The intersection
++of all powers of the base parameter is equal to that parameter
++times the intersection by cancellation, hence zero by the same
++argument and finite generation. Thus the powers of $s$ also have
++zero intersection. Since $s$ divides the base parameter it is
++a nonzerodivisor, so every nonzero element is a power of $s$
++times a unit. This gives a discrete valuation ring, and conversely
++such a ring passes the cotangent test. In an analytic chart
++one can solve the independent equations with parameter $s$.
++Their expansions are forced to every order by the invertible
++linear part. They therefore agree with the expansions in the
++local ring modulo every power of $s$, so the remaining equations
++vanish as germs. The trace pairing uses the ordinary multiplication matrices. Its nondegeneracy is equivalent to the geometric fiber being a product of fields, since any nilpotent lies in the trace radical and the converse follows by taking traces on a product of copies of the algebraically closed ground field. For a finite flat map this is precisely the unramified-fiber condition. Thus the test describes precisely the smooth finite compactifications in use. Algebra isomorphism over the line uses a bundle map and an inverse of the indicated degree types, with the unit and multiplication identities. The number and degrees of all variables, equations and quantifiers are bounded by fixed primitive recursive functions of $d,\deg R$.
+ 
+ Include auxiliary coordinates as follows. In the affine trivialization at zero choose an element $y$ with constant coefficients in the basis, separating the $d$ points in that fiber. This is possible since the fiber is a product of $d$ copies of the field. Record the monic characteristic polynomial $P(z,Y)$ of multiplication by $y$, its $d$ distinct roots at $z=0$, their inverse pairwise differences, and the inverse determinant of the powers $1,y,\ldots,y^{d-1}$ in that basis at zero. Include the coefficients of the determinant as a polynomial in $z$. This is again a bounded first-order construction.
+@@ -22247,5 +22426,16 @@ The two volumes in (T.10) can be computed from scored tensors. At fixed $B$ use
+ 
+ \begin{enumerate}
+-\item Array operations are made at the leaves. Conjugation by the Fourier changes turns the coefficient of $s^i w^j$ of a sampled endpoint into its tensor product with the cyclic shift by $i$ and the diagonal $(b^{ej})_{b\in\mu_e}$ on the branches. They have norm one at all places. Thus the required coefficient field extension adds only $\mu_e$ independent of $n,B$. Indeed the Fourier matrix on the sample index and its complex conjugate on the paired index fix the origin wire. In a monomial the sample phases then give the mode shift by character orthogonality. The branch labels multiply $w^{1/e}$ by $b$, giving the indicated diagonal. The Fourier matrix itself need not be defined over the fixed field. The index tags cost $O_I(\lambda_B k\log(e\mathcal N))$ per dimension, which vanishes in the cloud limit. The register size is $d_0=e\mathcal N\dim G_b$, with $\lambda_B^2\log d_0=O_I(\rho)$ for large $B$.
++\item Array operations are made at the leaves. First keep the
++leaf tag at every site but compress repeated sample and branch
++tags to the site of temperature zero. Indeed in reverse one copies
++the joint tag there by the local isometry on basis vectors, then
++moves one copy to each other site. By the B1--B2 leg rule this
++costs at most
++$\lambda_B\log(e\mathcal N)\sum_t|t|$ per dimension over the
++distinct sites, in either direction. No copy moves to the hub.
++Thus the estimate holds even after arbitrary changes of hub rows
++and on both stacks used to take a difference. Only after this
++compression use the Fourier change on the paired indices.
++Conjugation by the Fourier changes turns the coefficient of $s^i w^j$ of a sampled endpoint into its tensor product with the cyclic shift by $i$ and the diagonal $(b^{ej})_{b\in\mu_e}$ on the branches. They have norm one at all places. Thus the required coefficient field extension adds only $\mu_e$ independent of $n,B$. Indeed the Fourier matrix on the sample index and its complex conjugate on the paired index fix the origin wire. In a monomial the sample phases then give the mode shift by character orthogonality. The branch labels multiply $w^{1/e}$ by $b$, giving the indicated diagonal. The Fourier matrix itself need not be defined over the fixed field. The index tags cost $O_I(\lambda_B k\log(e\mathcal N))$ per dimension, which vanishes in the cloud limit. The register size is $d_0=e\mathcal N\dim G_b$, with $\lambda_B^2\log d_0=O_I(\rho)$ for large $B$.
+ \item Push shifts down to the leaves. An occurrence of a leaf gives one block column with an invertible matrix and a scalar score. Strip them off temporarily. Each join or meet has surjective output on the kernel of its equations, by allowing a single summand or requiring the same output on both respectively. Thus scalar pivots can be used for the equations on the projected summands and for the equations with the output on the unprojected summand. Order the projected summands first and the total output last. Their equations use only their own columns, and the unprojected summand supplies the pivots for the total output in addition to its equations. Thus the selected block minor is triangular with projection matrices only off the diagonal. Reducing it to identity blocks uses rational matrices of format in $I$ and projections. In fact there are $I$-boundedly many block rows with scalar entries of $I$-bounded bit length and identity factors, so scalar inverse matrices have $I$-bounded bit lengths by determinant estimates. The diagonal scalar minors tensored with the identity determine the determinant correction, common to all embeddings. Restore the column factors and use the inverse of the unshifted pivot matrix on each pivot block row. These latter operations have determinant of modulus one.
+ \item The resulting tensor has a hub of dimension $d_*=q d_0$ where $1\le q\in I$, omitting empty systems. Each block column has a flag at every cloud point (include a trivial point at temperature zero if needed), and the tensor is supported on equal flags. The $q$ pivot flags carry full unscored identity wires into the corresponding hub blocks. A real score $s_a=O_I(R)$ multiplies column $a$ by $\exp(s_a/\lambda_B)$. The number of flags and the number of temperature groups are in $I$, the temperatures are $O_I(k)$, and rational block heights contribute at most $O_I(1)$ to the slopes or offsets of (T.4). This follows from the tree bound and (T.3)--(T.4) also for all inverse endpoint matrices. No inverse of a moving entry other than these prescribed matrix inverses was taken. The root permutations at a turn commute with all projections, acting at the array leg and hub, so the resulting value is single-valued on the base. Each normalized log volume has multiplier $\pm q$ in the original differences. Thus agreement of these tests to $o_I(R/P)$ suffices.
+@@ -25579,5 +25769,5 @@ before rescaling can use $S/w$. To specify the absolute
+ constant in the interpolation bound, let $f$ be the
+ given map on the closed unit disk and $g$ its $W$
+-interpolant. Use the energy proof of
++interpolant. We give the energy argument following
+ \sourceM{L5930-L5981}{M, lines~5930--5981}.
+ For $|z|\le3/4$, comparing the boundary maps by the
+@@ -25592,14 +25782,22 @@ and the energy lower bound at a $W$ map in H3a give
+            \mathcal E(\chi d)\le J(f)+o(1)
+ \]
+-for the cutoff $\chi$ at radii tending to one in M.
+-The error here tends to zero at fixed data. It is
+-the integral of $d^2$ times the squared derivative
+-of the angle cutoff. On the annulus of width $\delta$
+-the derivative is at most $2/\delta$, and comparison
+-with the nearest boundary point and the Poisson kernel
+-give $d=O(\operatorname{Lip}(f)\delta\log(1/\delta))$.
+-Extend by zero and use the radial estimate between
+-radii $q$ and $2$ at a point of the closed half disk.
+-Let the cutoff tend to the boundary. This gives
++with $\chi=\sin^2\psi$. Take $\psi=\pi/2$ through radius
++$1-2\delta$, decreasing linearly to zero at $1-\delta$
++and zero beyond. Indeed the change of $J$ on the $g$ side
++is at least $\mathcal E(\chi d)$ and that on the $f$ side
++at least $-J(f)$. Use B3 on a compact subdisk containing
++the support. Their sum is bounded above by
++$\int d^2|\nabla\psi|^2$. The error tends to zero at fixed
++data. On the annulus of width $\delta$ the derivative is
++at most $2/\delta$, and comparison with the nearest boundary
++point and the Poisson kernel give
++$d=O(\operatorname{Lip}(f)\delta\log(1/\delta))$, integrating
++$\delta t/(\delta^2+t^2)$ for $0\le t\le\pi$.
++Extend $\chi d$ by zero. At a point of the closed half disk
++compare with the average at radius $q$, at cost
++$9q\operatorname{Lip}(f)$. Integrate radially from $q$ to
++$2$, where the value is zero, using Cauchy--Schwarz with
++$\sqrt t$ and $1/\sqrt t$ in the radial variable. Let the
++cutoff tend to the boundary. This gives
+ \[
+    d\le 9q\operatorname{Lip}(f)

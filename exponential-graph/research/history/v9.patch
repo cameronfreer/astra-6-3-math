@@ -1,0 +1,1781 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -99,9 +99,14 @@ $\exp(-H^{c(D)})$. Here $D$ is the ambient dimension and $c$ has a
+ primitive recursive bound. At the corrected point we obtain a smooth
+ algebraic germ transverse to the independent logarithm equations.
+-Excess dimension of a complex intersection forces exact integer
+-relations, with coefficients polynomial in $H$ in fixed dimension,
+-given a size bound at just one point of a connected analytic family.
+-
+-Separately, we construct existential formulas with unique witnesses
++With real sampling this leads to conditional Zilber--Pink
++bounds in tori, polynomial in degree, coefficient field degree
++and logarithmic height at fixed ambient dimension. The sum
++of the degrees of the optima also has a primitive recursive
++bound in dimension and degree alone over the complex numbers.
++We deduce a quantitative uniform Schanuel assertion with
++polynomial bounds on multiplicative relations in fixed
++dimension, independent of the size of the point.
++
++Our geometric argument constructs existential formulas with unique witnesses
+ and analytic cell decompositions in primitive recursive time for
+ unrestricted real exponentiation with restricted Pfaffian chains.
+@@ -248,4 +253,29 @@ existence constants. We will give an algorithm for the tower that
+ does not use their numerical values.
+ 
++\begin{theorem}[Separate bounds for the point and the equations]\label{split}
++Under the same assumptions, let $H_\infty\ge H\ge2$ and $u_0\ge1$
++be integers. Suppose $p$ is bounded at $H_\infty$, with
++$\supnorm{\operatorname{Im} z}\le H$. Put
++\[
++   C=c(D,u_0)=F_{\ell+1}^{[D+1]}(\max\{D,u_0,c_*\}),\qquad
++   H_{\rm out}=\left\lfloor
++                  \max\{H^C,H_\infty^{1/u_0}\}\right\rfloor .
++\]
++Then Theorem~\ref{germ} holds for the tests $\scrA_D(H)$ with
++vanishing threshold $\exp(-H_\infty^C)$ in \eqref{corr} and
++\[
++            \max(2D+10,H_\infty)\le B\le H_\infty^C .
++\]
++In addition $R_\nu\in\scrP_D(H_{\rm out})$ and
++$|n_i|,|v|\le H_{\rm out}$ for the relations in part~2.
++\end{theorem}
++
++Thus the exponent of $H_\infty$ in the \emph{algebraic data}
++can be made arbitrarily small at the expense of raising the
++exponents on $H$ and on the precision. We will use this
++distinction for optimal subvarieties of tori. Taking
++$H_\infty=H$ and $u_0=1$ gives both preceding theorems.
++
++
+ \subsection*{An exact consequence}
+ Suppose an algebraic set of dimension $d$ cut out by tests in
+@@ -386,4 +416,39 @@ Proposition~\ref{fixed} specifies an alternative assumption using
+ the fixed-template theorem of Z directly.
+ 
++\subsection*{Tori and uniform Schanuel}
++
++Here is an application in which one must distinguish the
++bound on the point from that on the equations. In the
++algebraic torus $T^a$ write $r(Y)$ for the dimension of the
++smallest torsion coset containing an irreducible variety $Y$.
++It is optimal in $X$ if it is relatively closed there
++and $r(Y)-\dim Y$ strictly increases on every strict
++irreducible enlargement in $X$.
++
++For a zero set $X$ of tests from $\scrA_a(H)$ in $T^a$
++we obtain, under the arithmetic hypotheses,
++\[
++             \sum_{Y\text{ optimal in }X}\deg Y\le H^{b(a)}
++\]
++for a PR function $b$. The same kind of bound holds for
++a basis of each optimal $Y$'s lattice of multiplicative
++relations. There is also a PR bound for the degree sum on
++complex inputs in terms of $a$ and degree alone.
++See Theorems~\ref{arithmeticT} and~\ref{complexT}.
++The algorithm in Corollary~\ref{listT} for listing all
++optima uses a relation bound with an unknown absolute constant.
++
++Returning to the exponential graph, we can now remove
++the size restriction on the point in the excess dimension
++conclusion, bounding the integer rows on $z$ with
++$n\cdot z\in\theta\Z$. This is
++Corollary~\ref{globalexcess}. Corollary~\ref{usc} gives
++the uniform Schanuel alternatives for the ordinary
++exponential, with polynomial bounds in $H$ at fixed
++dimension, even for points of unrestricted size.
++Theorem~\ref{relative} and Corollary~\ref{pila} allow
++the multiplicative projection to be fixed while the
++equations on the logarithms vary.
++
+ \subsection*{Floors}
+ 
+@@ -436,4 +501,15 @@ of these earlier decision or
+ decomposition results as inputs.
+ 
++On tori see also the proposal~\cite{Ge} for finiteness,
++and on mixed Shimura varieties see Z and the Lean work of
++Alp\"oge, Anonymous and Claude~\cite{Alp}. In the latter the
++mixed model height statement uses a bound with Ackermann
++first argument fixed at $26$. It concerns exact algebraic
++loci in specified models. We use no comparison of model
++sizes with affine torus coordinates and no inference from
++such a height bound to the correction of approximate
++equations. The family reduction in Section~\ref{family}
++is adapted from Z. We make no claim of priority.
++
+ \subsection*{Organization of the proof}
+ 
+@@ -473,5 +549,9 @@ at a rank drop. Sections~\ref{identity}--\ref{explicit}
+ pass from bounds on forced relations to generators for
+ whole ideals, including the calculation one exponential pair
+-at a time. Section~\ref{levels} collects the
++at a time.
++\item Sections~\ref{torus}--\ref{global} derive the torus
++bounds from Theorem~\ref{split} and then obtain universal
++exceptional sets on the exponential graph.
++Section~\ref{levels} collects the
+ hierarchy bounds used for correction and numerical decision.
+ \item Sections G1--G8 control the geometric input to U. Sections
+@@ -1013,12 +1093,13 @@ The parameter $N$ need not even have a subpower bound.
+ 
+ \paragraph{Inductive statements.}
+-For $-1\le r\le D$ and positive integer $c$, let $\mathcal D(D,r,c)$
+-denote the conclusions of Theorems~\ref{correction} and~\ref{germ}
+-with $c$ in place of $c(D)$ and $r'\le r$, for all decompositions
+-$D=1+2a+b$, all the indicated real-structure choices and all $H\ge2$,
++For $-1\le r\le D$ and positive integers $u_0,c$, let
++$\mathcal D(D,r,u_0,c)$ denote
++the conclusions of Theorem~\ref{split}
++with $c$ in place of $c(D,u_0)$ and $r'\le r$, for all decompositions
++$D=1+2a+b$, all the indicated real-structure choices and all $H_\infty\ge H\ge2$,
+ with one extra hypothesis on $p$.
+ For every subset of $r+1$ of its coordinates, some nonzero polynomial
+ of $\scrP_D(H)$ in just those coordinates has value of modulus
+-less than $\exp(-H^c)$.
++less than $\exp(-H_\infty^c)$.
+ At $r=-1$ this is impossible, giving the starting assertion.
+ At $r=D$ the hypothesis is empty.
+@@ -1027,33 +1108,42 @@ At $r=D$ the hypothesis is empty.
+ Assume the fixed inputs of Section~\ref{inputs} and the availability
+ assertion U. For some absolute integer $c_*\ge3$ and all integers
+-$0\le r\le D$, $c\ge1$, $X_0\ge\max(D,c,c_*)$,
++$0\le r\le D$, $u_0,c\ge1$, $X_0\ge\max(D,u_0,c,c_*)$,
+ \[
+-      \mathcal D(D,r-1,c)\quad\Longrightarrow\quad
+-      \mathcal D(D,r,F_{\ell+1}(X_0)).
++       \mathcal D(D,r-1,u_0,c)\quad\Longrightarrow\quad
++       \mathcal D(D,r,u_0,F_{\ell+1}(X_0)).
+ \]
+ \end{proposition}
+ 
+-Iterating, starting at $c=\max(D,c_*)$ and taking $X_0=c$ at every step,
+-gives \eqref{exponent}. We prove the proposition by contradiction.
++Iterating, starting at $c=\max(D,u_0,c_*)$ and taking $X_0=c$ at every step,
++gives Theorem~\ref{split}. We prove the proposition by contradiction.
+ If it fails, take counterexamples for arbitrarily large $X_0$ and
+ pass to an ultrapower with $X_0$ infinite. Throughout the proof
+ use the cut $I=I_\ell(X_0)$ of Section~\ref{sizes} and put
+ \[
+- C=F_{\ell+1}(X_0),\qquad
+- k=H^{\lfloor C/4\rfloor},\qquad
+- H_1=\lfloor k^{1/(100(c+1))}\rfloor .
++     C=F_{\ell+1}(X_0),\qquad
++     k=\max\{H^{\lfloor C/4\rfloor},H_\infty^{1000(c+1)}\},
++\]
++\[
++  \gamma=\frac{1}{10^4u_0(c+1)^2},\qquad
++  H_1=\lfloor k^\gamma\rfloor,\qquad
++  H_2=\max(H_1,H_\infty).
+ \]
+-Thus $D,r,c\in I$, $\log k>I$, $H$ has a subpower bound, and
++Thus $D,r,u_0,c\in I$, $\log k>I$, $H$ has a subpower bound, and
+ \[
+-        H<H_1,\qquad H_1^c\le k^{1/100},\qquad H^C\ge k^4 .
++     H<H_1,\qquad H_2^c\le k^{1/100},\qquad H_\infty^C\ge k^4 .
+ \]
+ If every $r$-subtuple admitted a relation at height $H_1$ and
+-precision $\exp(-H_1^c)$, the induction hypothesis would give
+-all the conclusions at once. Indeed the class of tests is larger,
+-the required vanishing threshold higher, and $B\le H_1^c\le H^C$.
++precision $\exp(-H_2^c)$, the induction hypothesis at sizes $H_1,H_2$
++would give all the conclusions at once. Indeed the class of tests
++is larger, the required vanishing threshold higher, and
++$H_\infty\le B\le H_2^c\le H_\infty^C$. For the algebraic data use
++\[
++  \max\{H_1^c,H_2^{1/u_0}\}\le\max\{H^C,H_\infty^{1/u_0}\},
++\]
++since $1000(c+1)\gamma c<1/u_0$.
+ So fix an $r$-subtuple $t$ such that
+ \begin{equation}\label{sep}
+        A\in\scrP_r(H_1),\quad A\ne0
+-        \quad\Longrightarrow\quad |A(t)|\ge \exp(-H_1^c).
++         \quad\Longrightarrow\quad |A(t)|\ge \exp(-H_2^c).
+ \end{equation}
+ This is a choice from an internal finite family. It avoids any
+@@ -1066,5 +1156,12 @@ in these $r$ variables we have
+               \big|\log |A(t)|\big|\le k^{1/50}.
+ \end{equation}
+-For the upper bound, $\log^+\supnorm t\le H+2$ is subpower.
++For the upper bound use $\log^+\supnorm t\le H_\infty+2$.
++In particular the upper log bound for a small polynomial on a
++unit neighborhood of $p$ is $\le k^{1/500}$, by summing the
++monomial bounds. Indeed a coefficient has log modulus at most
++the field degree times the joint affine height, and the log
++contribution of a monomial is bounded by the degree times
++$H_\infty+4$. The same applies after differentiation to
++orders in $I$.
+ For the lower bound form the polynomial norm over $\Q$ of $A$
+ and clear denominators. Both the degree and the logarithmic cost
+@@ -1075,5 +1172,5 @@ then take the product of these integers. There are subpower many
+ coefficients. The norm of this multiple has integral coefficients
+ by Galois invariance and integrality. At $t$ all the
+-conjugate factors have upper log bounds of subpower size by the same
++conjugate factors have upper log bounds at most $k^{1/500}$ by the same
+ argument as for $A$. Apply \eqref{sep} to the nonzero integer polynomial,
+ leaving the arguments $t$ unchanged. This proves \eqref{smalltest}.
+@@ -1106,5 +1203,5 @@ $\exp(k^{3/100})$, by writing the resultant as a polynomial combination
+ of $R_\nu$ and its derivative using the adjugate of the Sylvester matrix.
+ The other coefficients of that identity have upper log bounds
+-of subpower size at the point. Set $q=(t,y^*)$, restoring the
++at most $k^{1/500}$ at the point. Set $q=(t,y^*)$, restoring the
+ original coordinate order.
+ 
+@@ -1172,11 +1269,11 @@ there after cancellation in its function field, hence on the germ.
+ The constant coefficient at $t$ has modulus at least
+ $e^{-k^{1/50}}$ by \eqref{smalltest}. The other coefficients have
+-upper log bounds of subpower size. Comparing the constant term with
++upper log bounds at most $k^{1/500}$. Comparing the constant term with
+ the sum of the other terms for $|A(q)|\le1$ proves the assertion.
+ \end{proof}
+ 
+-It follows at once that all tests of \eqref{corr} vanish on $V$.
++It follows at once that all tests required to vanish by Theorem~\ref{split} do vanish on $V$.
+ Indeed the derivative bounds for each such test on a unit neighborhood
+-of $p$ have subpower logarithm and $\supnorm{p-q}\le e^{-k^2}$. In this argument and the last
++of $p$ have log upper bounds at most $k^{1/500}$ and $\supnorm{p-q}\le e^{-k^2}$. In this argument and the last
+ lower bounds of the induction step we may work with $\scrA_D(H)$.
+ Every one of those tests separately satisfies the small bounds,
+@@ -1192,5 +1289,5 @@ The equations give an analytic sheet over
+ Every point on it is within $e^{-k\log k/2}$ of $p$.
+ For detail, first and second derivatives of the equations on the
+-unit neighborhood have upper log bounds of subpower size. The
++unit neighborhood have upper log bounds at most $k^{1/500}$. The
+ Jacobian block in $Y$ at $q$ is diagonal with the inverse bounds
+ above. With this block frozen, the Newton map in $Y$ has derivative
+@@ -1220,5 +1317,5 @@ Use $K=\Q(i)$ with the given embedding. Put
+ \[
+         U_*=2k\log k,\qquad
+-        \xi=\frac{1}{10^4(c+1)32^{r+1}} .
++         \xi=\frac{\gamma}{100\cdot32^{r+1}} .
+ \]
+ For a nonzero polynomial $R$ on a subtuple $t'$ of $t$ write
+@@ -1240,5 +1337,5 @@ total degree at most $m$, for any integer $m\ge1$, with
+ At depth $j$ in a descent on variables use the same inequalities on
+ a subtuple of length $r-j$, with $v=16^j\xi$ in place of $\xi$.
+-All the $v$ are margins and $v\le1/(10^4(c+1))$.
++All the $v$ are margins and $v\le\gamma/100$.
+ There can be no example in zero variables since then $L=0$.
+ 
+@@ -1275,7 +1372,8 @@ since $K=\Q(i)$. Multiplying by the coefficient conjugate gives
+ a nonzero integer polynomial of degree and log coefficient maximum
+ at most $k^{10v}<H_1$. Both the scaling and the evaluation of the
+-conjugate factor at $t'$ have upper log bounds $\le k^{10v}$.
++conjugate factor at $t'$ have upper log bounds $\le k^{1/100}$,
++by the degree bound and $\log^+\supnorm t\le H_\infty+2$.
+ The value of the integer polynomial therefore has modulus
+-$\le\exp(2k^{10v}-m k^{1-2v})<\exp(-H_1^c)$, contradicting
++$\le\exp(2k^{1/100}-m k^{1-2v})<\exp(-H_2^c)$, contradicting
+ \eqref{sep}.
+ 
+@@ -1300,9 +1398,9 @@ of the Sylvester matrix, ordered by ascending output degree, every
+ entry has modulus at most $e^{-L_*/2}$, including the shift of one
+ in the derivative and its multiplier. The other entries have
+-upper log bounds $m k^{o_I(1)}$ by the original coefficient
++upper log bounds $m k^{1/500}$ by the original coefficient
+ normalization and the coordinate bounds. Hence
+ \[
+  \log\sup |J_*|\le -q_0 L_*/2+
+-          O(m^2 k^{o_I(1)}+m\log(2m)).
++          O(m^2 k^{1/500}+m\log(2m)).
+ \]
+ Since $q_0L_*\ge L_*^2/(16rU_*)\ge m^2 k^{1-5v}$, comparison
+@@ -1363,5 +1461,5 @@ for any $j\ge1$ satisfying
+ Indeed Cauchy on the unit polydisk gives coefficient logs
+ $\le 2j k^{\xi'}$. On the smaller disk the upper bound is at most
+-$-2j k^{1-\xi'}/3$ since $\log(1+\|t\|_2^2)$ has subpower size.
++$-2j k^{1-\xi'}/3$ since $\log(1+\|t\|_2^2)\le k^{1/500}$.
+ Integrality implies $L(P)\ge 2j k^{1-\xi'}/3$. These bounds violate
+ Lemma~\ref{obstruction} with budget $2j$.
+@@ -1547,7 +1645,8 @@ with all $n_i$ of subpower magnitude. Take branches of $\log W_i$
+ near $q$ continued from $z_i$ at $p$. Then
+ $\sum n_i \log W_i=v\theta$ for an integer $v$ of subpower magnitude,
+-since $\supnorm z\le H$. At $q$ the polynomial
++by taking imaginary parts and using
++$\supnorm{\operatorname{Im}z}\le H$. At $q$ the polynomial
+ $\sum n_i Z_i-vU$ has modulus $<e^{-k^{3/2}}$ by the closeness to $p$
+-and $|w_i|^{-1}\le e^H$. Lemma~\ref{branch} makes it an identity
++and $|w_i|^{-1}\le e^{H_\infty}$. Lemma~\ref{branch} makes it an identity
+ on $V$. On our sheet, and on the larger connected germ used in the
+ contraction, the identity for the logarithms holds with this same $v$.
+@@ -1731,8 +1830,10 @@ has index $-1$. The real splitting uses the real parts of those
+ coefficients, since the remaining imaginary translation lowers
+ both Hodge indices. The weights are $0,-2$ and the splitting
+-uses just logarithms of subpower modulus here. The gauge factors
++uses logarithms of modulus at most $H_\infty+1\le k^{1/500}$ here.
++The gauge factors
+ on its weight grades are $1,k^{-1}$. The chosen logarithms can
+ differ from markings of bounded angle by integers of subpower
+-magnitude times $\theta$. The tensor powers multiply the bounds,
++magnitude times $\theta$ by the bound on $\operatorname{Im}z$.
++The tensor powers multiply the bounds,
+ and the factors from the choice of monomials, symmetrizing and
+ evaluation are $I$-bounded for every $d\in I$. We take the
+@@ -1778,5 +1879,5 @@ Use torus coordinates $S$ for all $D$ ambient variables, adding
+ one to each $Z_i$ or $X_i$ whose modulus at $p$ is less than $1/2$.
+ All coordinates and their inverses now have upper log bounds of
+-subpower size. This substitution preserves small degrees and bit
++at most $k^{1/500}$. This substitution preserves small degrees and bit
+ lengths of the $R_\nu$. Write $J_0=\Q[S]_{<m}$, a sum of unit
+ systems with its uncentered monomial basis, and let $A_l$ be the
+@@ -1916,7 +2017,13 @@ bounds.
+ For the second template the changes between centered and uncentered
+ jets and the change to $\tau$ in place of $y-y(b)$ have log norms
+-of subpower size in both directions. This follows by Taylor expansion
++at most $k^{1/100}$ in both directions. This follows by Taylor expansion
+ of logarithm and exponential to order $m$ and the coordinate, reciprocal
+-and exponent bounds. On the relation lines alone one solves in
++and exponent bounds. In detail, the logs of the moduli of each
++monomial $\mu$ and its reciprocal are bounded above by $k^{1/250}$
++since the exponents are subpower. The same expansions for the
++inverse coordinate change use $y=\mu(S)e^\tau$. Up to order $m$
++these expressions cost only sums and products of $I$-bounded
++length, with log losses bounded by the stated power. On the relation
++lines alone one solves in
+ $(\tau)$ by division by $\tau$, just a shift of coefficients.
+ With the unit summands present first solve at $\tau=0$ using
+@@ -2083,6 +2190,6 @@ space. A nonzero maximal row minor there has inverse modulus at most
+ $\exp(k^{1/20})$, by clearing the $W_i$ and applying
+ Lemma~\ref{branch}. First and second derivatives on a ball of radius
+-$\exp(-k^{1/20})$ have log upper bounds of subpower size. Indeed
+-$|W_i|^{-1}\le 2e^H$ there and the polynomial equations are small.
++$\exp(-k^{1/20})$ have log upper bounds at most $k^{1/500}$. Indeed
++$|W_i|^{-1}\le 2e^{H_\infty}$ there and the polynomial equations are small.
+ 
+ If a real structure $\iota$ is prescribed, first make an invertible
+@@ -2124,6 +2231,9 @@ or the free coordinates be preserved by the involution.
+ 
+ Take $B=\lfloor k^{1/3}\rfloor$. It dominates the small bounds for
+-the equations and the relation coefficients, as well as $H$ and
+-$2D+10$, and is below $H^C$. The nonzero minor in the original
++the equations and the relation coefficients, as well as $H_\infty$ and
++$2D+10$, and is below $H_\infty^C$. The algebraic sizes and the
++absolute values of the integer relation coefficients are even
++at most $H_{\rm out}$ with this $C$, since that bound is at least
++$H_1$ and the sizes are subpower. The nonzero minor in the original
+ coordinates remains at least $e^{-B}$ in modulus at $p'$ by the
+ derivative bounds. Each $R_{\nu,Y_\nu}$ likewise has modulus at least
+@@ -2131,5 +2241,5 @@ $e^{-B}$ there, by the inverse derivative estimate at $q$.
+ Lemma~\ref{branch} gives both stated lower bounds for all tests not
+ vanishing on $V$, since the log derivative upper bounds on the unit
+-neighborhood for these polynomials are subpower and their displacement
++neighborhood for these polynomials are at most $k^{1/500}$ and their displacement
+ from $q$ in the arguments is less than $2e^{-k^{4/3}}$.
+ We have $\supnorm{p-p'}<e^{-B^2}$. All the tests
+@@ -2138,5 +2248,6 @@ rank asserted above exceeds the ambient dimension, the assumed
+ counterexample was already impossible. This contradicts the choice
+ of the sequence of counterexamples and proves Proposition~\ref{step}.
+-Thus Theorems~\ref{correction} and~\ref{germ} follow subject to U.
++Thus Theorem~\ref{split}, and hence Theorems~\ref{correction}
++and~\ref{germ}, follow subject to U.
+ 
+ 
+@@ -2159,11 +2270,11 @@ and the presentation and marking conventions of
+ 
+ \begin{proposition}\label{fixed}
+-Under these alternative hypotheses, for each fixed $D$ the
+-conclusions of Theorems~\ref{correction} and~\ref{germ} hold
+-with some integer $c(D)$ independent of $H$. This assertion
+-makes no estimate on $c(D)$ as a function of $D$.
++Under these alternative hypotheses, for each fixed $D,u_0$ the
++conclusions of Theorem~\ref{split} hold
++with some integer $c(D,u_0)$ independent of $H,H_\infty$. This assertion
++makes no estimate on $c(D,u_0)$ as a function of $D,u_0$.
+ \end{proposition}
+ \begin{proof}
+-Induct at the fixed $D$ on $r$ in Section~\ref{descent}.
++Induct at fixed $D,u_0$ on $r$ in Section~\ref{descent}.
+ Given a standard exponent $c$ for $r-1$, if no standard exponent
+ works at $r$, take an unbounded sequence of failed exponents
+@@ -2186,5 +2297,5 @@ The finite choices of shifts and indices can all be included.
+ The fourth roots give level and on torus sectors all powers
+ called on the retained embeddings have logarithmic depths of
+-subpower size by the bounds on the monomials. Heights in any of
++size at most $k^{1/100}$ by the bounds on the monomials. Heights in any of
+ these fixed torus embeddings, including inverses, have the same
+ cost bound with a constant factor, absorbed by the spare power
+@@ -2209,5 +2320,6 @@ also have a version under these alternative arithmetic hypotheses,
+ with exponents depending on the dimension and no PR assertion
+ about that dependence. Indeed their uses of correction are
+-in dimensions bounded in terms of the initial dimension alone.
++in dimensions and, where used, with $u_0$ bounded in terms of
++the initial dimension alone.
+ This shorter route would not supply the time majorant for
+ words of unbounded length. For all the uniform claims we use
+@@ -5851,4 +5963,52 @@ the resulting exceptional subspaces for that input.
+ \end{proof}
+ 
++\begin{corollary}[Rank drop with separate bounds]\label{splitrank}
++Under the same hypotheses there is an integer-valued PR
++function $e(D,u_0)$ for the following assertion. Suppose
++$p$ is bounded at $H_\infty\ge H\ge2$, with
++$\supnorm{\operatorname{Im}z}\le H$, and
++$\mathcal E\subset\scrA_D(H)$ vanishes at $p$.
++For each integer $u_0\ge1$ the conclusion about independent
++vectors in Theorem~\ref{shortrels} holds with bound
++\[
++                   \max\{H^{e(D,u_0)},H_\infty^{1/u_0}\}.
++\]
++\end{corollary}
++\begin{proof}
++Use the chart, cell and avoidance argument of
++Theorem~\ref{shortrels}, bounding the real parts and free
++coordinates with $H_\infty$ in place of $H$ but retaining
++the bound $H$ on the imaginary parts of the logarithms.
++Use $B=H_\infty$ in the avoidance. Take $E=E(D)\ge10$
++PR and large enough for the following three bounds.
++First, the sample has the gaps \eqref{dirbound} with
++$J_B\le H_\infty^{3E}$, and the log Lipschitz bound
++for the chosen minor is at most $H_\infty^E$. Second,
++the equations and cleared minors in \eqref{rankset}
++are in $\scrA_D(H^E)$. Indeed they are ambient polynomials
++built from $P$ and the logarithm rows, before any chart
++substitution. Third, the bound in Theorem~\ref{shortrels}
++at size $H_\infty$ is at most $H_\infty^E$.
++Set $u'=4Eu_0$ and $c'=c(D,u')$.
++If $H^{Ec'}>H_\infty$, that third bound already gives
++the conclusion with $e(D,u_0)=E^2c'$.
++
++Otherwise apply Theorem~\ref{split} at the sample with
++sizes $H^E,H_\infty^{4E}$ and parameter $u'$. This covers
++the sample since it is bounded at $2H_\infty$.
++The displacement is less than $\exp(-H_\infty^{8E})$.
++The smaller minor remains nonzero and the upper rank
++conditions hold on the germ, exactly as before. The
++integer vectors from that germ have norm at most
++\[
++                \max\{H^{Ec'},H_\infty^{1/u_0}\}\le B .
++\]
++Since $(a+1)B\exp(-H_\infty^{8E})<\exp(-H_\infty^{3E})$
++after taking $E\ge D$, the avoidance forces their
++vanishing on the cell. This proves the assertion with the
++same $e(D,u_0)$.
++\end{proof}
++
++
+ \begin{corollary}[Isolation with no radius supplied]\label{isoradius}
+ Under the same hypotheses let $p\in\cG_{a,b}$ be bounded at $H$
+@@ -6103,5 +6263,6 @@ of $Y$ is bounded at $H$, and near this point $Y$ is the
+ solution set on the graph of equations from $\scrA_D(H)$.
+ A single isolated solution is allowed. There is a PR function
+-$e$ such that $L(Y)$ has a basis of integer rows of norm at most
++$e$ such that the lattice $L(Y)\cap\Z^{1+a}$ has a $\Z$-basis
++of norm at most
+ \begin{equation}\label{allheight}
+                       \mathcal T_a\big(H^{e(D)}\big)
+@@ -6121,5 +6282,6 @@ component $S$ of
+ \]
+ where $A$ consists of $D-m-g+q$ polynomials over $\Qbar$
+-and $\Delta$ is a maximal row minor of $dA$. The sizes of
++and $\Delta$ is a maximal row minor of $dA$, taken to be one
++for the empty list. The sizes of
+ these polynomials in the conventions of $\scrA_D$ have bound
+ \eqref{allheight}, with $e$ enlarged. A nonempty open part of
+@@ -6141,5 +6303,5 @@ for these equations costs a polynomial for $D$ in $K$.
+ \begin{lemma}\label{linchart}
+ The rational space of rows $u$ with $u\cdot\xi$ identically
+-zero on $S$ has an integral basis over $\Q$ of norm at most
++zero on $S$ has a $\Q$-basis of integer vectors of norm at most
+ $\exp(K^{b(D)})$ with $b$ PR.
+ \end{lemma}
+@@ -6179,4 +6341,8 @@ gives the asserted integer vectors spanning the rational kernel.
+ \end{proof}
+ 
++Hereafter in this section assume the arithmetic hypotheses.
++In the next lemma $Y,m,g$ are as in Theorem~\ref{alllog}
++and $j$ is a nonnegative integer.
++
+ \begin{lemma}\label{newrow}
+ Suppose that $S$ contains a nonempty relatively open part
+@@ -6246,10 +6412,13 @@ for each such row $u=(u_0,v)$ the two polynomials
+ \end{equation}
+ where $v^\pm$ are the positive and negative parts. These
+-vanish on $Y$ by exponentiation. The logarithmic forms on
++vanish on $Y$. For the second, exponentiate the first and
++use $e^\theta=1$. The logarithmic forms on
+ the kernel of all the equation differentials satisfy these
+ $j$ row relations. Indeed the second differential, divided
+ by the common nonzero monomial, gives $\sum_i v_i dW_i/W_i$.
+ Thus by \eqref{fullkernel} this kernel has dimension
+-$s\le m+g-j$. At one point of the open part select a basis
++at most $m+g-j$ at each point of the open part. Call
++the dimension at one such point $s$. There
++select a basis
+ $A$ of the equation differentials, retaining the corresponding
+ polynomials, and a pivot $\Delta$. The resulting chart component
+@@ -6272,8 +6441,20 @@ the span. Here it is essential that the monomial in
+ 
+ In either case $R_0\le\exp((H+M)^{b_1(D)})$ for a PR
+-function $b_1$. For example if $y=\log R_0>K+4$, then
++function $b_1$. In the second case, if $y=\log R_0>K+4$, then
+ \eqref{shortest} gives $y\le b(D)\log(2y)\le 2b(D)\sqrt y$.
+ Increase $M$ by the indicated exponential bound and iterate.
+-Since $\theta\ne0$ there are at most $a$ steps. Powers between
++Since $\theta\ne0$ there are at most $a$ steps. In fact
++the $q$ selected rows give a rational basis. To pass to the
++full lattice if $q>0$, project to $q$ pivot coordinates with
++nonzero minor of absolute value $\delta$. The projection
++is injective on the span and the projected lattice contains
++$\delta\Z^q$ by the adjugate formula. Choose a triangular
++basis by taking successively the smallest positive entry at
++each pivot with the preceding entries zero, reducing later
++entries modulo $\delta$. These rows generate by successive
++subtraction, since each positive pivot generates the
++corresponding subgroup of $\Z$. Their lifts have entries
++bounded by $q\,q!\,M^q$ by the same adjugate formula. This
++extra power is harmless. Powers between
+ exponentials are absorbed as in the proof of
+ Corollary~\ref{expheight}, giving \eqref{allheight}, also
+@@ -6281,5 +6462,6 @@ for the size of the final chart.
+ 
+ Take that chart with $j=q$. Lemma~\ref{newrow} now precludes
+-any extra polynomial over $\Qbar$ vanishing on $Y$. The
++any extra polynomial over $\Qbar$ vanishing on $Y$, since a
++single such polynomial would have some finite size $R$. The
+ reverse inclusion of ideals follows by the identity principle.
+ The coordinate field on $S$ has transcendence degree $s$
+@@ -6299,5 +6481,11 @@ bound $s\ge m+g-q$. This proves the theorem.
+ \end{proof}
+ 
+-For example, even at a point the distinction in \eqref{bothrows}
++Discarding the period coordinate identifies the lattice
++of the theorem with $\{v\in\Z^a: W^v=1\text{ on }Y\}$,
++since the period coefficient is forced and constant by
++connectedness. Thus \eqref{allheight} applies also to a basis
++of all multiplicative relations.
++
++Even at a point the distinction in \eqref{bothrows}
+ is necessary. One may prescribe $Z_1=1/n$, $Z_2=1$ with $n$
+ a large integer. A relation $nZ_1-Z_2=0$ then has size of
+@@ -6310,9 +6498,10 @@ are rationally independent.
+ \begin{theorem}\label{defideal}
+ Under the arithmetic hypotheses there is a PR bound in
+-the length of a formula over $\Q$ in $\Lexp$ for the sizes of
++the length of a formula over $\Q$ in $\Lexp$, including
++the list of its free variables, for the sizes of
+ generators of the vanishing ideal of the set it defines in
+ $\R^n$, both over $\Q$ and over $\Qbar$. This includes the
+ number of polynomials, their degrees and the sizes of algebraic
+-coefficients in defining-polynomial and isolating-box notation.
++coefficients given by defining polynomials and isolating boxes.
+ In particular there exists a PR time algorithm for both lists
+ of generators. This applies to the full ideal of relations of
+@@ -6346,5 +6535,7 @@ minimal polynomial over the preceding field by factoring the
+ given univariate polynomial. A monic factor over that field
+ has coefficients among the elementary symmetric functions
+-with signs of sublists of the complex roots. Membership of
++with signs of sublists of the complex roots, listed with
++multiplicity. Select the least degree monic factor that
++vanishes at the intended element. Membership of
+ a proposed coefficient in the field can be checked by rational
+ linear algebra. To see this without assuming such a test,
+@@ -6381,5 +6572,6 @@ purely algebraic. In particular intersections of two generated
+ submodules are computed by solving for equal linear combinations
+ of the two lists. For $n=0$ use ordinary linear algebra,
+-testing for the next independent vector by elimination.
++testing for the next independent vector by elimination until
++none exists, in at most $l+1$ tests.
+ 
+ First take $x$ to be indeterminates and work in the algebraic
+@@ -6390,5 +6582,8 @@ from the set, test spanning universally and specify the unique
+ reduced matrix by the usual pivots. Include the empty basis.
+ At the generic $x$ the entries of the reduced matrix lie in
+-$k(x)$ by uniqueness and separability. They can be found with
++$k(x)$ by uniqueness and separability. Indeed an algebraic
++entry of degree greater than one would have a different
++conjugate, giving another solution of its singleton
++description. They can be found with
+ PR bounds. Indeed, first decide the size and pivots, and project
+ to each entry. In the eliminated singleton description the
+@@ -6469,5 +6664,7 @@ decomposition. This also covers the empty tuple.
+ 
+ Here is a bounded version of the calculation on this generic
+-fiber. For each coordinate of $y$, projection by algebraically
++fiber. The actual coordinate field embeds in the algebraic
++closure over $k(T)$, so the fiber is nonempty.
++For each coordinate of $y$, projection by algebraically
+ closed field elimination gives a finite set. The product of
+ the nonzero univariate polynomials in the projection formula
+@@ -6612,5 +6809,5 @@ the preceding entries over $\Qbar$.
+ polynomial in two variables over the preceding field.
+ \end{enumerate}
+-Supply the polynomial for each instruction, with coefficients
++Supply a nonzero defining polynomial for each instruction, with coefficients
+ given by rational expressions in the preceding entries and
+ algebraic numbers. Supply $O$ and the real and imaginary parts
+@@ -6636,4 +6833,16 @@ by the forward equations with real logarithms. There is no
+ requirement of independence between the bases or the words.
+ 
++\paragraph{Example.}
++Consider the dependence in the handoff~\cite{Hand}.
++With $a=3/2$, let $x=t_3(a)$ and $y=t_3(a^2)$ for the
++two constant bases and top one. Since
++$t_2(a^2)=a^{9/2}=a^3t_2(a)$, we have $y^4=x^{27}$.
++In this example the whole ideal over $\Qbar$ is generated
++by $Y^4-X^{27}$. Indeed $x$ is transcendental by the proof of
++Corollary~\ref{towercor}. Write $x=r^4,y=r^{27}$ for $r>0$.
++In a remainder of $Y$-degree below four the monomials
++$X^iY^j$ give distinct powers of $r$ since $4$ and $27$ are
++relatively prime. Thus no nonzero remainder can vanish.
++
+ \subsection{An arithmetic estimate in a function field}
+ 
+@@ -6663,6 +6872,6 @@ with an embedding of $k$ in $\C$. The specialization by
+ algebraically independent complex constants is still available
+ since $k$ is countable. Every entry of an independent set of
+-order rows has modulus at most $2dD_0$. Keep only nonzero
+-constant and leading coefficients in the individual equations,
++order rows has modulus at most $2dD_0$. Here each individual
++equation is taken with nonzero constant and leading coefficients,
+ dividing out any power of $W_i$ first. The pivot calculation
+ \eqref{constmon} gives constant monomials for all nonpivot
+@@ -6715,5 +6924,6 @@ functions on $O$. This is a field construction on a domain
+ by connectedness. Identities can be tested by Theorem~\ref{decision}
+ after clearing denominators. The coordinate functions are
+-algebraically independent over the constants. Corollary~\ref{funcsc}
++algebraically independent over the constants, and $\theta$ itself
++is definable by $8i\atan(1)$. Corollary~\ref{funcsc}
+ applies to any list of the exponential pairs with these
+ coordinates as free variables. Indeed take holomorphic extensions
+@@ -6772,5 +6982,6 @@ algebraically. If independent, Corollary~\ref{funcsc} and
+ Adjoin it accordingly and include $z$ in the basis.
+ 
+-Otherwise $P(z,Y)$ is nonzero. We show how to decide whether
++Otherwise $P(z,Y)$ is nonzero and has positive degree, since
++$P(z,w)=0$. We show how to decide whether
+ $z$ is in the rational span \emph{before} adjoining it.
+ If dependent, write
+@@ -6812,7 +7023,7 @@ Taking logarithms in the given branches gives a relation
+ as in \eqref{newarg}, with an integral period coefficient
+ constant on $O$. Bound that coefficient by evaluating at one
+-point. A bound $M$ on the moduli of all the arguments there
++point. An integer bound $M\ge1$ on the moduli of the arguments
+ can be obtained in PR time by Corollary~\ref{points} on their
+-joint graph, using the real and imaginary parts. Since
++joint graph there, using the floors of real and imaginary parts. Since
+ $|\theta|>1$, the period coefficient is at most
+ $(b+1)M$ times the bound on the other coefficients. The space
+@@ -6831,5 +7042,6 @@ on $O$. If one works, $z$ is given by \eqref{newarg}, and
+ $w$ can be adjoined algebraically. If none works, the new
+ argument increases rational rank. The pair increases
+-transcendence degree by at least one by Corollary~\ref{funcsc},
++transcendence degree by at least one by Corollary~\ref{funcsc}
++applied to the coordinates and all pairs including the new one,
+ and by at most one by the equation. Since $w$ is algebraic
+ over $K(z)$, $z$ is transcendental over $K$. Adjoin first a
+@@ -6845,7 +7057,18 @@ element, with each entry given by its expression. As in
+ Lemma~\ref{chartideal} its identities are exactly those in
+ the function field, also on every projection. Apply
+-Lemma~\ref{constructideal}. Independence of any subtuple
++Lemma~\ref{constructideal}. Algebraic independence of any subtuple
+ can now be tested by the zero ideal on that projection.
+-Take a largest independent subset. The loop over instructions
++Take a largest independent subset. The rational calculations
++in the power basis also give all integer linear relations among
++entries, by clearing denominators and taking the integer
++kernel by Smith reduction as in Section~\ref{levels}.
++In particular for any set of the adjoined pairs one can
++compute the full lattice of multiplicative relations on
++their endpoints by discarding the period coordinate from
++the integer relations between their arguments and the period.
++Indeed $W^v=1$ holds exactly when $\sum v_i z_i$ is a constant
++integral multiple of the period, by connectedness.
++
++The loop over instructions
+ iterates one PR bound on the current data a given number of
+ times. All other loops have PR bounds within a step. In
+@@ -6854,4 +7077,1048 @@ algorithm, so no arithmetic constant is used as input.
+ \end{proof}
+ 
++\Part{Optimal subvarieties of algebraic tori}
++\section{An arithmetic bound for tori}\label{torus}
++
++The separation between algebraic data and point size in
++Theorem~\ref{split} also gives a quantitative form of
++Zilber--Pink for tori. We give the details to distinguish
++two bounds. With arithmetic data we obtain polynomial estimates
++for fixed ambient dimension, including the orders of torsion
++translations. Over $\C$ we give a PR bound on the sum of
++degrees without using heights. Here we use the family argument of
++\sourceZ{L1009-L1168}{Z, lines 1009--1168}, with an elementary
++rank calculation for the torus.
++
++Write $T^a=(\C^\times)^a$ in its standard affine coordinates,
++$a\ge1$. Use the Zariski topology on varieties unless specifying
++analytic open sets. For a nonempty irreducible locally closed $Y$
++in $T^a$ put
++\[
++ \Lambda(Y)=\{n\in\Z^a:W^n=1\ \text{on }Y\},\qquad
++ r(Y)=a-\rk\Lambda(Y),\qquad \delta(Y)=r(Y)-\dim Y.
++\]
++These invariants are unchanged on taking closure. The common
++solutions of the relations give a subgroup with finitely many
++components, each a translate of a subtorus by a torsion point.
++This follows by integer row and column operations in Smith form,
++the column operations giving a change of torus coordinates.
++There is a unique such component containing $Y$. It is the
++smallest torsion coset containing $Y$, since a torsion
++translate of a coordinate subtorus is specified by fixing some
++coordinates to roots of unity, and every subtorus has this
++coordinate form after an integral change of basis. Indeed a
++homomorphism out of a torus has monomial coordinates by the
++units of its Laurent polynomial ring, and Smith form gives
++the assertion about its image. Thus $r(Y)$ is the dimension
++of the special closure, and $\delta(Y)$ is the defect.
++
++In a locally closed $X\subset T^a$ call $Y$ \emph{optimal}
++if it is nonempty, irreducible, relatively closed in $X$, and
++\[
++            \delta(Z)>\delta(Y)
++       \quad (Y\subsetneq Z\subseteq X,\ 
++                             Z\text{ irreducible closed in }X).
++\]
++Write $\operatorname{Opt}(X)$ for this collection. Degrees are
++taken in the given affine coordinates, by the cardinality of a
++general linear slice of complementary dimension of the closure.
++An open restriction of $X$ keeps exactly the optima meeting that
++open set, restricted to it. Indeed taking closures and restricting
++back preserves strict inclusions between irreducible closed sets
++meeting the open, and preserves dimension, degree and all
++multiplicative identities.
++
++\begin{theorem}[Arithmetic torus bound]\label{arithmeticT}
++Assume the arithmetic hypotheses. Let $X$ be any open subset
++of the common zero set in $T^a$ of polynomials from
++$\scrA_a(H)$, $H\ge2$. Then
++\[
++   \sum_{Y\in\operatorname{Opt}(X)}\deg Y\le H^{b(a)} .
++\]
++For each optimum there is a $\Z$-basis of $\Lambda(Y)$ with
++entries of absolute value at most $H^{b(a)}$. Its closure in
++the torus is cut out by at most $H^{b(a)}$ polynomials in
++$\scrA_a(H^{b(a)})$ over one common field of degree at most
++$H^{b(a)}$. Here $b$ is PR.
++\end{theorem}
++
++This includes points. Even for the empty list of equations
++one can delete points or more general closed subsets of arbitrary
++complexity. A bound on the equations for an open restriction
++itself would have to take that complexity into account.
++
++\subsection{Elementary facts about the algebraic calculations}\label{torusgeom}
++
++We include arguments for the dimension and degree facts and
++for the bounds needed in listing components. Dimension of an
++irreducible affine variety is the transcendence degree of its
++coordinate field over $\C$. For open subsets and closures use the
++same field. We recall a few algebraic details.
++
++Polynomial rings in finitely many variables over a field are
++Noetherian. Indeed an infinite sequence of monomials has a pair
++in order under divisibility, by taking a nondecreasing subsequence
++in each coordinate in succession. Thus finitely many leading
++monomials generate the leading monomial ideal, and reduction in
++a degree order proves finite generation. This gives finite
++irreducible decomposition by descending chains of closed sets,
++and also applies to affine algebras and their localizations.
++A proper closed subset of an irreducible variety has smaller
++dimension. Otherwise on one proper irreducible subset select a
++transcendence basis among the coordinates. A function nonzero
++on the original variety and zero on the subset would satisfy
++an algebraic equation over this basis with nonzero constant
++coefficient, impossible on restriction after clearing
++denominators. Products of irreducible varieties are irreducible,
++as one sees by testing a polynomial product first on slices and
++then on the other factor. The set where a factor vanishes on a
++whole slice is closed by testing at all points of that slice.
++Dimensions add by combining coordinate transcendence bases.
++The dimension of the closure of a projection cannot increase,
++by the inclusion of its coordinate field.
++
++Some dense open in an irreducible variety of dimension $s$ is a
++complex manifold of dimension $s$. Indeed use independent
++coordinates $t$ and, over $\C(t)$, a primitive element of the
++finite separable coordinate field extension. A general linear
++combination of the other coordinates separates all conjugates
++and so is primitive. After inverting a nonzero polynomial in
++$t$ we have just its monic polynomial with nonzero discriminant
++and expressions for the other coordinates in its powers. To see
++this, clear the denominators in these expressions and in the
++minimal polynomial. Polynomial division by the latter shows
++there is no further kernel in the resulting presentation.
++This gives the assertion by simple roots. The same calculation
++applies on an affine chart of an irreducible locally closed
++variety. A nonempty analytic open part of such a smooth locus
++is Zariski dense. A projection onto $s$ of the coordinates
++has open image locally at a suitable minor, whereas a proper
++closed subset has a nontrivial polynomial relation on every
++$s$ coordinates, taking a product over its components. The
++argument applies also to a smooth patch of dimension $s$
++in the variety.
++
++\paragraph{Linear projection and degree.}
++On an affine irreducible set $Y$ of dimension $s$ a general
++linear map to $\C^s$ gives a finite surjection. For finiteness
++one may remove a coordinate at a time. If the ambient dimension
++exceeds $s$, take a nonzero relation, and as last axis a direction
++where its top form is nonzero. The relation becomes monic after
++rescaling. This makes the coordinate algebra finite over that
++of the remaining coordinates, of the same dimension. Repeat.
++For generality the choices can be made with indeterminate
++linear coefficients. In more detail, for a generic $s$-row
++matrix on $l>s$ variables choose in its kernel a general
++direction. One can equivalently choose the direction first
++and then a general matrix annihilating it. In the chart of
++directions $(v,1)$ the first $l-1$ columns are free and
++the last column is minus their product with $v$. This
++parametrization dominates the matrix space, since the first
++$l-1$ columns generically have full row rank. Over the
++field of $v$, project along that axis and apply induction
++to the remaining general matrix. This proves integrality
++over the subalgebra generated by the generic linear forms.
++Existence of each monic equation descends from any field
++extension, by solving for its coefficients in a finite
++linear system over the original field with the degrees of
++a witness. Clearing finitely many denominators now gives
++the assertion on a nonempty Zariski open of matrices.
++
++We recall the surjectivity used here. For a finite inclusion
++of affine domains, localize at a maximal ideal of the smaller
++ring. Its extension is proper, since otherwise the finite
++module $M$ over the local ring with maximal ideal $\mathfrak n$
++would satisfy $M=\mathfrak n M$, forcing it to vanish. Indeed subtract a
++matrix of such coefficients from the identity on a generating
++list and take its determinant, a unit. The fiber algebra is
++therefore nonzero, finite dimensional over $\C$ at a complex
++point, and has a homomorphism to $\C$ by taking a maximal
++ideal. Also, every maximal ideal of an affine complex algebra
++is a complex point. Apply the monic projection argument to
++the field obtained as the quotient by that ideal, using
++only the monic elimination on domain generators. A field integral over a polynomial ring forces
++the latter to be a field, by the monic equation on the inverse
++of each nonzero element. Hence the quotient is finite over
++$\C$. In particular if a function vanishes at every common
++zero of equations, some power belongs to the ideal they
++generate. Otherwise the quotient with that function inverted
++is a nonzero affine algebra and has a complex point.
++
++Over a general target point the cardinality of the projection
++fiber is the field degree by the primitive element calculation.
++This cardinality is constant for a general matrix and general
++target point together. Apply that calculation first with
++indeterminate matrix and then clear denominators, including
++the nonvanishing tests for the discriminant and the identities
++of the presentation. Equivalently, a specified finite
++cardinality of the generic fiber can be tested by algebraically
++closed field elimination and holds on a nonempty open.
++This is the degree used above. A lower dimensional closed subset
++can be avoided by the general fiber by the projection dimension
++bound. Thus slicing an open part gives the same degree. It also
++equals the count in a general projective linear slice since
++the part at infinity has smaller dimension and a general slice
++misses it. For this last assertion work in each projective chart.
++Incidence with a point imposes one independent condition on
++each of the $s$ hyperplanes, more than the dimension of the
++set at infinity. Solving for one coefficient per hyperplane
++in the chart gives the dimension bound for the incidence.
++
++\begin{lemma}\label{degeq}
++An irreducible closed set of degree $d$ in an affine space
++is cut out set-theoretically by polynomials of degree at most
++$d$. The same holds on restriction to the torus.
++\end{lemma}
++\begin{proof}
++Given a point outside the set, choose a general finite
++projection to $\C^s$ as above. Add one more linear coordinate,
++chosen to separate the point from the finite fiber over its
++projection. In the resulting target of dimension $s+1$ the
++image is a closed hypersurface. Indeed the last coordinate
++is integral over the polynomial ring on the first $s$, so
++its monic minimal polynomial has polynomial coefficients,
++by unique factorization or by taking symmetric functions of
++integral conjugates. Division gives the kernel, and finite
++surjectivity gives the whole hypersurface. It misses the
++chosen image point. The projection can be taken to have
++first $s$ rows giving $d$ points over a general target.
++Hence a general further linear projection from this
++$(s+1)$-space to $\C^s$ also has composite with this
++property, since the good open of matrices contains the
++first-$s$-rows choice. A general line fiber cuts the
++hypersurface in as many points as the total degree of its
++equation. Choose the direction off the top form and
++restrict to a general parallel line, using separability of
++the monic equation in that direction. Each intersection point
++has a preimage, so this total degree is at most $d$. Pulling
++back the equation separates the given point. For $s=0$ the
++set is a singleton and separation is linear. A full-dimensional
++set needs no equations. Take a basis of the polynomials so
++obtained. For the torus use the affine closure.
++\end{proof}
++
++\begin{lemma}[Components in a torus]\label{componentT}
++For a zero set in $T^a$ given by equations of degree at most
++$H$, the sum of the degrees of its irreducible components
++is polynomial for $a$ in $H$, irrespective of coefficient
++sizes and list length. If the equations are in $\scrA_a(H)$,
++each component contains a point whose field degree and height
++are polynomial for $a$, and is cut out by equations of the
++same kind of sizes, including a common bound of that kind on
++the degree of their joint coefficient field. These assertions
++use no arithmetic comparison.
++
++For polynomial input over $\Q$, one can compute the components
++and their dimensions in polynomial bit time for $a$ with $H$
++also covering the input length. One can use a common number
++field for the input, given by one chosen generator with
++minimal polynomial, isolating box and rational polynomial
++expressions for the coefficients. Here $H$ also covers
++the degrees and bit lengths in that description.
++\end{lemma}
++\begin{proof}
++Reduce the original list for a size estimate to at most
++$(H+1)^a$ members by taking a basis of its span selected
++from the list. For algorithms the input length already
++bounds the list. In real and imaginary coordinates take a
++polynomial cylindrical decomposition as in Lemma~\ref{cad}.
++The cells are connected real analytic manifolds. Indeed
++the root functions used there have fixed multiplicities,
++so are analytic by applying the implicit function theorem
++to a derivative, and the open regions between them are
++analytic manifolds as well. Each component has a point off
++the other components. The cell through that point lies
++entirely in this component by analytic continuation, since
++it lies there on a nonempty relatively open part. Two
++components cannot use the same such cell. For the degree of
++one component intersect with a general linear slice of
++complementary dimension, avoiding also its intersections
++with the other components. Its points in the slice are
++isolated in the whole sliced set. Thus the counts of
++components and the degree of each are bounded by cell
++counts polynomial for $a$. These counts use only degrees
++and numbers, by the projection proof of Lemma~\ref{cad}.
++
++We spell out the point bound when each equation has its
++own coefficient field. In the projection proof of that lemma
++a new polynomial uses at most two older polynomials, regardless
++of how many coefficients it has. At the initial level use the
++original field of one equation, its conjugate and $i$. Field
++degrees at most multiply through the $2a$ projections.
++Heights of a single derived polynomial have the bounds of
++that proof. In lifting to one sample use at most two root
++polynomials at each level, adjoining the fields for just
++those polynomials to the preceding sample field. Thus the
++sample on the indicated cell has field degree and logarithmic
++height polynomial for $a$.
++
++To recover component equations, use the complex polynomial
++partition in Corollary~\ref{excess}. Its pieces are open
++in smooth charts $A=0,\Delta\ne0$ with $\Delta$ a
++full row minor, in the ordinary complex topology. Include
++nonvanishing of the torus coordinates. On each chart use
++real polynomial cells compatible with its piece. For each
++such cell contained in the piece, let $S$ be the connected
++component of the \emph{chart} meeting the cell. The whole cell
++is in $S$. The original equations vanish on $S$ by continuation.
++Its Zariski closure in the torus is irreducible, since a
++product vanishing on a connected complex manifold has a
++factor vanishing identically. This closure is a component
++of the chart equations meeting $\Delta\ne0$. Indeed $S$
++is open in the regular zero set there. The closure has
++dimension equal to the chart dimension by the derivation
++argument of Theorem~\ref{alllog}, now over $\C$. Every
++irreducible component meeting that open has at most this
++dimension by the same argument. Thus a strictly larger
++component is impossible. The degree of the closure is
++therefore polynomial for $a$ by the first part applied to
++the chart equations.
++
++Every component of the original set occurs among these
++closures. They make a finite closed cover inside the set,
++since each point is in a piece and a cell of it. Taking the
++maximal distinct closures therefore suffices. For a fixed
++one, choose a degree bound $d$ for the closure by the
++preceding cell count. By Lemma~\ref{degeq} it suffices
++to determine the space of polynomials through degree $d$
++vanishing on $S$. At a sample on the cell take the linear
++equations on their coefficients given by Taylor coefficients
++in the chart, as in Lemma~\ref{linchart}. Through order
++$\max(d,d')^a$ suffices with $d'\ge1$ bounding chart degrees.
++The chart equations and the sample have a common field
++of degree polynomial for $a$ by the single-chart estimates
++of Corollary~\ref{excess} and the sample argument above.
++By \eqref{chartder}, evaluation and the determinant estimates,
++the matrix entries and a nullspace basis have heights
++polynomial for $a$. The number of entries is polynomial
++for $a$ as well, sufficient also for joint affine heights.
++The polynomials so obtained cut out exactly the closure.
++
++Here are implementation details for the bit assertion.
++A single algebraic generator can be kept as two extra real
++parameters specified by its minimal polynomial and isolating
++box. All uses of polynomial signs then have rational data.
++Form the chart branches in polynomial time for $a$ by the
++complex polynomial case of Lemma~\ref{polygeo}, using zero
++and nonzero conditions. As in that lemma one may use
++real and imaginary coordinates and discard impossible
++initial sign patterns by Lemma~\ref{cad}. The Taylor matrix
++can be formed with the sample coordinates as indeterminates,
++clearing powers of the pivot. It has polynomial degrees, bit
++lengths and dimensions for $a$. For each cell one can choose
++nonzero pivots by polynomial sign tests there. For example
++restrict to points of the cell on which the successive
++chosen minors are nonzero, extending a pivot as long as
++possible. The rank is constant on the cell since the kernel
++is the same vanishing space throughout it. Any nonzero
++pivot of smaller rank extends at its point by one row and
++column. This gives a realizable conjunction with a final
++nonzero minor, also for rank zero using the empty minor.
++Compute the kernel basis by minors after this choice.
++Compute polynomial determinants by the interpolation
++method of Lemma~\ref{cad}. There are only a bounded number
++of indeterminates in terms of $a$.
++
++Thus one can give the output equations by their polynomial
++expressions at an algebraic sample of this conjunction,
++clearing the nonzero common denominator. The sample can be
++specified by the root and interval choices in Lemma~\ref{cad},
++or by isolating coordinates with integer polynomials and
++rational boxes. For the latter option one can specify the
++successive root choices by polynomial signs including
++derivatives, adjoining at most two roots per level for the
++interval samples. A univariate projection of this singleton
++gives a nonzero polynomial for each coordinate, with
++isolation as in Lemma~\ref{cad}. In testing inclusion of
++two closures one can instead quantify a sample on each
++indicated cell with the chosen pivot, since all such choices
++give the same set. The total number of variables is bounded
++in terms of $a$ alone. Polynomial elimination and pairwise
++tests give the list, with the chart dimensions. This proves
++the bit assertion.
++\end{proof}
++
++\subsection{Adding relations without a height loss}\label{iterT}
++
++\begin{proof}[Proof of Theorem~\ref{arithmeticT}]
++By open restriction take $X$ closed in the torus. Fix an
++optimum $Y$ and put
++\[
++            s=\dim Y,\qquad q=\rk\Lambda(Y),\qquad r=a-q .
++\]
++For $q>0$ let $R$ be the least maximum norm of a list of
++$q$ independent integral relations on $Y$. At first we
++need only independence. For such a list $n_1,\ldots,n_q$,
++$Y$ is a component of
++\[
++                X\cap\{W^{n_l}=1:\ 1\le l\le q\}.
++\]
++Indeed a strictly larger irreducible set in the intersection
++would have rank $r(\cdot)$ at most $r$, contradicting
++optimality. Each equation can be written as a binomial of
++degree at most $aR$.
++
++Suppose $R>H^{F(a)}$, with the PR function $F$ to be
++specified below. Take $F\ge1$. There is a nonempty connected
++analytic open patch of the smooth locus of $Y$ on which we
++can take logarithms $z_i$ satisfying
++\begin{equation}\label{Tbox}
++            \supnorm z\le H_\infty=R^{B(a)},\qquad
++            \supnorm{\operatorname{Im}z}\le4 ,
++\end{equation}
++where $B(a)$ is a positive integer given by a PR function.
++In fact Lemma~\ref{componentT} gives a point of $Y$ of field
++degree and height polynomial for $a$ in $R$. The product
++formula bounds the absolute logarithms of the coordinate
++moduli there by such a polynomial. Choose branches with
++imaginary parts in $[-\pi,\pi]$ at that point and pass to
++a nearby smooth patch, increasing the bounds. To justify
++this last passage even without a density assertion at
++singular points, the sample can from the outset be taken
++on a smooth patch of $Y$. In the proof of
++Lemma~\ref{componentT} use a chart of dimension $s$ giving
++$Y$ as its closure. The manifold is locally open in $Y$ since
++the chart equations vanish on the closure, and the
++nonzero minor and local connectedness give exactly the
++chart germ there. One can also restrict to the cell through
++a general point on such a piece. On the chosen patch
++\begin{equation}\label{linearT}
++                    n_l\cdot z=v_l\theta,\qquad
++         v_l\in\Z,\qquad |v_l|\le 2aR .
++\end{equation}
++The integers are constant by continuity, with the displayed
++bound from the imaginary parts.
++
++Assume now that $j<q$ independent members of $\Lambda(Y)$
++of norm at most $M$ are already known, allowing $M=1$ for
++the empty list. Intersect $X$ with just their $j$ binomial
++equations, obtaining $X_j$. Put
++\[
++        K=\max\{H,4,M,\lceil\log(2a(R+1))\rceil\}.
++\]
++On a nonempty open subset of the patch choose a smooth
++chart in $W$ of dimension $d$ of the complex polynomial
++partition of $X_j$. Indeed avoid all tests nonidentical
++on the patch. These determine a single piece and its
++equations, as in Corollary~\ref{excess}. Also avoid all
++irreducible components of $X_j$ not containing $Y$, possible
++by Zariski density of the patch. Thus $d\ge s$, and some
++component $Z'$ of $X_j$ containing $Y$ has dimension at least
++$d$, since the chart germ in $X_j$ has dimension $d$.
++If $d>s$, optimality implies
++\[
++          r-s < r(Z')-\dim Z' \le a-j-d .
++\]
++If $d=s$ use $j<q$ directly. In either case
++\begin{equation}\label{excessT}
++                        q-d+s\ge j+1 .
++\end{equation}
++
++On $\cG_{a,0}$ impose the independent chart equations in
++$W$ and \emph{all} the linear equations
++$n_l\cdot Z-v_l U=0$ of \eqref{linearT}. All belong to
++$\scrA_{1+2a}(K^{A(a)})$ for a positive integer PR function
++$A$, by the chart calculation of Corollary~\ref{excess}.
++The dependence on the large relations uses only their
++logarithmic height. In the ambient space the common kernel
++of their differentials has dimension $d+1+r$. The graph
++lifts of the $s$ tangent directions of the patch lie in
++this kernel and are killed by all the logarithmic forms.
++Thus their restricted rank is at most $d+1+r-s$.
++By Corollary~\ref{splitrank} this forces at least
++$a+1-(d+1+r-s)=q-d+s$ independent integral relations on
++$(\theta,z)$, provided $K^{A(a)}\le H_\infty$. For a chosen
++$u\ge1$ the bound for their coefficients is
++\begin{equation}\label{newT}
++             \max\{K^{A(a)e(1+2a,u)},R^{B(a)/u}\}.
++\end{equation}
++One list works identically on a nonempty open patch by
++finiteness and analytic continuation. Projecting off the
++period coefficient preserves independence since $\theta\ne0$.
++Exponentiating gives relations in $\Lambda(Y)$, by density.
++In particular by \eqref{excessT} some row is outside the
++previous span.
++
++To specify the exponents, take $m_a=2$ and recursively
++backwards for $j=a-1,\ldots,0$ take
++\[
++ u_j=B(a)m_{j+1},\qquad
++ m_j=2m_{j+1} A(a)\max\{1,e(1+2a,u_j)\}.
++\]
++These are PR in $a$. Choose $F(a)$ large enough that
++\[
++   R>H^{F(a)}
++    \quad\Longrightarrow\quad
++   \max\{H,4,\lceil\log(2a(R+1))\rceil\}\le R^{1/m_0}.
++\]
++For instance $F(a)=100(a+m_0+2)^3$ suffices, using
++$\log x\le\sqrt{x}$ for $x\ge1$ on $x=R^{1/m_0}$.
++At step $j$ take $M=\lfloor R^{1/m_j}\rfloor$.
++Then $K\le R^{1/m_j}$ and $K^{A(a)}\le H_\infty$.
++With $u=u_j$ in \eqref{newT}, the
++bound is at most $R^{1/m_{j+1}}$. The preceding $j$
++rows also obey this bound. Starting at zero gives $q$
++independent rows of norm at most $R^{1/m_q}<R$, a
++contradiction.
++
++We have proved $R\le H^{F(a)}$. The pivot projection
++argument in Theorem~\ref{alllog} gives a basis of the
++\emph{actual} relation lattice with norm at most
++$q\,q!\,R^q$. It applies to any lattice intermediate between
++the selected span over $\Z$ and its saturation, so torsion
++in the quotient by the actual lattice causes no loss.
++For $q=0$ use the empty list. Now enumerate all lists of
++at most $a$ independent integer vectors of norm at most
++$H^{F(a)}$. Each optimum is a component of one of the
++indicated intersections, including $X$ for the empty list.
++There are polynomially many lists for $a$, and the
++intersection data are polynomial for $a$. Apply
++Lemma~\ref{componentT} and sum. This proves all the
++bounds.
++\end{proof}
++
++\begin{corollary}[Listing with a relation bound]\label{listT}
++Given algebraic input in the bit convention of
++Lemma~\ref{componentT}, one can list all optima, their
++defects and their special closures in polynomial bit time
++for $a$ under the arithmetic hypotheses. This is an
++existence bound on algorithms, using an unevaluated
++absolute constant. More precisely, given also an integer
++bound $L\ge1$ on the norms in a basis of the relation
++lattice of each optimum, the algorithm below is explicit,
++uses no comparison hypothesis and takes time polynomial
++for $a$ in $H+L$. For an open restriction, equations for
++its closed complement in the original zero set are
++included in the input size.
++\end{corollary}
++\begin{proof}
++For a closed input use the intersection lists in the proof
++with bound $L$, keeping every distinct component by
++Lemma~\ref{componentT}. For each candidate $Y$ test all
++$W^n=1$ of norm at most $L$ by polynomial elimination on its
++description. Subtract the rank of the successful list and
++$\dim Y$ from $a$, obtaining a number $\delta_*(Y)\ge\delta(Y)$,
++with equality on the optima. Keep a candidate exactly when no
++strictly larger candidate has value at most its own.
++An optimum passes. For any nonoptimum there is a strictly
++larger optimum of no greater defect, by maximizing dimension
++among enlargements of no greater defect. That optimum is on
++the list and gives rejection. Thus no bound for relations
++of the discarded candidates is needed.
++
++For each survivor the successful list generates its lattice.
++Its equations specify a subgroup. To select the component
++containing $Y$, use the component algorithm once more and
++test inclusion. This gives the special closure, and the
++original list itself is also available as lattice generators.
++All numbers of lists and equation sizes are polynomial for $a$
++in $H+L$. The bound on variables for the elimination tests
++of Lemma~\ref{componentT} is unchanged. For an open
++restriction discard components missing the open before
++testing inclusion and defect, and work with the intersections
++with the open. The relation bound need only apply to optima
++of the open restriction, by the correspondence at the
++start of the section. Theorem~\ref{arithmeticT} supplies
++a sufficient $L$ of the asserted form. Its proof uses
++$c_*$ via Corollary~\ref{splitrank}.
++\end{proof}
++
++\section{A bound independent of the complex coefficients}\label{family}
++
++\begin{theorem}[Complex torus bound]\label{complexT}
++Assume the arithmetic hypotheses. There is a PR function
++$B(a,d)$ such that every open subset $X$ of a zero set in
++$T^a$ of complex polynomials of degree at most $d$ satisfies
++\[
++              \sum_{Y\in\operatorname{Opt}(X)}\deg Y
++                       \le B(a,d).
++\]
++In particular this holds for every irreducible locally
++closed $X$ of degree at most $d$. One may also use the
++sum of the degrees of components for a reducible input.
++\end{theorem}
++
++There is no such bound for the orders in the special closures.
++Even a point in $T^1$ can be a root of unity of arbitrary
++order. The price of removing heights from the sum estimate
++will be an increase in the dimension used in
++Theorem~\ref{arithmeticT}, depending on $d$.
++
++\subsection{Two projection facts}
++
++For a coordinate projection $\pi$ between tori and irreducible
++sets $A\subseteq B$ one has
++\begin{equation}\label{rankgain}
++     r(A)-r(\pi A)\le r(B)-r(\pi B),
++\end{equation}
++using closures for images. In fact these differences are
++the number of forgotten coordinates minus the rank of the
++projection of the relation lattice onto those coordinates.
++This follows by taking the kernel of that projection.
++The lattice on $A$ contains the one on $B$.
++
++We recall a dimension argument for special fibers, since
++a projection in the proof will be evaluated at specified
++points. On an affine irreducible set of dimension $l$, if
++$r$ equations have a point $p$ as an isolated component
++of their common zero set, then $r\ge l$. Here is a proof.
++Work in the coordinate ring $A$ with maximal ideal
++$\mathfrak m$ at $p$, and put $A'=A_{\mathfrak m}$.
++The ideal $J$ of the equations in $A'$ contains a power
++of $\mathfrak m A'$ by the power-membership argument in
++Section~\ref{torusgeom}. Indeed first invert a function
++nonzero at $p$ vanishing on all the other components and
++apply that argument to finitely many generators of
++$\mathfrak m$. Thus $A'/J$ has finite complex dimension.
++Since degree $i$ monomials in the generators span
++$J^i/J^{i+1}$ over $A'/J$, we obtain
++\[
++   \dim_\C A'/\mathfrak m^k A'
++       \le \dim_\C A'/J^k=O((1+k)^r).
++\]
++
++For the reverse growth bound, make $A$ finite over
++$P=\C[t_1,\ldots,t_l]$ as above, with
++$\mathfrak n=(t_1,\ldots,t_l)$ beneath $\mathfrak m$
++by translation. Some $\mathfrak m^c A'$ is contained
++in $\mathfrak n A'$ since that fiber is finite.
++Embed $A$ as a $P$-submodule of $P^b$ by using a field
++basis over $\C(t)$ and clearing denominators for a finite
++generating list. There is a fixed $j_0$ such that in this
++embedding
++\[
++                  A\cap\mathfrak n^{j_0}P^b\subset\mathfrak n A .
++\]
++Indeed the graded ring $\bigoplus_{j\ge0}\mathfrak n^j T^j$
++is generated by $P$ and the $t_iT$, thus Noetherian.
++The submodule with degree $j$ part
++$(A\cap\mathfrak n^j P^b)T^j$ in a free module of rank $b$
++over this ring has finitely many homogeneous generators.
++Take $j_0$ above their degrees.
++
++If $f\in P$ belongs to $\mathfrak m^k A'$, then for some
++$u\in A\setminus\mathfrak m$ we have
++$fu\in\mathfrak n^{\lfloor k/c\rfloor}A$. At least one
++polynomial entry of $u$ in the embedding has order less
++than $j_0$. Orders of scalar products add, so every
++nonzero such $f$ has order at least $\lfloor k/c\rfloor-j_0$.
++Monomials below that degree are therefore independent
++in the quotient by $\mathfrak m^k A'$. Their count grows
++at least as a positive constant times $k^l$. This proves
++the assertion.
++
++Consequently, if an irreducible affine variety $V$ maps
++dominantly to an irreducible affine variety $W$, every
++component $C$ of a nonempty fiber has
++\begin{equation}\label{specialfiber}
++                \dim C\ge\dim V-\dim W .
++\end{equation}
++Indeed use a finite projection of $W$ onto $\C^{\dim W}$
++and the equations fixing those coordinates. The fiber in
++question is one of finitely many disjoint closed fibers
++thus cut out. Add $\dim C$ linear equations cutting $C$
++in a nonempty finite set away from all other components.
++The preceding assertion applies. Tori here are affine by
++adjoining inverse coordinates.
++
++\subsection{One section for a list of optima}
++
++\begin{proof}[Proof of Theorem~\ref{complexT}]
++We adapt \sourceZ{L1029-L1118}{the common-section lemma of Z}.
++Put $h=\binom{a+d}{a}$ and $t=h^2$, and take $h$ polynomials
++of degree at most $d$ with their $t$ coefficients given by
++$b_j+b_j^{-1}$ on $T^t$. They range over all such lists,
++since each coefficient value gives a quadratic with nonzero
++constant term. Their zero sets $X_b\subseteq T^a$ give all
++the required closed sets by taking a basis of the equations
++and padding by zeros. For a degree bound on a single
++irreducible set use Lemma~\ref{degeq}. For a reducible
++one of bounded total degree, multiply polynomials separating
++an outside point from each component. Then use a basis
++of the span of these products. Open restrictions only
++decrease the sum.
++
++Put $m=t+1$ and take the closed sets
++\[
++ R_i=\{(b,x_1,\ldots,x_i): b\in T^t,\ 
++                               x_j\in X_b,\ 1\le j\le i\},
++                 \qquad 0\le i\le m.
++\]
++They have equations over $\Q$ with sizes bounded by PR
++functions of $a,d$, by multiplying by the $b_j$ to clear
++denominators. Theorem~\ref{arithmeticT} bounds the number
++of optima $V$ of $R_m$ and their equation sizes by PR
++functions of $a,d$. Let $V_i$ be the closure in $R_i$
++of the projection to the first $i$ points and the parameter.
++The equations for $V_i$ have PR size bounds too, by
++projection and Lemma~\ref{constructideal}, and so do the
++numbers and degrees of the components of their fibers over
++arbitrary points $z\in R_{i-1}$. For clarity, the latter
++are the components of
++\[
++                       V_i(z)=\{x:(z,x)\in V_i\}.
++\]
++Apply the degree part of Lemma~\ref{componentT} after
++specialization, which uses no coefficient height. In using
++the ideal calculation over $\Qbar$, its generators cut out
++the complex closure as well. For example if a complex
++polynomial vanishes on the projection, express its coefficients
++in a finite linearly independent list over $\Qbar$. On
++algebraic points each of the resulting $\Qbar$ polynomials
++vanishes, thus also on all the points by algebraically
++closed field elimination. The projection to the retained
++coordinates is handled after adjoining inverses for the
++ambient tori or by restricting from the affine closure.
++
++Fix $b$ and a finite nonempty sublist $\mathcal F$ of
++$\operatorname{Opt}(X_b)$. We produce one $i,z$ such that
++every member is a component of some $V_i(z)$ with $V$ in
++the preceding list. Start with $z_0=b$. At step $i$ try to
++choose $Y_i\in\mathcal F$ which is a component of none of
++the $V_i(z_{i-1})$. If this fails we are done. Otherwise
++append a point $x_i\in Y_i$ to form $z_i$ so that, writing
++$P_i=\{b\}\times Y_1\times\cdots\times Y_i$, we have
++\[
++             \Lambda(\{z_i\})=\Lambda(P_i).
++\]
++To control relations with constants that may occur on
++later factors, make a stronger choice. Take a countable
++algebraically closed subfield $k\subset\C$ containing the
++coordinates of $b$ and equations for all members of
++$\mathcal F$. Require each $z_i$ to realize exactly the
++polynomial identities over $k$ of $P_i$. This works at
++$i=0$. A polynomial over $k$ nonzero on $P_i$ is nonzero
++on the new slice, since there is a $k$-point of $Y_i$
++where the resulting polynomial on $P_{i-1}$ is nonzero,
++by elimination over $k$. Avoid these countably many zero
++sets on a smooth patch of $Y_i$. This is possible since
++each has empty interior there, by taking nested closed
++balls with shrinking diameters inside the successive open
++complements. For a point no avoidance is needed. The stronger
++choice gives the required lattice equality and also
++\[
++         r(\{z_{i-1}\}\times Y_i)=r(P_i).
++\]
++
++Suppose all $m$ choices succeeded, and write $P=P_m$.
++Choose an irreducible closed $V$ in $R_m$ containing $P$
++of largest dimension with $\delta(V)\le\delta(P)$.
++It is optimal. For each $i$, $V_i(z_{i-1})$ contains $Y_i$
++in a strictly larger component $C_i$ by the choice of $Y_i$.
++Optimality in $X_b$ and \eqref{specialfiber} give
++\[
++    r(C_i)-r(Y_i)\ \ge\ 1+\dim C_i-\dim Y_i
++         \ \ge\ 1+\dim V_i-\dim V_{i-1}-\dim Y_i .
++\]
++Write $\Delta_i(V)=r(V_i)-r(V_{i-1})$ and similarly for
++$P$. Apply \eqref{rankgain} first by forgetting the last
++factor and then on the two slices by retaining just that
++factor. We get
++\[
++ \begin{aligned}
++ \Delta_i(V)-\Delta_i(P)
++     &\ge r(\{z_{i-1}\}\times C_i)-r(\{z_{i-1}\}\times Y_i)\\
++     &\ge r(C_i)-r(Y_i).
++ \end{aligned}
++\]
++Since $r(V_0)\ge r(P_0)$, summing gives
++\[
++             \delta(V)-\delta(P)\ge m-\dim V_0\ge1 ,
++\]
++a contradiction. Thus the required common section exists.
++The component bounds above, summed over the fixed list
++of optima of $R_m$, bound the sum of the degrees of
++$\mathcal F$ by a PR function of $a,d$, independent of
++$b$ and $\mathcal F$. Each degree is positive, proving
++finiteness and the bound for the whole collection.
++\end{proof}
++
++\section{Uniform Schanuel without a bound on the point}\label{global}
++
++We can now remove the point bound from the multiplicative
++conclusion about excess dimension. The key is to allow
++arbitrary additional coordinates in a torus and then forget
++them. This also gives a relative form in which the same
++exceptions work for a family of different algebraic
++conditions on the logarithms.
++
++In this section assume the arithmetic hypotheses. We use
++the point and functional inequality of
++Corollary~\ref{funcsc} and the torus bounds just proved.
++For background on uniform Schanuel see Zilber~\cite{Zil},
++Kirby and Zilber~\cite{KZ} and Pila~\cite{Pi}, in particular
++the torsion-coset formulation in \cite[\S6]{Pi}.
++We give our argument, including the quantifiers for the
++relative statement, below.
++
++\begin{theorem}[Relative bound]\label{relative}
++Fix an algebraic set $Q\subset T^{a+l}$ of dimension at most
++$\rho$, given there by tests in $\scrA_{a+l}(H)$,
++$a\ge1$, $l\ge0$. Project to the first $a$ coordinates.
++There is a list of torsion cosets $C$ in $T^a$ with the
++following property.
++
++On any connected complex manifold, including a point,
++take holomorphic functions $z=(z_1,\ldots,z_a)$, $x$ an
++auxiliary tuple of any finite length, $w=e^z$ and $v$ a
++tuple of length $l$ with $(w,v)\in Q$. Write
++\[
++ m=\max\rk d(z,x),\qquad
++ t=\trdeg_{\Qbar(w,v)}\Qbar(w,v,\theta,z,x).
++\]
++Then $w$ takes values throughout in one of the listed cosets
++of codimension at least
++\begin{equation}\label{amount}
++                         a+1+m-\rho-t .
++\end{equation}
++The list depends only on $Q$ and the projection. Its length
++and the norms of bases of the lattices $\Lambda(C)$ are
++polynomial for $a+l$ in $H$. If only the degree bound $d$
++on the defining polynomials is used, the length is bounded
++by a PR function of $a+l,d$ independent of coefficient heights.
++Here the equations are still over $\Qbar$.
++\end{theorem}
++
++\begin{proof}
++Let $P$ be the $\Qbar$-Zariski locus of $(w,v)$, viewed in
++the complex torus. This is irreducible of dimension
++$s=\trdeg_{\Qbar}\Qbar(w,v)$, and is in $Q$.
++For detail, the ideal over $\Qbar$ of polynomial identities
++is prime by analytic continuation, using inverse variables
++for nonzero coordinates. It remains prime over $\C$.
++On each degree space, its scalar extension gives exactly
++the polynomials vanishing on the locus. For this, expand
++a polynomial in a finite list of complex constants linearly
++independent over $\Qbar$ and test on all algebraic points
++of the locus. Apply the power-membership argument of
++Section~\ref{torusgeom} over the algebraically closed field
++$\Qbar$. Failure of primality with specified degree bounds
++would now be expressed by a finite system of polynomial
++identities and nonidentities on the coefficients of two
++factors and their product, using these degree spaces.
++Elimination would give failure over $\Qbar$ as well. The
++same degree-space description preserves algebraic
++independence of coordinate subtuples, giving the dimension.
++
++Use $\pi$ for the projection and put $r=r(\pi P)$,
++$\kappa=r(P)-r$. The rational rank of $(\theta,z)$ is
++$1+r$. In fact the projected integral relations on
++these functions, after forgetting the period coefficient,
++are exactly $\Lambda(\pi P)$ by exponentiating and using
++connectedness. Corollary~\ref{funcsc} gives
++\[
++              1+r+m\le s+t,\qquad
++              \delta(P)\le t+\kappa-1-m .
++\]
++Enlarge $P$ to an optimum $Y$ of $Q$ of no greater defect
++as in Corollary~\ref{listT}. By \eqref{rankgain}
++\[
++          r(\pi Y)\le r(Y)-\kappa
++                  \le\rho+\delta(P)-\kappa\le\rho+t-1-m.
++\]
++Take as our list the smallest torsion cosets of the
++projections of \emph{all} optima of $Q$. This proves
++\eqref{amount}. The length bounds follow from
++Theorems~\ref{arithmeticT} and~\ref{complexT}. For a bound
++on the projected lattice use
++\[
++      \Lambda(\pi Y)\times\{0\}
++                   =\Lambda(Y)\cap(\Z^a\times\{0\}).
++\]
++On a small basis solve the last $l$ coordinates equal to
++zero using pivot minors, producing a full independent list
++of polynomial size for $a+l$. The triangular basis
++argument of Theorem~\ref{alllog} bounds a basis of the
++intersection. Passing to the smallest torsion coset
++does not change this lattice, by its construction.
++\end{proof}
++
++\subsection{Three consequences}
++
++\begin{corollary}[Global excess and rank]\label{globalexcess}
++For $V,Y,d,m$ as in Corollary~\ref{excess}, drop the bound
++on a point of $Y$. There are at least $1+a+m-d$ independent
++$n\in\Z^a$ with $W^n=1$ on $Y$, of norm polynomial for $D$
++in $H$. Similarly in Theorem~\ref{shortrels}, dropping
++the bound on $p$ gives at least $1+a-h_p$ independent
++$n$ of this size with $w^n=1$ at $p$.
++In either statement the corresponding identities
++$n\cdot z=v_n\theta$ have
++\[
++                 |v_n|\le a\,\supnorm n\,
++                           \supnorm{\operatorname{Im} z}/(2\pi)
++\]
++at every point concerned. In particular at real $z$ these
++are homogeneous linear identities. As usual, a nonpositive
++requested number of identities imposes no condition.
++\end{corollary}
++\begin{proof}
++For excess, on an open part of $Y$ put all the other
++coordinates besides $W$ into the remaining $l=D-a$
++torus slots, shifting by one those identically zero on
++$Y$. Restrict to nonvanishing for the others, possible
++by analytic continuation. Use for $Q$ the translated
++equations of $V$ in this torus, so $\rho=d$ is an upper
++bound and $t=0$. Shifting increases sizes at most
++polynomially for $D$, by binomial expansion. On the graph,
++$(z,x)$ has rank $m$ on $Y$. Theorem~\ref{relative}
++applies and the identities extend over $Y$.
++
++For the rank statement use the following local argument.
++Select equations with independent differentials spanning the
++given ones at $p$. The algebraic chart of just these equations
++with a fixed pivot nonzero has tangent $K_p$ there. If the
++rank of the restricted logarithmic forms is not locally
++constant, take a cleared minor of the chart differentials
++together with the forms, witnessing a higher rank nearby
++and vanishing at $p$. Such a minor exists since the current
++rank is a lower bound nearby, and some minor is nonzero
++as a germ. Add a derivative of that minor along the chart
++of one order less than its order at $p$, with denominators
++cleared. As in Lemma~\ref{newrow}, it vanishes at $p$ and
++is independent of the chart differentials. Repeat. The
++dimension decreases each time, and the restricted rank
++at $p$ cannot increase. Each change of size is polynomial
++for $D$ by the complex order estimate and
++\eqref{chartder}. In at most $D$ steps there is a smooth
++chart of dimension $d'$ at $p$ with locally constant
++rank $h'\le h_p$. The forms are locally the differentials
++of $U-\theta$ and $Z_i-\log W_i$, with branches through
++$p$. By constant rank the graph intersection on this
++chart is locally a manifold of dimension $d'-h'$.
++
++Use the first argument of this proof on a connected
++neighborhood of $p$ in that manifold with the final chart
++equations. To keep the dimension bound for $Q$, take the
++component of those equations through the smooth point,
++of dimension $d'$, after translating the other coordinates
++by zero or one to be nonzero at $p$. This component has
++equations of the required sizes by Lemma~\ref{componentT}.
++There is only one local component at a full row minor,
++by the smooth chart and dimension argument in that lemma.
++This gives $1+a-h'$ independent relations. The assertion
++is vacuous for $a=0$ unless it would require $h_p=0$
++or $d=m$. These latter cases are impossible by the same
++constant rank argument and Corollary~\ref{funcsc} (or
++apply the argument with no projected torus, of rank zero).
++The integer $v_n$ is constant by continuity, and taking
++imaginary parts gives its bound.
++\end{proof}
++
++In the rank assertion restricted to real $z$, or to
++$\supnorm{\operatorname{Im}z}\le H$, one can compute a
++valid bound in PR time in $D,H$ without $c_*$. Repeat
++the search in Theorem~\ref{shortrels}, requiring the
++multiplicative identities and leaving real parts and
++auxiliaries unbounded. This is still in $\Lexp$ over
++$\Q$ by the same charts, so Theorem~\ref{decision}
++applies. The stopping bound is now supplied by
++Corollary~\ref{globalexcess}. This observation makes no
++decision claim for unrestricted complex exponentiation.
++
++\begin{corollary}[Uniform Schanuel]\label{usc}
++Let $V\subset\C^a\times T^a\times\C^b$ be cut out by
++tests in $\scrA_{2a+b}(H)$ and have dimension at most
++$d$. Take a connected complex manifold with holomorphic
++$(z,x)$ of maximum differential rank $m$ such that
++$(z,e^z,x)\in V$ throughout. Put $j=a+m-d$ and suppose
++$j\ge1$. At least one of the following holds throughout.
++\begin{enumerate}
++\item $z$ lies in a rational linear subspace of codimension
++at least $j$.
++\item $e^z$ lies in a torsion coset of codimension at least
++$j+1$.
++\end{enumerate}
++The subspaces and cosets may be taken from lists depending
++only on $V$. Their numbers, the norms of independent defining
++integer rows for the subspaces and the norms of bases of
++the coset relation lattices are polynomial for $2a+b$
++in $H$. With just the degree bound on the defining
++polynomials, the numbers have PR bounds independent of
++coefficient heights. For real $z$ the first alternative
++suffices.
++\end{corollary}
++\begin{proof}
++Apply Theorem~\ref{relative} using all the coordinates
++besides the endpoints, as in the preceding proof. There
++are at most $2^{a+b}$ choices of shifts, one list for each.
++Now $t\le1$, the only possible additional generator being
++$\theta$. Thus the codimension is at least $j$. If
++$\theta$ lies in the rational span of the functions $z_i$,
++then $t=0$ and the second conclusion holds. Otherwise each
++row of the coset relation lattice gives a rational linear
++relation on $z$ with period coefficient zero. Use the common
++kernel for that coset on the first list. For real $z$ the
++span cannot contain $\theta$.
++\end{proof}
++
++For $x$ empty and a point, $d<a$, this gives the alternatives
++in \cite[Conjecture 6.1 and Remark 6.5]{Pi}, including
++arbitrary exceptional fibers. The use of torsion cosets
++matters here. Two independent equations $w^n=1$ do not in
++general put $w$ in a connected subgroup of codimension two.
++
++\begin{corollary}[Fixed multiplicative projection]\label{pila}
++Write $E(y)=(w,\theta w)$ with $w=\exp(\theta y)$ in
++$a\ge1$ coordinates. Let $M\subset\C^a$ be an affine
++linear space defined over $\Q$ of dimension $k$. Let
++$Q\subset T^{2a}$ of dimension $\rho$ be contained in
++the $\Qbar$-Zariski closure of $E(M)$ and defined by
++equations as in Theorem~\ref{relative}. There is one list
++of torsion cosets $C\subset\exp(\theta M)$, with the
++bounds of that theorem, for all the following intersections.
++
++Take any algebraic $V\subset M\times Q$ over $\Qbar$ of
++dimension $d$, with dense projection to $Q$. Consider a
++connected complex manifold of dimension $m$ on the graph
++of $E$ in $V$ meeting an analytic open part on which the
++fibers of $V\to Q$ have dimension at most $d-\rho$.
++Then the first multiplicative projection $w$ of this manifold
++lies in a listed $C$ of dimension at most $d-1-m$.
++In particular if $m>d-k-1$ these are proper torsion
++cosets in $\exp(\theta M)$.
++\end{corollary}
++\begin{proof}
++An integral unimodular change of coordinates puts $M$
++in the form of fixing $a-k$ rational coordinates. Thus
++$\exp(\theta M)$ is a torsion coset of dimension $k$.
++The indicated $\Qbar$-closure consists of all pairs
++$(w,cw)$ with $w$ in this coset and $c\in\C^\times$.
++Indeed $\theta$ is transcendental by Corollary~\ref{funcsc}
++and $w$ ranges over the entire coset. One can first fix
++each algebraic $w$ there and then use density of these
++points. So all the smallest torsion cosets in the
++construction of Theorem~\ref{relative} are contained in
++$\exp(\theta M)$.
++
++Take $z=\theta y$, $x$ empty and $v=\theta w$ in that
++theorem. The differential rank of $z$ on the manifold is
++$m$, and $\theta$ belongs to $\Qbar(w,v)$. The relative
++transcendence degree $t$ is at most $d-\rho$. Indeed
++choose a point in the indicated open part realizing all
++and only the polynomial identities over $\Qbar$ of the
++coordinate functions, by countable avoidance as in
++Section~\ref{family}. The relative transcendence degree
++is preserved by this choice. Over the algebraic closure
++in $\C$ of the field generated by the multiplicative
++coordinates of this point, the locus of $y$ has dimension
++$t$, by the same field extension argument as in
++Theorem~\ref{relative}. It lies in the fiber, since the
++equations of $V$ are over $\Qbar$. Now \eqref{amount}
++gives the assertion.
++\end{proof}
++
++This gives a quantitative version of the exceptional
++containment in the combined formulation of
++\cite[Conjecture 1.1]{Pi} on smooth analytic pieces away
++from the specified fiber jump. To express the exceptions
++as there, each $C$ has the form $\exp(\theta L)$ for an
++affine rational subspace $L\subset M$. In coordinates
++fixing the rational entries of $M$, use Smith form on
++the remaining torus to fix the additional rational
++entries. The closure of $E(L)$ is obtained by adjoining
++the common variable multiplier as in the proof. The
++bound on the list uses no degree or height of $V$.
++
+ \Part{Bounds on the constructions}
+ 
+@@ -8760,4 +10027,9 @@ OpenAI, \emph{Adelic comparison for tensors and Hodge filtrations},
+ December 9, 2026, in the December 11 directory,
+ \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex}{pinned TeX source}.
++\bibitem[Al]{Alp}
++L.~Alp\"oge, Anonymous and Claude, \emph{Zilber--Pink heights},
++\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-zilber-pink/logs/ZilberPinkHeights.lean}{Lean statement},
++with \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-zilber-pink/index.html}{verification report by A.~Sutherland},
++December 2026.
+ \bibitem[BM]{BM}
+ E.~Bierstone and P.~D.~Milman,
+@@ -8775,4 +10047,8 @@ Int. Math. Res. Not. IMRN \textbf{2022} (2022), 3493--3510.
+ A.~Gabrielov, \href{https://doi.org/10.1007/PL00009371}{Frontier and closure of a semi-Pfaffian set},
+ Discrete Comput. Geom. \textbf{19} (1998), 605--617.
++\bibitem[Ge]{Ge}
++T.~Ge (contributor),
++\href{https://hexagonmath.org/2611.01093v1}{The Zilber--Pink conjecture for algebraic tori},
++preprint, Hexagon 2611.01093v1, November 2026.
+ \bibitem[Go]{Go}
+ D.~Goel,
+@@ -8786,4 +10062,8 @@ J. Pure Appl. Algebra \textbf{164} (2001), 179--197.
+ \emph{Primitive-recursive parity of rational tetration}.
+ Earlier project problem and bounded evaluation notes, December 2026.
++\bibitem[KZ]{KZ}
++J.~Kirby and B.~Zilber,
++\href{https://doi.org/10.1112/S0024609306018510}{The uniform Schanuel conjecture over the real numbers},
++Bull. London Math. Soc. \textbf{38} (2006), 568--570.
+ \bibitem[M]{M}
+ OpenAI, \emph{Monodromy and algebraic relations among periods},
+@@ -8793,4 +10073,8 @@ December 9, 2026, in the December 11 directory,
+ A.~Macintyre and A.~J.~Wilkie, \emph{On the decidability of the real exponential field},
+ in P.~Odifreddi (ed.), \emph{Kreiseliana}, A~K Peters, 1996, 441--467.
++\bibitem[Pi]{Pi}
++J.~Pila,
++\href{https://doi.org/10.4171/RLM/1086}{Combining the conjectures of Schanuel and Zilber--Pink},
++Rend. Lincei Mat. Appl. \textbf{36} (2025), 653--670.
+ \bibitem[R1]{Ric1}
+ D.~Richardson,
+@@ -8812,4 +10096,8 @@ OpenAI, \emph{Effective Zilber--Pink for mixed Shimura varieties},
+ December 11, 2026,
+ \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex}{pinned TeX source}.
++\bibitem[Zi]{Zil}
++B.~Zilber,
++\href{https://doi.org/10.1112/S0024610701002861}{Exponential sums equations and the Schanuel conjecture},
++J. London Math. Soc. \textbf{65} (2002), 27--44.
+ \end{thebibliography}
+ \noindent

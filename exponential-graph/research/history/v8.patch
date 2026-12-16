@@ -1,0 +1,1238 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -117,4 +117,11 @@ bound on exponential arguments. We also give a power inequality
+ with constants independent of the number of tests and a tower bound
+ for unrestricted existential problems.
++For sets defined over the rationals we obtain primitive recursive
++bounds on generators of the ideal of all algebraic identities.
++For lists formed by adjoining one exponential pair at a time
++subject to a polynomial equation over the preceding field,
++we give an algorithm for these generators that runs without
++the unknown arithmetic constant, given definable analytic
++branches.
+ A direct arithmetic corollary computes floors of towers with positive
+ algebraic bases. For towers of $3/2$ of height $n$ the bit cost is at
+@@ -309,4 +316,31 @@ only where stated. Arbitrary real constants and solutions of
+ differential equations need not even be computable.
+ 
++\subsection*{Ideals of identities}
++
++The same arguments bound \emph{all} polynomial relations on
++a set defined in $\Lexp$ over $\Q$. Theorem~\ref{defideal}
++gives PR bounds for generators of its vanishing ideal over
++$\Q$ and over $\Qbar$. This includes computing the
++transcendence degree of a tuple specified by a formula with
++a unique solution. The algorithm for generators in this
++generality is an existence result with an unevaluated
++constant. In the proof the central case is
++Theorem~\ref{alllog}. For an analytic branch cut out on
++the exponential graph it bounds a basis of the entire
++space of rational relations between the logarithms and the
++period. We inspect the shortest missing relation, whose
++cost as a linear equation can be much smaller than the
++degree of its exponential.
++
++For functions or numbers obtained by successive algebraic
++adjunctions and exponential pairs, Theorem~\ref{triangular}
++gives a PR time algorithm that can be run without the unknown
++constant. It allows implicit steps $P(z,e^z)=0$ with
++coefficients in the field already constructed, given formulas
++for the chosen branches. It computes generators of all
++algebraic relations on any subtuple, for example among
++values of different towers. These results, like numerical
++decision, use the arithmetic hypotheses.
++
+ \subsection*{Bounds for fixed numbers of variables}
+ 
+@@ -436,6 +470,9 @@ for one cell, independently of the total number of cells.
+ Section~\ref{exception}
+ combines correction with regular samples to bound exact relations
+-at a rank drop. Section~\ref{levels} collects the
+-hierarchy bounds for both arguments.
++at a rank drop. Sections~\ref{identity}--\ref{explicit}
++pass from bounds on forced relations to generators for
++whole ideals, including the calculation one exponential pair
++at a time. Section~\ref{levels} collects the
++hierarchy bounds used for correction and numerical decision.
+ \item Sections G1--G8 control the geometric input to U. Sections
+ A1--A5 and E1--E4 give the estimates for the two-dimensional grid
+@@ -4197,5 +4234,8 @@ These conventions also apply to tests used at a root. In bit
+ algorithms here use rational coefficients with numerator and
+ denominator bit lengths at most $H$, and dense representation
+-or explicit monomials. Replacing $H$ by a polynomial for $N$
++or explicit monomials without repetitions. Formulas use the
++Boolean operations of conjunction, disjunction and negation.
++In bit estimates allow $H$ to cover the input length as well.
++Replacing $H$ by a polynomial for $N$
+ in any of these conventions causes no difficulty.
+ 
+@@ -4302,5 +4342,5 @@ working precision by the log of a derivative bound on a unit
+ enlargement, obtainable by summing absolute monomial bounds.
+ 
+-Isolate real roots by ascending from the highest derivatives.
++Isolate real roots by ascending from the highest nonzero derivatives.
+ Between consecutive real roots of a derivative the polynomial
+ is strictly monotone. Test its signs at those roots and at
+@@ -4317,6 +4357,13 @@ small enough for the sign tests at their roots. At dyadic
+ bisection points the further sign precision follows from their
+ bit lengths and the same algebraic estimates, requiring only
+-finer precision in the \emph{base} coordinates. Thus no repeated
+-loss of precision through the degree-many derivatives is needed.
++finer precision in the \emph{base} coordinates. For a target
++width $2^{-b}$ and outer integral bound $2^a$, each new
++interval requires at most $a+b+2$ bisections. Its dyadic
++denominator exponent thus increases by at most $a+b+2$ over
++the larger exponent of the starting endpoints. Even across
++all the derivatives this gives a polynomial bit length for $N$.
++Thus no repeated
++application of a precision growth bound to the derivative
++root approximations is needed.
+ For multiple polynomials use the common separation bound to
+ identify equal roots. Signs at samples between them follow by
+@@ -4401,5 +4448,6 @@ center, function values there, original parameters, test point
+ and radius are only a bounded number of tuples of length at
+ most $N+1$. One substitutes the Taylor coefficient expressions
+-\emph{before} using Lemma~\ref{cad}. This proves the assertion.
++\emph{before} using Lemma~\ref{cad}, separately on each
++basic set. This proves the assertion.
+ \end{proof}
+ 
+@@ -4438,8 +4486,11 @@ uses $(-2,2)$. The logarithms of all coordinate bounds, of the
+ inverse positive $w$ bound in the exponential case and of the
+ Lipschitz and derivative bounds in that proof are polynomial
+-for $N$. For derivatives use the coefficient and monomial
++for $N$. For $\log w$ use the real Lipschitz constant
++$2^{2H+4}$. For polynomial signs in the remaining functions
++and the restored exponential or arctangent use the monomial
+ bounds on a complex neighborhood of radius $1/8$ about the
+ real box. The exponential arguments there have real parts
+-of modulus at most $H+2$. The arctangent values and reciprocals
++of modulus at most $H+2$. The arctangent values and the
++reciprocals of $1+h^2$
+ are bounded on this neighborhood by the argument following
+ \eqref{atanenc}.
+@@ -4536,5 +4587,5 @@ system in zero variables is immediate. Choose a rational $M\ge2$
+ bounding the following norms on the box, also with a unit
+ enlargement for estimates of derivatives. Include the first and
+-second derivative norms of $F$, the cofactor matrix norm for $J$
++second derivative norms of $F$, the adjugate matrix norm for $J$
+ with perturbations of induced norm at most one, and a Lipschitz
+ bound for the determinant on those perturbations. Such an $M$
+@@ -4546,10 +4597,13 @@ of the parameters.
+ For an integer $q\ge p+2$ set
+ $\epsilon=2^{-q}$, $r=\epsilon^4$. Require $100 M\epsilon<1$.
+-Make continuous semialgebraic approximants $\widehat F,\widehat J$
++Make semialgebraic approximants $\widehat F,\widehat J$
+ of uniform error at most $\epsilon^{10}$ in the given norms.
+-Piecewise formulas agreeing only to this accuracy are equally
++Approximate the entries of $J$ directly by their derivative
++formulas. No differentiability of the approximants is needed.
++Piecewise formulas with this uniform bound are
+ sufficient. Here and below we use explicit rational error bounds.
+ For the exponential use the Taylor estimate of
+-Section~\ref{cert}. For the arctangent reduce to $|u|\le1$
++Section~\ref{cert} with the full argument bound in place
++of the center modulus. For the arctangent reduce to $|u|\le1$
+ by reciprocation, then use
+ \[
+@@ -4559,4 +4613,9 @@ The modulus of the new argument is less than $1/2$, so the
+ alternating series gives the precision in a linear number of
+ terms in the bit budget. Use the same rule at one for $\pi$.
++For numerical approximations the square root on $[1,2]$ can
++be enclosed by dyadic bisection. The denominator in the new
++argument is at least two, and the alternating polynomials
++have derivative bounded by two on $[-1/2,1/2]$. Thus a fixed
++number of extra bits suffices for this operation.
+ A square root in these formulas takes just a nonnegative variable
+ with its square prescribed, one per argument. Reciprocals use
+@@ -4570,5 +4629,5 @@ using $1+h^2\ge1$ for the real arctangent derivative. Values
+ and derivatives can also use extra slots imposed by equations.
+ There are only a bounded number in terms of $N$, since there
+-is one slot per function occurrence on a coordinate and per
++is one slot per distinct function value on a coordinate and per
+ entry of the two arrays. All this costs polynomial time for
+ $N$ in $H+q$, including dense expansion in a bounded number
+@@ -4725,5 +4784,8 @@ error less than $2^{-q^2}$. Compute approximate inverse matrices
+ by rounding the two Jacobians at the center to dyadic entries
+ with error at most $2^{-q^2}$ and inverting by rational arithmetic.
+-Skip singular matrices. Use rational enclosures as in
++Skip singular matrices. In this test we allow any invertible
++matrix over $\Q(i)$ as $L$ in \eqref{newton}. The contraction
++check uses only invertibility and rational operations on the
++enclosures. Use rational enclosures as in
+ Section~\ref{cert} with center evaluation errors below $2^{-q^2}$.
+ For $\pi$ use the half-angle series in Lemma~\ref{locate} so the
+@@ -4732,8 +4794,10 @@ one can approximate the entries first and propagate all errors by
+ absolute sums. Use the same stages for the strict sign test.
+ 
+-For the correct lists, once $q$ dominates the log bounds above
++For the correct lists, once $q$ covers the relation entries
++and dominates the log bounds above
+ by a sufficiently large factor, the rounded matrices are invertible
+ and the inverse errors are bounded by twice the squared inverse
+-norms times the Jacobian errors relative to the values at $p$.
++norms times the norms of the differences of the rounded
++Jacobians from the Jacobians at $p$.
+ This follows by a geometric series when the relative errors
+ are below $1/2$. The center errors multiplied by the derivative
+@@ -4883,4 +4947,7 @@ using guards in larger boxes. Variables have one of three types,
+ allowing an exponential, an arctangent or only the coordinate
+ itself. Polynomial atoms may involve all these values.
++For instance one can use both functions at the same argument
++by an additional coordinate with an equality test, counting
++the added variable in the bounds.
+ All additional restrictions, including open ends, can be imposed
+ by signs. We allow ordinary first-order quantifiers in these boxes
+@@ -4921,6 +4988,6 @@ time polynomial for $N$ in $H+p$. No value of $c_*$ is needed.
+ 
+ For example, with a fixed number of scalar variables and dense
+-polynomials this gives polynomial bit time for arbitrary
+-quantifier alternations in the unit boxes, including
++polynomials this gives polynomial bit time for every fixed
++pattern of quantifiers in the unit boxes, including
+ non-strict signs. The size convention on unrestricted degrees
+ or on the interval of exponentiation matters. A large degree
+@@ -4985,4 +5052,6 @@ fibers over $x$ whose projections together cover its projection.
+ Indeed the samples in a fiber are among regular roots in a
+ bounded box, and no extra sample coordinates are needed.
++Here one keeps the square equations, the nonzero Jacobian
++condition and the frontier membership in the same sign set.
+ They are the children of $A$ for the next stage.
+ 
+@@ -5217,5 +5286,12 @@ Theorem~\ref{trop} is polynomial for the dimension in the
+ remaining format. Indeed the dimension descent uses only the
+ rank and closure constructions of Lemma~\ref{polygeo}, treating
+-a derivative threshold as one extra parameter. On ascent the
++each new derivative threshold along a descending path as
++one extra parameter. For the coefficient bound it suffices
++to apply these constructions to the actual rational input
++with the trial row, bound $K$ and derivative thresholds
++as formal parameters. The number of these slots is bounded
++in terms of the dimension. In particular we never introduce
++a parameter variable per coefficient of a high-degree
++polynomial. On ascent the
+ bounded integral rays use determinants of side at most the
+ dimension. The order test uses \eqref{mult} on equations
+@@ -5228,5 +5304,15 @@ existence of a finite error. No order estimate with its length
+ as a new dimension is required. These bounds can be formed
+ by the displayed degree and size estimates without constructing
+-any real sheets or chambers.
++any real sheets or chambers. For instance if the normals
++have entries of modulus at most $N_0$ in dimension $d$, the
++cleared vertex coordinates have modulus at most $d! N_0^d$
++and the chosen rays have coordinates at most
++$(N_0+1)d! N_0^d+1$. Use this last degree and the largest
++degree on the constructed chart lists in \eqref{mult}.
++For the slope system clear at most $d$ denominators bounded
++by that order estimate, then take absolute determinant
++bounds. This supplies integer bounds by the same finite
++recursion, using only geometric formats on descent and
++maxima on the way back.
+ 
+ Thus the possible row coefficients through all $s$ steps, the
+@@ -5235,5 +5321,6 @@ polynomial for $N$ in $H$. The current bound $K$ occurs only
+ as a scalar there. The graph of $r_B$ from \eqref{ratiot}
+ needs just one further coordinate. Specify its value by
+-comparison against all the displayed ratios and equality for
++comparison against the smaller member of each reciprocal
++pair and equality for
+ one choice, clearing positive denominators. This uses a
+ polynomial number of tests for $N$ and keeps the dimension
+@@ -5269,6 +5356,8 @@ $N$ in the final sizes. In obtaining points, the final bounded
+ problem may be taken on the original compactified sign sets,
+ with the new bounds imposed. Every original component contains
+-the image of at least one bounded sample by the choice of the
+-regular systems. Recovered quotients can also be included in
++the image of at least one bounded solution by the choice of the
++regular systems. Its bounded component maps into the same
++original component, so the new list still suffices.
++Recovered quotients can also be included in
+ the records with their defining equations, using a rational
+ box found by testing the positive denominator against successive
+@@ -5308,5 +5397,6 @@ All solutions describe the original word, by uniqueness of
+ the inputs, logarithms and forward operations. The root bound
+ on the inputs and their reciprocals gives absolute logarithms
+-at most $2S+4$ after enlarging this constant if necessary.
++at most $2S+4$ by removing zero factors and using the
++coefficient bound $2^S$ also for the reversed polynomial.
+ Thus $K$ is at most a fixed multiple of the base in the claimed
+ bound. Compare the last value to integers by further bounded
+@@ -5341,8 +5431,10 @@ of course take time depending on its length.
+ 
+ \begin{theorem}[Samples and endpoints]\label{longlist}
+-In these conventions the following hold.
++Given finitely many such formulas on the same free box,
++there is a compatible analytic cylindrical decomposition with
++the following properties.
+ \begin{enumerate}
+-\item Each cell of a compatible analytic cylindrical decomposition
+-has a sample given by a square regular system over real algebraic
++\item Each cell has a sample obtained by projection from
++a regular root of a square system over real algebraic
+ numbers. The number of variables is bounded by a PR function
+ of $N$ and the system size, including the common field degree
+@@ -5399,5 +5491,8 @@ of levels. In particular the cut predicate is a disjunction
+ of individual projections with the indicated bounds. The
+ description of a cell by positions in the successive stacks
+-uses these disjunctions and counting tests. Its depth and
++uses these disjunctions and counting tests. The cardinality
++indices enter only in deciding membership and in describing
++the resulting cells. They are never used as coefficients in
++the projection procedure. Its depth and
+ single-atom bounds are therefore as asserted.
+ 
+@@ -5483,4 +5578,71 @@ below as claimed.
+ \end{proof}
+ 
++\begin{corollary}[Different Pfaffian chains at different atoms]
++\label{pfpower}
++The exponent assertion in Theorem~\ref{powergap} holds in the
++following generality. Take arbitrary compact real boxes. For
++each polynomial atom separately allow a Pfaffian chain of length
++at most $N$ in the variables of that atom, analytic on a
++neighborhood of its closed box. Bound both the differential
++degrees in \eqref{pfch} and the polynomial degree in the
++variables and chain by $H\ge2$. The coefficients may be arbitrary
++real numbers. Again let $N$ also bound the number of free
++variables plus quantifier depth. There is no bound on the total
++number of chains, tests or counting thresholds. The exponent
++can be taken to be $H^{b(N)}$ with $b$ PR, without any arithmetic
++hypothesis.
++\end{corollary}
++\begin{proof}
++We check the format argument. One may rescale bound variables
++affinely to common compact intervals, with singleton intervals
++treated by substitution. This preserves the degree bounds.
++On products of boxes, pull chains back by coordinate projections
++and concatenate the lists whenever several are used together.
++Differentiation in a subset of the variables uses the corresponding
++equations of \eqref{pfch}. In particular Taylor coefficients
++in the fiber variables are polynomials in coordinates and chain
++values at the center with any parameters still present.
++
++In Lemma~\ref{polygeo}, use the total chain length in the
++dimension budget and replace $3$ in \eqref{mult} by the
++differential degree bound, as in Section~\ref{extend}.
++The proof for degrees and numbers of signs is unchanged.
++Indeed the chart vector fields have degrees polynomial in
++the two degree bounds for fixed dimension and chain length.
++For splitting signs one can treat all the chain slots as
++independent real variables. Neither smooth partition nor
++sampling requires new chain members. The closure tests retain
++the chain at the proposed center. In an individual frontier
++calculation we take closure with parameters fixed just as in
++Lemma~\ref{vertstep}, or in the whole tuple as in
++Lemma~\ref{rootvariation}.
++
++At each vertical step a single description uses the chains
++from only the bounded number of individual descriptions listed
++in the proof of Theorem~\ref{longlist}. In particular midpoint
++evaluation introduces its own scalar variable with a linear
++equation. Thus even including copies, the chain length in
++one such system is bounded by a PR function of $N$ alone.
++Every time an open box slightly larger than a given compact
++one is needed for regular lists, take it with closure still in
++the domains of the analytic extensions. This is possible since
++each construction involves only finitely many chains and these
++domains are open neighborhoods of the relevant compact boxes.
++The same property holds for the next stage by the strict choice
++of the enlargement. This argument is for existence. There is
++no requirement that one can compute the enlargements from the
++differential equations.
++
++The resulting section containing $(r,h(r))$ in the proof of
++Theorem~\ref{powergap} still comes from an individual regular
++list, of degrees polynomial for $N$ in $H$ and chain length
++and dimension bounded by PR functions of $N$. Its closure is
++in the analytic domain. Hence the same arc and order proof
++works. A lower bound on the positive factor independent of
++the real data would fail even with $f=1$ and a positive
++constant $g$ tending to zero.
++\end{proof}
++
++\subsection*{Consequences}
+ For instance, on a closed bounded definable set take a finite
+ list of continuous polynomial tests on coordinates and function
+@@ -5567,5 +5729,6 @@ The intervals in $y_j$ have consecutive endpoints and cover
+ $[-H,H]$ with $|k_j|\le H+1$. Use $\pi=4\atan t_0$ with $t_0=1$.
+ Impose $U=2\pi i$. Keep $|x_j|,|y_j|\le H$ and $\supnorm X\le 2^{2H}$.
+-In particular all graph points here are bounded at $2H$.
++One may bound the remaining real coordinates by $2^{2H+3}$.
++All graph points here are bounded at $2H$.
+ Use the coefficients of the at most $D$ polynomials $P_i$
+ directly. Their fields together with their conjugates and $i$
+@@ -5601,6 +5764,6 @@ corresponding strict tests to the description of $C$.
+ 
+ Apply Theorem~\ref{longlist} to this complement. For a PR
+-function $E$ of $D$ with $E\ge\max(10,D,c(D))$, one sample
+-projects to a point $p_1$ such that, simultaneously,
++function $E=E(D)\ge\max(10,D,c(D))$ there is a sample
++whose projection $p_1$ satisfies
+ \begin{equation}\label{dirbound}
+ \begin{aligned}
+@@ -5672,10 +5835,12 @@ just proved since at a point of \eqref{rankset} the actual
+ restricted rank for $P$ is at most $h$.
+ 
+-For a \emph{given} rational list of length and coefficient bit
+-sizes at most $H$, the search for a valid bound for that list
++For a \emph{given} rational list of length, degrees and coefficient
++bit sizes at most $H$, the search for a valid bound for that list
+ takes polynomial bit time for $D$. Test only its sublists of
+ at most $D$ members, retaining the graph point conditions for
+ the list, and use Theorem~\ref{boundedfo}. There are polynomially
+-many sublists for $D$, with heights polynomial for $D$. The
++many sublists for $D$. Each polynomial has joint affine height
++at most the sum of its coefficient heights. The theorem with
++this enlarged size gives a stopping bound polynomial for $D$. The
+ number of variables for a graph chart is $O(D)$, and all chart
+ parameters and possible relation tuples are enumerated within
+@@ -5715,6 +5880,7 @@ set is nonempty, its infimum is positive by isolation and
+ finiteness. Apply that theorem to this boundary point and
+ zero. Points within distance less than one of $p$ already
+-satisfy the larger bounds. Now use Corollary~\ref{isorel}
+-with this enlarged height parameter. The power in
++satisfy the larger bounds. Now use the proof of Corollary~\ref{isorel}
++with height parameter $H^{b(D)}$ enlarged to include the isolation
++bound. The power in
+ \eqref{exponent} is PR in $D$, so both bounds still have
+ the indicated form.
+@@ -5743,5 +5909,9 @@ Partition $V$ into smooth locally closed complex pieces defined
+ locally by independent polynomial equations over $\Qbar$, with a
+ common bound polynomial for $D$ on degrees, field degrees
+-and heights of the chart equations.
++and heights of the chart equations. Every piece has dimension
++at most $d$. Indeed an open projection on more than $d$ of
++the coordinates would contradict the algebraic dependence of
++those coordinates on each irreducible component of $V$. Use
++the product of their nonzero relations.
+ For explicit bounds one may use the proof of Lemma~\ref{pieces}
+ with only zero and nonzero tests. Use the complex version of the
+@@ -5816,4 +5986,6 @@ result to a rationally independent tuple $z$. If $\theta$ is in
+ its rational span it costs no transcendence degree. Otherwise
+ the extra dimension on the right pays for adjoining $\theta$.
++For a dependent tuple apply the same argument to a basis
++selected from the tuple.
+ \end{proof}
+ 
+@@ -5823,6 +5995,7 @@ the extra dimension on the right pays for adjoining $\theta$.
+ Under the hypotheses of Theorem~\ref{correction} there is a
+ PR time algorithm on $D,H$ that returns the least positive
+-integer $c$ working in \eqref{corr} at this $D,H$, simultaneously
+-for all decompositions and allowed real structures, with the
++integer $c$ working in \eqref{corr} at this $D,H$ for every
++decomposition $D=1+2a+b$ and each choice of real structure
++(including no structure), with the
+ displacement bound $e^{-H}$. In particular
+ $\sup_{H\ge2}c\le c(D)$ for the outputs at each $D$.
+@@ -5884,5 +6057,6 @@ quantifier over test polynomials \emph{inside} the scope of the
+ choice of the corrected point. Use the real charts of
+ Theorem~\ref{shortrels} for both points. The corrected point is
+-bounded at $H+1$ by displacement. Norm tests and the specified
++bounded at $H+1$ by displacement. Test each real structure
++separately. Norm tests and the specified
+ real structure are real polynomial conditions apart from the
+ explicit real exponentials in the bounds. All these are sentences
+@@ -5895,6 +6069,6 @@ exponent in its proof and can run without its value, so the
+ search has no recursive call to itself.
+ 
+-For a successful value apply the choice construction of
+-Theorem~\ref{pfmc}, in the language $\Lexp$, to the real relation
++For a successful value apply the choice construction
++of Section~\ref{extend}, in the language $\Lexp$, to the real relation
+ between the two points. The formula describes a choice on the
+ entire specified domain. This is a symbolic description for arbitrary
+@@ -5903,4 +6077,781 @@ $\Lexp$, Corollary~\ref{points} also supplies numerical approximations.
+ \end{proof}
+ 
++\section{All algebraic identities of an analytic branch}\label{identity}
++
++There is a distinction between forcing a certain number of
++relations and finding \emph{all} of them. A row of large integer
++coefficients on the logarithms costs only its logarithmic size
++in a linear test. Enforcing the corresponding monomial identity
++costs its full size as a degree. We use this difference to bound
++the shortest row still missing, and repeat at most $a$ times.
++
++For a subset $Y$ of a complex affine space, let $I_k(Y)$ denote
++its ideal of polynomial identities with coefficients in a field
++$k\subset\C$. For a connected complex submanifold of $\cG_{a,b}$
++put
++\[
++   L(Y)=\{u\in\Q^{1+a}:u\cdot \xi=0\text{ on }Y\},\qquad
++   \xi=(U,Z_1,\ldots,Z_a).
++\]
++Identities on a nonempty relatively open subset suffice for
++both definitions on such a manifold.
++
++\begin{theorem}[All the logarithmic relations]\label{alllog}
++Assume the arithmetic hypotheses. Let $Y$ be a connected complex
++submanifold of $\cG_{a,b}$ of dimension $m$. Suppose a point
++of $Y$ is bounded at $H$, and near this point $Y$ is the
++solution set on the graph of equations from $\scrA_D(H)$.
++A single isolated solution is allowed. There is a PR function
++$e$ such that $L(Y)$ has a basis of integer rows of norm at most
++\begin{equation}\label{allheight}
++                      \mathcal T_a\big(H^{e(D)}\big)
++\end{equation}
++in the notation of Section~\ref{polycell}.
++Moreover, write $g=1+a$, $q=\dim_\Q L(Y)$. We have
++\begin{equation}\label{alldim}
++            \trdeg_\Q\Q(U|_Y,Z|_Y,W|_Y,X|_Y)=m+g-q ,
++\end{equation}
++where the field is generated by the restricted coordinate
++functions. There is a smooth algebraic chart of dimension
++$m+g-q$ on which the ideal over $\Qbar$ is precisely
++$I_{\Qbar}(Y)$. More explicitly one may take a connected
++component $S$ of
++\[
++                   A=0,\qquad \Delta\ne0,
++\]
++where $A$ consists of $D-m-g+q$ polynomials over $\Qbar$
++and $\Delta$ is a maximal row minor of $dA$. The sizes of
++these polynomials in the conventions of $\scrA_D$ have bound
++\eqref{allheight}, with $e$ enlarged. A nonempty open part of
++$Y$ is in $S$.
++\end{theorem}
++
++Here connected components of a chart refer to the usual complex
++topology. The field of coefficients in the assertion about
++ideals matters. For instance for $Y$ a point its ideal over
++$\C$ specifies the point, regardless of transcendence degree.
++
++\subsection{Two facts about a chart}
++
++Let $A$ have independent differentials on the chart just
++described, initially of any dimension $s$. Use at most $D$
++equations, each of size $K\ge2$. Passing to the compositum
++for these equations costs a polynomial for $D$ in $K$.
++
++\begin{lemma}\label{linchart}
++The rational space of rows $u$ with $u\cdot\xi$ identically
++zero on $S$ has an integral basis over $\Q$ of norm at most
++$\exp(K^{b(D)})$ with $b$ PR.
++\end{lemma}
++\begin{proof}
++Take a sample on $S$ by Lemma~\ref{cad} applied to the real
++and imaginary coordinates. A cell through any point of $S$
++and contained in the chart stays in $S$ by connectedness.
++The proof of that lemma gives a sample in a field of degree
++polynomial for $D$, with the same kind of height bounds.
++Indeed adjoining the conjugate fields and $i$ for the signs
++still gives such a degree, and the sample uses only roots
++and interval operations over those fields.
++
++At this sample take the Taylor tests on the independent
++chart through order $K^D$ for $u\cdot\xi$. By the complex
++polynomial case of Lemma~\ref{pieces} this tests vanishing of
++the germ and hence identical vanishing on $S$. In dimension
++zero use just the value. The tests are linear in $u$, with
++coefficient heights polynomial for $D$ by \eqref{chartder}
++and the polynomial evaluation bounds. Over $\Q$ we may test
++each row $v$ by all the rows
++\[
++              \operatorname{Tr}_{E/\Q}(b_j v),
++\]
++where $E$ contains the coefficients and sample and $b_j$
++form a basis of $E$ over $\Q$. Take $E$ generated by the
++algebraic numbers used above, all with the indicated bounds.
++One can select the basis among monomials in these generators
++of degrees at most $[E:\Q]$. Indeed their successive spans
++grow until stable under multiplication by every generator.
++The trace tests suffice by nondegeneracy, since one may pair
++a nonzero element with its inverse. Traces have heights
++polynomial for $D$, by summing the conjugates and using the
++height bounds on products and sums. Clearing denominators
++on each row and using pivot minors of side at most $g$ now
++gives the asserted integer vectors spanning the rational kernel.
++\end{proof}
++
++\begin{lemma}\label{newrow}
++Suppose that $S$ contains a nonempty relatively open part
++of $Y$ bounded at $K$, and $s\le m+g-j$.
++If a polynomial over $\Qbar$ vanishes on $Y$ but is nonzero
++as a function on $S$, then $\dim_\Q L(Y)\ge j+1$.
++If the polynomial has size $R\ge2$ in the conventions of
++$\scrA_D$, one can take $j+1$ independent integer rows on
++$Y$ of norm at most
++\[
++                           (K+R)^{b(D)}
++\]
++with $b$ PR.
++\end{lemma}
++\begin{proof}
++The order of the polynomial on the chart at every point of
++this open part is positive and at most $\max(K,R)^D$ by the
++same order test. If $s=0$ the hypothesis is impossible.
++Use the least order attained on this open part. Some derivative
++one order lower vanishes on the whole open part and has
++nonzero differential along the chart at a point of least order.
++After clearing powers of the pivot minor this is a polynomial
++of size polynomial for $D$ in $K+R$, by \eqref{chartder}.
++On a smaller nonempty open part we can therefore add it to
++$A$ as one more independent equation. The kernel of the new
++differentials has dimension $s-1$. The logarithmic forms on
++it annihilate the $m$-dimensional tangent to $Y$, so have rank
++at most $s-1-m\le g-j-1$. Apply Theorem~\ref{shortrels}.
++There are finitely many possible lists with the stated bound.
++One list must work on all of $Y$ by the holomorphic identity
++principle, as in Corollary~\ref{excess}.
++\end{proof}
++
++\subsection{The next independent row}
++
++\begin{proof}[Proof of Theorem~\ref{alllog}]
++First obtain polynomial equations $P$ over $\Qbar$ vanishing
++on $Y$ such that on a nonempty open part bounded at $2H$
++\begin{equation}\label{fullkernel}
++             \dim_\C(\ker dP\cap\ker\omega)=m ,
++\end{equation}
++where $\ker\omega$ is the common kernel of the $g$ forms.
++Indeed apply the smooth partition argument of
++Lemma~\ref{pieces} on the complex graph, with the $Z,X$
++coordinates as variables, exponential chain $W$, and $U$ a
++constant for differentiation. Keep $U$ as a formal coordinate
++in the resulting polynomials. Derivatives of $W_i$ use just
++$W_i$, and the local complex order bound \eqref{mult} applies.
++Use only zero and nonzero tests. As in the proof of
++Corollary~\ref{excess}, a single chart uses only a bounded
++number of coefficient fields in terms of $D$. Its independent
++equations have sizes polynomial for $D$ in $H$. The finite
++partition has a piece containing a relatively open part of
++$Y$ in the specified neighborhood, by avoiding the zero sets
++of all tests nonidentical on $Y$. That piece has dimension $m$
++there, since the original graph solutions in the neighborhood
++are just $Y$. The independent equations of the piece give
++\eqref{fullkernel}, since $\ker\omega$ is the tangent to the
++graph. They vanish on all of $Y$ by continuation.
++
++Suppose we already have $j$ independent integral rows in $L(Y)$,
++of norms at most $M\ge2$. Start with $j=0,M=2$. Adjoin to $P$
++for each such row $u=(u_0,v)$ the two polynomials
++\begin{equation}\label{bothrows}
++            u\cdot\xi,\qquad W^{v^+}-W^{v^-},
++                       \qquad v=v^+-v^- ,
++\end{equation}
++where $v^\pm$ are the positive and negative parts. These
++vanish on $Y$ by exponentiation. The logarithmic forms on
++the kernel of all the equation differentials satisfy these
++$j$ row relations. Indeed the second differential, divided
++by the common nonzero monomial, gives $\sum_i v_i dW_i/W_i$.
++Thus by \eqref{fullkernel} this kernel has dimension
++$s\le m+g-j$. At one point of the open part select a basis
++$A$ of the equation differentials, retaining the corresponding
++polynomials, and a pivot $\Delta$. The resulting chart component
++$S$ contains a relatively open part of $Y$ and has dimension $s$.
++Its size bound $K\ge2H$ is polynomial for $D$ in $H+M$.
++
++If $j<q$, take an integral row outside the present rational
++span in $L(Y)$ with \emph{least} norm $R_0$. If its linear
++polynomial vanishes identically on $S$, the space of
++Lemma~\ref{linchart} is contained in $L(Y)$ and has a basis
++element outside the present span. Thus $R_0\le\exp(K^{b(D)})$.
++Otherwise apply Lemma~\ref{newrow} with just this linear
++polynomial. This gives
++\begin{equation}\label{shortest}
++ R_0\ \le\ \big(K+2+\lceil\log(2R_0)\rceil\big)^{b(D)} ,
++\end{equation}
++since among $j+1$ independent rows at least one lies outside
++the span. Here it is essential that the monomial in
++\eqref{bothrows} for the new row was not needed.
++
++In either case $R_0\le\exp((H+M)^{b_1(D)})$ for a PR
++function $b_1$. For example if $y=\log R_0>K+4$, then
++\eqref{shortest} gives $y\le b(D)\log(2y)\le 2b(D)\sqrt y$.
++Increase $M$ by the indicated exponential bound and iterate.
++Since $\theta\ne0$ there are at most $a$ steps. Powers between
++exponentials are absorbed as in the proof of
++Corollary~\ref{expheight}, giving \eqref{allheight}, also
++for the size of the final chart.
++
++Take that chart with $j=q$. Lemma~\ref{newrow} now precludes
++any extra polynomial over $\Qbar$ vanishing on $Y$. The
++reverse inclusion of ideals follows by the identity principle.
++The coordinate field on $S$ has transcendence degree $s$
++over $\Qbar$. Indeed the $s$ free coordinates range over
++a complex open set locally, and the remaining coordinates
++are algebraic over them by the independent polynomial equations.
++For the latter assertion one can differentiate in the field
++of meromorphic functions generated by the coordinates over
++$\Qbar$. Every derivation killing the free coordinates kills
++all the others by the invertible minor. A positive relative
++transcendence degree would allow differentiating in a member
++of a transcendence basis and extending through the finite
++separable extension, by implicit differentiation of minimal
++polynomials. Thus by equality of ideals the left side of
++\eqref{alldim} is $s$. Corollary~\ref{funcsc} gives the reverse
++bound $s\ge m+g-q$. This proves the theorem.
++\end{proof}
++
++For example, even at a point the distinction in \eqref{bothrows}
++is necessary. One may prescribe $Z_1=1/n$, $Z_2=1$ with $n$
++a large integer. A relation $nZ_1-Z_2=0$ then has size of
++order $\log n$ as a linear equation and its binomial has degree
++$n$. The primitive row has norm $n$, since $1$ and $\theta$
++are rationally independent.
++
++\section{Ideals of definable sets}\label{ideal}
++
++\begin{theorem}\label{defideal}
++Under the arithmetic hypotheses there is a PR bound in
++the length of a formula over $\Q$ in $\Lexp$ for the sizes of
++generators of the vanishing ideal of the set it defines in
++$\R^n$, both over $\Q$ and over $\Qbar$. This includes the
++number of polynomials, their degrees and the sizes of algebraic
++coefficients in defining-polynomial and isolating-box notation.
++In particular there exists a PR time algorithm for both lists
++of generators. This applies to the full ideal of relations of
++any uniquely specified tuple, and to graphs of definable
++functions.
++\end{theorem}
++
++The assertion about an algorithm here is an existence result
++with an unevaluated constant. We give a procedure with a size
++bound as an extra input and prove that a PR function suffices
++for that input. The proof of the bound uses the unknown
++arithmetic constant. This differs from the algorithms for
++testing a given identity, deciding formulas and computing
++floors, which can run without it.
++
++\subsection{Algebraic calculation}
++
++We include details to get generators of the ideal itself.
++All the bounds in this subsection are PR. Use polynomials over
++$\Qbar$, representing algebraic numbers by integer polynomials
++and boxes for their real and imaginary parts. A degree and
++height bound gives such descriptions of PR size by the primitive
++polynomial bound in Section~\ref{exception} and isolation as
++in Section~\ref{realeq}. Conversely the descriptions give PR
++degree and height bounds by the root bound and polynomial
++evaluation. Finite calculations in generated number fields
++can use the monomials of Lemma~\ref{linchart} and ordinary
++linear algebra. For instance to construct a multiplication
++table one can adjoin the generators successively, finding their
++minimal polynomial over the preceding field by factoring the
++given univariate polynomial. A monic factor over that field
++has coefficients among the elementary symmetric functions
++with signs of sublists of the complex roots. Membership of
++a proposed coefficient in the field can be checked by rational
++linear algebra. To see this without assuming such a test,
++given a rational basis $b_i$ of the field and a proposed
++coefficient $x$, the coordinates if it belongs are determined
++by the nonsingular trace matrix for $b_i b_j$ and the traces
++of $x b_j$. These last traces, if $x$ belongs, are rational
++of PR bounded height by the estimate in Lemma~\ref{linchart}.
++Enumerate them and check the resulting identities by polynomial
++sign elimination. This also gives equations over the rationals
++for linear algebra over a finite extension.
++
++\begin{lemma}\label{constructideal}
++For a constructible set $B$ given over $\Qbar$ one can
++compute generators of $I_{\Qbar}(B)$ with PR bounds. The
++same holds for the ideal over $\Q$.
++\end{lemma}
++\begin{proof}
++All polynomial quantifiers in this proof are over an
++algebraically closed field of characteristic zero and use
++Section~\ref{realeq}. We may work over $k=\Qbar$, including
++for a set in complex space. The test of vanishing of a
++polynomial over $k$ has the same answer in both fields.
++
++We prove the following module version. Given a constructible
++set of pairs $(x,w)\in k^n\times k^l$, find generators over
++$k[x]$ of
++\[
++     \{v\in k[x]^l:w\cdot v(x)=0\text{ on the given set}\}.
++\]
++For the ideal take $l=1$ and the pairs $(x,1)$ with $x\in B$.
++We use the polynomial linear system algorithm of G1, which is
++purely algebraic. In particular intersections of two generated
++submodules are computed by solving for equal linear combinations
++of the two lists. For $n=0$ use ordinary linear algebra,
++testing for the next independent vector by elimination.
++
++First take $x$ to be indeterminates and work in the algebraic
++closure of $k(x)$. In each fiber the reduced row echelon basis
++of the span of $w$ is uniquely definable by polynomial tests
++with quantifiers. One can require a basis of at most $l$ vectors
++from the set, test spanning universally and specify the unique
++reduced matrix by the usual pivots. Include the empty basis.
++At the generic $x$ the entries of the reduced matrix lie in
++$k(x)$ by uniqueness and separability. They can be found with
++PR bounds. Indeed, first decide the size and pivots, and project
++to each entry. In the eliminated singleton description the
++entry must be a root of a nonzero univariate polynomial over
++$k(x)$, since a Boolean combination of nonvanishings alone
++cannot isolate it away from all the roots. After clearing
++denominators, a reduced rational root has numerator dividing
++the constant term and denominator dividing the leading coefficient
++in $k[x]$, after removing powers of the variable and checking
++zero. Thus their degrees are bounded by the degrees in the
++eliminated list. Solve for their coefficients by comparison
++and elimination over $k$, testing the singleton description
++after substitution as rational functions. A finite list of
++polynomial identities and nonidentities in $x$ specifies
++these tests.
++
++Check the proposed reduced matrix also over ordinary $x$ by
++elimination. The check holds on $\delta(x)\ne0$ for a nonzero
++polynomial $\delta$, obtained by multiplying all nonzero tested
++polynomials and denominators in the generic calculation.
++Over this open set the required condition on $v$ is exactly
++a homogeneous polynomial linear system, after clearing
++denominators, since a polynomial vanishing there vanishes
++identically. This gives one module.
++
++It remains to impose the condition on $\delta=0$. If $\delta$
++is constant this part is empty. Otherwise use a linear change
++of variables and rescaling to make it monic of degree $d>0$
++in the last coordinate $t$, writing $x=(x',t)$. As in G1
++a direction from a bounded grid suffices. Reduce $v$ modulo
++$\delta$ and write the remainder as
++$\sum_{i=0}^{d-1}v_i(x')t^i$. In one fewer variable impose
++the module condition for the pairs
++\[
++             \big(x',(w,tw,\ldots,t^{d-1}w)\big)
++\]
++obtained on $\delta=0$ by projection. Lift the resulting
++generators to remainder vectors in $k[x]^l$ and add $\delta$
++times the standard basis. These generate the module for this
++closed part. They satisfy all the constraints there, and
++conversely division and the remainder calculation express
++every solution in their span. Intersect with the module for
++the open part. The recursion has depth $n$ and uses PR
++operations on descent and ascent, giving the claim over $k$.
++
++For generators over $\Q$ let $E$ be a common number field
++for the answer over $k$. The ideal restricted to $E[x]$ is
++generated by the same list. Indeed any representation over
++$k$ can be projected coefficientwise to $E$ by an $E$-linear
++map fixing $E$ on the finite extension used. Regard the
++$E[x]$ ideal as a module over $\Q[x]$ in a rational basis of
++$E$ beginning with one, multiplying its generators also by
++the basis elements. Intersect with the first summand by the
++same syzygy computation. This gives precisely the rational ideal.
++\end{proof}
++
++\begin{lemma}\label{chartideal}
++For a chart as in Theorem~\ref{alllog} there is a constructible
++set over $\Qbar$ with the same ideal over $\Qbar$ as $S$,
++with description size bounded by a PR function of the chart
++data. The same holds after a coordinate projection.
++\end{lemma}
++\begin{proof}
++We detail how to obtain a finite list of possibilities without
++having to recognize $S$ from a transcendental point.
++Write the free coordinates of the chart as $T$ and the
++remaining ones as $y$. In its coordinate field over $k=\Qbar$,
++$T$ is algebraically independent and $y$ algebraic over $k(T)$,
++by the last paragraph of the proof of Theorem~\ref{alllog}.
++Take the equations $A$ and $\Delta\ne0$ over $k(T)$. Over its
++algebraic closure every solution is isolated, by the nonzero
++minor, and there are only finitely many solutions. For example,
++embed this countable field in $\C$ by choosing algebraically
++independent values of $T$. In complex space the specialized
++system with this inequation has only isolated points by the
++implicit function theorem, hence finitely many by real polynomial
++decomposition. This also covers the empty tuple.
++
++Here is a bounded version of the calculation on this generic
++fiber. For each coordinate of $y$, projection by algebraically
++closed field elimination gives a finite set. The product of
++the nonzero univariate polynomials in the projection formula
++vanishes there. Thus we have a monic polynomial for each
++coordinate with controlled degrees and coefficients in $k(T)$.
++Use the algebra of these separate polynomials over $k(T)$,
++first replacing each by its square-free part. This algebra is
++a product of fields, since over a splitting field it is the
++product on a grid of distinct roots. In its monomial basis,
++linear algebra suffices to impose $A$ and retain just the
++factors with $\Delta\ne0$, by quotient and the image of
++multiplication by $\Delta$. Take a linear combination $z$
++of the coordinates separating the remaining points. A grid
++of integers of side larger than the number of pairs suffices
++to avoid all the bad hyperplanes. Test by the degree and
++discriminant of its characteristic polynomial. For a singleton
++take also the option $z=0$. Interpolation gives a basis of
++powers of $z$, so express $y$ in that basis by linear algebra.
++Factor the polynomial of $z$ over $k(T)$. This uses clearing
++of contents over $k[T]$ and polynomial factorization over $k$
++by coefficient comparison through the total degree, with
++algebraic witnesses chosen as in Section~\ref{realeq}.
++
++The actual coordinate field gives one factor. For that factor
++take the constructible set given by its equation in $T,z$ and
++the expressions for $y$, restricting to the open where all
++denominators and the discriminant are nonzero. Project off
++$z$. Polynomial identities over $k$ on this set are exactly
++those in the field of the factor. Indeed substitute and divide
++by the monic irreducible polynomial. A zero remainder gives
++the identity everywhere on the specified open. A nonzero
++remainder gives a nonzero resultant, so the identity fails
++over a further nonempty open. The same substitution into an
++identity involving only a subtuple proves the assertion about
++projections, using elimination to give their descriptions.
++
++These are finite calculations with PR sizes as in G1. Rational
++function operations retain numerator and denominator arrays,
++with degree and coefficient growth bounded by sums, products
++and determinant estimates. The sizes of the matrices are bounded
++by the products of the degrees obtained by elimination. When
++there are no dependent coordinates the full affine space can
++be used directly.
++\end{proof}
++
++\subsection{Passing from formulas to charts}
++
++\begin{proof}[Proof of Theorem~\ref{defideal}]
++Transform to existential form, flatten all function evaluations,
++and write the set as a finite union of coordinate projections of
++sign sets. Retain the original coordinates literally. Apply
++Lemma~\ref{pieces} to these sign sets. This gives smooth real
++analytic pieces with independent equations and all sizes PR
++bounded. By Theorem~\ref{cells} and Corollary~\ref{points}
++we may work with their connected components, each with a
++point of PR bounded absolute coordinates. For example the
++binary length of the output floors has a PR bound. This gives
++a bound also on the coordinates themselves. These constructions
++apply to the original unrestricted coordinates.
++
++Take one such component $C$ of dimension $m$ in the real
++variables $y$. Let $p$ be its bounded point. Embed the real
++system locally in the complex graph by taking $X=y$. For an
++exponential at $y_j$ use $Z_i=y_j$ and the value $W_i$.
++For an arctangent at $y_j$ use
++\[
++        (1-i_{\C}y_j) W_i=1+i_{\C}y_j,\qquad
++        \atan y_j=Z_i/(2i_{\C}),\qquad i_{\C}=\sqrt{-1}.
++\]
++Here $i$ in the subscripts indexes the evaluations.
++In the second case choose the indicated logarithm at $p$.
++On the graph the polynomial equation in $W_i$ has nonzero
++derivative in $Z_i$ there, so it gives the correct branch
++locally. Use these substitutions in the independent equations
++of the piece. Near the lifted point the resulting equations
++cut out on the graph a complex submanifold of dimension $m$.
++Indeed eliminating the added logarithmic arguments gives the
++holomorphic continuations of the independent equations of
++the piece, with the same nonzero Jacobian minor. Take a small
++connected neighborhood $Y$ on this submanifold. Only a PR
++bound is needed on the height parameter in Theorem~\ref{alllog},
++since all the arguments, equation sizes and coordinate log
++bounds at the point have this property.
++
++A polynomial over $\Qbar$ in the original projected coordinates
++vanishes on the projection of $C$ exactly when it vanishes on
++the projection of $Y$. In one direction use the real open
++patch in the local free coordinates, which forces all Taylor
++coefficients of the holomorphic restriction to be zero.
++In the other direction continue on the connected real analytic
++component. Theorem~\ref{alllog} and Lemma~\ref{chartideal}
++thus give a constructible set of PR bounded size over $\Qbar$
++with exactly these identities. There are PR boundedly many
++components and projections. The union of the corresponding
++constructible sets has the same polynomial identities over
++$\Qbar$ as the given definable set, since in either union
++an identity must hold on every member. This also gives equality
++of the ideals over $\Q$. The empty set has the unit ideal.
++Lemma~\ref{constructideal} proves the stated generator bounds.
++
++Finally, given an upper bound on these description sizes,
++enumerate every candidate polynomial up to the bound, retaining
++all the identities. For algebraic coefficients check their
++isolating data and quantify the uniquely specified complex
++numbers in real and imaginary parts. Test vanishing by
++Theorem~\ref{decision}. For a rational list use rational
++candidates only. This procedure is PR in the formula and the
++supplied bound. Its output generates the ideal because it
++includes a generating list and is contained in the ideal.
++This proves the claimed PR existence assertion.
++\end{proof}
++
++For a singleton, for example, this also gives a PR existence
++bound for computing the transcendence degree of the specified
++tuple. With ideal generators in hand, test each coordinate
++subset for algebraic dependence by applying
++Lemma~\ref{constructideal} to the corresponding projection of
++the common complex zero set. A relation on that projection
++holds on the tuple, and every relation of the tuple over
++$\Qbar$ vanishes on the common zero set by ideal membership.
++The largest independent subset has the required cardinality.
++
++\section{Adjoining one exponential pair at a time}\label{explicit}
++
++For many implicit definitions we can dispense with the
++unknown constant even for generators. Compare Richardson's
++work on recognizing zero and multiplicative dependence for
++expressions~\cite{Ric1,Ric2}. Here we allow one new exponential
++pair satisfying a polynomial equation in \emph{both} entries
++at each step.
++
++\begin{theorem}\label{triangular}
++Assume the arithmetic hypotheses. On a nonempty connected open
++set $O\subset\R^m$, allowing a point for $m=0$, start with
++the coordinate functions and $\theta$. Make a list of
++complex-valued real analytic functions by either of the following
++instructions.
++\begin{enumerate}
++\item Adjoin an algebraic element over the field generated by
++the preceding entries over $\Qbar$.
++\item Adjoin $z,w=e^z$ satisfying $P(z,w)=0$ with $P$ a nonzero
++polynomial in two variables over the preceding field.
++\end{enumerate}
++Supply the polynomial for each instruction, with coefficients
++given by rational expressions in the preceding entries and
++algebraic numbers. Supply $O$ and the real and imaginary parts
++of each function by formulas over $\Q$ in $\Lexp$.
++On these inputs there is a PR time algorithm for generators of
++the ideals of algebraic relations over $\Q$ and over $\Qbar$
++on any specified subtuple. It also computes its transcendence
++degree and a transcendence basis. The algorithm uses no value
++of $c_*$.
++\end{theorem}
++
++The assumptions on the functions and instructions are promises.
++The equations hold as identities after clearing denominators,
++which must be nonzero as functions. For example the second
++instruction includes adjoining an exponential or a specified
++logarithm, and taking the positive solution of $ze^z=x$ for
++$x>0$. An arctangent of a real entry $h$ uses
++$e^z=(1+ih)/(1-ih)$, $z=2i\atan h$. In particular one can
++compute all polynomial relations among values from any finite
++collection of the words in Corollary~\ref{mixedtower}. The
++input description of each value in that application is obtained
++by the forward equations with real logarithms. There is no
++requirement of independence between the bases or the words.
++
++\subsection{An arithmetic estimate in a function field}
++
++Write $k=\Qbar$. We will use a calculation with an auxiliary
++number $R\ge2$ that may be unknown. In this calculation all
++upper bounds other than the dependence explicitly indicated
++on $R$ can be formed by PR operations on the supplied data.
++
++\begin{lemma}\label{logheightmult}
++Let $T$ be indeterminates and $L$ a finite extension of $k(T)$
++of degree at most $d$. Suppose nonzero elements $W_1,\ldots,W_l$
++in $L$ satisfy nonzero individual polynomial equations in
++$T,W_i$ of degrees at most $D_0$, over a number field of
++degree at most $d_0$, with coefficient heights at most
++$H_0(1+\log R)$. If they are multiplicatively dependent, then
++there is a nonzero integer row $v$ with
++\[
++           W^v=1,\qquad
++           \supnorm v\le B(1+\log R)^B ,
++\]
++with $B\ge2$ computable in PR time in the integer bounds,
++the numbers of variables and elements, independently of $R$.
++\end{lemma}
++\begin{proof}
++Use the order calculation in Section~\ref{kummer} over $k$,
++with an embedding of $k$ in $\C$. The specialization by
++algebraically independent complex constants is still available
++since $k$ is countable. Every entry of an independent set of
++order rows has modulus at most $2dD_0$. Keep only nonzero
++constant and leading coefficients in the individual equations,
++dividing out any power of $W_i$ first. The pivot calculation
++\eqref{constmon} gives constant monomials for all nonpivot
++columns, of exponents bounded, for instance, by
++$l!(2dD_0+1)^l$. The resulting rows are independent and
++span the rational kernel of the order matrix. For $T$ empty
++they are just the original coordinates.
++
++For clarity, all these constants lie in one number field
++of degree bounded independently of $R$, with heights bounded
++by $C(1+\log R)$ for a computable $C$. To see this, specialize
++$T$ to integers between zero and $2lD_0$ avoiding the zeros
++of all the leading and constant coefficients. The product
++has degree at most $2lD_0$, so such a choice exists. There is
++a simultaneous specialization of all $W_i$ to nonzero elements
++of $k$. Indeed after inverting this product the algebra over
++the localized $k[T]$ generated by the $W_i$ and their inverses
++is finite, since all these generators are integral. Modulo
++the maximal ideal of the chosen point it is nonzero. Otherwise
++a finite module generating list would be fixed by a square
++matrix with entries in that ideal. The determinant of one
++minus this matrix would annihilate the algebra, contrary to
++its congruence to one and injectivity on the base ring. A
++maximal ideal of the fiber gives the specialization. The
++constants in $k$ are unchanged. The specialized elements
++generate over the coefficient field an extension of degree
++at most $D_0^l$. The root height estimate of
++Section~\ref{sizes} gives the asserted linear bound in
++$1+\log R$, by summing the coefficient heights, the log
++monomial count and the degree times the sum of the input
++heights, then using the displayed bound on monomial exponents.
++
++A dependence of the original $W_i$ gives a dependence of the
++constants after clearing the rational coefficients on the
++order kernel rows. Apply the packing calculation of
++Section~\ref{kummer} to a maximal independent sublist of the
++constants modulo torsion and one more constant. The height
++gap uses only the degree just bounded, and the packing bound
++is polynomial in their maximum height with exponent at most
++$l$. Clear torsion by the same degree bound. Substitution of
++the independent kernel rows gives a nonzero relation. This
++gives $B$ as asserted using just the finite bounds above.
++\end{proof}
++
++\subsection{Keeping the field and the logarithms together}
++
++\begin{proof}[Proof of Theorem~\ref{triangular}]
++Use the field of fractions of complex-valued real analytic
++functions on $O$. This is a field construction on a domain
++by connectedness. Identities can be tested by Theorem~\ref{decision}
++after clearing denominators. The coordinate functions are
++algebraically independent over the constants. Corollary~\ref{funcsc}
++applies to any list of the exponential pairs with these
++coordinates as free variables. Indeed take holomorphic extensions
++in a common small connected neighborhood of a point. Polynomial
++and linear identities agree with those on $O$ by the two
++identity arguments of Section~\ref{ideal}. The maximum rank
++is $m$ because the coordinates are present.
++
++Maintain a basis $\theta,z_1,\ldots,z_b$ of the rational span
++of the period and all arguments so far, with $W_i=e^{z_i}$.
++Maintain also a presentation of the whole generated field $K$
++over $k$, with
++\begin{equation}\label{fieldsize}
++                     \trdeg_k K=m+1+b.
++\end{equation}
++Initially use the coordinates and the period as indeterminates.
++They are independent by Corollary~\ref{funcsc} with no pairs.
++
++\paragraph{Field operations.}
++In a presentation use a transcendence basis $T$ selected from
++the entries and one primitive element over $k(T)$, with a
++monic irreducible polynomial. Keep all entries as rational
++functions of $T$ and polynomials in this element, retaining
++also its expression in the entries. A transcendental adjunction
++just extends $T$, preserving irreducibility by clearing
++denominators and comparing degrees in the new variable.
++To adjoin an algebraic element, divide its polynomial over
++$K$ by the leading coefficient and take the square-free part.
++Over $k(T)$ the resulting finite algebra is a product of
++separable fields. As in Lemma~\ref{chartideal}, one linear
++combination of the old primitive element and the new input
++separates all the points over an algebraic closure. Factor
++its polynomial over $k(T)$ and use the identity test on $O$
++to select the actual factor. Exactly one vanishes in the
++given function field. This is where the specified branches
++are used, also for algebraic expressions with several possible
++values. By linear algebra as in that lemma this gives a new
++presentation. The new primitive element is the same linear
++combination of the actual entries. All these operations take
++PR time. Rational linear equations between given field elements
++can be solved by coefficient comparison after clearing
++denominators on the power basis over $k(T)$, using the
++number field calculation in Section~\ref{ideal}.
++
++\paragraph{The pair step.}
++Consider the next instruction $P(z,w)=0$, $w=e^z$. First
++test whether some nonzero coefficient of $P(X,Y)$ as a
++polynomial in $Y$, itself a polynomial in $X$, vanishes
++at $z$. If so adjoin $z$ algebraically. Test for dependence
++of $z$ on the maintained basis by rational linear algebra.
++If dependent, clearing denominators and exponentiating gives
++an algebraic equation for $w$, with positive integral power
++and right side a Laurent monomial in the $W_i$. Adjoin it
++algebraically. If independent, Corollary~\ref{funcsc} and
++\eqref{fieldsize} force $w$ to be transcendental over $K(z)$.
++Adjoin it accordingly and include $z$ in the basis.
++
++Otherwise $P(z,Y)$ is nonzero. We show how to decide whether
++$z$ is in the rational span \emph{before} adjoining it.
++If dependent, write
++\begin{equation}\label{newarg}
++                n z=u_0\theta+\sum_i u_i z_i,\qquad n>0
++\end{equation}
++in primitive integers, and take $R$ to be the maximum of two
++and their absolute values. We have $z\in K$. The extension
++$K(w)$ has degree over $k(T)$ at most
++$[K:k(T)]\deg_Y P$. The data of Lemma~\ref{logheightmult}
++for the tuple $W_1,\ldots,W_b,w$ are available independently
++of $R$ except for the allowed factor $1+\log R$.
++
++Indeed, for each old endpoint take the characteristic
++polynomial of multiplication on $K$ and clear denominators.
++For the new endpoint take
++\[
++                  \operatorname{N}_{K/k(T)} P(z,Y)
++\]
++by the multiplication determinant, again clearing denominators.
++It is nonzero and vanishes at $w$. To get uniform bounds
++substitute the right side of \eqref{newarg} divided by $n$,
++treating the integer coefficients and $n$ as indeterminates.
++First clear a power of $n$ and use only fixed denominators
++from $K$. Thus the resulting coefficient polynomials in
++these indeterminates have known number field, degrees and
++heights with PR bounds from the preceding presentation
++and $P$. Specializing uses only their degrees times a sum
++of logarithms, plus the previous heights and log term
++counts. This proves the assertion, including specializations
++at which the degree in $Y$ decreases.
++
++The tuple is dependent by \eqref{newarg}. Its old endpoints
++are independent modulo torsion, since an exponential identity
++would give a rational dependence on the period by continuity
++and connectedness. Thus a relation from
++Lemma~\ref{logheightmult} has nonzero last coefficient.
++Taking logarithms in the given branches gives a relation
++as in \eqref{newarg}, with an integral period coefficient
++constant on $O$. Bound that coefficient by evaluating at one
++point. A bound $M$ on the moduli of all the arguments there
++can be obtained in PR time by Corollary~\ref{points} on their
++joint graph, using the real and imaginary parts. Since
++$|\theta|>1$, the period coefficient is at most
++$(b+1)M$ times the bound on the other coefficients. The space
++of rational relations in \eqref{newarg} is one-dimensional
++by the maintained independence. Hence this bounds the
++primitive coefficients as well. Enlarging to an integer
++$C\ge2$, known in PR time, gives
++\[
++                   R\le C(1+\log R)^C .
++\]
++For $y=\log R\ge1$ it follows that
++$y\le C+2C\sqrt y\le3C\sqrt y$, so $R\le 2^{18C^2}$.
++
++Test every candidate in this finite range by the identities
++on $O$. If one works, $z$ is given by \eqref{newarg}, and
++$w$ can be adjoined algebraically. If none works, the new
++argument increases rational rank. The pair increases
++transcendence degree by at least one by Corollary~\ref{funcsc},
++and by at most one by the equation. Since $w$ is algebraic
++over $K(z)$, $z$ is transcendental over $K$. Adjoin first a
++transcendental element $z$ and then the algebraic $w$, and
++include $z$ in the basis. This completes the pair step. The
++two types of adjunction preserve \eqref{fieldsize} in every
++case.
++
++\paragraph{Output.}
++From the final presentation use the constructible set on the
++open of nonzero denominators and discriminant of the primitive
++element, with each entry given by its expression. As in
++Lemma~\ref{chartideal} its identities are exactly those in
++the function field, also on every projection. Apply
++Lemma~\ref{constructideal}. Independence of any subtuple
++can now be tested by the zero ideal on that projection.
++Take a largest independent subset. The loop over instructions
++iterates one PR bound on the current data a given number of
++times. All other loops have PR bounds within a step. In
++particular the bound $M$ was obtained by running a point
++algorithm, so no arithmetic constant is used as input.
++\end{proof}
++
+ \Part{Bounds on the constructions}
+ 
+@@ -7842,4 +8793,12 @@ December 9, 2026, in the December 11 directory,
+ A.~Macintyre and A.~J.~Wilkie, \emph{On the decidability of the real exponential field},
+ in P.~Odifreddi (ed.), \emph{Kreiseliana}, A~K Peters, 1996, 441--467.
++\bibitem[R1]{Ric1}
++D.~Richardson,
++\href{https://doi.org/10.1145/220346.220360}{A simplified method of recognizing zero among elementary constants},
++Proc. ISSAC '95 (1995), 104--109.
++\bibitem[R2]{Ric2}
++D.~Richardson,
++\href{https://doi.org/10.1016/S0022-4049(00)00156-0}{Multiplicative independence of algebraic numbers and expressions},
++J. Pure Appl. Algebra \textbf{164} (2001), 231--245.
+ \bibitem[S]{S}
+ OpenAI, \emph{Schanuel's conjecture},

@@ -1,0 +1,204 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -653,9 +653,7 @@ logarithmic complexes and boundary twists with their Hodge and
+ Gauss--Manin descriptions, strictness in mixed Hodge structures
+ and coherent cohomology by affine \v{C}ech covers with higher
+-vanishing on affine intersections. For the compactifications
+-in G1 use resolution with boundary for a single fixed family,
+-spreading on a dense open, and ampleness after the indicated
+-twist. We use no complexity estimate for resolution in
+-varying dimension.
++vanishing on affine intersections. Include spreading on a dense
++open and the usual projective bundle construction. G2 supplies the
++compactification of the Kummer family explicitly.
+ 
+ \paragraph{H2c. Detection.}
+@@ -2349,5 +2347,5 @@ For the dimension assertion put $d=\trdeg_\Q\Q(p)$. For each
+ $d+1$ coordinates take a nonzero integer polynomial relation.
+ Increase $H$ to include these finitely many witnesses and to ensure
+-isolation. Use the statement $\mathcal D(D,d,c)$ of
++isolation. Use the statement $\mathcal D(D,d,1,c)$ of
+ Section~\ref{descent} with $c=F_{\ell+1}^{[d+1]}(\max(D,c_*))$.
+ It gives $p'=p$ with $r'\le d$. By Theorem~\ref{germ} the logarithms
+@@ -2461,5 +2459,5 @@ inputs are at most $K$, by the polynomial sizes and the root height
+ bound. We have $0<t_j\le B_j$. This gives all input bounds at $H$.
+ 
+-Apply $\mathcal D(D,r,e)$. A subset of $r+1$ coordinates containing
++Apply $\mathcal D(D,r,1,e)$. A subset of $r+1$ coordinates containing
+ one of the $m$ fixed endpoints already has a defining polynomial.
+ For the others we have monomials in the $r$ entries
+@@ -2509,12 +2507,12 @@ We have $e\le F_{\ell+1}^{[r+2]}(x)$, and one more application
+ absorbs all the elementary expressions for the cost, including
+ $H^e$. As $r\le n+S+2$, the result is at most $F_{\ell+2}(x)$.
+-For $x\ge3$ we have $F_0(x)\le A_1^{[2]}(x)$ and inductively
++For clarity the arrow estimate holds already for $x\ge1$.
++Put $g(x)=2x+3$. We have $g(F_0(x))\le A_1(g(x))$ and inductively
+ \[
+- F_{j+1}(x)\le A_{j+1}^{[2x+2]}(x)
+-       \le A_{j+2}(3x+2)\le A_{j+2}^{[2]}(x).
++ g(F_{j+1}(x))\le A_{j+1}^{[x+1]}(g(x))
++   \le A_{j+1}^{[2x+3]}(1)=A_{j+2}(2x+3).
+ \]
+-The middle inequality uses $A_{j+1}^{[x]}(1)\ge x$ and the last
+-one uses $A_{j+2}(x)\ge 3x+2$. With $\ell=10$ this proves the arrow
+-bound.
++Indeed $A_{j+1}^{[x+2]}(1)\ge2^{x+2}\ge g(x)$.
++Take $j=\ell+1$ and use $2x+3\le3x+2$.
+ \end{proof}
+ 
+@@ -2555,5 +2553,5 @@ For a more specific precision bound put
+  e_n=F_{\ell+1}^{[n+1]}(\max(2n+1,c_*)).
+ \]
+-For $n\ge2$ we can apply $\mathcal D(2n+1,n,e_n)$ already at
++For $n\ge2$ we can apply $\mathcal D(2n+1,n,1,e_n)$ already at
+ $H_n$. Indeed the coordinates are monomials of degree at most two
+ in the $n$ displayed generators, with exponents zero or one and
+@@ -2594,18 +2592,52 @@ Neither the exponent nor the existence constant is used by the
+ algorithm.
+ 
+-Set $M=2^{P_*+1}(C'_n+1)B_n$. All integers being compared have
+-$O(M\log(2M))$ bits. There are $O(M)$ comparisons per step.
+-Even building powers by repeated multiplication with quadratic
+-bit cost gives an upper bound $O(nP_*M^6)$ on a multitape machine,
+-including the grid operations. To absorb this bound, choose $C$
+-large and put $x=n+C$. Then $F_{\ell+1}(x)$ dominates
+-$\max(2n+1,c_*)$, $C'_n$ and $H_n$, by the displayed recursions
+-(for instance $C'_n\le(2B_n)^n$). Thus $e_n$ is at most
+-$F_{\ell+1}^{[n+2]}(x)$. One further application absorbs the fixed
+-elementary expressions for $P_*,M$ and the cost. This gives
+-$F_{\ell+2}(x)$ after increasing $C$ for small inputs.
+-The arrow estimate follows as in Corollary~\ref{mixedtower}.
+-A PR time bound for the specified algorithm gives primitive
+-recursion by bounded simulation of its transitions.
++To give a conversion between constants, take
++\begin{equation}\label{offset}
++     C=\min\{j\ge1:F_{\ell+1}^{[j]}(j+1)>c_*\}.
++\end{equation}
++The following generous cost estimate suffices. Put
++\[
++       M=2^{P_*+1}(C'_n+1)B_n,\qquad V=M^{4M}.
++\]
++All powers, products, loop indices and comparison operands in the
++algorithm are at most $V$. Indeed $Q,P,R\le M$ and each product to
++compare is at most $(M+3)^{2M}$. Use binary integers on work tapes,
++with addition, comparison, shifts and copies by sweeps starting
++and ending at the units place, multiplication by shift and add,
++and integer powers by repeated multiplication. The number of bit
++operations is at most
++\[
++                   2^{64}(V+1)^{10}\le F_0^{[2]}(M).
++\]
++Here are implementation details for the first inequality, allowing
++head motions as operations. All elementary sweeps, including return
++and clearing the destination, cost at most $100(V+1)$ operations
++for numbers with at most $V+1$ bits. Use a fresh working copy of
++the multiplicand and a shifting copy of the multiplier, and at
++most $20$ sweeps for each of at most $V+1$ bits in a multiplication.
++Each accumulator or shifted operand has fewer than $V+1$ bits
++even allowing twice the input bit length. Each power costs at most
++$2^{16}(V+1)^3$ operations including a descending counter. The
++$B_j,C'_j$ can be recomputed in order for each scan using a fixed
++number of tapes. The loops over $p,j,R$ and a final scan for $h$
++cost at most $16(V+1)^3$ visits, each using fewer than $100$ powers,
++multiplications and other elementary tasks, including bookkeeping.
++This also covers input and output in binary. For the second
++inequality use $M\ge64$ and $64+10+40M\log_2 M<2^M$.
++
++The recursions give $H_n,C'_n\le F_0^{[2]}(B_n)\le e_n$.
++For example $C'_n\le(2B_n)^n$, $B_n\ge 4(n+1)$ and
++$B_n\le F_0^{[n]}(2)$. Thus $M\le F_0^{[3]}(e_n)$ and the
++cost is at most $F_0^{[5]}(e_n)\le F_\ell(e_n)$.
++For $x=n+C$ with $n\ge1$ the first $C$ iterates of
++$F_{\ell+1}$ at $x$ give a number strictly greater than
++$\max(2n+1,c_*)$. The remaining $n+1$ iterates give at least
++$F_\ell(e_n)$ since
++$F_{\ell+1}(t+1)\ge F_\ell(F_{\ell+1}(t))$. This proves the time
++bound for the stated $C$, also covering the immediate output
++at zero. The arrow estimate follows as in
++Corollary~\ref{mixedtower}. A PR time bound for the specified
++algorithm gives primitive recursion by bounded simulation of
++its transitions.
+ \end{proof}
+ \Part{Real exponential formulas}
+@@ -8213,6 +8245,7 @@ data, also within $\mathcal C_4$.
+ 
+ \paragraph{G2--G5.}
+-The initial compactifications of the single Kummer family are
+-fixed ordinary data. In G2 and G3 the products, projective bundles,
++The initial compactification and the maps on pairs in G2 use
++a projective bundle and a single blowup with explicit centers.
++In G2 and G3 the products, projective bundles,
+ degrees to separate jets, general linear systems, chains and
+ monodromy generators require only the preceding constructions on
+@@ -8608,7 +8641,65 @@ Then
+ Here $X_y$ is smooth because $(z-1)(z-y)$ has simple roots.
+ The path identification uses the first suspension in Z with the
+-extra twist passing to paths. The second equality follows from residue and the vanishing of the ambient cohomology in degrees $3,4$. These identities are for all three realizations in Z. There is a \emph{fixed} finite list of compactifications with relative simple normal crossings and with an effective very ample divisor supported precisely on the boundary, after stratification of this one-parameter family. One can choose a projective closure, resolve on the generic fiber, spread, and handle the finitely many omitted parameter values separately. At each blowup an ample multiple minus the exceptional divisor gives the required support. All these choices concern one fixed family. Their formats enter as ordinary absolute constants. They are never repeated as a resolution algorithm in varying dimension. Separate the loci $y=1$ in the base stratification and keep
++extra twist passing to paths. The second equality follows from residue
++
++These identities are for all three realizations in Z.
++
++\paragraph{Compactification and markings.}
++Here is a single relative model for all $y\ne 0,1$.
++Over $\PP^1_{[Z:T]}$ take the projective bundle of lines
++\[
++  W=\PP\big(\mathcal O(1)\oplus\mathcal O(1)\oplus\mathcal O\big).
++\]
++Write $J$ for the dual tautological class and $F$ for the base class.
++Use fiber coordinates $[a:b:t]$ of classes $J+F,J+F,J$.
++Take the following divisors, writing $D$ for the closure of $X_y$,
++\[
++ D=\{ab=(Z-T)(Z-yT)t^2\},\quad A=\{t=0\},\quad
++ F_0=\{Z=0\},\quad F_\infty=\{T=0\}.
++\]
++The complement is $U_y$, with $z=Z/T$ and affine coordinates
++$a_0=a/(Tt),\,b_0=b/(Tt)$. At finite fiber coordinates $D$ is
++smooth by the simple roots. At infinity it meets $A$ transversely
++in two disjoint sections. Above $0,\infty$ it is a smooth conic
++with the same transversality, giving relative simple normal
++crossings. The divisor $D+A+2(F_0+F_\infty)$ has class $3(J+2F)$
++and is very ample. Indeed the dual bundle twisted by $\mathcal O(1)$
++on the base is generated by its sections. They give a closed
++embedding over the base into a product with projective space, and
++Segre then gives $J+2F$.
++
++For the residue on $D$ use first the boundary from $A,F_0,F_\infty$.
++The pair for suspension has as second member $b_0=0$, two lines
++with closures meeting that boundary at their infinities.
++Compute the relative groups by the cone of restriction.
++For restriction to $a_0\ne0$ add to the boundary the closures
++of the two lines $a_0=0$. Each crosses the section $t=a=0$ once.
++In coordinates near that section the new lines have equations
++$z=1,y$. They meet the second member of the pair transversely at
++the two affine origins. All these crossings are simple.
++
++To compare the resulting pair with
++$\Gm\times(\Gm,\{1,y\})$, use the projection $(a_0,z)$ to the
++product of two projective lines. Its only indeterminacy on $D$
++is at $t=a=T=0$. In the chart $Z=b=1$ one has
++$a_0=(1-T)(1-yT)t/T$, so a single blowup of the boundary crossing
++resolves the map. The enlarged boundary remains normal crossings,
++and contains the inverse image of the coordinate boundary.
++Both the blowup map and this projection are isomorphisms on the
++open pairs. Thus G1 computes the identification on logarithmic
++complexes using pullbacks, cones, residue and linear algebra. On the
++product one can use $da_0/a_0$, $dz/z$ and the endpoint difference,
++with the sign fixed by integration from $1$ to $y$. In the Betti
++calculation the positive circle and paths from $1$ to $y$ in
++bounded-angle sectors admit semialgebraic representatives.
++For instance take a radial segment and a circular arc on a cut
++plane, adding a loop for the adjacent branch. Use the determinant
++identification of H2a for paths. The same model works at the fixed
++endpoint $2$.
++
++Separate the loci $y=1$ in the base stratification and keep
+ the two endpoint symbols. On such a locus use the split system,
+-the unit together with the Tate line. In particular the Tate line is a subobject of $K(2)$. The presenting maps and their identifications in de Rham frames for this one family can be included in the fixed list. For a base stratum on which an endpoint is identically one, the split object needs no varying family.
++the unit together with the Tate line. In particular the Tate line
++is a subobject of $K(2)$.
+ 
+ On each stratum all the template objects are subquotients of direct sums of tensor words in these systems. A shared loop is a quotient, and one can use rational symmetrization. A tensor word of length $r$ is the top cohomology with twist by the dimension of a product of $r$ of the principal opens above, by affine vanishing and Künneth. The product is still principal in affine space, by including
+@@ -10106,3 +10197,2 @@ All four OpenAI preprint links use the same revision of the
+ \texttt{d8a83e95f2784780115951f4e26343f0de305676}.
+ \end{document}
+-

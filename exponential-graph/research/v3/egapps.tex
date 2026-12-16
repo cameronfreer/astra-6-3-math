@@ -1,0 +1,155 @@
+
+\section{Isolated exponential values and rational tetration}\label{tower}
+
+We give a separate application of the graph theorems. It uses none
+of the real elimination arguments. For this section assume only
+the inputs to Theorems~\ref{correction} and~\ref{germ}.
+
+\begin{corollary}\label{isorel}
+Suppose $p\in\cG_{a,b}$ is bounded at $H$ and satisfies equations
+in $\scrA_D(H)$ isolating it on the graph in the open $e^{-H}$
+ball about $p$. Then each nonzero test in $\scrA_D(H)$ has modulus
+at least $\exp(-H^{c(D)})$ at $p$. Moreover
+\begin{equation}\label{scloc}
+   \dim_\Q\langle\theta,z_1,\ldots,z_a\rangle_\Q
+                   \le \trdeg_\Q\Q(p).
+\end{equation}
+The same dimension bound holds for any point locally isolated
+by polynomial equations over $\Qbar$.
+\end{corollary}
+\begin{proof}
+The equations force the correction to be $p$, proving the estimate.
+For the dimension assertion put $d=\trdeg_\Q\Q(p)$. For each
+$d+1$ coordinates take a nonzero integer polynomial relation.
+Increase $H$ to include these finitely many witnesses and to ensure
+isolation. Use the statement $\mathcal D(D,d,c)$ of
+Section~\ref{descent} with $c=F_{\ell+1}^{[d+1]}(\max(D,c_*))$.
+It gives $p'=p$ with $r'\le d$. By Theorem~\ref{germ} the logarithms
+and period lie in the rational span of $\theta$ and $z_i$ for
+$i\in J$, and $1+|J|\le r'$. This proves \eqref{scloc}.
+For local isolation one may use a finite list by polynomial
+Noetherianity and increase $H$ initially.
+\end{proof}
+
+The estimate is simultaneous for tests of bounded size. For instance
+an arbitrary finite tower with specified nonzero algebraic bases
+and specified logarithms of those bases can be written on the graph
+by fixing the corresponding endpoints and multiplying the logarithms
+by previous values. A displacement less than one fixes the branches
+at the fixed endpoints, and the remaining equations are triangular.
+The size parameter has to bound the logarithmic arguments at every
+stage, and the degrees and heights of the data and the tests.
+No assumption on independence is needed for the estimate when
+the tested value is nonzero.
+
+For the specific tower write
+\[
+     L=\log(3/2),\qquad t_0=1,\qquad t_{j+1}=(3/2)^{t_j}.
+\]
+Use Knuth arrows with $A_q(u)=2\uparrow^q u$, $A_1(u)=2^u$,
+$A_{q+1}(u)=A_q^{[u]}(1)$ for $q\ge1$.
+
+\begin{corollary}\label{towercor}
+There is an absolute integer $C$ such that the integer algorithm
+below computes $\lfloor t_n\rfloor$ on input $n\ge0$ in at most
+\[
+           F_{\ell+2}(n+C)\ \le\ 2\uparrow^{13}\big(3(n+C)+2\big)
+\]
+bit operations. In particular both the full floor and its parity
+are primitive recursive.
+\end{corollary}
+
+\begin{proof}
+Use $a=n,b=0$ and for $n\ge1$ impose
+\begin{equation}\label{toweq}
+     2W_1=3,\qquad Z_j=Z_1 W_{j-1}\quad(2\le j\le n).
+\end{equation}
+Our point has $Z_1=L$, $W_j=t_j$. It is isolated on the graph
+within radius one, even over $\C$, by the period of the first
+logarithm and successive substitution.
+
+We first rule out the zero case for integer tests of the last
+coordinate. The first two values are $3/2$ and $3\sqrt6/4$.
+For $n\ge2$ we have
+\[
+         \Qbar(p)=\Qbar(\theta,L,t_3,\ldots,t_n).
+\]
+At $n=2$ the period and $L$ are rationally independent by their
+real and imaginary parts. Thus \eqref{scloc} gives algebraic
+independence of these two generators. At $n=3$ the numbers
+$1,t_2$ are rationally independent. At each subsequent step,
+$1,t_2,t_3,\ldots,t_{n-1}$ are rationally independent by the
+preceding algebraic independence and the irrationality of $t_2$.
+Multiplication by $L$ and inclusion of the purely imaginary period
+therefore give rational rank $n$ for the tuple on the left of
+\eqref{scloc}. This proves algebraic independence of all $n$
+displayed generators by induction. In particular $t_n$ is never
+an integer for $n\ge1$.
+
+For the dependence on $n$ put
+\[
+ B_0=2,\quad B_{j+1}=2^{B_j+1},\quad
+ H_n=2B_n+100(n+1)!,\qquad
+ e_n=F_{\ell+1}^{[n+1]}(\max(2n+1,c_*)).
+\]
+For $n\ge2$ we can apply $\mathcal D(2n+1,n,e_n)$ already at
+$H_n$. Indeed the coordinates are monomials of degree at most two
+in the $n$ displayed generators, with exponents zero or one and
+multipliers from $\{1,3/2,3\sqrt6/4\}$. Among any $n+1$ columns
+of exponents there is a nontrivial integral dependence with
+coefficients at most $n!$ in modulus, by a maximal minor and one
+more column (or a zero column). Equating the two products after
+accounting for the multipliers and squaring gives a nonzero integer
+binomial after clearing denominators. Its degree is at most
+$2(n+1)!$ and its coefficient logs at most $10(n+1)!$, by the
+squared multipliers $1,9/4,27/8$. The input bounds and
+\eqref{toweq} are covered by $H_n$, since $1\le t_j\le B_j$.
+Testing the nearest integer, which lies in $[1,B_n]$, gives
+\begin{equation}\label{floorbound}
+              \dist(t_n,\Z)\ge \exp(-H_n^{e_n}) .
+\end{equation}
+For $n=1$ this inequality is immediate as well.
+
+We use the outward rounding procedure of \cite{Hand}, recalled
+here in full. Return $1$ for $n=0$. Otherwise compute $B_j$ and
+$C'_0=0,\ C'_{j+1}=B_{j+1}C'_j+2$ through $n$.
+For $p=1,2,\ldots$ take $Q=2^{p+1}(C'_n+1)$ and restart from
+$[1,1]$. At each step apply $f(x)=(3/2)^x$ to the two endpoints
+and round outwards to the $1/Q$ grid. For input $P/Q$ compare
+$f(P/Q)$ with $R/Q$ by comparing the integers
+\[
+                   3^P Q^Q,\qquad 2^P R^Q .
+\]
+One can simply scan $0\le R\le QB_{j+1}$ at step $j+1$.
+Indeed $f([1,B_j])\subset[3/2,2^{B_j}]$ and rounding adds at
+most one. The derivative is bounded by $B_{j+1}$ on this interval
+of inputs. Thus each closed bracket contains $t_j$ and has width
+at most $C'_j/Q$ by induction. At the last step return $h$ if
+the bracket lies strictly between $h$ and $h+1$. Otherwise try
+the next $p$. By \eqref{floorbound} this stops by
+$P_*=2H_n^{e_n}+1$, since $C'_n/Q<2^{-p}$.
+Neither the exponent nor the existence constant is used by the
+algorithm.
+
+Set $M=2^{P_*+1}(C'_n+1)B_n$. All integers being compared have
+$O(M\log(2M))$ bits. There are $O(M)$ comparisons per step.
+Even building powers by repeated multiplication with quadratic
+bit cost gives an upper bound $O(nP_*M^6)$ on a multitape machine,
+including the grid operations. To absorb this bound, choose $C$
+large and put $x=n+C$. Then $F_{\ell+1}(x)$ dominates
+$\max(2n+1,c_*)$, $C'_n$ and $H_n$, by the displayed recursions
+(for instance $C'_n\le(2B_n)^n$). Thus $e_n$ is at most
+$F_{\ell+1}^{[n+2]}(x)$. One further application absorbs the fixed
+elementary expressions for $P_*,M$ and the cost. This gives
+$F_{\ell+2}(x)$ after increasing $C$ for small inputs.
+For $x\ge3$ we have $F_0(x)\le A_1^{[2]}(x)$ and inductively
+\[
+ F_{j+1}(x)\le A_{j+1}^{[2x+2]}(x)
+       \le A_{j+2}(3x+2)\le A_{j+2}^{[2]}(x).
+\]
+The middle inequality uses $A_{j+1}^{[x]}(1)\ge x$ and the last
+one uses $A_{j+2}(x)\ge 3x+2$. With $\ell=10$ this is the asserted
+arrow bound. A PR time bound for the specified algorithm gives
+primitive recursion by bounded simulation of its transitions.
+\end{proof}
+

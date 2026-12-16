@@ -1,0 +1,40 @@
+# Fixed data in the disk comparison
+
+Continuation of the audit of `v22/exponential-graph.tex` in `audit.md`.
+
+## Dependence on the bridge and the bands
+
+The bridge multiplier of L5 could appear to depend on the very band choices that its calibration enables. The first scalar speed estimate in C3 can instead be read on the full pad. The stop choice in the clamping calculation uses the initial localization parameter. Its bound on the pairwise shear speed is `exp((16v+5)k)` for stops with clamp parameter `8v`. In particular the number of applications of the heat operation does not enter this speed. Slicing and the remaining `2P+2` diagonal layers are controlled before restricting to any band, using A4–A5 and C3. The layer multiplier for pairwise speeds is at most `16` per layer. The claim in A5 that the orbit exponent depends on the range and initial constants is exactly the restricted dependence needed here.
+
+The resulting order is as follows.
+
+1. Bound the flag range, amplitudes of the initial scalar nodes, the full-pad orbit exponent and the decay rate in (G.7). The two occurrences of `C₁` in C4 refer to different estimates. The orbit exponent for active stability comes from the full pad. The mode ratio used later for short steps can depend on the band.
+2. Use active stability `C₀ = C₁ + 4` and the decay exponent `v₀` to choose `v₀ C > C₀ + 4`. At this depth the polynomial norm changes are absorbed by the exponential margin. The constants for the logarithmic derivatives used in (G.7) were fixed before `C`.
+3. In (G.9), after the bridge choice fix the two-sided metric bound `M`. For this integer exponent, the assertion that a given finite interval and bound work for all triples with the specified tests is semialgebraic. The compactness argument for existence and elimination for witnesses are taken with the structural parameters fixed. Increasing the length of the interval strengthens the hypotheses. Enlarging the splitting bound weakens the conclusion. Therefore integer upper bounds for both witnesses can be used. The required lower bound on `log k` to apply the tests to the actual data is now allowed to depend on the finite interval. This does not require taking the limit of a sequence with changing `M`.
+4. Bound the gauge shifts and resolving band for the rank measurement, and then split that band into short grades. Extra band enlargements on intermediate systems in U serve only to realize these prescribed measurements. No short-grade row test on such an enlargement is used.
+5. The energy comparison involving a high rank in Y5 is applied to each individual seed with its fixed rank. Costs of the product before normalization add, or use the maximum for operator bounds. The number of summands divided by `N` is the charged quantity. A global comparison involving the cube of the full unbounded rank would not suffice. The clarification in v22 lines 20076–20103 makes this explicit.
+
+## Freezing all arithmetic volume tests
+
+There are three distinct tolerances. C6 first requests errors `1/y` in the rank comparison, then `1/Y` to cover propagation through the prescribed diagram. C5 uses its reciprocal accuracy input, here `Y`, to choose one reading time `u` and one denominator `l` for both quotients. The preparation of the residues and the enlargements by the external registers then give the bounds used to fix `W`. The choice `η₀ = W⁻¹` precedes the demand for finer geometric accuracy `W⁻¹⁶` in C4. This is the numerical replacement for choosing an infinitesimal amplitude after the disk in the qualitative proof.
+
+The subsequent arithmetic constants are bounded for `0 < η₀ ≤ 1`. The clipped disk, the phase net and the finite-bottom realizations are used to verify the distance comparison after the draw. None supplies coefficients to the scored equations being tested for joint success. In particular the mesh of phases in T3 is not added to the union bound on the number of tests. The threshold mesh for (T.10) is added. Its endpoints and step depend only on the previously calculated bounds. The number of midpoint candidates is chosen after the geometric accuracy and threshold mesh have been fixed, and is used just as a linear multiplier in the failure estimate. This is the finite replacement for the overspill in T6.
+
+Two kinds of varying field data require care.
+
+* The checkpoint and prescribed shuttles are fixed by seed type. Only the bridge parameters depend on individual samples. Covers at high level, the choice of group-algebra frames, and the field containing their coefficients can depend on the fixed data at `k`. For one replicated occurrence `∑ f_g P_g^{⊗nB}` has the original pole and slope data. Forming a tensor power of the scalar frame coefficients instead would introduce an impermissible dependence on `nB`. Tensor products over the actual occurrences are taken after the group-algebra operation. The number of these occurrences may be large but is fixed before `n,B`. The product of the largest-level group orders over the possible ranks supplies one root index. The index uses no factor for each repetition.
+* Fourier conjugation leaves the powers of sample phases as cyclic shifts and the root sheets as diagonal roots of unity. Thus varying the sample count does not require adjoining roots of unity of the sample order. The extension for the root sheets uses only the fixed root index. Corrections from rational scalar pivots are the same at all embeddings. Group scores are real shifts and are omitted from the coefficient slopes. The number of distinct flags is independent of the number of windows.
+
+At each fixed `k,n,B` take the tensor-power lower limit for the chosen coefficient along the subsequence at the displaced hub. Apply Fatou to nonnegative shortfalls, and then take the hub limit. Orders such as the number of alias frequencies, the onset of the balanced-word estimate and the number of occupied points are fixed for this first limit. The block limit comes later. Frame offsets in the weighted estimate have a finite total `B₀` independent of block length. After division by the original packet mass, `λ_B B₀/δ → 0` with `k,n` fixed, since that mass is positive and fixed. Discarded places have total original weight bounded by a multiple of `H/S` by the weighted slopes.
+
+The number of Fourier windows `P` in T5a can be enormous. The geometric distance estimate uses the mean inequality and the factor two at the middle in (T.8). The arithmetic estimate uses tolerance `τ R/P` on the volumes. With `P ≤ 2V² k/S` and `H ≤ δ k^α′`, the cost after the block limit is bounded by the expression in C5
+\[
+       2^{40} V^{14} k^{1+\alpha'}/(\tau S^2)
+\]
+per packet and volume, uniformly after the separate limit for each replica number. This uniformity is sufficient for `schedule.tex`. A common threshold in block length for all replica numbers is unnecessary.
+
+## After the draw
+
+At each fixed replica number the sampled angles can vary along the block ultrafilter. A finite net chosen before the replica number works by T3’s low-rank estimate. The critical points are the dimension bound `C_k(1+m)d₀` and `D λ_B` bounded above and away from zero for fixed `k,η₀`. At the chosen success the finite mesh is realized again at a common finite bottom. The covers of each of the finitely many prescribed tests are fixed before that realization. The variable-length sample array itself is subsequently estimated by the mean and Riemann-sum arguments of T0. Applying a finite-diagram approximation directly to an ever-growing list of sample positions would have left a gap.
+
+The pairwise quantifiers matter. After selecting the background and candidate midpoint, each pair of disks in use has a sufficiently large common dyadic threshold. Unbounded successes intersect each such tail. The distances that enter the rank contradiction do not use the witness replica number. There is no assertion of a single threshold for all possible disks. The finite proof therefore needs no rate for a fixed-input theorem and takes no supremum of convergence rates over increasing fields or ranks.

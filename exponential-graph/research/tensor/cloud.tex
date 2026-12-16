@@ -1,0 +1,640 @@
+\subsection{From placed prices to the cloud}
+\label{tensor:cloud}
+Use the test of Lemma~\ref{tensor:selection} with step
+$\delta=B^{-1/2}$ and $\lambda=\delta$ unless specified otherwise.
+A bounded temperature $t$ means a point $(0,\delta t)$. At fixed
+$n$ the similarity of that lemma also gives the convention of T1.
+In this subsection the order in the call function is that of
+\sourceA{L2369-L2404}{A}, so $F_{xy}(s)$ here is $F_{yx}(s)$
+in T1. All assertions in the cloud limit use a free ultrafilter
+on the positive integers $B$.
+
+\begin{proposition}[Presentations]\label{tensor:present}
+A generator has a row register of dimension $d$ and a full-row-rank
+matrix on the other, cloud, indices. Put the rows at the hub
+$(h,0)$ and set
+\[
+ v(T)=\lim_{h\to\infty}\{P(T)-(h+\lambda/2)\log d\}.
+\]
+One may instead use the reflected hub consistently.
+For a list of independent generators form their direct sum with
+coordinate tags. If $E$ is a set of independent equation rows and
+$L$ gives the outputs, surjectively on $\ker E$, put
+\[
+ V(E,L)=f([E\,;\,L])-f(E),
+ \qquad f(A)=(\#\text{rows of }A)\,v(A T_{\rm sum}),\qquad
+ f(\varnothing)=0 ,
+\]
+where the first array stacks rows vertically. The normalized volume
+is $v=V/d$ for output dimension $d>0$. Output multiplication by $g$
+adds exactly $\lambda\log|\det g|$ to the total volume $V$.
+Independent changes of the equation basis cancel. A shift $[s]$
+uses output multiplier $e^{s/\lambda}$.
+
+Compare totals modulo $o(D)$ at a common dimension scale $D$.
+The sum of the dimensions of variable registers is $O(D)$, the
+number of variables polynomial in $B$, and the entire set of
+occupied temperatures has bounded size and bounded absolute values.
+Then joins by independent addition and meets by imposing equal
+outputs give a modular lattice after identifying mutual zero gaps.
+The order $x\le y$ means zero directed gap $V(x\vee y)-V(y)$.
+Volume is a strictly increasing valuation. Totals add over direct
+sums and telescope over conditional rows. Directed gaps add on
+independent sums and contract under fixed linear subquotients.
+Literal maps of presentations by scalar combinations of identical
+input types, preserving the equations and the output on solutions,
+imply the corresponding order whenever the maximum
+$\lambda\log^+$ of the coefficients tends to zero.
+\end{proposition}
+
+\begin{proof}
+Here is the precise connection with the verified fixed laws.
+Use
+\tensorLean{PeriodBounds/OriginalSpacesProofs.lean\#L13-L21}
+{OriginalSpaceLaws.holds}.
+Through its interpolation system we obtain OperatorBounds,
+ClosureTheory and Hot. The archimedean part of
+\tensorLean{PeriodBounds/OperatorBounds/AmbientSpaces.lean\#L42-L93}
+{Hot} supplies in particular Sound with its
+\tensorLean{Schanuel/Presentation/Lattice.lean\#L24-L82}
+{Totals laws}, HasInterchange and HasCellAction.
+The archimedean coefficient field for these constructions is all of
+$\C$. Choose the side of the hub and use the pricing sample at each
+$B$. The
+\tensorLean{Schanuel/Presentation/Volume.lean\#L73-L92}
+{finite definition} takes the infimum over real $h$ of exactly the
+renormalized expression here. The one-leg movement inequality
+makes it decreasing. At fixed $B$ move all cloud legs to zero at
+bounded cost independent of $h$. The resulting matrix has positive
+singular values $\sigma_i$, and its value for $h>0$ is
+\[
+ (h+\lambda/2)\log\sum_{i=1}^d
+         \exp\bigl(\lambda\log\sigma_i/(h+\lambda/2)\bigr)
+\]
+by unitary invariance and the direct sum rule. Thus the renormalized
+limit for the matrix is $\lambda d^{-1}\sum_i\log\sigma_i$, and
+the original limit is finite. On a holomorphic family of fixed
+full row rank it is subharmonic by decreasing limits, locally
+bounded below by the same comparison. This also applies to $V$
+with fixed equation rows and holomorphic output rows.
+
+In the formal
+\tensorLean{Schanuel/Presentation/Basic.lean\#L262-L339}
+{presentation} take as generator the matrix with rows $[E\,;\,L]$
+on the tagged input. Its rows are independent by the surjectivity
+assumption. The conditional generator keeps just the rows $E$.
+Thus the difference defining the formal total is exactly ours.
+The tag implementation tensors all possible inputs, freezing
+inactive coordinates, and records the selected summand at each
+occupied site including zero. This is the orthogonal block version
+by local coordinate injections. When an extra zero tag is needed,
+copy the selection at an occupied site by a local isometry and
+move this copy to zero. The reverse procedure deletes it.
+The change in normalized volume is at most
+$O(\delta)\log(\#\text{choices})=o(1)$. We always use the same
+tag convention in both row arrays. For the determinant rule use
+Totals.gl. Equivalently apply the block triangular changes to the
+two full row arrays. This also proves invariance under adding
+equation rows to output rows. For direct sums Totals.sigma has
+error at most the sum of the sizes times the largest cloud radius
+times the logarithm of the number of summands. Here the sizes count
+equation and output rows together. The error is $o(D)$. Conditional
+rows telescope already before the block limit, by subtracting
+the intermediate total.
+
+More explicitly, take the
+\tensorLean{PeriodBounds/OperatorBounds/Presentations.lean\#L55-L100}
+{family of presentations} at scale $D$. The row, radius and site
+bounds meet its three boundedness conditions. All sums, kernels
+and the maps used here remain within the bounds, with constants
+at a fixed calculation. In
+\tensorLean{Schanuel/Presentation/Lattice.lean\#L65-L82}
+{the volume and arrow definitions} the volume is the linear
+representative of the sequence of totals divided by $D$,
+modulo sequences tending to zero. The rules
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/Analysis/RealGerm.lean\#L154-L189}
+{for this representative} give the asserted convention even
+when the separate sequences are unbounded. In particular a
+difference is taken before any limit. The arrow with matrix the
+identity is equality of volume after adjoining the first output
+to the second. Its quotient by arrows both ways is the
+\tensorLean{Schanuel/Presentation/Lattice.lean\#L487-L546}
+{shifted lattice with strictly increasing valuation}.
+The
+\tensorLean{Schanuel/Presentation/Fiber.lean\#L86-L107}
+{merge and graph formulas} with identity matrix are precisely
+addition and intersection of outputs. Modularity follows also by
+comparing volumes in
+$x\vee(y\wedge z)\le(x\vee y)\wedge z$ when $x\le z$.
+The directed triangle inequality follows from
+$V(x\vee z)\le V(x\vee y\vee z)\le
+V(x\vee y)+V(y\vee z)-V(y)$.
+The
+\tensorLean{Schanuel/Presentation/Fiber.lean\#L164-L209}
+{call estimates} give additivity for a sum of two systems,
+contraction for a surjection and for inverse image by an injection.
+A fixed linear subquotient first pulls back to the kernel of its
+equations and then maps onto the new output. These comparisons are
+of totals at the same $D$, so also apply when the two dimensions
+differ. Joining or meeting with a common term contracts the gap
+by valuation.
+
+For a literal map divide all coefficients by
+$C=\max(1,\max|\gamma_{ij}|)$ and shift the destination by
+$\lambda\log C$. On input columns the lifted map is a sum of
+block extractions followed by block insertions for identical
+generator types, times the divided coefficients. A single summand
+is a product of local matrices of norm at most one, including
+inactive-coordinate constraints and tags. It has cost zero by
+\tensorLean{Schanuel/Presentation/ColumnCost.lean\#L86-L90}
+{Cost.of\_pure}. By
+\tensorLean{Schanuel/Presentation/ColumnCost.lean\#L152-L157}
+{Cost.sum} a sum of $m$ such maps costs at most
+$(2r+\lambda)\log_2 m$ for the maximum cloud radius $r$.
+This is $o(1)$ for polynomially many terms. The map sends solutions
+to solutions with the same output after the destination shift.
+To prove order, apply Totals.mono to the join and the destination,
+using this map on the added summand and the identity on the old
+one. Its error is at most $100$ times the two sizes added together
+times the sum of the two radii, $\lambda$ and the column cost,
+hence $o(D)$. The negligible destination shift has the same effect
+as no shift by the shift formula. This proves the literal assertion.
+\end{proof}
+
+\begin{lemma}[Metric, center and stabilization]\label{tensor:cat}
+At scale the output dimension, put
+\[
+ F_{xy}(s)=v(x\vee y[-s])-v(x).
+\]
+In the component of the origin $O$ there is a relative random
+variable $\xi_{xy}$, specified in law by
+$F_{xy}(s)=\mathbb E(\xi_{xy}-s)_+$.
+The distance is its $L^2$ norm. The completed spaces below are
+$\mathrm{CAT}(0)$. Linear subquotients contract squared distance
+weighted by dimension whenever both distances are defined. Direct
+sums mix laws by dimension. Small spaces admit tensor products,
+and there is a common affine contraction $c$ into a real Hilbert
+space with $c(O)=0$, additive on products, such that
+\[
+\begin{split}
+ d(x\otimes u,y\otimes v)^2={}&d(x,y)^2+d(u,v)^2\\
+ &+2\langle c(y)-c(x),c(v)-c(u)\rangle .
+\end{split}
+\]
+A common factor cancels from the entire relative law. The assertions
+persist with auxiliary origin registers.
+\end{lemma}
+
+\begin{proof}
+A point is in the component if the two calls with $O$ are finite
+and integrable on the positive half-line. This is exactly the
+\tensorLean{Schanuel/ShiftedLattice/Component.lean\#L50-L66}
+{two-sided integrability condition}, since a finite germ of a
+volume difference is represented by its real ultralimit. Indeed a
+real upper bound for a nonnegative call bounds the representing
+sequence along the ultrafilter. The triangle inequality for calls
+\[
+ F_{xz}(s+t)\le F_{xy}(s)+F_{yz}(t)
+\]
+follows by shifting the intermediate term. Taking half thresholds
+preserves integrability, and the reflection formula
+$F_{xy}(s)-F_{yx}(-s)=v(y)-v(x)-s$ gives the negative thresholds.
+The function $F_{xy}$ is nonincreasing with slopes in $[-1,0]$.
+For $h>0$ the drop $F_{xy}(s)-F_{xy}(s+h)$ is the gain on
+adjoining $y$ to $x[s]\vee y[-h]$. This decreases with $s$ by
+valuation. Hence the call is convex. Its negative right derivative
+is the survival function of a probability, by the two asymptotes
+at infinity. Integration gives its asserted representation, the
+reflected law for the reverse orientation, and
+\[
+ \mathbb E\xi_{xy}=v(y)-v(x),\qquad
+ d(x,y)^2=2\int_0^\infty(F_{xy}+F_{yx})(s)\,ds.
+\]
+The subquotient comparison follows by applying the total comparisons
+before normalizing or integrating. The inequality does not require
+the output origins to agree. The same argument gives the mixture
+rule on direct sums. For polynomially many blocks use the direct
+sum estimate in the preceding proof on the two original systems
+and on the sums of the joined blocks. Joining before or after
+taking the block sum only rearranges polynomially many tags.
+The two maps so obtained preserve the designated solutions at
+cost $O(\delta\log B)$ by the same block extraction and insertion
+estimate. One takes the weighted call sums before the ultralimit.
+
+For precision on completions, use the
+\tensorLean{PeriodBounds/OperatorBounds/AmbientSpaces.lean\#L141-L206}
+{two closed spaces} of the Lean construction. The first is the
+closure in the origin component of the presentations above.
+The second, called small, starts with wire products, allowing
+the stated sums, equations and outputs. A wire here is the identity
+matrix from a single cloud site. Its product with other wires
+is still an identity, now on a tuple. To check this description,
+the smallness certificate
+\tensorLean{PeriodBounds/OperatorBounds/Presentations.lean\#L70-L100}
+{Carded} counts a single identity with any product layout as one
+block. A direct sum multiplies the largest block count by the
+number of summands and adds the size budgets. A tensor product
+multiplies both budgets and a row surjection preserves them.
+Consequently the generating small presentations here qualify,
+by applying the stacked surjection after the direct sum.
+Conversely expand a certificate recursively, distributing products
+over the direct sums. The leaf size is at most its charged size
+and the number of leaves at most its charged count after expansion.
+Every term is a product of wires followed by linear maps. At a
+single site one may group all local indices. Parenthesized tags
+are local reindexings on the supported blocks, with any missing
+copies inserted or removed at cost $O(\delta\log B)$ as above.
+Equivalently one may allow the certified presentations from the
+start. All approximations we use are inside the certified space.
+
+In more detail, each nested sum includes its selector at zero.
+All active selectors there give precisely the leaf of the
+distributed expression, with one choice at sums and independent
+choices at products. The inactive selectors are frozen. From this
+one combined label of polynomial size we can provide one copy at
+each of the boundedly many sites before the local reindexing.
+The cost depends only on the final label size, even for nested
+expressions.
+
+The
+\tensorLean{PeriodBounds/OperatorBounds/ClosureLattice.lean\#L80-L130}
+{lattice, pricing and curvature instances} for each of these
+closures give completeness, the lattice operations above and
+precisely the displayed distance. In particular the formal call
+$\operatorname{gap}(y,x[s])$ is $F_{xy}(s)$, and the CAT condition
+is strong convexity of squared distance on each segment. The spaces
+are closed under joins, meets and shifts. Bounded points, meaning
+those between $O[-R]$ and $O[R]$ for some $R$, are dense by the
+clipping calculation below.
+
+For the tensor structure apply the archimedean
+\tensorLean{PeriodBounds/OperatorBounds/Assumptions.lean\#L33-L82}
+{operator laws} to the small closure. They give the ordinary
+product of small presentations, including their linear
+subquotients, and identify the action of a gate with its row map.
+In the
+\tensorLean{Schanuel/Circuit/Lattice.lean\#L27-L50}{lattice action}
+volume adds and shifts, joins and meets commute with adjoining
+a common factor. This proves cancellation of calls. The
+associativity, permutation and parallel action identities refer
+to the ordinary coordinate identifications. In particular all
+the products extend by the triangle inequality and separate
+isometry.
+
+We record why the description also agrees with actual generators
+which only belong to the small space after passage to the closure.
+Tensoring a presentation by a fixed generator tensors every row
+array by that generator, with the new coordinate passed through.
+It preserves the relative calls when the output scale is multiplied
+by the generator dimension. Indeed the
+\tensorLean{Schanuel/Presentation/VolumeLimit.lean\#L223-L236}
+{generator product} adds its volume to each normalized row value
+and the same quantity remains after conditioning. This operation
+commutes with sums, equality constraints and row subquotients
+on the other factor, as is seen by tensoring the equations with
+an identity and regrouping tags. For two small presentations,
+one may equivalently take the second one's wire block sum,
+tensor by the first point, then apply the equations and outputs
+of the second. Here are details handling discarded
+indices in this assertion. Use complete row coordinates $U,U'$
+including equations $I,J$, outputs $i,j$ and all unused rows.
+Write $f$ for total row volume on the product. On rectangles,
+\[
+ f(R\times S)=|S|f_1(R)+|R|f_2(S)
+\]
+by the generator rule. The two full strips $I\times U'$ and
+$U\times J$ attain equality in submodularity, modulo negligible
+volume at the product scale. Indeed apply
+\tensorLean{Schanuel/Presentation/TensorBound.lean\#L23-L56}
+{HasInterchange} to the presentations with equations $I,J$ and
+all other rows as outputs. By the definition of the
+\tensorLean{Schanuel/Presentation/Basic.lean\#L341-L356}
+{product}, the left total is the full rectangle volume minus the
+volume of the union of the two strips. The defect is negligible.
+The smallness certificates in that estimate are supplied by
+ClosureTheory.arch\_rep. Their radius divided by $\delta$ and
+size divided by scale grow more slowly than every positive power
+of $1/\delta$, which suffices because of the factor $\delta$
+in the bound. Substituting the rectangle formulas gives precisely
+the stated equality.
+
+By submodularity the gap can only decrease on deleting portions
+outside the intersection. To see submodularity, first condition
+on the common rows and apply the directed comparison to the two
+projections, or use that conditioning on further rows contracts
+the allowed outputs by literal inclusion. Put
+$L=(I\times(J\cup j))\cup(i\times J)$ and
+$E=I\times(U'\setminus(J\cup j))$. Apply the equality with
+strips $I\times U'$ and $U\times(J\cup j)$, retaining outside
+their intersection on the second side first $i\times J$ and
+then $i\times(J\cup j)$. Thus
+\[
+ f(L\cup E)-f(L)=
+ f(L\cup E\cup(i\times j))-f(L\cup(i\times j)).
+\]
+Hence the extra equations $E$ imposed by doing the first factor
+first leave the conditional volume unchanged. Literal inclusion
+proves equality of the lattices. Reversing factors gives the
+other order.
+Now approximate a generator in the small space by small presentations
+against a fixed small presentation. Before the latter's subquotient
+the comparison is isometric by the generator rule, and afterwards
+the squared distance is increased by at most the fixed ratio of its
+input to output dimensions. Approximation of the second generator
+then works by the generator rule on the first. This proves
+compatibility.
+
+We spell out the interpolation and cross term, since our
+uses also involve finite extensions of the register system.
+For the two chains of translates of $x,y$, all lattice calculations
+take place on the real line with law $\xi=\xi_{xy}$. Give $x[s]$
+height $s$ and $y[t]$ height $\xi+t$. Join, meet, shift, volume
+minus $v(x)$ and distance are respectively maximum, minimum,
+addition, expectation and $L^2$ distance of heights.
+To check this, take any two finite lists $a_i,b_j$ from the chains
+in increasing order, adding common ends given by the meet of the
+two minima and the join of the two maxima. The call formula and
+valuation give the volumes of each $a_i\wedge b_j$. Represent a
+downward-closed subset of the grid by the join of its cells
+$a_i\wedge b_j$, starting at the bottom. On inserting a cell, its
+meet with the previous element is
+\[
+ (a_{i-1}\wedge b_j)\vee(a_i\wedge b_{j-1}).
+\]
+Indeed the old element is below $a_{i-1}\vee b_{j-1}$, and meeting
+this bound successively with $a_i,b_j$ gives the displayed element
+by modularity. Boundary cells have height that of the bottom.
+The gain in volume is consequently the mixed difference of the
+cell volumes. This proves the expectation formula on downward-closed
+sets as the same mixed differences occur for the indicated heights.
+A union gives a join. The intersection gives a lower bound on
+the meet and has its volume by valuation, so gives the meet as
+well. This proves the calculation for lattice expressions. Taking
+a larger grid to include translates and applying the call formula
+to the resultant heights proves the distance assertion.
+
+For $0<a<1$ a geodesic point at parameter $a$ is the limit of
+finite joins of
+\[
+ x[ar]\wedge y[-(1-a)r].
+\]
+The limiting height is $a\xi$ since the supremum is attained at
+$r=\xi$. Use successive meshes exhausting $\R$ and including
+zero. The heights lie between $\min(0,\xi)$ and $a\xi$, so
+convergence holds in $L^2$. In particular volume is affine.
+The same calculation gives clipping, since
+$(y\wedge x[R])\vee x[-R]$ has height
+$\max(-R,\min(R,\xi))$. These arguments work also on completion.
+Indeed the two-output operation $(x,y)\mapsto(x\vee y,x\wedge y)$
+is a contraction in the Euclidean product metric. The sum of the
+two corresponding calls at any threshold does not increase,
+since, for the shifted comparison points $w,z$,
+\[
+ (x\wedge y)\vee(w\wedge z)\le(x\vee w)\wedge(y\vee z).
+\]
+Use valuation and integrate in both directions. Calls converge by
+the triangle inequality at threshold zero for each additional
+comparison, and the second moments converge by distance convergence.
+These two facts give convergence in $L^2$ of the increasing quantiles
+by weak convergence, almost everywhere quantile convergence and
+uniform integrability of their squares.
+
+The product of two segments with a common parameter is the
+segment between the products. Distribute the finite joins just
+used. Each pair of terms has product below the meet at the sum
+of the two mesh parameters for the product endpoints. Hence the
+product is below the desired segment, and both volumes agree.
+In particular a box of segments maps every straight segment to
+a segment at constant speed. The induced distance on this box
+is Euclidean, possibly with kernel. In fact, for two interior
+points $p,q$, write $p=(1-s)r+sq$ for some $0<s<1$ in the box.
+Joint convexity of distance bounds the speed at $p$ in any
+direction by the corresponding speed at $q$, by varying the latter
+endpoint and keeping $r$ fixed. Reverse the roles to obtain equality.
+Joint convexity itself follows from strong squared-distance convexity
+applied twice to segments from a common endpoint and then the
+triangle inequality. Thus speeds define a seminorm. The squared
+midpoint inequality applied to two vectors and then to their sum
+and difference gives both directions of the parallelogram identity.
+This yields the Euclidean form by polarization, including the
+boundary by continuity.
+
+For oriented pairs $p=(x,y)$ and $q=(u,v)$ write
+$b(p,q)$ for half the difference of the squared product length
+and the two squared lengths added together. On any box, its
+off-diagonal entries are exactly these $b$'s by cancellation.
+For additivity use the following consequence of strong midpoint
+convexity. On oriented pairs of lengths $a,b$ the mixed difference
+of squared distances has absolute value at most $2ab$. Indeed the
+sum of squared diagonals of a quadrilateral is at most the sum
+of squared sides, by comparing each endpoint of one diagonal to
+the midpoint of the other and using the triangle inequality.
+Doing this in both orders gives the bound $a^2+b^2$ for the
+absolute mixed difference. Subdivide the edges of lengths $a,b$
+into $k,l$ equal parts respectively and telescope over the pairs of
+subintervals. The bounds $la^2/k+kb^2/l$ have infimum $2ab$.
+
+Apply this with the two edges
+\[
+ (x_1\otimes u^{\otimes n},x_2\otimes u^{\otimes n}),\qquad
+ (x_2\otimes v^{\otimes n},x_3\otimes v^{\otimes n}).
+\]
+Their lengths are independent of $n$. In the box expansion the
+contribution from pairs within the $n$ copies cancels. After
+division by $2n$ and passage to the limit the equality reads
+$b((x_1,x_3),q)=b((x_1,x_2),q)+b((x_2,x_3),q)$.
+For integers $m_i$, take $n|m_i|$ copies of the $i$th pair,
+reversing it when $m_i<0$. Its product squared length divided by
+$n^2$ tends to $\sum m_i m_j b(p_i,p_j)$. Thus $b$ is positive
+semidefinite over the integers, hence also over the reals by
+rescaling and continuity. In the Hilbert completion of the span
+of pairs modulo the null space, take $c(x)$ to be $(O,x)$.
+Concatenation gives $c(y)-c(x)=(x,y)$. The box calculation gives
+affinity on each segment and additivity under products by testing
+against every generating pair. Since $|b(p,q)|$ is bounded by
+the product of lengths on a two-dimensional box, $c$ is
+$1$-Lipschitz. Pairing with a unit shift recovers volume by the
+shift of relative laws. In particular $c(x)=0$ is characterized
+by $d(O\otimes O,x\otimes x)^2=2d(O,x)^2$. This is the
+balanced-point test used below.
+
+We give the precise stabilization convention.
+Use the
+\tensorLean{PeriodBounds/MetricCompletion/CompleteBackground.lean\#L46-L81}
+{ambient system} for the chosen archimedean prices. The original
+small spaces embed by the maps called send, preserving distances,
+gates, products, volumes, shifts, joins and meets. In this ambient
+system one may allow a collection of auxiliary registers containing
+the trivial register and closed under products. Thus one may take
+polynomial sizes or also allow dyadic factors of logarithm $O(B)$.
+For any fixed calculation we can enlarge the collection.
+Take the
+\tensorLean{PeriodBounds/MetricCompletion/PaddedApproximation.lean\#L56-L114}
+{closed subspace} consisting of $x$ for which for every
+$\epsilon>0$ some permitted $D$ has $x\otimes O_D$ at distance
+less than $\epsilon$ from an original small-space point on the
+padded register. This is precisely
+\tensorLean{PeriodBounds/MetricCompletion/AuxiliaryStabilization.lean\#L28-L76}
+{AuxiliaryCompletion}. The stated complete, priced and curvature
+instances there apply. For simultaneous approximation use
+\tensorLean{PeriodBounds/MetricCompletion/PaddedApproximation.lean\#L180-L188}
+{Gallery.approx\_many}. Indeed to approximate finitely many points,
+take the product of their respective paddings, adjoining the other
+origins to each approximant. Moving these origins by coordinate
+permutations has no effect on the estimates. All the preceding
+laws on such points follow by passing to common approximants,
+using fresh auxiliary registers for different factors of a
+product. In particular the cross-term proof applies without
+change, and the embedding preserves $c$ after identifying the
+corresponding Hilbert subspace.
+
+Equivalently complete the directed union obtained by continually
+adjoining fresh origins, using arbitrarily many like copies of
+each permitted padding. Take the subspace fixed by all finite
+permutations among like auxiliary copies. Indeed a sequence
+approximating a slot point as above defines an element there.
+Its Cauchy and invariance tests hold in the ambient system after
+passage to any common padding, where the true point times the
+origins is invariant. This map is isometric by cancellation.
+Conversely let $y$ with padding $D$ approximate such a fixed point
+within $\epsilon$. Interchanging $D$ and a fresh $D$ moves
+$y\otimes O_D$ by at most $2\epsilon$. The
+\tensorLean{Schanuel/Circuit/Metric.lean\#L34-L39}
+{splitting property} of the ambient system gives a $z$ on the
+unpadded register with $d(y,z\otimes O_D)\le2\epsilon$.
+The $z$ so obtained are Cauchy as $\epsilon\to0$, by common
+padding and cancellation. Their limit satisfies the admission
+test and maps to the given fixed point. This argument explains
+both the swap criterion and compatibility with enlarging the
+collection of allowed origins.
+\end{proof}
+
+\paragraph{Rows, clipping and tails.}\label{tensor:clip}
+For an invertible row action $g$, assume the empirical second
+moments of $\lambda\log\sigma_i(g)$ bounded. At the origin,
+the join with $(gO)[-s]$ has row Gram matrix
+$I+e^{-2s/\lambda}gg^*$. Thus its normalized volume is the
+empirical mean of $(\lambda\log\sigma_i(g)-s)_+$ up to
+$\lambda(\log 2)/2$. The moment hypothesis gives tightness and
+uniform integrability of first moments. Consequently the relative
+law is the weak ultralimit of the empirical laws, with second
+moment at most the limiting second moment by truncation. Such a
+row action preserves distance by the determinant rule and maps the
+component to itself. After removal of the mean as a scalar shift,
+it is among the
+\tensorLean{PeriodBounds/OperatorBounds/SubfieldMatrices.lean\#L156-L187}
+{admissible gates}. Use singular value decomposition, the two
+unitaries and the diagonal case with the
+\tensorLean{Schanuel/Presentation/Admissibility.lean\#L26-L34}
+{centered moment certificate}. A common gate on an increment
+does not change its pairings $b$. Hence it translates the center
+by a fixed vector. For a gate with vanishing limiting mean, the
+squared displacement at the origin on $n$ copies is $O(n)$,
+as the empirical sums are sums of independent variables of
+bounded second moment and limiting mean zero. But the squared
+center displacement is $n^2$ times its one-copy value. Thus the
+center is fixed.
+
+If in addition $\operatorname{rank}(g-I)=o(d)$, $g$ fixes the
+entire space. Indeed all but $o(d)$ singular values are one since
+$\operatorname{rank}(g^*g-I)\le2\operatorname{rank}(g-I)$.
+Thus $gO=O$. For $x$ between $O[-R]$ and $O[R]$, orthogonally
+project $x\vee gx$ off $\operatorname{im}(g-I)$. Its projection
+is that of $x$ by literal equivalence. In the conditional kernels
+both systems lie between the corresponding shifts of the origin.
+The change in total volume is at most
+$2R\operatorname{rank}(g-I)$ modulo negligible terms. Hence
+$x\vee gx=x$ and $gx=x$ by volume equality. The proof holds on
+presentations, and clipping and approximation extend it first to
+the closure and then to padded points.
+
+Clipping to $[-R,R]$ about a fixed point is nonexpanding, with
+squared error $\mathbb E(|\xi|-R)_+^2$. A useful triangle rule
+for the tails follows from the call triangle inequality. If $q,r$
+are the increasing quantiles for consecutive relative laws, then
+$\xi$ for the whole path satisfies
+\[
+ \mathbb E(\xi-s)_+\le \int_0^1(q(t)+r(t)-s)_+\,dt .
+\]
+Indeed split $s$ into thresholds for $q$ and $r$ so that both
+cross their respective thresholds where $q+r$ crosses $s$.
+Use any splitting in the two jump intervals with the prescribed
+sum, allowing limiting endpoint thresholds. Apply the call triangle
+inequality. The means agree, hence the bound extends to convex
+functions by positive combinations of hinges, affine functions
+and monotone approximation by supporting lines. In particular
+the $L^p$ lengths satisfy the triangle inequality for $p\ge1$.
+For the same reason a sorter of pairs as above contracts the sum
+of the $p$th powers for $p\ge1$, by the summed call inequality.
+Finally a law with both positive calls bounded by
+$2D e^{-s/D}$ for $s\ge0$ has fourth moment at most $96D^4$.
+Integrate the sum of calls against $12s^2\,ds$, interpreting the
+case $D=0$ by a limit.
+
+\paragraph{Curvature consequences.}
+We give the details used also for closed convex subspaces, completed
+unions and pointed ultralimits. They have the same strong convexity
+inequality, by approximation of endpoints and passage to limits
+along their segments. In a complete space with this inequality,
+minimizing distance to a point $x$ over a nonempty closed convex
+set gives a unique projection $p$. Indeed minimizing sequences are
+Cauchy by the midpoint inequality. Applying the inequality along a
+segment to $z$ in the set and letting its parameter decrease to zero
+gives $d(x,z)^2\ge d(x,p)^2+d(p,z)^2$. Similarly a probability
+$\mu$ with separable support and finite second moment has a unique
+barycenter $p$ minimizing $\int d(x,p)^2\,d\mu(x)$, and
+\[
+ \int \big(d(x,z)^2-d(x,p)^2\big)\,d\mu(x)\ge d(p,z)^2 .
+\]
+Continuity of the objective follows by the $L^2$ triangle inequality.
+Taking both projection inequalities or both barycenter inequalities
+and applying the mixed difference bound proved above gives contraction
+of projection and
+$d(p_\mu,p_\nu)\le\int d(x,y)\,d\pi(x,y)$
+for each coupling $\pi$. Projection of the barycenter onto a closed
+convex support set proves membership in that set. Applied to the
+epigraph in the product with $\R$, this gives Jensen for continuous
+convex functions of at most linear growth, and equality for affine
+ones. This also proves Jensen for a lower semicontinuous convex
+function with values in $(-\infty,\infty]$, finite almost surely
+and square integrable. Its epigraph is closed and convex, and
+the measure lifted to the graph has finite second moment.
+One may also approximate the
+barycenter by successive means. Take independent samples and at
+step $k$ move fraction $1/k$ towards the new sample. By squared
+convexity and the integral inequality, if the previous mean squared
+distance to $p$ was $a$, the new one is at most
+$(1-1/k)^2a+V/k^2$ with $V$ the minimized objective.
+Induction gives $V/k$.
+
+For a unit line $\gamma$ set
+$b_\pm(x)=\lim_{t\to+\infty}(d(x,\gamma(\pm t))-t)$.
+These limits exist by monotonicity, are convex and $1$-Lipschitz,
+and have nonnegative sum. The zero set of the sum splits as the
+metric product of its slice $b_+=0$ with a line of coordinate
+$b_-$. To see this, translate the parameter origin to normalize
+both values to zero at the given $x$. For $0\le t\le m\le n$
+the two points at fractions $t/n,t/m$ on the segments to
+$\gamma(n),\gamma(m)$ lie at distance at most
+$(t/m)d(x,\gamma(0))$ by two applications of joint convexity.
+Their limit has $b_+=-t$ by convexity and the unit speed bound.
+It has $b_-=t$ by the sum and the Lipschitz bound. The two
+limiting rays concatenate to a unit line by comparing $b_-$.
+This line stays at bounded distance from $\gamma$ in both
+directions by joint convexity, and there is only one such line
+through $x$ in this orientation since convex bounded functions on
+$\R$ are constant.
+
+For two lines $\alpha,\beta$ at bounded distance with synchronized
+speeds, put $D(t)=d(\alpha(0),\beta(t))$. Common parameter translation
+preserves distances by the same bounded convexity. The strong midpoint
+inequality and the quadrilateral bound in the preceding proof give
+opposite bounds and hence
+$D(s+t)^2+D(s-t)^2=2D(s)^2+2t^2$.
+Thus $D(t)^2-t^2$ is affine. Taking $\alpha=\gamma$ proves that every
+parallel line is in the zero set, and that the affine term is constant
+when both origins lie in the common zero slice for $\gamma$. For two
+arbitrary lines so normalized,
+$D(t)\ge |t|$ by $b_-$, and comparison through $\gamma(t/2)$ shows
+$D(t)\le |t|+o(1)$ at infinity. This also forces the linear coefficient
+to vanish, proving the product metric.

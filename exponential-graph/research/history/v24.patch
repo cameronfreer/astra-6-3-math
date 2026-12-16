@@ -1,0 +1,169 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -4210,14 +4210,12 @@ lower bounds for every required strict sign.
+ \section{A decision algorithm without the threshold}\label{cert}
+ 
+-The last bounds involve the starting constant $c_*$ of
+-Theorem~\ref{correction}. We give a specific search algorithm that
+-does not need it. The following details ensure that the search for
+-positive witnesses, including exact zero tests, has a PR time bound.
+-
+-For existence alone, Proposition~\ref{transfer} below applies by
+-Proposition~\ref{boundedgap}, whose numerical argument uses only
+-Theorem~\ref{correction} from the arithmetic results. The following
+-algorithm also uses Theorem~\ref{germ} and dispenses with the
+-numerical threshold.
++The bounds just obtained for regular samples involve the
++constant $c_*$ in Theorem~\ref{correction}. For the existence of a
++PR decision procedure, Proposition~\ref{boundedgap} already
++supplies the separation condition of Proposition~\ref{transfer}
++below, using only the correction assertion as arithmetic input.
++We also use Theorem~\ref{germ} to give a specific search
++that needs no threshold. We bound its running time, including
++the search for positive witnesses and the exact zero tests.
+ 
+ \begin{proof}[Proof of Theorem~\ref{decision}, second assertion]
+@@ -5346,9 +5344,14 @@ Round to a dyadic center $b_1$ with error less than $r/10$.
+ On the closed $r$-box about $b_1$ the Newton map with frozen
+ inverse $J(b_0)^{-1}$ contracts strictly into that box. Indeed
+-the inverse norm is at most $M/\epsilon$ and the derivative
+-of the map has norm at most $2M^2 r/\epsilon$. The displacement
+-at $b_0$ is at most $2M\epsilon^7$. These bounds and the
+-rounding error suffice. Its root is regular by the derivative
+-bound and lies in the open $r$-box.
++$|\det J(b_0)|>2\epsilon-M\epsilon^{10}>\epsilon$, so the
++inverse norm is at most $M/\epsilon$. The derivative of the
++map has norm at most $2M^2r/\epsilon$ along every segment from
++$b_0$ to that box. Its displacement at $b_0$ is at most
++$2M\epsilon^7$. Thus the image has distance from $b_1$ at most
++\[
++           r/10 + 2M\epsilon^7 + (11r/10)(2M^2r/\epsilon)<r .
++\]
++The resulting root is regular by the derivative bound and lies
++in the open $r$-box.
+ 
+ At the current $q$ repeat with the condition that each new
+@@ -7219,8 +7222,12 @@ polynomial identities and nonidentities in $x$ specifies
+ these tests.
+ 
+-Check the proposed reduced matrix also over ordinary $x$ by
+-elimination. The check holds on $\delta(x)\ne0$ for a nonzero
+-polynomial $\delta$, obtained by multiplying all nonzero tested
+-polynomials and denominators in the generic calculation.
++Substitute the proposed matrix into the condition that it
++be the reduced row basis of the fiber span. Clear denominators
++on their nonvanishing locus and eliminate the remaining
++quantifiers with $x$ free. Multiply the denominators and all
++nonzero polynomials tested in this last elimination formula
++to get a nonzero polynomial $\delta(x)$, using one for an
++empty product. On $\delta\ne0$ the truth of each test agrees
++with its value at the generic point.
+ Over this open set the required condition on $v$ is exactly
+ a homogeneous polynomial linear system, after clearing
+@@ -12574,5 +12581,16 @@ the smallness certificate
+ \tensorLean{PeriodBounds/OperatorBounds/Presentations.lean\#L70-L100}
+ {Carded} counts a single identity with any product layout as one
+-block. A direct sum multiplies the largest block count by the
++block. Indeed, for the nonempty finite set $X$ of a pulse, map
++$X$ into the product of the quotients by its site equivalence
++relations. The
++\tensorLean{Tensor/Layout.lean\#L35-L39}{layout axioms}
++give injectivity by separation and surjectivity by gluing
++representatives. Only finitely many quotients can have more
++than one element, since already the size of each finite
++subproduct is bounded by $|X|$. This identifies the pulse
++with a product of wires, of total multiplicative size $|X|$.
++An empty block contributes no rows. An injective restriction
++of the row indices acts by a surjective projection.
++A direct sum multiplies the largest block count by the
+ number of summands and adds the size budgets. A tensor product
+ multiplies both budgets and a row surjection preserves them.
+@@ -13000,5 +13018,6 @@ nondegenerate bicharacter. Then
+ \]
+ in limiting parameters. Between these latter two points of distance
+-$D$, either directed call at $s\ge0$ is at most $2D e^{-s/D}$.
++$D$, either directed call at $s\ge0$ is at most $2D e^{-s/D}$,
++with this upper bound taken to be zero if $D=0$.
+ 
+ The shared label on $[b,t]$ may control permutations of another
+@@ -21394,4 +21413,31 @@ for $i\ge0$, $j\in e^{-1}\mathbb Z$, $j\ge-m_0$, $m_0=O_I(D)+O_k(1)$. The offset
+ Taking $m=\lfloor cD\rfloor$, choose $c$ internally small to make the rank fraction arbitrarily small. Cauchy's bound for the remaining tail, after taking logs times $\lambda_B$, is at most $\lambda_B D(C_k+c\log q)+o_B(1)$ on a relative phase disk of radius $q$. Here $o_B$ is in the internal limit. The quantity $\lambda_B D$ is bounded above and away from zero at these fixed data independently of $n$. Thus shrinking $q$ beats any prescribed internal clipping threshold. For clarity, the relative matrix for two phases has the form $1+P+E$ with arbitrarily small rank fraction $\sigma$ of $P$, bounded $\lambda_B\log^+\|P\|$ at fixed data, and $\lambda_B\log\|E\|\le -N_0$ at any requested $N_0>0$. Use the telescoping product to get this form on the whole expression of matrices. Between raw shifts $\pm M_*$ of the origin, the leak bound is $\sigma(2M_*+\lambda_B\log^+\|P\|)+o_B(1)$ when $N_0>2M_*$. This follows by applying the singular value formula with source and target at the upper and lower shifts, respectively. For the resulting relative change of $U$ the opposite gap agrees by the determinant. The singular log bounds on both the matrix and its inverse put the clipped input and its image between common enlarged shifts. This gives bounded support for the relative variable at fixed data. The sum of the two gaps is its first absolute moment, so this also controls the second moment. Removing the clipping costs at most twice its error by isometry. This comparison gives continuity of the acted-on templates, uniform in $n$, also along phases converging in the cloud limit. The fourth-moment estimate in T1 justifies clipping uniformly. A finite net on the covered torus chosen by this modulus may be arbitrarily large internally. Its only cost is in the threshold for $n$ after selecting thermal data.
+ 
++The rank estimate uses one pole space for the sum of all
++images of the successive coefficients. Put $d=Dd_0$ for
++one sector, doubling $d$ for the two-sector comparison, and write
++a relative change as $1+P+E$ as above. If the input $x$ lies
++between the origin shifted by $\pm M_*$, adjoin, independently,
++$Px$ and $Ex$ to $x$. By the order bounds, their two excesses
++are bounded by those of $P$ and $E$ on the upper origin against
++the lower origin. For $P$ the latter is at most
++\[
++ \frac1d\sum_{\sigma_i(P)>0}
++   \bigl(2M_*+\lambda_B\log\sigma_i(P)\bigr)_+
++   +o_B(1)
++ \ \le\
++ \frac{\operatorname{rank}P}{d}
++   \bigl(2M_*+\lambda_B\log^+\|P\|\bigr)+o_B(1).
++\]
++For $E$ it tends to zero. Alternatively the singular-value
++formula on the joined row $[1,\exp(2M_*/\lambda_B)P]$ gives
++the same bound using
++$\frac12\log(1+t^2)\le(\log t)_++\frac12\log2$ for $t>0$.
++The diagonal use of the three summands costs
++$O(\lambda_B)$ by contraction up to a fixed scalar. Thus the
++rank fraction can be fixed after the clipping threshold,
++and the Cauchy remainder depth after the rank fraction.
++This also applies on doubled sectors and with an unchanged
++auxiliary tensor factor.
++
+ \renewcommand{\thesection}{T4}\section{Recovering the seed product}\label{t4}
+ 
+@@ -21495,4 +21541,26 @@ At a boundary vertex use the capped point on one register and $m$ identical bott
+ Thus for each swap $T_b\le C_4/b^2$ up to realization error with $C_4\in I$ independent of $m$. Take the successive geodesic mean of the $m$ moved points. Convexity of the tail integral gives the same bound against the starting point. Before realization the initial capped state has bounded distance to bottom, since the squared signed swap distance is twice this squared distance by the product rule. In the mean each of the last $m$ factors is at fraction $1/m$ of the way from bottom to the state. The mean has squared distance at most $C_5/m$ from all bottom by product geometry and the cap comparison, up to realization error. Apply the chain bound with two links and cancel common factors. This bounds the tail against bottom by $O_I(b^{-2}+m^{-1})$ with coefficients independent of $b,m$ and the phase mesh. Choose $m$ and then $b=\sqrt2 L$ with $L\in I$ so the squared clipping cost $2T_b$ is less than $(\epsilon/10)^2$ after allowing sufficiently small realization errors. The bound extends along the boundary segments by convexity. Interpolate the clipped boundary. Comparison and subharmonicity of the gaps preserve both the uniform error cost and the order bounds inside. Carry out this clipping before adjoining any common ancillary factors, then adjoin them to both the lower and the upper bounds. The distance and center errors from clipping are each at most $\epsilon/10$ and the oscillation error is at most $2\epsilon/10$. This proves that $L$ can be fixed from the format and tolerance before choosing thermal data.
+ 
++In this clipping argument a realized vertex may use its finite
++realization spectators jointly with the visible register. Take
++the bottom against which it is clipped to include the prescribed
++reference on every such spectator, and include the comparison of
++the mean to this whole bottom in the finite realization tests.
++Before realization the comparison holds by the product rule
++in the centered system and equivariance of recentering. Hence it
++holds to the chosen tolerance afterwards by continuity. In the
++tail comparisons for the shear links, the changes of anchor are
++on fresh independent factors. Their relative laws cancel the
++entire unchanged point, even when it uses spectators. The
++remaining links are tested for small distance in the full space.
++In passing from the comparison with $m$ fresh anchors to the
++comparison for the vertex, cancel just these anchors. This
++argument requires no factorization of a realized vertex.
++Subsequent independent padding of the disk, the expression and
++the reference uses the same factors. In particular realization
++spectators remain in the comparison with the disk and on its
++order bounds, whereas they cancel from the arithmetic test
++between the expression and the reference by the common-factor
++rule for windows.
++
+ We have proved the following three estimates for a cloud $W$ disk $G$ on $|s|\le e^{-4S/5}$ lying between raw shifts $\pm LR$ of one reference, adjoining common passive factors as necessary.
+ \[
+@@ -21559,4 +21627,21 @@ Indeed in raw units the triangular window after local diagonal rescaling is a co
+ \begin{itemize}
+ \item For each template on $[0,a_*]$ use the midpoint of Section~\ref{arrays:fixed}. Its endpoints have two wires at temperatures $0,2a_*$ and differ by a bitwise shear of the full labels. The second midpoint factor is a centered signed template with bottom $2a_*$ and top $a_*$. Extend the original leaf gate by the identity on the auxiliary register. Omit trivial alphabets and use origins for zero amplitudes. The shear uses a rational permutation matrix. Equalize auxiliary bit counts by origins, concatenate the temperature lists and pad each endpoint by its missing wires, with common subdivision at every breakpoint. Use identical padding on the two sides of each midpoint, since the two endpoints have the same multiset of wire temperatures. Thus the padding at that midpoint is a centered wire product on the added auxiliary bits. This uses $I$-boundedly many groups. All bounds follow by counting the leaves in T4, using a single extra origin of matching size where required in the stabilized template construction. The bit count is $O_I(\rho)nB+o_B(B)$ at fixed $k,n$. The centered auxiliary state at a leaf has squared distance from the origin $O_I(1)$ by the wire and template formulas. Taking $a$ placements on separate copies with all other copies at the origin by successive geodesic means divides this squared error by $a$. Choose $a\in I$ using the worst bound and the number of leaves, accounting for less than $\epsilon/3$ of the error.
++
++Here is the common padding explicitly. First fix the whole
++visible alphabet of $d$ bits for the expression and reference,
++including all fresh factors from T4, in the actual block. At
++each leaf pair all midpoint endpoints at once, using origins
++on unused bits. Concatenate one temperature list per such leaf
++and denote its total bit count by $c$. Pad a leaf by the other
++lists, identically on its two endpoints. Its midpoint now has
++$d$ visible bits and $c-d$ auxiliary bits. With $a$ placements
++take $a$ slots of $c-d$ bits each, using the latter auxiliary
++state on just one slot in turn and origins on all others.
++Every endpoint at every placement therefore uses the same
++concatenated source list together with $(a-1)(c-d)$ further
++origin bits. One can take a common placement count using
++the worst bound. All rearrangements are permutations.
++The centered shift of a template in T1 is thereby implemented
++by the midpoint law, so it incurs no scalar score in T5b.
+ \item The endpoints are now $VG_b$ with $|\det V|=1$. The matrices satisfy (T.3)--(T.4) with constants in the same classes, uniformly for $0<\eta_0\le1$. Clip to $[G_b[-MR],G_b[MR]]$ for an integer $M\in I$. Use the chain $G_b,O,VO,VG_b$ and the fourth moment estimate in T1, giving squared clipping error $\le O_I(1)/M^2$. Choose $M$ to spend less than $\epsilon/3$ distance error.
+ \item For the fraction $a$ of the segment from $X$ to $Y$ in that interval use

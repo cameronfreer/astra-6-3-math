@@ -1,0 +1,891 @@
+
+\subsection{Interpolation and the energy functional}
+
+\begin{lemma}[Disk interpolation]\label{tensor:W}
+On every stabilized space of Lemma~\ref{tensor:cat} allowing
+polynomial auxiliary registers, with $\delta_B=\lambda_B$, there
+is a continuous $W$ extension of continuous circle data to the
+closed disk. It is compatible with restriction, holomorphic changes
+of variables, simultaneous tensor products, gates and enlargement
+of the allowed auxiliaries. For two $W$ maps in one space their
+distance and squared distance are subharmonic, as is
+$F_{xy}(s)$ for any harmonic threshold $s$. The center and volume
+of a $W$ map are harmonic. The disk of a Lipschitz loop is locally
+Lipschitz in the interior.
+
+Each such disk is approximable arbitrarily closely, after allowed
+padding with origins, by holomorphic output matrices applied to a
+fixed small presentation. The approximation holds also at varying
+arguments anywhere in the closed disk. If the loop lies between
+$x[-R]$ and $x[R]$, we may approximate $x$ simultaneously by a
+bounded small presentation $x'$ so that all outputs lie between
+$x'[-R-\epsilon]$ and $x'[R+\epsilon]$, with both errors at most
+$\epsilon$.
+\end{lemma}
+
+\begin{proof}
+Use the
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/DiskInterpolation.lean\#L26-L50}
+{interpolation system} in OriginalSpaceLaws.holds. The hypotheses
+on the mask hold with comparison constant $1$. The target has
+\tensorLean{Schanuel/CAT/Interpolation.lean\#L17-L34}
+{circle centers} sending constants to their values and satisfying
+\[
+ d(W_0u,W_0v)\le\int d(u(z),v(z))\,\frac{d\theta}{2\pi},
+ \qquad z=e^{i\theta}.
+\]
+The
+\tensorLean{Schanuel/CAT/Interpolation.lean\#L90-L102}
+{disk extension} is continuous and gives the indicated circle
+center after each holomorphic pullback, including maps continuous
+on the closed disk and holomorphic inside. Distance subharmonicity,
+uniqueness by the maximum principle, restriction and comparison by
+the Poisson integral follow. Squaring preserves subharmonicity of
+a nonnegative function. The
+\tensorLean{Schanuel/Circuit/Interpolation.lean\#L14-L18}
+{two structure maps} preserve circle centers, hence disks. For
+different masks, use the common isometric embedding preserving
+centers, called hosted in the interpolation system. The embeddings
+coincide after enlarging the mask, so the inclusion preserves disks.
+
+Lipschitz regularity on compact subdisks follows by comparison
+with the precomposition taking one interior point to another by
+disk automorphism, since the boundary displacement can be bounded
+by a constant times their distance. For example, compose the
+automorphism $z\mapsto(z-a)/(1-\bar a z)$ with the inverse of
+the analogous map at $b$, whose coefficients and denominators
+are uniformly controlled for $a,b$ in the compact subdisk.
+
+Apply squared comparison to $x\otimes u^{\otimes n}$ and the
+constant $y\otimes v^{\otimes n}$. Subtract the constant term from
+the $n$ common copies in the expansion of Lemma~\ref{tensor:cat}
+and divide by $2n$. The limit gives subharmonicity of
+$\langle c(x)-c(y),c(u)-c(v)\rangle$, locally uniformly as $x$
+varies and the other data are fixed. Interchanging $u,v$ gives
+harmonicity. These directions span densely, so the center is
+harmonic and therefore so is the volume. On a geodesic segment,
+comparison to both ends shows that the extension of segment-valued
+data is just the harmonic extension of its parameter. In particular
+tensoring by scalar shifts shows that $y[-s]$ is a $W$ map for
+harmonic $s$. On each circle the $W$ center of a pointwise join
+dominates the join of the centers by
+\tensorLean{Schanuel/ShiftedLattice/Interpolation.lean\#L26-L29}
+{WOrder}. Taking volumes and using harmonicity proves subharmonicity
+of the call with harmonic threshold. This argument needs no claim
+that joins commute with interpolation.
+
+For the last assertion use
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/HolomorphicApproximationProofs.lean\#L31-L37}
+{Breeze.holds} and its
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/HolomorphicApproximation.lean\#L69-L112}
+{disk and strip conclusions}.
+Take the two masks there equal. The second field of Breeze
+supplies the required axes and the admission test is the defining
+condition of the auxiliary completion. The
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/HolomorphicApproximation.lean\#L26-L41}
+{output family} has a fixed source of dimension at most a constant
+multiple of the padded output size, with the source represented
+by a small presentation by
+\tensorLean{PeriodBounds/OperatorBounds/AmbientSpaces.lean\#L91-L95}
+{AmbientLattice.Good}. Its
+\tensorLean{Schanuel/Disk/Supports.lean\#L27-L39}
+{matrix} is holomorphic on a neighborhood of the closed disk at
+each index, with surjective rows on the closed disk. For every
+sequence of closed-disk arguments the scaled log operator norms of
+the matrix and of a pointwise right inverse are bounded above
+along the ultrafilter. The formula
+\tensorLean{Schanuel/Presentation/CellRelations.lean\#L30-L35}
+{Pushes} identifies the value with the image of the same source
+by these rows, with the dimension rescaling of
+Proposition~\ref{tensor:present}. Thus the input equations are
+fixed. The conclusions apply to every sequence with
+$|z_B|\le1$ and limit $\zeta$ along the ultrafilter, and compare
+to the extended value at $\zeta$ tensored with an origin.
+The strip assertion gives exactly the claimed order bounds and
+a bounded small representative for $x'$.
+\end{proof}
+
+\paragraph{Passage to other targets.}
+The circle-center and disk rules restrict to a nonempty closed
+convex subset preserved by circle centers. Indeed distance to
+this subset is subharmonic by applying center comparison to the
+loop and its nearest-point projection. The maximum principle
+then keeps disks in the subset. In particular the centered
+subspace, fixed-point subspaces for $W$ isometries and the
+parallel set of a line are allowed. In the last case both
+Busemann functions are subharmonic by comparison to constants
+and the locally uniform limiting formula on compact images.
+Their sum is nonnegative and vanishes on the boundary, so
+the longitudinal coordinate is harmonic. Two loops differing
+only by a nonnegative longitudinal increment give extensions
+at distance at most the harmonic extension of that increment.
+This bound is attained by the longitudinal difference alone.
+Using a common lower coordinate shows that arbitrary longitudinal
+translations commute with interpolation, with no transverse change.
+In particular on a whole finite-dimensional Euclidean flat the
+extension is the ordinary harmonic one, by varying one coordinate
+at a time.
+
+The same disk rules pass to completions of increasing unions
+with isometric $W$ embeddings and to pointed ultralimits. Approximate
+a loop uniformly by polygons using short geodesic segments. For
+a polygon use representatives of its vertices and the same
+subdivision. Its lifted disks have common interior moduli of
+continuity as above, and common boundary moduli by Poisson
+comparison to the boundary constants. For the latter comparison,
+the Poisson mass outside any fixed boundary neighborhood tends
+uniformly to zero at the corresponding boundary point. The
+resulting limit disks satisfy the circle-center identity after
+holomorphic pullback since the restricted loops are approximated
+uniformly by their polygonal samples with common error bounds.
+The mean contraction makes the construction independent of lifts
+and gives extension to all continuous loops. The same estimates
+show convergence for any representatives of the loops with common
+modulus of continuity. These arguments work with the metric
+rescaled by a positive factor varying with the index.
+
+\paragraph{Holomorphic gauge comparison.}
+For a holomorphic family $g_B$ on the unit disk continuous on the
+closed disk assume that the values at zero and every sequence of
+boundary values define admissible gates on the indicated registers.
+In particular determinant-one gates of bounded scaled logarithmic
+root mean square qualify. For loops $u,v$ and continuous real $h$
+suppose that
+\[
+ d(g_B(\zeta_B)u(\zeta),v(\zeta))\le h(\zeta)
+ \quad\text{whenever }\ |\zeta_B|=1,\quad\lim_B\zeta_B=\zeta ,
+\]
+where actions of sequences mean their limiting row actions, and
+padding is by identities. Then
+\[
+ d(g_B(0) W_0 u,W_0 v)\le\int h(e^{i\theta})\,\frac{d\theta}{2\pi}.
+\]
+Indeed the ambient system used by the hosted embeddings carries the
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/RawLoss.lean\#L40-L53}
+{stable gauge instance}. Apply
+\tensorLean{Schanuel/Disk/Gauge.lean\#L24-L39}
+{Gauge.major} to the embedded loops. Use the indicated matrices
+at the zero sequence and the boundary sequences, and identity
+gates on all other sequences. The only required agreements are
+at the former sequences, and the input inequality is exactly the
+displayed boundary test, since the embeddings preserve the
+metric, action and circle centers. In particular an action having
+the stated uniform boundary continuity at the original loop
+takes its center to the center of its transformed loop.
+
+\subsection{Intrinsic and local transport energy}
+\label{tensor:J}
+We give the normalizations and scope in detail, including the
+applications on disks and on group orbits. Use the preceding
+targets, their nonempty closed convex $W$-closed subspaces,
+similarities, completed increasing unions under isometric $W$
+inclusions and pointed ultralimits. A map is $W$ if it respects
+disk interpolation after holomorphic pullbacks in its domain.
+For an isometry between targets, preserving $W$ means commuting
+with circle centers.
+
+\paragraph{Constant data on holes.}
+In a compact Riemann surface take finitely many disjoint closed
+coordinate disks, with charts extending slightly beyond their
+boundaries. Assign a value $a_i$ in the target to each disk.
+There exists a continuous map $u$ taking these values on the
+disks and $W$ elsewhere. On each component meeting a disk it is
+unique. Let $J_P(a)$ denote the transport energy for these holes
+$P$. It vanishes on constant assignments. Its derivative at
+$a$ in the direction of $b$, along the pointwise segments
+$a_i(s)$ of parameter $s$, equals
+\[
+ -\sum_i\int_0^{2\pi}
+ \lim_{s\downarrow0}
+ \frac{d(a_i,q_i(s))^2+d(a_i,a_i(s))^2-d(q_i(s),a_i(s))^2}
+      {2s^2}\,d\theta,
+ \quad q_i(s)=u_i(e^{s+i\theta}),
+\]
+where $u_i$ uses the coordinate normalized to unit boundary
+radius. Increasing the log radius of disk $i$ at unit speed
+gives derivative
+$\frac12\int_0^{2\pi}\lim_{s\downarrow0}
+ d(a_i,q_i(s))^2/s^2\,d\theta$.
+The energy is nonnegative and continuous in the data, convex
+along simultaneous segments, subharmonic for simultaneous $W$
+maps, and convex as a function of log radii on each box of
+permitted radii. It scales quadratically under $W$ similarities.
+For a finite cover of degree $d$ unramified over slightly
+enlarged disks with the lifted coordinates and data, the energy
+upstairs is $d$ times the energy downstairs.
+
+Here is the verification. The coordinates and assignments are exactly
+\tensorLean{PeriodBounds/SurfaceEnergy/BoundaryEnergy.lean\#L56-L107}
+{legal ports and fillings}. Write the coordinate radius as
+$\exp(\text{level})$. In the
+\tensorLean{PeriodBounds/SurfaceEnergy/BoundaryEnergy.lean\#L112-L162}
+{rate definition} the fee is characterized by the constant and
+first derivative rules, and the extension to varying radii is
+the field called radius. The circle measure in those rules has
+mass one. The interpolation system from Lemma~\ref{tensor:W}
+gives PureTargets.pure for every hosted target, hence precisely
+the rate and existence assertions. For confirmation of the
+target hypothesis see
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/DiskInterpolation.lean\#L74-L86}
+{the application to the auxiliary completion}. The
+\tensorLean{PeriodBounds/SurfaceEnergy/BoundaryCosts/Stability.lean\#L23-L85}
+{Spring and SweepEstimates theorems} pass this property to the
+other targets. More explicitly, Spring.pure applies to isometric
+$W$ inclusions and arbitrary positive $W$ similarities. For a
+pointed ultralimit, use the compatible centers of SweepEstimates.up,
+which coincide with the preceding construction by polygonal
+approximation. Its pure and fee\_lim conclusions give the rate laws
+and convergence of fees for fixed holes whenever the finitely many
+values converge to the indicated limiting values. For a completed
+increasing union take an ultrafilter containing the tails of
+the directed system. Use as basepoint the image of a point at
+one initial stage, restricting to the corresponding tail.
+The union embeds isometrically by its eventual representatives
+and the embedding respects $W$, first on polygons and then by
+continuity. Apply Spring.pure on its completion. The constructions
+here need only index sets of ordinary sets and the target
+universe of the given metric spaces.
+
+For all these applications
+\tensorLean{PeriodBounds/SurfaceEnergy/BoundaryCosts/SurfaceFilling.lean\#L58-L129}
+{Water.holds} gives uniqueness on the components concerned,
+local Lipschitz regularity of the filled map, the actual one-sided
+limits in the flux formulas and continuity of the resulting
+integrands in angle. By
+\tensorLean{PeriodBounds/SurfaceEnergy/BoundaryCosts/EnergyLaws.lean\#L31-L90}
+{Charge.holds} the two conditions on values uniquely characterize
+the fee. The convexity, subharmonicity and continuity assertions
+are the convex, psh and continuous fields there and the box and
+radius fields of the rate law.
+The cover map is holomorphic, maps the complement of the disks
+to the corresponding complement and preserves each normalized
+radial reading in a collar. Since every hole has $d$ lifts,
+the pull field applies. Spring.scale gives quadratic scaling.
+
+In an isometric Euclidean product with componentwise interpolation
+the fees add. Indeed the product of the fillings is the filling
+and the squared distances in the first variation add. Compare
+with the sum from constant data by uniqueness. The same argument
+applies to tensor products restricted to centered factors.
+A factor fixed at a constant point adds zero. Thus the rule
+also applies to isometric product subspaces and to inclusions
+arising by adjoining fixed spectators.
+
+\paragraph{Closed surfaces.}
+For a H\"older map $f$ on a compact surface without boundary,
+use the intrinsic energy
+\[
+ J(f)=\sup_P\left(J_P((f(p_i))_i)
+     -\frac{\pi}{\log2}\sum_i
+          \operatorname{diam}(f(16P_i))^2\right)_+ .
+\]
+Here $p_i$ are disk centers and $16P_i$ denotes the disk enlarged
+by factor $16$ in its chart. The enlarged disks must be legal.
+This is the
+\tensorLean{PeriodBounds/SurfaceEnergy/BoundaryEnergy.lean\#L166-L178}
+{closed cost}, allowing $+\infty$. We list the consequences that
+will be used.
+\begin{enumerate}
+\item For a competitor equal to the constant assignments on legal
+disks its cost dominates $J_P(a)$. The filling has cost exactly
+$J_P(a)$. More generally when the disks enlarged by $e^w$, $w>0$,
+are legal and the distances to the respective constants there are
+at most $M_i$, one has
+\[
+            J_P(a)\le J(f)+\frac{\pi}{w}\sum_i M_i^2.
+\]
+\item $J$ is geodesically convex, lower semicontinuous under
+uniform convergence, and satisfies the $W$ submean inequality
+for a continuous family with a common H\"older bound in the
+surface variable. It is multiplied by $d$ on pullback by a
+degree-$d$ finite holomorphic cover, including a branched one.
+It is invariant under $W$ isometries and scales quadratically
+under $W$ similarities.
+
+\item For isometric products with componentwise $W$ interpolation
+the closed cost adds. For finite monodromy use the cost on a
+trivializing cover divided by its degree. Passing to a common finer
+cover changes no normalized cost.
+\end{enumerate}
+
+Indeed, the bound, filled, convex and mean fields in
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/SurfaceCosts.lean\#L112-L139}
+{SurfaceCosts.holds} apply. For the mean field view the inputs
+as a H\"older map to continuous loops with their supremum metric.
+Use
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/SurfaceCosts.lean\#L141-L157}
+{Course.holds} with the ordinary fiber count away from the finite
+set of branch values. On a common refinement, different flat
+trivializations differ by locally constant target actions, giving
+the same cost by
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/SurfaceCosts.lean\#L287-L308}
+{Arch.holds}. Similarity also follows directly from the fee rule
+and the squared diameter correction. Uniform lower
+semicontinuity follows from the displayed supremum and
+continuity of fixed fees. More generally for maps converging
+to an ultralimit map with a common modulus, the same argument
+applies by fee\_lim and convergence of diameters, using finite
+nets on the enlarged disks. This is the bounded equicontinuous
+case of
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/LowerSemicontinuity.lean\#L22-L35}
+{Cloud.holds}.
+
+For product additivity sample the factors simultaneously.
+Take the distance of a smooth conformal metric. On a compact
+surface, finitely many smaller charts with uniformly bi-Lipschitz
+larger charts give the
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/SurfaceMetrics.lean\#L32-L51}
+{normalized chart and packing hypotheses}. Indeed center a disk
+of coordinate radius $h$ at each required point, with uniform
+metric radii between $rh/C$ and $Crh$ at fraction $0<r\le1$.
+Disjoint metric balls of radius $h/3$ have area bounded below
+by a fixed multiple of $h^2$. Thus a maximal $h$-separated net
+and the coordinate disks of radius $h\exp(-1/\sqrt h)$ meet
+the sampling hypotheses, including disjointness after enlargement.
+The locally H\"older data have a common global exponent and bound
+by a finite cover and compactness. Now
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/SurfaceCosts.lean\#L57-L109}
+{ExistenceOfSamples.holds}, specifically Sampling.limit, gives
+convergence of the sampled fees for the product and both factors,
+proving additivity. Disconnected surfaces may be treated
+componentwise by the same cover rule.
+
+There is also a gauge difference rule. Suppose $f_0,f_1$ into one
+target and $g_0,g_1$ into another are H\"older on the compact
+surface, with each pair agreeing off a compact set. Around each
+point of that set take a chart with $W$ isometries $G(z)$ sending
+$f_i(z)$ to $g_i(z)$, locally H\"older in $z$ uniformly for
+arguments among the two input ranges there. Assume
+$G(z)u(z)$ is $W$ off the holes in this chart for the fillings
+with data sampled from the pointwise interpolation of $f_0,f_1$.
+It suffices to test all legal configurations meeting each component
+and invariant under a fixed finite holomorphic group action, which
+can be taken trivial. Then
+\[
+ J(g_1)+J(f_0)=J(g_0)+J(f_1).
+\]
+These hypotheses give LocalGauge and Notes for
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/SurfaceCosts.lean\#L228-L285}
+{Score.holds}, whose rule gives exactly the equality of extended
+costs. In particular a gauge carrying every local $W$ map to a $W$
+map meets the filling condition.
+
+Finally every H\"older map admits Lipschitz approximations
+converging uniformly and in cost. If equivariant under a finite
+group of holomorphic surface automorphisms acting on the target by
+$W$ isometries, the approximations may be taken equivariant. This
+is the recover field of
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/SurfaceCosts.lean\#L185-L219}
+{Spray.holds}, with the given group or with the trivial group.
+In particular for finite cost the two tolerances can be prescribed
+independently before passing to the next limit.
+
+\paragraph{Primitive and local energy.}
+For a locally Lipschitz map $f$ in a conformal coordinate let $Q_f$
+be the positive semidefinite form whose square root is its metric
+differential. This differential exists almost everywhere with
+the two-point interpretation
+\[
+ \lim_{h\downarrow0}
+ \frac{d(f(z+ha),f(z+hb))}{h}
+   =\sqrt{Q_f(z)[a-b]},
+\]
+also when $a,b$ tend to the specified vectors. This follows from
+the ae and quadratic conclusions of
+\tensorLean{PeriodBounds/SurfaceEnergy/MetricVelocity/DifferentialData.lean\#L30-L69}
+{MetricVelocity.Foundations.holds} on the open coordinate domain,
+using the proved curvature condition. The plane
+\tensorLean{PeriodBounds/SurfaceEnergy/MetricVelocity/DirichletDensity.lean\#L31-L65}
+{Dirichlet and area densities} are
+$\tfrac12\operatorname{tr} Q_f$ and $\sqrt{\det Q_f}$.
+Write $\mathcal E(f)$ for the integral of the former.
+For a real function this is $\tfrac12\int|\nabla f|^2$.
+The area density is at most the Dirichlet density by the two
+eigenvalues.
+
+There is an assignment of signed local densities $\beta(f)$,
+for which
+\[
+ |\beta(f)|\le\sqrt{\det Q_f},\qquad
+ J(f)=\mathcal E(f)+\int\beta(f)
+\]
+on closed surfaces. The densities transform almost everywhere by
+signed Jacobians under smooth changes with nonvanishing Jacobian.
+On pieces use this formula to define $J$, so locally
+$0\le J\le2\mathcal E$. Indeed use get in
+\tensorLean{PeriodBounds/SurfaceEnergy/MeshCosts/MeshCosts.lean\#L37-L69}
+{MeshCosts.Tablet.holds}. The resulting valid form has exactly
+the
+\tensorLean{PeriodBounds/SurfaceEnergy/MeshCosts/SignedDensity.lean\#L21-L56}
+{local properties} just given and the
+\tensorLean{PeriodBounds/SurfaceEnergy/MeshCosts/OrientedCost.lean\#L28-L40}
+{closed-surface identity}. Locality follows by the natural
+transformation law applied to the identity chart. Integrate in
+oriented charts, so restriction, subdivision and gluing are
+additive, and the signed term reverses sign under reflection.
+
+The mesh field recovers the closed cost also for data Lipschitz
+on the separate triangles without smoothness across seams.
+The ambiguity in the primitive cancels in replacement differences
+with fixed boundary. For example glue each candidate disk to the
+same reflected filling along the boundary. The closed-cost
+identity and subtraction cancel the complementary part. For a
+polygon use a common triangulation of the double with matching
+edges. Equivalently for changes supported inside a chart,
+extend by interpolation to a constant on a larger disk and
+compare the resulting maps on the sphere.
+
+The primitive restricts along $W$ isometric embeddings and
+rescales by the square of the metric ratio, as follows either
+from the defining local and closed conditions or from
+\tensorLean{PeriodBounds/SurfaceEnergy/MeshCosts/ScaledPrimitives.lean\#L17-L51}
+{DilationBounds.holds}. Preservation by an isometry is equivalent
+to agreement of signed integrals on all Lipschitz maps of the
+reference triangle by
+\tensorLean{PeriodBounds/SurfaceEnergy/MeshCosts/PrimitiveTotals.lean\#L87-L103}
+{Sealed.holds}. It may be averaged over a finite group
+of $W$ isometries by averaging its densities, hence also its
+triangle values, by Tablet.average. For a commutative monoid
+acting by surjective $W$ isometries,
+\tensorLean{PeriodBounds/SurfaceEnergy/MeshCosts/UltralimitEmbeddings.lean\#L79-L111}
+{Polish.holds} gives a valid invariant choice retaining each
+commuting symmetry of the given primitive. It preserves any
+triangulated total unchanged under every member of the monoid,
+and likewise any total of an admissible field on the surfaces
+used for heat below, when each member commutes with the monodromy,
+the original primitive is monodromy invariant, and the field
+total is constant along this action. These are the mesh and coast
+conclusions there.
+
+For pointed ultralimits choose a valid primitive on each input.
+The
+\tensorLean{PeriodBounds/SurfaceEnergy/MeshCosts/PrimitiveStability.lean\#L33-L66}
+{Flame.holds theorem} gives a valid limiting primitive with the
+following properties. In a finite collection of fixed triangles
+with smooth metric, suppose the maps have a common Lipschitz
+bound and pointwise ultralimit the indicated maps. The sum of
+local $J$'s is lower semicontinuous. If the sum of Dirichlet
+energies converges to that of the limit, the signed integrals
+converge too. A family of primitive-preserving isometries that
+induces a map on this pointed limit preserves the limiting
+primitive. Indeed use the same agreement of circle centers as
+above. The common Lipschitz and pointwise conditions are exactly
+Ends. The lsc, smolders and preserves conclusions in LimitBounds
+give the assertions. One may use a single triangle, with identity
+edge pairing and all edges in the rim. Affine parametrization
+from the reference triangle uses a constant coframe and the
+chosen orientation sign. Finite addition gives the result on
+polygons, and on chart pieces by exhausting with triangles and
+using the uniform quadratic bound on the omitted area. The same
+argument applies in flat bundles by choosing frames on each
+triangle with primitive-preserving changes on overlaps.
+For a fixed target this also follows by
+\tensorLean{PeriodBounds/SurfaceEnergy/MeshCosts/FixedTarget.lean\#L20-L41}
+{Steady.holds and Still.holds}. In the constant pointed system
+take the diagonal embedding. Steady identifies the primitive
+there with the old one and Still gives fixed-space lower
+semicontinuity directly. Reversing orientations and adding proves
+lower semicontinuity of ordinary Dirichlet energy. All these
+assertions commute with restriction to any closed convex
+$W$-closed subspace. In particular, if maps in one space converge
+uniformly with a common Lipschitz bound and are obtained by
+nonexpanding maps from the limiting field, the opposite Dirichlet
+upper bound holds by pointwise speeds. They therefore converge in
+the strong sense just used.
+
+\paragraph{Local comparisons.}
+Let $f,g$ be Lipschitz on a closed surface or locally Lipschitz
+on a chart, $r=d(f,g)$, and $t$ a Lipschitz function in $[0,1]$.
+Write $f_t$ for the point at fraction $t$ towards $g$ and $g_t$
+for the reverse. Then
+\[
+ J(f_t)+J(g_t)-J(f)-J(g)
+ \le \tfrac12\big(\mathcal E((1-2t)r)-\mathcal E(r)\big).
+\]
+For $t=\sin^2\psi$ with $\psi$ Lipschitz, locally Lipschitz on
+a chart, the increase is at most
+$\int r^2|\nabla\psi|^2$. When $f$ is $W$ on an open subset
+and $g=f$ outside a compact subset of it,
+\[
+                   J(g)-J(f)\ \ge\ \mathcal E(r).
+\]
+On a chart take the changes supported in a compact subset of the
+interior, integrating all differences there, so separate integrals
+need not converge up to the boundary. Indeed use both fields of
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/SymmetricFields.lean\#L24-L101}
+{PairedData.holds}, with the compact set containing the support of
+$t$ in the exchange assertions. The function called signed there
+is $(1-2t)r$, and the quantity called diff is the changed integral
+minus the old one. The cutoff integral has factor two times the
+scalar Dirichlet density. These are precisely the displayed
+constants. The chart version even allows separate valid primitives
+in the two changes. Hence the conclusion applies to restrictions
+from different surfaces, once they are identified in one chart.
+On a closed surface with merely H\"older $f,g$, the minimum
+assertion $J(f)\le J(g)$ follows from
+\tensorLean{PeriodBounds/SurfaceEnergy/FieldRecovery/SymmetricFields.lean\#L103-L110}
+{Rest.holds} under the same support hypothesis. For finite
+monodromy lift and divide by degree.
+
+\paragraph{Energy of a Lie group orbit.}
+Let a Lie group act by $W$ isometries preserving the chosen
+primitive and suppose the orbit of $x$ is locally Lipschitz.
+There is a nonnegative quadratic form $p^2$ and an alternating
+bilinear form $\mathfrak b$ on its Lie algebra such that
+\[
+ \begin{gathered}
+ p(U)=\lim_{h\to0}\frac{d(x,\exp(hU)x)}{|h|},\\
+ \frac{dJ(gx)}{dA}=
+ \tfrac12\big(p(U)^2+p(V)^2\big)+\mathfrak b(U,V),
+ \qquad (U,V)=\big(g^{-1}dg(e_1),g^{-1}dg(e_2)\big)
+ \end{gathered}
+\]
+for every smooth group-valued map $g$ on a surface, in an oriented
+orthonormal frame. The expression is positive semidefinite on
+the direct sum of two copies of the Lie algebra.
+
+To prove this, put $a(t)=d(x,\exp(tU)x)$. It is subadditive,
+even and locally $O(|t|)$. For fixed $s>0$, subdivision into
+$\lfloor s/t\rfloor$ pieces of length $t$ and a remainder gives
+$a(s)/s\le\liminf_{t\downarrow0}a(t)/t$. Hence the limit exists.
+By the first-order group product in exponential coordinates and
+local Lipschitz continuity,
+\[
+ \lim_{h\downarrow0} h^{-1}
+ d(\exp(hU)x,\exp(hV)x)=p(V-U).
+\]
+The error from replacing the relative product by
+$\exp(h(V-U))$ is $O(h^2)$ before scaling on bounded parameter
+sets. Thus $p$ is a seminorm and its two-point distance embeds
+in the pointed limit rescaled by $1/h$. The parallelogram
+identity follows from the quadrilateral bound, applied to
+parallelograms with sides $U,V$ and then with sides
+$(U+V)/2,(U-V)/2$. This gives a Euclidean flat after quotienting
+by the kernel. For a smooth $g$, the same calculation after
+translation by $g(z)^{-1}$ computes its metric differential on
+the orbit at every point, and gives the stated Dirichlet term.
+
+Fix one such pointed limit with primitives scaled by $1/h^2$,
+using any positive null sequence. The limiting primitive on
+the flat is translation invariant by the isometries $\exp(hV)$,
+which induce translations there by the same product estimate.
+Its integral on each closed Lipschitz map to the flat is zero.
+Indeed $W$ interpolation in the flat is ordinary harmonic
+interpolation. Conjugating the surface charts therefore leaves the
+fillings unchanged, and leaves the constant and first derivative
+laws unchanged by reversing angular parameters. By uniqueness
+the fees agree. The supremum defining closed cost thus agrees for
+the two orientations, whereas the signed integral reverses.
+
+Evaluate the limiting signed integral on the oriented parallelogram
+of edges $v,w$ in the flat. It changes sign on interchanging
+the edges. It is additive in $v$ by applying the zero-integral
+assertion to a triangular prism with base $0,v,v+v'$ and third
+direction $w$. Its two triangular faces cancel by translation,
+leaving the additivity equality on the remaining three faces.
+For this application use a nondegenerate reference prism,
+radially project its boundary onto the sphere about an interior
+point, then map each face affinely to the specified one, allowing
+degeneracies in the target. This gives a Lipschitz map on the
+sphere with smooth coordinate changes off edges. The area bound
+then gives real bilinearity by continuity. Pull back this form
+along the quotient to obtain $\mathfrak b$.
+
+On a coordinate square of side $h$ based at $z$, translate the
+orbit by $g(z)^{-1}$ and rescale the square to the unit square.
+The maps in the rescaled targets converge to the linear map
+with columns $U,V$ for the two coordinate directions, uniformly
+in the pointed-limit sense. Their Lipschitz constants are bounded
+and their Dirichlet energies converge by the speed calculation and
+continuity of the left derivative. Hence their signed integrals
+converge to $\mathfrak b(U,V)$ by primitive stability. The originals
+divided by $h^2$ have exactly these rescaled integrals. Lebesgue
+differentiation proves the density assertion, with the change to
+orthonormal coordinates by the Jacobian rule. In particular the
+continuous quadratic expression displayed above is nonnegative
+at every point, since the local cost is nonnegative. The two
+derivatives at a single point can be prescribed arbitrarily by an
+exponential chart, proving positive semidefiniteness and showing
+also that the form obtained does not depend on the null sequence
+or ultrafilter.
+
+\subsection{Heat on the covering plane}
+\label{tensor:heat}
+We specify the version used here, including the convexity
+hypothesis on equivariant fields. Let $S$ be a flat torus or a
+complete hyperbolic surface with a compactification by adjoining
+finitely many cusps, using the curvature $-1$ metric. Use the
+covering plane with a chosen monodromy action by $W$ isometries
+preserving a valid primitive. Call a field admissible if its lift
+is equivariant and locally Lipschitz with local bound
+$P(x)=C(1+d_S(x,x_0))^m$ for $m\ge0$.
+Its cost $J$ is integrated downstairs using the invariant
+densities. Assume convexity of this total on simultaneous
+segments of admissible fields. For finite monodromy this follows
+from the closed result by trivializing and truncating in the
+cusps.
+Indeed a unit-width strip at depth $r$ has area $O(e^{-r})$.
+Use an invariant constant, for example the barycenter of a
+finite orbit. Distance to it on the strip is polynomially bounded
+by integrating the local bound. Interpolate to the constant across
+the strip and fill the remaining end constantly. The new local
+bound remains polynomial by convexity and the total cost on the
+changed end tends to zero by $J\le2\mathcal E$. This applies to
+the two fields and their segment, proving convexity by the closed
+result. For the actions with infinite image the required convexity
+is proved by finite-band restriction in X2.
+
+Let $W_\rho$ replace the field at every point by the $W$ center
+of its values on the metric circle of radius $\rho$, in a
+holomorphic disk coordinate taking zero to that point.
+For admissible initial data $F$ there are admissible fields
+$F_t$ for $t\ge0$, with $F_0=F$, satisfying
+\[
+ d_2(F_t,G)^2+2tJ(F_t)\le d_2(F,G)^2+2tJ(G),
+ \qquad d_2(F,G)^2=\int_S d(F,G)^2\,dA
+\]
+for every admissible test $G$ of the same monodromy.
+In particular $J(F_t)\le J(F)$ for $t>0$. On bounded time
+intervals with $t,n\rho^2\le T$ and $0<\rho\le1$ we have
+\[
+ d(W_\rho^n F(x),F_t(x))^2
+ \le C_{m,T}P(x)^2\big(\rho+|t-n\rho^2/4|\big).
+\]
+For a homogeneous lift, equivariant for a transitive action by
+orientation-preserving plane isometries paired with $W$ isometries,
+one has, for $E=J(F)/\operatorname{area}(S)$,
+\[
+ d(F_t(x),F(x))\le\sqrt{2tE}.
+\]
+On any closed disk mapped continuously into a ball of radius $R$
+in the plane, holomorphically on its interior, the pulled-back
+initial field stays within $C_R\sqrt E$ of the $W$ interpolation
+of its own boundary data.
+
+To verify these claims, use the
+\tensorLean{PeriodBounds/SurfaceEnergy/HeatFlow/HeatFlow.lean\#L26-L34}
+{Ready hypotheses}. The stated covering with the compactification
+is exactly
+\tensorLean{PeriodBounds/SurfaceMetric/Surfaces.lean\#L184-L202}
+{Fleet}. The pullback of the metric has length factor $1$ or
+$1/\operatorname{Im}z$ in the two models, as required by Fits.
+The field condition is
+\tensorLean{PeriodBounds/SurfaceMetric/PolynomialGrowth.lean\#L17-L39}
+{Admissible}, since the projection is locally an isometry.
+Preservation of centers and of the primitive and convexity are
+the remaining hypotheses. The
+\tensorLean{PeriodBounds/SurfaceEnergy/HeatFlow/HeatDiskWalk.lean\#L22-L51}
+{disk step} is the specified one, with independence of the chosen
+coordinate and the equivariance rules by
+\tensorLean{PeriodBounds/SurfaceEnergy/HeatFlow/HeatFlowProperties.lean\#L53-L82}
+{DiskWalkLaws.holds}. Use
+\tensorLean{PeriodBounds/SurfaceEnergy/HeatFlow/HeatFlowProperties.lean\#L98-L147}
+{Stove.holds}. Its evi field gives the stated inequality with
+the ordinary integrated $J$ on these fields. Its track field
+gives the approximation error and spatial and temporal bounds
+$C_{m,T}P(x)d(x,y)$ for $d(x,y)\le1$ and
+$C_{m,T}P(x)\sqrt{|t-s|}$ respectively. Its displacement field
+gives the homogeneous bound, since the transitive action supplies
+the witness at every pair of plane points. Applying its homogeneous
+estimate after a disk automorphism moving zero to any chosen
+interior point gives the full closed-disk assertion by uniqueness
+and continuity, also
+\tensorLean{PeriodBounds/SurfaceEnergy/HeatFlow/HeatWalkLimit.lean\#L124-L145}
+{Homogeneous.holds}.
+
+Thus equivariance, compatibility with tensors and contraction
+for the uniform distance follow immediately by iteration of the
+circle-center rules and passage to the limit. For clarity, the
+flow also has the semigroup property. Take $\rho\downarrow0$
+and integers $k,l$ with $k\rho^2/4\to s$, $l\rho^2/4\to t$.
+Compare $W_\rho^{k+l}F(x)$ to $W_\rho^l F_s(x)$ by the squared
+circle comparison iterated $l$ times. The initial squared error
+for these last $l$ steps at $y$ is bounded by $o(1)P(y)^2$,
+uniformly in $y$. Its average along the $l$ successive uniform
+circle choices tends to zero at fixed $x$. For a compact base
+this is immediate. On the hyperbolic plane use
+$P(y)^2\le C_x\cosh d(x,y)$ and the angular mean identity
+\[
+ \operatorname{av}_{z\in\partial B(y,\rho)}\cosh d(x,z)
+   =\cosh d(x,y)\cosh\rho .
+\]
+It follows by writing $z=y\cosh\rho+v\sinh\rho$ in the unit
+hyperboloid model and averaging the unit tangent vector $v$.
+Here $(\cosh\rho)^l\le\exp(l\rho^2/2)$. Applying the approximation
+bound separately to the initial fields $F$ and $F_s$ now proves
+the semigroup identity. Consequently the total energy is
+nonincreasing, and summing the displayed evolution inequality
+on partitions also gives its integrated version with
+$2\int_s^t J(F_\tau)\,d\tau$ on the left.
+The constants in this qualitative disk approximation are not used
+as numerical inputs to the arithmetic estimates.
+
+\subsection{Leakage of Laurent coefficients}
+\label{tensor:jet}
+Let $T$ map a source of dimension $d_1$ to a target of dimension
+$d_2$ with both dimension ratios bounded and
+$\lambda\log^+\|T\|$ bounded. Take $\lambda=\lambda_B$ in the
+block-length limit. Write
+\[
+ \mathcal L(T;A,D)=V(D+TA)-V(D)
+\]
+for the total leak with source and target data $A,D$. The first
+term uses the surjection $(a,d)\mapsto Ta+d$ on independent
+inputs. All comparisons of totals mean comparisons at a common
+dimension scale after passing to the block limit. In particular
+$\lim_B \mathcal L/d_2$ is a normalized leak, and these normalized
+values extend to the auxiliary completion. For the repeated copies
+of a register on a mode space we tensor with an origin on that
+space, equivalently use independent copies on the modes for the
+polynomial mode counts used below. Indeed tensoring each wire with
+a zero-site identity gives the same direct sum after distributing
+the label to the other occupied sites. That label has polynomial
+size so the normalized error is $O(\delta_B\log B)$ as in
+Proposition~\ref{tensor:present}. The same identification extends
+through equations, outputs and approximation.
+
+The following are total inequalities. Leak is nonnegative,
+additive on direct sums and subadditive in the linear map.
+For composable maps one has
+\[
+ \mathcal L(UT;A,F)\le\mathcal L(T;A,D)+\mathcal L(U;D,F).
+\]
+Changing the data to $A',D'$ gives
+\[
+ \mathcal L(T;A,D)\le
+ \mathcal L(T;A',D')+d_1 F_{A'A}(0)+d_2 F_{DD'}(0).
+\]
+In particular the absolute change is at most
+$d_1d(A,A')+d_2d(D,D')$. Adjoining a common spectator and
+amplifying the operator by identity preserves normalized leak.
+For a scalar matrix $M$ on modes of the same register datum,
+the leak per output dimension is at most
+$\lim_B\lambda\log^+\|M\|$. If
+$\operatorname{rank}T=o(d_2)$ or $\lambda\log\|T\|\to-\infty$,
+the normalized leak vanishes.
+
+For verification, the hypotheses give Easy in
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/RawLoss.lean\#L76-L110}
+{the raw leak definition}. Both ratios have finite limits by
+boundedness, and the scaled logarithmic norm condition means
+\tensorLean{Schanuel/Presentation/NormBound.lean\#L28-L36}
+{Fare} for some real upper charge. The
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/LossBounds.lean\#L185-L196}
+{spill\_val identity} identifies the first lattice in the raw
+difference with the merge by $T$ just specified. In the
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/RawLoss.lean\#L192-L222}
+{stable definition} sLeak uses this difference after common
+padding with an origin, always per output dimension. The hosted
+hypothesis gives ample states in this definition. By
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/AmpleStates.lean\#L104-L167}
+{the sLeak formulas} it agrees on original points with the raw
+difference and satisfies the displayed bounds. In particular for
+composition wideLeak weights the first normalized term by the
+intermediate dimension divided by the final dimension, giving
+exactly the total rule. The gap convention there is
+$\operatorname{gap}(x,y)=F_{yx}(0)$. Direct-sum additivity is
+the volume rule on the input systems with the displayed
+surjections. For the other assertions use
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/AmplificationBounds.lean\#L82-L160}
+{sLeak\_pack, sLeak\_scalar and sLeak\_negligible}
+and
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/RankInequality.lean\#L136-L157}
+{sLeak\_vanish and sLeak\_bound}. In particular for
+$A\le O[s]$, $O[t]\le D$, scaled log norm at most $r$ in the
+limit, and rank fraction at most $\sigma$, the bound per output
+dimension is $\sigma\max(r+s-t,0)$. The rank or vanishing norm
+conclusions extend by clipping and the distance bound.
+These comparisons pass through further finite repetitions or
+limits whenever the common dimension ratios are retained.
+
+\begin{theorem}[Principal parts on a fixed compact surface]
+Let $I$ be a finite nonempty set. On a compact Riemann surface
+take $2|I|$ disjoint closed coordinate disks with normalized
+radius one, in two lists indexed by $I$. Allow labels of
+dimension $d=d_B$ and two lists of unitary matrices $U_i,V_i$
+on them. For positive integers $L,M$ suppose $\lambda L,\lambda M$
+stay in a compact subinterval of $(0,\infty)$. Take a linear
+map $T$ from $L$ input modes to $M$ output modes, with the
+given labels and with $\lambda\log^+\|T\|$ bounded.
+
+Suppose every input vector of modes determines a meromorphic
+vector upstairs, with principal part at each first disk the
+input in modes $-L,\ldots,-1$ transformed by $U_i$, and Taylor
+coefficients $0,\ldots,M-1$ at each second disk the output
+transformed by $V_i$. Other poles must be bounded by one fixed
+effective divisor disjoint from all disks. The two lists may use
+translations of their centers by $\delta'_B,\eta'_B\to0$ in
+the normalized charts, common within each list. For source and
+target data $A,D$ let $a$ be the hole data $U_i A,V_i D$ on
+the original disks. Then
+\[
+       \lim_B\frac{2\pi\lambda}{d}\mathcal L(T;A,D)
+                  \ \le\ \frac{J_P(a)}{|I|}.
+\]
+The mode multiplicities are included in the leak, and $d$ excludes
+both the sheet index and the mode index. For a fixed finite
+cover unramified above the two disks, use all lifts of both
+disks. A meromorphic realization as above for a flat unitary
+bundle trivialized on the cover supplies exactly these data.
+In that case $|I|$ is the covering degree and the two lists of
+matrices are the changes from the local frames to the frame
+upstairs.
+\end{theorem}
+
+\begin{proof}
+Use
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/HolomorphicApproximationProofs.lean\#L21-L29}
+{JetCost.Ferry.holds}. We check the
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/MeromorphicTransport.lean\#L43-L78}
+{Passage hypotheses} explicitly. The surface is the given
+upstairs surface. For the two lists take those ports, indexed
+by the disjoint union of two copies of $I$. The maps $U_i,V_i$
+are admissible gates by unitarity, with their adjoints as
+inverses. The mode assumptions are exactly Sized, and the
+logarithmic norm assumption supplies Fare. For the remaining
+\tensorLean{PeriodBounds/SurfaceEnergy/MeromorphicJets/MovingCenters.lean\#L23-L47}
+{realization condition} choose one input basis vector with register
+index $a_0$ and zero-based mode index $k<L$. Take a coordinate
+$r$ of its meromorphic vector. At lift $i$ of the input its
+principal part is the single term
+$(U_i)_{r a_0}z^{k-L}$ in the translated coordinate. At lift
+$i$ of the output its order-$j$ power-series coefficient for
+$j<M$ is
+\[
+            \sum_b (V_i)_{rb}\ T_{(b,j),(a_0,k)} .
+\]
+Thus the scalar function is the witness for $(r,a_0,k)$.
+The other pole orders satisfy AtWorst in every local holomorphic
+coordinate by invariance of order under a coordinate change.
+The normalization
+\tensorLean{PeriodBounds/SurfaceEnergy/MeromorphicJets/GraphEvaluation.lean\#L24-L25}
+{of a port} scales by its radius before applying its chart, so
+the two common translations are precisely the allowed translations.
+This checks the condition even for moving centers. For the
+cover application take the lifts of charts disjoint from branch
+values, reducing the slight enlargement if needed.
+
+Take the hosted inclusion of the auxiliary completion of
+Lemma~\ref{tensor:W}. It supplies Ample for both states and
+takes their gate actions to those in the ambient system. Hence
+the input equality on the data for the
+\tensorLean{PeriodBounds/SurfaceEnergy/JetCost/MeromorphicTransport.lean\#L99-L131}
+{transport rule} holds by the choice of $a$. Its output width
+is $\lim_B\lambda M>0$ and its sLeak is per output dimension
+$dM$. The product on the left of that rule therefore equals
+\[
+ 2\pi \lim_B(\lambda M)\ \lim_B\frac{\mathcal L}{dM}
+      =\lim_B\frac{2\pi\lambda}{d}\mathcal L .
+\]
+Its amplify clause gives the same conclusion for arrays with an
+additional spectator on which $T,U_i,V_i$ act by identity. Here
+$d$ includes the spectator, and the two mode factors are inserted
+before it by register permutation. This application allows arbitrary
+joint input and output data on the enlarged register. Dividing by
+the input dimension $dL$ instead gives the upper bound
+$J_P(a)/(2\pi |I|\lim_B(\lambda L))$ on leak per input dimension.
+Every appeal to this theorem uses fixed surface, charts and pole
+bounds at the inner limit. At replica level $n$, under the similarity
+of Lemma~\ref{tensor:selection}, the leak and $\lambda$ both divide
+by $\sqrt n$, and $J_P$ divides by $n$, as required.
+\end{proof}

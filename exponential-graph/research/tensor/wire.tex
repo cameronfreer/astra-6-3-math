@@ -1,0 +1,220 @@
+
+\subsection{Wire laws and apartments}
+\begin{lemma}[Wires and shared labels]\label{tensor:wire}
+In Lemma~\ref{tensor:selection}, let $X=X_B$ be a nonempty finite
+label set, $d=|X|$ and $c=\lim_B\delta_B^2\log d<\infty$.
+Assume that all prime divisors of the $d$ lie in some fixed finite
+set. At any two bounded temperatures $b\le t$ take the diagonal
+matrix with hub label $x$ and the same label at each of a bounded
+number of cloud sites with temperatures in $[b,t]$, including
+both ends. Give the point the shift $-\delta_B(t-b)\log d/2$.
+It gives a centered small point $R(b,t)$ depending only on the
+limiting endpoints. Write $Q(t)=R(t,t)$. For $b>t$ take $R(t,b)$
+with Fourier transform on the hub for an abelian group structure
+on $X$, identifying the group and its dual by a fixed symmetric
+nondegenerate bicharacter. Then
+\[
+ \xi_{Q(t),Q(u)}\sim N(0,c(t-u)^2),\qquad
+ d(R(b,t),R(b',t'))^2=\frac c2\big((b-b')^2+(t-t')^2\big)
+\]
+in limiting parameters. Between these latter two points of distance
+$D$, either directed call at $s\ge0$ is at most $2D e^{-s/D}$.
+
+The shared label on $[b,t]$ may control permutations of another
+shared label for a subinterval. A product of labels sharing a tap
+at $u$ may control arbitrary unitaries on another $Q(u)$. The hub
+actions in both assertions fix the corresponding product points.
+For $a\le e\le b$ and $0\le p\le1/2$, the point at fraction $p$
+from $Q_x(a)Q_y(b)$ to $Q_x(a)Q_{x-y}(e)$ is
+\[
+ R_x(a,a+p(e-a))R_y(b-p(b-e),b-p(b-a)).
+\]
+Here products indicate tensor products. Subscripts indicate
+coordinates in which they are taken.
+\end{lemma}
+
+\begin{proof}
+Use the selected price system of Lemma~\ref{tensor:selection}.
+The
+\tensorLean{PeriodBounds/FlagTests/Width.lean\#L108-L119}
+{Warm hypothesis} holds since the rate exists and the product of
+the fixed primes is an allowed integer, with a suitable power
+divisible by $d$ at each index. This covers both dyadic registers
+and powers of a fixed alphabet. Auxiliary spectator registers need
+no such condition. For moving endpoints one may work on an
+ultrafilter-large set, altering the complementary data.
+
+Under the
+\tensorLean{PeriodBounds/FlagTests/TemplateLaws.lean\#L46-L115}
+{template laws}, val\_signed and val\_oneTap identify the points
+with their values on the limiting parameters. The
+\tensorLean{PeriodBounds/FlagTests/GHZ.lean\#L61-L76}
+{two-tap matrix} is supported on equal labels and its nonzero
+entry is
+$\exp(-\delta_B(t-b)\log d/(2\lambda_B))$.
+This is exactly the stated shift. For intermediate taps take
+the constant family of roofs, so the
+\tensorLean{PeriodBounds/FlagTests/VaryingTemplates.lean\#L133-L136}
+{varying support condition} is the cool clause of the lease
+together with the same matching as before. Apply
+\tensorLean{PeriodBounds/FlagTests/SelectionExistence.lean\#L47-L52}
+{lease\_pair}, then
+\tensorLean{PeriodBounds/FlagTests/Compatibility.lean\#L26-L44}
+{PairingV.taps}, using FiniteEdge.holds, ColdSwitchLaws.holds
+and Slate.holds. This gives equality with the
+\tensorLean{PeriodBounds/FlagTests/SharedLabels.lean\#L110-L124}
+{arbitrary shared-label matrix} with exactly the same shift.
+The two ends bound the sites, each end occurs and the number of
+sites is bounded, the three input bounds for this application.
+Coincident taps allow local compression to one by the equal-label
+isometry. Inserting or removing such taps also works in the
+single-end case.
+
+For the signed version use wing\_flag on the Fourier table of
+characters. Orthogonality follows by translating the sum of any
+nontrivial character, and the dual group is identified with the
+original one by the chosen pairing. In particular for a binary
+vector space this is the Walsh matrix. Distinct choices of
+identification only permute the labels before Fourier transform,
+which does not change the shared-label point. The volume and
+distance are vol\_flag and dist\_flag\_sq, and the call bound is
+decay\_flag. In call\_wire the
+\tensorLean{Schanuel/ExteriorCost/Switch.lean\#L16-L18}
+{Gaussian call} is literally the call of a standard real normal
+times $(u-t)\sqrt c$, with the same law in either orientation.
+For centering take the product with a copy using pack\_flag.
+Its rate doubles, and $R(0,0)=O$, so the balanced-point test of
+Lemma~\ref{tensor:cat} applies. This argument already works in
+the original small space. Finally ghz\_ctrl gives the controlled
+permutations, and tap\_ctrl applies to the indicated products of
+shared labels since the controlled unitary is block diagonal
+with unit norm in both directions. The last identity is hale with
+the
+\tensorLean{PeriodBounds/FlagTests/Width.lean\#L244-L260}
+{involutive shear} $(x,y)\mapsto(x,x-y)$.
+\end{proof}
+
+\begin{proposition}[Apartment freedom]\label{tensor:apartment}
+Suppose the labels form a vector space over a finite field $k$
+of characteristic two, with $d=2^m$. On a product of $n$ copies,
+$n$ fixed, take two ordered bases of scalar linear forms $f_i,g_i$
+acting on the $n$ labels, and two lists of temperatures $t_i,b_i$.
+Consider the flags
+\[
+ U_s=\langle f_i:t_i\ge s\rangle,\qquad
+ L_s=\langle g_i:b_i\le s\rangle.
+\]
+Choose any common adapted basis. Give each basis form the bottom
+and top temperatures at which it enters the respective flags.
+Take the product of the corresponding $R$'s in these coordinates.
+This point depends only on the two flags with their temperatures.
+For fixed bases $f,g$, the squared distance between two such
+points equals
+\[
+ \frac c2\sum_{i=1}^n \big((t_i-t_i')^2+(b_i-b_i')^2\big).
+\]
+This holds for varying fields, dimensions, bases and bounded
+temperature sequences, with the indicated limit convention.
+\end{proposition}
+
+\begin{proof}
+A common adapted basis is obtained on each successive quotient of
+one flag by choosing a basis adapted to the other induced flag,
+and lifting in the corresponding intersections. The numbers with
+each assigned pair of temperatures are the successive mixed
+differences of dimensions of intersections. Thus two such bases
+can be ordered to match these pairs. The changes are generated
+by permutations with their assignments, rescalings, and
+\[
+ h_i\longmapsto h_i+a h_j\quad
+       (b_j\le b_i,\ t_j\ge t_i,\ j\ne i).
+\]
+Indeed each row of the change matrix has support only on such
+columns or the diagonal. Order the distinct temperature pairs
+consistently with this partial order, eliminate inside equal-pair
+blocks, then eliminate off-diagonal entries by those row additions.
+Transitivity prevents any new forbidden entries.
+
+Rescaling a label of a shared diagonal does not affect its point,
+and on the Fourier version it amounts to rescaling the dual label.
+For two factors with $b\le t$, the addition is an allowed
+controlled permutation by interval containment. If both have
+$b\ge t$, conjugate by Fourier on both registers to get the dual
+row addition in reverse order with the same containment. In the
+remaining possible case $b_j\le t_j$ and $b_i\ge t_i$ the two
+closed intervals $[b_j,t_j]$, $[t_i,b_i]$ intersect. Conjugating
+on $i$ alone gives a diagonal phase depending on both labels.
+Move it to a common tap, where it is a local unitary. All statements
+also hold at equalities. For these Fourier calculations one can
+choose a $k$-basis of the label space and use the nondegenerate
+binary pairing obtained by applying any nonzero binary linear
+functional on $k$ to the $k$-dot product. This makes dual scalar
+matrices act by inverse transpose. Independence of the Fourier
+identification in Lemma~\ref{tensor:wire} permits this choice.
+
+In a region with fixed weak order for each list, the same adapted
+basis works throughout. The formula there follows by centering and
+Lemma~\ref{tensor:wire}. Thus the whole map is a contraction in the
+indicated Euclidean metric, by subdividing at order changes, and
+we may assume $c>0$.
+
+We verify gluing at a single tie in the top list. Split off the
+two-dimensional quotient of the coarsened top flag, using a
+splitting adapted to the bottom flag as above. On this quotient
+one has the two distinct lines of the possible top refinements
+and a bottom line. The splitting lifts each refined basis, since
+the rest of the higher top flag is already included and the
+splitting respects every bottom step. The other factors can be
+kept in common. If one of the two lines is the bottom line,
+the two together are a common coordinate system on both sides.
+Otherwise choose $x$ on the bottom line, $y$ on one top line
+and rescale to put $x-y$ on the other top line. For bottom
+temperatures $\alpha\le\beta$ and top temperatures $u,v$ the
+two-plane map is
+\[
+ \begin{cases}
+ R_x(\alpha,u)R_y(\beta,v)&(u\le v),\\
+ R_x(\alpha,v)R_{x-y}(\beta,u)&(v\le u).
+ \end{cases}
+\]
+It is well defined and isometric in each closed half on the entire
+domain $\alpha\le\beta$. For any $a<b$, the endpoints of the
+segment with fixed $\alpha=a,\beta=b$ and $(u,v)$ ranging from
+$(a,b)$ to $(b,a)$ have midpoint
+$R_x(a,(a+b)/2)R_y(b,(a+b)/2)$ by the last assertion of
+Lemma~\ref{tensor:wire} with $e=b$. The half-segment lengths
+are Euclidean and the image of the halfway point is the actual
+midpoint. Thus this entire transverse segment is isometric.
+
+For a contraction from a convex Euclidean set to a
+$\mathrm{CAT}(0)$ space, preservation of a segment and of the
+distance from $z$ to an interior point of that segment implies
+preservation of the distances from $z$ to both ends. This follows
+by strong squared convexity and Euclidean equality with positive
+endpoint weights. Apply this first to the transverse segment.
+Every point of our domain shares a closed half with the midpoint,
+so distances to both transverse endpoints are preserved throughout.
+For points $z,w$ in opposite open halves take the segment from $w$
+to the transverse endpoint on the side of $z$. It is isometric and
+hits the wall in its interior, at a point whose distance to $z$
+is preserved. A second application proves preservation for $z,w$.
+This establishes the formula across the tie, including simultaneous
+variation of the other, common factors by the product rule.
+
+Fourier on all coordinates sends adapted products to products in
+the dual basis with the two temperatures exchanged. In flag language
+the new top subspaces are annihilators of the strict lower bottom
+subspaces and conversely. This follows directly from the dual-basis
+pairing, and gives the bottom crossing from the top one. Generic
+segments now map to paths isometric locally, hence globally.
+Indeed, if a prefix has already been mapped isometrically, an
+isometric short extension overlapping its end gives the same
+distance to the first endpoint by the same strong convexity
+argument on the overlap. The number of ties is finite.
+Approximation gives every segment. For varying input data there
+are only finitely many order and quotient-incidence patterns on
+$n$ labels, so each required comparison works along the ultrafilter.
+Replacing temperatures by their limits causes zero distance by the
+within-region formula, allowing ties at the limits. This proves the
+assertion.
+\end{proof}

@@ -1,0 +1,801 @@
+\renewcommand{\thesection}{X4}\section{The theta comparison}\label{xtheta}
+
+We supply the fixed-level assertions in E2 and E3 and
+their application to the heat estimate. The construction
+follows \sourceA{L11297-L12184}{A, lines 11297--12184}.
+We keep the notation of E2, in particular $N,M,P,b,f,a$,
+and the boxes, rates and bounds of C3. All temperatures
+below are base temperatures. Energy uses the corresponding
+distance normalization, before division by $\sqrt r$.
+
+\subsection*{Coordinate and analytic identities}
+
+In label coordinates put
+$L_\gamma=\operatorname{diag}(1,-1)\gamma
+\operatorname{diag}(1,-1)$. Then
+\[
+       (1,\gamma\tau)L_\gamma
+         =\frac{(1,\tau)}{\gamma_{21}\tau+\gamma_{22}}.
+\]
+Write $A(\tau)=gA^+$, where $g$ has determinant one
+and $(1,\tau)g$ is a nonzero complex multiple of
+$(1,i)$. One can take the inverse of the real frame
+of $(1,\tau)$ normalized to determinant one. Other
+choices differ on the right by a rotation, so give
+the same state by the Maxwell property. This proves
+equivariance for $L_\gamma$. As elsewhere, the wire
+matrix is inverse transpose. The description and area
+of the fixed curve for $\Gamma(3)$ are given in
+Section~\ref{ycauchy}.
+
+We use the following formal results on theta matrices,
+with the prefix \texttt{ThetaGates} in the ledger.
+We specify the identifications since the choices of
+shift, basis and order of coordinates matter here.
+
+Apply \xLean{ThetaGates/TorusGridsProofs.lean\#L16-L18}
+{\texttt{Grids.holds}} at level $(N,M)$, both powers
+of two and hence prime to three. In the
+\xLean{ThetaGates/ShiftedGrids.lean\#L24-L108}{grid
+definitions} a plane has coordinates \texttt{false},
+\texttt{true} in that order. Its frame is a nonzero
+vector $b_0$ modulo three, initially $(1,0)$. The shift
+is $Nb_0/3$ using ordinary digits. A modular change
+acts by $L_\gamma$ on the frame, fixing it at level
+three. The point of the band is the digit vector modulo
+$NM$ divided by $PM$. Add $\lfloor MNb_0/3\rfloor$
+to the digit vector, reduce modulo $NM$, and use
+remainder and quotient by $M$. The quotient is $a$
+and the remainder plus $\{MNb_0/3\}$ divided by $M$
+is $f$. This is precisely the bijection
+\texttt{split} and its relation \texttt{split\_eq},
+since $P>0$. In particular $a,f$ are independent
+uniform labels on their respective grids. Under a
+coordinate change the same bijection sends
+$(f,a)$ to $(L_\gamma f-t,L_\gamma a+t)$, with
+$t$ the integral carry depending on $f$, the
+\texttt{carry} clause. Use the grid gaps for
+$2f,p$ of C3. The formal lower bounds in maximum
+norm imply the same lower bounds in Euclidean norm.
+
+Use the scalar
+\xLean{ThetaGates/Theta.lean\#L23-L67}{definitions}
+with $\tau\in\mathbb H$, writing
+$\eta=e(\tau/24)\prod_{m\ge1}(1-e(m\tau))$.
+The four functions $\theta,T_j,S,R$ are respectively
+\texttt{theta}, \texttt{even}, \texttt{oddNorm} and
+the pair \texttt{evenNorm}. The argument in a row
+of \texttt{raw} is $f+\sigma w$, with \texttt{false}
+giving plus and \texttt{true} minus.
+By \xLean{ThetaGates/TripleProduct.lean\#L241-L274}
+{\texttt{odd\_eq}, \texttt{theta\_zero} and
+\texttt{theta\_deriv}}, with $X=e(z_f)$ and
+$B_2(t)=t^2-t+1/6$,
+\[
+  S(f)=-i\,e\big(B_2(f_2)\tau/2+f_1(f_2-1)/2\big)
+      (1-X)\prod_{m\ge1}(1-e(m\tau)X)(1-e(m\tau)/X),
+\]
+and the zeros of $\theta$ are simple and exactly
+$\Lambda=\mathbb Z+\tau\mathbb Z$. This product
+formula applies to real $f$, which accounts for
+every complex argument. The
+\xLean{ThetaGates/ThetaSeries.lean\#L195-L203}
+{shift formula} for $m,n\in\mathbb Z$ multiplies
+$\theta(z)$ by $e(-n^2\tau/2-nz+(m+n)/2)$
+at $z+m+n\tau$. Finally
+\xLean{ThetaGates/TripleProduct.lean\#L353-L355}
+{\texttt{addition}} takes the two rows
+$(T_0,T_1)(z\pm z_w)$, in that order, to determinant
+$\theta(2z)\theta(2z_w)$.
+
+Substituting the definitions cancels the factors
+involving $f_2$ apart from $z=z_f$. Thus for
+$p\ne0$ the analytic expression for a row is
+\[
+   \eta\, e(2\sigma w_2 z+w_2 z_w)
+       (T_0,T_1)(z+\sigma z_w)/\theta(z)^2 .
+       \tag{XT.1}
+\]
+In particular C3 gives the bound $U$ for the root
+mean square of log singular values on its boxes.
+
+Apply \xLean{ThetaGates/ThetaMatrixProofs.lean\#L10-L12}
+{\texttt{Gates.holds}}. In its
+\xLean{ThetaGates/ThetaMatrix.lean\#L50-L96}
+{notation} let the half $w$ have $2w$ in the
+centered square for each $p\ne0$. This satisfies
+the only constraint on the half, congruence to $p$
+after doubling. The block is \texttt{raw} for $p\ne0$,
+the identity otherwise. On the output of those
+blocks \texttt{wave} has entries $e([a,\sigma p])/N$
+with $p$ in the frequency grid. Thus its column
+under translation of $a$ by $t$ has multiplier
+$e(-[t,\sigma p])$. Use the fields
+\texttt{wave}, \texttt{frequency}, \texttt{shift}
+of the \xLean{ThetaGates/ThetaMatrix.lean\#L147-L196}
+{formal theorem}. The wave is unitary and replacing
+$f$ by $f+t$ for integral $t$ multiplies rows by
+$e([t,\sigma p])$. This is precisely output
+translation by $-t$. The formulas apply throughout
+the regular locus in $z$, by taking arbitrary
+real pairs $f$ there.
+
+The fields \texttt{unit\_total}, \texttt{holo\_total}
+give an invertible holomorphic total gate $\mathcal G$.
+By \texttt{turn} and the
+\xLean{ThetaGates/ThetaMatrix.lean\#L105-L132}
+{change-of-chart identity}, its input change for
+a modular matrix is a permutation of the $f$ register
+and a constant unitary on $(p,j)$ independent of $f$.
+The output change is the stated permutation with carry
+and leaves the bit unchanged. Indeed the required new
+frame is just $L_\gamma b_0$ modulo three. At level
+three these are representations, by \texttt{input\_one},
+\texttt{input\_mul}, and \texttt{dark} supplies a common
+normal finite-index subgroup killing both monodromies.
+
+In cusp coordinates take
+\[
+ \nu_j(f,p)=\min_{\pm}D(f_2\pm w_2+j/2)^2
+                        -D(f_2+1/2)^2+1/24,
+ \qquad D(t)=\operatorname{dist}(t,\mathbb Z)
+\]
+for $p\ne0$, zero at $p=0$. These are the formal
+orders, bounded by one and $2$-Lipschitz in $f$
+by the formula. The
+\xLean{ThetaGates/ThetaMatrix.lean\#L207-L219}
+{\texttt{order\_rat} and \texttt{cusp} clauses}
+apply in the cusp frame. For any positive multiple
+$d$ of $24(12NM)^2$, the block with columns multiplied
+by $e(-\tau\nu_j)$ extends holomorphically and
+invertibly over $e(\tau/d)=0$. The change of frame
+above transports this assertion, including the constant
+right unitary and fractional permutation, to every cusp.
+
+Intersect the subgroup above with the principal
+congruence subgroup at that denominator. This is a
+normal finite-index subgroup independent of the
+bottom parameter. In a cusp chart a positive
+translation belonging to it has width a multiple
+of the denominator, since the principal subgroup is
+normal and a negative lift cannot occur at level three.
+Compactify the finite cover by adding the centers of
+the cusp disks. The decomposition in Section~\ref{ycauchy}
+gives these disks and a compact complement. Throughout,
+divide energy upstairs by the degree over the fixed
+curve. We remove only one scalar from the entire
+gate, choosing analytic determinant roots locally.
+No choice of this root affects the action.
+
+\subsection*{Cusp correction and transport energy}
+
+Use the mask of auxiliary registers in X1. Fix $k,N,M$
+and the bottom temperature $-D<0$. With $f$ at
+$[-D,0]$ or $[-D,1]$ and the quantum register $(p,j)$
+at $1$ we obtain $I$ or $I_*$ respectively. Write
+$O_*$ for the prescription of $I_*$ on $(f,a,\sigma)$.
+Thus $I,I_*$ are input-invariant and $O_*$ is
+output-invariant, since the conditional unitary of
+the latter is controlled at $1$. This includes
+passage to other modular charts provided the frame
+is changed as above. We apply the energy, cutoff,
+smoothing and gauge results in Section~\ref{tensor:J}.
+
+Here is the regularity needed for the gauge applications.
+After a fixed identification on a chart the gate is a
+conditional matrix on the quantum register controlled
+by $f$. At $I_*$ its orbit is locally Lipschitz on the
+group of such matrices, by the matched estimate of X3
+applied to the relative gate. At $I$ the orbit is
+locally H\"older. Indeed elimination in X3 for a matrix
+at norm distance $\epsilon$ from the identity uses,
+at this fixed alphabet, finitely many shear parameters
+of size at most $C\epsilon$, plus scalar parts with
+drift at most $C\epsilon$. This follows from the
+nonvanishing pivots and the analytic bit factorization
+there. Equation (XP.1) gives a positive power of
+$\epsilon$ for fixed $k$. Both estimates hold also
+at translates by any compact family of conditional
+matrices, since conjugation changes the near-identity
+bound by a constant. All these constants are independent
+of $D$.
+
+The required inputs, including truncated rays and
+inverse images of the reference output on compact
+parts, lie in the closed convex $W$ hull of such
+translates at each fixed $D$. This uses the identification
+of $O_*$ with $I_*$ before the varying gate is applied.
+The estimates pass to that hull by convexity and $W$
+comparison, including strong continuity for sequences
+as in X3. The hole solutions with the interpolated
+sample data remain there by solving in the hull and
+using uniqueness after inclusion. On neighborhoods of
+the compact changes, disjoint from the punctures,
+the holomorphic gauge therefore produces $W$ maps on
+the required solutions by X3. This verifies the
+hypotheses of the gauge difference rule in both uses below.
+
+\paragraph{The matched calculation.}
+Take on the core the field $\psi_*=\mathcal G I_*$.
+For $y=\Im\tau\ge H_0$ in each cusp chart let
+$r_*(s)$ be the ray from $I_*$ multiplying input
+columns by $\exp(2\pi s\nu_j(f,p))$.
+It is a ray, possibly stationary, by the diagonal
+apartment of X3. In particular the distance of two
+such rays at a fixed time is given by the drift
+of the relative diagonal, since its phases also
+fix $I_*$. Use $\mathcal G r_*(y-H_0)$ for $\psi_*$
+there. As phases fix $I_*$ we may replace the
+multipliers by $e(-\tau\nu_j)\exp(-2\pi H_0\nu_j)$.
+Thus $\psi_*$ extends by an invertible holomorphic
+gate across the cusp. It is $W$ on the open tails
+including the added points, and Lipschitz on the
+compactification by the matched estimate. This
+description is single-valued by the choice of
+cusp widths and lifted cusp coordinates.
+
+Interpolate with $O_*$ by a sine-squared cutoff in
+the collars $H_0+1\le y\le H_0+2$, taking angle
+zero before and $\pi/2$ after each collar and
+linear angle inside. Write $U_0$ for the result,
+equal to $\psi_*$ on the core, and $V_0$ for the
+opposite interpolation. The collar distance bound
+from C3 uses the uncorrected field at $I_*$ for
+reduced horizontal coordinate on the base, since
+both the field and the reference are equivariant.
+Then use the ray speed for the correction, without
+needing equivariance of that correction.
+
+The joint cutoff bound gives
+\[
+   J(U_0)+J(V_0)\le J(\psi_*)
+        +81(\pi/2)^2(2U+32)^2/k^2.
+\]
+The change to $U_0$ has compact support in the open
+$W$ tails. Thus $J(U_0)\ge J(\psi_*)$ by minimality,
+giving the cutoff term as an upper bound for $J(V_0)$.
+Now pass from $\psi_*$ to $V_0$. They agree near
+every cusp center. For the input pair stop the reference
+rays by continuing constantly above $H_0+3$. For the
+other input use $\mathcal G^{-1}V_0$ up to this height
+and the same constant continuations. Both are Lipschitz,
+and the gauge comparison only needs a neighborhood
+of the support of the change. Thus
+$J(\psi_*)-J(V_0)$ is at most the energy of the
+first truncated input, by nonnegativity for the second.
+The former costs at most $81\cdot3\cdot16^2/k^2$
+by C3. This proves the required reference estimate.
+
+\paragraph{Lowering the fractional register.}
+Take $\psi=\mathcal G I$ on the core. Over
+$H_0\le y\le H_0+L$ use as input a constant-speed
+segment from $I$ to $r_*(L)$ and then continue with
+the unchanged ray, applying $\mathcal G$ throughout.
+Take $L$ positive and at least $k\log M$. This gives
+a H\"older field on the compactification with uniform
+bounds in $D$. In fact the segment length is bounded
+by the ray length plus $d(I,I_*)=\sqrt{2\log M}$.
+The uniform local estimates above then give the
+claim by the finite chart cover, including at seams
+by splitting paths at the seam. On the common deep
+tails the matched extension has uniform Lipschitz
+bound for fixed levels.
+
+Stop both inputs at height $H_0+L+1$. The gauge
+difference rule identifies $J(\psi)-J(\psi_*)$
+with the difference of input energies. Both inputs
+are Lipschitz, constant on the core, and depend
+only on $y$ on each lifted cusp. The signed
+integrals vanish by the area bound. Thus per unit
+horizontal width the difference is
+\[
+ \frac{d(I,r_*(L))^2-d(I_*,r_*(L))^2}{2L}
+ \le b_*(I)-b_*(I_*)+\frac{d(I,I_*)^2}{2L}.
+\]
+Here $b_*$ is the Busemann function times the ray
+speed, zero for a stationary ray. Apply the quadratic
+convexity bound to $r_*(L)$ on the segment ending
+at $r_*(S)$, subtract the squared ray distance,
+divide by $2L$, then send $S$ to infinity. This
+gives the displayed inequality including the
+quadratic remainder.
+
+The fractional mesh is indexed by the first
+$\log_2 M$ binary digits in each direction. For
+a digit at depth $j$ omit that digit in all rates
+by setting it to zero, keeping the fixed mesh shift.
+The velocities of the two rays in the diagonal
+apartment differ by at most $32\cdot2^{-j}/k$ by
+the $2$-Lipschitz bound above. If $b'$ is the
+new scaled Busemann function then $b_*-b'$ has
+Lipschitz constant at most this velocity difference.
+Indeed compare the four squared distances of two
+test points to the two endpoints at time $S$ by
+the four-point bound, divide by $2S$ and pass to
+the limit. Lower that digit alone, one at a time
+along a chain from $I_*$ to $I$. For $b'$ the
+change contributes zero since this entire ray
+keeps the omitted factor fixed at its initial state.
+Squared distances add and the constant difference
+disappears upon division by $2S$. Each step has
+length $\sqrt{\log2}$, so the two geometric sums
+give the charge of C3. The remainder per unit
+width is at most $1/k$. This proves (E.1) with
+room for the later smoothing cost.
+
+\subsection*{Quantum knot comparison}
+
+Fix $\tau$ in the core. Move $z_f$ on the disks of
+Section~\ref{xdisk}, using lattice $\Lambda$ shifted
+by $\beta=(1/3,0)$ in label coordinates. For $k$
+as in C3 the covering radius, with $d_0=4B$,
+and the hole separation meet the assumptions there.
+Take common truncations by large parallelograms
+parallel to unit lattice cells, with sides through
+halfway positions between neighboring rows of
+hole centers. The fixed starting values fit inside.
+The domain with holes removed is connected since
+these finitely many disks are disjoint and inside
+the parallelogram. Let $\zeta(f)$ denote the disk
+coordinates at a boundary parameter. A common
+success means that for every $f$
+\[
+   |\zeta(f)-z_{n(f)+\beta}|\le e^{-2k}
+\]
+for the corresponding integral pair $n(f)$. On
+any failure set all $n(f)=0$. At fixed $k,N,M,\tau$
+the whole failure probability can decay exponentially
+with the truncation radius. This follows by the
+finite union bound and (XD.2), taking the additional
+exceptional fraction below the same bound.
+A quantum knot is the product in coordinates
+$f,a+n(f),\sigma$ with $f$ at $[-D,0]$ and both
+remaining factors quantum at $1$.
+
+\paragraph{An entire gauge.}
+In (XT.1) multiply by $\theta(z)^2$, using
+$z=z_f$ at the initial point and varying $z$
+on the disks. The new matrix is entire. Its
+determinant is
+\[
+    \eta^2 e(2w_2 z_w)\,\theta(2z_w)\,U_1(z),
+          \qquad U_1(z)=\theta(2z).
+\]
+
+The constant factor is nonzero. The determinant
+has simple zeros at the half-lattice, hence the
+kernel at each such node is one-dimensional.
+Kernels are unchanged by lattice shifts, since
+before multiplication such shifts act from the
+left by an invertible diagonal and the multiplier
+changes by a nowhere vanishing holomorphic factor.
+Extend this identity across the nodes by continuity.
+
+For each of four classes modulo $\Lambda$ choose
+a special unitary sending the first vector to a
+unit vector on this kernel, by orthogonal completion.
+At each class use the unipotent factorization of C3,
+taking a fixed list of upper and lower types, with
+zero coefficients if needed. For clarity the pivot
+can be effected by the same signed swap word with
+all parameters set to zero when no swap is needed,
+and the slots for the two eliminations and the
+diagonal word are then fixed. Use the following
+interpolator for a class, summing over its nodes
+modulo $1$,
+\[
+       F(z)=U_1(z)\sum_t\frac{\pi\cot(\pi(z-t))}
+                                      {U_1'(t)} .
+\]
+Since $U_1$ is $1$-periodic the formula is
+representative-independent. The estimates of C3
+give normal convergence off the nodes. Removal
+of the poles gives value one on this class and
+zero on the others. Multiply each unipotent
+coefficient by the interpolator of its own class
+and take the product of these four words on the
+right. The first column now vanishes at every
+node, so divide it by $U_1$ holomorphically. Call
+the resulting block $\widetilde G$. It has constant
+nonzero determinant, hence entire inverse. All
+modifications omit $p=0$.
+
+\paragraph{Cost and comparison.}
+Off the nodes compute each modification cost at
+$I$ by isometry, summing over its right factors
+and assembling all blocks before charging a
+factor. The factors for $\theta^2$ and $1/U_1$
+are diagonal and depend on the quantum index
+only through the bit and the indicator of $p=0$.
+Their cost is bounded by the ghost statistic rule
+in X3 applied to these two statistics. For a shear,
+the coefficient is $c(p)F(\zeta(f))$, $|c(p)|\le2$,
+with $c(0)=0$. Express $c(p)/2$ as the sum of
+two unit phases. Each phase is implemented by
+conjugation with a diagonal on the quantum register,
+fixing $I$. Thus it suffices to estimate the shear
+with coefficient $2F$ on a single bit independent
+of $p$. Move the bit to zero, use the matched
+estimate, and move it back. Applying C3 now gives
+the modification cost there, using in the mean
+over successful exits also the fourth moment
+from (XD.2). This proves the bound $U^3$ for
+the two modifications together in C3.
+
+At the hole center the left multiplier is precisely
+the translation by $-n(f)$ in the output. Applied
+to the unshifted product it gives the quantum knot
+defined above, with the indicated plus sign in the
+product coordinates. The unperturbed right block
+at $z_\beta$ uses no $f$ dependence, so the matched
+bound applies to it. For the remaining perturbation
+use the quotient and Taylor estimates of C3.
+Specifically, the common left subtraction and
+division by $\|w\|$ cancel in that quotient,
+and the determinant of the quotient for $p\ne0$
+is independent of $p$ by (XT.1) and the determinant
+calculation above. Its scalar factor uses only
+the zero-frequency indicator on the quantum side.
+
+The remaining determinant-one bit matrices are
+the identity at zero and have Taylor bounds
+$e^{20Uj}$ for $j\ge1$. The uniform analytic
+estimate of X3 applies since $k\ge\log 8+20U$.
+
+On failure use only the entire modified gate.
+At fixed levels its log norms and those of its
+inverse are bounded on the whole truncation by
+a polynomial in its radius. Indeed outside the
+node disks of C3 this follows from the same
+growth bounds and the constant nonzero determinant.
+Apply the maximum principle entry by entry across
+the node disks, increasing the radius by one in
+the bound. This includes any exceptional interior
+endpoint arbitrarily close to a node. Compare
+through $I_*$ and $O_*$ to apply the matched bound,
+paying at most $2\sqrt{2\log M}$ extra. Hence
+the failure contribution is arbitrarily small
+uniformly in $D$ as the truncation grows.
+
+At fixed truncation apply X3 to the entire modified
+gate on the disks with common parameter and input $I$.
+All matrices and inverses range over compact sets,
+and the uniform conditional continuity already
+verified applies. Comparing its $W$ map to the
+quantum knot boundary as in Section~\ref{xdisk}
+proves the distance bound $U^4$ from $\mathcal G I$
+to the knot center, including the modification
+at the starting point. All estimates concern one
+common outer choice at each $\tau$ for the finite
+label list. No regular dependence of the chosen
+disks on $\tau$ is needed.
+
+\subsection*{The mask and classical descent}
+
+We use \xLean{Fuel/MaskLawsProofs.lean\#L10-L14}
+{\texttt{ThermalInput.Bottoms.holds}}.
+For its
+\xLean{MetricCompletion/ThermalParameters.lean\#L67-L89}
+{thermal input} take the archimedean system of
+Lemma~\ref{tensor:selection}, with step, upper
+bound and charge all $B_{\rm site}^{-1/2}$ for
+positive site count $B_{\rm site}$, a separate
+index from the box bound $B$. Thus the required
+lower comparability constant is one. Take $k$ as
+here, $k\ge1$, and use the bottom parameter tending
+to infinity along a free ultrafilter. The actual
+mask assertions are at each $D\ge0$.
+Take base two and
+\xLean{MetricCompletion/Policy.lean\#L70-L88}
+{the regular auxiliary policy}, allowing polynomial
+and dyadic auxiliaries of bounded log rate. These
+are available by Lemma~\ref{tensor:cat}. Use
+the interpolation system and template laws of
+Lemmas~\ref{tensor:W} and \ref{tensor:wire}.
+Take replica exponent zero, so the formal page is
+the alphabet of all site words, the raw unit is
+$k/\sqrt2$, and the flask on $[b,t]$ is the GHZ
+register at raw temperatures $kb,kt$.
+
+For the
+\xLean{CentroidCosts/MaskLaws.lean\#L27-L71}
+{bottom laws} take $X$ the fractional alphabet,
+$A=(\mathbb Z/N)^2$ and $Q$ the bit. These are
+finite nonempty and $A$ is an additive abelian
+group. The blank is an additional constant mask
+$b'$ with alphabet $A$ at $[-D,0]$. The map
+\texttt{offset} takes shifted coordinates to
+ordinary ones by subtracting $n(f)$, so the
+formal loop knot is precisely the quantum knot.
+The classical knot uses instead the GHZ interval
+$[-D,1]$ on $a+n(f)$ with the other factors unchanged.
+
+Use the end of the
+\xLean{CentroidCosts/BottomRays.lean\#L59-L90}
+{ray} decreasing the bottom on
+\[
+                       a+\alpha(f)-U_0'b'
+\]
+with $U_0'$ an automorphism of $A$. In base units
+the speed is $\sqrt{\log|A|}$. Initially take $\alpha=0$
+and the identity automorphism, in the trivialization
+on the common cover. The \texttt{knot} and
+\texttt{boundary} clauses identify motion toward
+this end for time $1+D$ on the knots and on their
+$W$ center with replacement by the respective
+classical objects, mask included. For this use
+$n(f)$ on the circle is a finite-valued step
+function with measurable fibers, so it gives
+\texttt{Simple} boundary data.
+
+The formal center agrees with our center by
+\xLean{Arena/CalculusProofs.lean\#L20-L22}
+{\texttt{ThetaGates.Edge.holds}}. Indeed the
+closed target here is complete with the disk
+structure of Lemma~\ref{tensor:W}, and the
+\texttt{converges} field at the compact singleton
+zero applies to the continuous approximations of
+Section~\ref{xdisk}, whose mean distance tends to
+zero. The \texttt{transport} clause gives the same
+conclusion in every local frame. If $f'=e_0 f$,
+$a'=La+t(f)$, the same end has distinguished
+coordinate $a'-t(e_0^{-1}f')-Lb'$. Here $L$ is
+invertible modulo $N$, the bit is unchanged, and
+this is the required form with
+$\alpha=-t\circ e_0^{-1}$.
+
+For clarity the formal \texttt{Ray.flow} at time
+$t$ from $x$ minimizes $d(x,p)^2+2t b(p)$, where
+$b$ is the scaled Busemann function for the given
+ray $R$ with speed $v$. This is the end flow used
+here. Indeed the chord point at fraction $t/s$ from
+$x$ to $R(s)$ for $s>t$ minimizes
+\[
+ (1-t/s)d(x,p)^2+2t b_s(p),\qquad
+ b_s(p)=\frac{d(R(s),p)^2-v^2s^2}{2s},
+\]
+by the two-point variance formula. We have
+$b_s(p)\ge b(p)$ by expanding the square around
+$vs$, with pointwise convergence as $s\to\infty$.
+The chord points stay bounded. Comparing first at
+them and then at the limiting minimizer proves they
+are a minimizing sequence for the limiting cost,
+hence converge to its minimizer by strong convexity.
+Rescaling the distance multiplies both terms of
+that cost by the same factor.
+
+Tensor $\psi$ with the mask and apply this motion
+to the entire field. This does not raise $J$.
+Tensoring adds zero energy, and motion toward
+an end is a limit of geodesic interpolations with
+constant fields at fraction $(1+D)/s$ toward
+the ray point at time $s\to\infty$. These are
+contractions, so the convergence on the compact
+range is uniform. Use convexity and lower
+semicontinuity. The same contraction and the
+transport calculation put the moved field within
+$U^4$ of the classical knot center on every sheet,
+in the local frame. The H\"older bound remains
+uniform in $D$ for fixed other data.
+
+Take the pointed limit with reference $[-D,0]$
+on $s,b'$ and the quantum bit at $1$. Every classical
+knot is at bounded distance for fixed levels. Indeed
+at the common interval every label permutation fixes
+the product, and the hot reading has fixed finite
+speed. The core comparison at a single point and
+the uniform H\"older bound now put the whole
+compactified field in a common bounded ball.
+The limiting field retains the energy upper bound
+by Section~\ref{tensor:J}. It retains the core
+comparison by the same finite-valued boundary
+approximation at each $\tau$.
+
+Approximate on the compactification within one
+in distance and $1/k$ in normalized energy from
+above by a Lipschitz field, using the recovery
+result in Section~\ref{tensor:J}. Average the
+deck transforms of this field, including their
+target actions, by the finite metric barycenter.
+These are $W$ isometries over holomorphic deck
+maps, and their average is equivariant and
+Lipschitz. Its cost is bounded by the same bound
+by Jensen for the geodesically convex lower
+semicontinuous energy.
+
+To see this in the space of fields, keep a
+common Lipschitz bound and use the integrated
+square metric on this compact surface. Convergence
+with this bound implies uniform convergence,
+by the fixed positive volumes of small balls.
+This complete convex space has pointwise
+barycenters by their contraction estimate, so
+the assertion follows by the barycenter rule of
+Lemma~\ref{tensor:cat}. The core comparison
+persists, since the same center is available on
+all sheets. Denote the resulting field by $\Psi$.
+On the punctured surface the invariant primitive
+gives this same total cost. On the cover the
+Lipschitz map on the compactification has a
+bounded density there and the added points are
+null. It is admissible for the heat comparison,
+since its compactified Lipschitz bound gives a
+hyperbolic Lipschitz bound as well. Indeed
+$y\,|d e(\tau/d)/d\tau|$ is bounded at infinity
+at each cusp of width $d$. This particular
+Lipschitz bound may depend on the levels.
+
+\subsection*{Identification and heat comparison}
+
+Discard the constant mask and bit for comparisons
+between classical centers. Their boundary readings
+are $S=a+n(f)$ modulo $N$, at upper temperature
+one above lower temperature zero. They have lower
+control, which passes to the center. For $S_0=\lfloor
+s\rfloor$ the step reading we have
+\[
+    H(S\mid S_0)=2\log P+H(S_0\mid S),
+\]
+since $a$ is uniform independently of $f$, and
+the ratio of the two alphabet sizes is $P^2$.
+The shortest correction to the floor of $(S-b)/P$
+for predicting $S_0$ has bounded mean square
+as computed in C3 by (XD.2) and the inverse frame
+bound. This predicts modulo $N/P$, since changing
+a lift by $N$ adds exactly the side length. The
+discrete Gaussian comparison of X1 therefore
+applies to the missing correction even conditional
+on the boundary parameter and $S$. By (X.1)
+and concavity of square root, comparison with the
+constant step gives the distance $\le\sqrt r+U$
+at the center.
+
+Test the same lower-controlled classical readings
+with the query
+\[
+   (1,\tau)\{s\}+(\zeta(f)-z_f)/P,
+\]
+using the same holomorphic disks as for the quantum
+knots. At success replace $\zeta(f)$ by
+$z_{n(f)+\beta}$ at cost bounded by X3. The resulting
+row is evaluated on the real pair
+\[
+ \{s\}+(n(f)+\beta-f)/P
+           \equiv (S+\beta-b)/P\pmod{\mathbb Z^2}.
+\]
+This uses $P\mid N$ and hence $N/P$ integral.
+
+Given $S$, send the difference from the bounded
+representative of this congruence. Its mean square
+and entropy and the drift of the corrected row have
+the bounds of C3. Thus X3's refinement estimate
+applies. On failure refine by the entire label.
+At fixed levels this has bounded cost and the drift
+grows at most linearly in the radius, so the failure
+contribution can be made less than one simultaneously
+with the preceding failure choice. The needed
+frequencies have modulus $\le2\pi$ and the bounds
+are independent of the list length. By holomorphic
+action and comparison the center passes the original
+query at displacement $\le U^2$. This reasoning
+also works before the pointed limit, with all
+bounds uniform in $D$.
+
+On the same box normalize the frame for $A(\tau)$.
+By X3 the canonical restrictions pass the same
+test with the estimates of C3. The corresponding
+midpoint bound applies uniformly in the upper
+limit over symmetric bands. Indeed at fixed $k$
+from any varying sequence of test points take a
+subsequence converging in a compact chart and
+choose frames continuously there. The canonical
+restrictions change by $o(1)$ by continuity and
+contraction. On the classical readings the limiting
+query differs by parameters uniformly tending to
+zero, since the fractional parts are bounded. The
+small-parameter estimate of X3 gives $o(1)$ in
+displacement at fixed $k$ uniformly on the readings,
+hence at their centers. The lower bound on the
+midpoint for that fixed row and fixed Fourier list
+proves the same identification for that sequence.
+This avoids any assertion of uniform convergence
+of the chosen holomorphic disk families.
+
+Take $G=\Psi^{\otimes2}$. Thus the energy and core
+comparison statements of C3 hold after restoring
+the spectators. On any smaller core the knot
+comparison uses the constants of that smaller core.
+In fact for quantum and classical identification
+at a point the only losses involving the ambient
+cutoff occur in the energy estimate alone.
+The smoothing tolerance in
+distance is one on the whole cover.
+
+We spell out the scope of the heat comparison.
+Use a homogeneous Lipschitz field $F$ on the full
+pad of two pairs with the initial error $\eta_0$
+of C3. Restrict canonically to the symmetric bands
+and append the constant spectators to obtain $F_0'$.
+Do likewise for the homogeneous field of four real
+markers, obtaining $B_0$. The initial field and
+marker field are uniformly hyperbolic Lipschitz
+across the bands for fixed $k$ by contraction.
+The marker bound is also uniform in $k$, as in C3.
+At any point choose an isometry carrying $i$ to
+that point. Its logarithmic singular values are
+opposites of half the distance up to signs. Indeed
+the orthogonal factors fix $i$, and
+$\operatorname{diag}(e^s,e^{-s})$ takes $i$ to
+$e^{2s}i$, at distance $2|s|$ by vertical
+integration and the lower bound from $|d\log y|$.
+Apply (X.6) and the dilation bound following it.
+The distance from the marker field to $F$ is
+constant before restriction by equivariance,
+bounded using the common step at $i$.
+
+Both enlarged initial fields and $G$ have the same
+isometric monodromy and are admissible for
+Section~\ref{tensor:heat}. In a finite cover
+killing the monodromy use the closed symmetric
+comparison of Section~\ref{tensor:J} at fraction
+$1/2$ after interpolating both fields to a
+common invariant constant across a unit-width
+strip receding into each cusp. The right-hand
+costs of these changes tend to zero as in X2.
+Use nonnegativity of the Dirichlet integrand to
+exhaust the original fields and divide by the
+degree. Since the midpoint has nonnegative cost,
+this gives
+\[
+    \int|\nabla d(B_0,G)|^2\,dA
+                         \le4(J(B_0)+J(G)).
+\]
+The distance descends to the fixed level-three
+curve. Apply the rectangle and vertical-line
+Poincar\'e calculation of C3 to this locally
+Lipschitz distance. All finite rectangles there
+use the ordinary one-dimensional fundamental
+theorem on lines, and the integration by parts
+on a finite tail interval has a nonpositive
+upper-end boundary term. Increasing the intervals
+therefore requires no decay hypothesis on values.
+This gives exactly the integrated bound for
+$\Delta=d_2(F_0',G)$ in C3 using the common
+core of height four for the mean, and the full
+core of height $H_0$ for the approximation.
+In particular the tail-area coefficient is
+absolute.
+
+Apply the evolution variational inequality with
+test field $G$ to the heat field $F'_t$ of $F'_0$.
+Integrating up to $t>0$ and using monotonicity
+of energy gives
+\[
+   \tfrac12 d_2(F'_t,G)^2 + tJ(F'_t)
+                         \le\tfrac12\Delta^2+tJ(G).
+\]
+Dropping each term on the left in turn gives the
+two estimates in E3 by triangle inequality.
+
+The heat construction by disks preserves the
+constant spectator factors and cap conditions, by
+compatibility with the closed $W$ embeddings in
+X1. Remove the spectators, which change neither
+the cost nor the motion. For fixed $k$ the
+restricted initial fields converge locally uniformly
+in the common ambient completion of X2 to the field
+in the full pad, by contraction, exhaustion and
+compactness of images of compact sets. The fixed-time
+convergence and growth bounds of
+Section~\ref{tensor:heat} apply with just their
+common Lipschitz bound. In particular no Lipschitz
+constant for $G$ enters this limit. Lower
+semicontinuity from X2 gives the required
+inequality on final energies, and exhaustion gives
+the motion bound. By homogeneity of the initial
+field, disk equivariance keeps the motion constant
+pointwise on the full pad. Thus its integrated
+square is the pointwise square times the fixed
+area. This proves the fixed-input estimates used
+for (A.2), with the numerical conclusions and
+choice of $H_0$ as in C3 and E3.

@@ -1,0 +1,814 @@
+--- a/exponential-graph.tex
++++ b/exponential-graph.tex
+@@ -584,4 +584,11 @@ Theorem~\ref{relative} and Corollary~\ref{pila} allow
+ the multiplicative projection to be fixed while the
+ equations on the logarithms vary.
++For arbitrary complex coefficients Theorem~\ref{translates}
++gives a finite list of translates of connected subtori over
++a fixed coefficient field of finite transcendence degree.
++Their directions have PR bounds in dimension and defining
++degree alone. Corollary~\ref{complexusc} applies this to
++the full graph. For torsion cosets Corollary~\ref{incidence}
++measures the loss in terms of an intersection dimension.
+ 
+ \subsection*{Floors}
+@@ -2721,4 +2728,17 @@ polynomial on the corresponding coordinates of the graph.
+ \end{proof}
+ 
++If $a\ge1$, one may even replace $H^{c(D)}$ in the
++exponent of Corollary~\ref{mixedmeasure} by
++\[
++ (H^2+H)^{E},\qquad
++ E=(2\uparrow^8)^{[c_*(a+2)]}\max(D,c_*).
++\]
++Indeed among any $a+2$ coordinates one is a fixed algebraic
++input. Its primitive polynomial has degree at most $H$ and
++coefficients of modulus at most $2^H\exp(H^2)$ by the
++height formula in Section~\ref{sizes} and expansion in the
++roots. Thus use $\mathcal D(D,a+1,1,E)$ at $H^2+H$.
++This improves the bound since $3E<c(D)$.
++
+ For example take $\alpha_1=1$, $\beta_1=2$ and the real logarithm.
+ For every $0\ne P\in\scrP_3(H)$,
+@@ -2897,5 +2917,5 @@ bit operations. If $n\ge1$ and the output integer has $s$ bits,
+ a second bound for the same algorithm is
+ \[
+- (4s+20)^{11e_n},\qquad
++ \max(4,s)^{5e_n},\qquad
+  e_n=(2\uparrow^8)^{[c_*(n+1)]}\max(2n+1,c_*).
+ \]
+@@ -2921,14 +2941,16 @@ $\theta,L,t_3,\ldots,t_n$ for $n\ge2$.
+ Let
+ \[
+-                 T=\lceil t_{n-1}\rceil,\qquad H_n=2T+20 .
++  T=\lceil t_{n-1}\rceil,\qquad
++  H_n=\max(4,\lceil\log t_n\rceil).
+ \]
+ The sequence is increasing by induction, as $t_1>t_0$ and
+-$f(x)=(3/2)^x$ is increasing. In particular $Z_j\le T$.
+-The nearest integer to $t_n$ is at most $2^T+1$. Also
+-$t_n<2^s$ and $\log_2(3/2)>1/2$, so $T\le2s$.
++$f(x)=(3/2)^x$ is increasing. Thus
++$0<Z_j\le Z_n=\log t_n\le H_n$. Integrating $2/(1-u^2)$ from
++zero to $1/5$ gives $L>2/5$, whence $T\le3H_n$.
++Also $t_n<2^s$, so $H_n\le\max(4,\lceil s\log2\rceil)\le\max(4,s)$.
+ 
+ For $n\ge2$ we can apply $\mathcal D(2n+1,n,1,e_n)$ at
+ $H_n$. To see the hypothesis on any $n+1$ coordinates,
+-if either $W_1$ or $W_2$ occurs use its defining equation.
++if either $W_1$ or $W_2$ occurs use $2W_1-3$ or $8W_2^2-27$.
+ Among the remaining coordinates we have $U$, the entries
+ $Z_1,Z_2,Z_3$ that occur in the system, and the $n-2$ groups
+@@ -2937,15 +2959,23 @@ $Z_1,Z_2,Z_3$ that occur in the system, and the $n-2$ groups
+ \]
+ omitting $Z_{n+1}$. The first three arguments are multiples of
+-$L$ by $1,3/2,3\sqrt6/4$. Two such arguments give a
+-relation by equating their squared ratios to that of their
+-multipliers. A pair from one group expresses $L$ as
++$L$ by $1,3/2,3\sqrt6/4$. Two such arguments have one of
++the relations
++\[
++             2Z_2=3Z_1,\qquad 8Z_3^2=27Z_1^2,\qquad
++             2Z_3^2=3Z_2^2.
++\]
++A pair from one group expresses $L$ as
+ $Z_{j+1}/W_j$, so it gives a relation with any of those three
+ arguments or with a pair from a second group. After clearing
+ denominators these are nonzero integer polynomials of degree at
+-most four with coefficients of modulus at most $216$. In the
+-absence of these configurations one can take at most $n$
+-entries. Thus the extra hypothesis holds. The size bounds
+-for the equations \eqref{toweq} and for the nearest integer
+-test also hold. Since the correction is the point itself,
++most four with coefficients of modulus at most $27$.
++In the absence of these configurations there are at most $n$
++entries, counting $U$, at most one entry per group and at most
++one further entry, either an early argument or a second member
++of one group. Thus the extra hypothesis holds. For a nearest
++integer $m$ to $t_n$ take $W_n-2W_1+3-m$, of value $t_n-m$.
++Since $m\ge2$ and $|3-m|\le t_n$, this and \eqref{toweq}
++satisfy the size bounds at $H_n$ even when rounding up.
++Since the correction is the point itself,
+ \begin{equation}\label{floorbound}
+                \dist(t_n,\Z)\ge \exp(-H_n^{e_n}).
+@@ -2953,4 +2983,18 @@ test also hold. Since the correction is the point itself,
+ For $n=1$ the same inequality is immediate.
+ 
++In fact $H_n$ for $n\ge2$ is the least common integer bound
++for the point and these rank-$n$ hypotheses in the stated
++graph coordinates. For necessity use
++$U,Z_1,W_2,\ldots,W_n$. Any nonzero integer polynomial
++relation has a nonzero coefficient polynomial in $W_2$
++vanishing at $t_2$ by independence of the other entries over
++$\Qbar$. Such a polynomial is divisible in $\Z[X]$ by
++$8X^2-27$. Its lowest nonzero coefficient has modulus at least
++$27>e^3$. For the approximate hypothesis at a smaller $H$
++bounding the point, the isolating equations \eqref{toweq} still
++have the required size for $H\ge2$. Hence every approximate
++witness at the prescribed threshold would already vanish at
++the point. This proves necessity, since also $H\ge Z_n$.
++
+ \paragraph{Integer algorithm.}
+ We use outward rounding with successive square
+@@ -3005,5 +3049,5 @@ $f,f'$ are at most $A$, so the widths satisfy
+ For $p\ge8H_n^{e_n}$ the latter bound through $n$ is less than
+ $\exp(-H_n^{e_n})$. Indeed $\log_2(32p)\le p/4$,
+-$\log_2 n+n(T+1)\le H_n^{e_n}\le p/8$, and $5\log2>1$.
++$\log_2 n+n(T+1)\le5nH_n\le H_n^{e_n}\le p/8$, and $5\log2>1$.
+ Thus by induction every input upper endpoint is at most
+ $T+1\le p$ and there is no abort. By \eqref{floorbound}
+@@ -3012,7 +3056,8 @@ $p\le R=16H_n^{e_n}$.
+ 
+ \paragraph{Cost.}
+-A generous bound on the total bit operations is
++Write $P=H_n^{e_n}$, so $R=16P$. A bound on the total bit
++operations is
+ \[
+-                    2^{100}(n+R)^{10}.
++                     2^{60}nP^4\le P^5 .
+ \]
+ For clarity, take a fixed multitape machine using binary
+@@ -3035,10 +3080,12 @@ $2^{20}m^3$ operations. For example one can shift a copy of
+ the fractional bits and use repeated shifts by one for grid
+ division. The final multiplication uses at most $p$ successive
+-multiplications by three and at most $p$ shifts. With at most
+-$R$ trials, $n$ steps per trial and $p$ root steps per endpoint,
+-even $2^{24}m^3$ per root step including initialization, final
+-multiplication and tests gives the stated bound, including
+-binary input and output. This is at most $(4s+20)^{11e_n}$
+-since $H_n\le4s+20$, $n\le H_n^{e_n}$ and $H_n^{e_n}>2^{150}$.
++multiplications by three and at most $p$ shifts. Charge $2^{24}m^3$
++per root step including initialization, final multiplication,
++binary input and output and all tests. With two endpoints and
++$n$ steps this gives at most $2^{37}np(n+p)^3$ per trial.
++The sum of the dyadic precisions is below $2R$, so the total
++is at most $2^{38}nR(n+R)^3\le2^{60}nP^4$. Here
++$e_n\ge\max(60,n+5)$, so $2^{60}n\le4^{e_n}\le P$.
++This gives the bound in terms of $s$.
+ 
+ To give a bound in $n$ alone, note that $H_n\le e_n$.
+@@ -3047,5 +3094,5 @@ $B_{j+1}=2^{B_j+1}$ gives $t_j\le B_j$ and
+ $B_j+2\le2\uparrow\uparrow(j+3)$ by induction.
+ Thus $H_n\le 2\uparrow\uparrow(n+3)$, using
+-$T\le B_{n-1}$ and $2x+16\le 2^x$ at $x=2\uparrow\uparrow(n+2)\ge16$.
++$H_n\le\max(4,T)$ and $T\le B_{n-1}$.
+ For $n\ge2$ use $2n+1\ge n+3$, and for $n=1$ use
+ $2\uparrow^4 3=2\uparrow\uparrow 65536$.
+@@ -7458,4 +7505,56 @@ $\Qbar$ vanishes on the common zero set by ideal membership.
+ The largest independent subset has the required cardinality.
+ 
++\subsection{A partition for all local ideals}
++
++\begin{corollary}\label{germideal}
++Let $S$ be given by a formula as in Theorem~\ref{defideal}.
++For $K=\Q$ or $\Qbar$ write $I_K(S,p)$ for the ideal of
++polynomials over $K$ vanishing on $S$ in some neighborhood
++of $p$. In PR time one can give a finite definable partition
++of the space of centers $p$, with generators for both ideals
++on each piece, and a definable positive radius on which the
++ideals are realized. The assertion includes subsets of $\C^n$
++given in real and imaginary coordinates, with the ideals taken
++in the $n$ complex coordinates.
++\end{corollary}
++\begin{proof}
++Take the nonempty connected real analytic cells $C_i$ of $S$
++from Theorem~\ref{cells}. With Euclidean closures put
++$J(p)=\{i:p\in\overline{C_i}\}$. Then
++\[
++              I_K(S,p)=\bigcap_{i\in J(p)}I_K(C_i).
++\]
++Indeed every neighborhood of $p$ meets each incident cell in
++a set containing a nonempty relatively open part. Use analytic
++continuation on that cell. Conversely the radius
++\[
++ \tfrac12\min\big(\{1\}\cup
++             \{\dist(p,C_i):i\notin J(p)\}\big)
++\]
++excludes all other cells. Use the unit ideal for the empty
++intersection. Both incidence and the infima in the formula
++for the radius have first-order definitions. Partition by
++the finitely many incidence patterns and discard empty
++pieces by Theorem~\ref{decision}.
++
++For each pattern apply Theorem~\ref{defideal} to the union of
++the indicated cells. In the complex case first compute its
++ideal over $\Qbar$ in the $2n$ real coordinates. Take the
++common complex zero set of the generators and its constructible
++image by $(u,v)\mapsto u+i v$. A polynomial over $\Qbar$
++vanishes on the required set exactly when its pullback belongs
++to the computed ideal, equivalently when it vanishes on
++this image. Use Lemma~\ref{constructideal} for both coefficient
++fields after taking the image. The number of patterns is at
++most exponential in the number of cells.
++\end{proof}
++
++These are ideals of functions vanishing on the local set.
++For example on the graph $W=e^Z$ consider $W=1+Z+X^2$
++at $Z=X=0$. The tangent equations give $dW=dZ$ there.
++Yet $e^Z-1-Z=Z^2(1/2+\cdots)$ gives two branches by taking
++a local square root of the unit. On both, $Z$ varies.
++A relation at the point need not hold on either branch.
++
+ \section{Adjoining one exponential pair at a time}\label{explicit}
+ 
+@@ -8890,4 +8989,412 @@ the common variable multiplier as in the proof. The
+ bound on the list uses no degree or height of $V$.
+ 
++\subsection{Bounded directions of translates}
++
++We now allow arbitrary complex coefficients. The distinction
++between torsion cosets and arbitrary translates of connected
++subtori becomes essential. We first bound the directions of
++the latter.
++
++For a nonempty irreducible locally closed $P\subset T^n$ write
++\[
++ L_0(P)=\{b\in\Z^n:W^b\text{ is constant on }P\},\qquad
++ q(P)=n-\rk L_0(P).
++\]
++This lattice is saturated, since a function with finitely many
++values on an irreducible variety is constant. Its character
++equations with the indicated values cut out the smallest
++translate of a connected subtorus containing $P$, of dimension
++$q(P)$, by Smith form. Call $P$ \emph{weakly optimal} in $X$
++if it is relatively closed there and $q-\dim$ strictly increases
++on every strict irreducible closed enlargement in $X$.
++
++\begin{lemma}[Directions]\label{directions}
++For $P$ of affine degree $D$, the lattice $L_0(P)$ is the
++integer kernel of a matrix with at most $n$ rows of norm at most $D$.
++If $P$ is weakly optimal in a set $X$ as in Theorem~\ref{complexT},
++then $D\le B(n,d)$. Hence, on projecting such $P$ to any
++$a\ge1$ specified coordinates, all the resulting directions
++of the smallest translates belong to a universal list of length
++at most
++\[
++                        (2B(n,d)+1)^{a^2}.
++\]
++Each may be given by a basis of character rows of norm at most
++$a!\,B(n,d)^{a-1}$, taking $B\ge1$.
++\end{lemma}
++
++\begin{proof}
++Write $s=\dim P$. We have
++\begin{equation}\label{fieldpro}
++               [\C(P):\C(S)]\le D
++\end{equation}
++for any $s$ independent coordinates $S$, where independence
++is algebraic over $\C$. Indeed any $s+1$ linear forms
++satisfy a nonzero relation of degree at most $D$. For general
++forms use the hypersurface calculation in the proof of
++Lemma~\ref{degeq}, taking the affine closure of $P$.
++For specialization, express the monomials of degree at most
++$D$ in the forms in a fixed basis of the restricted polynomials
++of degree at most $D$. Column dependence is closed, by minors.
++Append to $S$ a linear form separating the finitely many
++embeddings of $\C(P)$ over $\C(S)$. This is a primitive
++element, and the relation must involve it, giving
++\eqref{fieldpro}.
++
++For any nonconstant character $u=W^b$, complete $u$ by
++$s-1$ coordinate functions $T$ to a transcendence basis.
++Extend order at $u=0$ from $\C(T)(u)$ to $\C(P)$ using
++the valued extension argument of R0, applied to the absolute
++value $\exp(-\operatorname{ord})$. The value group contains
++$\Z$ with finite index, since elements of distinct value
++classes modulo $\Z$ are linearly independent over the base
++field by uniqueness of the least value in any putative
++relation. Thus we may renormalize the order $\nu$ to have
++image $\Z$. It is positive on $u$ and trivial on $\C(T)^\times$.
++Set $v_i=\nu(W_i)$. If $v_i\ne0$, distinct powers of $W_i$
++have distinct orders even with nonzero coefficients in
++$\C(T)$. Hence $T,W_i$ are independent and the value group
++of $\C(T,W_i)$ is $v_i\Z$. By the same independence of classes,
++\[
++                 |v_i|\le[\C(P):\C(T,W_i)]\le D.
++\]
++The row $v$ kills $L_0(P)$ and $v\cdot b>0$.
++Take a maximal independent subset of the rows obtained in
++this way. For a point the empty matrix suffices. The entry
++bound can be attained. For $W_2=W_1^D$ in $T^2$ any nonzero
++row killing the lattice is a multiple of $(1,D)$.
++
++Now translate $X$ and $P$ by the inverse of a point of $P$.
++On every enlargement through the identity a constant character
++is one. Thus the translated $P$ is optimal in the ordinary
++sense. The translation preserves degrees, so Theorem~\ref{complexT}
++gives the asserted bound. It bounds individual degrees here.
++All points of a torus are weakly optimal in it.
++
++For projection retain the corresponding columns and then
++at most $a$ independent rows, padding to a square by zeros.
++This proves the list bound by enumerating matrices. If the
++rank is $q<a$, choose a largest absolute $q$-rowed minor
++$\Delta>0$, with $\Delta=1$ at rank zero. On the nonpivot
++columns the integer kernel projects injectively to a lattice
++containing $\Delta\Z^{a-q}$. Successively lift positive
++generators of the coordinate projections on the remaining
++kernels, reducing later entries modulo $\Delta$ by the
++coordinate multiples in the lattice. This gives a triangular
++basis with entries at most $\Delta$. The recovered pivot
++entries are linear combinations with coefficients at most
++one in modulus by maximality of the minor. The bound is
++$(a-q)q!D^q\le a!D^{a-1}$. In full rank take the empty basis.
++\end{proof}
++
++\subsection{A finite space of constants}
++
++Fix a subfield $F\subseteq\C$ of finite transcendence degree,
++$a\ge1$, and put
++\[
++                 h=\trdeg_{\Q(\theta)} F(\theta).
++\]
++The following finite enlargement of the constants will work
++for every tuple of $a$ logarithms, including holomorphic
++families.
++
++\begin{lemma}\label{constspace}
++There is a rational vector space $\Gamma\subset\C$ with basis
++$\theta,\mu_1,\ldots,\mu_r$, $r\le ah$, depending only on
++$F,a$, with the following property. Put $\gamma=e^\mu$ and
++$K=F(\theta,\mu,\gamma)$. For holomorphic tuples $z,x,v$
++on a connected complex manifold, with $z$ of length $a$,
++$w=e^z$ and $m=\max\rk d(z,x,v)$, we have
++\begin{equation}\label{strongbase}
++ \trdeg_K K(z,w,x,v)\ \ge\
++          m+\dim_\Q\big((\Gamma+\langle z\rangle_\Q)/\Gamma\big).
++\end{equation}
++Here $\langle z\rangle_\Q$ denotes the rational span of the
++entries as functions. The manifold may be a point.
++\end{lemma}
++
++\begin{proof}
++For finite-dimensional rational subspaces $U$ of constants
++containing $\theta$ put
++\[
++       d_F(U)=\trdeg_\Q F(U,e^U)-\dim_\Q U .
++\]
++One may use a basis up to algebraic extension. By
++Corollary~\ref{funcsc} this is a nonnegative integer,
++initially $h$ for $U=\Q\theta$. Pass to an extension by at
++most $a$ dimensions decreasing $d_F$ whenever possible.
++After at most $h$ such steps we have a space admitting no
++such extension.
++
++There is even a least such space $\Gamma$. Indeed $d_F$
++is submodular, since the field for a sum is the compositum
++and that for an intersection is contained in the intersection
++of fields. Use transcendence bases over the latter common
++subfield and the dimension formula. If $U,V$ both admit no
++decrease and $H$ extends $U\cap V$ by at most $a$ dimensions,
++\[
++          d_F(H)\ge d_F(U\cap H)\ge d_F(U\cap V).
++\]
++For the first inequality use $d_F(U+H)\ge d_F(U)$,
++and for the second apply the same argument to $V,U\cap H$.
++Thus intersection preserves the property and a space of
++least dimension works. The preceding construction bounds its
++dimension by $1+ah$.
++
++Put $b=\dim_\Q((\C+\langle z\rangle_\Q)/\C)$ with $\C$
++the constant functions. Then
++\[
++                s=\trdeg_\C\C(z,w,x,v)\ge b+m .
++\]
++Indeed use $N$ copies of the domain on separate factors of
++their product. A basis of size $s$ selected from the entries
++and finitely many complex coefficients witnessing algebraicity
++of the others suffice in every copy. The joint transcendence
++degree over $\Q$, including $\theta$, is at most $Ns+c$ for
++a fixed $c$. The maximum differential rank is $Nm$ and the
++rational rank with the period is at least $Nb+1$, since a
++sum of functions on separate factors which is constant has
++each summand constant. Apply Corollary~\ref{funcsc} with all
++the $x,v$ as additional variables and let $N$ increase.
++
++Choose a basis modulo $\Gamma$ for the new constants in
++$\Gamma+\langle z\rangle_\Q$. We may take them to be
++integer combinations $c_1,\ldots,c_j$ of the $z_i$, by
++subtracting members of $\Gamma$ and clearing denominators.
++Then $j\le a$, and $c,e^c$ belong to $K(z,w)$.
++The choice of $\Gamma$ gives
++$\trdeg_K K(c,e^c)\ge j$. The remaining transcendence degree
++is at least $s$ since $K(c,e^c)$ consists of constants.
++Now $b+j$ is exactly the dimension on the right of
++\eqref{strongbase}, proving the lemma.
++\end{proof}
++
++\subsection{Uniform Schanuel over a field of complex coefficients}
++
++\begin{theorem}[A finite list of translates]\label{translates}
++Let $F,a,h$ be as in Lemma~\ref{constspace}.
++Fix an algebraic set $Q\subseteq T^{a+l}$ over $F$, $l\ge0$,
++of dimension at most $\rho$, cut out by polynomials of degree
++at most $d$. Put $n=a+l$. For all tuples of that lemma with
++$v$ of length $l$ and $(w,v)\in Q$, set
++\[
++  t=\trdeg_{F(\theta,w,v)}F(\theta,w,v,z,x).
++\]
++There is one list of at most $B(n+ah,\max(1,d))$ translates
++of connected subtori of $T^a$, depending only on $Q,F$ and
++the projection. For each tuple, $w$ takes values throughout
++in a listed translate of codimension at least
++\[
++                           a+m-\rho-t .
++\]
++The directions belong to the universal list in
++Lemma~\ref{directions} with parameters $n,d,a$. In particular
++the character basis bound is independent of the field.
++\end{theorem}
++
++\begin{proof}
++Use $\Gamma,\mu,\gamma,r,K$ of Lemma~\ref{constspace}.
++For irreducible $Z\subset T^n$ put
++\[
++ L_\Gamma(Z)=\{b\in\Z^n:W^b\text{ has constant value in }e^\Gamma
++                               \text{ on }Z\},\qquad
++ r_\Gamma(Z)=n-\rk L_\Gamma(Z).
++\]
++Define relative optima by using $r_\Gamma-\dim$ in place of
++the ordinary defect. These are exactly the $Y$ such that
++$\{\gamma\}\times Y$ is an ordinary optimum of
++$\{\gamma\}\times Q$. Indeed in the notation for the ordinary
++rank in Section~\ref{torus},
++\[
++                r(\{\gamma\}\times Z)=r+r_\Gamma(Z).
++\]
++The $\gamma_i$ are multiplicatively independent modulo
++torsion since $\theta,\mu$ form a basis. Thus projection of
++the ordinary relation lattice onto the last $n$ slots is
++injective. Its image is in $L_\Gamma(Z)$ and contains a
++positive multiple of every member, by clearing denominators.
++This proves the equality. Pad by ones to $ah$ extra slots,
++which preserves ordinary defect. Theorem~\ref{complexT}
++bounds the number of relative optima as claimed.
++
++Every relative optimum is weakly optimal. In fact
++$r_\Gamma(Z)-q(Z)$ is the rank of the image of $L_0(Z)$
++under taking the constant value modulo $e^\Gamma$.
++This image can only shrink on enlargement. Thus strict
++increase of $r_\Gamma-\dim$ implies strict increase of
++$q-\dim$. For each relative optimum $Y$ use the smallest
++translate containing $\pi Y$, where $\pi$ projects to $w$.
++Lemma~\ref{directions} applies in the original $n$ coordinates.
++
++For the codimension set $E=F(\gamma)$ and put
++\[
++ \begin{aligned}
++ t_K&=\trdeg_{K(w,v)}K(w,v,z,x),\\
++ \eta&=\trdeg_E E(w,v)-\trdeg_K K(w,v).
++ \end{aligned}
++\]
++Take for $P$ the locus of $(w,v)$ over the algebraic closure
++of $E$ in $\C$, extended to $\C$ as in the proof of
++Theorem~\ref{relative}. Thus $P\subseteq Q$ is irreducible of
++dimension $\trdeg_E E(w,v)$. Since $e^\Gamma$ is algebraic over
++$E$, the lattice $L_\Gamma(\pi P)$ consists exactly of
++$b$ with $b\cdot z\in\Gamma$. Indeed exponentiate in one
++direction. In the other the difference from a logarithm in
++$\Gamma$ is an integral multiple of $\theta$ which is
++constant by connectedness. Clearing denominators identifies
++$r_\Gamma(\pi P)$ with the dimension modulo $\Gamma$ in
++\eqref{strongbase}. Hence
++\[
++              \dim P\ge m+r_\Gamma(\pi P)-t_K+\eta .
++\]
++Enlarge $P$ to a relative optimum $Y$ of no larger relative
++defect, by maximizing dimension. The projection inequality
++\eqref{rankgain} applies to $r_\Gamma$ as well, by the same
++lattice inclusion. It gives
++\begin{equation}\label{withbonus}
++ \begin{aligned}
++ q(\pi Y)&\le r_\Gamma(\pi Y)\\
++         &\le \dim Y-\dim P+r_\Gamma(\pi P)
++          \le \dim Y-m+t_K-\eta.
++ \end{aligned}
++\end{equation}
++Now use $t_K\le t$, $\eta\ge0$.
++\end{proof}
++
++The list length can depend on the coefficient field even for
++a fixed $Q$ if $t$ is measured over that field. Take
++$w_1+w_2=1$ and, for $1\le i\le N$, choose
++$\lambda_i$ with $e^{\lambda_i}=1-e^i$. Take
++$F=\Q(\lambda_1,\ldots,\lambda_N)$. Each $z=(i,\lambda_i)$
++has $m=t=0$, so requires a proper translate. No two of these
++points have exponentials in one such translate. Otherwise a
++nonzero character is one on the quotient of their exponentials.
++Since $e$ is transcendental, this is an identity on
++$X^{i-j},(1-X^i)/(1-X^j)$ in $\Q(X)$, $i\ne j$.
++Order at zero kills the first exponent and nonconstancy
++kills the second.
++
++\begin{corollary}\label{complexusc}
++In Corollary~\ref{usc}, allow complex defining equations
++of degree at most $d_0$ and dimension bound $d$.
++For $j=a+m-d\ge1$, $w=e^z$ lies in one of a finite list
++of translates of connected subtori of codimension at least
++$j$. The number of translates and the integer basis bounds
++for the directions are PR bounded in $2a+b,d_0$.
++For real $z$ one obtains a finite list of affine subspaces
++for $z$ with the same codimension and integer normal bounds.
++The latter conclusion extends to $|\operatorname{Im}z|\le H$
++with the list length also depending polynomially on $H$
++at fixed dimension and degree.
++\end{corollary}
++\begin{proof}
++Choose a basis from the equations, so the field they generate
++over $\Q$ has transcendence degree at most
++$\binom{2a+b+d_0}{2a+b}^2$. Shift the non-endpoint coordinates
++as in Corollary~\ref{usc}, including them in $v$.
++Then $t=0$, and $d(z,x,v)$ has maximum rank $m$.
++Use Theorem~\ref{translates} with $\rho=d$ on the nonvanishing
++open and continue the character identities. For $w^b=c$
++at real $z$ use $b\cdot z=\log|c|$. In a strip, the imaginary
++part of $b\cdot z$ has at most
++$3+\lceil a\supnorm b H/\pi\rceil$ possible values, one on
++each connected image, by the period. Multiply the list bound
++over the independent rows.
++\end{proof}
++
++With no strip a finite list of proper affine subspaces for
++$z$ can fail. In three coordinates take $w=(1,1,1)$ and
++$z_1z_3=z_2^2$. The resulting variety has dimension two.
++It contains graph points $z=\theta(n,n^2,n^3)$ for every
++integer $n$, of which a proper affine hyperplane contains
++at most three. The bounds over arbitrary coefficient fields
++give no algorithm for specifying the translating constants.
++\subsection{Torsion cosets and special fibers}
++
++There is a different continuation of Theorem~\ref{relative}
++if one needs torsion cosets. Put $k=\Qbar$. For an analytic
++tuple $\beta$ with image in an algebraic set $Q$, let
++$P_0(\beta)$ denote its $k$-locus extended to $\C$. Define
++\[
++ \sigma_Q(\beta)=\dim P_0(\beta)-
++  \max\{\dim D:D\text{ a component of }P_0(\beta)\cap Q
++                        \text{ containing the image}\}.
++\]
++Use connected complex domains. The image lies in one component
++by analytic continuation, so this is well defined. If $F$
++is any field of definition of $Q$, the locus over the
++algebraic closure of $F$ in $\C$ is contained in such a component.
++The tower law gives $0\le\sigma_Q(\beta)\le\trdeg_\Q F$.
++
++\begin{corollary}\label{incidence}
++Allow complex defining coefficients in Theorem~\ref{relative}
++with degree bound $d$. The list of torsion cosets from that
++proof still works with the lower bound on codimension
++\[
++                 a+1+m-\rho-t-\sigma_Q((w,v)),
++\]
++where $m$ may now be $\max\rk d(z,x,v)$, and $t$ is taken
++as in that theorem. Its length is bounded by $B(a+l,d)$.
++
++In Corollary~\ref{pila} allow both $Q$ and $V$ to be defined
++over $\C$, retaining the condition on the closure of $E(M)$.
++Drop the dominance and fiber assumptions. Instead suppose
++that at \emph{one} point of the graph manifold every component
++through that point of the corresponding fiber of $V\to Q$
++has dimension at most $f$. Then a list for $Q$ alone gives
++a torsion coset containing the first multiplicative image, of
++dimension at most
++\begin{equation}\label{onefiber}
++              \rho+f+\sigma_V((y,E(y)))-1-m.
++\end{equation}
++\end{corollary}
++\begin{proof}
++Write $\beta=(w,v)$, $s=\dim P_0(\beta)$. Use a component
++$D$ realizing the maximum in the definition. Its ordinary
++relation lattice and that of its projection are the same as
++for $P_0(\beta)$. Indeed the character equations with value
++one holding on the tuple are defined over $k$. The defect
++of $D$ is therefore the defect of $P_0(\beta)$ plus
++$\sigma_Q(\beta)$. Repeat the proof of Theorem~\ref{relative}
++with $v$ also in the auxiliary variables of
++Corollary~\ref{funcsc}, enlarging $D$ to an optimum of $Q$.
++
++For the second assertion take $z=\theta y$, $\beta=E(y)$,
++$x$ empty. Since $\theta$ is a ratio of entries of $\beta$,
++we have $t=\trdeg_{k(\beta)} k(\beta,y)$ and the rank is
++$m$. Choose a maximizing component $J$ for the full tuple
++in $V$. Its projection closure lies in $P_0(\beta)\cap Q$
++and contains the multiplicative image, so has dimension at
++most $s-\sigma_Q(\beta)$. Apply \eqref{specialfiber} to
++$J$ over this closure. At the specified point a component
++of the fiber through it has dimension at most $f$ by
++containment, hence
++\[
++          f\ge\dim J-(s-\sigma_Q(\beta))
++             =t+\sigma_Q(\beta)-\sigma_V((y,\beta)).
++\]
++The first assertion gives \eqref{onefiber}. The torsion
++cosets still lie in $\exp(\theta M)$ as before.
++\end{proof}
++
++The fiber qualification matters even for smooth rational
++families. Fix $M=\C^3$ and $Q=\{(w,cw):w\in T^3,\ c\in T^1\}$.
++For $N\ge2$ take $V_N$ given in $M\times Q$ by
++\[
++   y_1=Ny_2,\qquad y_3=N^2y_2,\qquad
++        w_3-w_2^{N^2}=y_2(w_1-w_2^N).
++\]
++Eliminating $y_1,y_3,w_3$ gives an open in $\C\times T^3$
++with coordinates $y_2,w_1,w_2,c$. Thus $V_N$ is smooth
++irreducible of dimension four, with one-point fibers when
++$w_1\ne w_2^N$. But the graph curve $y=(Nu,u,N^2u)$ lies
++entirely over one-dimensional fibers. The image $w$ fills
++$\{(r^N,r,r^{N^2}):r\in T^1\}$. A torsion coset of
++dimension at most two containing this image supplies a fixed
++nonzero row $b$ with $b_3N^2+b_1N+b_2=0$. This can occur
++for at most two values of $N$ per coset. Hence no finite
++list for $Q$ can use the generic fiber dimension zero in
++\eqref{onefiber} throughout this family.
++
+ \Part{Bounds on the constructions}
+ 
+@@ -9282,13 +9789,19 @@ at most $Z$. One may allow a factor four on this bound for
+ the entry count. Use the placewise maximum over the coefficients,
+ summing their heights for a joint bound. This also covers
+-sums with the logarithm of the term count, adjugates, and
+-the logarithmic norms on boxes by adding the degree times
+-the log coordinate bound and the log monomial count.
++sums with the logarithm of the term count and adjugates.
++At a specified embedding first multiply the joint affine
++height by the coefficient field degree to bound the logarithmic
++coefficient norm. Then add the degree times the log coordinate
++bound and the log monomial count for the box. For entries in
++separate fields apply the embedding bound to each entry
++before expanding the determinant.
+ Outputs in parallel incur at most their count for joint
+ heights. Evaluation and root heights use the joint coefficient
+ height plus the degree times the sum of the argument heights
+ and the log term count, with the root bound of
+-Section~\ref{sizes}. Adjoining two roots multiplies the
+-field degree by at most $Z^2$. Use separate updates for
++Section~\ref{sizes}. First combine the two coefficient
++fields with the sample field, multiplying its degree by at
++most $Z^2$. Adjoining the two roots then costs a further
++factor at most $Z^2$. Use separate updates for
+ forming systems, taking their minors and evaluating them.
+ \item A single projection step of Lemma~\ref{cad} uses at
+@@ -11137,5 +11650,21 @@ be processed in parallel with a bounded number of successive calls
+ to the preceding procedures on whole lists. Thus a depth $l$
+ requires at most a constant to the power $l$ successive applications
+-of the one-degree bounds, by unrolling the recursion. This argument does not assume that exterior differentiation is linear over the structure sheaf. It works for the compact support complex with twist $-D_0$ and for the relative complex of the projective variety and the alternating boundary intersections. The connection is computed by lifting to absolute forms modulo two base differentials and applying the connecting map. The operations just listed also compute restriction, residue for a boundary component, Künneth and products. They give primitive recursive bounds on the rational matrices and cocycle representatives on a dense open, by spreading the pivots and all equalities used. Smooth relative simple normal crossings and the comparison theorems are used here as internal theorems.
++of the one-degree bounds, by unrolling the recursion. This argument does not assume that exterior differentiation is linear over the structure sheaf. It works for the compact support complex with twist $-D_0$ and for the relative complex of the projective variety and the alternating boundary intersections. The connection is computed by lifting to absolute forms modulo two base differentials and applying the connecting map. The operations just listed also compute restriction, residue for a boundary component, Künneth and products. They give primitive recursive bounds on the rational matrices and cocycle representatives on a dense open, by spreading the pivots and all equalities used. We work over the smooth relative normal crossings loci. GT and G0 give the comparison statements used at each fixed input.
++
++For a pullback by a morphism of the projective varieties one
++can use the graph in the product of the original projective
++spaces and embed this product by Segre. Each standard chart on
++the graph refines a source chart and the inverse image of a
++target chart, since a nonzero product coordinate has nonzero
++factors. The same construction includes a finite list of targets.
++Pull forms back there by substitution and differentiation with
++the chart denominators inverted, using the induced maps of
++\v{C}ech cochains. To compare with the original source basis,
++pull its representatives to this same cover and solve for
++coordinates there. Refinement computes the same cohomology
++by exactness on affine intersections, applied degree by degree
++with the preceding filtration. The graph equations and the
++Segre coordinates use just the projective operations counted
++in C2.
+ 
+ We record how to bound the change to Betti coordinates without a lower bound for any individual nonzero period. Use the duality of $H^i(X\setminus D_0)$ and $H_c^{2d-i}(X\setminus D_0)$ for $d=\dim X$. The algebraic perfect pairing is cup product of logarithmic and compact logarithmic forms followed by trace, which can be normalized by a top power of the hyperplane class divided by its degree. Work componentwise if necessary. The hyperplane class uses the
+@@ -11256,6 +11785,11 @@ endpoint $2$.
+ Separate the loci $y=1$ in the base stratification and keep
+ the two endpoint symbols. On such a locus use the split system,
+-the unit together with the Tate line. In particular the Tate line
+-is a subobject of $K(2)$.
++the unit together with the Tate line. Present the latter line
++as the shared loop subobject of $K(2)$. Thus the split system
++is a subobject of $\Q(0)\oplus K(2)$. In the presentation by
++tensor words below, expand this sum and keep the whole factor
++$K(2)$ until passing to subquotients. In particular every
++presenting word still has its quotient onto the unit, even
++when the subquotient eventually used is just a Tate line.
+ 
+ On each stratum all the template objects are subquotients of direct sums of tensor words in these systems. A shared loop is a quotient, and one can use rational symmetrization. A tensor word of length $r$ is the top cohomology with twist by the dimension of a product of $r$ of the principal opens above, by affine vanishing and Künneth. The product is still principal in affine space, by including
+@@ -11920,5 +12454,5 @@ $g=|u|>0$, yielding $T'$. Set $m=H(T)+2g\log d-H(T')$. Then
+ \begin{proof}
+ Use
+-\tensorLean{PeriodBounds/FieldComparison/InequalityProofs.lean\#L15-L20}
++\tensorLean{PeriodBounds/FieldComparison/InequalityProofs.lean\#L15-L21}
+ {RationalTests.Stock.holds}
+ and
+@@ -12408,10 +12942,10 @@ ClosureTheory and Hot. The archimedean part of
+ \tensorLean{PeriodBounds/OperatorBounds/AmbientSpaces.lean\#L42-L93}
+ {Hot} supplies in particular Sound with its
+-\tensorLean{Schanuel/Presentation/Lattice.lean\#L24-L82}
++\tensorLean{Schanuel/Presentation/Lattice.lean\#L24-L83}
+ {Totals laws}, HasInterchange and HasCellAction.
+ The archimedean coefficient field for these constructions is all of
+ $\C$. Choose the side of the hub and use the pricing sample at each
+ $B$. The
+-\tensorLean{Schanuel/Presentation/Volume.lean\#L73-L92}
++\tensorLean{Schanuel/Presentation/Volume.lean\#L73-L93}
+ {finite definition} takes the infimum over real $h$ of exactly the
+ renormalized expression here. The one-leg movement inequality
+@@ -12460,5 +12994,5 @@ bounds meet its three boundedness conditions. All sums, kernels
+ and the maps used here remain within the bounds, with constants
+ at a fixed calculation. In
+-\tensorLean{Schanuel/Presentation/Lattice.lean\#L65-L82}
++\tensorLean{Schanuel/Presentation/Lattice.lean\#L65-L83}
+ {the volume and arrow definitions} the volume is the linear
+ representative of the sequence of totals divided by $D$,
+@@ -12574,5 +13108,5 @@ estimate. One takes the weighted call sums before the ultralimit.
+ 
+ For precision on completions, use the
+-\tensorLean{PeriodBounds/OperatorBounds/AmbientSpaces.lean\#L141-L206}
++\tensorLean{PeriodBounds/OperatorBounds/AmbientSpaces.lean\#L141-L207}
+ {two closed spaces} of the Lean construction. The first is the
+ closure in the origin component of the presentations above.
+@@ -13509,5 +14043,5 @@ target hypothesis see
+ \tensorLean{PeriodBounds/SurfaceEnergy/JetCost/DiskInterpolation.lean\#L74-L86}
+ {the application to the auxiliary completion}. The
+-\tensorLean{PeriodBounds/SurfaceEnergy/BoundaryCosts/Stability.lean\#L23-L85}
++\tensorLean{PeriodBounds/SurfaceEnergy/BoundaryCosts/Stability.lean\#L23-L86}
+ {Spring and SweepEstimates theorems} pass this property to the
+ other targets. More explicitly, Spring.pure applies to isometric
+@@ -13681,4 +14215,18 @@ $\tfrac12\operatorname{tr} Q_f$ and $\sqrt{\det Q_f}$.
+ Write $\mathcal E(f)$ for the integral of the former.
+ For a real function this is $\tfrac12\int|\nabla f|^2$.
++Indeed at such a point the positive directional derivative
++$D(a)$ exists in every direction. When the speed is positive
++the continuous difference has a fixed sign for all small
++positive increments. The two-point formula gives
++$|D(a)-D(b)|=\sqrt{Q_f(z)[a-b]}$. Thus $D$ preserves midpoints
++and is continuous with $D(0)=0$, so it is linear. Compactness
++of the unit directions gives differentiability there. On almost
++every coordinate line, and on almost every radial line away
++from the origin, integrate bounded forward difference quotients
++along a compact segment. By continuity the integrals tend to
++the endpoint difference, and by domination and iterated
++integration to the integral of the directional derivative.
++This justifies the line integrations for scalar Lipschitz
++functions below.
+ The area density is at most the Dirichlet density by the two
+ eigenvalues.
+@@ -13880,7 +14428,18 @@ and their Dirichlet energies converge by the speed calculation and
+ continuity of the left derivative. Hence their signed integrals
+ converge to $\mathfrak b(U,V)$ by primitive stability. The originals
+-divided by $h^2$ have exactly these rescaled integrals. Lebesgue
+-differentiation proves the density assertion, with the change to
+-orthonormal coordinates by the Jacobian rule. In particular the
++divided by $h^2$ have exactly these rescaled integrals. To see the
++density assertion take $h=2^{-n}$ and fix the ultrafilter in this
++calculation. Convergence of the rescaled integrals to the indicated
++values is uniform along it for base points in a compact subchart.
++Indeed otherwise take offending points $z_n$ with ultralimit $z$.
++Translation by $g(z_n)^{-1}$ gives the same linear limit and energy
++calculation with derivatives at $z$, by continuity, a contradiction.
++Tile a fixed dyadic square in the chart by the smaller squares
++and sum. By the Riemann sums the signed integral on it equals the
++integral of the continuous candidate. This proves equality of the
++densities almost everywhere, since finite signed measures with
++densities agreeing in integral on dyadic squares agree on open sets
++by disjoint subdivision, hence on Borel sets. Change to orthonormal
++coordinates by the Jacobian rule. In particular the
+ continuous quadratic expression displayed above is nonnegative
+ at every point, since the local cost is nonnegative. The two
+@@ -13958,5 +14517,5 @@ the remaining hypotheses. The
+ {disk step} is the specified one, with independence of the chosen
+ coordinate and the equivariance rules by
+-\tensorLean{PeriodBounds/SurfaceEnergy/HeatFlow/HeatFlowProperties.lean\#L53-L82}
++\tensorLean{PeriodBounds/SurfaceEnergy/HeatFlow/HeatFlowProperties.lean\#L29-L82}
+ {DiskWalkLaws.holds}. Use
+ \tensorLean{PeriodBounds/SurfaceEnergy/HeatFlow/HeatFlowProperties.lean\#L98-L147}
+@@ -16131,5 +16690,5 @@ in the second $a\le c\le d$.
+ \]
+ Use the formal proof
+-\xLean{Crossing/CyclicCrossingProofs.lean\#L24-L27}
++\xLean{Crossing/CyclicCrossingProofs.lean\#L25-L28}
+ {\texttt{Crossing.Claims.holds}}
+ at the thermal system of Lemma~\ref{tensor:wire}.
+@@ -20790,5 +21349,5 @@ For a compactified cover $\pi:Y\to\mathbb P^1$, the finite algebra $\pi_*\mathca
+               2\sum_i a_i\le d(1+\deg R).
+ \]
+-Indeed the determinant of the trace pairing is a nonzero section of $\mathcal O(2\sum_i a_i)$, with orders supported on the allowed branch set. After passing to the complex numbers, a local component of ramification index $e$ has analytic coordinate map $z=t^e$, by extracting the root of a unit. In the basis $1,t,\ldots,t^{e-1}$ the trace determinant has order $e-1$ by the discriminant of $T^e-z$. Thus the order at a branch point is at most $d$. This proves the inequality.
++Indeed the determinant of the trace pairing is a nonzero section of $\mathcal O(2\sum_i a_i)$, with orders supported on the allowed branch set. After passing to the complex numbers, a local component of ramification index $e$ has analytic coordinate map $z=t^e$, by extracting the root of a unit. The analytic direct image agrees here with the analytified algebra bundle. Indeed the analytic summand is free on $1,t,\ldots,t^{e-1}$ by grouping powers modulo $e$. Modulo $z$ the algebraic fiber is the product of the local rings modulo the $e$-th powers of their uniformizers, by R0, using the respective indices. A uniformizer has nonzero linear term in $t$, so its first $e$ powers starting at one give a basis also modulo $t^e$. The comparison of the free modules is therefore invertible by its determinant. In the basis $1,t,\ldots,t^{e-1}$ the trace determinant has order $e-1$ by the discriminant of $T^e-z$. Thus the order at a branch point is at most $d$. This proves the inequality.
+ 
+ Fix a possible list of $a_i$. A commutative unital algebra structure is specified by a unit section and multiplication entries from $\mathcal O(-a_i-a_j)$ to $\mathcal O(-a_l)$, thus forms of degrees $a_i+a_j-a_l$, zero in negative degrees. Impose the algebra identities. Require the relative spectrum to be smooth as a curve on both standard charts, and its trace pairing nonsingular outside the permitted branch set. These are first-order algebraic tests of primitive recursively bounded format. Explicitly on an affine chart take the coordinates for the basis elements, with the unit and multiplication table as relations. They present the algebra because they reduce every polynomial to a linear combination of the free basis. Require Jacobian rank equal to the ambient dimension minus one at every solution. Finite flatness implies dimension one there. The trace pairing uses the ordinary multiplication matrices. Its nondegeneracy is equivalent to the geometric fiber being a product of fields, since any nilpotent lies in the trace radical and the converse follows by taking traces on a product of copies of the algebraically closed ground field. For a finite flat map this is precisely the unramified-fiber condition. Thus the test describes precisely the smooth finite compactifications in use. Algebra isomorphism over the line uses a bundle map and an inverse of the indicated degree types, with the unit and multiplication identities. The number and degrees of all variables, equations and quantifiers are bounded by fixed primitive recursive functions of $d,\deg R$.
+@@ -21336,5 +21895,5 @@ For this formula the length on the quotient is the actual graded length before p
+ Fix integer $u\in I$, $u\ge1$, an accuracy $\epsilon=1/l$, $l\in I$ a positive integer, a diagram and a quotient reading. In this paragraph all format bounds are in $I$, allowed to depend on the indicated bounds for $u,l,L_X$ and the inputs of the diagram. The estimates are uniform over admissible thermal data, the exponent interval and phase.
+ 
+-Follow \sourceZ{L8919-L9000}{Z, lines~8919--9000} for the first subquotient, the one \emph{on the sampling circle}. For a single division with label quotient $Q$ and kernel $K$ let $x$ now denote a capped input. In section coordinates set $y=(x_Q+T)\otimes x_K$. Apply the separation and cap comparisons in Section~\ref{arrays:fixed} with $h=T$. In particular $x\le y\le x+T$ and $y$ has caps $[0,2T]$ in both laws. The distance from $y$ to $F_Tx$ is $o_I(1)$.
++Follow \sourceZ{L8919-L9000}{Z, lines~8919--9000} for the first subquotient, the one \emph{on the sampling circle}. For a single division with label quotient $Q$ and kernel $K$ let $x$ denote the capped object to be divided. Its normalized signed self-defects are negligible by A2 and the product normalization in L6. In the second division $x$ is the actual retained grade, whose self-defects are bounded by those of the original object by (D4). We transfer the approximation to this grade by convexity below. In section coordinates set $y=(x_Q+T)\otimes x_K$. Apply the separation and cap comparisons in Section~\ref{arrays:fixed} with $h=T$. In particular $x\le y\le x+T$ and $y$ has caps $[0,2T]$ in both laws. The distance from $y$ to $F_Tx$ is $o_I(1)$.
+ 
+ Replace that flow by the fraction $T/A$ toward $r_Q(A)$, $A\ge T$. The error is at most $(T/A)d(x,c_0)$ by convexity and contraction. To remove one split component use $m$ placements of it in different positions with anchors in the others (zero for an unwanted kernel and $T$ for the translated quotient) and take the successive geodesic mean with fractions $1/j$. By product geometry the error is at most $d(x,c_0)/\sqrt m$. If retaining the quotient, undo the translation by moving a fraction $T/A$ toward its anchor at $T-A$, with error at most $(T/A)d(x_Q,c_0^Q)$ by comparison with the corresponding central translate. These numerators are $O_I(1)$ uniformly by the ordinary-wire and grading bounds. Choose $A,m$ in $I$ to make the sum for two divisions less than $\epsilon/20$, allowing a reserve for implementation. Then choose an interval $[-J,U_*-J]$ containing the whole temperature range including $T-A$, $T+A$ and the reference time, with $J,U_*\in I$. All these choices can be made from the format and tolerance. In passing to a second division the first output is accompanied by its reference factors. Carry these unchanged through each placement and interpolation. Varying the retained input at distance $\delta$ then costs at most $\delta$ at every placement, and still at most $\delta$ after forming the mean by convexity. This prevents any factor $m$ multiplying the $A^{-1}$ error.
+@@ -26547,9 +27106,12 @@ enlargements.
+ 
+ Let $v\ge b_3$ include all these bounded data, the numbers
+-of measurement tests, subbands, rows and flags, and the
+-constant inputs of C2--C5, including $1/\lambda$. Include also
++of measurement tests, subbands, row types and flag indices,
++and the constant inputs of C2--C5, including $1/\lambda$. Include also
+ the preliminary bounds of C5 and the sizes of the elementary
+ constructions of A2 in C4. The number of measurement tests here
+-counts the row and grade instructions. The expanded list of
++counts the row and grade instructions. As in C4 the block
++sizes and multiplicities are charged in normalized units.
++We do not count every repetition of a call as a new flag.
++The expanded list of
+ scored volumes in C5 will be charged separately after choosing
+ the required accuracy. Put

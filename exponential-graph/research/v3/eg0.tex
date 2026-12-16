@@ -1,0 +1,222 @@
+% Standalone paper. Compile with pdfLaTeX until the references stabilize.
+\documentclass[11pt,reqno,oneside,letterpaper]{amsart}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,array,longtable}
+\usepackage[letterpaper,textwidth=6.3in,textheight=9.05in,headheight=14pt,headsep=15pt,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{203955}
+\definecolor{link}{HTML}{0C5D65}
+\usepackage[colorlinks,linkcolor=ink,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Primitive recursive approximation on the exponential graph},pdfauthor={},
+ pdfsubject={Conditional bounds for simultaneous correction of exponential equations},
+ pdfkeywords={exponential graph, Schanuel, primitive recursion, Kummer systems}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\spanK}{\operatorname{span}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\hol}{\mathcal O}
+\newcommand{\scrP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\unit}{\mathbf{1}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\vabs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\supnorm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\Ex}{\operatorname{Exp}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\newcommand{\Part}[1]{\par\bigskip\phantomsection\addcontentsline{toc}{part}{#1}%
+  \begin{center}\large\bfseries\color{ink}#1\end{center}\nobreak}
+\begin{document}
+\title[Approximation on the exponential graph]{Primitive recursive approximation on the exponential graph}
+\date{December 16, 2026}
+\begin{abstract}
+We give a conditional bound for correcting approximate polynomial equations at a point of the complex exponential graph. In ambient dimension $D$, integer polynomials of degree and logarithmic height at most $H$ that are smaller than $\exp(-H^{c(D)})$ can all be made zero by moving less than $\exp(-H)$ on the graph. The exponent has a primitive recursive bound in $D$. The correction can respect a real structure and comes with an algebraic germ transverse to the independent logarithm equations.
+We deduce bounds for the separation of exponential constants and a primitive recursive bound for computing the entire floor of the tower of $3/2$'s of variable height.
+We use specified inputs from the December 2026 preprints on adelic comparison and effective Zilber--Pink as hypotheses. The passage from fixed data to varying dimension is part of the argument.
+\end{abstract}
+\maketitle
+
+\section{Simultaneous correction}\label{intro}
+
+Consider a point of the graph of coordinatewise exponentiation.
+There may be many unrelated polynomials with small values at that
+point. We ask for one nearby point on the graph where \emph{all}
+those values vanish. We will include the period $2\pi i$ as a coordinate
+and allow free parameters that may have to move with the point.
+In the special case in which some equations already pin down the
+point locally, the assertion becomes a lower bound for nonzero values.
+
+Write $\theta=2\pi i$, $D=1+2a+b$, and
+\[
+ \cG_{a,b}=\{(\theta,z,w,x):z\in\C^a,\ w_i=e^{z_i},\
+                                     x\in\C^b\}\subset\C^D
+ \qquad (a,b\ge0).
+\]
+Use the letters $(U,Z,W,X)$ for the ambient coordinates.
+All distances on this affine space are in the maximum norm.
+A graph point is \emph{bounded at $H$} if $\supnorm z\le H$ and
+$\supnorm x\le e^H$. Here $H\ge2$ is an integer and an empty
+tuple has norm zero. Write $\scrP_D(H)$ for the integer polynomials
+in $D$ variables of total degree at most $H$ with every coefficient
+of absolute value at most $e^H$. Natural logarithms are used except
+where a base is specified.
+
+A real structure allowed here takes $U$ to $-\bar U$, exchanges
+coordinates of $Z$ by an involutive permutation after conjugating
+and does the same to $W$ with the same permutation. On $X$ one may
+apply any involutive signed permutation after conjugation.
+In particular we can require $z,w,x$ to be real, or take systems
+of complex conjugate pairs. Fixing a real structure will mean
+fixing just one such involution.
+
+We use increasing functions
+\[
+ F_0(s)=2^{s+2},\qquad F_{j+1}(s)=F_j^{[s+1]}(s),
+ \tag{1.1}\label{hier}
+\]
+where brackets mean iteration. Each $F_j$ for \emph{fixed} $j$ is
+primitive recursive. Write $\ell=10$. This is a generous allowance
+for the construction bounds of Section~\ref{levels}.
+
+\begin{theorem}[Simultaneous correction]\label{correction}
+Assume the inputs specified in Section~\ref{inputs}.
+There is an absolute integer $c_*\ge3$ such that the following holds with
+\[
+              c(D)= F_{\ell+1}^{[D+1]}(\max\{D,c_*\}).
+              \tag{1.2}\label{exponent}
+\]
+For each $p\in\cG_{a,b}$ bounded at $H$ there exists
+$p'\in\cG_{a,b}$ at distance less than $e^{-H}$ from $p$ such that
+\[
+   P\in\scrP_D(H),\quad |P(p)|<\exp(-H^{c(D)})
+                      \quad\Longrightarrow\quad P(p')=0 .
+   \tag{1.3}\label{corr}
+\]
+If $p$ is fixed by an allowed real structure, one can take $p'$ fixed
+by that real structure.
+\end{theorem}
+
+There is more structure to the correction. On the open set
+$U\prod_i W_i\ne0$ write
+\[
+            \omega_0=dU,\qquad \omega_i=dZ_i-dW_i/W_i .
+\]
+We index endpoints by $1,\ldots,a$. The following statement gives
+a precise form of regularity of the logarithm equations.
+
+\begin{theorem}[Algebraic germ]\label{germ}
+With the same assumptions and constants, the point $p'$ may be chosen
+with the following data. There is an integer $B$ with
+$\max(2D+10,H)\le B\le H^{c(D)}$ and a geometrically irreducible
+algebraic variety $V$ defined over a number field, smooth at $p'$.
+Write $r'=\dim V$. There is a choice of $r'$ free ambient coordinates
+$T$, with remaining coordinates $Y_1,\ldots,Y_{D-r'}$, and equations
+\[
+       R_\nu(T,Y_\nu)=0,\qquad
+       R_\nu\in\scrP_D(B),\qquad R_{\nu,Y_\nu}(p')\ne0 ,
+       \quad 1\le\nu\le D-r' ,
+\]
+defining its germ. The following conclusions hold.
+\begin{enumerate}
+\item $\supnorm{p-p'}<e^{-B^2}$. For each $P\in\scrP_D(H)$ either
+$P|_V=0$ or both $|P(p)|$ and $|P(p')|$ are at least $e^{-B}$.
+All tests in \eqref{corr} vanish identically on $V$.
+\item There is a subset $J$ of the endpoints with the $W_i$ for $i\in J$
+multiplicatively independent modulo torsion in the function field.
+For each $j\notin J$ there are integers $n_i$ supported on $J\cup\{j\}$
+and an integer $v$ of absolute values at most $B$, with $n_j\ne0$, such that
+\[
+          W^n=1,\qquad \sum_i n_i Z_i=v U
+                         \quad\text{on }V .
+\]
+\item At $p'$ the rows
+\[
+       dR_\nu,\quad\omega_0,\quad(\omega_i)_{i\in J}
+\]
+have a maximal row minor of absolute value at least $e^{-B}$.
+In the germ of $V$ it suffices to impose $U=\theta$ and
+$Z_i=\log W_i$ for $i\in J$, with the branches at $p'$, to obtain
+the full graph. Thus the graph section is smooth of dimension
+$r'-1-|J|$.
+\end{enumerate}
+\end{theorem}
+
+In particular $r'\ge1+|J|$. In this form the conclusion retains the
+rank information even when the number of tests is large or some
+vanish to high order. It requires no prior independence conjecture
+about the starting point. The constants in \eqref{exponent} are
+existence constants. We will give an algorithm for the tower that
+does not use their numerical values.
+
+\subsection*{Relation to finite-precision comparison}
+
+The starting point is the finite-precision comparison theorem of
+\cite[\S7.6(ii)]{Z}. In the Kummer case its graph records $W_i$,
+$\log W_i$ and $\theta$. Its rank and lifting statements for a
+fixed system are much more general in the geometry they allow.
+Fixing the number of logarithms before using that theorem would
+leave the dependence on $D$ in \eqref{exponent} uncontrolled.
+
+Our proof uses a finite induction on the size of a subtuple with no
+small polynomial relation. At one step it suffices to have separation
+for one set of free coordinates, at one range of degrees. We build the
+other coordinates by separate polynomial equations and control arbitrary
+tests on the same branch by a single finite algebra. A return argument
+and a Kummer orbit calculation then reduce the rank assertion to a uniform
+version of the measurement theorem of \cite[\S11]{Z}.
+The large scale of the return is independent of all limits that take
+place with this scale fixed. The distinction is essential for the
+complexity estimate. We give the uniformity argument in the later
+parts of the paper and specify its imported results separately.
+
+\tableofcontents
+
+

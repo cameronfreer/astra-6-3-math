@@ -1,0 +1,501 @@
+\providecommand{\tensorLean}[2]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/#1}{#2}}
+\subsection{Prices, admissibility and exterior powers}
+\label{tensor:prices}
+We use fixed theorems of the OpenAI Lean development, at the
+revision linked throughout. Our arithmetic inequality keeps actual
+prices only at infinity. We specify which prices may be used to form
+the metric spaces. Write
+$W(S)=\sqrt{2\pi}\,\mathbb E\max_{x\in S}\langle x,G\rangle$
+for a nonempty finite set in the plane, $G$ standard Gaussian, and
+\[
+ \mathcal S_w(a)=w\log\sum_i\exp(a_i/w)\quad(w>0),\qquad
+ \mathcal S_0(a)=\max_i a_i .
+\]
+Zero terms have log value $-\infty$ and may be deleted. A sum of no
+nonzero terms has value $-\infty$. In the plane $W$ is half the
+perimeter of the convex hull, counting a segment twice in its
+perimeter. Indeed polar integration gives half the integral of the
+support function over the unit circle in angle measure.
+On an arc of supporting directions corresponding to a vertex $x$,
+this function is $\langle x,(\cos t,\sin t)\rangle$. Its integral
+is the endpoint difference of $\langle x,(\sin t,-\cos t)\rangle$.
+Adding over the arcs gives the edge lengths. The segment and point
+cases follow by continuity.
+
+\begin{proposition}[Fixed arithmetic prices]\label{tensor:price}
+Fix a totally imaginary number field $K$. Use the absolute values
+extending the usual ones on $\Q$, weights
+$n_v=[K_v:\Q_{v_0}]/[K:\Q]$, and Euclidean coefficient norm $F_v$
+at infinity, maximum coefficient norm elsewhere.
+There is a single geometric log value $H$ on placed tensors over $K$.
+For every $\lambda>0$ there are laws at the complex embeddings on
+log values $P$ on all complex placed tensors. Conjugate embeddings
+have conjugate laws. At each embedding a set of full measure satisfies
+the following assertions simultaneously.
+\begin{enumerate}
+\item Both values add on tensor products. A local linear map on the
+whole group of legs at one point cannot increase $H$. For $P$ its
+charge is at most $\lambda\log\|M\|$ in Hilbert operator norm.
+Scalar multiplication costs exactly zero and $\lambda\log|c|$,
+respectively, for $c\ne0$. For either value, moving one leg of
+dimension $d$ a distance $a$ costs at most $a\log d$.
+The function $H$ is sublinear in all placements jointly for a fixed
+nonzero tensor, positively homogeneous and translation invariant.
+\item For a direct sum with disjoint local blocks at \emph{every}
+point of $S$, the two combining functions are $\mathcal S_{W(S)}$
+and $\mathcal S_{W(S)+\lambda/2}$. For an ordinary sum on $S$ the
+same values are bounded above using $\mathcal S_{W(S)}$ and
+$\mathcal S_{W(S)+\lambda}$, respectively.
+The latter bound also holds with parameter
+$W(S)+(|S|+1)\lambda/2$. The function $e^P$ is continuous and $P$
+is subharmonic along holomorphic coefficient disks.
+\item At the embedding corresponding to $v$, for $T$ over $K$,
+\[
+ P(T)\le H(T)+\lambda\log F_v(T).
+\]
+The laws are stationary under translating the plane. Define for $T\ne0$
+\[
+ D(T)=\sum_{v\mid\infty}n_v(\mathbb E P_v(T)-H(T))
+                 +\lambda\sum_{v\nmid\infty}n_v\log F_v(T).
+\]
+Then $D(T)\ge0$. Suppose two disjoint groups of legs of product
+dimension $d$ each are shifted by $-u$ and $u$ respectively, with
+$g=|u|>0$, yielding $T'$. Set $m=H(T)+2g\log d-H(T')$. Then
+\[
+ m\ge0,\qquad D(T)\ge\frac{\lambda}{2}\log d-2m
+                -\frac{\lambda^2\log 2}{2g}\log d .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Use
+\tensorLean{PeriodBounds/FieldComparison/InequalityProofs.lean\#L15-L20}
+{RationalTests.Stock.holds}
+and
+\tensorLean{PeriodBounds/FieldComparison/InequalityResults.lean\#L8-L10}
+{FieldComparison.CentroidCosts.holds}.
+Here and below the source inventory gives full declaration names.
+The first theorem supplies
+\tensorLean{PeriodBounds/ExactCosts/Prices.lean\#L56-L93}{Prices}
+on each such $K$. The second certifies the
+\tensorLean{PeriodBounds/FieldComparison/Inequality.lean\#L31-L57}
+{archimedean sheet of the same prices}. This compatibility matters for
+the admissibility assertion below.
+
+To read the formulas, take the product $X$ of the finite nonempty
+coordinate sets of the legs. In a
+\tensorLean{Tensor/Layout.lean\#L35-L178}{layout} the equivalence
+relation at $x$ is agreement on all coordinates placed at $x$.
+Use the product of the single-leg layouts. A pure kernel on an input
+and an output layout factors into functions on local coordinates.
+This gives precisely the matrices acting separately at the points.
+The geometric value is the natural log of the
+\tensorLean{PeriodBounds/ExactCosts/Base.lean\#L20-L34}{conic profile}
+evaluated after its fixed embedding $K\to\C$. This embedding need
+not be the embedding of the local test. The local value is the natural
+log of the function $\rho$ of a
+\tensorLean{Schanuel/ThermalPrice/Defs.lean\#L18-L51}{Thermal}
+of charge $\lambda$. In both cases we take the log only at nonzero
+tensors. The default real log of zero in the formal library does not
+enter any inequality.
+
+For $H$ the restriction and product rules are the profile axioms.
+A nonzero tensor restricts to a unit coordinate, and a nonzero
+single-site tensor is obtainable from a unit, so the latter has
+value zero. Indeed the empty product has exponential value one.
+The two inverse scalar maps give scalar invariance. The
+\tensorLean{PeriodRelations/Score/Sectors.lean\#L207-L228}
+{conic axiom} uses base-two logs. Multiply it by $\log 2$ and
+use the layout whose distinct sites initially index the legs, then
+map the sites to the stated positions, allowing coincidences.
+This gives the asserted sublinearity. Applying it to a rescaling and
+the inverse rescaling gives homogeneity. A constant placement
+has value zero, so adding or subtracting it preserves $H$.
+
+For $P$ the scalar, product, direct and ordinary sum assertions are
+the Thermal laws. A product relabeling of coordinates preserves
+prices by using the permutation matrix and its inverse. Padding
+by zero and deleting the padding work in the same way with the two
+norm-one maps. Hence the direct sum is a sum of tensors in a common
+array. Distinct blocks force different site labels at every point,
+exactly the hypothesis
+\tensorLean{Tensor/Flat/Profile.lean\#L290-L291}{Block}.
+The parameter in the ordinary sum law can be increased since
+$\ell^p$ sizes of a nonnegative vector decrease with $p>0$.
+For the local map use
+\tensorLean{Schanuel/ThermalPrice/Basic.lean\#L59-L63}{pure\_kernel}
+on the matrix times the identities at the other points.
+For continuity in placement use
+\tensorLean{Schanuel/ThermalPrice/Motion.lean\#L93-L96}{log\_motion}.
+Moving all legs by at most $a$ changes $P$ by at most $a\log|X|$,
+since the number of bits is $\log_2 |X|$ and the right side
+includes the factor $\log 2$. Apply it on the layout with a
+separate site per leg. For subharmonicity apply
+\tensorLean{Schanuel/ThermalPrice/Plurisubharmonic.lean\#L23-L29}
+{psh\_log} on closed subdisks avoiding zero. At an isolated zero
+remove the common scalar vanishing factor and add back its log
+times $\lambda$. The identically zero case is harmless.
+
+The archimedean laws are Borel probabilities at each embedding.
+Their
+\tensorLean{PeriodBounds/ExactCosts/RationalSupport.lean\#L24-L49}
+{support bounds} and stationarity are part of the price data.
+Support has full measure here. On each fixed format the ordinary
+sum inequality with exponent $1/(W+\lambda)$ gives
+a uniform modulus of continuity of $\rho^{1/(W+\lambda)}$ by
+expanding the difference array into coordinate vectors of known
+price. At nonzero arrays the price is bounded below by the log
+price of any nonzero coordinate. Together with placement continuity
+and relabeling, these observations show that rational positions,
+Gaussian rational entries and finite ordinal coordinate sets suffice
+to induce the pointwise evaluation topology. Thus it is second
+countable. In particular all the support bounds can be imposed
+simultaneously. Evaluation with a varying array is jointly continuous
+on a fixed layout, including at zero for $\rho$.
+For this topology every finite layout is indeed a product up to
+relabeling. Only finitely many sites can have nonsingleton local
+quotients, since gluing would otherwise give arbitrarily large
+finite products inside the finite set, and separation and gluing
+identify it with the product of those quotients.
+For a $K$-matrix $M$ acting between two placed arrays one may also
+use the kernel field of the support bound. Its charge for $P$ is at
+most $H(\operatorname{vec}M)+\lambda\log\|M\|_v$, with the matrix
+entries placed at both the output and input sites. Arbitrary extra
+untouched legs are allowed by adjoining identity matrices, whose
+geometric charge is zero because each such pair is at one point.
+This is the uniform increase bound when the uniform increase of
+$H$ is at most $a$. In fact applying $M$ to one side of the product
+of identity pairs recovers $\operatorname{vec}M$ and hence
+$H(\operatorname{vec}M)\le a$.
+
+For the place weights, the
+\tensorLean{PeriodBounds/ExactCosts/ArithmeticData.lean\#L41-L86}
+{sheet} uses the restriction of Haar-distributed embeddings of
+$\Qbar$, which is uniform on the embeddings of $K$ by transitivity
+on this finite set. Over each rational place, the embeddings inducing
+$v$ are precisely the extensions through $K_v$ and there are
+$[K_v:\Q_{v_0}]$ of them by separability. At infinity the two
+orientations have equal expected log prices by conjugation.
+Thus the sheet mean at infinity has exactly the specified weights.
+At finite primes its omitted-place fee is the mean log maximum norm,
+zero except at finitely many primes since the tensor is nonzero.
+Apply the sheet bridge with identical initial and final layouts,
+$g=1$, $d=1$, and both bands empty. The empty products are
+one and the message condition holds by the unchanged layout.
+Retain only infinity and use the actual omitted-place fee at
+each prime, zero at infinity, as summable majorant. Both
+$\log d$ terms and the margin vanish, so $D(T)\ge0$.
+
+For each fixed number-field tensor the individual complex prices
+therefore tend in $L^1$ to $H$ as $\lambda$ decreases to zero, in
+the sense that $\mathbb E|P_v(T)-H(T)|\to0$. Indeed the positive
+parts are bounded by $\lambda\log^+ F_v(T)$ and the weighted sum of
+negative parts is bounded by the weighted sum of those upper bounds
+plus $\lambda$ times the finite contribution in absolute value.
+Every weight is fixed and positive. Apply this to a finite list of
+inputs and results at once. The combining functions $\mathcal S_w$
+are continuous down to $w=0$ and nonexpanding in supremum norm.
+Passing to the limit proves the direct sum and sum assertions
+for $H$. A wire of dimension $d$ between points at distance $a$
+thus has value $a\log d$ for $H$. Applying a wire at one of its
+ends to transfer one leg is a local contraction in the algebraic
+sense of $H$ and hence costs at most $a\log d$. For the sharp
+one-leg bound on $P$ apply the support kernel inequality to
+the identity matrix between the two layouts. This matrix is over
+$K$, has operator norm one, and its vectorization is the wire
+times the unaffected identity pairs. Both bounds apply in
+the reverse direction as well. In particular $m\ge0$.
+
+Finally, in the
+\tensorLean{PeriodBounds/ExactCosts/Base.lean\#L36-L58}{Spread}
+hypothesis take the two bands indexed by the moving legs, with the
+coordinate of each such leg as its message. Agreement at an old
+site and on all incoming messages implies agreement at the new site,
+also when a destination was already occupied. The margin in the
+sheet formula is $m$. Keep only infinity and take the omitted-place
+majorant equal to the actual fee at each prime, zero at infinity.
+The union of the retained set with the dyadic place has cardinality
+two. The bridge field of the sheet gives precisely the displayed
+lower bound, including that factor two.
+\end{proof}
+
+\begin{lemma}[Simultaneous selection of the template tests]
+\label{tensor:selection}
+Fix $K$ and the prices above. For $\delta_B=B^{-1/2}$,
+$0<\lambda_B\le\delta_B$, there is a Borel test of the complex
+price at each $B$ whose probability tends to one at each embedding.
+For any free ultrafilter in $B$, sequences passing the test along
+the ultrafilter satisfy the template laws used in
+Lemma~\ref{tensor:wire}. The test is independent of the temperatures,
+the dimensions and all later diagrams.
+In particular one draw at charge $\delta_B$ gives coherent data for
+every fixed replica number $n\ge1$ at charge $(nB)^{-1/2}$ in T1--T6.
+\end{lemma}
+
+\begin{proof}
+Use
+\tensorLean{PeriodBounds/FlagTests/TemplateSelectionProofs.lean\#L13-L20}
+{FlagTests.Optics.holds}
+on the roof with places $\{\infty\}$ just obtained. The
+\tensorLean{PeriodBounds/FlagTests/TemplateSelection.lean\#L50-L75}
+{lease} at infinity has a measurable set
+$\operatorname{good}(\delta_B,\lambda_B)$ on prices. Its mass
+tends to one under the joint law of embedding and price by the
+lease mass clause, applied to the ordinary limit filter with
+$\lambda_B\le1\cdot\delta_B$. Since the finite embedding law is
+uniform and fixed, failure has probability tending to zero also
+conditional on each embedding. Intersect with the full-measure
+support at that embedding.
+Use the
+\tensorLean{PeriodBounds/OperatorBounds/ModelData.lean\#L19-L32}
+{charge scale} with step and common upper bound $\delta_B$ and
+charge $\lambda_B$. The archimedean price system has allowed
+coefficient field $\C$, hence is armed, meaning it allows
+all algebraic entries. The matching clause, agreement on rational
+entries, holds identically with the same price. The last field of the
+lease now gives the
+\tensorLean{PeriodBounds/FlagTests/TemplateLaws.lean\#L46-L115}
+{flag template laws}, simultaneously for both choices of hub side.
+
+For the replica assertion take $\lambda_B=\delta_B$ in this test.
+For $a=\sqrt n$ use the image laws of
+\[
+      P^{(n)}(T;x)=a^{-1}P^{(1)}(T;ax).
+\]
+This realizes the common sampling convention of
+\sourceZ{L10622-L10631}{Z}. In fact
+\tensorLean{Schanuel/ThermalPrice/Scale.lean\#L90-L122}
+{Thermal.dilate\_log and continuous\_dilate} with $g=1/a$
+give this scaled thermal price and its measurability.
+All of Proposition~\ref{tensor:price} holds at
+charge $\delta_B/a$ for the image laws. In the last inequality
+use movement $ag$ and margin $am$ before division by $a$.
+In the cloud calculation a leg at height $(\delta_B/a)t$ is
+therefore read at height $\delta_B t$ in the original sample.
+The hub limit is unchanged after reparametrizing $h$ by $ah$,
+with the normalized volume divided by $a$. Shifts, relative
+variables and distances divide by $a$, and squared distances
+and energies divide by $a^2$. At each replica level we use
+the circle centers transported by this similarity. This keeps
+the same interpolating disks, with the same matrices in the
+approximation and gauge comparisons and all metric tolerances
+divided by $a$. At each fixed $n$ the old rate of a register
+$X^{nB}$ is $n\log|X|$, hence finite. Thus one test at the
+original scale suffices for every replica level. We impose no
+independence or additional success tests between levels.
+
+In particular any event of positive limiting probability in T6
+can be imposed together with these tests at all chosen places.
+A positive-probability finite prefix of the success bits remains of
+positive probability after the intersection, by the union bound
+over the fixed finite list of embeddings. At index $B$ impose a
+longest such prefix of length at most $B$ when one exists, making
+arbitrary choices elsewhere. Every fixed prefix then holds along the
+ultrafilter. This argument applies internally with $K$ and list
+fixed throughout the cloud limit. No estimate on the convergence
+speed depending on the field degree is used.
+\end{proof}
+
+\begin{lemma}[Scored exterior bound]\label{tensor:exterior}
+Let $v_i$ be a spanning list of columns over $K$ in dimension $r$,
+at points $x_i$ with real scores $s_i$. With $N\ge1$ colors, take
+the coefficient indexed by subsets $S_i$ to be the determinant of
+the columns $v_i\otimes e_j$, $j\in S_i$, in lexicographic order,
+and zero when the matrix is not square. Write $T_N(k)$ for its
+sector at $|S_i|=k_i$. Then
+\[
+ M_N=\max_k\left(H(T_N(k))+\sum_i s_i k_i\right)
+ \le N\,\mathbb E\max_{I\ \mathrm{basis}}
+                       \sum_{i\in I}(s_i+x_i\cdot Z).
+\]
+One vector $Z$ is used for all columns. It has the law of
+$\sqrt{S}\,G$, where $S=2\sum_{j\ge1} E_j/j^2$, $G$ is standard
+planar Gaussian, and the $E_j$ are independent exponentials of
+mean one, independent also of $G$.
+\end{lemma}
+
+\begin{proof}
+We include the lift to arbitrary rank. We need only its upper
+inequality. This adapts the arguments of
+\sourceT{L7524-L7690}{the exterior-power calculation}
+and \sourceT{L7810-L7919}{its threshold decomposition}.
+Delete zero columns, which must have degree zero. Rank zero is
+immediate. Write $b_i=(x_i,s_i)$. For a list $L$ of labeled
+columns with these data put $\Phi(L)=\lim_N M_N/N$.
+Indeed $M_N$ is superadditive. Projecting a sector to prescribed
+degrees in each of two blocks of colors produces the two sector
+tensors multiplied, up to a constant sign, since the number of
+crossings in regrouping blocks depends only on those degrees.
+A linear upper bound follows by moving all legs to the first point,
+charging $\sum_i |x_i-x_1|N\log 2$, and using $\sum_i k_i=rN$
+in nonzero sectors. There is a nonzero sector for every $N$ by
+taking one basis in every color. Writing a large integer as blocks of
+any fixed length plus a bounded remainder proves that the limit
+exists and equals the supremum.
+
+\emph{Rank one.}
+Rescale each nonzero column to one. We claim
+\[
+ \Phi(L)=\mathbb E\max_i b_i\cdot(Z,1).
+\]
+Use the conic profile of Proposition~\ref{tensor:price}. It is
+tight, namely its two-point overhead equals distance, by the
+profile data. Apply
+\tensorLean{Schanuel/ExteriorCost/Configuration.lean\#L634-L642}
+{sheet\_limit}
+with the columns in their given order, the full nonempty active set
+and pairs $b_i$. Use
+\tensorLean{Schanuel/ExteriorCost/Support.lean\#L437-L445}
+{Config.Price.eq\_cost}
+for the uniqueness hypothesis there. By the definition of cost the
+support function is evaluated at the direction of $(Z,1)$ and
+multiplied by its length, yielding precisely the maximum displayed
+above. The radial law in this assertion is identified below.
+
+Here is the normalization check. In the
+\tensorLean{Schanuel/ExteriorCost/Wedge.lean\#L180-L255}
+{twisted sheet} each subset is a binary indicator. Every color
+must occur at exactly one column, and the braid sign counts precisely
+the inversions of colors when the selected pairs are in column
+order. These are the determinant coefficients. The
+\tensorLean{Schanuel/ExteriorCost/Configuration.lean\#L112-L145}
+{charge} is the score $\sum_i s_i |S_i|$. The quantity in the
+limit theorem is the
+\tensorLean{PeriodRelations/Score/Basic.lean\#L123-L143}{fee},
+the supremum, over positive tensor powers $p$, of log value plus
+a common score lower bound on a pure mask, divided by $p$.
+It is at least $M_N$ by the degree masks in the first power.
+Conversely before applying a pure mask with lower bound $c$,
+delete all tables of degrees in the $p$ copies having score below
+$c$. These entries will be killed by the mask. Each retained
+table has geometric value at most $pM_N-c$. The ordinary sum
+bound costs at most $p\,|L|\,W(\{x_i\})\log(N+1)$.
+Applying the mask costs nothing, by the complex profile restriction
+axiom, even for masks outside $K$. After division by $p$ this
+proves that the fee and $M_N$ have the same limit per color.
+
+In the
+\tensorLean{Schanuel/ExteriorCost/Logistic.lean\#L26-L40}
+{radial model} $Z$ consists of the first two coordinates of a
+three-dimensional radial vector. Its density at radius $r>0$ in
+three dimensions is $-f'(r)/(2\pi r)$, with
+$f(t)=e^{-t}/(1+e^{-t})^2$. Integrating the remaining two
+coordinates in polar form gives $f(t)$ as the one-coordinate
+density. By rotation every unit projection has this law.
+For a direct verification of the mixture, the characteristic
+function of a unit projection of $\sqrt S\,G$ is
+$\prod_{j\ge1}(1+u^2/j^2)^{-1}$ by conditioning. The sum defining
+$S$ is finite almost surely by finite expectation. The partial
+product through $n$ is the characteristic function of the difference
+of two independent maxima of $n$ independent mean-one exponential
+variables each. Indeed on ordering one sample, its joint density
+is $n!\exp(-\sum t_i)$ on $0<t_1<\cdots<t_n$, giving independent
+spacings of rates $n,n-1,\ldots,1$. For the maximum $M$,
+$n e^{-M}$ converges in law to a mean-one exponential since
+$\Pr(n e^{-M}>x)=(1-x/n)^n$ for $0\le x\le n$.
+Thus the difference has limiting law the log ratio of independent
+exponentials, with density $f$ by integrating either variable.
+The equality of characteristic functions in all directions identifies
+the two planar laws. Indeed after convolution by any nondegenerate
+isotropic Gaussian their densities agree by the Gaussian Fourier
+integral and Fubini, and one can let the variance decrease to zero.
+
+\emph{List operations.}
+For fixed columns $\Phi$ is sublinear in their pairs, by the
+supremum description and the conic rule. A common translation
+by $(x,s)$ adds $rs$. Adjoining a column cannot lower $\Phi$
+(use degree zero). Rescaling a column by a nonzero scalar, a
+basis change in the target or permuting columns has no effect.
+All determinant multipliers are constant within a sector. Lists
+in independent direct summands have additive $\Phi$, by factoring
+the determinants in the same manner.
+
+At a common pair $b$ a column in the span of those present can
+be added at zero cost. To see this, group those columns consecutively
+and insert the new one last in the group. For
+$v=\sum a_i v_i$, map the generator of color $j$ for the new
+column to $\sum a_i e_{i,j}$ in the old exterior generators.
+The substitution on the exterior algebra followed by multiplication
+is local to the group. Its transpose on coefficient tensors
+produces the new sector from old ones with the same total group
+degree and therefore the same score. This includes the signs of
+wedging. There are at most $(N+1)^{|L|}$ old degree choices, costing
+$o(N)$ in the ordinary sum. This proves the claim.
+
+For two labeled lists $A,B$ with spanning common inputs we have
+\[
+ \Phi(A\cup B)+\Phi(A\cap B)\le \Phi(A)+\Phi(B).
+\]
+Put them in separate copies of the target and shear the second
+into the first. At shared inputs replace $(v,0),(v,v)$ by
+$(v,0),(0,v)$ by the span rule in both directions.
+For the inputs exclusive to $B$ one would obtain the union and
+intersection by replacing $(v,v)$ by $(v,0)$. Every nonzero sector
+after this replacement already fills the second summand by the $rN$
+columns from the second shared copies. Expanding the determinants
+before replacement, any further use of the second summand gives
+zero, so the entire sector is unchanged. Taking maxima gives
+the inequality.
+
+Supply a column on a polytope by including copies at its vertices.
+Copies anywhere in the polytope can be added at no cost, by
+convexity in the added pair and the span rule at the vertices.
+Write $\Phi(\mathbf K)$ for the result with one polytope $K_i$
+per column and $\Phi_1(K)$ for a single rank-one column. We need
+only the following direction of the common segment inequality,
+with addition to every polytope.
+\[
+ \Phi(\mathbf K+[0,w])-\Phi(\mathbf K)\ge r\Phi_1([0,w]).
+\]
+Indeed insert the translates $\mathbf K+jw$ successively for
+$0\le j\le m$. Each increment is bounded above by the first, by
+the list inequality with just the preceding translate as common
+list, and by translation. But the final value dominates the value
+of a basis at chosen points $b_i\in K_i$, each with the additional
+copy at $b_i+mw$. That value is
+$mr\Phi_1([0,w])+\sum_{i\ \mathrm{in\ basis}}s_i$, using the
+chosen points' scores. Divide by $m$ and pass to infinity.
+By translation and iteration the inequality holds with any
+zonotope $Q$ in place of the segment, since the rank-one
+expectation is additive under Minkowski addition.
+
+\emph{Lifting the scalar estimate.}
+Let $J$ index the list. Set $Q=\sum_{i<j}[b_i,b_j]$, using
+$\{0\}$ for the empty sum, and $h_i(u)=h_Q(u)+\langle b_i,u\rangle$,
+where $h_Q$ is the support function. Every
+$\ell_A=\min_{i\in A}h_i$ for $\varnothing\ne A\subseteq J$
+is the support function of a polytope $D_A$. Indeed, if the $k$
+values of $\langle b_i,u\rangle$ in $A$ are sorted increasingly,
+the sum of their pairwise maxima plus their minimum has coefficients
+$1,1,2,\ldots,k-1$ for $k\ge2$. By adjacent swaps it is a maximum
+of linear functions over permutations. The other pairs contribute
+support functions, and the case $k=1$ is immediate.
+
+Begin by supplying the entire space on $D_J$ using a basis.
+In reverse inclusion order over proper nonempty subsets $A$, supply
+a basis of the span of $A$ on $D_A$. The result supplies all
+original columns at the corresponding translates $Q+b_i$ by the
+singleton steps. The increment at $A$ is at most the increment
+with just the initial entire space and the span of $A$ on all
+$D_T$ for $T\supsetneq A$ as background. In fact these inputs
+can be included in the actual background by the span rule, and
+adjoining fresh inputs has decreasing increments by the list
+inequality. Extend the basis of the span of $A$ to a full basis
+to compute the smaller-background increment. By independence of
+these lines and the rank-one formula it is
+\[
+ \rank(A)\,\mathbb E\left(\ell_A-\max_{T\supsetneq A}\ell_T\right)_+
+                                                   (Z,1).
+\]
+For each normal $u$ the positive part counts the length of levels
+above $\ell_J(u)$ at which the set of indices with $h_i(u)$
+at least the level is exactly $A$. Summing, with the initial
+$r\ell_J(u)$, gives the maximum basis sum of the $h_i(u)$.
+Indeed taking columns in decreasing order and keeping each when
+it increases rank realizes the rank at every level, including
+ties, and no basis can do better. At $u=(Z,1)$ the common
+addition contributes $r\Phi_1(Q)$ in expectation. Subtract this
+by the common zonotope inequality to get the required upper bound
+on $\Phi(L)$. The bound on $M_N$ follows by superadditivity.
+\end{proof}

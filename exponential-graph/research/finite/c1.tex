@@ -1,0 +1,191 @@
+\Part{A numerical bound for the tower algorithm}
+
+\renewcommand{\thesection}{C1}\section{Finite precision in the scale argument}\label{c1}
+
+The preceding argument gives a bound with an existence constant.
+This part treats that constant. We give the finite estimates separately
+so the qualitative proof can be read without tracking their sizes.
+All arithmetic assumptions of Section~\ref{inputs} remain in force.
+The issue is how much separation of scales suffices in the proof of
+Proposition~\ref{step}. Rates in the auxiliary limits at a fixed
+scale will still play no part.
+
+\begin{proposition}\label{numericalstep}
+One may take $c_*=2\uparrow^{10}4$ in
+Proposition~\ref{step} and Theorem~\ref{split}.
+\end{proposition}
+
+\begin{corollary}\label{numericaloffset}
+The integer tower algorithm in Corollary~\ref{towercor} may be
+bounded by
+\[
+                          2\uparrow^{12}(2n+3)
+\]
+bit operations. In \eqref{floorbound} one may take
+\[
+         e_n=(2\uparrow^{11})^{[n+1]}
+                        \max\{2n+1,2\uparrow^{10}4\}.
+\]
+\end{corollary}
+
+\begin{proof}[Deduction]
+We have $2\uparrow^{12}3=2\uparrow^{11}4>2\uparrow^{10}4$.
+Thus \eqref{offset} gives $C=1$.
+\end{proof}
+
+Here and below the budgets are deliberately much larger than needed.
+We give a convention for accounting for constants, then check the
+uses of the convention in the proof. In particular, this is a finite
+argument with the same constructions. The inference from existence
+in an ultrapower alone would give no such numerical conclusion.
+
+\paragraph{Two bounds.}
+For this part put
+\[
+   b=2\uparrow^6 4,\qquad b_1=2\uparrow^7 4,\qquad
+   b_2=2\uparrow^8 4,\qquad b_3=2\uparrow^9 4 .
+\]
+Take integers $x,u$ with $b_3\le x\le u$. The number $x$ bounds
+the sizes that are to stay bounded, and $u$ is the reciprocal of
+an accuracy requested in the conclusion. In particular an assertion
+$O_I(1)$ must have a bound depending on $x$ alone if we will use it
+with an accuracy finer than that bound. For $s=5,10$ we will charge
+an estimate $h$ applications of $s$ arrows if the following hold.
+\begin{enumerate}
+\item For bounded input data at most $x$, all bounded output data
+are at most $(2\uparrow^s)^{[h]}x$. For a positive margin include
+its reciprocal among the data. For a list include its length when
+it is required to lie in the cut.
+\item To make the normalized errors in the conclusion at most $1/u$
+it suffices to require
+\begin{equation}\label{finitecost}
+     w=(2\uparrow^s)^{[h]}u,\qquad
+     \log k\ge w,\qquad
+     \text{input errors}\le 1/w .
+\end{equation}
+An error in a logarithm or in an exponent is measured at the
+position where the small quantity occurs. Thus a subpower bound
+on output means at most $k^{1/u}$ and one on input may be
+required to be at most $k^{1/w}$. For a flag perturbation smaller
+than every $\exp(-Ck)$ with $C\in I$ the corresponding sufficient
+input bound is $\exp(-wk)$. One can request estimates simultaneously
+through any parameter range bounded by $u$ if the argument gives
+them uniformly in that range. Data depending on such parameters are
+then bounded using those parameters as additional inputs.
+\end{enumerate}
+There is no restriction $N\le x$ on the multiplicity in U, no
+upper bound on $k$, and no size restriction on internal data
+that disappear before a normalized estimate is taken.
+An error bounded by $v$ below refers also to an inequality
+with additive error $v$. Products of error bounds with displayed
+scales, such as $r/k$ in A3, keep those scales throughout.
+
+For example, suppose two successive estimates cost $h_1,h_2$.
+For the first use the accuracy parameter
+$(2\uparrow^s)^{[h_1+h_2]}u$. This dominates the bounded output
+of the first and suffices for the second at accuracy parameter $u$,
+or at the larger parameter $\max\{u,(2\uparrow^s)^{[h_1]}x\}$.
+Thus $2h_1+h_2$ suffices. For a list of $m$ successive estimates
+of cost at most $h$ one may instead use $2mh$. Indeed the largest
+data bound uses at most $mh$ applications at the original $x$.
+Start the backward calculation of error tolerances with $mh$
+applications at $u$ and allow $h$ further applications per estimate.
+Independent estimates on a whole list may use the same bounds.
+Adding their errors costs a factor of the length.
+If a parameter for an intermediate estimate must depend on the
+target accuracy, use $u$ as additional size input for that estimate.
+Only quantities independent of this choice are thereafter used as
+bounds in terms of the original $x$. In particular witnesses chosen
+to an accuracy need not be independent of it.
+
+\paragraph{Rules for a bounded calculation.}
+We detail the elementary inequalities used in translating the
+estimates. Let $v\ge b_3$ dominate the sizes and reciprocal
+tolerances currently required. The replacements
+\[
+  v\longmapsto 2^v,\qquad
+  v\longmapsto 2^{2^v},\qquad
+  v\longmapsto (2\uparrow)^{[6]}v
+\]
+cost at most six applications at either arrow count. The last
+replacement, denoted by $v'$ in this paragraph, suffices for all
+the following single operations.
+\begin{enumerate}
+\item Add or multiply at most $v$ quantities bounded by $v$, form
+a factorial, determinant or the inverse of a matrix of side at most
+$v$ given a determinant of modulus $\ge1/v$, or exponentiate any
+one of the resulting real upper bounds. The cofactor estimate is
+at most $v^{2v+2}$ before exponentiating. The same bounds work for
+matrix norms by comparison with the largest entry.
+\item In the estimate of an error take a sum of at most $v$
+terms, a product with a factor up to $v$, or a root of order up
+to $v$. Even $v^2(1/v')^{1/v}<1/v$. In particular we can pass
+between distance and squared distance on bounded sets, use
+Cauchy--Schwarz with a bounded second moment, and substitute a
+quantity within $1/v'$ into a map with Lipschitz bound $v$.
+The same inequality with a factor $v$ instead of a number of terms
+applies to integration against a positive measure of mass at most
+$v$. Suprema over any family with the same bound cost nothing.
+\item With $r=\log k\ge v'$ we have
+\[
+  v^2 r^v \le k^{1/v^2},\qquad
+  v^2 k^{-1/v}<1/v,\qquad
+  v^2 k^{v/v'}\le k^{1/v}.
+\]
+Use $\log r\le\sqrt r$ and $v^5<\sqrt{v'}$. These estimates
+cover the rounding of digit counts, products of subpower bounds,
+including powers up to $v$, and the use of a gap of at least
+$1/v$ between two exponents. For example if $p-q\ge1/v$,
+$p\ge1/v$, then
+\[
+        v k^q+v r^v\le k^p/(2v).
+\]
+This gives the analogous rule for errors with an outer
+exponential. Multiplying a number of factors bounded by
+$k^{1/v'}$ which is itself as large as $k^{1/v'}$ would
+require a separate argument. Our polynomial calculations bound
+degrees and logarithmic heights.
+\item In a bound of the form $v/t+v t^v e$ choose
+$t=4v^2$ and require $e\le1/v'$. This also handles finitely many
+successive choices by keeping the previous choices among the new
+inputs. For example a net error, an integral tail, and the error
+on the retained part can be treated in this order. An estimate
+uniform in a parameter on an entire compact interval can use the
+worst value in that interval. An existence statement with
+semialgebraic tests can instead use the finite bounds of
+Section~\ref{levels}.
+\end{enumerate}
+
+\paragraph{Accounting for iteration.}
+Here is the more precise form of the count in Section~\ref{levels}
+used in this part. With inputs $v\ge b_3$, a loop of initial
+bound and length at most $y=(2\uparrow^j)^{[a]}v$ and update
+at most $a$ applications of $j$ arrows, $1\le a\le b_2$,
+costs at most two applications of $j+1$ arrows. In fact
+the first $\lfloor v/2\rfloor$ applications starting at one
+pass $v$ and $a+1$ more pass $(a+1)y$. Then use the next
+application of $j+1$ arrows, reserving $y$ iterations from one
+to reach the starting size. This holds for $j=1$ also.
+It is valid for simultaneous updates to a total size, including
+the number of branches. The same calculation applies to the
+backward requirement on an error tolerance when the other
+inputs are bounded uniformly in the loop.
+
+In particular consider the propagation of A1. Suppose a step,
+including its estimates for a smaller cut, costs $a\le b_2$
+applications of five arrows. In $m$ steps with uniform bounds
+already incorporated into $x$ we can run the tolerances
+backwards by $a$ applications per step. For $u\ge x\ge m$
+the total requirement on $\log k$ and the reciprocal initial
+error is at most
+\[
+                  (2\uparrow^5)^{[a(m+1)]}u
+                          \le (2\uparrow^6)^{[2]}u .
+\]
+The last inequality follows as above or by using the first
+application to exceed $u+a(m+1)$. Thus the propagation consumes
+only two applications at the outer count of ten arrows.
+This is ordinary finite induction on the inequalities, even
+when the errors of the original step enter by roots or through
+auxiliary choices.
+
