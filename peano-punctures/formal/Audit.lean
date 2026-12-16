@@ -11,3 +11,6 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Grid.square_iff
 #print axioms PeanoPunctures.Grid.descend
 #print axioms PeanoPunctures.Grid.PreservesPairs.rigid
+#print axioms PeanoPunctures.Grid.fiber_side
+#print axioms PeanoPunctures.Grid.sides_ne
+#print axioms PeanoPunctures.Grid.rational_rigidity

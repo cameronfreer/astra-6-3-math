@@ -1,3 +1,3 @@
 import PeanoPunctures.Attachments
 import PeanoPunctures.Spectrum
-import PeanoPunctures.Descent
+import PeanoPunctures.Split
