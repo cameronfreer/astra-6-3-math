@@ -6,7 +6,7 @@ An **exact recovery** is a reassembled file whose bytes match a previously recor
 
 | Project | What survives | Limits of this supplement |
 |---|---|---|
-| [Baire property](baire-dc/RESEARCH.md) | 33 texts including V1, eleven internal checks and auxiliary arguments | Nine copies have link edits. The guide identifies the selected arguments and the scope of the internal reviews. |
+| [Baire property](baire-dc/RESEARCH.md) | 234 texts including V1, eleven checks of earlier drafts, the November withdrawal and the [additional working papers](baire-dc/COMPANIONS.md) | 184 unchanged sources, 49 edited copies and one exact recovery. Five background inputs and the separate V0 states are absent. The [index](baire-dc/notes/INDEX.md) distinguishes the proof versions. |
 | [Banach–Tarski](banach-tarski/RESEARCH.md) | An earlier volume argument, three pre-D0 source states, D0 and the hash-verified recoveries of D1 and D2 | The pre-D0 labels are retrospective. Use the released attribution and the guide’s account of the two recoveries. |
 | [Complex structures](complex-structures/RESEARCH.md) | D0 and exact recoveries of D1 and D2 | No separate working notebook was located. |
 | [Countable covers](countable-covers/RESEARCH.md) | Both original working texts | The earlier rendering described in R08 was not recovered. |
