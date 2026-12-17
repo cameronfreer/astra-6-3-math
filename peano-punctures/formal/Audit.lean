@@ -23,3 +23,6 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Grid.component_eq_rectangle
 #print axioms PeanoPunctures.Grid.axis_perfect
 #print axioms PeanoPunctures.Grid.axis_interior
+#print axioms PeanoPunctures.Grid.locallyConnectedAtIn_iff
+#print axioms PeanoPunctures.Grid.preserves_crossings
+#print axioms PeanoPunctures.Grid.segment_classification

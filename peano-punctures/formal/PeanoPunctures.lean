@@ -2,3 +2,4 @@ import PeanoPunctures.Attachments
 import PeanoPunctures.Spectrum
 import PeanoPunctures.Rectangles
 import PeanoPunctures.CantorAxis
+import PeanoPunctures.Segments

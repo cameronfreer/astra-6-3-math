@@ -67,7 +67,7 @@ theorem mem_rectangle_iff (p : ℝ × ℝ) :
   · rintro ⟨i, hi, _⟩
     exact rectangle_subset i hi
 
-private theorem stay_in_gap {s : Set ℝ} (hc : IsPreconnected s) (hs : ∀ x ∈ s, x ∉ axis)
+theorem stay_in_gap {s : Set ℝ} (hc : IsPreconnected s) (hs : ∀ x ∈ s, x ∉ axis)
     {x : ℝ} {r} (hx : x ∈ s) (hr : x ∈ gap r) : s ⊆ gap r := by
   intro y hy
   constructor
