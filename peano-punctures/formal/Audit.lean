@@ -14,3 +14,5 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Grid.fiber_side
 #print axioms PeanoPunctures.Grid.sides_ne
 #print axioms PeanoPunctures.Grid.rational_rigidity
+#print axioms PeanoPunctures.Grid.coord_embedding
+#print axioms PeanoPunctures.Grid.endpoint_lt
