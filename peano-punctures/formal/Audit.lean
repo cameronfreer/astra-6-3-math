@@ -17,3 +17,7 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Grid.coord_embedding
 #print axioms PeanoPunctures.Grid.endpoint_lt
 #print axioms PeanoPunctures.Grid.mem_gap_iff
+#print axioms PeanoPunctures.Grid.grid_compact
+#print axioms PeanoPunctures.Grid.grid_connected
+#print axioms PeanoPunctures.Grid.mem_rectangle_iff
+#print axioms PeanoPunctures.Grid.component_eq_rectangle
