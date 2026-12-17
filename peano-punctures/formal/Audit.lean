@@ -16,3 +16,4 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Grid.rational_rigidity
 #print axioms PeanoPunctures.Grid.coord_embedding
 #print axioms PeanoPunctures.Grid.endpoint_lt
+#print axioms PeanoPunctures.Grid.mem_gap_iff
