@@ -2,8 +2,9 @@
 
 ## Scope and trust boundary
 
-This is local, unpublished work toward [Protocol A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md)
-with a Lean supplement. No public branch, PR, tag or release is planned at this stage.
+This is work toward [Protocol A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md)
+with a Lean supplement. Development is on the fork branch
+`formalize/peano-punctures`. There is no upstream PR, tag or release.
 The [new paper](manuscript/peano-punctures.pdf) targets the planar result.
 The [transcription](notes/peano-notes.pdf) preserves the other arguments for reference.
 Neither artifact is a claim of completed Protocol A review.
@@ -13,15 +14,19 @@ Neither artifact is a claim of completed Protocol A review.
 Source is *Punctures of Peano continua*, December 2026, Theorem 2.4 on pp. 13–14,
 using §1 and Theorems 2.1–2.2 with Lemma 2.3. The supplied PDF has SHA-256
 `5830df271726eef1fd853c269df1c5f3e9db57a55c5afe1b15f316fec8cc2f68`.
-The original PDF remains outside the repository. Verify attribution and redistribution
-terms before any public release. The transcription at `4352760` is a reading aid.
+The original PDF remains outside the repository. Check attribution and redistribution
+terms before release. The transcription at `4352760` is a reading aid.
 
 The original target assumes a thin infinitary sentence with uncountably many
 countable model types. Theorem 1 of the new manuscript at `49bd63f` explicitly
 assumes the intermediate order hypothesis. For one countable pair coloring of the
 interior rationals the action on the completed interval must have uncountably
 many point orbits, with thinness and at most ℵ₁ orbits in each positive finite
-power. The bridge from the original hypothesis remains open for review.
+power. At `d5ccf10` the paper proves this as the order lemma, using the
+specific infinitary theorem (V) and the construction of the adjacent project.
+The main statement is now unconditional. Its proof is proposed, with the review
+status recorded below. The formal proof of (V) is a separate external Lean
+development and was not replayed during this revision.
 
 Construct **one** compact, connected, locally connected metrizable subspace X of the
 plane of covering dimension exactly one. Require no free arcs and connected
@@ -53,6 +58,9 @@ name proof units, not review approvals. See [reproduction commands](README.md).
 | E5 | [Square](formal/PeanoPunctures/Square.lean) | Countability and density of the interior rationals, product splitting, and both directions of the labeled-square characterization. The map need only preserve each union of lines. The comparison is part of the label. |
 | E6 | [Descent](formal/PeanoPunctures/Descent.lean) | One horizontal and one vertical identification generate each product fiber. A homeomorphism preserving and reflecting both relations descends uniquely. The distinct-partner test supplies the unions of lines used in E5. |
 | E7 | [Split](formal/PeanoPunctures/Split.lean) | The closed bit model is compact. Each marked fiber has two choices and every other fiber one. E6 yields the unique increasing action in Lemma 4 once the endpoint relations and labels are given. |
+| E8 | [Embedding](formal/PeanoPunctures/Embedding.lean) | Uniformly summable binary terms and the projection give the normalized real coordinate. It separates all points, including the two in a marked fiber, and gives a closed embedding. |
+| E9 | [Gaps](formal/PeanoPunctures/Gaps.lean) and [CantorAxis](formal/PeanoPunctures/CantorAxis.lean) | Compactness gives nearest neighbors of an omitted point. Their collapse coordinates coincide, so gaps are exactly the marked intervals. No point can be isolated, including 0 and 1. Every interval between axis points contains a gap. |
+| E10 | [Rectangles](formal/PeanoPunctures/Rectangles.lean) | Coordinate crosses give a compact connected grid. Every point outside it in the unit square lies in a unique rectangle. Projecting a connected subset onto each axis prevents it from crossing a gap endpoint. |
 
 The [audit](formal/Audit.lean) covers the main conclusions. At commit `53bef94`
 the default Lake build passed and the audit reported only the three standard
@@ -60,23 +68,34 @@ Lean axioms listed in the README. No external mathematical premises are added
 as axioms. At `b8c0225` the build and all 14 inspected declarations passed
 with the same axiom list, including E5–E7. No external solver or numerical
 computation enters the argument. The checks were repeated at `49bd63f`.
+At `ab8e841` the default build and all 23 audited declarations passed with
+only the same three axioms. This includes E8–E10.
 
 ## Remaining Lean work and review obligations
 
 | ID | Obligation | Why it needs review |
 | --- | --- | --- |
 | M1 | From the infinitary input obtain a countable pair coloring of the ordered rationals with thinly ℵ₁ completed tuple orbits in every positive arity. | The [existing supplement](../smoothings-and-vaught/formal/README.md) covers the input sentence. The cut transfer, finite powers, incidence coding, completion and dense fibers need proofs. |
-| G1 | Construct the Cantor grid, marked disks, residual carpet and null family of carpet sectors with prescribed branch numbers. | Verify disjointness, density, diameter control and accumulation on the intended sides simultaneously. |
+| G1 | Use the grid of E8–E10 to construct marked disks, residual carpet and null family of carpet sectors with prescribed branch numbers. | Verify disjointness, density, diameter control and accumulation on the intended sides simultaneously. |
 | G2 | Prove the Peano and dimension claims, no free arcs, the hypotheses of E3, and good singleton deletions on the grid. | Check punctured neighborhoods at seam endpoints and limits of distinct sectors. Local connectedness alone does not give E1. Check the carpet facts and the countable closed sum theorem for covering dimension. |
 | G3 | Recognize the grid and codes intrinsically and descend every ambient map to the labeled square. | Recover the apexes and their branch counts, and the horizontal versus vertical segments. Identify the resulting endpoint relations with E6. The quotient action is now checked in E5–E7. With M1 and G2 this should supply E2's good points. |
 | G4 | Lift all required actions with finite-point control. | Audit Banakh–Repovš, Theorem 2, against Lemma 2.3, including tameness, vanishing and continuity at the boundary. Check crosscuts and uniform control in long thin rectangles separately. Nullness of the disks does not imply nullness of the rectangles. |
 | D1 | Bound tuple orbits and prove thinness, then assemble PP via E3 and E4. | Give Borel records and prove countable refinement orbit by orbit. Check analyticity, category and the Mycielski argument of §1. A cardinal bound alone cannot prove thinness. |
 
-Next formalization step is the weighted embedding of E7 into the line in §2.
-Check the gap endpoints, absence of other gaps and the action on the bits before
-identifying the open segments in the planar grid.
+Next formalization steps are to recognize the two segment directions on the grid,
+connect their endpoint relations to E6, and extend the increasing action across
+the complementary intervals. The carpet construction in G1 remains separate.
 
-## Application and findings ledger for the focused draft
+## December 17 revision
+
+| ID | Evidence and status |
+| --- | --- |
+| F1a | Revisited F1 below using the adjacent manuscript at `99a2c7c7`, §§A.1–A.3 and Appendix B, and its verification claims C01–C09. The original single-branch numerical conclusion is insufficient on its own. Lemma 12 of the revised paper gives the additional argument. After the final split, each enlarged tail stabilizes to an ideal or the empty set. Finitely many merge thresholds admit one common terminal level. Matching all terminal ideals before invoking finite extension keeps the shared prefix constraints in a single embedding. Only forward images are required. The old target tail is empty whenever the enlarged source tail is eventually empty. Author-side analysis only. |
+| F1b | Proposition 11 records actual lifted prefixes beyond every splitting and stopping node so that the relative order of a stopped cut and a continuing branch is retained. Analyticity of the single-branch action allows the product argument in §5. Countable refinement is used once for the simultaneous orbits and again for passing to cuts. The transfer now appears in the paper. Review of the full composition remains open. |
+| S1 | The infinitary input is the [pinned proof](https://github.com/cameronfreer/vaught-conjecture-palomar/blob/032ccb7a25b0ff6227128aa0aeba549c5901ea9a/Palomar/Solution.lean) identified by the adjacent [formal interface](../smoothings-and-vaught/formal/Spectrum.lean). Its three clauses concern the same sentence. The proof of the configuration properties is the linked project argument in Appendix A. No result about simultaneous branches is imported from an unpublished companion note. |
+| R2 | Paper at `d5ccf10` builds to 12 pages with pdfLaTeX and inline TikZ. Figure 1 is a schematic. The theorem uses the explicit null sequences in §3, independently of the finite spacings and example codes drawn. No PR or release is implied by a branch update. |
+
+## Application and findings ledger for the December 16 draft
 
 Evidence below concerns `49bd63f` with Lean sources at `b8c0225`. It records
 author-side checks only. Open source checks and incomplete formalization are

@@ -1,6 +1,6 @@
 # Finite punctures of a planar Peano continuum
 
-**Private working draft · December 16, 2026 · Protocol A in progress, with a Lean supplement**
+**Working draft · December 17, 2026 · Protocol A in progress, with a Lean supplement**
 
 [Read the paper](manuscript/peano-punctures.pdf) · [TeX](manuscript/peano-punctures.tex) · [Scope and verification ledger](PROJECT.md) · [Lean](formal/PeanoPunctures)
 
@@ -9,11 +9,12 @@ complement stays connected? Theorem 1 proposes a single one-dimensional planar
 Peano continuum with exactly ℵ₁ homeomorphism types for every positive k.
 There is no perfect antichain, even under CH. The curve contains no free arc.
 
-The theorem assumes a countably colored rational order whose action on the
-completed interval has uncountably many orbits and whose finite powers are
-thin with at most ℵ₁ orbits. Section 6 explains how a simultaneous branch
-classification could supply this input. The derivation from the infinitary
-Vaught example still needs verification.
+The 12-page draft states the result without the earlier order hypothesis.
+Section 6 uses the Ackerman–Freer–Knight infinitary theorem and the tree from
+[Appendix A of the smoothing paper](../smoothings-and-vaught/manuscript/smoothings-and-vaught.tex).
+Lemma 12 extends the branch classification to tuples by matching every branch at
+one common level. This is a proposed mathematical proof, still under author review.
+Figure 1 on page 4 shows the grid, a rectangle and a marked disk with four sectors.
 
 ## What Lean checks
 
@@ -26,6 +27,10 @@ Vaught example still needs verification.
 * Splitting interior rationals gives a compact space with an interval quotient.
   The horizontal and vertical endpoint relations and the crossing labels force
   a unique increasing action on both quotient coordinates.
+* The weighted embedding has a perfect, compact image with empty interior.
+  Its complementary intervals are indexed by the interior rationals. The grid
+  is compact and connected, and its complementary components inside the square
+  are precisely the corresponding rectangles.
 
 The paper's Section 7 lists the boundaries of the formalization. The planar
 construction and the full existence theorem remain informal.
@@ -40,7 +45,7 @@ focused paper.
 
 ## Reproduce
 
-From this directory with elan and pdfLaTeX installed, run
+From this directory with elan, pdfLaTeX and TikZ installed, run
 
 ```sh
 (
@@ -59,7 +64,7 @@ printf 'Rebuilt PDFs in %s\n' "$out"
 ```
 
 The cache command is for a fresh checkout. The audit should report only
-`propext`, `Classical.choice` and `Quot.sound` on all 14 targets. The project
+`propext`, `Classical.choice` and `Quot.sound` on all 23 targets. The project
 uses Lean 4.35.0-rc3 and the mathlib revision in the Lake manifest. Its Lean
 version matches the adjacent smoothing project's proof bundle. The mathlib
 pin differs, so combining the projects requires a compatibility check.
