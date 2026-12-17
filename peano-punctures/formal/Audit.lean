@@ -30,3 +30,4 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Branches.simultaneous_cut
 #print axioms PeanoPunctures.back_forth
 #print axioms PeanoPunctures.Colors.extend
+#print axioms PeanoPunctures.Boundary.extend
