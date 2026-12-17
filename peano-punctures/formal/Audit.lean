@@ -35,3 +35,9 @@ import PeanoPunctures
 #print axioms PeanoPunctures.homogeneous_finite
 #print axioms PeanoPunctures.CountableRefinement.thin
 #print axioms PeanoPunctures.Grid.spectrum_of_crossings
+#print axioms PeanoPunctures.Avoidance.cantor
+#print axioms PeanoPunctures.residual_sections
+#print axioms PeanoPunctures.continuous_on_residual
+#print axioms PeanoPunctures.nonmeagre_pullback
+#print axioms PeanoPunctures.large_section
+#print axioms PeanoPunctures.homogeneous_of_thin

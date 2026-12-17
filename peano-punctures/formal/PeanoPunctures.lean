@@ -8,3 +8,5 @@ import PeanoPunctures.BackForth
 import PeanoPunctures.Colors
 import PeanoPunctures.Boundary
 import PeanoPunctures.Assembly
+import PeanoPunctures.Avoidance
+import PeanoPunctures.Category
