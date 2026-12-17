@@ -30,7 +30,18 @@ Figure 1 on page 4 shows the grid, a rectangle and a marked disk with four secto
 * The weighted embedding has a perfect, compact image with empty interior.
   Its complementary intervals are indexed by the interior rationals. The grid
   is compact and connected, and its complementary components inside the square
-  are precisely the corresponding rectangles.
+  are precisely the corresponding rectangles. Grid homeomorphisms preserve
+  the crossings. Removing them leaves the open horizontal and vertical segments.
+* Lemma 10 and finite-power thinness are checked. The proofs include the
+  Baire property of analytic sets and the Cantor avoidance construction.
+* A homeomorphism with the displacement control of Lemma 9 extends by
+  the identity. Producing such a homeomorphism remains open in Lean.
+* The numerical branch rules imply stabilization. Eventual merging on the
+  old selections gives a common cut. Finite matches extend in densely colored
+  countable orders without endpoints.
+* [Assembly](formal/PeanoPunctures/Assembly.lean) proves both cardinalities
+  and thinness on tuple codes assuming good crossings, recognition, separated
+  representatives and a countable refinement over thin analytic records.
 
 The paper's Section 7 lists the boundaries of the formalization. The planar
 construction and the full existence theorem remain informal.
@@ -64,7 +75,7 @@ printf 'Rebuilt PDFs in %s\n' "$out"
 ```
 
 The cache command is for a fresh checkout. The audit should report only
-`propext`, `Classical.choice` and `Quot.sound` on all 23 targets. The project
+`propext`, `Classical.choice` and `Quot.sound` on all 47 targets. The project
 uses Lean 4.35.0-rc3 and the mathlib revision in the Lake manifest. Its Lean
 version matches the adjacent smoothing project's proof bundle. The mathlib
 pin differs, so combining the projects requires a compatibility check.

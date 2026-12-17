@@ -61,6 +61,13 @@ name proof units, not review approvals. See [reproduction commands](README.md).
 | E8 | [Embedding](formal/PeanoPunctures/Embedding.lean) | Uniformly summable binary terms and the projection give the normalized real coordinate. It separates all points, including the two in a marked fiber, and gives a closed embedding. |
 | E9 | [Gaps](formal/PeanoPunctures/Gaps.lean) and [CantorAxis](formal/PeanoPunctures/CantorAxis.lean) | Compactness gives nearest neighbors of an omitted point. Their collapse coordinates coincide, so gaps are exactly the marked intervals. No point can be isolated, including 0 and 1. Every interval between axis points contains a gap. |
 | E10 | [Rectangles](formal/PeanoPunctures/Rectangles.lean) | Coordinate crosses give a compact connected grid. Every point outside it in the unit square lies in a unique rectangle. Projecting a connected subset onto each axis prevents it from crossing a gap endpoint. |
+| E11 | [Recognition](formal/PeanoPunctures/Recognition.lean) and [Segments](formal/PeanoPunctures/Segments.lean) | The points of local connectedness in the grid are exactly its crossings. Their complement has the open segments as components. This conclusion concerns the grid itself. |
+| E12 | [Branches](formal/PeanoPunctures/Branches.lean) | Given the successor inequalities, a tail becomes bounded with constant size. Given distinct paths, matching prefix patterns and finitely many old survivor tracks per path, deterministic transport and eventual agreement give a common cut past any prescribed threshold. |
+| E13 | [BackForth](formal/PeanoPunctures/BackForth.lean) and [Colors](formal/PeanoPunctures/Colors.lean) | A countable back-and-forth system completes a prescribed match, realizing each finite restriction at a stage. Applied to extend a finite order and color match between countable dense orders with dense color fibers and no endpoints. |
+| E14 | [Boundary](formal/PeanoPunctures/Boundary.lean) | In any metric space, the ball relation, membership in a common closed member of a null family and chains of two stars respect neighborhoods of exterior points. A homeomorphism controlled by these stars extends by the identity, including continuity of the inverse. |
+| E15 | [Analytic](formal/PeanoPunctures/Analytic.lean), [Avoidance](formal/PeanoPunctures/Avoidance.lean) and [Category](formal/PeanoPunctures/Category.lean) | Analytic sets have the Baire property. Checked Borel preimages, the shrinking of ordered rectangles, Cantor avoidance, continuity on a residual set, residual sections and extraction of a homogeneous perfect subset. |
+| E16 | [Refinement](formal/PeanoPunctures/Refinement.lean) and [Records](formal/PeanoPunctures/Records.lean) | Lemma 10 and the finite-power argument for complete separable metric presentations. A record need not be constant on an orbit. Counting uses chosen representatives and class numbers only for cardinal bounds. |
+| E17 | [Assembly](formal/PeanoPunctures/Assembly.lean) | For each positive arity, E4, E7 and E16 give exactly ℵ₁ classes of both kinds and thinness on tuple codes from the explicit geometric and record hypotheses. |
 
 The [audit](formal/Audit.lean) covers the main conclusions. At commit `53bef94`
 the default Lake build passed and the audit reported only the three standard
@@ -69,7 +76,9 @@ as axioms. At `b8c0225` the build and all 14 inspected declarations passed
 with the same axiom list, including E5–E7. No external solver or numerical
 computation enters the argument. The checks were repeated at `49bd63f`.
 At `ab8e841` the default build and all 23 audited declarations passed with
-only the same three axioms. This includes E8–E10.
+only the same three axioms. This includes E8–E10. At `60cff3c` the default
+build and all 47 audited declarations passed with the same three axioms.
+The development now covers E1–E17.
 
 ## Remaining Lean work and review obligations
 
@@ -79,12 +88,19 @@ only the same three axioms. This includes E8–E10.
 | G1 | Use the grid of E8–E10 to construct marked disks, residual carpet and null family of carpet sectors with prescribed branch numbers. | Verify disjointness, density, diameter control and accumulation on the intended sides simultaneously. |
 | G2 | Prove the Peano and dimension claims, no free arcs, the hypotheses of E3, and good singleton deletions on the grid. | Check punctured neighborhoods at seam endpoints and limits of distinct sectors. Local connectedness alone does not give E1. Check the carpet facts and the countable closed sum theorem for covering dimension. |
 | G3 | Recognize the grid and codes intrinsically and descend every ambient map to the labeled square. | Recover the apexes and their branch counts, and the horizontal versus vertical segments. Identify the resulting endpoint relations with E6. The quotient action is now checked in E5–E7. With M1 and G2 this should supply E2's good points. |
-| G4 | Lift all required actions with finite-point control. | Audit Banakh–Repovš, Theorem 2, against Lemma 2.3, including tameness, vanishing and continuity at the boundary. Check crosscuts and uniform control in long thin rectangles separately. Nullness of the disks does not imply nullness of the rectangles. |
-| D1 | Bound tuple orbits and prove thinness, then assemble PP via E3 and E4. | Give Borel records and prove countable refinement orbit by orbit. Check analyticity, category and the Mycielski argument of §1. A cardinal bound alone cannot prove thinness. |
+| G4 | Lift all required actions with finite-point control. | Check Banakh–Repovš, Theorem 2, against Lemma 9, including tameness, vanishing and the precise star hypothesis of E14. Check crosscuts and uniform control in long thin rectangles separately. Nullness of the disks does not imply nullness of the rectangles. |
+| D1 | Bound tuple orbits and prove thinness, then assemble PP via E3 and E4. | Give Borel records and prove countable refinement orbit by orbit. Prove analyticity of the specific actions. E15–E16 supply the general category argument of §5. A cardinal bound alone cannot prove thinness. |
 
-Next formalization steps are to recognize the two segment directions on the grid,
-connect their endpoint relations to E6, and extend the increasing action across
-the complementary intervals. The carpet construction in G1 remains separate.
+## Six verification tasks at `60cff3c`
+
+| Paper argument | Lean status | Next missing step |
+| --- | --- | --- |
+| Lemma 12 | Partial, E12–E13 | Define the closed selections and partial transports. Prove the terminal enlargement preserves forward closure, apply one finite extension at the common cut and glue the tails. The argument needs the configuration construction in the neighboring manuscript. |
+| Lemmas 7–9 | Partial, E14 | Construct the controlled maps. The long rectangles, marked crosscuts and hypotheses of the tame open set theorem require separate verification. |
+| Proposition 5 and Corollary 6 | Partial, E3 and E5–E11 | Identify apexes in the union and recover the grid and the two directions from them. Connect the segment endpoints to E6. |
+| Lemma 10 and finite powers | Proved, E15–E16 | Apply to the actual record maps once defined. The general lemma makes no regularity assumption on the fine relation. |
+| Proposition 11 | Partial, E13 | Match stopped cuts and continuing paths simultaneously, then verify the projection, incidence coding and Borel record maps. |
+| Source applications and Theorem 1 | Partial, E17 | Supply the order and planar constructions and prove the hypotheses of E17 for the same space in every arity. Check the Vietoris charts separately. |
 
 ## December 17 revision
 
