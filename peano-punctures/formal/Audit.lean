@@ -31,3 +31,7 @@ import PeanoPunctures
 #print axioms PeanoPunctures.back_forth
 #print axioms PeanoPunctures.Colors.extend
 #print axioms PeanoPunctures.Boundary.extend
+#print axioms PeanoPunctures.CountableRefinement.bound
+#print axioms PeanoPunctures.homogeneous_finite
+#print axioms PeanoPunctures.CountableRefinement.thin
+#print axioms PeanoPunctures.Grid.spectrum_of_crossings

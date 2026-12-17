@@ -7,3 +7,4 @@ import PeanoPunctures.Branches
 import PeanoPunctures.BackForth
 import PeanoPunctures.Colors
 import PeanoPunctures.Boundary
+import PeanoPunctures.Assembly
