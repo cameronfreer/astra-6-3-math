@@ -3,6 +3,7 @@
 \usepackage[letterpaper,textwidth=6.25in,textheight=8.96in,
   headheight=14pt,headsep=18pt,centering]{geometry}
 \usepackage{amssymb}
+\usepackage{tikz}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[expansion=false]{microtype}
@@ -15,7 +16,7 @@
 \newtheorem{prop}[thm]{Proposition}
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
-\newtheorem*{orderhyp}{Order hypothesis}
+\newtheorem*{orderhyp}{Order lemma}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\N}{\mathbb N}
@@ -28,7 +29,7 @@
 \newcommand{\A}{\mathcal A}
 \title[Finite punctures of a planar Peano continuum]
   {\large\boldmath Finite punctures of a planar Peano continuum}
-\date{December 16, 2026. Working draft}
+\date{December 17, 2026. Working draft}
 \keywords{Peano continua, Sierpi\'nski carpets, homeomorphism groups,
   Vaught's conjecture, thin equivalence relations}
 \thanks{This draft was generated with ChatGPT from the December 2026 note
@@ -36,12 +37,13 @@
 The last section specifies the scope of the accompanying Lean proofs.}
 \begin{document}
 \begin{abstract}
-We give a sufficient condition on a countably colored order for the
-existence of a planar Peano continuum of dimension one with exactly
+We construct a one-dimensional planar Peano continuum with exactly
 $\aleph_1$ homeomorphism types of $k$-point complements for every
 $k\ge1$. All these complements are connected. For each $k$ there is
 no perfect family of pairwise nonhomeomorphic complements, even under
-the continuum hypothesis. The space has no free arcs.
+the continuum hypothesis. The space has no free arcs. We use the infinitary counterexample
+of Ackerman, Freer and Knight and a simultaneous version of the
+branch construction for counting smooth structures.
 
 The two coordinates of a complementary rectangle in a Cantor grid
 record an ordered pair. Local branch numbers recover its color.
@@ -74,6 +76,22 @@ $\HH(X)$, allowing repeated entries. A relation is \emph{thin} if no
 nonempty perfect set consists of pairwise inequivalent points. In Polish
 spaces one may equivalently test compact copies of Cantor space.
 
+\begin{thm}\label{main}
+There is a one-dimensional Peano continuum
+$X\subset\R^2$ with no free arc such that $X\setminus F$ is connected
+for every finite $F\subset X$. For every $k\ge1$ the relations on
+$X^k$ and $[X]^k$ above are thin and
+\[
+ \bigl|X^k/\HH(X)\bigr|=\bigl|[X]^k/\Pow_k\bigr|=\aleph_1 .
+\]
+\end{thm}
+
+The argument from the infinitary theorem is in ZFC. The cardinality is strictly intermediate if the
+continuum hypothesis fails. Under the continuum hypothesis the
+thinness assertion still excludes a Borel assignment of pairwise
+inequivalent punctures to all reals. Indeed such an assignment is
+continuous on a Cantor subset.
+
 Put $D=[0,1]$ and $S=\Q\cap(0,1)$. For a coloring $c:S^2\to\N$ let
 $\A=\Aut(S,{<},c)$. Every member extends uniquely to an increasing
 homeomorphism of $D$.
@@ -83,22 +101,14 @@ on $D$, and for every $n\ge1$ its action on $D^n$ is thin with at most
 $\aleph_1$ orbits.
 \end{orderhyp}
 
-\begin{thm}\label{main}
-Under the order hypothesis there is a one-dimensional Peano continuum
-$X\subset\R^2$ with no free arc such that $X\setminus F$ is connected
-for every finite $F\subset X$. For every $k\ge1$ the relations on
-$X^k$ and $[X]^k$ above are thin and
-\[
- \bigl|X^k/\HH(X)\bigr|=\bigl|[X]^k/\Pow_k\bigr|=\aleph_1 .
-\]
-\end{thm}
 
-The hypothesis isolates the descriptive set theory. In particular it
-asks for simultaneous control in finite powers. A classification of
-single points alone would leave open the upper bound already for pairs.
-Section~\ref{orderhyp} explains a route from a tree of countable diagrams
-to this hypothesis and identifies its inputs. We give the geometric
-argument first, so it applies to any source of such a coloring.
+Section~\ref{orderhyp} proves the order lemma. We use the formal
+proof of the infinitary theorem of Ackerman, Freer and Knight
+\cite{AFK} and the construction in \cite[Appendix A]{SV}. The
+additional step is to realize prescribed isomorphisms along several
+branches by \emph{one} automorphism. A count of single-branch orbits
+alone would leave the upper bound open already for pairs. We first
+deduce the theorem from the order lemma.
 
 \section{What a finite puncture remembers}\label{punctures}
 
@@ -245,7 +255,83 @@ each side. We call these the \emph{marked disks}. Each sequence is
 locally finite inside the rectangle and accumulates on exactly its
 whole assigned side. Encode the label and the direction of that side
 by a single integer $m\ge3$, injectively, using the same integer for
-opposite sides.
+opposite sides. Figure~\ref{fig:grid} shows the three scales.
+
+\begin{figure}[tbp]
+\centering
+\definecolor{gridink}{RGB}{25,64,79}
+\definecolor{warm}{RGB}{163,67,24}
+\definecolor{cool}{RGB}{17,104,123}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round,line join=round]
+% A finite grid made from selected gap endpoints, with one cell picked out.
+\begin{scope}[scale=3.65]
+  \fill[warm!11] (.34,.34) rectangle (.66,.66);
+  \foreach \x in {0,.02,.055,.083,.11,.22,.247,.28,.315,.34,
+                   .66,.68,.704,.735,.78,.89,.91,.94,.98,1}{
+    \draw[gridink!80,line width=.26pt] (\x,0)--(\x,1) (0,\x)--(1,\x);
+  }
+  \draw[gridink,semithick] (0,0) rectangle (1,1);
+  \draw[warm,thick] (.34,.34) rectangle (.66,.66);
+  \node at (.5,.5) {$R_{rs}$};
+  \draw[gridink] (.34,-.025) |- (.5,-.046) -| (.66,-.025);
+  \node[below] at (.5,-.046) {$U_r$};
+  \draw[gridink] (-.025,.34) -| (-.046,.5) |- (-.025,.66);
+  \node[left] at (-.046,.5) {$U_s$};
+\end{scope}
+\draw[->,gridink] (3.87,1.825)--(4.45,1.825);
+% Horizontal and vertical families have different codes.
+\begin{scope}[shift={(4.68,0)}]
+  \draw[cool,thick] (0,0)--(0,3.65) (4.5,0)--(4.5,3.65);
+  \draw[warm,thick] (0,0)--(4.5,0) (0,3.65)--(4.5,3.65);
+  \foreach \d/\rad/\count in {.49/.099/6,.255/.055/11,.115/.029/22}{
+    \foreach \i in {0,...,\count}{
+      \pgfmathsetmacro{\xx}{1.6*\d+(4.5-3.2*\d)*\i/\count}
+      \pgfmathsetmacro{\yy}{1.6*\d+(3.65-3.2*\d)*\i/\count}
+      \foreach \a in {\d,3.65-\d}
+        \draw[warm,fill=warm!24] (\xx,\a) circle[radius=\rad];
+      \foreach \a in {\d,4.5-\d}
+        \draw[cool,fill=white] (\a,\yy) circle[radius=\rad];
+    }
+  }
+  \node[text=warm] at (2.25,2.58) {$m_{\rm h}=4$};
+  \node[text=cool] at (2.25,1.825) {$m_{\rm v}=5$};
+  \draw[warm,semithick] (2.25,.49) circle[radius=.167];
+\end{scope}
+\draw[->,gridink] (9.4,1.825)--(9.98,1.825);
+% A single horizontal mark with four sectors and separate contact arcs.
+\begin{scope}[shift={(12.04,1.825)}]
+  \draw[gridink,semithick] (0,0) circle[radius=1.825];
+  \foreach \a in {0,90,180,270}{
+    \begin{scope}[rotate=\a]
+      \path[draw=warm,fill=warm!14] (0,0)--(-22.5:1.825)
+          arc[start angle=-22.5,end angle=22.5,radius=1.825]--cycle;
+      \draw[warm,line width=1.6pt] (-22.5:1.825)
+          arc[start angle=-22.5,end angle=22.5,radius=1.825];
+      \foreach \x/\rad in {.48/.061,.82/.128,1.3/.215,1.65/.075}{
+        \draw[warm!70,fill=white,line width=.35pt] (\x,0) circle[radius=\rad];
+      }
+      \foreach \y in {-.31,.31}{
+        \draw[warm!70,fill=white,line width=.35pt] (1.48,\y) circle[radius=.09];
+        \draw[warm!70,fill=white,line width=.35pt] (1.1,.79*\y) circle[radius=.052];
+      }
+    \end{scope}
+  }
+  \fill[gridink] (0,0) circle[radius=1.6pt];
+  \node at (.49,.48) {$p$};
+  \draw[gridink,thin] (.35,.35)--(.045,.045);
+\end{scope}
+\node at (1.825,4.05) {(a) The grid};
+\node at (6.93,4.05) {(b) A rectangle};
+\node at (12.04,4.05) {(c) A marked disk};
+\end{tikzpicture}
+\caption{Three scales of the construction. In (b) the shaded disks
+accumulate on the horizontal sides and the unshaded disks on the
+vertical sides. The codes are illustrative. In (c) four carpets
+meet at $p$ and attach to the base along the four heavy arcs.
+Removing $p$ separates the branches locally. Each still meets the
+base. Only selected lines and holes are shown, with spacings enlarged.}
+\label{fig:grid}
+\end{figure}
 
 Here are placement details needed in Section~\ref{lift}. Use affine
 coordinates in which the rectangle is a unit square. Put
@@ -342,7 +428,7 @@ intersection stays connected on puncturing.
 \begin{cor}\label{recover}
 Every homeomorphism of $X$ preserves $G$, the rectangle labels and
 the two pairs of sides. There are at least $\aleph_1$ orbits of good
-points under the order hypothesis.
+points for the coloring of the order lemma.
 \end{cor}
 \begin{proof}
 The derived set of the apexes is exactly $G$. Local finiteness excludes
@@ -534,7 +620,8 @@ Cantor set. Pass to that set and repeat for the remaining coordinates.
 The same argument allows countable Borel partitions of parameter
 spaces, by first restricting to a Cantor subset of one piece.
 
-\begin{proof}[Proof of Theorem~\ref{main}]
+\begin{proof}[Proof of Theorem~\ref{main} from the order lemma]
+Fix a coloring as in the lemma and take the space of Proposition~\ref{geometry}.
 For a tuple in $G$ record both coordinates of each entry after
 extending $q$ constantly across each gap. These are continuous
 records. The order action on the records is analytic, since $\A$
@@ -597,10 +684,8 @@ proof.
 
 \section{The simultaneous order input}\label{orderhyp}
 
-We detail the interface with the tree construction in \cite{SV}.
-The purpose is to isolate the additional argument needed for finite
-powers. Theorem~\ref{main} does not require adopting any particular
-proof of the order hypothesis.
+We first pass from tuples of branches to tuples of cuts, then
+construct a single tree with the required branch action.
 
 \begin{prop}\label{tree}
 Suppose a structure $B_0$ in a countable language has a countable
@@ -608,7 +693,7 @@ universe and a distinguished rooted tree
 $T$ of height $\omega$ without leaves. Suppose $\Aut(B_0)$ has
 uncountably many branch orbits and on every positive finite power
 of the branch space the orbit relation is thin with at most $\aleph_1$
-classes. Then the order hypothesis holds.
+classes. Then the order lemma follows.
 \end{prop}
 \begin{proof}
 Take the lexicographic order $I_0=\Q^{<\omega}$, prefixes first.
@@ -632,8 +717,10 @@ its child order, apart from the two extreme cuts. These tests are
 Borel since the words form a countable set. On tuples, project the
 infinite paths to $T$. Fix representatives of the projected tuple
 orbit, lifting the chosen transport. Over that representative record
-the finite pattern of splitting depths and child orders of distinct
-paths, with repetitions. Record also the stopping nodes and rational
+the repetition pattern and the actual finite prefixes of all paths
+through one level beyond every splitting and stopping node. There
+are countably many such finite lists. In particular a path passing
+through a stopping node records its child there. Record also the stopping nodes and rational
 endpoints for the stopped cuts. For nonprincipal child cuts record
 their relative order and comparisons with the finitely many specified
 children at that node. There are countably many choices. Beyond the
@@ -671,23 +758,80 @@ The junction and endpoints contribute finitely many possibilities.
 Applying Lemma~\ref{thin} to the $I$ records proves the assertion.
 \end{proof}
 
-\subsection*{Which tree facts are needed?}
-The input sentence in \cite[Theorem (V)]{SV} is the infinitary
-example of Ackerman, Freer and Knight. The formal supplement there
-checks that input. The construction of the tree in Appendix A of
-\cite{SV} is a separate mathematical argument. Here is how to
-use its finite configuration method for several branches, conditional
-on the construction and stabilization results there.
+\subsection*{The configuration used in the proof}
+By Ackerman, Freer and Knight \cite{AFK} there is a sentence
+$\varphi$ of $L_{\omega_1,\omega}$ in a countable relational
+language with no finite models whose models on $\N$ form a thin
+class with exactly $\aleph_1$ isomorphism types. The precise version
+used here is Theorem (V) in \cite{SV}. Its formal supplement checks
+all three clauses for the same sentence. We use the mathematical
+content of that Lean theorem, with the foundational interpretation
+in \cite{SV}. We make no claim of a formal translation into ZFC. In particular this input
+uses neither CH nor a hypothesis about first-order Vaught.
 
-Use the structure of that appendix, in which each branch carries
-a diagram of surviving classes. Assume the closed finite extension
-property, the rule for closing selections forward along an edge,
-stabilization of the successive closed selections to empty sets or
-isomorphically transported principal ideals, and identification of
-those ideals with the corresponding surviving ideals, as in that
-appendix. Use also its realization and Borel decoding of diagrams,
-so individual branch orbits are thin and number $\aleph_1$.
+Use the construction in \cite[Appendix A, \S\S A.1--A.3]{SV} for this
+$\varphi$. We use the proofs of the decorated-ideal construction,
+amalgamation, finite extension and realization there. We recall
+their conclusions and the closure rules since the direction of
+closure matters below. The countable structure $B_0$ has a rooted
+tree $T$ of height $\omega$ with infinitely many children at every node.
+At a node the representatives form a poset with finite decorated
+principal ideals. Bounded pairs have joins. A closed selection is
+downward closed and contains joins of its bounded pairs. Finite
+selections have finite closure. On an edge the partial map $p$
+meets each principal ideal in an empty or principal domain and
+maps a nonempty such domain isomorphically onto a principal ideal.
 
+A closed subconfiguration retains an ancestor-closed tree and a
+closed selection at each retained node. On retained edges it keeps
+all defined images of selected elements and records undefinedness.
+It need not contain preimages. The extension property says that
+if $E\subseteq F$ is a closed inclusion of finite configurations,
+every closed embedding of $E$ into $B_0$ extends to a closed
+embedding of $F$ into $B_0$.
+
+For a finite selection $U$ write
+\[
+               U^+=\cl\bigl(p[U\cap\operatorname{dom}p]\bigr)
+\]
+for its successor, using closure in the child poset. Nonempty
+unbounded finite sets carry positive integer ranks which strictly
+decrease when the successor is again nonempty and unbounded.
+Once a set is bounded its successor is empty or principal.
+Thereafter the sizes cannot increase, and equal positive sizes
+force the whole ideal to be carried isomorphically onto the next.
+Thus iteration along any branch eventually gives empty selections
+or a tail of isomorphically transported principal ideals.
+
+A survivor has images at every subsequent level of the branch.
+Identify survivors that eventually merge. Comparison at a common
+level defines the order on classes. The ideal of a survivor maps
+isomorphically to the ideal of its class. Indeed transport on the
+whole ideal is injective, and any comparison with the class can
+be pulled back from the level at which it holds. The induced
+decorations give the diagram of the branch.
+
+By the realization and decoding arguments of \cite[Appendices A
+and B]{SV}, all infinite diagrams occur and their isomorphism types
+are precisely the model types of $\varphi$. Only countably many
+finite types occur, including the empty type. The decoding on
+branches with infinite diagram is Borel. Survival requires countably
+many finite transport tests, merging requires one common image,
+and we may use the first representative of each class and read
+each tuple in a common surviving ideal. We next prove the
+simultaneous orbit assertion for this particular structure.
+
+\begin{lem}\label{simultaneous}
+Two ordered finite tuples of branches of $T$ are conjugate under
+$\Aut(B_0)$ if and only if their equality patterns, lengths of
+common prefixes of distinct entries, and corresponding diagram
+types agree. For different source branches one may prescribe the
+diagram isomorphisms independently.
+\end{lem}
+
+\begin{proof}
+Necessity follows from preservation of the rooted tree and transport.
+Discard repeated entries on both sides.
 Consider two ordered lists of distinct branches. Suppose corresponding
 diagrams are isomorphic and the common-prefix lengths agree for
 each pair. Start with the induced match of the two unions of paths,
@@ -697,7 +841,14 @@ many off-path nodes, finite selections at every node, and the given
 identifications on every selected survivor along every relevant path.
 Require eventual forward closure by the successor rule on each tail.
 
-To add an item on one side, close forward as in the one-path argument.
+To add a source node or representative, include its ancestors, then
+work from the root down. At each node close the union of its old
+selection, the requested representative if there, and all defined
+images from the enlarged parent selection. Each selection remains
+finite. Beyond the new item and the old exceptions, the old selection
+is already included in the successor of the enlarged one at the
+preceding level, by monotonicity. Hence on each tail we are again
+iterating the successor operation.
 Past the last splitting level the tails are disjoint. On each tail
 the enlarged selection eventually stabilizes. For a principal ideal,
 choose on the target path a representative of the image of its
@@ -710,25 +861,61 @@ have equal survivor class and so eventually merge. There are only
 finitely many representatives at that level, and all later old
 selections are their images. The empty case requires no choices.
 
-Take a single level beyond the new item, all off-path nodes, all
-splittings and all these finitely many thresholds. Enlarge the old
-match at that level by the prescribed ideal maps. There are no
-preimage requirements in closed inclusions and no outgoing retained
-edges at the cut. The added selections are bounded ideals or empty,
-so impose no new unbounded-set ranks. Apply finite extension
-\emph{once} to the entire enlarged truncation. Its terminal selections
-on the paths are already specified. Glue back the disjoint tails
-by the gluing lemma of \cite[Appendix A]{SV}. For an earlier selected
-representative test survival separately along each branch through
-its node. It dies on both matched paths at the same edge or reaches
-the cut, where its prescribed class is respected. Alternating
-directions now gives a single automorphism.
+Choose one level $L$ beyond all splittings, the new item, all
+off-path nodes on either side and every threshold just obtained.
+There are finitely many paths, so a single $L$ suffices. Write $F$
+for the enlarged source truncated at $L$. Inside $F$ take the old
+truncation and enlarge it \emph{only at level $L$} to include the
+full new terminal selections. Call the result $E$. This is closed
+in $F$. All previously defined images are still present, no edge
+out of level $L$ is retained, and the new terminal ideals are
+closed. The old match extended at the terminal nodes by the
+prescribed ideal maps is a closed embedding of $E$ in $B_0$.
+Indeed those maps agree with the old images into the cut, there
+are no unbounded ranks inside a principal ideal, and distinct
+terminal nodes carry no relations comparing their representatives.
+No backward closure is required.
 
-Thus above a product of individual branch orbits only the countable
-prefix patterns and repetitions remain. The finite-product argument
-of Section~\ref{count} and Lemma~\ref{thin} give the simultaneous
-bound. This reduction depends on the stated configuration properties,
-not just on the numerical one-branch conclusion.
+Apply the extension property \emph{once} to $E\subseteq F$. This
+is where one must account for representatives above which several
+of the paths split. The finite embedding matches their images on
+all retained edges at once. It preserves depth and has no nodes
+beyond $L$. On each terminal path node its selection is exactly
+the prescribed ideal, since the whole selection there already
+belonged to $E$. Reattach the disjoint tails with the commuting
+ideal maps. Each new edge carries the entire selected ideal onto
+the next, so the resulting match is closed. For any earlier
+selected representative and any path through its node, its images
+either stop at the same edge on both sides or reach the cut. In
+the latter case its class is matched there by the prescribed
+diagram isomorphism. This verifies the invariant separately on
+every such path.
+
+The same extension applies to the inverse match and inverse diagram
+maps. Alternating over enumerations of both structures gives an
+automorphism with all the required identifications.
+\end{proof}
+
+\begin{proof}[Proof of the order lemma]
+For a single branch Lemma~\ref{simultaneous} and realization give
+exactly $\aleph_1$ orbits. A Cantor antichain would have at most
+countably many entries with finite diagram. On a further Cantor
+subset the Borel decoding of infinite diagrams is continuous.
+Its image would be a Cantor family of pairwise nonisomorphic
+models of $\varphi$, contrary to the infinitary theorem.
+
+The branch space is closed in a countable product of countable
+discrete spaces. The branch orbit relation is analytic by projection
+from the continuous action of the closed automorphism group.
+On a finite power first take the product of the single-branch
+relations. It is thin by Section~\ref{count}, with at most
+$\aleph_1$ classes by finite cardinal arithmetic. By
+Lemma~\ref{simultaneous} each product class meets at most countably
+many diagonal orbits, since only equality patterns and finite common
+prefix lengths remain. Apply Lemma~\ref{thin} to the identity map
+and then Proposition~\ref{tree}. This proves the order lemma and
+completes the proof of Theorem~\ref{main}.
+\end{proof}
 
 \section{Scope of the formal supplement}
 
@@ -744,18 +931,24 @@ complement types on unordered sets and proves thinness on tuple codes.
 The chart argument for the Vietoris topology is informal.
 \item \texttt{Square}, \texttt{Descent} and \texttt{Split} prove
 rigidity from the two endpoint relations and crossing labels. They
-construct $C_*$, prove compactness and determine the fibers. The
-weighted embedding in the line, recognition of the relations in $G$
-and the lift to the plane are informal.
+construct $C_*$, prove compactness and determine the fibers. \texttt{Embedding}
+checks the weighted embedding in the line, including separation of
+the two ends of every marked fiber. Recognition of the relations
+in $G$ and the lift to the plane are informal.
 \item \texttt{Attachments} proves finite-deletion connectivity from
 the no-local-cut hypotheses and infinite seams. It does not construct
 the carpets or identify the local cuts of their union.
 \end{itemize}
 
-The order hypothesis, the planar realization and the assembly of
+The proof of the order lemma, the planar realization and the assembly of
 Theorem~\ref{main} are outside the checked Lean statements.
 
 \begin{thebibliography}{9}
+\bibitem[AFK]{AFK}
+N.~L. Ackerman, C.~E. Freer and R.~W. Knight,
+\href{https://github.com/cameronfreer/vaught-conjecture-palomar/blob/032ccb7a25b0ff6227128aa0aeba549c5901ea9a/Palomar/Solution.lean}{\emph{A counterexample to Vaught's conjecture for infinitary logic}},
+Lean formalization by C.~E. Freer in collaboration with the other
+authors, Palomar 2026-10-07-000001, version 1, 2026.
 \bibitem[BR]{BR}
 T.~O. Banakh and D. Repov\v s,
 \href{https://dml.cz/bitstream/handle/10338.dmlcz/143268/CommentatMathUnivCarolRetro_54-2013-2_5.pdf}{\emph{Universal meager $F_\sigma$-sets in locally compact manifolds}},
