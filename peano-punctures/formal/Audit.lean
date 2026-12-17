@@ -41,3 +41,9 @@ import PeanoPunctures
 #print axioms PeanoPunctures.nonmeagre_pullback
 #print axioms PeanoPunctures.large_section
 #print axioms PeanoPunctures.homogeneous_of_thin
+#print axioms PeanoPunctures.analytic_baire
+#print axioms PeanoPunctures.analytic_preimage
+#print axioms PeanoPunctures.Thin.homogeneous
+#print axioms PeanoPunctures.thin_of_countable_refinement
+#print axioms PeanoPunctures.thin_of_finite_records
+#print axioms PeanoPunctures.Thin.finite_power

@@ -1,4 +1,4 @@
-import PeanoPunctures.Records
+import PeanoPunctures.Refinement
 import PeanoPunctures.Embedding
 
 /-!
@@ -8,7 +8,7 @@ This is the counting part of the planar argument. The hypotheses on ambient
 homeomorphisms, good points and records still have to be realized together.
 -/
 
-open Set Cardinal unitInterval Function
+open Set Cardinal unitInterval Function MeasureTheory TopologicalSpace
 
 namespace PeanoPunctures.Grid
 
@@ -26,10 +26,14 @@ theorem spectrum_of_crossings
           label color (Prod.map collapse collapse a))
     {ι : Type} (hi : #ι = ℵ₁) (rep : ι → I)
     (sep : ∀ i t, ∀ f : I ≃o I, PreservesColor rationals color f → f (rep i) = rep t → i = t)
-    (k : ℕ) {n : ℕ} {B : Type} (hb : #B ≤ ℵ₁)
-    (u : (Fin (k+1) → X) → Fin n → B)
-    (refine : CountableRefinement (tupleOrbit X (k+1)) u)
-    (hom : ∀ i, Homogeneous (fun x ↦ u x i)) :
+    [MeasurableSpace X] [BorelSpace X]
+    (k : ℕ) {n : ℕ} {Y : Type} [MetricSpace Y] [SecondCountableTopology Y]
+    [MeasurableSpace Y] [BorelSpace Y] {E : Setoid Y}
+    (hb : #(Quotient E) ≤ ℵ₁) (ht : Thin E)
+    (analytic : AnalyticSet {p : Y × Y | E.r p.1 p.2})
+    (u : Fin n → (Fin (k+1) → X) → Y) (hu : ∀ i, Measurable (u i))
+    (refine : CountableRefinement (tupleOrbit X (k+1))
+      (fun x i ↦ Quotient.mk E (u i x))) :
     #(Quotient (tupleOrbit X (k+1))) = ℵ₁ ∧
     (∀ P : Set (Fin (k+1) → X), P.Nonempty → Perfect P →
       ∃ a ∈ P, ∃ b ∈ P, a ≠ b ∧ (tupleOrbit X (k+1)).r a b) ∧
@@ -38,7 +42,7 @@ theorem spectrum_of_crossings
         ∃ a ∈ P, ∃ b ∈ P, a ≠ b ∧ Nonempty (↥((range a)ᶜ) ≃ₜ ↥((range b)ᶜ)) := by
   let z (i : ι) : Point × Point := (side rationals (rep i) false, side rationals 0 false)
   have upper := refine.bound hb
-  have thin := refine.thin (homogeneous_finite hom)
+  have thin := thin_of_finite_records ht analytic u hu refine
   suffices eq : #(Quotient (complementType X (k+1))) = ℵ₁ by
     exact ⟨le_antisymm upper (eq.ge.trans (complement_count_le _ _)), thin, eq,
       complement_thin thin⟩

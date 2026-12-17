@@ -7,6 +7,8 @@ import PeanoPunctures.Branches
 import PeanoPunctures.BackForth
 import PeanoPunctures.Colors
 import PeanoPunctures.Boundary
-import PeanoPunctures.Assembly
 import PeanoPunctures.Avoidance
 import PeanoPunctures.Category
+import PeanoPunctures.Analytic
+import PeanoPunctures.Refinement
+import PeanoPunctures.Assembly

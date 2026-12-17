@@ -127,6 +127,17 @@ private theorem off_diagonal {P : Set X} (hp : Perfect P) :
     exact ⟨(x,⟨z,hp'⟩), hs hz, fun e ↦ ne (congrArg Subtype.val e.symm)⟩
   · exact ⟨(x,y),hu,he⟩
 
+omit [MetricSpace X] [CompactSpace X] in
+theorem cantor_uncountable {v : (ℕ → Bool) → X} (vi : Injective v) :
+    ¬(range v).Countable := by
+  classical
+  intro hc
+  obtain ⟨num,hi⟩ := countable_iff_exists_injOn.mp hc
+  apply cantor_injective (fun s ↦ num (v (fun i ↦ decide (i ∈ s))))
+  intro s t he
+  ext i
+  simpa using congrFun (vi (hi (mem_range_self _) (mem_range_self _) he)) i
+
 theorem homogeneous_of_thin {B : Type} (f : X → Y) (q : Y → B)
     (h : ∀ P : Set X, Perfect P → ∀ V, IsOpen V →
       BaireMeasurableSet {x : P | f x ∈ V})
@@ -149,13 +160,7 @@ theorem homogeneous_of_thin {B : Type} (f : X → Y) (q : Y → B)
     intro i j he
     by_contra ij
     exact (hg i j ij).2 (Subtype.ext he)
-  have unc : ¬(range v).Countable := by
-    intro hc
-    obtain ⟨num,hi⟩ := countable_iff_exists_injOn.mp hc
-    apply cantor_injective (fun s ↦ num (v (fun i ↦ decide (i ∈ s))))
-    intro s t he
-    ext i
-    simpa using congrFun (vi (hi (mem_range_self _) (mem_range_self _) he)) i
+  have unc := cantor_uncountable vi
   have cl : IsClosed (range v) := (isCompact_range (continuous_subtype_val.comp c)).isClosed
   obtain ⟨Q,per,non,sub⟩ := exists_perfect_nonempty_of_isClosed_of_not_countable cl unc
   have fixed (i) : q (f x) = q (f (v i)) := by
