@@ -26,3 +26,7 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Grid.locallyConnectedAtIn_iff
 #print axioms PeanoPunctures.Grid.preserves_crossings
 #print axioms PeanoPunctures.Grid.segment_classification
+#print axioms PeanoPunctures.Branches.stabilization
+#print axioms PeanoPunctures.Branches.simultaneous_cut
+#print axioms PeanoPunctures.back_forth
+#print axioms PeanoPunctures.Colors.extend

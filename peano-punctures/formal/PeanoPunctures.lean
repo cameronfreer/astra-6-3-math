@@ -3,3 +3,6 @@ import PeanoPunctures.Spectrum
 import PeanoPunctures.Rectangles
 import PeanoPunctures.CantorAxis
 import PeanoPunctures.Segments
+import PeanoPunctures.Branches
+import PeanoPunctures.BackForth
+import PeanoPunctures.Colors
