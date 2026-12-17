@@ -42,7 +42,7 @@ theorem gap_subset (r : rationals) : gap r ⊆ Icc 0 1 \ axis := by
     · exact hx.2.ne (congrArg coord hp)
   · exact hx.2.not_ge (coord_lt (a := side rationals r.val true) h).le
 
-private theorem adjacent {p q : Point} (hpq : coord p < coord q)
+theorem adjacent {p q : Point} (hpq : coord p < coord q)
     (h : ∀ z : Point, coord p < coord z → coord z < coord q → False) :
     ∃ r : rationals, coord p = endpoint r false ∧ coord q = endpoint r true := by
   have he : collapse p = collapse q := by

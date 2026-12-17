@@ -21,3 +21,5 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Grid.grid_connected
 #print axioms PeanoPunctures.Grid.mem_rectangle_iff
 #print axioms PeanoPunctures.Grid.component_eq_rectangle
+#print axioms PeanoPunctures.Grid.axis_perfect
+#print axioms PeanoPunctures.Grid.axis_interior
