@@ -1,0 +1,102 @@
+"""Reproduce the Laver project from its checked-in sources."""
+
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+STEM = 'laver-consequences'
+TEX = ROOT / 'manuscript' / (STEM + '.tex')
+PDF = TEX.with_suffix('.pdf')
+MANIFEST = ROOT / 'SHA256SUMS'
+
+
+def require(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+def run(args, cwd):
+    result = subprocess.run(args, cwd=cwd, env={**os.environ, 'TZ': 'UTC'},
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    require(result.returncode == 0, result.stdout.decode(errors='replace'))
+    return result.stdout
+
+
+def manifest():
+    entries = []
+    for path in sorted(ROOT.rglob('*')):
+        if '.lake' in path.parts or path == MANIFEST or not path.is_file():
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        entries.append(f'{digest}  {path.relative_to(ROOT)}\n')
+    return ''.join(entries)
+
+
+def references():
+    for page in ROOT.rglob('*.md'):
+        if '.lake' in page.parts:
+            continue
+        for link in re.findall(r'\]\(([^)]+)\)', page.read_text()):
+            if not link.startswith('https://'):
+                target = (page.parent / link.split('#')[0]).resolve()
+                require(target.is_relative_to(ROOT) and target.is_file(), f'Broken link {link}')
+    source = TEX.read_text()
+    labels = re.findall(r'\\label\{([^}]+)\}', source)
+    refs = re.findall(r'\\(?:eq)?ref\{([^}]+)\}', source)
+    require(len(labels) == len(set(labels)) and set(refs) <= set(labels), 'Check TeX labels')
+    keys = re.findall(r'\\bibitem\{([^}]+)\}', source)
+    cites = re.findall(r'\\cite(?:\[[^]]*\])?\{([^}]+)\}', source)
+    require(len(keys) == len(set(keys)) and set(keys) == {k for c in cites for k in c.split(',')},
+            'Check bibliography')
+
+
+def rebuild(work):
+    shutil.copyfile(TEX, work / TEX.name)
+    for _ in range(3):
+        run(['pdflatex', '-no-shell-escape', '-halt-on-error', '-interaction=nonstopmode',
+             TEX.name], work)
+    log = (work / (STEM + '.log')).read_text()
+    issues = re.findall('.*(?:Warning:|Overfull|Missing character:).*', log)
+    require(not issues, '\n'.join(issues))
+    return (work / PDF.name).read_bytes()
+
+
+def lean(work):
+    project = work / 'lean'
+    shutil.copytree(ROOT / 'lean', project, ignore=shutil.ignore_patterns('.lake'))
+    run(['lake', 'build'], project)
+    run(['lake', 'env', 'lean', 'Consequences.lean'], project)
+    audit = run(['lake', 'env', 'lean', 'Check.lean'], project)
+    require(audit == (ROOT / 'verification/axioms.txt').read_bytes(), 'Lean audit differs')
+    print(audit.decode(), end='')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--rebuild', action='store_true', help='compare clean TeX build')
+    parser.add_argument('--lean', action='store_true', help='build and audit in a fresh directory')
+    args = parser.parse_args()
+    require(manifest() == MANIFEST.read_text(), 'Manifest mismatch')
+    references()
+    output = run([sys.executable, 'low_rows.py'], ROOT / 'verification')
+    require(output == (ROOT / 'verification/low_rows.txt').read_bytes(), 'Low-row check differs')
+    print(output.decode(), end='')
+    with tempfile.TemporaryDirectory() as name:
+        work = Path(name)
+        if args.rebuild:
+            require(rebuild(work) == PDF.read_bytes(), 'PDF differs')
+            print('Clean PDF rebuild matches.')
+        if args.lean:
+            lean(work)
+    print('Checks passed.')
+
+
+if __name__ == '__main__':
+    main()

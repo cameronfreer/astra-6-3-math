@@ -1,0 +1,25 @@
+# Findings and revisions
+
+All dispositions below are author resolutions. No outside review was supplied. The [handoff](../RESEARCH.md) preserves earlier arguments in their original form. Hashes are SHA-256.
+
+| ID | Version examined | TeX |
+| --- | --- | --- |
+| D1 | [First note](../research/Laver_witnesses1.tex) | `d7b7be4a52abc7c31fbd83eb2f9ffc630442181525d91a8ad3d953d69b6c0bc9` |
+| D2 | [Expanded note](../research/Laver_witnesses2.tex) | `c4ad4f3ac0aa075ea9509515a7adf985dd2671352ac3ce0a830ef76fd4452409` |
+| D3 | [0.1.0 manuscript](../manuscript/laver-consequences.tex) | `4e17da2e9c7284617fce51e8f820b864642b200a9174619549961ae8300ad8e3` |
+
+**I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
+
+**I02 · D1 and D2, first threshold.** Both notes lack a formal charge for the coloring translation. D2's uniform proof avoids writing the input but leaves the proof length unknown. D3 keeps the first-threshold inequality inside a conditional paragraph after Corollary 16. Neither the PA report nor the separate numerical estimate of Lemma 18 closes this question. C11–12.
+
+**I03 · D2, period formulation.** Eliminating LT for a statement at table orders does not remove the other mathematical inputs. D3 states S and H5 explicitly, includes the small exponent case, and proves the transfer separately. The final application to U additionally needs totality in the ambient theory. C11, C16, C18.
+
+**I04 · D2, proof extraction.** Deriving a PA proof for a fixed standard numeral from a PA existential by witness reading would be unjustified. D2 already had the compactness argument. D3 retains it, gives the model construction, explains comparison decisions and separates the finite lemmas and segment interpretation assumed from H. Checked the internal descent and the single common realization at the end. No independent certification of H2 is claimed. C08–10.
+
+**I05 · D2, simultaneous cells.** D2 delegated both eligibility calculations to the synchronization reference. D3 writes the shifted product and the transport to the common column. The old witness must be acted on by the position-six row. Ordinary composition alone need not control the new fifth argument. The top bound and the support inequality were rechecked for the longer prefix. C09–10.
+
+**I06 · D2, graph input.** The published statement is about infinite sets. For a bad sequence one must also force the direction of comparison. D3 extracts a strictly increasing order subsequence within one tag. The apex proof already handled isolates for nonempty sources. The empty case for the abstract padding map is recorded in C18. Rechecked C13–16.
+
+**I07 · D2, huge scheme and Friedman.** The measure convention is Definition 14.1 of Hu, rather than the §2 locator of D2. D3 derives the normal measure by the first omitted ordinal and gives the rank argument for uniform arithmetic soundness. The two Friedman implications are conditional because of the publisher-copy limitation recorded in [SOURCES](SOURCES.md). This is a source limitation. It does not affect the graph comparison or the basic joint bound. C10, C16.
+
+**I08 · D3, assembly.** Reviewed the title, abstract, standing hypotheses, numbered statements 1–22, accompanying unnumbered applications and their dependencies against [C01–C18](CLAIMS.md). The three Lean arguments check restricted mathematical steps. The computations and their limits are in [RELEASE](RELEASE.md). No claim of a full formalization, independent verification or publication priority is made.

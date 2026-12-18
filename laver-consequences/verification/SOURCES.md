@@ -1,0 +1,47 @@
+# External inputs and applications
+
+Read for version 0.1.0 on 18 December 2026. IDs below are used in the [claim inventory](CLAIMS.md). The [protocol](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md) is procedural. Hashes identify downloaded copies without redistributing them.
+
+## R · Finite calculus and interpretation, assumed
+
+hzyhhzy, [Proof lengths for fixed Laver table thresholds](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/finite-order/proof-length/README.md), revision d73664270064, §§1–2, 4–5, 8–9. See also [Calculus.lean](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/finite-order/lean/Calculus.lean) and [Arithmetic.lean](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/finite-order/lean/Arithmetic.lean) at that commit.
+
+* **R1** takes the row laws in §2.1 and configuration (5) in our §2 as hypotheses. In the source, §2.2 gives the J13 action and passes from an unsaturated j(4) to Θ, then ξ. Section 2.3 equations (2)–(9) supply the bound on ρ, both congruences and the strict comparison at δ. We use these with order at least 17. This includes the consequences of that source's larger small-table calculations. We have not certified those calculations here.
+* **R2** takes the four properties in our §3.1 with their costs, including uniform simulation before the final cut. Source §5.1 uses the same truncated base and strict availability. Sections 5.2–5.3 allow invariant numerical types, identity collisions, abstraction (20) and cut via (21). Section 8.3 gives (30) for either false sign. Section 9 charges the original inference tree and true premises before specializing to an existential conclusion. We explicitly assume these local bounds for the listed proof shapes and the open-premise simulation in Proposition 11. The fixed-threshold existential statement alone would be insufficient.
+* **R3** fixes syntax via §1.2, the constructors of Refute, Eqn and Conflict and the numerical convention in §3.1 of our paper. Side derivations count. The arithmetic rules include induction on a counterexample, term naming, replacement and a collision for an arbitrary formula. The numerical majorant in Lemma 18 uses true universal premises. The search in Corollary 16 uses pure tableaux.
+
+## H · Hu, assumed by component
+
+Boyang Hu, [Classical Laver tables and the Wholeness Axiom](https://hexagonmath.org/pdf/2612.03816v1), Hexagon 2612.03816v1, 18 December 2026. The document is a preprint.
+
+* **H1** uses §3, Lemma 10.1 with divisor one at positive translation length, and Lemma 11.1 at scale $N=2^{2^j}$ with table order strictly above $N^2$. Application is Hu's triangle operation. Multiplication of actions in Hu is composition with the right factor first. Section 1 proves the period convention directly.
+* **H2** assumes the finite calculations in §§5–7, including (5.1)–(5.4), Lemmas 5.2 and 6.2, compression, and Proposition 7.4 on qualification. It assumes the conditional interpretation arguments of §§8–9 (including Lemmas 8.1, 8.2, 9.1 and 9.2) for the truth, pairing, record and induction data described in §4.1 of our manuscript. The source's proof works internally. Our use is for each fixed standard formula, with its finite costs, and the segment construction for standard instances. The application of the set satisfaction formula on p. 28 covers assignments internal to the segment. The new standard-length argument in Theorem 13 is separate from Hu's Theorem 5.1.
+* **H3** uses the synchronization identities of Proposition 12.1, pp. 34–35, before choosing the length of the prepended chain. Definition 5.3 requires two eligible positive cells at the same column and a shift fixing every point below the first cell's marker. The earlier columns need not themselves satisfy the final cell conditions.
+* **H4** uses Theorem 18.1 (18.1) on ordinary arithmetic proofs in the theories of (2.1) and Definition 14.1. In Theorems 13–14 only the direction from the huge scheme to the embedding scheme is needed.
+* **H5** assumes the witness implication of Theorem 18.2 (18.5) under LT, with neither extra premise, for the huge scheme. A ZFC proof also works there. Invoke it on a bounded computation relation with the output included at input $k$, or on a program collecting finitely many outputs. It bounds each existential component. The cutoff may depend on the entire proof. The range $2^k$ does not follow simply by substituting $2^k$ into the same bound.
+
+## Applications
+
+**S** · OpenAI, [Monochromatic finite sums and products in the positive integers](https://mathcommunity.github.io/oai-math-revised/papers/Monochromatic-finite-sums-and-products-in-the-positive-integers-September-23-2026/paper.pdf), 23 September 2026, Theorem 1.1 and (1.1), p. 2. Assume ZFC provability with the displayed separation for arbitrary finite colorings and positive length. Our integer growth parameters satisfy the real bounds in that statement. Residues, collision exclusions and passage to finite intervals are proved in §5.1.
+
+**G** · [Peano proofs, report 164](https://github.com/elliotglazer/peano-proofs/blob/public-v1.40.0/releases/v1.0.0/164.tex), public-v1.40.0, Theorem 1, label thm-fin. Assume the uniform PA assertion for the five parameters, with its two injectivity requirements and exact intersection. In §5.1 the source variables m, q, N become d, b, M. This input is used for Corollary 16 only.
+
+**A** · [Primitive Recursive Schanuel](https://github.com/elliotglazer/astra-6-3-math/blob/exponential-graph-v1.0.0/exponential-graph/manuscript/exponential-graph.tex), exponential-graph-v1.0.0, labels towercor and numericaloffset. Assume the stated bit bound for the full floor with base 3/2, starting at one and including height zero. We use the first estimate only, with ten arrows and offset three. No part of that algorithm or its proof was formally verified here.
+
+**F** · Harvey M. Friedman, [Annals of Mathematics 148 (1998), 803–893](https://annals.math.princeton.edu/articles/13028). Compared the publisher's abstract with the [journal-format copy](https://arxiv.org/pdf/math/9811187v1), pp. 807–808, §2, Lemma 3.11, Theorems 4.18 and 5.91. A separate complete publisher copy was unavailable for comparison. Both implications are therefore hypotheses. Use the sup norm version of Proposition B, with the regressive test against the smallest input coordinate. Theorem 4.18 uses one assertion quantified over arities. Theorem 5.91 concerns the consistency of the separate axioms. The latter is used only in the unprovability comparison.
+
+**RS** · Neil Robertson and P. D. Seymour, [Graph Minors. XX. Wagner's conjecture](https://www.sciencedirect.com/science/article/pii/S0095895604000784), JCTB 92 (2004), 325–357, final publisher text, abstract and §1, p. 325. The theorem for infinite sets of finite graphs applies to simple graphs. Deletion and contraction allow removal of loops and duplicate edges. A strictly increasing order subsequence forces the direction of the comparable pair in §6. For §7 incomparability is already symmetric. The empty graph is a minor of every graph. No correction changing the statement was found in the publisher record or the search for corrections.
+
+## SHA-256 of source copies consulted
+
+```
+dc7a202c83769358e839de6b1eb0e5d58aa19e190443b5f614937cec74e2bd70  Protocol_A.md
+e6d75b39b82002fdc87609aefa6ca4a6f5bfabad22464d97c4dfbd916c778167  R README.md
+5e86850b3618dc1cb6225b1ba793398f954805e941277a9c765e1ccc829a0a37  R Calculus.lean
+e52c83617fa0f0383e66b000bb96558f61070d4fa2128a22230bddfcc959f052  R Arithmetic.lean
+71294cd4c6b5c2e827b9c523219faac6cdcf6a466e8a8a5578b9a65e75496d8e  H PDF
+ab835f6a98c10d6d4498b19e7446facd7b481fef85fee54232c76b45bc9e0888  S PDF
+a40ba9fc1530b834ca9e5e305e63c22ab1e365a50b10b6dd9246385137237aa4  G TeX
+7c1efc131171eb39159f5b874516e597a1581bb73b8d4954b64fa7f533b403d7  A TeX
+5adc50e215819ed1266354c9f5624dbaf3b0ce5b4b1fb2b7aa476db5d486247e  F arXiv PDF
+```
