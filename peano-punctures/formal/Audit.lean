@@ -52,3 +52,10 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Configurations.Match.terminal
 #print axioms PeanoPunctures.Configurations.MatchedThrough.glue
 #print axioms PeanoPunctures.Configurations.extend_at_cut
+#print axioms PeanoPunctures.Survivors.survives_iff
+#print axioms PeanoPunctures.Survivors.eventual_agreement
+#print axioms PeanoPunctures.Survivors.respects_all
+#print axioms PeanoPunctures.Configurations.Along.agreement
+#print axioms PeanoPunctures.Configurations.assemble_level
+#print axioms PeanoPunctures.Configurations.assemble_edge
+#print axioms PeanoPunctures.Configurations.extend_paths
