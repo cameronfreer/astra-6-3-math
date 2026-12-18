@@ -47,3 +47,8 @@ import PeanoPunctures
 #print axioms PeanoPunctures.thin_of_countable_refinement
 #print axioms PeanoPunctures.thin_of_finite_records
 #print axioms PeanoPunctures.Thin.finite_power
+#print axioms PeanoPunctures.Configurations.Edge.target_carry
+#print axioms PeanoPunctures.Configurations.Edge.enlarge
+#print axioms PeanoPunctures.Configurations.Match.terminal
+#print axioms PeanoPunctures.Configurations.MatchedThrough.glue
+#print axioms PeanoPunctures.Configurations.extend_at_cut

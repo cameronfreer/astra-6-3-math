@@ -12,3 +12,4 @@ import PeanoPunctures.Category
 import PeanoPunctures.Analytic
 import PeanoPunctures.Refinement
 import PeanoPunctures.Assembly
+import PeanoPunctures.Cut
