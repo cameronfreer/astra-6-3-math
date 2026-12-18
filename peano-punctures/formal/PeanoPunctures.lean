@@ -14,3 +14,4 @@ import PeanoPunctures.Refinement
 import PeanoPunctures.Assembly
 import PeanoPunctures.Cut
 import PeanoPunctures.Simultaneous
+import PeanoPunctures.Stabilized

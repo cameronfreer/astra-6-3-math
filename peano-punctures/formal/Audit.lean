@@ -59,3 +59,8 @@ import PeanoPunctures
 #print axioms PeanoPunctures.Configurations.assemble_level
 #print axioms PeanoPunctures.Configurations.assemble_edge
 #print axioms PeanoPunctures.Configurations.extend_paths
+#print axioms PeanoPunctures.Configurations.enlarge_source
+#print axioms PeanoPunctures.Configurations.stabilize_path
+#print axioms PeanoPunctures.Configurations.Stable.unique_class
+#print axioms PeanoPunctures.Configurations.stable_commutes
+#print axioms PeanoPunctures.Configurations.extend_request
