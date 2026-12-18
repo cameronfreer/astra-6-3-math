@@ -1,6 +1,6 @@
 # Finite punctures of a planar Peano continuum
 
-**Working draft · December 17, 2026 · Protocol A in progress, with a Lean supplement**
+**Working draft · December 18, 2026 · Protocol A in progress, with a Lean supplement**
 
 [Read the paper](manuscript/peano-punctures.pdf) · [TeX](manuscript/peano-punctures.tex) · [Scope and verification ledger](PROJECT.md) · [Lean](formal/PeanoPunctures)
 
@@ -36,9 +36,13 @@ Figure 1 on page 4 shows the grid, a rectangle and a marked disk with four secto
   Baire property of analytic sets and the Cantor avoidance construction.
 * A homeomorphism with the displacement control of Lemma 9 extends by
   the identity. Producing such a homeomorphism remains open in Lean.
-* The numerical branch rules imply stabilization. Eventual merging on the
-  old selections gives a common cut. Finite matches extend in densely colored
-  countable orders without endpoints.
+* Finite matches extend in densely colored countable orders without endpoints.
+* [The extension step of Lemma 12](formal/PeanoPunctures/Stabilized.lean)
+  handles one new node and finitely many representatives there. Lean constructs
+  the enlarged selection and matches every branch through one common cut.
+  The tree's closure and rank rules, finite extension property and realization
+  of individual stable ideals are explicit hypotheses. Their verification for
+  the specific tree and completion of the automorphism remain open.
 * [Assembly](formal/PeanoPunctures/Assembly.lean) proves both cardinalities
   and thinness on tuple codes assuming good crossings, recognition, separated
   representatives and a countable refinement over thin analytic records.
@@ -75,7 +79,7 @@ printf 'Rebuilt PDFs in %s\n' "$out"
 ```
 
 The cache command is for a fresh checkout. The audit should report only
-`propext`, `Classical.choice` and `Quot.sound` on all 47 targets. The project
+`propext`, `Classical.choice` and `Quot.sound` on all 64 targets. The project
 uses Lean 4.35.0-rc3 and the mathlib revision in the Lake manifest. Its Lean
 version matches the adjacent smoothing project's proof bundle. The mathlib
 pin differs, so combining the projects requires a compatibility check.

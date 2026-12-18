@@ -68,6 +68,9 @@ name proof units, not review approvals. See [reproduction commands](README.md).
 | E15 | [Analytic](formal/PeanoPunctures/Analytic.lean), [Avoidance](formal/PeanoPunctures/Avoidance.lean) and [Category](formal/PeanoPunctures/Category.lean) | Analytic sets have the Baire property. Checked Borel preimages, the shrinking of ordered rectangles, Cantor avoidance, continuity on a residual set, residual sections and extraction of a homogeneous perfect subset. |
 | E16 | [Refinement](formal/PeanoPunctures/Refinement.lean) and [Records](formal/PeanoPunctures/Records.lean) | Lemma 10 and the finite-power argument for complete separable metric presentations. A record need not be constant on an orbit. Counting uses chosen representatives and class numbers only for cardinal bounds. |
 | E17 | [Assembly](formal/PeanoPunctures/Assembly.lean) | For each positive arity, E4, E7 and E16 give exactly ℵ₁ classes of both kinds and thinness on tuple codes from the explicit geometric and record hypotheses. |
+| E18 | [Configurations](formal/PeanoPunctures/Configurations.lean) and [Cut](formal/PeanoPunctures/Cut.lean) | Keep the nodes at the cut fixed and enlarge their selections. The incoming maps still commute, including at missing images. Applying finite extension once to the whole truncation allows all the prescribed tails to be glued back. |
+| E19 | [Survivors](formal/PeanoPunctures/Survivors.lean), [Paths](formal/PeanoPunctures/Paths.lean) and [Simultaneous](formal/PeanoPunctures/Simultaneous.lean) | A class is a sequence of images modulo eventual equality. Terminating sequences have one dead class. Equality of prescribed classes forces agreement on all old selections sufficiently far out. Reading the classes back through the cut works on each path sharing an ancestor. |
+| E20 | [Enlargement](formal/PeanoPunctures/Enlargement.lean) and [Stabilized](formal/PeanoPunctures/Stabilized.lean) | Generate a closed source by adding the requested node and ancestors, closing each level and forwarding defined images. The rank rules give eventual bijections. Class uniqueness then forces the individual maps to commute. The theorem `extend_request` combines these results with E18–E19. |
 
 The [audit](formal/Audit.lean) covers the main conclusions. At commit `53bef94`
 the default Lake build passed and the audit reported only the three standard
@@ -78,7 +81,8 @@ computation enters the argument. The checks were repeated at `49bd63f`.
 At `ab8e841` the default build and all 23 audited declarations passed with
 only the same three axioms. This includes E8–E10. At `60cff3c` the default
 build and all 47 audited declarations passed with the same three axioms.
-The development now covers E1–E17.
+At `a77f5ea` the default build and 64 audited declarations passed, including
+E18–E20. Each declaration used only a subset of the same three axioms.
 
 ## Remaining Lean work and review obligations
 
@@ -91,16 +95,44 @@ The development now covers E1–E17.
 | G4 | Lift all required actions with finite-point control. | Check Banakh–Repovš, Theorem 2, against Lemma 9, including tameness, vanishing and the precise star hypothesis of E14. Check crosscuts and uniform control in long thin rectangles separately. Nullness of the disks does not imply nullness of the rectangles. |
 | D1 | Bound tuple orbits and prove thinness, then assemble PP via E3 and E4. | Give Borel records and prove countable refinement orbit by orbit. Prove analyticity of the specific actions. E15–E16 supply the general category argument of §5. A cardinal bound alone cannot prove thinness. |
 
-## Six verification tasks at `60cff3c`
+## Six verification tasks at `a77f5ea`
 
 | Paper argument | Lean status | Next missing step |
 | --- | --- | --- |
-| Lemma 12 | Partial, E12–E13 | Define the closed selections and partial transports. Prove the terminal enlargement preserves forward closure, apply one finite extension at the common cut and glue the tails. The argument needs the configuration construction in the neighboring manuscript. |
+| Lemma 12 | Partial, E12–E13 and E18–E20 | Construct the initial match and inverse, alternate requests and prove that the resulting bijection preserves the structure. Prove the tree and ideal hypotheses for the configuration in the neighboring manuscript. |
 | Lemmas 7–9 | Partial, E14 | Construct the controlled maps. The long rectangles, marked crosscuts and hypotheses of the tame open set theorem require separate verification. |
 | Proposition 5 and Corollary 6 | Partial, E3 and E5–E11 | Identify apexes in the union and recover the grid and the two directions from them. Connect the segment endpoints to E6. |
 | Lemma 10 and finite powers | Proved, E15–E16 | Apply to the actual record maps once defined. The general lemma makes no regularity assumption on the fine relation. |
 | Proposition 11 | Partial, E13 | Match stopped cuts and continuing paths simultaneously, then verify the projection, incidence coding and Borel record maps. |
 | Source applications and Theorem 1 | Partial, E17 | Supply the order and planar constructions and prove the hypotheses of E17 for the same space in every arity. Check the Vietoris charts separately. |
+
+## December 18 verification of Lemma 12
+
+The main checked step is [`Configurations.extend_request`](formal/PeanoPunctures/Stabilized.lean).
+Start with an evolving closed match on a finite family of distinct source
+paths with prescribed images, and only finitely many levels with extra nodes.
+A request names an actual node and a finite set of its representatives, possibly
+empty. The result extends the match, includes the request, and preserves both
+the evolution rule on a tail and every path prescription. The cut can be after
+all splittings even when the new item lies on several paths.
+
+The remaining assumptions for that step are as follows.
+
+* `LocallyFiniteClosure` supplies the root, valid parents and images, and
+  finite closed supersets for finite selections at one node.
+* `RankRules` states that a bounded closed selection has a bounded, already
+  closed image, and ranks decrease between unbounded selections.
+* `FiniteExtension` extends an embedding of a closed finite subconfiguration
+  over a larger finite one. This is where the amalgamation construction enters.
+* `LiftsIdeals` realizes the prescribed survivor map on individual stable
+  selections by local isomorphisms whose images form a stable target tail.
+  The proof derives commutation between consecutive maps. It allows empty
+  selections. A prescription acts on germs of tracks and fixes the dead class.
+
+These statements have not been instantiated for the decorated structure
+of Appendix A. The abstract theorem assumes an old match, so the initial
+path matching, the inverse construction and the passage to an automorphism
+are separate obligations. E13 supplies a general countable completion lemma.
 
 ## December 17 revision
 
