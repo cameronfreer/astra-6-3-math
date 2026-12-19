@@ -12,7 +12,7 @@ for module in Rows Period Algebra Action Orbit; do
     (cd "$work" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true \
         -o "LT/$module.olean" "LT/$module.lean")
 done
-for module in Height Cycle Classification Transfer Minimum; do
+for module in Height Cycle Classification Transfer Minimum Products Twist Width Survival Sixteen Times; do
     lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
 done
 lean -DwarningAsError=true Audit.lean | tee "$work/audit"
