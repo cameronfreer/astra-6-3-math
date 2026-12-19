@@ -49,10 +49,10 @@ once more to the least such length. Under the stated coloring and Laver
 hypotheses, even this number eventually falls below the first table
 order at which the first-row period reaches $2^k$.
 For two colors and two terms we give an explicit bound with prescribed
-gaps. At the first crossing of period 32, assuming the intermediate
-results of Goucher's proof, we raise his proof budget from
-$f_{\varepsilon_0}(120)$ to $f_{\varepsilon_0+2}(2047)$ and lower the
-common witness bound. We also treat adaptive requests and simultaneous
+gaps. If the first-row period reaches 32, we prove in Lean
+that Goucher's proof budget can be raised from
+$f_{\varepsilon_0}(120)$ to $f_{\varepsilon_0+2}(2047)$ while lowering
+the common witness bound. We also treat adaptive requests and simultaneous
 intervals of agreement. For excluded minors, the optimal uniform gap bound
 and the length of a controlled bad sequence bound each other with a
 shift of one in the starting order.
@@ -248,7 +248,7 @@ Elliot Glazer. Our Lean proofs include the row construction through
 insertion, the game from local rules, the coloring reduction and the
 graph bounds. The square action requires one nonzero product per scale,
 none for $5\le k\le16$. See \texttt{verification/PROOF-MAP.md}.
-The separate Lean supplement for Theorem~\ref{thm:raise} uses \cite{Q}.
+Lean checks Theorem~\ref{thm:raise} using \cite{Q} and, for its extension, \cite{R}.
 Theorems A--C and E and the proof searches are paper arguments.
 
 \clearpage
@@ -285,7 +285,7 @@ Result & Conclusion & Assumptions \\
 \ref{thm:two}(1) & Two-color interval $M_*$ & None. The finite argument is in \S\ref{sec:two}.\\
 \ref{thm:two}(2) & $M_*<q(5)-1$ & R, H1 at the initial scale and existence of $q(5)$. No square step.\\
 \ref{thm:iterate} & Iterated TREE comparison & R, H1, $\mathbf{S}_{\PA}$ and $q(k)$ at the indicated index.\\
-\ref{thm:raise} & Larger proof budget & Goucher's intermediate results Q and $q(5)$. The optional extension adds the low rows in \S\ref{sec:repeat}.\\
+\ref{thm:raise} & Larger proof budget & Existence of $q(5)$. Lean checks both ranges, including the low rows of \S\ref{sec:repeat}.\\
 \ref{thm:adaptiveQ} & Growing proof lengths & A short certificate and either Goucher's bound or \ref{thm:raise}. The examples add the indicated proof sizes.\\
 \midrule
 1, 2 & Adaptive and single replies & R, H1 and existence of $q(k)$.\\
@@ -2304,23 +2304,23 @@ Continue by the same successor rule twice. Goucher's
 \texttt{q5\_witness\_bound} gives a standard witness below $q(5)$
 for every request of charge at most $F(120)$, if $q(5)$ exists.
 
-We use intermediate results of that project. We denote by \textbf{Q}
-the row, grid and proof interpretation inputs specified below and in
-the source record. They are hypotheses here. The argument changes how
-the table supplies the grid. A long line supplies many opportunities
-to rebuild it. The size reached after one rebuild controls how many
-times we can repeat the operation at the next level.
+Write \textbf{Q} for the row, grid and interpretation results we use
+from \cite{Q}. The Lean proof imports these results and derives the
+extra low configuration for the longer range using \cite{R}.
+We change how the table supplies the grid. A long line lets us
+rebuild it repeatedly. The size reached after one rebuild controls
+how many times we can repeat the operation at the next level.
 
 \begin{application}[Two successor steps at period 32]\label{thm:raise}
-Assume \textbf{Q} and let $m=q(5)$ exist. There is an explicit common
+Suppose $m=q(5)$ exists. There is an explicit common
 ceiling $C<m-1$ such that every request of charge at most
 \[
                     \boxed{f_{\varepsilon_0+2}(2047)}
 \]
 has a standard witness $w<C$. More generally the same holds with
 $2047$ replaced by any $i\le 2^d-2$, where $d=f^{\circ4}(2)$
-and $f(t)=t2^t$. With the additional low configuration specified
-below one may take $D=f^{\circ256}(8)$ and
+and $f(t)=t2^t$. Using the low rows derived below, one can
+also take $D=f^{\circ256}(8)$ and
 $d=g^{\circ 2^{D-8}}(8)$, where $g(t)=f^{\circ 2^t}(t)$.
 \end{application}
 
@@ -2469,7 +2469,7 @@ gives $\LL(4;\mu,\theta_5;2)$. By Lemma~\ref{lem:four}(2) with
 $J_{13}$, we get $d=f^{\circ4}(2)$ and $r=\theta_5$.
 Here $f(2)=8$ and $f(8)=2048$.
 
-For the larger choice of $d$ add the low rows of \eqref{eq:small}
+For the larger choice of $d$ use the low rows of \eqref{eq:small}
 with $\rho<\theta_5$. This comparison follows from $\rho<\xi<\theta_5$
 in \cite{R}, \texttt{ShortAction.lean}. In the next two paragraphs
 use the letters of \eqref{eq:small}, writing $K_0$ for its $K$.

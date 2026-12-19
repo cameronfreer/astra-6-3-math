@@ -12,7 +12,7 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D6 | [0.5.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/a840240f3b143d01f64b25fac6b61021def623b8/laver-consequences/manuscript/laver-consequences.tex) | `98665f701e04ad4047f6df107cddaeeccd7cf9f6fdf3f3404c35ba441f5433e7` |
 | D7 | [0.6.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49b50b88810db47fe838441089f3d246a7866e75/laver-consequences/manuscript/laver-consequences.tex) | `aaa8c422045f303f2d5b80615c643a63a4b93b4f7423ba5272f10adb7b5c97bc` |
 | D8 | [0.7.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/be5dde16c0c980f4a0550132b848444e810ffaac/laver-consequences/manuscript/laver-consequences.tex) | `42ab7ef5dbef8eeb3e35edd45714a2fb2f3a476b60992e8ebbcc37e31aa23f69` |
-| D9 | [0.8.0 manuscript](../manuscript/laver-consequences.tex) | `a3f3a8d1bdf7718f35a129bdd075b06c195841995aaa0c7ea7db37678f8ebb4d` |
+| D9 | [0.8.0 manuscript](../manuscript/laver-consequences.tex) | `fcb88a99e8a95217fdf3e6d1a00aef0b5bed3d7eaa9f115b10d72d4ec564467d` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 

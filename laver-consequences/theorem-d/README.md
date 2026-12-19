@@ -41,6 +41,6 @@ python3 check.py "$deps/q5" "$deps/laver" --interface
 python3 check.py "$deps/q5" "$deps/laver"
 ```
 
-The [checker](check.py) verifies both clean revisions, builds Goucher’s modules with Lake, and compiles the imported Laver sources and this supplement in a fresh temporary directory. The first command stops after [eight checks](TheoremD/Audit.lean) with the reflection deduction as a theorem parameter. The full build compiles several thousand upstream modules and adds [three checks](Audit.lean) with that parameter discharged. Both modes reject unexpected axiom reports. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The [checker](check.py) verifies both clean revisions, builds Goucher’s modules with Lake, and compiles the imported Laver sources and this supplement in a fresh temporary directory. The interface check stops after [eight checks](TheoremD/Audit.lean) with the reflection deduction as a theorem parameter. The full build compiles several thousand upstream modules and adds [three checks](Audit.lean) with that parameter discharged. Both modes reject unexpected axiom reports. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
-See the [verification record](../verification/RELEASE.md) for the runs completed for this revision. The new Lean files are AI-generated. These checks use the Lean kernel and the pinned definitions. Independent review of their mathematical interpretation remains welcome.
+Both modes passed. See the [verification record](../verification/RELEASE.md) and [axiom output](../verification/theorem-d-axioms.txt). The new Lean files are AI-generated. These checks use the Lean kernel and the pinned definitions. Independent review of their mathematical interpretation remains welcome.
