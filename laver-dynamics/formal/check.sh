@@ -17,3 +17,13 @@ for module in Height Cycle Classification Transfer Minimum; do
 done
 lean -DwarningAsError=true Audit.lean | tee "$work/audit"
 diff -u axioms.txt "$work/audit"
+
+# The probability supplement also needs hzyhhzy/laver-table-results.
+if [[ $# -ge 2 ]]; then
+    python3 blocks.py "$2" "$work"
+    for module in Words Reset Counts Stopping Jump; do
+        lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
+    done
+    lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"
+    diff -u block-axioms.txt "$work/blockaudit"
+fi
