@@ -65,3 +65,5 @@ Thus every gap is E.
 
 The replay is conditional on the stated hypotheses. It establishes neither
 existence of a witnessing order for arbitrary k nor the local interpretation.
+
+The [concordance proof](../lean/Consequences/Concordance.lean) supplies an alternative for the coloring application. In Concrete, `firstHit_iff` identifies the two conventions for a least order at every positive exponent, since order zero cannot reach those thresholds. Theorem `period_color_of_phi` uses the local interpretation of the single uniform request at sufficiently large indices. It needs no eventual growth premise. It does not derive the local interpretation or bound the length of a PA translation.

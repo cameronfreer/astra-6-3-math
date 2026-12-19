@@ -1,0 +1,36 @@
+# Proof locations and Lean coverage
+
+The [claim ledger](CLAIMS.md) and [source record](SOURCES.md) identify the dependencies. Page links locate statements in the [PDF](../manuscript/laver-consequences.pdf). The source links identify the same statements in [TeX](../manuscript/laver-consequences.tex). Lean links point to the closest checked result. The last column states where the paper goes further. The two [bridge modules](../bridge/README.md) use a separate pinned build.
+
+The TeX SHA-256 is `79d2590de02eea9cc17ea384ec7d8f124e1b4fdb5256bdfed1b077d990ca13c7`.
+
+| No. | Subject | Page | TeX line | Lean | Scope and inputs |
+| ---: | --- | ---: | ---: | --- | --- |
+| 1 | Adaptive witnesses | [2](../manuscript/laver-consequences.pdf#page=2) | [131](../manuscript/laver-consequences.tex#L131) | [`q_adaptive`](../bridge/Concrete.lean#L45) | Local interpretation and initialization for the request list, square entries for larger scales, first hit. See C24–C26. |
+| 2 | Individual witnesses | [2](../manuscript/laver-consequences.pdf#page=2) | [154](../manuscript/laver-consequences.tex#L154) | Paper | Specialize 1 with no tests. Search and choice of index are on paper. |
+| 3 | Lines | [4](../manuscript/laver-consequences.pdf#page=4) | [274](../manuscript/laver-consequences.tex#L274) | [`Step`](../lean/Consequences/Rows.lean#L35) | A line is a path of these steps. A zero-length path needs its endpoint hypotheses supplied separately. |
+| 4 | Four-point amplification | [4](../manuscript/laver-consequences.pdf#page=4) | [291](../manuscript/laver-consequences.tex#L291) | [`four`](../lean/Consequences/Rows.lean#L101) | Uses the path lemmas in Basic. The prefix is retained. |
+| 5 | Successive scales | [4](../manuscript/laver-consequences.pdf#page=4) | [314](../manuscript/laver-consequences.tex#L314) | [`scaled_line`](../lean/Consequences/Scaling.lean#L163) | Translation is proved in Tables. The remaining input is one nonzero product for each required scale. |
+| 6 | Long line | [5](../manuscript/laver-consequences.pdf#page=5) | [373](../manuscript/laver-consequences.tex#L373) | [`proposition6`](../lean/Consequences/Scaling.lean#L207) | The concrete orbit and low configuration come from Tables.q_inputs. |
+| 7 | Column edges | [5](../manuscript/laver-consequences.pdf#page=5) | [395](../manuscript/laver-consequences.tex#L395) | [`Edge`](../lean/Consequences/Columns.lean#L15) | Position i in Lean corresponds to position i+1 of the paper. |
+| 8 | Insertion | [5](../manuscript/laver-consequences.pdf#page=5) | [408](../manuscript/laver-consequences.tex#L408) | [`insertion`](../lean/Consequences/Insertion.lean#L346) | Headroom supplies the step hypothesis. Projection and Concrete take the edge to order q(k) − 1. |
+| 9 | Changing realizations | [8](../manuscript/laver-consequences.pdf#page=8) | [635](../manuscript/laver-consequences.tex#L635) | [`adjoin`](../lean/Consequences/Game.lean#L102) | Also instantiate and answer. The local rules in Interpretation are inputs. |
+| 10 | Length lower bound | [9](../manuscript/laver-consequences.pdf#page=9) | [705](../manuscript/laver-consequences.tex#L705) | Paper | Full-hierarchy soundness, bounded table coding and the contradiction from 1 are paper arguments. |
+| 11 | Conditional requests | [10](../manuscript/laver-consequences.pdf#page=10) | [733](../manuscript/laver-consequences.tex#L733) | [`adaptive`](../lean/Consequences/Conditional.lean#L239) | Local includes sign selection and simulation with premises. Computability by finite search is on paper. |
+| 12 | Common interval | [10](../manuscript/laver-consequences.pdf#page=10) | [780](../manuscript/laver-consequences.tex#L780) | [`q_interval`](../bridge/Concrete.lean#L74) | The schedule, least costs and successor request are supplied. Envelope derives costs from soundness and Schedule verifies the numerical budget. |
+| 13 | Standard trial certificate | [11](../manuscript/laver-consequences.pdf#page=11) | [865](../manuscript/laver-consequences.tex#L865) | Paper | Uses H2 and H4. The model and standard-length argument are on paper. |
+| 14 | Common range | [13](../manuscript/laver-consequences.pdf#page=13) | [994](../manuscript/laver-consequences.tex#L994) | Paper | Uses 13, H1 and H3. Scaling verifies the line construction only. The trial and synchronization are on paper. |
+| 15 | One reply table | [14](../manuscript/laver-consequences.pdf#page=14) | [1089](../manuscript/laver-consequences.tex#L1089) | Paper | Uses 13–14, totality of q and a bounded checker. Coding and computation records are on paper. |
+| 16 | Coloring cutoff | [16](../manuscript/laver-consequences.pdf#page=16) | [1199](../manuscript/laver-consequences.tex#L1199) | [`of_win`](../lean/Consequences/Concordance.lean#L78) | The one-request deduction from a winning game is checked. PA provability, translation, proof search and the threshold index are on paper. |
+| 17 | Coloring by period | [16](../manuscript/laver-consequences.pdf#page=16) | [1252](../manuscript/laver-consequences.tex#L1252) | [`period_color`](../bridge/Concrete.lean#L106) | The ordinary theorem and a specialized H5 estimate suffice. The alternative period_color_of_phi uses ordinary existence and the finite-order interpretation for Φ instead of H5. |
+| 18 | Arrow majorant | [17](../manuscript/laver-consequences.pdf#page=17) | [1288](../manuscript/laver-consequences.tex#L1288) | Paper | The constructor coding, charge and two requests are on paper. Only the subsequent floor application uses A. |
+| 19 | Cone reflection | [19](../manuscript/laver-consequences.pdf#page=19) | [1418](../manuscript/laver-consequences.tex#L1418) | [`reflect_pad`](../lean/Consequences/Graph.lean#L148) | Proved directly by branch sets, with padding. |
+| 20 | Optimal uniform gaps | [19](../manuscript/laver-consequences.pdf#page=19) | [1433](../manuscript/laver-consequences.tex#L1433) | [`theorem20`](../lean/Consequences/Obstructions.lean#L112) | Requires RS. The labelled version uses equal sizes for comparable obstructions. The exact enumeration algorithm is on paper. |
+| 21 | Consecutive orders | [20](../manuscript/laver-consequences.pdf#page=20) | [1484](../manuscript/laver-consequences.tex#L1484) | [`corollary21`](../lean/Consequences/Runs.lean#L173) | Requires RS. Covers both inequalities including the exponential block construction. |
+| 22 | Joint interval bound | [20](../manuscript/laver-consequences.pdf#page=20) | [1530](../manuscript/laver-consequences.tex#L1530) | [`simultaneous`](../lean/Consequences/Diagonal.lean#L46) | Requires RS, totality of q, reflected lists with eventual tests, and the specialized output estimate. Concordance proves the tree tests equivalent. Optional S and F are separate. |
+
+## Additional arguments
+
+* Pages 15–16 give the same-interval reduction in [Hindman](../lean/Consequences/Hindman.lean). The [period conversion](../bridge/Concrete.lean) identifies the first hit for each positive exponent.
+* Page 18 applies the external bit bound to the floor of the tower. Pages 18–19 give the halting reduction. Pages 21–22 derive the subtle-cardinal application and the return to table orders. These arguments are on paper.
+* The [proof guide](../lean/README.md) explains how the local modules compose. The [reproduction record](RELEASE.md) covers the axiom checks and identifies the exact inputs.

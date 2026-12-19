@@ -1,7 +1,7 @@
 import Tables
 import Consequences.Projection
 import Consequences.Schedule
-import Consequences.Eventual
+import Consequences.Concordance
 
 /-! Apply the abstract edge theorem in the smaller *actual* table. -/
 namespace Consequences.Tables
@@ -110,7 +110,45 @@ theorem period_color (bare : Hindman.Bare)
     Nat.two_pow_pos growth
   exact ⟨M, fun n h p hp ↦ by rw [period_eq F n p hp]; exact large n h⟩
 
+theorem firstHit_iff {k : Nat} (pos : 0 < k) :
+    FirstHit (exponent F) k m ↔ QAt F m k := by
+  have equiv (n : Nat) : Hits (exponent F) k n ↔ Reaches F n k := by
+    constructor
+    · rintro ⟨_, le⟩ p hp
+      rw [period_eq F n p hp]
+      exact Nat.pow_le_pow_right (by decide) le
+    intro reach
+    have spec : (F n).FirstZero 1 (2 ^ exponent F n) :=
+      Classical.choose_spec (exponent_exists F n)
+    have bound := reach _ spec
+    have le : k ≤ exponent F n := Nat.le_of_not_gt fun lt ↦
+      Nat.not_le_of_lt (Nat.pow_lt_pow_right (by decide) lt) bound
+    obtain ⟨a, an, eq⟩ := period_is_power_two F n 1 _ spec
+    have : exponent F n ≤ a := Nat.le_of_not_gt fun lt ↦
+      Nat.not_le_of_lt (Nat.pow_lt_pow_right (by decide) lt) (Nat.le_of_eq eq)
+    exact ⟨by omega, le⟩
+  exact ⟨fun h ↦ ⟨(equiv _).mp h.1, fun n lt hn ↦
+    Nat.not_le_of_lt lt (h.2 n ((equiv _).mpr hn))⟩, fun h ↦
+    ⟨(equiv _).mpr h.1, fun n hn ↦ Nat.le_of_not_gt fun lt ↦ h.2 n lt ((equiv _).mp hn)⟩⟩
+
+/-- The uniform coloring request at all sufficiently large scales suffices.
+The finite-order interpretation for this request replaces the growth input. -/
+theorem period_color_of_phi (bare : Hindman.Bare) (K : Nat) (start : 5 ≤ K)
+    (data : ∀ k, K ≤ k → ∀ n, QAt F n k → ∀ r, 4^r * 4 < k → k ≤ 4^(r+2) →
+      Squares F n r ∧ ∀ B, ∃ I : Interpretation Hindman.phi (tower (height (baseLength r))) (n-1),
+        Starts (rows F (n-1)) B I) :
+    ∃ M, ∀ n, M ≤ n → ∀ p, (F n).FirstZero 1 p → Hindman.target p n := by
+  obtain ⟨M, large⟩ := Hindman.period_of_games bare (exponent F) K (by
+    intro k le n hit
+    have q := (firstHit_iff F n (by omega : 0 < k)).mp hit
+    obtain ⟨r, lo, hi⟩ := scale_exists (Nat.le_trans start le)
+    obtain ⟨s, rules⟩ := data k le n q r lo hi
+    exact ⟨r, hi, (q_adaptive F n k r q lo s Hindman.phi rules).2⟩)
+  exact ⟨M, fun n h p hp ↦ by rw [period_eq F n p hp]; exact large n h⟩
+
 #print axioms q5_edge
+#print axioms firstHit_iff
+#print axioms period_color_of_phi
 #print axioms q5_adaptive
 #print axioms q_edge
 #print axioms q_adaptive

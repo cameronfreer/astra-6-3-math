@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.3.0
+# Research handoff · 0.1.0 through 0.4.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -35,3 +35,11 @@ The insertion gap is closed. [Headroom](lean/Consequences/Headroom.lean) reads t
 In [Hindman](lean/Consequences/Hindman.lean) the bin boundaries are integers. This avoids a formal theory of real logarithms and permits a same-length reduction inside ordinary arithmetic. The bare existence theorem, a uniform PA proof and a bound on a tableau translation are separate targets. [Envelope](lean/Consequences/Envelope.lean) uses only least costs of verifiable evidence, allowing a false premise to be witnessed. [Joint](lean/Consequences/Joint.lean) avoids using a modulus of eventual truth in the level predicate. The proof uses such a modulus only to show termination.
 
 The [source record](verification/SOURCES.md) identifies the coded growth statements to connect to [Eventual](lean/Consequences/Eventual.lean). One concrete continuation is to implement the ordinary coloring checker in that program language, prove the totality theorem in the required theory, and decode the output bound. This would remove the specialized growth premise of period_color. The §4 fixed-trial argument and the local interpretation of the tableau remain separate tasks.
+
+## Submission and second author audit · 0.4.0
+
+The [0.3.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/tree/25e2e6e2b4fc84bd415e4765234987d9584906cb/laver-consequences) contains the earlier paper and concrete build. The [proof map](verification/PROOF-MAP.md) links every numbered result to its page, source and closest formal statement. The repository handoff amendment is unchanged. This submission keeps the guide with the paper, as in the [exponential-graph project](https://github.com/elliotglazer/astra-6-3-math/blob/d290e0f2a78e527d6469440616fd3d61fc9b0606/exponential-graph/RESEARCH.md). The version tags of this project are on the contributor's fork.
+
+The audit found two apparent differences of formulation. The edge can be projected to any order above its top and at most the starting order. The paper now takes the order used by the concrete Lean theorem. Increasing graph orders exclude the reverse comparison, and a failing arithmetic test can replace a graph without harming the other entries. The [equivalence proof](lean/Consequences/Concordance.lean) corrects the earlier description of the tree. See [I16–I18](verification/FINDINGS.md).
+
+For the period coloring, applying the game at its full input budget avoids the specialized growth hypothesis if the uniform finite theorem is available in the calculus. The two routes are useful under different assumptions. The [concrete result](bridge/Concrete.lean) keeps ordinary existence explicit because small exponents may recur. A proof in PA implies ordinary existence by soundness. No particular size for that proof has been obtained. We examined the upstream special-image route in [DoubleWidths](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/exact-values/j11-gamma3/lean/DoubleWidths.lean). It assumes first-row unboundedness, which the finite threshold theorem avoids. We retained the finite nonzero tests.

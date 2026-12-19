@@ -57,3 +57,7 @@ import Consequences
 #print axioms Consequences.Budget.schedule_cost
 #print axioms Consequences.Joint.dominates
 #print axioms Consequences.Joint.simultaneous
+#print axioms Consequences.Joint.level_iff
+#print axioms Consequences.Hindman.of_win
+#print axioms Consequences.Hindman.diagonal_of_win
+#print axioms Consequences.Hindman.period_of_games

@@ -57,6 +57,23 @@ def references():
             'Check bibliography')
 
 
+def proof_map():
+    """Check the paper numbering and the source and Lean links in the proof map."""
+    page = ROOT / 'verification/PROOF-MAP.md'
+    guide = page.read_text()
+    require(hashlib.sha256(TEX.read_bytes()).hexdigest() in guide, 'Stale proof map')
+    starts = [i for i, line in enumerate(TEX.read_text().splitlines(), 1)
+              if re.match(r'^\\begin\{(?:theorem|lemma|corollary|proposition|definition)\}', line)]
+    rows = [line for line in guide.splitlines() if re.match(r'^\| \d+ \|', line)]
+    require(len(rows) == len(starts) == 22, 'Incomplete proof map')
+    for number, (line, start) in enumerate(zip(rows, starts), 1):
+        require(line.startswith(f'| {number} |') and f'{TEX.name}#L{start})' in line,
+                f'Wrong TeX location for result {number}')
+        for key, path, pos in re.findall(r'\x60(\w+)\x60\]\(([^)]+\.lean)#L(\d+)\)', line):
+            decl = (page.parent / path).read_text().splitlines()[int(pos)-1]
+            require(re.search(r'\b' + key + r'\b', decl), f'Stale Lean link for {key}')
+
+
 def rebuild(work):
     shutil.copyfile(TEX, work / TEX.name)
     for _ in range(3):
@@ -106,6 +123,7 @@ def main():
     args = parser.parse_args()
     require(manifest() == MANIFEST.read_text(), 'Manifest mismatch')
     references()
+    proof_map()
     output = run([sys.executable, 'low_rows.py'], ROOT / 'verification')
     require(output == (ROOT / 'verification/low_rows.txt').read_bytes(), 'Low-row check differs')
     print(output.decode(), end='')

@@ -4,7 +4,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,mathrsfs}
 \usepackage{microtype,graphicx,booktabs,tabularx}
-\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[letterpaper,textwidth=6in,textheight=9.15in,centering]{geometry}
 \usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -196,8 +196,13 @@ interpretation in \cite{H} independently of the quantitative interpretation in
 both interpretations. The hypotheses above concern the indicated statements, independently of the
 correctness of the rest of those works. In
 particular \cite{G,A} are proposed proofs in the collections maintained by
-Elliot Glazer. The quantitative interpretation is a paper argument. The extent
-of the Lean verification is specified in \cite[\S10]{R}.
+Elliot Glazer. The quantitative interpretation is a paper argument.
+Section 10 of \cite{R} describes that repository's verification.
+Our accompanying Lean proofs include the row construction through insertion,
+the game from local rules, the coloring reduction and the graph bounds.
+See \texttt{verification/PROOF-MAP.md} for the exact hypotheses. In
+particular the code derives the needed square action from one nonzero
+product per scale, with no such premise for $5\le k\le16$.
 
 \section{Lines of rows at successive scales}\label{sec:lines}
 
@@ -514,8 +519,10 @@ position $i\ge2$. The inequality in \eqref{eq:edge} follows respectively from
 $K_1(V_0)=V_2$ and $K_{2i-2}(V_{2i-2})<V_{2i}$. The top is at most $\rho$.
 \end{proof}
 
-Restore primes and project to $A_{\rho'+1}$. The edge survives, since all
-required outputs are at most $\rho'$. In this table an edge truncates to any
+Restore primes and put $s_*=q(k)-1$. Project to $A_{s_*}$. The edge
+survives, since its entries and the required outputs are at most
+$\rho'<s_*$. The critical points truncate at $s_*$, preserving their
+lower bounds. In this table an edge truncates to any
 smaller height and transports under any row keeping its last point below the
 cap. Edges are transitive. For $U\to V\to W$ with witnesses $P,R$ at index
 $i$, use $R\st P$. The row $R$ fixes $U$, and
@@ -550,11 +557,11 @@ finite derivations of the arithmetic side conditions (\texttt{Eqn} and
 
 Fix the base column $B$ as in \eqref{eq:chain}. A column $T$ is usable if
 $B\to T$. Let $s(a)$ be the smallest last coordinate attainable in $a$ edges
-of height $H-1$ from the truncation of $B$, with value $\rho'+1$ if there is
+of height $H-1$ from the truncation of $B$, with value $s_*$ if there is
 no such chain. A number $a$ is available at $T$ if $s(a)<T_0$. Truncating
 paths shows that availability is downward closed. In particular
 \begin{equation}\label{eq:support}
-              a\le s(a)<T_0\le\rho' .
+              a\le s(a)<T_0<s_* .
 \end{equation}
 Every $a\le i$ is available at $T^i$ in \eqref{eq:chain}, by truncating the
 part through the preceding column, starting at $B$.
@@ -611,7 +618,9 @@ final cut is at most
 \]
 The second term allows for discharging the true universal premises. The
 subsequent extraction in that reference uses the existential shape of its
-target.
+target. For Proposition~\ref{prop:premises} assume also this simulation
+with the displayed premises left as positive evidence, omitting their
+discharge costs.
 \end{enumerate}
 In these statements the extensional translation has maximum sort $I\le4(L+1)$
 after renumbering. Formula ranks are at most $5I+4D+2$, and the auxiliary
@@ -619,7 +628,7 @@ coordinates of \cite[\S9]{R} fit within $H$. A list of extra requirements
 needs their maximum rank. In particular the number of previously retained
 formulas does not enter the height bound. In the projected table the arguments
 of \cite[\S\S5--9]{R} use only the edge conditions, the cap and $B$. No
-identification of $\rho'$ with a particular row expression in that table is
+identification of the cap with a particular row expression in that table is
 needed.
 
 \subsection{Changing realizations}
@@ -669,7 +678,7 @@ When $r=0$ this follows from $k\le16$. Otherwise $d_r\ge N$ and $n\ge N+7$, so
 $2^n-6\ge16N$.
 
 Begin at $T^X$ in \eqref{eq:chain} with at least $2WX+2W+P+2L$ edges left. By
-\eqref{eq:support} even the initial bound is strictly below $\rho'$. Fix a
+\eqref{eq:support} even the initial bound is strictly below $s_*$. Fix a
 fresh numerical parameter to $X$ at $T^X$ and keep that equality throughout.
 Maintain the requirements that fix all previous inputs and replies, together
 with the universal evidence left by each request. The current maximum is
@@ -680,7 +689,7 @@ the start of such a chain.
 Adjoin the proof conclusion by Lemma~\ref{lem:moves}(1), take all input
 instances by (3) and all replies by (2). Retain the remaining evidence for
 $\forall\vec z\,R$. At most $W+2L\le2W$ edges have been used. All new replies
-are below $\rho'<q(k)-1$ by \eqref{eq:support}. The invariant holds for the
+are below $s_*=q(k)-1$ by \eqref{eq:support}. The invariant holds for the
 new maximum. This prescription depends only on the history. For definiteness
 choose the lexicographically first tuple of replies admitting the required
 realization.
@@ -1259,6 +1268,15 @@ unbounded periods. The same proof allows replacing $p_m$ throughout the
 parameters by any fixed positive $\ZFC$-provably computable function of $p_m$,
 retaining the lower bound 2 on $R$.
 
+There is an alternative for the displayed period parameters if we assume
+the hypotheses of Corollary~\ref{cor:hindman}. They suffice without Hu's
+eventual witness implication or a separate assumption S. Indeed $L>k$,
+so all five parameters, including $\max(2,2^k)$, are at most $X(k)$.
+For $k\ge k_S$ with $q(k)$ defined, one request gives $W(k)<q(k)-1$.
+The ordinary finite theorem follows in the metatheory from the uniform
+$\PA$ proof, so $W$ is total even for the remaining indices. Apply the
+same transfer. This argument uses no numerical estimate for $k_S$.
+
 \subsection{Floors of real towers}
 For a numerical majorant given by iteration, one can account directly for the
 proof of totality. Write
@@ -1538,7 +1556,11 @@ under minors with all earlier graphs of that tag.
 \item A proof from the second part of the theorem, an input $i\le k$ and a
 $z\in(a_{j-1},a_j]$ with $\neg R(i,z)$.
 \end{enumerate}
-The tree is finitely branching and each level is computable. Work in $\THuge$.
+The tree is finitely branching and each level is computable. Equivalently,
+omit the graph whenever an arithmetic failure exists and require only the
+absence of forward minors in each tag. Indeed one may replace any such
+graph by a failure, and increasing orders preclude reverse minors. The two
+tests therefore give the same first empty level. Work in $\THuge$.
 For fixed $k$ only finitely many entries of the second kind are possible along
 any branch. Indeed there are finitely many proof-input pairs, each verified by
 reflection, and the intervals are disjoint. An infinite branch would therefore
@@ -1559,6 +1581,11 @@ two optional finite thresholds have been included, using $\max(b,2)$ in the sums
 procedure for $F$ is verified below. The combined program is provably total in
 $\THuge$. Apply \cite[Theorem 18.2]{H} to its successful computation relation,
 including the output as a witness. This gives $U(k)<q(k)-1$ eventually.
+For clarity, under $\LT$ the same implication on a program computing
+$B_j(n)$ for all $j,n\le x$ on input $x$ ensures actual termination at
+every pair by taking $x$ sufficiently large. The successful level search
+itself supplies the finite checks needed for the interval conclusion.
+No outside assertion of uniform truth for all $\ZFC$ proofs is needed.
 Alternatively under the full hypotheses H, Theorems~\ref{thm:certificate} and \ref{thm:range} give a
 procedure for finding a sufficient cutoff under $\LT$.
 \end{proof}
