@@ -1,6 +1,6 @@
 # Project scope
 
-The project is confined to `laver-consequences/` on the fork `cameronfreer/astra-6-3-math`. Version 0.1.0 is a research snapshot for a separate pull request against that fork's main branch. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources](lean/Consequences.lean), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). No submission upstream, license grant, claim of priority or attribution of authorship to the maintainers is intended. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
+The project is confined to `laver-consequences/` on the fork `cameronfreer/astra-6-3-math`. Version 0.2.0 is a research snapshot for a separate pull request against that fork's main branch. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources and assumptions](lean/README.md), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). No submission upstream, license grant, claim of priority or attribution of authorship to the maintainers is intended. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
 
 ## Statements under review
 

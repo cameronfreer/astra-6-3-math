@@ -23,3 +23,11 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I07 · D2, huge scheme and Friedman.** The measure convention is Definition 14.1 of Hu, rather than the §2 locator of D2. D3 derives the normal measure by the first omitted ordinal and gives the rank argument for uniform arithmetic soundness. The two Friedman implications are conditional because of the publisher-copy limitation recorded in [SOURCES](SOURCES.md). This is a source limitation. It does not affect the graph comparison or the basic joint bound. C10, C16.
 
 **I08 · D3, assembly.** Reviewed the title, abstract, standing hypotheses, numbered statements 1–22, accompanying unnumbered applications and their dependencies against [C01–C18](CLAIMS.md). The three Lean arguments check restricted mathematical steps. The computations and their limits are in [RELEASE](RELEASE.md). No claim of a full formalization, independent verification or publication priority is made.
+
+## 0.2.0 supplement
+
+**I09 · C18, labelled graph equality.** With labels, distinct isomorphic obstructions can be mutually minor. Applying the old abstract antichain predicate directly to all obstructions would therefore require an extra identification. The new upperOfSize uses equality of orders instead. For the converse excluded_avoid proves inclusion, enough for the gap test. The original theorem remains available. Rechecked C19–20, including empty graphs and intervals starting off the iterates.
+
+**I10 · C18, use of conditional Lean results.** The new graph proofs discharge the old padding and extremal assumptions given RS. The two Laver arguments still leave a gap at insertion. C21 and C22–23 identify their different hypotheses. The 30-declaration audit and the module guide distinguish logical axioms from mathematical parameters. The [original evidence](https://github.com/cameronfreer/astra-6-3-math/tree/c8736ec41f7f2ed9e4e476292fac1e059bf9d593/laver-consequences) remains unchanged.
+
+**I11 · Kernel replay.** The optional aggregate Lean 4.36.0 replay exited 139, including after increasing the shell stack and requesting one worker. All ten individual module replays succeeded. The aggregate crash is unexplained. The reproduction script includes the working per-module method. The clean build, statement audit and paper claims are unchanged.

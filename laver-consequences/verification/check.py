@@ -68,7 +68,7 @@ def rebuild(work):
     return (work / PDF.name).read_bytes()
 
 
-def lean(work):
+def lean(work, replay):
     project = work / 'lean'
     shutil.copytree(ROOT / 'lean', project, ignore=shutil.ignore_patterns('.lake'))
     run(['lake', 'build'], project)
@@ -76,12 +76,23 @@ def lean(work):
     audit = run(['lake', 'env', 'lean', 'Check.lean'], project)
     require(audit == (ROOT / 'verification/axioms.txt').read_bytes(), 'Lean audit differs')
     print(audit.decode(), end='')
+    if replay:
+        # The 4.36.0 checker can crash on a package prefix. Replay leaf modules separately.
+        modules = sorted((project / 'Consequences').glob('*.lean'))
+        require(modules, 'No proof modules to replay')
+        for module in modules:
+            name = 'Consequences.' + module.stem
+            run(['lake', 'env', 'leanchecker', name], project)
+            print(f'Kernel replay passed for {name}.')
+
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rebuild', action='store_true', help='compare clean TeX build')
     parser.add_argument('--lean', action='store_true', help='build and audit in a fresh directory')
+    parser.add_argument('--replay', action='store_true',
+                        help='also replay each proof module in the Lean kernel (implies --lean)')
     args = parser.parse_args()
     require(manifest() == MANIFEST.read_text(), 'Manifest mismatch')
     references()
@@ -93,8 +104,8 @@ def main():
         if args.rebuild:
             require(rebuild(work) == PDF.read_bytes(), 'PDF differs')
             print('Clean PDF rebuild matches.')
-        if args.lean:
-            lean(work)
+        if args.lean or args.replay:
+            lean(work, args.replay)
     print('Checks passed.')
 
 
