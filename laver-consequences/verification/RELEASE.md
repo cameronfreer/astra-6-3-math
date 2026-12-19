@@ -1,12 +1,12 @@
-# Research snapshot 0.8.0 · 19 December 2026
+# Research snapshot 0.9.0 · 19 December 2026
 
-**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The [0.7.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/be5dde16c0c980f4a0550132b848444e810ffaac/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper.
+**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The [0.8.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/3461d67a5dfcb3fd98d4c1a73e22a1d5d4903dde/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper.
 
-This revision adds [Theorem D in Lean](../theorem-d/README.md) and corrects a row in §8.3. See [C51–C52](CLAIMS.md) and [I30–I31](FINDINGS.md). Theorem E remains on paper.
+This revision adds [Theorem E in Lean](../theorem-d/TheoremE.md) and a sufficient proof-size criterion. See [C53–C56](CLAIMS.md) and [I32–I34](FINDINGS.md).
 
 ## Reproduction
 
-Run from the repository root with Python 3.12.3, pdfTeX 1.40.25 (TeX Live 2023/Debian, including Latin Modern and microtype), and Lean 4.36.0 through Elan. K2 uses Std with no external Lake packages. K5 has its own toolchain and checkouts.
+Run from the repository root with Python 3.12.3, pdfTeX 1.40.25 (TeX Live 2023/Debian, including Latin Modern and microtype), and Lean 4.36.0 through Elan. K2 uses Std with no external Lake packages. K5 and K6 share a separate toolchain and checkouts.
 
 ```sh
 python3 laver-consequences/verification/check.py --rebuild --lean
@@ -26,10 +26,12 @@ For an additional replay, add `--replay` to the command above. The package-wide 
 
 **K5 · Theorem D.** The [separate checker](../theorem-d/README.md) uses Lean 4.33.0-rc1 and two clean, pinned source checkouts. The interface check covers the numerical comparison and both ranges with the exact reflection deduction as a theorem parameter. The [eight reports](../theorem-d/TheoremD/Audit.lean) use only propext, Classical.choice and Quot.sound. The full check passed after building Goucher’s project (3,855 Lake jobs). It supplies bounded_reflection and checks [three final statements](../theorem-d/Audit.lean). All three have only the same standard axioms. See the [eleven reports](theorem-d-axioms.txt). Goucher’s theorem is imported as a proof. No additional mathematical hypothesis beyond the period crossing enters the fixed charge result. K5 is separate from K2 and K4.
 
+**K6 · Theorem E.** The same [full check](../theorem-d/README.md) builds the fifteen modules in TheoremE, the root file and [AuditE](../theorem-d/AuditE.lean). Its [fifteen reports](theorem-e-axioms.txt) passed with no axioms outside the set in K5. The checker compares them exactly. A separate leanchecker pass replayed the root and all fifteen proof modules with their imported environments trusted. Run `python3 check.py /path/to/q5_bounds --replay-e` from the theorem-d directory to reproduce this check using only Goucher’s checkout. The [verification boundary](../theorem-d/TheoremE.md) includes a primitive recursive catalogue and a charge hypothesis on the specified Hilbert derivation. A clean build does not establish that such a derivation fits.
+
 | Artifact | SHA-256 |
 | --- | --- |
-| [TeX](../manuscript/laver-consequences.tex) | `fcb88a99e8a95217fdf3e6d1a00aef0b5bed3d7eaa9f115b10d72d4ec564467d` |
-| [PDF](../manuscript/laver-consequences.pdf) | `b08d9aceb0a0a4926d760c33b1aaaf766d84af4fc5cdca482d77235bf4a2a5f8` |
+| [TeX](../manuscript/laver-consequences.tex) | `d0bff548f668134f588a601d79751ef33989fc56a29d4b93773fc3cc036a90b8` |
+| [PDF](../manuscript/laver-consequences.pdf) | `716ecdf64b815e2651992cd64b4b9ce032478ef83e5691f94e6c8967f70c79f6` |
 | [Lean import root](../lean/Consequences.lean) | `1f434fccefa3550b81d61df8ed1855adeeaf4b1f426584854613ebec0db84b73` |
 | [Table checker](low_rows.py) | `47d7dd089ce64ced66f25e78b91acbdc01ed6aa1384afa507b1651d9ea822ee1` |
 

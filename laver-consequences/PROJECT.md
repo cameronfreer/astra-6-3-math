@@ -1,10 +1,10 @@
 # Project scope
 
-Version 0.8.0 is a submission to `elliotglazer/astra-6-3-math` from the Laver branch of `cameronfreer/astra-6-3-math`. The files are confined to `laver-consequences/`. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources and assumptions](lean/README.md), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). The submission implies no attribution of authorship to the maintainers or claim of priority. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
+Version 0.9.0 is a submission to `elliotglazer/astra-6-3-math` from the Laver branch of `cameronfreer/astra-6-3-math`. The files are confined to `laver-consequences/`. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources and assumptions](lean/README.md), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). The submission implies no attribution of authorship to the maintainers or claim of priority. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
 
 ## Statements under review
 
-The [assumptions table](manuscript/laver-consequences.pdf#page=4) lists sufficient inputs for each result. All five applications have paper proofs. The [separate Lean development](theorem-d/README.md) covers D. See [K5](verification/RELEASE.md) for the exact verification boundary. The previous numbers 1–22 are unchanged.
+The [assumptions table](manuscript/laver-consequences.pdf#page=4) lists sufficient inputs for each result. All five applications have paper proofs. The [separate Lean development](theorem-d/README.md) covers D and the [conditional bound in E](theorem-d/TheoremE.md). See [K5–K6](verification/RELEASE.md) for the exact verification boundary. The previous numbers 1–22 are unchanged.
 
 Work in ZFC with ordinary natural numbers including zero. Order $m$ means $2^m$ elements, indexed by residues, zero last. The partial threshold $q(k)$ minimizes over positive orders. LT means totality of this function. Arithmetic witnesses are numerical tuples and inequalities on tuples apply to every component.
 
@@ -17,7 +17,7 @@ The [opening example](manuscript/laver-consequences.pdf#page=1) uses $W(n)=\math
 
 **Theorem D** concerns all requests of [§8](manuscript/laver-consequences.pdf#page=31), using the single-variable bounded matrices, translation, Hilbert charge and hierarchy of Q. Assume $q(5)$ exists. Lean imports the proofs in Q. Set $f(t)=t2^t$, $g(t)=f^{\circ 2^t}(t)$, $d=f^{\circ4}(2)$. For every $i\le 2^d-2$ the charge $f_{\varepsilon_0+2}(i)$ suffices for a standard witness below the same $C=R'(\theta_7)<q(5)-1$ defined in §8.4. Using the low configuration of §8.3, derived in the [bridge](theorem-d/TheoremD/Long.lean), one may take $D=f^{\circ256}(8)$ and $d=g^{\circ 2^{D-8}}(8)$. These budgets use no application-specific proof.
 
-**Theorem E** concerns the deterministic finite scans and adaptive runs of §8.5 for any fixed coding as specified there. It assumes one sufficiently short Hilbert proof under D or Goucher’s original bound. For the applications the indicated ZFC triples with true premises must fit the computed radius. We have no verified sizes for these certificates. We claim neither priority nor a separation in logical strength.
+**Theorem E** concerns the deterministic finite scans and adaptive runs of §8.5 for any fixed coding as specified there. It assumes one sufficiently short Hilbert proof under D or Goucher’s original bound. For the applications the indicated ZFC triples with true premises must fit the computed radius. Lean constructs one bounded matrix from a supplied catalogue of primitive recursive algorithms. It proves E under the corresponding Hilbert charge hypothesis. We have no concrete formalization of the intended ZFC catalogue or verified sizes for these certificates. We claim neither priority nor a separation in logical strength.
 
 The numbered results use the following conventions and parameters.
 

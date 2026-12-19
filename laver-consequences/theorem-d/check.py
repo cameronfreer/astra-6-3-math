@@ -1,4 +1,4 @@
-"""Build the Theorem D supplement against two pinned repositories."""
+"""Build the Theorems D and E supplement against two pinned repositories."""
 import argparse
 import os
 from pathlib import Path
@@ -33,7 +33,8 @@ def pin(repo, revision):
 
 def check(args, build):
     pin(args.q5, Q5)
-    pin(args.laver, LAVER)
+    if not args.replay_e:
+        pin(args.laver, LAVER)
     if (args.q5 / "lean-toolchain").read_bytes() != (ROOT / "lean-toolchain").read_bytes():
         raise SystemExit("Toolchain mismatch")
     targets = INTERFACE if args.interface else ("Q5Bounds",)
@@ -44,7 +45,7 @@ def check(args, build):
     seen = {"Std"}
 
     def compile_module(name):
-        if name in seen or name.startswith("Q5Bounds."):
+        if name in seen or name.startswith(("Q5Bounds.", "Mathlib.")):
             return
         if name.startswith("LaverLowerBounds."):
             root = args.laver / "laver_table_lower_bounds/lean"
@@ -69,14 +70,33 @@ def check(args, build):
         if result.stdout:
             print(result.stdout, end="", flush=True)
         result.check_returncode()
-        if name in ("TheoremD.Audit", "Audit"):
+        if name in ("TheoremD.Audit", "Audit", "AuditE"):
             expected = re.findall(r"^#print axioms (\S+)$", contents, re.MULTILINE)
-            reports = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", result.stdout)
+            reports = re.findall(
+                r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$",
+                result.stdout, re.MULTILINE)
             if (not expected or [n for n, _ in reports] != expected or
-                    any(not set(a.split(", ")).issubset(AXIOMS) for _, a in reports)):
+                    any(a and not set(a.split(", ")).issubset(AXIOMS) for _, a in reports)):
                 raise SystemExit(f"Unexpected axiom report in {name}")
+            if name == "AuditE":
+                record = ROOT.parent / "verification/theorem-e-axioms.txt"
+                if result.stdout != record.read_text():
+                    raise SystemExit("Theorem E axiom report differs from the recorded run")
         seen.add(name)
 
+    if not args.interface:
+        compile_module("AuditE")
+    if args.replay_e:
+        result = subprocess.run(["leanchecker", "-v", "TheoremE"], cwd=ROOT, check=True,
+                                env=dict(env, LEAN_NUM_THREADS="2"), text=True,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        print(result.stdout, end="")
+        expected = {n for n in seen if n == "TheoremE" or n.startswith("TheoremE.")}
+        actual = set(re.findall(r"^replaying (\S+)$", result.stdout, re.MULTILINE))
+        if expected != actual:
+            raise SystemExit("Theorem E replay did not cover exactly the compiled modules")
+        print("Passed Theorem E check and kernel replay")
+        return
     compile_module("TheoremD.Audit")
     if not args.interface:
         compile_module("Audit")
@@ -86,8 +106,15 @@ def check(args, build):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q5", type=Path, help="clean checkout of apgoucher/q5_bounds")
-    parser.add_argument("laver", type=Path, help="clean checkout of hzyhhzy/laver-table-results")
-    parser.add_argument("--interface", action="store_true",
-                        help="stop with the source deduction as an explicit parameter")
+    parser.add_argument("laver", type=Path, nargs="?",
+                        help="clean checkout of hzyhhzy/laver-table-results")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--replay-e", action="store_true",
+                      help="check E with the basic D proof, then replay E with leanchecker")
+    mode.add_argument("--interface", action="store_true",
+                      help="check D with reflection as a parameter and skip E")
+    args = parser.parse_args()
+    if not args.replay_e and args.laver is None:
+        parser.error("the full and interface builds require a laver-table-results checkout")
     with tempfile.TemporaryDirectory(prefix="theorem-d-") as directory:
-        check(parser.parse_args(), Path(directory))
+        check(args, Path(directory))

@@ -249,7 +249,7 @@ insertion, the game from local rules, the coloring reduction and the
 graph bounds. The square action requires one nonzero product per scale,
 none for $5\le k\le16$. See \texttt{verification/PROOF-MAP.md}.
 Lean checks Theorem~\ref{thm:raise} using \cite{Q} and, for its extension, \cite{R}.
-Theorems A--C and E and the proof searches are paper arguments.
+It also checks the conditional bound in Theorem~\ref{thm:adaptiveQ}. Theorems A--C and the proof searches are paper arguments.
 
 \clearpage
 \section*{Which hypotheses does each result use?}
@@ -286,7 +286,7 @@ Result & Conclusion & Assumptions \\
 \ref{thm:two}(2) & $M_*<q(5)-1$ & R, H1 at the initial scale and existence of $q(5)$. No square step.\\
 \ref{thm:iterate} & Iterated TREE comparison & R, H1, $\mathbf{S}_{\PA}$ and $q(k)$ at the indicated index.\\
 \ref{thm:raise} & Larger proof budget & Existence of $q(5)$. Lean checks both ranges, including the low rows of \S\ref{sec:repeat}.\\
-\ref{thm:adaptiveQ} & Growing proof lengths & A short certificate and either Goucher's bound or \ref{thm:raise}. The examples add the indicated proof sizes.\\
+\ref{thm:adaptiveQ} & Growing proof lengths & A sufficiently short proof of the scan request and $q(5)$. The examples also require the indicated proof sizes.\\
 \midrule
 1, 2 & Adaptive and single replies & R, H1 and existence of $q(k)$.\\
 4, 5 & Amplification and scales & Row laws for 4. Add H1 and the first hit for 5.\\
@@ -2642,10 +2642,11 @@ the output in every successful certificate. The mathematical proof
 in $T$ gives no estimate here on its expanded Hilbert charge.
 
 \begin{application}[Growing proof lengths]\label{thm:adaptiveQ}
-Suppose $q(5)$ exists and the preceding request has a proof of charge
-at most $F(120)$ assuming Goucher's witness theorem, or at most
-$f_{\varepsilon_0+2}(2047)$ under the hypotheses of
-Theorem~\ref{thm:raise}. Then $b_M\le s\le v<q(5)-1$.
+Suppose $q(5)$ exists. A proof of the preceding request of charge
+at most $F(120)$ gives $b_M\le s\le v$ and $v+2<q(5)$ by Goucher's
+theorem. With charge at most $f_{\varepsilon_0+2}(2047)$,
+Theorem~\ref{thm:raise} gives $b_M\le s\le v$ and $v+2<C$.
+In either case $v<q(5)-1$.
 From radius $s$ make up to $3s+3$ successive requests in the race
 above, choosing the triple and input after each reply, subject to
 the current length and input bounds. Enlarge the radius to the
@@ -2673,6 +2674,54 @@ been verified. Theorem~\ref{thm:raise} itself requires none of
 these application certificates. It enlarges the allowable proof
 trees and lowers the common ceiling. It makes no claim that the
 maximum least witness strictly increases.
+
+\paragraph{A sufficient size test.}
+For the second route in Theorem~\ref{thm:adaptiveQ}, it suffices to
+bound both the height of the proof tree and the maximum charge at
+any single node by $M=F(120)$. Count nodes on a longest branch for
+the height. Include the context, expanded conclusion, rule and all
+annotations and substitution terms in the local charge.
+Indeed a binary tree of height $h$ and maximum local charge $u$
+has total charge at most $(2^h-1)u$, counting every copy.
+Put $B=f_{\varepsilon_0+1}(2047)$. Then
+\[
+ M2^M\le 2^{2M}\le 2^B\le F(B)\le f_{\varepsilon_0+2}(2047).
+\]
+For the middle estimates use $F(n)\ge 2^n$ for $n\ge1$ and
+$B\ge F(F(2047))\ge 2M$. In the finite-type presentation of
+\cite{Q}, the levels are nondecreasing on these inputs by
+pointwise comparison of increasing inflationary operators.
+Level zero sends $x$ to $2x+1$. For $n\ge1$ level one at $n$
+dominates $n+1$ iterations of level zero at $n$, by taking at
+least two iterations of the diagonal operator on successor.
+The Lean proof checks these comparisons directly. The test
+does not provide either size estimate for a particular proof.
+
+\paragraph{What the Lean proof checks.}
+The file \texttt{theorem-d/TheoremE.lean} takes primitive recursive
+descriptions of a syntax test and two timed simulations, with a
+meaning for the premises and a proof that a reported counterexample
+refutes its premise. A leading one followed by the bits of a triple
+gives its code, so the scan ranges over positive codes below $2^{n+1}$.
+Invalid codes contribute zero. For the first reply the matrix checks
+silence at every earlier step. It checks the maximum by an upper
+bound and, for a nonzero maximum, a cell attaining it.
+The matrix verifies finite chains by the remainder coding above,
+including a computation of $F(120)$ by a finite-type evaluator.
+All existential choices share one bound $w$. For a bounded universal
+quantifier a common bound exists by taking the maximum of finitely
+many sufficient bounds. Lean proves both that any successful witness
+decodes to the required scans and that completed scans give a witness.
+This is a direct encoding of the calculation. Different encodings
+can have different proof charges.
+
+The two bounds apply to proofs of this generated matrix in the
+translated Hilbert calculus. The formalization does not select a
+particular $\ZFC$ proof checker, formalize the reflection argument in
+$T$, or exhibit the required short derivation. For the examples it
+uses two functions with certified codes of the stated sizes.
+Instantiating them with the indicated combinatorial functions
+remains open.
 
 \begin{thebibliography}{99}
 \bibitem{ABS}

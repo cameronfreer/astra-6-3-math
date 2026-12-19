@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.8.0
+# Research handoff · 0.1.0 through 0.9.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -86,3 +86,11 @@ The [previous manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49
 The [formal proof guide](theorem-d/README.md) records the pinned inputs, files and commands. We isolated Goucher’s program before initialization, then proved the geometric and numerical requirements for a new initialization. Projecting just before the lift let us reuse his lift lemma unchanged. The resulting proof handles the whole argument range, including the longer line. A separate finite-type comparison proves the advertised charge is strictly larger.
 
 The [row calculation](theorem-d/TheoremD/Iteration.lean) found an erroneous equality in the [previous table](https://github.com/cameronfreer/astra-6-3-math/blob/be5dde16c0c980f4a0550132b848444e810ffaac/laver-consequences/manuscript/laver-consequences.tex#L2451). See [I30–I31](verification/FINDINGS.md) for the correction and differences from the paper. A further project would translate the uniform scan in E to a bounded request and verify the expanded charge. Theorem D does not do that translation.
+
+## Formalizing the adaptive calculation · 0.9.0
+
+We split the obstacle in §8.5 into the arithmetic description, the adaptive argument, and the cost of a Hilbert proof. The first two are now checked for a supplied catalogue. Read the [statement](theorem-d/TheoremE.lean) and [guide](theorem-d/TheoremE.md) with [C53–C56](verification/CLAIMS.md) and [I32–I34](verification/FINDINGS.md).
+
+A direct description checks the cells and their maximum, avoiding a proof of correctness for a register program implementing the whole scan. We used separate remainder-coded chains for the initial hierarchy computation, primitive recursion and the two long iterations. The initial number cannot feasibly be written as a numeral. A ten-rule evaluator computes it from 120. Its proof uses a logical relation over Goucher’s finite types.
+
+The next step is to choose a specific ZFC proof calculus and encoding, implement its verifier and timed simulators in the primitive recursive syntax, and verify their correspondence. For the resulting matrix one needs an actual translated Hilbert proof. The [size test](theorem-d/TheoremE/Charge.lean) allows the original budget for both the height and the largest local charge. The proof of the reflection argument inside that calculus and the two ordinary application proofs remain open.

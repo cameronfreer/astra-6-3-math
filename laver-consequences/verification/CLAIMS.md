@@ -1,4 +1,4 @@
-# Claim inventory · 0.8.0
+# Claim inventory · 0.9.0
 
 Locations refer to the [revised manuscript](../manuscript/laver-consequences.tex). See [inputs](SOURCES.md) for the meanings of R1–R3, H1–H5, S, G, A, F and RS. Each entry records an author check for the versions in [RELEASE](RELEASE.md). The original drafts are outside these verdicts. C01–C23 record the [0.2.0 text](https://github.com/cameronfreer/astra-6-3-math/tree/ddfa660924db69f23965056f19d15d39ef0b346b/laver-consequences) and earlier checks. For the revised §5.1 use C27 in place of C11. C24–C29 record the new evidence.
 
@@ -129,3 +129,13 @@ The [Lean guide](../lean/README.md) identifies the definitions and precise hypot
 **C51 · Numerical comparison.** [Comparison](../theorem-d/TheoremD/Comparison.lean) uses pointwise order on maps preserving the monotone inflationary inputs at each finite type. The diagonal operation preserves those conditions. The cascade therefore grows weakly with its level and argument, and one additional iteration at positive input yields strictness. No table or consistency hypothesis enters.
 
 **C52 · The witness bound.** The [statements](../theorem-d/TheoremD/Statement.lean) require both individual witnesses and the strict bound on the maximum of least witnesses. The basic range uses Goucher’s rows alone. The [longer range](../theorem-d/TheoremD/ExtendedStatement.lean) imports the low configuration and proves compatibility of the actions. The [root module](../theorem-d/TheoremD.lean) supplies the source deduction described in Q3 using Goucher’s compiled proof. See [K5](RELEASE.md) for precisely which declarations were checked. The coding conventions and their match to the prose remain subject to human review.
+
+## Theorem E in Lean · 0.9.0
+
+**C53 · Scan semantics.** [Race](../theorem-d/TheoremE/Race.lean) counts one program step at odd times and one search step at positive even times. Silence at all earlier times and determinism give a unique first reply. For a true premise the counterexample case contradicts the catalogue’s refutation condition. A scan checks coverage and attainment of its maximum. The suffix proof in [Adaptive](../theorem-d/TheoremE/Adaptive.lean) keeps the remaining chain and permits exactly the indicated number of calls, including the final call.
+
+**C54 · Bounded syntax.** [Logic](../theorem-d/TheoremE/Logic.lean) proves soundness for every cap and completeness for all large enough caps. [Loop](../theorem-d/TheoremE/Loop.lean) checks all adjacent pairs, including the degenerate zero-step case. [Seed](../theorem-d/TheoremE/Seed.lean) identifies the result of the deterministic finite-type machine with Goucher’s fastEpsilon. [Catalogue](../theorem-d/TheoremE/Catalogue.lean) generates the arithmetic tests for the supplied programs. [Certificate](../theorem-d/TheoremE/Certificate.lean) extracts the explicit margin of two from an outer existential bound. This direct encoding can have a different cost from a register trace.
+
+**C55 · Charge.** [Charge](../theorem-d/TheoremE/Charge.lean) checks every constructor of HilbertDerivation, including substitutions, and proves the power bound by induction on proof trees. The finite-type comparison from C51 gives the numerical margin. The proof is a sufficient criterion. No conclusion about the actual cost of any particular proof follows without estimates on its height and local charges.
+
+**C56 · Scope.** [Theorem E](../theorem-d/TheoremE.lean) uses the supplied primitive recursive coding and the specified Hilbert derivation. It does not assume Sound. The separate standard witness existence theorem uses Sound, comprising totality under true premises and exhaustive searches under false premises. The two-function [application](../theorem-d/TheoremE/Bound.lean) assumes certified codes within r and correctness of their outputs. The specific ZFC coding, internal reflection and application sizes in C49–C50 remain on paper or open as indicated there.

@@ -1,4 +1,8 @@
-# Theorem D in Lean
+# Theorems D and E in Lean
+
+[Theorem E and its remaining hypotheses](TheoremE.md) · [Build instructions](README.md#reproduction)
+
+## Theorem D
 
 At the first order $m=q(5)$ with first-row period at least 32, how large a proof can we use while keeping every witness below one smaller order $C$?
 
@@ -41,6 +45,8 @@ python3 check.py "$deps/q5" "$deps/laver" --interface
 python3 check.py "$deps/q5" "$deps/laver"
 ```
 
-The [checker](check.py) verifies both clean revisions, builds Goucher’s modules with Lake, and compiles the imported Laver sources and this supplement in a fresh temporary directory. The interface check stops after [eight checks](TheoremD/Audit.lean) with the reflection deduction as a theorem parameter. The full build compiles several thousand upstream modules and adds [three checks](Audit.lean) with that parameter discharged. Both modes reject unexpected axiom reports. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The [checker](check.py) verifies both clean revisions, builds Goucher’s modules with Lake, and compiles the imported Laver sources and this supplement in a fresh temporary directory. The interface check stops after [eight checks](TheoremD/Audit.lean) with the reflection deduction as a theorem parameter. The full build compiles several thousand upstream modules and adds [three checks](Audit.lean) with that parameter discharged. It also checks [Theorem E](TheoremE.lean) and compares [fifteen reports](AuditE.lean) with the [recorded output](../verification/theorem-e-axioms.txt). Both modes reject unexpected axiom reports. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
-Both modes passed. See the [verification record](../verification/RELEASE.md) and [axiom output](../verification/theorem-d-axioms.txt). The new Lean files are AI-generated. These checks use the Lean kernel and the pinned definitions. Independent review of their mathematical interpretation remains welcome.
+To check E and replay its sixteen proof modules separately, run `python3 check.py "$deps/q5" --replay-e`. This mode builds the basic proof of D and skips the optional longer line, so it needs only the Goucher checkout. The second pass uses Lean’s own kernel with imported environments trusted.
+
+The interface and full modes passed. See the [verification record](../verification/RELEASE.md) and [axiom output](../verification/theorem-d-axioms.txt). The new Lean files are AI-generated. These checks use the Lean kernel and the pinned definitions. Independent review of their mathematical interpretation remains welcome.
