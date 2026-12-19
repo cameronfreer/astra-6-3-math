@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.7.0
+# Research handoff · 0.1.0 through 0.8.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -80,3 +80,9 @@ The [previous manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49
 * The [single grid audit](research/goucher-cost2.md) varies the index schedule. These optimizations and the exploratory Lean snippets there are unnecessary for the released proof. We kept Goucher’s original coordinates. The [long line and grid notes](research/goucher-tables.md) develop selection, the first rebuild and the terminal cost. The [projection audit](research/goucher-cap2.md) explains why a new initial frame can use a smaller order. Its $R(\nu)$ can be replaced by $R(\theta_7)$ because we retain the stronger endpoint.
 * The [two levels](research/goucher-relay.md) use Goucher’s own rows. The [failed intermediate row and longer initial line](research/goucher-nest.md) explain the obstruction at $\mu$ and give the optional stronger start. The final proof doubles the list of outer steps by transporting the whole prefix, retaining one inner link for the compiler. This gives the full argument range in D. The attempted additional level at $\mu$ is excluded.
 * For a Lean follow-up, first isolate the client after the call to fundedDiagram and allow an arbitrary order with LiftData. Then retain the last grid point in liftGridOfRows and project. The seed selection, rebuilding and amplified lists can be checked independently of the proof interpreter. Separate work would be needed to certify any of the specific proofs in E. No Lean files have changed in this revision.
+
+## Formalizing Theorem D · 0.8.0
+
+The [formal proof guide](theorem-d/README.md) records the pinned inputs, files and commands. We isolated Goucher’s program before initialization, then proved the geometric and numerical requirements for a new initialization. Projecting just before the lift let us reuse his lift lemma unchanged. The resulting proof handles the whole argument range, including the longer line. A separate finite-type comparison proves the advertised charge is strictly larger.
+
+The [row calculation](theorem-d/TheoremD/Iteration.lean) found an erroneous equality in the [previous table](https://github.com/cameronfreer/astra-6-3-math/blob/be5dde16c0c980f4a0550132b848444e810ffaac/laver-consequences/manuscript/laver-consequences.tex#L2451). See [I30–I31](verification/FINDINGS.md) for the correction and differences from the paper. A further project would translate the uniform scan in E to a bounded request and verify the expanded charge. Theorem D does not do that translation.

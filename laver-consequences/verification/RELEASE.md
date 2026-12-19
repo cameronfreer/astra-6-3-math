@@ -1,12 +1,12 @@
-# Research snapshot 0.7.0 · 19 December 2026
+# Research snapshot 0.8.0 · 19 December 2026
 
-**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The fork tag for this snapshot is `laver-consequences-v0.7.0`. No upstream release is implied.
+**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The [0.7.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/be5dde16c0c980f4a0550132b848444e810ffaac/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper.
 
-The [0.6.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/49b50b88810db47fe838441089f3d246a7866e75/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper. This revision adds §8 and the [research notes](../RESEARCH.md) of three AI subagents. See [C44–C50](CLAIMS.md), [I25–I29](FINDINGS.md) and the [pinned inputs Q](SOURCES.md). The formal supplement and computation inputs are unchanged. The new bounds are paper arguments. No Goucher build, proof generation or charge computation for Theorem E is included.
+This revision adds [Theorem D in Lean](../theorem-d/README.md) and corrects a row in §8.3. See [C51–C52](CLAIMS.md) and [I30–I31](FINDINGS.md). Theorem E remains on paper.
 
 ## Reproduction
 
-Run from the repository root with Python 3.12.3, pdfTeX 1.40.25 (TeX Live 2023/Debian, including Latin Modern and microtype), and Lean 4.36.0 through Elan. The Lean package uses Std with no external Lake packages.
+Run from the repository root with Python 3.12.3, pdfTeX 1.40.25 (TeX Live 2023/Debian, including Latin Modern and microtype), and Lean 4.36.0 through Elan. K2 uses Std with no external Lake packages. K5 has its own toolchain and checkouts.
 
 ```sh
 python3 laver-consequences/verification/check.py --rebuild --lean
@@ -24,10 +24,12 @@ For an additional replay, add `--replay` to the command above. The package-wide 
 
 **K4 · Concrete tables.** The [separate check](../bridge/README.md) uses the same Lean kernel with a clean checkout at the revision specified there. From the project directory run `python3 bridge/build.py PATH_TO_LAVER_TABLE_RESULTS`. The [builder](../bridge/build.py) compiles the required source modules in dependency order and checks the axiom reports of the bridge files, including the upstream construction. [Recorded reports](bridge-axioms.txt). These are additional to the 23 local modules replayed in K2. No upstream binary artifacts or external certificates enter K4.
 
+**K5 · Theorem D.** The [separate checker](../theorem-d/README.md) uses Lean 4.33.0-rc1 and two clean, pinned source checkouts. The interface check covers the numerical comparison and both ranges with the exact reflection deduction as a theorem parameter. The [eight reports](../theorem-d/TheoremD/Audit.lean) use only propext, Classical.choice and Quot.sound. The full build supplying Goucher’s bounded_reflection is pending. This check is separate from K2 and K4.
+
 | Artifact | SHA-256 |
 | --- | --- |
-| [TeX](../manuscript/laver-consequences.tex) | `42ab7ef5dbef8eeb3e35edd45714a2fb2f3a476b60992e8ebbcc37e31aa23f69` |
-| [PDF](../manuscript/laver-consequences.pdf) | `e4df8e945898bafe3cf835af1bef94749a6d474f2275fe60045376e5ba7af355` |
+| [TeX](../manuscript/laver-consequences.tex) | `a3f3a8d1bdf7718f35a129bdd075b06c195841995aaa0c7ea7db37678f8ebb4d` |
+| [PDF](../manuscript/laver-consequences.pdf) | `ac93f2893aac420bda62aedb00868412fc9ef63f5f811f2be48c77fb0eb76e57` |
 | [Lean import root](../lean/Consequences.lean) | `1f434fccefa3550b81d61df8ed1855adeeaf4b1f426584854613ebec0db84b73` |
 | [Table checker](low_rows.py) | `47d7dd089ce64ced66f25e78b91acbdc01ed6aa1384afa507b1651d9ea822ee1` |
 

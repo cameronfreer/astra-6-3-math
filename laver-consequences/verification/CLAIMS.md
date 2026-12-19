@@ -1,4 +1,4 @@
-# Claim inventory · 0.7.0
+# Claim inventory · 0.8.0
 
 Locations refer to the [revised manuscript](../manuscript/laver-consequences.tex). See [inputs](SOURCES.md) for the meanings of R1–R3, H1–H5, S, G, A, F and RS. Each entry records an author check for the versions in [RELEASE](RELEASE.md). The original drafts are outside these verdicts. C01–C23 record the [0.2.0 text](https://github.com/cameronfreer/astra-6-3-math/tree/ddfa660924db69f23965056f19d15d39ef0b346b/laver-consequences) and earlier checks. For the revised §5.1 use C27 in place of C11. C24–C29 record the new evidence.
 
@@ -123,3 +123,9 @@ The [Lean guide](../lean/README.md) identifies the definitions and precise hypot
 **C49 · Theorem E, §8.5.** Assume the original witness theorem or C48 and the corresponding charge for the fixed calculation. Inside T, fineness and completeness yield a uniform measure on κ and the indicated inaccessible rank. Satisfaction there gives arithmetic soundness for the ZFC proofs in the scan. The two searches race without testing truth. Finite lists, induction, ordinal recursion and the displayed remainder coding justify existence of a calculation and a bounded matrix in the chosen coding. Pairwise coprimality gives simultaneous residues by repeated Bézout combination. The conditional bound itself needs only deterministic decoding of a successful run. The charge includes all translated syntax.
 
 **C50 · TREE applications, §8.5.** C49 and the two size and truth conditions. The first TREE input M is at most r. The first answer is below s, so two requests per step for that many steps fit. Three per step for each word of length at most s also fit. Each history is bounded separately by the same deterministic sweep. The single-program alternative requires its own short proof. These statements leave the numerical application certificate problem open.
+
+## Theorem D in Lean · 0.8.0
+
+**C51 · Numerical comparison.** [Comparison](../theorem-d/TheoremD/Comparison.lean) uses pointwise order on maps preserving the monotone inflationary inputs at each finite type. The diagonal operation preserves those conditions. The cascade therefore grows weakly with its level and argument, and one additional iteration at positive input yields strictness. No table or consistency hypothesis enters.
+
+**C52 · The witness bound.** The [statements](../theorem-d/TheoremD/Statement.lean) require both individual witnesses and the strict bound on the maximum of least witnesses. The basic range uses Goucher’s rows alone. The [longer range](../theorem-d/TheoremD/ExtendedStatement.lean) imports the low configuration and proves compatibility of the actions. The interpretation uses the source deduction described in Q3. See [K5](RELEASE.md) for precisely which declarations were checked. The coding conventions and their match to the prose remain subject to human review.

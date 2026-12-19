@@ -1,10 +1,10 @@
 # Project scope
 
-Version 0.7.0 is a submission to `elliotglazer/astra-6-3-math` from the Laver branch of `cameronfreer/astra-6-3-math`. The files are confined to `laver-consequences/`. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources and assumptions](lean/README.md), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). The submission implies no attribution of authorship to the maintainers or claim of priority. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
+Version 0.8.0 is a submission to `elliotglazer/astra-6-3-math` from the Laver branch of `cameronfreer/astra-6-3-math`. The files are confined to `laver-consequences/`. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources and assumptions](lean/README.md), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). The submission implies no attribution of authorship to the maintainers or claim of priority. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
 
 ## Statements under review
 
-The [assumptions table](manuscript/laver-consequences.pdf#page=4) lists sufficient inputs for each result. Theorems A–E have paper proofs. The previous numbers 1–22 are unchanged.
+The [assumptions table](manuscript/laver-consequences.pdf#page=4) lists sufficient inputs for each result. All five applications have paper proofs. The [separate Lean development](theorem-d/README.md) covers D. See [K5](verification/RELEASE.md) for the exact verification boundary. The previous numbers 1–22 are unchanged.
 
 Work in ZFC with ordinary natural numbers including zero. Order $m$ means $2^m$ elements, indexed by residues, zero last. The partial threshold $q(k)$ minimizes over positive orders. LT means totality of this function. Arithmetic witnesses are numerical tuples and inequalities on tuples apply to every component.
 

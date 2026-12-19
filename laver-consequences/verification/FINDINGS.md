@@ -11,7 +11,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D5 | [0.4.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/b7e839ba3b9e25ad51129c23d2314c450d8226f0/laver-consequences/manuscript/laver-consequences.tex) | `79d2590de02eea9cc17ea384ec7d8f124e1b4fdb5256bdfed1b077d990ca13c7` |
 | D6 | [0.5.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/a840240f3b143d01f64b25fac6b61021def623b8/laver-consequences/manuscript/laver-consequences.tex) | `98665f701e04ad4047f6df107cddaeeccd7cf9f6fdf3f3404c35ba441f5433e7` |
 | D7 | [0.6.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49b50b88810db47fe838441089f3d246a7866e75/laver-consequences/manuscript/laver-consequences.tex) | `aaa8c422045f303f2d5b80615c643a63a4b93b4f7423ba5272f10adb7b5c97bc` |
-| D8 | [0.7.0 manuscript](../manuscript/laver-consequences.tex) | `42ab7ef5dbef8eeb3e35edd45714a2fb2f3a476b60992e8ebbcc37e31aa23f69` |
+| D8 | [0.7.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/be5dde16c0c980f4a0550132b848444e810ffaac/laver-consequences/manuscript/laver-consequences.tex) | `42ab7ef5dbef8eeb3e35edd45714a2fb2f3a476b60992e8ebbcc37e31aa23f69` |
+| D9 | [0.8.0 manuscript](../manuscript/laver-consequences.tex) | `a3f3a8d1bdf7718f35a129bdd075b06c195841995aaa0c7ea7db37678f8ebb4d` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -82,3 +83,9 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I28 · Room and projection.** An early proposal used a grid value as if it were a last index. The last inner link in D8 is explicitly reserved to turn the price16 value into enough links for the final seed. We checked the actual intermediate endpoint, the three starting links, the doubled list and the terminal strictness. The bare formula LiftData would lose the last point identity, which §8.4 keeps before projection. C45–C48.
 
 **I29 · Evidence and scope.** Rechecked the two new statements, the revised abstract and table, and the unchanged uses in A–C and 1–22. The source and charge checks here are author checks with assistance from three AI subagents. Neither the new proof nor the specific Hilbert certificates were checked in Lean. Q remains conditional. C44–C50 and the original source records delimit the result.
+
+## 0.8.0 author audit
+
+**I30 · Wrong image in D8.** In §8.3 put B = c ∗ a. Then B2 = θ₅ and Bθ₅ = θ₇. The image W′(θ₅) equals B(K2) = Bμ, strictly below θ₇ since μ < θ₅ and Bθ₅ is live. D8 printed equality with θ₇. D9 [corrects the table](../manuscript/laver-consequences.tex#L2451). The doubling argument only uses an upper bound. [outerRow](../theorem-d/TheoremD/Iteration.lean) proves the strict form. C46–C47.
+
+**I31 · Concordance of D9 with Lean.** The Lean grid uses more spare positions and carries the actual iterates of the fast-growing functions. It projects the input grid, low rows and precision statements to C and lifts there. The paper lifts first and projects the result. Both use C = R′(θ₇) computed at m, and neither supposes another period crossing at C. The [proof guide](../theorem-d/README.md) separates these modifications from the unchanged theorem statement. C48, C51–C52.
