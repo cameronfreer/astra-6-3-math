@@ -25,3 +25,7 @@ A second generator uses full residue tables at levels 1 through 6. It checks all
 ## K3 · Documents
 
 The script runs pdfLaTeX three times per paper with shell escape disabled, checks the final logs, then requires byte equality with both committed PDFs. The TeX suppresses volatile metadata. Font or distribution changes may affect the bytes. These tests cover integrity and reproducibility. The mathematical claims remain subject to review.
+
+## Separate Lean checks
+
+The [Lean build instructions](../formal/README.md) give the two pinned Git inputs. After cloning, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks"` from the repository root. It checks the 28 shelf and braid declarations first and then the 18 probability declarations. The Python checker covers integrity of these files and runs K1–K3. Run the Lean command separately to check proofs.

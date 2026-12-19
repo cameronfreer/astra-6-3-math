@@ -18,4 +18,6 @@ Use classical left distributive Laver tables of size $2^m$, with $a*1=a+1$ modul
 
 The ordinary arguments use classical mathematics. The equivalences with LT require finite coding and induction in PA. The further equivalences with uniform arithmetic reflection for ZFC plus the scheme of an $n$-huge cardinal for each standard positive $n$ assume Hu's comparison theorem. Domination statements assume Hu's program bound under LT. Neither assumption enters G1. Further sources are listed in the [source record](verification/SOURCES.md).
 
+A [Lean supplement](formal/README.md) accompanies the unchanged 0.1.0 drafts. Its finite results address G2 and the full twists in B1. Its conditional counting argument addresses part of G1. See [exact coverage](verification/CLAIMS.md).
+
 [Manuscripts and checks](README.md) · [Evidence inventory](verification/CLAIMS.md) · [Handoff](RESEARCH.md) · [Reproduction](verification/RELEASE.md).

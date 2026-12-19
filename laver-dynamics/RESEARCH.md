@@ -22,3 +22,11 @@ The [braid paper](manuscript/braid-dynamics.pdf) distinguishes time to a first z
 ## Work still worth doing
 
 Check the source editions and the proofs listed in the [findings](verification/FINDINGS.md). The [inventory](verification/CLAIMS.md) identifies the uses of the numerical evidence. Open problems include linear growth of $-\log_2\omega_k$ for $k\equiv1\bmod4$, the growth exponent of the number of period doublings, and whether the generator pair always attains worst twist time. The latter question is distinct from the reduction to width two. See [Van Name's comparison](https://mathoverflow.net/questions/325058/growth-rate-of-the-critical-points-of-the-fibonacci-terms-t-nx-y-vs-t-n).
+
+## What changed in the Lean proofs
+
+The [supplement](formal/README.md) was added after the paper drafts at `73ed6f6`. In [Classification](formal/Classification.lean), let $N$ be the first return time of the generator cycle. Suppose $d$ is a power of two dividing $N$ with $d<N$. Compare the last $2d$ positions with the standard table of size $2d$. Its nonzero row periods divide $d$, so shifting by $N-2d$ preserves those rows. If $N$ leaves remainder $d$ modulo $2d$, evaluation at the return gives a nonzero idempotent. The row comparison excludes this. Hence $2d$ divides $N$, and iteration forces $N$ to be a power of two. This proves the cyclic identification directly.
+
+For $f=L_a$, the value $f^r(a)$ itself witnesses a strict image drop whenever it is nonzero. Every value in the next image lies in its row. By the strict increase before the last zero, that row omits its own nonzero index. See [drop_iff](formal/Height.lean).
+
+In [Twist](formal/Twist.lean) split a coloring as a left list, a distinguished strand and a right list. Track the color the strand will have on reaching the front, together with the product of the two lists in order. Every pass while the left list is nonempty preserves both entries. The pass at the front updates the pair by two crossings. This accounts for a whole revolution starting anywhere, even when the distinguished strand starts last.

@@ -2,6 +2,16 @@
 
 0.1.0 · AI author review of two proposed arguments. The references G and B use the numbering of the [geometry](../manuscript/laver-geometry.pdf) and [braid](../manuscript/braid-dynamics.pdf) papers separately. External letters refer to the [source record](SOURCES.md). K1–K3 refer to the [reproduction record](RELEASE.md). See [remaining checks](FINDINGS.md).
 
+## Lean coverage
+
+The [supplement](../formal/README.md) gives the definitions, assumptions and build commands. The tables below trace the paper arguments. Only the following parts have Lean proofs in this project.
+
+| Paper result | Lean conclusion | Boundary |
+| --- | --- | --- |
+| G2–G4 finite shelves | [Minimum](../formal/Minimum.lean) proves the spectrum, minimum, unique witness, height criterion and equivalence with LT for shelves on arbitrary finite initial segments. | The equivalence is a Lean theorem. Arithmetization in PA and reflection are separate. |
+| G5, G7, G8 and the first comparison in G1 | [Words](../formal/Words.lean) identifies the row periods and proves suffix replacement. [Counts](../formal/Counts.lean) bounds avoidance. [Stopping](../formal/Stopping.lean) proves the cleared inequality in G8. [Jump](../formal/Jump.lean) counts changes at a square. | The deterministic use of G7 and the jump require the first mixed estimate. G8 also requires the second. These are hypotheses in [Reset](../formal/Reset.lean). The rational inequality covers the finite counting step. G6, G9, the infinite law and support remain open in Lean. |
+| B1 full twists, parts of B2–B5 | [Width](../formal/Width.lean) reduces each success predicate to ordered pairs. [Times](../formal/Times.lean) proves the two bounds in terms of the first zero, equality across widths, divergence iff LT and the four-twist corollary. | The proof uses passes on lists. It omits the equality involving the maximum length of a zero-free word, arbitrary-word results, orbit counts and the braid monoid presentation. |
+
 ## Random endomorphisms
 
 | Result | Inputs | Application and checks |
