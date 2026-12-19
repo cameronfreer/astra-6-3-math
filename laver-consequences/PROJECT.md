@@ -1,10 +1,10 @@
 # Project scope
 
-Version 0.6.0 is a submission to `elliotglazer/astra-6-3-math` from the Laver branch of `cameronfreer/astra-6-3-math`. The files are confined to `laver-consequences/`. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources and assumptions](lean/README.md), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). The submission implies no attribution of authorship to the maintainers or claim of priority. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
+Version 0.7.0 is a submission to `elliotglazer/astra-6-3-math` from the Laver branch of `cameronfreer/astra-6-3-math`. The files are confined to `laver-consequences/`. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources and assumptions](lean/README.md), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). The submission implies no attribution of authorship to the maintainers or claim of priority. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
 
 ## Statements under review
 
-The [assumptions table](manuscript/laver-consequences.pdf#page=4) lists sufficient inputs for each result. Theorems A–C have paper proofs. The previous numbers 1–22 are unchanged.
+The [assumptions table](manuscript/laver-consequences.pdf#page=4) lists sufficient inputs for each result. Theorems A–E have paper proofs. The previous numbers 1–22 are unchanged.
 
 Work in ZFC with ordinary natural numbers including zero. Order $m$ means $2^m$ elements, indexed by residues, zero last. The partial threshold $q(k)$ minimizes over positive orders. LT means totality of this function. Arithmetic witnesses are numerical tuples and inequalities on tuples apply to every component.
 
@@ -15,6 +15,10 @@ The [opening example](manuscript/laver-consequences.pdf#page=1) uses $W(n)=\math
 
 **Theorem B(1)** gives a numerical bound independent of any Laver hypothesis. For $1\le b\le t_{249}$ and $2\le R\le t_{249}$, the separated threshold $S(2,2,b,1,R)$ is at most $E(H)$ with $H$ given by the 200-coordinate recursion there. **Theorem B(2)** compares $M_*=E(H)$ with $q(5)-1$. The strict upper bound assumes R, the row hypotheses of H and existence of $q(5)$. The [tableau and count](manuscript/laver-consequences.pdf#page=24) cover the totality of the numerical recursion.
 
+**Theorem D** concerns all requests of [§8](manuscript/laver-consequences.pdf#page=31), using the single-variable bounded matrices, translation, Hilbert charge and hierarchy of Q. Assume Q and existence of $q(5)$. Set $f(t)=t2^t$, $g(t)=f^{\circ 2^t}(t)$, $d=f^{\circ4}(2)$. For every $i\le 2^d-2$ the charge $f_{\varepsilon_0+2}(i)$ suffices for a standard witness below the same $C=R'(\theta_7)<q(5)-1$ defined in §8.4. With the extra low configuration of §8.3 one may take $D=f^{\circ256}(8)$ and $d=g^{\circ 2^{D-8}}(8)$. These budgets use no application-specific proof.
+
+**Theorem E** concerns the deterministic finite scans and adaptive runs of §8.5 for any fixed coding as specified there. It assumes one sufficiently short Hilbert proof under D or Goucher’s original bound. For the applications the indicated ZFC triples with true premises must fit the computed radius. We have no verified sizes for these certificates. We claim neither priority nor a separation in logical strength.
+
 The numbered results use the following conventions and parameters.
 
 1. Given $k\ge5$ and $q(k)$, take $4^{r+1}<k\le4^{r+2}$, $f(d)=d2^d$, $d_0=1$, $d_{i+1}=f^{\circ 2^{d_i}}(d_i)$ and $n=f(f(d_r))$. With $t_0=1$, $t_{i+1}=2^{t_i}$, use $L=t_{2^n-6}$ and $X=2^{L^2}$. Theorem 1 concerns any finite list of proofs of length at most $L$ with bounded matrix and prefix universal, existential, universal. Starting at $X$, allow up to $X$ adaptive requests. Bound each input by the running maximum and each reply strictly by $q(k)-1$. Check all tests through the final maximum. The calculus and charge are in §3.1. Proposition 11 allows counterexamples to displayed premises. Theorem 12 uses bit lengths and the computable envelope in §3.4.
@@ -24,6 +28,6 @@ The numbered results use the following conventions and parameters.
 
 ## Boundary
 
-The [source record](verification/SOURCES.md) separates the assumed statements R, H, S, G, A and F by use. Only the graph minor theorem is used as an external published mathematical result without an explicit conditional qualification. Neither a consistency assumption nor a report of a Lean proof substitutes for a proof-length bound. The final-order formulation for the joint bound additionally requires totality of the selected searches. Optional applications are separable. The treatment of arithmetic, finite branching, coding and the formal supplement is in the [inventory](verification/CLAIMS.md).
+The [source record](verification/SOURCES.md) separates the assumed statements R, H, S, G, A, F and Q by use. Only the graph minor theorem is used as an external published mathematical result without an explicit conditional qualification. Neither a consistency assumption nor a report of a Lean proof substitutes for a proof-length bound. The final-order formulation for the joint bound additionally requires totality of the selected searches. Optional applications are separable. The treatment of arithmetic, finite branching, coding and the formal supplement is in the [inventory](verification/CLAIMS.md).
 
 The [formal dependency guide](lean/README.md) and [concrete table replay](bridge/README.md) give the narrower hypotheses of the checked implications. The ordinary coloring theorem in ZFC suffices for the eventual application. The effective proof search in Corollary 16 assumes a uniform PA proof of the ordinary finite version.

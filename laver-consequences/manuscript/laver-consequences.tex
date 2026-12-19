@@ -48,12 +48,12 @@ with $\Tree(k)$ colors and $\Tree(k)$ terms? Apply Friedman's $\Tree$
 once more to the least such length. Under the stated coloring and Laver
 hypotheses, even this number eventually falls below the first table
 order at which the first-row period reaches $2^k$.
-Under separate interpretation hypotheses, two proof lengths give an
-explicit Laver index for any prescribed number of iterations of this
-construction. For two colors and two terms we give a numerical bound with
-prescribed gaps and compare it to the first threshold of period 32. A single threshold supports adaptive
-witness requests and a common interval of agreement for short proofs
-of eventual truth. For excluded minors, the optimal uniform gap bound
+For two colors and two terms we give an explicit bound with prescribed
+gaps. At the first crossing of period 32, assuming the intermediate
+results of Goucher's proof, we raise his proof budget from
+$f_{\varepsilon_0}(120)$ to $f_{\varepsilon_0+2}(2047)$ and lower the
+common witness bound. We also treat adaptive requests and simultaneous
+intervals of agreement. For excluded minors, the optimal uniform gap bound
 and the length of a controlled bad sequence bound each other with a
 shift of one in the starting order.
 \end{abstract}
@@ -125,6 +125,10 @@ Peano arithmetic hypothesis. Theorem~\ref{thm:iterate} gives an index
 for iterating the construction of Theorem~\ref{thm:tree} in terms of two proof lengths.
 Section~\ref{sec:floors} bounds the time to compute floors of real
 towers already at $q(5)$ under its stated hypotheses.
+\item \textbf{A larger proof budget (Theorem~\ref{thm:raise}).}
+At $q(5)$ we raise the proof budget in Goucher's argument \cite{Q} by
+letting one line of rows control how often another is rebuilt. Section~\ref{sec:reflected} separates this
+improvement from applications already covered by a single short proof.
 \item \textbf{Simultaneous metastability (Theorem~\ref{thm:interval}).}
 From $k$ and $q(k)$ we compute one interval where every sufficiently
 short proof of eventual truth delivers its conclusion for every small
@@ -151,7 +155,7 @@ are implications. We use the following hypotheses only where indicated.
 row and cutoff laws, low configuration and four interpretation properties
 specified in \S\S\ref{sec:lines}--\ref{sec:logic}, including the stated
 uniform costs. These are drawn from \cite{R}.
-\item[\textbf{H}] For the row constructions assume the row laws and
+\item[\textbf{H}] For \S\S\ref{sec:lines}--\ref{sec:logic} assume the row laws and
 translation and square scaling of \cite[\S3, Lemmas 10.1 and 11.1]{H}.
 For \S\ref{sec:trials} assume also the finite test and segment interpretation
 lemmas of \cite[\S\S5--9]{H} detailed there, the synchronization identities of
@@ -163,8 +167,7 @@ functions are stated locally. No unpublished proof is treated as a published
 theorem. Section~\ref{sec:graphs} uses none of these hypotheses.
 \end{itemize}
 
-Here and below a bounded formula is arithmetical with bounded quantifiers and
-with exponentiation available. Use the classical tableau of \cite[\S1.2]{R}
+In the finite-order calculus, bounded arithmetic formulas allow exponentiation. Use the classical tableau of \cite[\S1.2]{R}
 for
 \[
  \T=Z_\omega+\operatorname{Th}_{\Pi^0_1}(\N).
@@ -230,31 +233,23 @@ induction. This assertion does not require a decision procedure for truth of
 the extra premises.
 
 \subsection*{How the answers survive later requests}
-The fixed-threshold calculation in \cite{R} starts with eight steps of a line
-of rows. It is important there that a particular first segment survive all
-subsequent doublings. We construct longer first segments. A product of square
-scalings suffices for every power of four. A row with four prescribed
-successive values then changes the available length $d$ to $g(d)$, keeping the
-old line as a prefix. We repeat this operation before entering the
-configuration of \cite{R}.
-
-The logical point is that a long chain on which some requirements hold can be
-replaced by a slightly shorter one on which more requirements hold. The
-replacement may change the chain. Equalities to the finitely many numerical
-replies already given keep their values fixed. This allows universal tests to
-be postponed until the last round.
+In \cite{R} the first eight links must survive all later doublings.
+We use square scalings to construct longer initial segments and a row
+with four successive prescribed values to increase the length from $d$
+to $g(d)$ while preserving the prefix. The logical construction replaces
+a chain by a slightly shorter one satisfying more requirements.
+Equalities fix the earlier numerical replies, allowing universal
+tests to wait until the last round.
 
 \subsection*{Scope of verification}
 The interpretation in \cite[\S\S5--9]{R} is a paper argument.
-Section 10 there describes the checks in that repository.
-The reports \cite{G,A} are proposed proofs in the collections maintained by
-Elliot Glazer. We specify each input where it enters.
-Our accompanying Lean proofs include the row construction through insertion,
-the game from local rules, the coloring reduction and the graph bounds.
-See \texttt{verification/PROOF-MAP.md} for the exact hypotheses. In
-particular the code derives the needed square action from one nonzero
-product per scale, with no such premise for $5\le k\le16$.
-Theorems~\ref{thm:tree}--\ref{thm:iterate} and the proof searches are paper arguments.
+Reports \cite{G,A} are proposed proofs in collections maintained by
+Elliot Glazer. Our Lean proofs include the row construction through
+insertion, the game from local rules, the coloring reduction and the
+graph bounds. The square action requires one nonzero product per scale,
+none for $5\le k\le16$. See \texttt{verification/PROOF-MAP.md}.
+Theorems~\ref{thm:tree}--\ref{thm:adaptiveQ} and the proof searches
+are paper arguments.
 
 \clearpage
 \section*{Which hypotheses does each result use?}
@@ -280,7 +275,7 @@ statement. \textbf{RS} denotes the graph minor theorem \cite{RS}.
 \begin{center}
 \small
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.19}
+\renewcommand{\arraystretch}{1.08}
 \begin{tabularx}{\linewidth}{@{}p{.14\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Result & Conclusion & Assumptions \\
@@ -290,6 +285,8 @@ Result & Conclusion & Assumptions \\
 \ref{thm:two}(1) & Two-color interval $M_*$ & None. The finite argument is in \S\ref{sec:two}.\\
 \ref{thm:two}(2) & $M_*<q(5)-1$ & R, H1 at the initial scale and existence of $q(5)$. No square step.\\
 \ref{thm:iterate} & Iterated TREE comparison & R, H1, $\mathbf{S}_{\PA}$ and $q(k)$ at the indicated index.\\
+\ref{thm:raise} & Larger proof budget & Goucher's intermediate results Q and $q(5)$. The optional extension adds the low rows in \S\ref{sec:repeat}.\\
+\ref{thm:adaptiveQ} & Growing proof lengths & A short certificate and either Goucher's bound or \ref{thm:raise}. The examples add the indicated proof sizes.\\
 \midrule
 1, 2 & Adaptive and single replies & R, H1 and existence of $q(k)$.\\
 4, 5 & Amplification and scales & Row laws for 4. Add H1 and the first hit for 5.\\
@@ -2286,6 +2283,397 @@ mathematics. Only in the first case does this give an unbounded family of
 input sizes. In neither case does a bound for the first good interval compute
 the last obstruction.
 
+\section{A larger proof budget at the first crossing}\label{sec:qfive}
+
+How long a proof can we use at $q(5)$ itself? Goucher \cite{Q} gives
+a bound for the theory $T$ of $\ZFC$ with a proper class of
+$1$-superhuge cardinals, in the precise ultrafilter formulation there.
+A request is a bounded arithmetic matrix $\delta(w)$ and a Hilbert proof
+in $T$ of the set-theoretic translation of $\exists w\,\delta(w)$.
+Terms use zero, successor, addition and multiplication. The charge is
+\texttt{proofSize} of the expanded proof tree, including contexts, rule
+annotations and repeated subtrees. The calculus of \S\ref{sec:logic}
+has a different charge.
+
+Write $F=f_{\varepsilon_0}$ in the convention of \cite{Q},
+\texttt{Cantor.lean}. Thus $f_0(n)=n+1$,
+$f_{\alpha+1}(n)=f_\alpha^{\circ(n+1)}(n)$ and limits use the
+$n$th fundamental sequence entry. Here $\omega[n]=n+1$ and
+$\varepsilon_0[n]$ is the tower of $n$ powers of $\omega$ above 1.
+Continue by the same successor rule twice. Goucher's
+\texttt{q5\_witness\_bound} gives a standard witness below $q(5)$
+for every request of charge at most $F(120)$, if $q(5)$ exists.
+
+We use intermediate results of that project. We denote by \textbf{Q}
+the row, grid and proof interpretation inputs specified below and in
+the source record. They are hypotheses here. The argument changes how
+the table supplies the grid. A long line supplies many opportunities
+to rebuild it. The size reached after one rebuild controls how many
+times we can repeat the operation at the next level.
+
+\begin{application}[Two successor steps at period 32]\label{thm:raise}
+Assume \textbf{Q} and let $m=q(5)$ exist. There is an explicit common
+ceiling $C<m-1$ such that every request of charge at most
+\[
+                    \boxed{f_{\varepsilon_0+2}(2047)}
+\]
+has a standard witness $w<C$. More generally the same holds with
+$2047$ replaced by any $i\le 2^d-2$, where $d=f^{\circ4}(2)$
+and $f(t)=t2^t$. With the additional low configuration specified
+below one may take $D=f^{\circ256}(8)$ and
+$d=g^{\circ 2^{D-8}}(8)$, where $g(t)=f^{\circ 2^t}(t)$.
+\end{application}
+
+Neither version assumes $\LT$ or consistency of $T$. We give the proof
+in four steps.
+
+\subsection{What the proof interpreter needs}\label{sec:client}
+Use $J_i$ as in \S\ref{sec:lines}. Write $K=J_{11}$ locally and set
+\[
+ (\theta_0,\ldots,\theta_8)=(0,1,2,4,\mu,K4,J_{10}4,K(K4),J_9 4),
+ \qquad \mu=J_7 2,\quad \nu=J_9 3 .
+\]
+These points increase strictly, $9\le\mu$ and $\theta_7<\nu<\theta_8<m$.
+Also $K\theta_i=\theta_{i+2}$ for $0\le i\le5$.
+These are the \texttt{Atlas} inputs of \cite{Q}. All row calculations
+in this section use the actions and cutoff rules there.
+
+A grid of last index $N$ consists of $x_0<\cdots<x_N<m$. Any four
+entries in increasing order must be successive points on the orbit of
+a row starting at its critical point. A seed is such a grid with
+$x_0=0$, $x_1=1$ (when present), and for $i<j<N$ a row $I$ satisfying
+\[
+                 I0=x_i,\qquad I1=x_j,\qquad I2<x_{j+1}.
+\]
+We say the seed is below $b$ if $x_N<b$. We need these statements from
+\cite{Q}, in the notation of Definition~3.
+\begin{enumerate}
+\item \texttt{gridOfLine} turns $\LL(2;a,b;N)$ with $\mu<a$ into a
+seed of last index $N$ below $b$.
+\item For $2<j<N$, \texttt{lowLine} supplies
+$\LL(0;1,z;t)$ with $t>x_j$ and $z\le x_{j+1}$.
+Also $2^{x_i}\le x_{i+2}$ for $4\le i\le N-2$ by \texttt{gap}.
+\item If $n<x_{124}$ and $130+3n\le j\le N$, then $F(n)<x_j$.
+Indeed trim at $j$ and apply \texttt{level\_lt} with type index and
+numerical argument both $n$. The required index is
+$124+3(n+2)$, and \texttt{level\_eq} identifies the value.
+\item Put $e(a)=2^{2^{2^a}}$, $V=e(10^{12}(e(L)+100)^{10})$ and
+\[
+       B(L)=V+1+(\max(V,18)+3+11)+1.
+\]
+For $j\ge100$, $j+16\le N$ and $L\le x_j$,
+\texttt{price16} gives $B(L)\le x_{j+16}$.
+Here both width and depth in that estimate are set to $V$.
+\end{enumerate}
+
+We spell out the use of the proof interpretation in \textbf{Q}.
+For $L\ge2^{257}$ a seed of last index at least $B(L)$ below
+$\theta_7$ suffices for \emph{every} request of charge at most $L$.
+To see where the length enters, take the fixed \texttt{bounded\_reflection}
+deduction in \cite{Q}. Its grade $2^{256}+101$ plus five and the
+setup requirement $5960$ both fit $L$. Use \texttt{boundedScript}
+at $L$ with the same arithmetic verifier, installation and correctness
+proofs as in \texttt{positive}. The proof of \texttt{Fixed.bound} uses
+\texttt{install\_reply} and \texttt{width}. For each genuine request
+the \texttt{programAt} construction in \texttt{FiniteReflection}
+now gives a program of width $V$ and grade $d_0+3\le V$ where
+$d_0=\texttt{localLimit}(L)$. In particular the input code is at most
+$e(L)$, and $6e(L)+18\le d_0$. The translated matrix rank plus one
+is at most $V$. All these assertions precede the choice of table.
+
+In \texttt{prepareAt} the required last index and break satisfy
+\[
+ n=V+1+(\max(d_0+3,18)+3+11)+1\le B(L),\qquad
+ 2\le s=\mathrm{rank}+2\le V<n .
+\]
+The program also supplies the child rank bound and $12\le V$.
+Trim the seed to $n$. Since $\theta_7<\nu$, \texttt{scaleGrid}
+supplies \texttt{LiftData} at $n,s$. This replaces the call to
+\texttt{fundedDiagram}. The remaining steps of \texttt{prepareAt}
+initialize the frame, install the reserve and publish the services.
+The program quantifies over \emph{all} orders and all such frames.
+The last step of \texttt{ProgramAt.witnessAt} applies
+\texttt{Clock.witness} to give a witness below the order used for
+initialization. We will lower that order in \S\ref{sec:lowercap}.
+This argument uses the proofs leading to the exported bound. Applying
+the exported bound itself would still require the original charge.
+Computing a larger allowance with a short program does not suffice.
+A program searching for witnesses for \emph{all} the longer proofs
+would also need a short justification that every search terminates.
+That would require a further argument about reflection for $T$ itself.
+
+\subsection{One operation on grids}\label{sec:renew}
+Suppose $Q$ is a link of a line rooted at 4, with
+$Q4=b$, $Qb=b'$ and $\theta_5\le b<b'<m$.
+The row $A=Q\st K$ satisfies
+\[
+              A0=2,\qquad A1=b,\qquad Ab=Q\theta_5\le b'.
+\]
+Indeed $Q$ fixes $0,1,2$. Thus a root-zero line from $1$ to any
+$z\le b$ maps to a root-two line starting at $b$ and ending at
+most at $b'$. By item 1 it yields a seed below $b'$ with last index
+equal to the length of the input line. The strict inequality for the
+seed also holds when $Az=b'$.
+
+For $p\ge2000$ put
+\[
+ P(p)=1+\max(\{p\}\cup\{F(i):0\le i\le p\}),\qquad
+ G(p)=P^{\circ(p+1)}(p),\qquad h(p)=4p+147 .
+\]
+Suppose a seed below $b$ has last index at least $h(p)$. We will
+use one link to get a seed below $b'$ of last index at least $h(P(p))$.
+Select indices $0,1$ and $i+p$ for $i\ge2$, stopping at
+$J+17$, where $J=130+3p$. The last old index is exactly $h(p)$.
+The resulting grid $y$ remains a seed. Interpolate at the old indices
+and use that the next selected index is at least the old successor.
+Now $y_{124}\ge124+p$ by strict increase. Item 3 applied to every
+$i\le p$ gives $P(p)\le y_J$. By item 2,
+\[
+             y_{J+2}\ge 2^{y_J}\ge 32y_J\ge h(P(p)).
+\]
+Apply \texttt{lowLine} at $J+2$ and map the resulting line by $A$.
+This proves the assertion. Alternatively, if $2^{257}\le L\le y_J$,
+use item 4 and \texttt{lowLine} at $J+16$. The very same link
+then gives a seed below $b'$ of last index greater than $B(L)$.
+We keep a separate link for this last operation.
+
+\subsection{Making the number of repetitions grow}\label{sec:repeat}
+Set $a=K\st K$, $b=K\st j$, $c=a\st b$, with $j=J_1$.
+As in \texttt{AtlasTerms}, $b$ sends $2,4,\mu$ to $4,\mu,\theta_5$.
+The row $a$ sends $2,4,\mu,\theta_5$ to
+$\mu,\theta_5,\theta_6,\theta_7$. Thus $c$ has critical point
+$\mu$ and takes $\mu,\theta_5,\theta_6$ to $\theta_5,\theta_6,\theta_7$.
+Both $a,b$ have critical point 2. Applying \eqref{eq:act} gives
+\[
+ \begin{array}{c|ccc}
+   &0&1&\text{further action}\\ \hline
+ U=b\st K &4&\mu& 4\mapsto\theta_5\\
+ W'=(c\st a)\st K &\theta_5&\theta_6&\theta_5\mapsto\theta_7
+ \end{array}
+\]
+Indeed $c\st a$ fixes $0,1$ and takes $2,4,\theta_5$ to
+$\theta_5,\theta_6,\theta_7$. For one further row put
+$e'=(c\st K)\st j$. Here $c\st K$ takes $0,1,2,4$ to
+$2,4,\theta_5,\theta_6$, so $e'$ takes $2,4,\theta_5$ to
+$4,\theta_5,\theta_6$ and fixes $0,1$. Hence
+\[
+             A'=e'\st K,\qquad A'0=4,\quad A'1=\theta_5,\quad
+             A'\theta_5=\theta_6 .
+\]
+
+First construct $\LL(0;1,r;d)$ with $r\le\theta_5$ and $d\ge2048$.
+The rows $j,J_3$ give $\LL(0;1,4;2)$. The row $J_{13}$
+sends $0,1,4$ to $1,4,\mu$ by \texttt{liftRows} and
+$J_{13}\st2=496$ at order nine. The $U$-image of the two links
+gives $\LL(4;\mu,\theta_5;2)$. By Lemma~\ref{lem:four}(2) with
+$J_{13}$, we get $d=f^{\circ4}(2)$ and $r=\theta_5$.
+Here $f(2)=8$ and $f(8)=2048$.
+
+For the larger choice of $d$ add the low rows of \eqref{eq:small}
+with $\rho<\theta_5$. This comparison follows from $\rho<\xi<\theta_5$
+in \cite{R}, \texttt{ShortAction.lean}. In the next two paragraphs
+use the letters of \eqref{eq:small}, writing $K_0$ for its $K$.
+Map the two links by $J_{13}$ and use \eqref{eq:double} to get
+$\LL(0;1,a;8)$, with $a=\mu$. The construction in
+Proposition~\ref{prop:long} at the initial scale, before transport by
+$K_0$, gives $\LL(0;1,c;D)$. Transport its tail as there to get
+$\LL(a;u,\rho;D-8)$.
+
+More generally, given $1<a<b<u$, rows taking $(0,1,a)$ to
+$(1,a,b)$ and $(a,b,u)$ respectively, and
+$\LL(0;1,a;t)$, $\LL(a;u,v;n)$, we obtain
+$\LL(0;1,v;g^{\circ 2^n}(t))$. For $n=0$ map the first line by the
+second row and use Lemma~\ref{lem:four}(2) with the first row.
+For $n+1$ remove the last link $Q$ with $Qa=x$, $Qx=v$.
+Induction on the prefix gives a line from 1 to $x$ of length
+$g^{\circ 2^n}(t)$. Transport the prefix and both rows by $Q$.
+It fixes $0,1$, and $x<Qb<Qu\le v<m$, since $a<b<u\le x$.
+The new upper line is $\LL(x;Qu,v;n)$ and the new rows have the
+required images at $0,1,x$. Apply induction again. The two iteration
+counts add to $2^{n+1}$. Taking $g_0,K_0$ and $n=D-8$ proves
+the stated choice of $d$ with endpoint $\rho$.
+
+Returning to the rows of this section, map the resulting $d$ links in either case by $A'$. This gives $d$
+links rooted at 4 from $\theta_5$ to at most $\theta_6$. On the first
+link use the original root-zero line itself in \S\ref{sec:renew},
+obtaining a seed of last index $d$. On the second link apply
+\texttt{lowLine} at $d-1$ to this seed and use the resulting line.
+The new seed lies below the second endpoint and has last index exceeding
+\[
+               x_{d-1}\ge2^{x_{d-3}}\ge2^{d-3}\ge h(d-1).
+\]
+On a third link repeat with the new last index $N>2^{d-3}$.
+This gives last index greater than $2^{N-3}\ge h(2^d-2)$,
+since $N-3\ge d+4$ for $d\ge2048$. The seed is still below $\theta_6$.
+
+Map the original line by $W'$ to get $d$ links rooted at $\theta_5$
+from $\theta_6$ to at most $\theta_7$. Start a list with the row $A'$
+giving the step $\theta_5\to\theta_6$. A step $l\to l'$ in this list
+means a row $X$ with $X0=4$, $X1=l$, $Xl=l'$. For each successive
+link $Y$ of the $W'$-image append the image of the whole list so far,
+replacing $X$ by $Y\st X$. Indeed $Y$ fixes $0,1,4$ and sends
+$\theta_5$ to the current endpoint, then that endpoint to the next.
+All images are live. Delete the initial step. This gives $2^d-1$
+successive steps from $\theta_6$ to at most $\theta_7$.
+
+Consider one such step $l\to l'$ with row $X$.
+Given a seed below $l$ of last index at least $h(p)$, take
+\texttt{lowLine} at $h(p)-1$. It gives more than $h(p)-1$ links.
+Map by $X$ to obtain a line rooted at 4 from $l$ to at most $l'$.
+Its first $p+1$ links, by \S\ref{sec:renew}, turn the input seed into
+one of last index at least $h(G(p))$ below the endpoint of the
+$(p+1)$st link, which is at most $l'$. Thus the inner
+iteration count is set afresh at every outer step. On the very last
+outer step there is still another inner link available, since
+$h(p)\ge p+2$.
+
+Starting at $p=2^d-2$ we reach $p_*=G^{\circ(2^d-1)}(2^d-2)$.
+Use that remaining link with the seed just obtained, at its actual
+endpoint. With the selection of \S\ref{sec:renew} for $p_*$ we have
+$y_J\ge P(p_*)$ and $y_J\ge y_{259}\ge 2^{y_{257}}\ge2^{257}$.
+So we can pay for $L=\max(2^{257},p_*)$, getting a seed of last
+index greater than $B(L)$ below $\theta_7$. For any $i\le p$,
+$F(i)<P(p)$. Since $P$ increases its argument, induction gives
+$f_{\varepsilon_0+1}(i)<G(p)$, using $i+1\le p+1$ steps.
+The same argument gives $f_{\varepsilon_0+2}(i)<p_*$ for $i\le 2^d-2$.
+The paid budget also exceeds $F(120)$, without a monotonicity assumption
+on the ordinal index.
+
+\subsection{Lowering the common ceiling}\label{sec:lowercap}
+In the table of order $m$ form the rows
+\[
+ S'=J_9\st J_4,\quad \pi=K\st J_2,\quad F'=S'\st\pi,\quad
+ B'=F'\st J_8,\quad R'=B'\st j,\qquad C=R'(\theta_7).
+\]
+These are the explicit rows in \texttt{Scale.scaleActor}. There
+$S'\mu=\nu$, $S'\nu=\theta_8$, $\pi\mu=\theta_5$, $F'4=\nu$,
+$B'3=\nu$, $\nu<R'2$, $J_8 4=\mu$ and $j3=8$. Consequently
+\[
+ C<R'\nu=B'8<B'\nu=F'\mu<F'\nu=S'\theta_5<S'\nu=\theta_8<m .
+\]
+Check strictness from right to left, so each larger image is known
+to be unsaturated.
+
+Keep the endpoint in the proof of \texttt{scaleGrid}. For the trimmed
+seed $x$ of \S\ref{sec:client}, interpolate at $s-1,n-1$ to get $I$
+with $I2<x_n<\theta_7$. Put $H=R'\st I$. In
+\texttt{liftGridOfRows} the output grid $z$ is the image under a row
+$Z$ of a grid ending at $H2$, with $Z(H2)=H\nu$. Thus
+\[
+                   z_n=H\nu<H(R'2)=R'(I2)<C .
+\]
+The last inequality again ensures strictness at the preceding step.
+These identities must be retained in the construction since the
+existential conclusion \texttt{LiftData} forgets the endpoint.
+
+Project the resulting data to order $C$. Grid signatures and orbit
+values are at most $z_n$. The other fields give rows $J,G'$ of critical
+points $0,z_0$ and points
+$0<w<q<r<Jq<Jr=z_0$, with $J0=q$, $Jw=r$ and
+$Jz_i=G'z_i<z_s$ for $i<s$. Every required value survives projection,
+which caps each value at $C$. Initialize at this order as in
+\S\ref{sec:client}. This proves Theorem~\ref{thm:raise}. No first-row
+period hypothesis at $C$ enters the argument.
+
+\subsection{Which applications already follow from Goucher?}\label{sec:reflected}
+A fixed computation is the simplest case. If a request of charge
+at most $F(120)$ certifies a halting run and requires its code to
+exceed the output by at least two, Goucher's stated theorem already
+puts the output below $q(5)-1$. This applies equally to a program
+which computes $W(32)$, where $W(x)=\Tree(S_0(\Tree(x),\Tree(x)))$ as in Theorem~\ref{thm:iterate}, or which
+sets $a_0=\Tree(F(120))$, $a_{i+1}=\Tree(S_0(a_i,a_i))$ and
+returns $a_{a_0}$. Each application requires the indicated short
+proof. The number of iterations alone does not distinguish it from
+a single request.
+
+Here is a uniform version. Fix a binary encoding of deterministic
+register programs, primitive recursive predicates and finite $\ZFC$
+proofs with primitive recursive syntax checks. The following argument
+works for any such ordinary coding with its verification in $T$.
+At radius $n$ take every triple $(e,P,\pi)$ of total bit length
+at most $n$ where $\pi$ proves in $\ZFC$ that
+\[
+             (\forall j\,P(j))\ \longrightarrow\
+                  \forall x\,\exists t\,\mathrm{Halt}(e,x,t).
+\]
+For each $x\le n$ race $e(x)$ against the search for a counterexample
+to $P$, alternating single steps, program first. Record the first
+answer, tagged by its source, and elapsed steps. Put $R(n)$ equal
+to $n+2$ plus the maximum of all answer values and times, including
+zero. This is increasing wherever the scans terminate on an initial
+segment.
+
+In $T$ the scans terminate. To see the reflection needed here, a fine
+$\kappa$-complete ultrafilter from the large cardinal axiom on subsets
+of $\lambda>\kappa$ of order type $\kappa$ projects to a nonprincipal
+$\kappa$-complete ultrafilter on $\kappa$ by taking the order type of
+the intersection with $\kappa$. Indeed on a large set the subset
+contains $\kappa$ itself, so this type is below $\kappa$ (use zero
+elsewhere). Fineness and completeness put every prescribed initial
+segment of length below $\kappa$ in the subset almost everywhere.
+Consequently no set of size below $\kappa$ has measure one. A short
+cofinal sequence would partition $\kappa$ into fewer than $\kappa$
+small sets. An injection into the power set of a smaller ordinal
+would be constant on a large set by deciding all its bits. Thus
+$\kappa$ is inaccessible. As in \S\ref{sec:joint}, satisfaction in
+$V_\kappa$ validates the proofs with the same arithmetic. Either the
+counterexample search succeeds or the program halts. No algorithm
+for deciding the premises is required.
+
+For definiteness put
+\[
+ M=F(120),\qquad b_i=R^{\circ i}(M),\qquad
+ r=b_M,\qquad s=R(r),\qquad v=R^{\circ(3s+3)}(s).
+\]
+Take a single request for the completed calculation through $v$,
+with witness $w\ge v+2$. These numbers are calculated by the program.
+The recurrence for $M$ terminates by ordinal descent below
+$\varepsilon_0$, and the remaining loops by induction in $T$.
+A bounded matrix suffices. For each register and the instruction
+counter encode a trace of length $t+1$ by the remainders of $a$
+modulo $1+(i+1)b$ for $0\le i\le t$. Choose $b$ larger than all
+entries and divisible by $(t+1)!$. A common divisor of two moduli
+is prime to $b$ and divides the index difference, so is one.
+The Chinese remainder theorem supplies $a$. Bound $a,b,t$, all
+quotients and entries by $w$, increasing $w$ as needed. Check the
+initial state, each instruction, halting and the output inequality
+by bounded quantifiers. Unique remainders and determinism identify
+the output in every successful certificate. The mathematical proof
+in $T$ gives no estimate here on its expanded Hilbert charge.
+
+\begin{application}[Growing proof lengths]\label{thm:adaptiveQ}
+Suppose $q(5)$ exists and the preceding request has a proof of charge
+at most $F(120)$ assuming Goucher's witness theorem, or at most
+$f_{\varepsilon_0+2}(2047)$ under the hypotheses of
+Theorem~\ref{thm:raise}. Then $b_M\le s\le v<q(5)-1$.
+From radius $s$ make up to $3s+3$ successive requests in the race
+above, choosing the triple and input after each reply, subject to
+the current length and input bounds. Enlarge the radius to the
+maximum of itself, the answer value and the elapsed time. Every such
+radius is at most $v$. For a true premise one receives the actual
+program output.
+\end{application}
+\begin{proof}
+Either witness theorem gives the claimed bound by decoding the one
+certificate. The completed scans at successive radii include every
+smaller triple and input. Thus the radius after $j$ replies is at
+most $R^{\circ j}(s)$ by induction. A true premise rules out the
+counterexample tag.
+\end{proof}
+
+For example, suppose the two programs for $\Tree(x)$ and $S_0(x,x)$
+on positive inputs (zero at zero), with true premises and proofs,
+each fit $r$ bits. The scan at $r$ already covers
+$a_0=\Tree(M)<s$. Two calls per step now give $a_{a_0}\le v$.
+Three calls per step also give $W^{\circ j}(n)\le v$ simultaneously
+for $1\le n,j\le s$, including $W(32)$.
+The ordinary certificates need only fit the generated radius.
+Neither their sizes nor the charge for the uniform request have
+been verified. Theorem~\ref{thm:raise} itself requires none of
+these application certificates. It enlarges the allowable proof
+trees and lowers the common ceiling. It makes no claim that the
+maximum least witness strictly increases.
+
 \begin{thebibliography}{99}
 \bibitem{ABS}
 R.~Alweiss, M.~Bowen and M.~Sabok,
@@ -2314,6 +2702,12 @@ Astra 6.3 mathematics, \emph{Primitive Recursive Schanuel}. See the
 \href{https://github.com/elliotglazer/astra-6-3-math/blob/exponential-graph-v1.0.0/exponential-graph/manuscript/exponential-graph.tex}{exponential
 graph manuscript} at tag \texttt{exponential-graph-v1.0.0}, corollaries with
 source labels \texttt{towercor} and \texttt{numericaloffset}.
+
+\bibitem{Q}
+A.~P. Goucher, \emph{A proof-theoretic lower bound for $q(5)$},
+\href{https://github.com/apgoucher/q5_bounds/tree/4997b0cf25f2ae8cf2633c07cab80b379aacd09c}{\texttt{q5\_bounds}},
+revision \texttt{4997b0cf25f2}. See also
+\href{https://mathoverflow.net/a/519834}{MathOverflow answer 519834}.
 
 \bibitem{H}
 B.~Hu, \emph{Classical Laver tables and the Wholeness Axiom},

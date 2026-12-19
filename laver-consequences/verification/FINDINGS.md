@@ -10,7 +10,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D4 | [0.3.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/25e2e6e2b4fc84bd415e4765234987d9584906cb/laver-consequences/manuscript/laver-consequences.tex) | `d7688839c9e79647698e44175c72c47f1e72814c50eb681212c86162950a4a96` |
 | D5 | [0.4.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/b7e839ba3b9e25ad51129c23d2314c450d8226f0/laver-consequences/manuscript/laver-consequences.tex) | `79d2590de02eea9cc17ea384ec7d8f124e1b4fdb5256bdfed1b077d990ca13c7` |
 | D6 | [0.5.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/a840240f3b143d01f64b25fac6b61021def623b8/laver-consequences/manuscript/laver-consequences.tex) | `98665f701e04ad4047f6df107cddaeeccd7cf9f6fdf3f3404c35ba441f5433e7` |
-| D7 | [0.6.0 manuscript](../manuscript/laver-consequences.tex) | `aaa8c422045f303f2d5b80615c643a63a4b93b4f7423ba5272f10adb7b5c97bc` |
+| D7 | [0.6.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49b50b88810db47fe838441089f3d246a7866e75/laver-consequences/manuscript/laver-consequences.tex) | `aaa8c422045f303f2d5b80615c643a63a4b93b4f7423ba5272f10adb7b5c97bc` |
+| D8 | [0.7.0 manuscript](../manuscript/laver-consequences.tex) | `42ab7ef5dbef8eeb3e35edd45714a2fb2f3a476b60992e8ebbcc37e31aa23f69` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -69,3 +70,15 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I23 · D6, location and scope.** The introductory comparison and the fixed-index proof were outside the numbered results. D7 gives Theorems A and B on page 1 and Theorem C in §5.1. The two claims in B now have separate proofs. The table on page 4 lists the inputs and the proof map links the statements to their arguments. C43 records the concordance check.
 
 **I24 · D6, cost of the recursion proof.** The former budget gave slack for subterm naming but left the conversion of guarded equations and the two recursive calls implicit. D7 specifies the two base premises, one step premise per coordinate and the generation of each branch. Naming the entire code term gives exactly the required guard. The count includes arithmetic side proofs and the syntax of the premises. C40–C42 recheck the estimate and the final application of Theorem 1. This remains an author-checked paper derivation. It provides no charge for the general 32-color theorem.
+
+## 0.7.0 author audit
+
+**I25 · Is the proposed application immediate?** Yes, conditional on the original charge for a single computation. This includes the adaptive scan. D8 §8.5 makes the short-proof requirement explicit. Theorem D changes both parameters of the uniform statement. The original monotonicity rule permits reducing the allowance and raising the ceiling. A short proof of totality of the hierarchy does not certify termination of searches for all the longer T proofs. This comparison makes no priority or logical separation claim. C44, C48–C50.
+
+**I26 · Missing witnesses.** The early draft cited the exported least-witness maximum for existence. The definition omits unwitnessed requests. D8 cites q5_witness_bound for the original route and traces the program that supplies the individual witness for D. C44 and C49.
+
+**I27 · Rejected row calculation.** An attempted additional stage at μ confused U(4) with U(μ). In §8.3 U(4) is already θ₅, hence U(μ) is larger. The [failed construction](../research/goucher-nest.md) is excluded. D8 uses U only on 0, 1, 4. The later rows are different and their actions are derived separately. C46–C47.
+
+**I28 · Room and projection.** An early proposal used a grid value as if it were a last index. The last inner link in D8 is explicitly reserved to turn the price16 value into enough links for the final seed. We checked the actual intermediate endpoint, the three starting links, the doubled list and the terminal strictness. The bare formula LiftData would lose the last point identity, which §8.4 keeps before projection. C45–C48.
+
+**I29 · Evidence and scope.** Rechecked the two new statements, the revised abstract and table, and the unchanged uses in A–C and 1–22. The source and charge checks here are author checks with assistance from three AI subagents. Neither the new proof nor the specific Hilbert certificates were checked in Lean. Q remains conditional. C44–C50 and the original source records delimit the result.

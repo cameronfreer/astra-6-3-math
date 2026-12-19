@@ -1,8 +1,8 @@
-# Research snapshot 0.6.0 · 19 December 2026
+# Research snapshot 0.7.0 · 19 December 2026
 
-**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The fork tag for this snapshot is `laver-consequences-v0.6.0`. No upstream release is implied.
+**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The fork tag for this snapshot is `laver-consequences-v0.7.0`. No upstream release is implied.
 
-The [0.5.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/tree/a840240f3b143d01f64b25fac6b61021def623b8/laver-consequences) preserves the previous paper and its verdicts. This revision promotes the applications to Theorems A–C, adds the [assumptions table](../manuscript/laver-consequences.pdf#page=4) and details the tableau and proof-length estimate in §5.3. See [C40–C43](CLAIMS.md) and [I23–I24](FINDINGS.md). The formal supplement and computation inputs are unchanged.
+The [0.6.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/49b50b88810db47fe838441089f3d246a7866e75/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper. This revision adds §8 and the [research notes](../RESEARCH.md) of three AI subagents. See [C44–C50](CLAIMS.md), [I25–I29](FINDINGS.md) and the [pinned inputs Q](SOURCES.md). The formal supplement and computation inputs are unchanged. The new bounds are paper arguments. No Goucher build, proof generation or charge computation for Theorem E is included.
 
 ## Reproduction
 
@@ -12,7 +12,7 @@ Run from the repository root with Python 3.12.3, pdfTeX 1.40.25 (TeX Live 2023/D
 python3 laver-consequences/verification/check.py --rebuild --lean
 ```
 
-Without flags this checks the manifest, local document links, proof map numbering and source lines for 1–22, TeX labels and citations, and K1. The author also checked the separate A–C entries against the rendered PDF and TeX. The extra flags use fresh temporary directories for K2 and K3. For manual inspection in the project directory run `sha256sum -c SHA256SUMS`. The manifest covers every project file except itself and Lake's local build cache. Use a clean checkout since extra build products affect this test.
+Without flags this checks the manifest, local document links, proof map numbering and source lines for 1–22, TeX labels and citations, and K1. The author also checked the separate A–E entries against the rendered PDF and TeX. The extra flags use fresh temporary directories for K2 and K3. For manual inspection in the project directory run `sha256sum -c SHA256SUMS`. The manifest covers every project file except itself and Lake's local build cache. Use a clean checkout since extra build products affect this test.
 
 **K1 · Finite arithmetic.** [low_rows.py](low_rows.py) constructs the 32 by 32 residue table by descending recursion. A separate verifier checks the range, all successor equations and all 32 cubed distributivity equations. Uniqueness in §1 identifies this table. Columns 1 through 4 of row 1 give 2, 12, 14, 16, so columns 1, 2, 4 have valuations 1, 2, 4. Setting the fourth entry to zero forces rejection by the distributivity check. [Expected output](low_rows.txt). This uses Python integer and list semantics. No experimental large threshold is used.
 
@@ -26,8 +26,8 @@ For an additional replay, add `--replay` to the command above. The package-wide 
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [TeX](../manuscript/laver-consequences.tex) | `aaa8c422045f303f2d5b80615c643a63a4b93b4f7423ba5272f10adb7b5c97bc` |
-| [PDF](../manuscript/laver-consequences.pdf) | `df376b4ab82901221a14555f2425ae1ed4e5c78999fd63ccdd529b2750b6599c` |
+| [TeX](../manuscript/laver-consequences.tex) | `42ab7ef5dbef8eeb3e35edd45714a2fb2f3a476b60992e8ebbcc37e31aa23f69` |
+| [PDF](../manuscript/laver-consequences.pdf) | `e4df8e945898bafe3cf835af1bef94749a6d474f2275fe60045376e5ba7af355` |
 | [Lean import root](../lean/Consequences.lean) | `1f434fccefa3550b81d61df8ed1855adeeaf4b1f426584854613ebec0db84b73` |
 | [Table checker](low_rows.py) | `47d7dd089ce64ced66f25e78b91acbdc01ed6aa1384afa507b1651d9ea822ee1` |
 

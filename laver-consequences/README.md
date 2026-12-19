@@ -12,6 +12,10 @@ $$
 
 Here $q(k)$ is the first **order** $m$ at which the first-row period $p_m$ reaches $2^k$. The table has $2^m$ elements. Even allowing bounded periods, the same left side at $p_m$ is eventually below $m$. The inputs grow only if periods are unbounded.
 
+**[Theorem D](manuscript/laver-consequences.pdf#page=31).** How long a proof still gives a witness below $q(5)$? [Goucher’s bound](https://github.com/apgoucher/q5_bounds/blob/4997b0cf25f2ae8cf2633c07cab80b379aacd09c/Q5Bounds/Q5/Lower.lean#L214) covers Hilbert proofs of charge $f_{\varepsilon_0}(120)$ in ZFC with a proper class of 1-superhuge cardinals. Assuming his [intermediate results Q](verification/SOURCES.md) and existence of $q(5)$, we raise that charge to **$f_{\varepsilon_0+2}(2047)$** and lower the common witness ceiling. This applies to every translated bounded existential request in his calculus. The proof rebuilds a grid repeatedly, with one line controlling how many times to use another.
+
+**[Theorem E](manuscript/laver-consequences.pdf#page=35).** Even the proof lengths allowed on later calls can grow with earlier answers. This application follows from a single short certificate and already works with Goucher’s original theorem if that certificate fits. The required charge and the ordinary proof sizes for a fixed TREE–Hindman comparison remain unverified. Both new arguments are on paper.
+
 **Theorem B.** [Part 1](manuscript/laver-consequences.pdf#page=22) gives a numerical bound without Laver or coloring assumptions. [Part 2](manuscript/laver-consequences.pdf#page=24) compares it with $q(5)$. Under the row and interpretation hypotheses, if $q(5)$ exists, every two-coloring of $[1,q(5)-2]$ contains multiples of 32 with $x>32$, $y>64x$ and $x,y,x+y,xy$ all in the interval and of one color. The bound even allows any prescribed divisor and gap parameter up to $2\uparrow\uparrow249$ in the stated ranges.
 
 ## What can one threshold do?
