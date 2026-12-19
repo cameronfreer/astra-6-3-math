@@ -30,3 +30,9 @@ The [supplement](formal/README.md) was added after the paper drafts at `73ed6f6`
 For $f=L_a$, the value $f^r(a)$ itself witnesses a strict image drop whenever it is nonzero. Every value in the next image lies in its row. By the strict increase before the last zero, that row omits its own nonzero index. See [drop_iff](formal/Height.lean).
 
 In [Twist](formal/Twist.lean) split a coloring as a left list, a distinguished strand and a right list. Track the color the strand will have on reaching the front, together with the product of the two lists in order. Every pass while the left list is nonempty preserves both entries. The pass at the front updates the pair by two crossings. This accounts for a whole revolution starting anywhere, even when the distinguished strand starts last.
+
+## Removing LT from the square estimate
+
+The proof of [Lemma 6](formal/Square.lean) uses a finite version of the argument in the [source record](verification/SOURCES.md). Write $u=J_{K+2^s-1}(d)$ in the ambient table, with $2^s\mid K$. We want $u\le J_K(s+d)$. If $u<s$, inflation up to the cap suffices. Otherwise project to level $u$. The shifted row now hits the cap at $d$. Restoring the low $s$ digits by the finite restoration theorem shows that row $K$ hits that same cap by $s+d$. Projection reads this as the desired lower bound in the original table.
+
+This argument works even if the original action was saturated. The same restoration result gives the additive entry identity. [Carry](formal/Carry.lean) supplies these finite facts to the repeated-digit construction. Two applications of the transported segment $(0,b,2b)$ give the longer bounds, and [the recurrence](formal/Stopping.lean) now applies at every scale of the paper with its stated arithmetic conditions.

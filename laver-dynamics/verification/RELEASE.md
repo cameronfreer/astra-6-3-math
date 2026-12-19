@@ -28,4 +28,4 @@ The script runs pdfLaTeX three times per paper with shell escape disabled, check
 
 ## Separate Lean checks
 
-The [Lean build instructions](../formal/README.md) give the two pinned Git inputs. After cloning, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks"` from the repository root. It checks the 28 shelf and braid declarations first and then the 18 probability declarations. The Python checker covers integrity of these files and runs K1–K3. Run the Lean command separately to check proofs.
+The [Lean build instructions](../formal/README.md) give the two pinned Git inputs. After cloning, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks"` from the repository root. It checks the 28 shelf and braid declarations first and then the 31 declarations for the finite probability argument. The Python checker covers integrity of these files and runs K1–K3. Run the Lean command separately to check proofs.

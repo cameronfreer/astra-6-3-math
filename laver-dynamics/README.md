@@ -13,6 +13,6 @@ Both papers use the same sequence. Start at 1 and repeatedly take the first leve
 
 **Review status.** These are proposed paper proofs with reproducible finite checks. The distribution and finite bounds use no assumption of unbounded first-row periods. The applications to arithmetic reflection and provably total programs explicitly invoke results of Hu's preprint. See the [scope](PROJECT.md), [research guide](RESEARCH.md), [proof inventory](verification/CLAIMS.md), [source applications](verification/SOURCES.md) and [findings](verification/FINDINGS.md). Independent review and Protocol_A release checks remain open.
 
-The [Lean supplement](formal/README.md) proves the finite shelf minimum and uniqueness, the strand-independent twist bounds and both corresponding equivalences with LT. It checks Proposition 8 for rational parameters under two explicit estimates from Lemma 6. The full probability theorem and the internal PA arguments remain open in Lean.
+The [Lean supplement](formal/README.md) proves the finite shelf minimum and uniqueness, the strand-independent twist bounds and both corresponding equivalences with LT. It also proves [Lemma 6](formal/Square.lean), Proposition 8 for rational parameters and the one-step change bound without assuming LT. The full probability theorem and the internal PA arguments remain open in Lean.
 
 From the repository root run `python3 laver-dynamics/verification/check.py`. See [reproduction instructions](verification/RELEASE.md) for the environment and limitations.

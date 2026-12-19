@@ -24,6 +24,18 @@ if [[ $# -ge 2 ]]; then
     for module in Words Reset Counts Stopping Jump; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
+    # The two extracted modules use some deprecated names in the pinned sources.
+    for module in SquareInputs Carry FiniteStretches Square; do
+        case "$module" in
+            SquareInputs|FiniteStretches)
+                (cd "$work" && lean +leanprover/lean4:v4.36.0 \
+                    -o "$module.olean" "$module.lean") > "$work/$module.log" || {
+                    cat "$work/$module.log"
+                    exit 1
+                } ;;
+            *) lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean" ;;
+        esac
+    done
     lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"
     diff -u block-axioms.txt "$work/blockaudit"
 fi

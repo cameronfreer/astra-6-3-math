@@ -1,8 +1,8 @@
 # Lean supplement to the two Laver papers
 
-Lean 4.36.0 · 46 audited declarations · [proof inventory](../verification/CLAIMS.md)
+Lean 4.36.0 · 59 audited declarations · [proof inventory](../verification/CLAIMS.md)
 
-The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [probability recurrence](Stopping.lean) uses two explicit mixed-block hypotheses. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
+The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [square estimates and probability recurrence](Square.lean) are also independent of LT. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
 
 ## Reproduce
 
@@ -15,10 +15,14 @@ git clone https://github.com/hzyhhzy/laver-table-results "$deps/blocks"
 bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks"
 ```
 
-Passing just the first path checks the shelf and braid results. The full command checks both groups, including the probability proof. Neither command needs network access once the sources and toolchain are available. The [script](check.sh) builds in a new temporary directory and compares the output of [Audit](Audit.lean) and [BlockAudit](BlockAudit.lean) with [axioms.txt](axioms.txt) and [block-axioms.txt](block-axioms.txt). The only axioms reported are `propext`, `Classical.choice` and `Quot.sound`. This check tracks transitive axiom dependencies. Read the theorem statements for their mathematical hypotheses.
+Passing just the first path checks the shelf and braid results. The full command checks both groups, including the finite probability results. Neither command needs network access once the sources and toolchain are available. The [script](check.sh) builds in a new temporary directory and compares the output of [Audit](Audit.lean) and [BlockAudit](BlockAudit.lean) with [axioms.txt](axioms.txt) and [block-axioms.txt](block-axioms.txt). The only axioms reported are `propext`, `Classical.choice` and `Quot.sound`. This check tracks transitive axiom dependencies. Read the theorem statements for their mathematical hypotheses.
 
 * [Rogerhu12/laver-reflection at 90b46bf](https://github.com/Rogerhu12/laver-reflection/tree/90b46bfe40481994ea73a3d79de9dd3b9ff8423b/LT) supplies Rows, Period, Algebra, Action and Orbit.
-* [hzyhhzy/laver-table-results at d736642](https://github.com/hzyhhzy/laver-table-results/tree/d736642700645d84b608f9cf264a91f80889d543) supplies the backwards representation and compression proof. [blocks.py](blocks.py) reads a Git archive at that revision, selects intact declarations by fixed line ranges in six modules, adjusts imports and namespaces and builds the resulting 32 modules. This avoids unrelated numerical targets, including a large numeral in EndpointArithmetic that exceeds the default reduction limit here. The selection is part of this supplement. No upstream checkout is modified. All local modules build with warnings treated as errors.
+* [hzyhhzy/laver-table-results at d736642](https://github.com/hzyhhzy/laver-table-results/tree/d736642700645d84b608f9cf264a91f80889d543) supplies the backward representation, compression, restoration and stretch arguments. [blocks.py](blocks.py) reads a Git archive at that revision. It builds the 32 modules needed for compression using selected declarations in six of them. This avoids unrelated numerical targets, including a large numeral in EndpointArithmetic that exceeds the default reduction limit here.
+
+The script also prepares two modules for the square induction. `SquareInputs` assembles finite auxiliary results from the same archive. `FiniteStretches` adapts parts of ShiftedCrossing, ShiftedPeriods, NativeStretch and DoubleWidths. It removes the parameters `H : FirstRowUnbounded` and `law : FiniteBlockLaw` from eight declarations and the matching arguments at thirteen calls. Lean recompiles those proofs against the two finite theorems in [Carry](Carry.lean). The script checks the substitution counts. No upstream checkout is modified. All local Lean files build with warnings treated as errors. The extracted source uses some deprecated names.
+
+To inspect the generated proof text, run `work=$(mktemp -d)` and then `python3 laver-dynamics/formal/blocks.py "$deps/blocks" "$work"` from the repository root. This leaves `SquareInputs.lean` and `FiniteStretches.lean` in that directory. The full check command above compiles both in dependency order.
 
 ## Finite shelves
 
@@ -48,4 +52,16 @@ $$
 
 [Stopping](Stopping.lean) proves `proposition8` by counting suffixes after a first hit. For $M=2^d$, write $B=\mathrm{bad}(d)$ for the number of failed resets, $u=U/(MV)$ and $G=U^2-2MV^2$. Take $U,V,G>0$. The assumptions on $u$ become $U\le MV$ and $BVU+2MV^2\le U^2$. For $t=d/2-1$, divide the concluding integer inequality by $2^{d^2}UV^{2t}G$ to recover the displayed estimate in Proposition 8 for rational $u$. [Jump](Jump.lean) counts changes between levels $d$ and $d^2$.
 
-Two inputs from Lemma 6 remain explicit in [Reset](Reset.lean). For a mixed block at an aligned cut in a word with the lower bits cleared, `Square d` bounds the exponent by $d$ for words of length at most $d^2$. `DoubleSquare d` bounds it by $2d$ for length at most $2d^2$ and cuts at least $d$. The second input is used only for the stopping argument. The proof of these inputs, the initial numerical estimates, passage to the infinite law, support, dimension and inverse-limit geometry remain open in Lean.
+### From the square lemma to the recurrence
+
+[Carry](Carry.lean) sets the cutoff to the finite value of the shifted action itself. Restoring the low digits at that cutoff gives the required comparison upon projection. This is where the proof avoids an unbounded first-row assumption.
+
+For $d=2^{2^e}$, [Square](Square.lean) proves both parts of Lemma 6. The theorem `scaling` identifies the action of row $2^d-2$ on every index through $d$ at every level above $d^2$. The theorem `lemma6` covers every aligned cut $s$ with a mixed digit and cleared lower bits.
+
+| Upper bound on word length | Upper bound on the period exponent |
+| --- | --- |
+| $s+d^2$ | $d$ |
+| $s+2d^2-d$ | $2d$ |
+| $s+4d^2-3d$ | $4d$ |
+
+The theorem `square_estimates` supplies both predicates defined in [Reset](Reset.lean). Use `square_recurrence` and `jump_count` for the resulting statements with the square assumptions discharged. The initial numerical bounds of Lemma 9, passage to the infinite law, support, dimension and inverse-limit geometry remain open in Lean.
