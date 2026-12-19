@@ -1,4 +1,4 @@
-import Square
+import RowTail
 
 open Laver.Dynamics.Words
 #print axioms tables_agree
@@ -33,3 +33,28 @@ open Laver.Dynamics.Words
 #print axioms square_estimates
 #print axioms square_recurrence
 #print axioms jump_count
+
+open Laver.Dynamics.Cert
+#print axioms Data.correct
+#print axioms byte_period
+#print axioms bound16_ok
+#print axioms aligned16_ok
+#print axioms small_valid
+#print axioms wide_valid
+#print axioms byteLength_eq
+#print axioms read_wide
+#print axioms byteTest_iff
+#print axioms bad_byte
+#print axioms bad_sixteen
+#print axioms bad_256
+#print axioms coarse_recurrence
+#print axioms decay_step
+#print axioms dyadic_decay
+#print axioms lemma9
+
+#print axioms square_tail
+#print axioms avoid_decay
+#print axioms finite_tail
+#print axioms moves_count
+#print axioms row_tail
+#print axioms row_tail_256

@@ -36,6 +36,38 @@ if [[ $# -ge 2 ]]; then
             *) lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean" ;;
         esac
     done
+    for module in RowCert ByteRules; do
+        lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
+    done
+    python3 bytes_cert.py "$work/ByteData.lean"
+    (cd "$work" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true \
+        -o ByteData.olean ByteData.lean)
+    for module in ByteCheck Seed Decay Coupling FiniteTail RowTail; do
+        lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
+    done
     lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"
     diff -u block-axioms.txt "$work/blockaudit"
+fi
+
+# A built mathlib checkout, either standalone or in a parent Lake workspace.
+if [[ $# -ge 3 ]]; then
+    mathlib="$3"
+    revision=fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+    if [[ $(git -C "$mathlib" rev-parse HEAD) != "$revision" ]]; then
+        echo "Expected mathlib at $revision" >&2
+        exit 1
+    fi
+    deps="$mathlib/.lake/packages"
+    if [[ ! -d "$deps/batteries" ]]; then
+        deps=$(dirname "$mathlib")
+    fi
+    export LEAN_PATH="$work:$mathlib/.lake/build/lib/lean"
+    for dep in batteries Qq aesop proofwidgets importGraph LeanSearchClient plausible Cli; do
+        export LEAN_PATH="$LEAN_PATH:$deps/$dep/.lake/build/lib/lean"
+    done
+    for module in Law HaarRows; do
+        lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
+    done
+    lean -DwarningAsError=true LawAudit.lean | tee "$work/lawaudit"
+    diff -u law-axioms.txt "$work/lawaudit"
 fi

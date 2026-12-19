@@ -36,3 +36,11 @@ In [Twist](formal/Twist.lean) split a coloring as a left list, a distinguished s
 The proof of [Lemma 6](formal/Square.lean) uses a finite version of the argument in the [source record](verification/SOURCES.md). Write $u=J_{K+2^s-1}(d)$ in the ambient table, with $2^s\mid K$. We want $u\le J_K(s+d)$. If $u<s$, inflation up to the cap suffices. Otherwise project to level $u$. The shifted row now hits the cap at $d$. Restoring the low $s$ digits by the finite restoration theorem shows that row $K$ hits that same cap by $s+d$. Projection reads this as the desired lower bound in the original table.
 
 This argument works even if the original action was saturated. The same restoration result gives the additive entry identity. [Carry](formal/Carry.lean) supplies these finite facts to the repeated-digit construction. Two applications of the transported segment $(0,b,2b)$ give the longer bounds, and [the recurrence](formal/Stopping.lean) now applies at every scale of the paper with its stated arithmetic conditions.
+
+## From bytes to a probability law
+
+Only the count of 48 failed resets enters the convergence proof. In [Seed](formal/Seed.lean), the period at level 8 divides the period at level 16 for the corresponding row. Testing whether the earlier period still gives zero at level 16 therefore suffices. The [certificate checker](formal/RowCert.lean) verifies short prefixes of the rows needed for these queries.
+
+Write $d=12j+4$ at the square scales starting with $d=256$. Squaring replaces $j$ by $12j^2+8j+1$. Choosing $u=2^{-j-1}$ in the recurrence preserves $\alpha_d\le 2^{-j-2}$, leaving room to combine two error terms by spending one binary digit. [FiniteTail](formal/FiniteTail.lean) gives a bound uniform in the last level $m$. At $n=256$ the first comparison with $65536$ costs at most $104/10^9$, and all further comparisons together cost at most $1/10^9$.
+
+For [Haar rows](formal/HaarRows.lean), let $m$ increase to infinity. The event of a change by $m$ increases to the event of any later change. Its probability is bounded by $2^{-\lfloor n/36\rfloor}$, so the complementary event of agreement controls every set of periods at once. The bound tends to zero. The events of settling at individual powers of two therefore exhaust a set of full measure.

@@ -1,8 +1,8 @@
 # Lean supplement to the two Laver papers
 
-Lean 4.36.0 · 59 audited declarations · [proof inventory](../verification/CLAIMS.md)
+Lean 4.36.0 · 94 audited declarations · [proof inventory](../verification/CLAIMS.md)
 
-The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [square estimates and probability recurrence](Square.lean) are also independent of LT. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
+The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [limiting law](HaarRows.lean) also holds without LT. The theorem `limiting_law` gives a sequence of limiting row frequencies summing to one. The theorems `haar_stabilizes` and `haar_tail` concern normalized Haar measure on $\mathbb Z_2$. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
 
 ## Reproduce
 
@@ -15,7 +15,16 @@ git clone https://github.com/hzyhhzy/laver-table-results "$deps/blocks"
 bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks"
 ```
 
-Passing just the first path checks the shelf and braid results. The full command checks both groups, including the finite probability results. Neither command needs network access once the sources and toolchain are available. The [script](check.sh) builds in a new temporary directory and compares the output of [Audit](Audit.lean) and [BlockAudit](BlockAudit.lean) with [axioms.txt](axioms.txt) and [block-axioms.txt](block-axioms.txt). The only axioms reported are `propext`, `Classical.choice` and `Quot.sound`. This check tracks transitive axiom dependencies. Read the theorem statements for their mathematical hypotheses.
+Passing just the first path checks the shelf and braid results. The two-path command also checks the finite probability results through [RowTail](RowTail.lean). To check the infinite law as well, supply a built [mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) checkout as a third argument. One way to prepare it is
+
+```sh
+git clone https://github.com/leanprover-community/mathlib4 "$deps/mathlib"
+git -C "$deps/mathlib" checkout --detach fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+(cd "$deps/mathlib" && lake exe cache get)
+bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks" "$deps/mathlib"
+```
+
+All three checks work offline with the inputs prepared. The [script](check.sh) builds in a new temporary directory and compares the output of [Audit](Audit.lean), [BlockAudit](BlockAudit.lean) and [LawAudit](LawAudit.lean) with [axioms.txt](axioms.txt), [block-axioms.txt](block-axioms.txt) and [law-axioms.txt](law-axioms.txt). The only axioms reported are `propext`, `Classical.choice` and `Quot.sound`. This check tracks transitive axiom dependencies. Read the theorem statements for their mathematical hypotheses.
 
 * [Rogerhu12/laver-reflection at 90b46bf](https://github.com/Rogerhu12/laver-reflection/tree/90b46bfe40481994ea73a3d79de9dd3b9ff8423b/LT) supplies Rows, Period, Algebra, Action and Orbit.
 * [hzyhhzy/laver-table-results at d736642](https://github.com/hzyhhzy/laver-table-results/tree/d736642700645d84b608f9cf264a91f80889d543) supplies the backward representation, compression, restoration and stretch arguments. [blocks.py](blocks.py) reads a Git archive at that revision. It builds the 32 modules needed for compression using selected declarations in six of them. This avoids unrelated numerical targets, including a large numeral in EndpointArithmetic that exceeds the default reduction limit here.
@@ -64,4 +73,18 @@ For $d=2^{2^e}$, [Square](Square.lean) proves both parts of Lemma 6. The theorem
 | $s+2d^2-d$ | $2d$ |
 | $s+4d^2-3d$ | $4d$ |
 
-The theorem `square_estimates` supplies both predicates defined in [Reset](Reset.lean). Use `square_recurrence` and `jump_count` for the resulting statements with the square assumptions discharged. The initial numerical bounds of Lemma 9, passage to the infinite law, support, dimension and inverse-limit geometry remain open in Lean.
+The theorem `square_estimates` supplies both predicates defined in [Reset](Reset.lean). Use `square_recurrence` and `jump_count` for the resulting statements with the square assumptions discharged.
+
+### Starting and iterating the estimate
+
+[bytes_cert.py](bytes_cert.py) proposes row entries. [RowCert](RowCert.lean) proves by descending induction that the checked entries agree with the table. [ByteRules](ByteRules.lean) handles aligned rows and period bounds. [ByteCheck](ByteCheck.lean) uses kernel reduction to check 2,681 entries in 255 rows at level 8 and 10,150 entries in 2,024 rows at level 16. The second certificate stores only the prefixes needed for the queries and their dependencies.
+
+[Seed](Seed.lean) tests a byte by reading the level-16 row at its level-8 period. This gives exactly 48 failures among 256 bytes. [Decay](Decay.lean) proves Lemma 9 with denominators cleared. The induction gives $\alpha_d\le 2^{-\lfloor d/12\rfloor-2}$ at each square scale $d\ge256$.
+
+[Coupling](Coupling.lean) compares any later finite level to a square scale. [FiniteTail](FiniteTail.lean) handles intermediate starting levels. In the original row numbering, [RowTail](RowTail.lean) proves that for $m\ge n\ge256$, at most a fraction $2^{-\lfloor n/36\rfloor}$ of the $2^m$ rows change period anywhere from $n$ through $m$.
+
+### Limiting law
+
+[Law](Law.lean) works with any compatible sequence of uniform residues. Continuity of measure from below gives the infinite tail bound. Off the change event, agreement holds simultaneously for every subset of exponents. This gives a uniform total variation estimate and identifies the limiting frequencies with the masses of the disjoint events of eventual constant period.
+
+[HaarRows](HaarRows.lean) normalizes additive Haar measure on $\mathbb Z_2$. Translation identifies the masses of residue classes and the finite partition fixes their common value. The resulting bounds are $2\cdot 2^{-n/36}$ for $n\ge256$ and $105/10^9$ at 256, improving both constants in Theorem 1. The proof establishes the mathematical error estimate. Formal computability, the support and mass-at-four claims, dimension and the inverse-limit algebra remain open in Lean.
