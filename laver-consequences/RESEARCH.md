@@ -1,6 +1,12 @@
-# Research handoff · 0.1.0 through 0.4.0
+# Research handoff · 0.1.0 through 0.5.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
+
+## Reading the new bound
+
+Start with the [first page](manuscript/laver-consequences.pdf#page=1) and [§5.1](manuscript/laver-consequences.pdf#page=16). The September 2026 coloring theorem gives termination of exhaustive search under S. Even after applying TREE to the number of colors, the length and the resulting least interval, Hu’s witness implication bounds the output eventually under LT. The proof uses the whole program at input $k$. To get a sufficient starting index, follow the trial argument in §4 or the three successive requests on [pages 18–19](manuscript/laver-consequences.pdf#page=18). Those routes have different hypotheses.
+
+For a numerical coloring bound independent of the proof searches see [§5.3](manuscript/laver-consequences.pdf#page=21). For real towers see [§5.2](manuscript/laver-consequences.pdf#page=20). To see why effectiveness may require a different question, start at the halting argument on [page 24](manuscript/laver-consequences.pdf#page=24) and read Theorems 20 and 22.
 
 ## Development record
 
@@ -43,3 +49,17 @@ The [0.3.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/tree/25e2e6e
 The audit found two apparent differences of formulation. The edge can be projected to any order above its top and at most the starting order. The paper now takes the order used by the concrete Lean theorem. Increasing graph orders exclude the reverse comparison, and a failing arithmetic test can replace a graph without harming the other entries. The [equivalence proof](lean/Consequences/Concordance.lean) corrects the earlier description of the tree. See [I16–I18](verification/FINDINGS.md).
 
 For the period coloring, applying the game at its full input budget avoids the specialized growth hypothesis if the uniform finite theorem is available in the calculus. The two routes are useful under different assumptions. The [concrete result](bridge/Concrete.lean) keeps ordinary existence explicit because small exponents may recur. A proof in PA implies ordinary existence by soundness. No particular size for that proof has been obtained. We examined the upstream special-image route in [DoubleWidths](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/exact-values/j11-gamma3/lean/DoubleWidths.lean). It assumes first-row unboundedness, which the finite threshold theorem avoids. We retained the finite nonzero tests.
+
+## From eventual comparison to an index · 0.5.0
+
+The [0.4.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/tree/b7e839ba3b9e25ad51129c23d2314c450d8226f0/laver-consequences) preserves the previous framing and the complete formal supplement. The [paper](manuscript/laver-consequences.tex) now distinguishes three uses of a first-row threshold. For an eventual estimate, apply H5 to the computation with the parameter change already inside it. For an effective cutoff, find a trial certificate before evaluating the preliminary thresholds. For repeated applications, use pure proofs of two fixed programs. Counting three requests per iteration avoids charging a proof that grows with the number of iterations.
+
+An arbitrary working coloring length need not be the least one. The iterated bound therefore asks for a successful trace of the first-success search. The separate tree search stops at its first empty level. The [inventory](verification/CLAIMS.md) records the totality argument and the formal strength it uses. Neither search was run on the large inputs. The next numerical target is to bound the two uniform tableau charges. An ordinary mathematical proof of PA provability alone supplies no symbol count. See [the findings](verification/FINDINGS.md) and the unchanged [formal guide](lean/README.md).
+
+### A numerical case · edited working argument for 0.5.0
+
+A contributing AI agent first checked the ordinary two-color, two-term case by branching on colors and propagating forced choices on the sets of four numbers. This exploratory check of the familiar small case played no role in the proof. A search at one interval length would say little about varying the divisor and separation. The agent adapted [the two-center method](verification/SOURCES.md) to prescribed multiples instead. The key was to force a red and a blue center with the same shifts. A product with opposite-colored factors must then take the color of the second factor for a suitable ordered pair.
+
+The initial construction propagated powers up to 144. To force a multiple of the power with exponent $a$, the competing factorizations can end at $2a+1$ instead of $3a$. This leaves only five consecutive powers of the chosen base to control, so powers through 25 of the original base suffice. The largest required degree is 180 after substitution. The revised [finite proof](manuscript/laver-consequences.pdf#page=21) uses 200 coordinates. In extending the progression, a translation after choosing the old centers need not preserve their colors. Choose the translation first, then construct those centers for the translated coloring. See [I21](verification/FINDINGS.md).
+
+The first recursive proposal kept the polynomial family as input. A uniform numerical majorant instead keeps a vector bounding the counts of leading coefficients, enlarging the lower coordinates at each decrease. This isolates the only proof whose length is needed. The [constructor argument](manuscript/laver-consequences.pdf#page=23) uses nested inductions and bounded calculation codes. This is an edited account of the working argument, with the complete revised proof in §5.3. The general 32-color case remains a separate target.

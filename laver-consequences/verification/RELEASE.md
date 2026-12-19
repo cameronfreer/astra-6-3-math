@@ -1,8 +1,8 @@
-# Research snapshot 0.4.0 · 19 December 2026
+# Research snapshot 0.5.0 · 19 December 2026
 
-**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The fork tag for this snapshot is `laver-consequences-v0.4.0`. No upstream release is implied.
+**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The fork tag for this snapshot is `laver-consequences-v0.5.0`. No upstream release is implied.
 
-The [0.3.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/tree/25e2e6e2b4fc84bd415e4765234987d9584906cb/laver-consequences) preserves the previous text, review and hashes. This submission adds a [proof map](PROOF-MAP.md), reconciles the projection and graph tree conventions, and gives a second route to the period coloring. See [C30–C32](CLAIMS.md) and the [audit findings](FINDINGS.md). The authorship and verification status of the earlier notes are unchanged.
+The [0.4.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/tree/b7e839ba3b9e25ad51129c23d2314c450d8226f0/laver-consequences) preserves the earlier manuscript and its review. This version leads with the TREE and Hindman example, gives an index for iterated requests and adds a numerical two-color bound. One contributing AI agent developed the finite coloring argument and checked §5.3. See [C33–C39](CLAIMS.md) and [I19–I22](FINDINGS.md). The formal supplement is unchanged.
 
 ## Reproduction
 
@@ -26,9 +26,9 @@ For an additional replay, add `--replay` to the command above. The package-wide 
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [TeX](../manuscript/laver-consequences.tex) | `79d2590de02eea9cc17ea384ec7d8f124e1b4fdb5256bdfed1b077d990ca13c7` |
-| [PDF](../manuscript/laver-consequences.pdf) | `fcfc51de6cbb841c8b459bd6c569dda5a7f316bf18f19f614c86b219054c7904` |
+| [TeX](../manuscript/laver-consequences.tex) | `98665f701e04ad4047f6df107cddaeeccd7cf9f6fdf3f3404c35ba441f5433e7` |
+| [PDF](../manuscript/laver-consequences.pdf) | `ba7fa2bf59ef89cc761dcb40377a9d130c8d5d2f0e27960bcfc38a368dd73cfe` |
 | [Lean import root](../lean/Consequences.lean) | `1f434fccefa3550b81d61df8ed1855adeeaf4b1f426584854613ebec0db84b73` |
 | [Table checker](low_rows.py) | `47d7dd089ce64ced66f25e78b91acbdc01ed6aa1384afa507b1651d9ea822ee1` |
 
-Large finite procedures in the paper are specified by generators and termination arguments. The game, trial search, Ramsey thresholds, tower floors and graph extrema were not evaluated. No $q(5)$ proof-size certificate is included.
+Large finite procedures in the paper are specified by generators and termination arguments. The game, trial search, Ramsey thresholds, tower floors and graph extrema were not evaluated. The §5.3 recursion is specified symbolically. The paper estimates its proof charge. There is no machine-checked tableau or numerical estimate for the general coloring theorem.

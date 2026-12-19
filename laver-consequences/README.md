@@ -1,24 +1,41 @@
-# Finite witnesses and simultaneous bounds from classical Laver tables
+# Making ineffective theorems effective with Laver tables
 
-[Paper (PDF)](manuscript/laver-consequences.pdf) · [TeX](manuscript/laver-consequences.tex) · [Proof map](verification/PROOF-MAP.md) · [Lean supplement](lean/README.md) · [Research handoff](RESEARCH.md)
+[Paper (PDF)](manuscript/laver-consequences.pdf) · [TeX](manuscript/laver-consequences.tex) · [Proof map](verification/PROOF-MAP.md) · [Lean supplement](lean/README.md) · [Research guide](RESEARCH.md)
 
-How much of an ineffective existence proof can we recover from the first-row periods of Laver tables? Write $p_m$ for the period at order $m$, and $q(k)$ for the first order where the period reaches $2^k$, when there is one.
+How long an interval forces a monochromatic configuration in Hindman’s finite sums and products problem? Let $S_0(r,d)$ be the least $M$ such that every $r$-coloring of $[1,M]$ admits $d$ distinct positive integers whose nonempty subset sums and products all lie in the interval and share one color.
 
-* **One threshold, many witnesses.** Under the finite-table and interpretation hypotheses on page 1, Theorem 1 gives an explicit proof budget and allows the next input to depend on previous replies. Theorem 12 finds one interval of agreement for all short provable tail assertions.
-* **A coloring problem.** Under the ordinary coloring and eventual witness hypotheses, every $p_m$-coloring of $[1,m]$ eventually admits $p_m$ distinct integers with all nonempty subset sums and products in the interval and of one color. This formulation allows bounded periods. Its input sizes grow only if the periods do. The specific bound at $q(5)$ remains open.
-* **Where effectiveness stops.** A membership program for a minor-closed class cannot uniformly bound its last obstruction. Theorem 20 compares the best uniform bound for finding a gap with the length of a controlled bad sequence, with a shift of one in the initial order. This comparison is independent of Laver tables.
+Use Friedman’s TREE function for both parameters. Apply it **again** to the answer. Under the [ordinary coloring hypothesis S and Hu’s witness implication H5](verification/SOURCES.md), assuming unbounded first-row periods, for all sufficiently large $k$,
+
+$$
+\mathrm{TREE}\bigl(S_0(\mathrm{TREE}(k),\mathrm{TREE}(k))\bigr)<q(k)-1.
+$$
+
+Here $q(k)$ is the first **order** $m$ at which the first-row period $p_m$ reaches $2^k$. The table has $2^m$ elements. Even allowing bounded periods, the same left side at $p_m$ is eventually below $m$. The inputs grow only if periods are unbounded.
+
+**A fixed index.** [Section 5.3](manuscript/laver-consequences.pdf#page=21) gives a numerical bound without Laver assumptions. Under the row and interpretation hypotheses, if $q(5)$ exists, every two-coloring of $[1,q(5)-2]$ contains multiples of 32 with $x>32$, $y>64x$ and $x,y,x+y,xy$ all in the interval and of one color. The bound even allows any prescribed divisor and gap parameter up to $2\uparrow\uparrow249$ in the stated ranges.
+
+## What can one threshold do?
+
+* **Feed a bound back into the next question.** Theorem 1 gives a budget for adaptive requests under finite-table and interpretation hypotheses. In §5.1, three requests compute the displayed function once. With a uniform PA proof of the finite coloring theorem, two proof lengths give an index for any prescribed number of iterations. Their numerical sizes remain open.
+* **Find one interval for many assertions.** Theorem 12 computes a common interval of agreement for short provable eventual assertions without deciding the truth of extra universal premises.
+* **Find where the bound starts.** Theorems 13–14 search for a specific trial length and a PA proof that it suffices. With the stronger interpretation inputs, preliminary Laver evaluations then give a cutoff.
+* **Bound a gap when the last exception is inaccessible.** Independently of Laver tables, Theorem 20 compares the best uniform gap bound for excluded minors with the length of a controlled bad sequence, with a shift of one in the starting order. Theorem 22 combines graph and arithmetic requirements on one interval.
+
+**Another use of $q(5)$.** Under the stated hypotheses, §5.2 bounds the time to compute floors of real exponential towers at this fixed threshold, if it exists. The corresponding proof-length estimate for the general coloring application remains open.
 
 ## Verification
 
 **Protocol_A tracked author verification** for the stated conditional results and the independent graph argument, edition 2 with the [December handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). AI-generated research with an author check only. The preprint and repository inputs remain hypotheses. There has been no independent review.
 
-### Lean coverage in 0.4.0
+### Lean coverage
+
+The formal supplement is unchanged from 0.4.0. The TREE application, its iterated bound and the numerical two-color argument are paper proofs.
 
 * The [concrete table proof](bridge/Concrete.lean) derives the tall edge in the table of order $q(5)-1$ given just the first-hit hypothesis in a binary table family. At larger scales it needs [one specified nonzero product per scale](bridge/README.md). The [insertion proof](lean/Consequences/Insertion.lean) handles the general line.
 * The [adaptive game](lean/Consequences/Game.lean), [conditional replies](lean/Consequences/Conditional.lean) and [common interval](lean/Consequences/Envelope.lean) use explicit local interpretation assumptions. The proof of those rules for the tableau calculus remains on paper.
-* [Section 5.1](lean/Consequences/Hindman.lean) now reduces separation, divisibility and both collision conditions to ordinary finite sums and products on the **same interval**.
+* [Section 5.1](lean/Consequences/Hindman.lean) reduces separation, divisibility and both collision conditions to ordinary finite sums and products on the **same interval**.
 * [Theorem 20](lean/Consequences/Obstructions.lean) and [Corollary 21](lean/Consequences/Runs.lean) use the graph minor theorem. [Theorem 22](lean/Consequences/Diagonal.lean) adds finite lists of programs and eventually true tests. The uniform bound is independent of the classes.
-* The [proof guide](lean/README.md) lists the external inputs and the remaining work on formal arithmetic. The [alternative coloring proof](bridge/Concrete.lean) uses the uniform request in the finite-order game and avoids the eventual growth estimate for this application. There is no formal proof-length estimate for the coloring problem at $q(5)$.
+* The [proof guide](lean/README.md) lists the external inputs and the remaining work on formal arithmetic. The [alternative coloring proof](bridge/Concrete.lean) uses the uniform request in the finite-order game and avoids the eventual growth estimate for this application. The 32-color, 32-term question at $q(5)$ remains open.
 
 [Scope](PROJECT.md) · [Claim inventory](verification/CLAIMS.md) · [Source checks](verification/SOURCES.md) · [Findings](verification/FINDINGS.md) · [Version and reproduction](verification/RELEASE.md) · [Hashes](SHA256SUMS)
 

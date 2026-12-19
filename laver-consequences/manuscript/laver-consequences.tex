@@ -15,6 +15,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\N}{\mathbb N}
+\newcommand{\Tree}{\operatorname{TREE}}
 \newcommand{\LT}{\mathsf{LT}}
 \newcommand{\PA}{\mathsf{PA}}
 \newcommand{\ZFC}{\mathsf{ZFC}}
@@ -38,36 +39,98 @@
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
 \begin{document}
-\title[Finite witnesses and simultaneous bounds from classical Laver tables]{Finite witnesses and simultaneous bounds\\ from classical Laver tables}
+\title[Making ineffective theorems effective with Laver tables]{Making ineffective theorems effective\\ with Laver tables}
 \begin{abstract}
-Let $q(k)$ be the first order at which the period of the first row of a
-classical Laver table reaches $2^k$. Conditional on specified finite-table and
-interpretation lemmas, we give an explicit bound on the lengths
-of proofs in finite-order arithmetic for which a single value of $q(k)$
-suffices to answer successive requests for witnesses. Inputs may depend on
-earlier replies. A universal condition on a reply can be required to hold up
-to the largest number reached in the entire play. We use the finite
-interpretation of \cite{R} and the scaling lemma of Hu. We also give a method
-of extracting a fixed trial length conditional on Hu's interpretation for
-a stronger theory.
-We derive conditional applications to monochromatic sums and products and to
-simultaneous gaps between excluded minors. Independently of Laver tables we
-compare the optimal uniform interval bound in both directions with the length
-of a controlled bad sequence.
+How large an interval forces Hindman's monochromatic sums and products
+with $\Tree(k)$ colors and $\Tree(k)$ terms? Apply Friedman's $\Tree$
+once more to the least such length. Under the stated coloring and Laver
+hypotheses, even this number eventually falls below the first table
+order at which the first-row period reaches $2^k$.
+Under separate interpretation hypotheses, two proof lengths give an
+explicit Laver index for any prescribed number of iterations of this
+construction. For two colors and two terms we give a numerical bound with
+prescribed gaps and compare it to the first threshold of period 32. A single threshold supports adaptive
+witness requests and a common interval of agreement for short proofs
+of eventual truth. For excluded minors, the optimal uniform gap bound
+and the length of a controlled bad sequence bound each other with a
+shift of one in the starting order.
 \end{abstract}
 \maketitle
 
 \section*{Introduction}
 
-Write $p_m$ for the period of the first row of the classical Laver table on
-$2^m$ elements. Put
+Color $1,\ldots,M$ with $r$ colors. Find $d$ distinct positive integers
+such that \emph{all} their nonempty subset sums and products lie in the
+interval and have one common color. Write $S_0(r,d)$ for the least $M$
+that always suffices. The September 2026 work on Hindman's conjecture
+\cite[Theorem 1.1]{S} gives an infinite coloring theorem from which
+finiteness of $S_0$ follows by compactness. We assume $\ZFC$ provability
+of the ordinary infinite assertion (hypothesis \textbf{S}).
+
+How much larger than $S_0$ can a Laver threshold be? Write $p_m$ for the
+first-row period of the classical Laver table on $2^m$ elements and put
 \[
- q(k)=\min\{m\ge1:p_m\ge2^k\},\qquad
- t_0=1,\qquad t_{i+1}=2^{t_i}.
+ q(k)=\min\{m\ge1:p_m\ge2^k\}.
 \]
-We treat $q$ as a partial function. Write $\LT$ for the assertion that $q$ is
-total. Our first bounds require only the particular value of $q$ that occurs
-in the statement, subject to the following standing hypotheses.
+Thus $q(k)$ measures the \emph{logarithm} of the table size. Let $\LT$
+mean that $q$ is total. Take Friedman's finite tree function $\Tree$
+\cite{TREE} and use it to increase both the number of colors and the
+length of the configuration. Then use it again on the answer.
+
+\paragraph{A first bound.}
+Assume S, $\LT$ and the witness implication of Hu
+\cite[Theorem 18.2]{H}. For all sufficiently large $k$,
+\[
+ \boxed{\displaystyle \Tree\bigl(S_0(\Tree(k),\Tree(k))\bigr)<q(k)-1.}
+\]
+Dropping only $\LT$, for all sufficiently large $m$ we still get
+\[
+ \Tree\bigl(S_0(\Tree(p_m),\Tree(p_m))\bigr)<m.
+\]
+Thus $[1,m]$ works, with growing inputs if the periods are unbounded.
+Exhaustive search already computes $S_0$. Hu's estimate bounds the
+entire computation but leaves the cutoff unspecified. Under stronger
+hypotheses we can find a cutoff (\S\ref{sec:color}).
+
+\paragraph{A fixed index.}
+For two colors, \S\ref{sec:two} gives a numerical recursion independent
+of any Laver hypothesis. Under the row and interpretation assumptions
+below, if $q(5)$ exists, every two-coloring of $[1,q(5)-2]$ admits
+multiples $x,y$ of $32$ with $x>32$, $y>64x$ and $x,y,x+y,xy$
+in the interval and of one color.
+
+\subsection*{What else can one threshold buy?}
+Start with $2^k$ colors and ask for $2^k$ terms. After receiving a
+working length $M$, ask for $M$ colors and $M$ terms. How often can
+we repeat this while staying below $q(k)-1$?
+
+\begin{itemize}
+\item \textbf{Adaptive witnesses (Theorem~\ref{thm:game}).}
+One value $q(k)$ suffices for $X(k)$ rounds of requests from short
+proofs in finite-order arithmetic. Answers may become inputs, and we
+can test earlier answers all the way up to the largest value reached.
+Corollary~\ref{cor:hindman} gives the coloring example under a uniform
+Peano arithmetic hypothesis. Section~\ref{sec:color} gives an index
+for iterating the opening example in terms of two proof lengths.
+Section~\ref{sec:floors} bounds the time to compute floors of real
+towers already at $q(5)$ under its stated hypotheses.
+\item \textbf{Simultaneous metastability (Theorem~\ref{thm:interval}).}
+From $k$ and $q(k)$ we compute one interval where every sufficiently
+short proof of eventual truth delivers its conclusion for every small
+input. We need never decide which additional universal premises are true.
+\item \textbf{Effective proof extraction
+(Theorems~\ref{thm:certificate}--\ref{thm:range}).}
+For a stronger theory we search for a particular trial length and a
+Peano arithmetic proof that it suffices. This search precedes any
+evaluation of $q$. We then turn the certificate into a range of inputs.
+\item \textbf{Excluded minors (Theorem~\ref{thm:graph}).}
+A membership algorithm cannot uniformly bound the last obstruction of
+a minor-closed class. We can bound the start of a long gap. Independently
+of Laver tables, the optimal uniform bound and the length of a controlled
+bad sequence determine bounds for each other with a shift of one in the
+starting order. Theorem~\ref{thm:joint} puts graph and arithmetic
+requirements on the same interval below a Laver threshold.
+\end{itemize}
 
 \paragraph{Status of the results.}
 We work in classical mathematics with $\ZFC$ as metatheory. The Laver results
@@ -81,22 +144,13 @@ uniform costs. These are drawn from \cite{R}.
 translation and square scaling of \cite[\S3, Lemmas 10.1 and 11.1]{H}.
 For \S\ref{sec:trials} assume also the finite test and segment interpretation
 lemmas of \cite[\S\S5--9]{H} detailed there, the synchronization identities of
-\cite[\S12]{H}, and the proof comparison (18.1) there. The eventual bounds
-in \S\S\ref{sec:quant}, \ref{sec:joint} use just the witness implication of
+\cite[\S12]{H}, and the proof comparison (18.1) there. For eventual domination alone
+in \S\S\ref{sec:quant}, \ref{sec:joint} we use the witness implication of
 \cite[Theorem 18.2]{H} for the indicated theories.
 \item Additional hypotheses on sums and products, real towers and finite
 functions are stated locally. No unpublished proof is treated as a published
 theorem. Section~\ref{sec:graphs} uses none of these hypotheses.
 \end{itemize}
-
-A bound for the last exception to an eventual assertion can be noncomputable
-even when the assertion has a short proof. There is more room if we ask how
-long an interval of agreement we can guarantee. For example, a single
-threshold will give an interval $(M,M']$ on which every short provably
-eventual arithmetic assertion holds for every small input. The right endpoint
-can exceed the value at $M$ of every function with a short proof of totality.
-One may make successive choices of such functions after seeing the preceding
-values.
 
 Here and below a bounded formula is arithmetical with bounded quantifiers and
 with exponentiation available. Use the classical tableau of \cite[\S1.2]{R}
@@ -109,7 +163,8 @@ is no choice scheme. A proof may use finitely many true universal arithmetic
 premises with bounded matrices. Their statements count toward its length. We
 specify the accounting in \S\ref{sec:logic}. Natural numbers include zero.
 
-\subsection*{The bound}
+\subsection*{The budget for adaptive witnesses}
+Write $t_0=1$ and $t_{i+1}=2^{t_i}$.
 For $k\ge5$ let $r$ be the unique nonnegative integer with
 $4^{r+1}<k\le4^{r+2}$. Define
 \begin{align*}
@@ -163,7 +218,7 @@ formulas and the threshold one can also solve the finite game by backward
 induction. This assertion does not require a decision procedure for truth of
 the extra premises.
 
-\subsection*{The argument}
+\subsection*{How the answers survive later requests}
 The fixed-threshold calculation in \cite{R} starts with eight steps of a line
 of rows. It is important there that a particular first segment survive all
 subsequent doublings. We construct longer first segments. A product of square
@@ -178,31 +233,17 @@ replacement may change the chain. Equalities to the finitely many numerical
 replies already given keep their values fixed. This allows universal tests to
 be postponed until the last round.
 
-For theories extending set theory we give a second argument using Hu's finite
-trials. It supplies a search for a proof of a \emph{particular} sufficient
-trial length. A single bounded certificate can then describe a table of
-replies valid on every branch of a finite game. We give applications to sums
-and products, to a time bound for computing floors of real towers, to
-Friedman's finite functions, and to excluded minors.
-
-\subsection*{Dependencies}
-Sections \ref{sec:lines}--\ref{sec:logic} use the finite-table identities and
-low configuration in \cite[\S2]{R}, the quantitative interpretation in
-\cite[\S\S5--9]{R}, and the translation and scaling lemmas in
-\cite[\S\S10--11]{H}. We reproduce the insertion argument because it must
-apply to new rows. Section \ref{sec:trials} uses the trial construction and
-interpretation in \cite{H} independently of the quantitative interpretation in
-\cite{R}. The comparison for graphs in \S\ref{sec:graphs} is independent of
-both interpretations. The hypotheses above concern the indicated statements, independently of the
-correctness of the rest of those works. In
-particular \cite{G,A} are proposed proofs in the collections maintained by
-Elliot Glazer. The quantitative interpretation is a paper argument.
-Section 10 of \cite{R} describes that repository's verification.
+\subsection*{Scope of verification}
+The interpretation in \cite[\S\S5--9]{R} is a paper argument.
+Section 10 there describes the checks in that repository.
+The reports \cite{G,A} are proposed proofs in the collections maintained by
+Elliot Glazer. We specify each input where it enters.
 Our accompanying Lean proofs include the row construction through insertion,
 the game from local rules, the coloring reduction and the graph bounds.
 See \texttt{verification/PROOF-MAP.md} for the exact hypotheses. In
 particular the code derives the needed square action from one nonzero
-product per scale, with no such premise for $5\le k\le16$.
+product per scale, with no such premise for $5\le k\le16$. The opening
+$\Tree$ comparison and the proof searches are paper arguments.
 
 \section{Lines of rows at successive scales}\label{sec:lines}
 
@@ -539,7 +580,7 @@ gives
 \end{equation}
 at height $H$. We will keep $B$ fixed when replacing chains.
 
-\section{Successive witnesses}\label{sec:logic}
+\section{Adaptive witnesses and simultaneous metastability}\label{sec:logic}
 
 \subsection{Proof size and the interpretation}
 We give the precise part of the interpretation of \cite{R} used here. Count at
@@ -761,7 +802,11 @@ including the tests of counterexamples, are decidable. Backward induction
 computes a strategy.
 \end{proof}
 
-\subsection{A common interval}
+\subsection{A common interval for eventual assertions}
+The last exception to an eventual assertion can encode a halting time.
+To find a long interval of agreement we need only test a proposed start
+against a finite range. The difficulty is that the desired range itself
+depends on the start. We use the remaining rounds to enlarge it.
 For each conditional proof $\pi$ of $\forall u\,\exists v\,A(u,v)$ with $A$
 bounded, let $c_\pi(i)$ be the least $a$ such that either $A(i,v)$ for some
 $v\le a$, or some additional premise has a counterexample with all entries at
@@ -815,9 +860,13 @@ whether a halting step exists. A computable bound on all last exceptional
 times would decide halting. If $\LT$ holds, $q$ is itself computable by finite
 search, so it cannot provide such a bound either.
 
-\section{Extracting a fixed trial length}\label{sec:trials}
+\section{Extracting a cutoff from a proof}\label{sec:trials}
 
-There is a second way to obtain a bound from a proof. It applies to
+For the opening example we would like to know where the bound starts
+to hold. The first step is to find a numeral $\ell$ for which Peano
+arithmetic proves that trials of length $\ell$ suffice. A proof that
+some length suffices would still leave the choice of numeral open.
+Here we start with a totality proof in
 \[
  \THuge=\ZFC+\{\text{there is an $i$-huge cardinal}:i=1,2,\ldots\}.
 \]
@@ -1126,9 +1175,90 @@ finite checker with a separate computation record for the variable bounded
 formulas. This avoids a uniform bounded truth definition for formulas of
 arbitrary depth.
 
-\section{Two quantitative applications}\label{sec:quant}
+\clearpage
+\section{How long an interval? How much computation?}\label{sec:quant}
 
-\subsection{Monochromatic sums and products}
+\subsection{Hindman bounds from first-row periods}\label{sec:color}
+We first prove both bounds from the introduction.
+Hypothesis S says that $\ZFC$ proves that for every finite coloring of
+the positive integers and every positive $d$ there are $d$ distinct
+terms with all nonempty subset sums and products of one common color.
+This is the part of \cite[Theorem 1.1]{S} left after dropping separation.
+For fixed $r,d$, colorings of initial intervals avoiding the configuration
+form a finitely branching tree under restriction. If every level were
+nonempty we could repeatedly choose a child with arbitrarily long
+extensions. The resulting coloring would contradict S, since any
+configuration and all its sums and products fit in some finite interval.
+Thus the search testing successive lengths against every coloring computes
+$S_0(r,d)$, provably in $\ZFC$ under S.
+
+We include the totality argument for the other search. For $n\ge1$ let
+$\Tree(n)$ be the greatest length of a sequence of nonempty finite rooted
+trees with labels in $\{1,\ldots,n\}$, the $i$th having at most $i$
+vertices, starting at $i=1$, with no earlier tree embedding into a later
+one \cite{TREE}. Embeddings are injections preserving labels and binary
+meets (greatest common ancestors). The root may move. Single vertices
+with successive distinct labels show $\Tree(n)\ge n$.
+
+Call a sequence with no forward comparison bad, and a quasi-order
+with no infinite bad sequence a well-quasi-order. In such an order every
+infinite sequence has an infinite nondecreasing subsequence. Indeed,
+color pairs of indices by whether the forward comparison holds. Repeatedly
+select the first remaining index and keep an infinite tail subset of
+one color from it. Infinitely many selected indices have the same outgoing
+color, which cannot be the bad color.
+
+Finite words over a well-quasi-order are well-quasi-ordered by subsequence
+with componentwise comparison. Otherwise build an infinite bad sequence,
+at each step choosing a shortest word allowing an infinite bad continuation.
+No word is empty. Select a subsequence with nondecreasing last letters.
+Replace the tail beginning at the first selected position by just the
+selected words with their last letters deleted. A comparison from the
+retained prefix would hold before deletion, and a comparison between
+shortened words would extend by their last letters. This contradicts
+minimality at the first replacement.
+
+Now suppose there were an infinite bad sequence of labelled trees,
+choosing each term of least possible size as above, without a size
+constraint. The subtrees rooted at immediate children of the roots of
+these trees form a well-quasi-order. Otherwise thin a bad sequence of
+such subtrees to strictly increasing parent indices, possible since
+bounded indices supply only finitely many subtrees and none can repeat.
+Splice this sequence in place of the tail beginning at its first parent.
+Any earlier tree embedding into a subtree would embed into its parent.
+This contradicts minimality. Restrict now to an infinite subsequence of
+the original trees with the same root label. List the child subtrees of
+each in any order. The word result compares two lists. Matching the roots
+and using the indicated embeddings in distinct branches preserves all
+meets, a contradiction. With the size constraint restored, the tree of
+bad sequences is finitely branching up to isomorphism. As for colorings,
+search for its first empty level terminates. Embeddings are decidable by
+finite enumeration, so this proves totality of the search in $\ZFC$.
+
+Put $W(x)=\Tree(S_0(\Tree(x),\Tree(x)))$ for $x>0$, with $W(0)=0$.
+Under S the entire computation is provably total in $\ZFC$. Under $\LT$
+apply \cite[Theorem 18.2]{H} at input $k$ to a bounded check of its
+computation record with the output as a separate witness. This gives
+$W(k)<q(k)-1$ eventually. Apply the same argument to the program
+$x\mapsto W(2^x)$, still at input $k$. When $p_m=2^k$, we have
+$q(k)\le m$. Hence $W(p_m)<m$ for large exponents. Finitely many smaller
+exponents give finitely many outputs, also eventually below $m$.
+If periods are bounded this last argument alone suffices.
+
+Under S, $\LT$ and the full hypotheses of
+\S\ref{sec:trials}, we can instead compute a sufficient cutoff. Apply
+Theorem~\ref{thm:certificate} to the computation of $W$ in $\THuge$.
+The search gives $\ell$ without using $q$. Evaluate the finite recursion
+\eqref{eq:hu} to obtain $k_0$, using $\LT$ here.
+Theorem~\ref{thm:range} then gives $W(x)<q(k)-1$ for
+\emph{every} $x\le2^k$ once $k\ge k_0$.
+
+\paragraph{Asking again with the answer as input.}
+We now want to choose the next coloring problem after seeing an interval
+length. We will also impose divisibility, separation and collision
+conditions. The following reduction keeps the same interval by using
+more colors in the ordinary problem.
+
 Write $[M]=\{1,\ldots,M\}$. Given $r,d,b,D\ge1$ and $R\ge2$, let
 $S(r,d,b,D,R)$ be the least $M$ such that for every coloring of $[M]$ with $r$
 colors there are positive multiples $a_1,\ldots,a_d$ of $b$ satisfying
@@ -1139,14 +1269,6 @@ colors there are positive multiples $a_1,\ldots,a_d$ of $b$ satisfying
 with all nonempty subset sums and products in $[M]$ and of one color. Require
 the two maps on nonempty subsets to be injective separately, and their images
 to intersect exactly in the singleton values.
-
-For existence assume only that $\ZFC$ proves the ordinary sums and products
-assertion for arbitrary finite colorings of the positive integers and every
-finite length. The terms must be distinct, and all their nonempty sums and
-products must have one common color. Call this hypothesis \textbf{S}. The
-assertion follows by forgetting the separation in \cite[Theorem 1.1]{S}.
-By the finitely branching tree of bad initial colorings under restriction,
-the ordinary assertion gives an interval length for each pair of parameters.
 
 We give a finite reduction preserving that length. Put $E=3D+1$ and
 \[
@@ -1233,7 +1355,15 @@ length $a$ of the proof found take $k_S$ least with $k_S\ge5$ and $L(k_S)\ge
 a$. Theorem~\ref{thm:game} applies for every subsequent $k$.
 \end{proof}
 
-This procedure gives a precise remaining question at the first threshold. A
+For the successive requests in the introduction, start with
+$r=d=2^k$, $b=D=1$ and $R=2$. Since $2^k\le X(k)$, the first request
+is legal. After a reply $M$ set $r=d=M$ and leave the other parameters
+unchanged. The running maximum permits this input even when $M>X(k)$.
+Each new reply still lies below $q(k)-1$, through all $X(k)$ rounds.
+In fact the lengths increase strictly, since the largest term exceeds
+the number of terms by \eqref{eq:separate}.
+
+What would it take to start at $k=5$? A
 tableau of length at most $t_{250}$ for $\Phi$ would imply, in particular,
 \[
                      S(32,32,32,32,32)<q(5)-1
@@ -1242,7 +1372,65 @@ whenever $q(5)$ exists. We have not bounded the length of that translation.
 The manuscript proof of provability in $\PA$ does not supply the required
 symbol count.
 
-We record the general transfer. Suppose $W$ is a total numerical function
+\paragraph{An index for every input.}
+There is a second route to the opening bound under the hypotheses of
+Corollary~\ref{cor:hindman}. It requires no trial search, no $\LT$ and
+no preliminary values of $q$. We give the cost in terms of two proof
+lengths so that a better proof improves the bound directly.
+
+Use the two uniform statements that for every positive $u$ there exists
+an output equal to $\Tree(u)$, respectively $S_0(u,u)$. Use zero at
+zero. In each case require a complete successful trace of the indicated
+deterministic search as a second output. The check is bounded. For
+example, code a list of configurations as equal-width binary blocks with
+the width and count included in the code. Require the initial and final
+configurations and check each transition by bounded digit extraction.
+For trees enumerate labelled parent lists of each permitted size, test
+maps on vertices and stop at the first empty level, returning the
+preceding length. For colorings stop at the first successful length.
+
+Both statements have proofs in pure $Z_\omega$. For colorings use the
+uniform finite $\PA$ theorem, bounded testing and least search, with the
+translation just described. For trees the argument at the beginning of
+this subsection uses only second-order arithmetic with full comprehension.
+To see this, code finite objects and prefixes by numbers and sequences
+by sets of pairs. For each of the two minimal bad sequence arguments
+form the set of prefixes admitting an infinite bad continuation by
+comprehension, quantifying over sets of pairs. At each extension minimize
+first size and then code among successors in that set. The graph of
+this recursion is given by finite histories, with existence and
+uniqueness to each length by induction. The infinite thinning arguments
+likewise use the least available index and, in the pair argument, the
+least color allowing arbitrarily large further indices subject to the
+finite choices so far. All remaining finite tests and their traces use
+arithmetic induction. In particular this construction needs no choice
+scheme.
+
+Let $A$ be the larger of the charges of any two such proofs. They can
+be found by enumerating pure proofs in order of binary length, without
+evaluating either search on the requested input. For $n,j\ge1$ put
+\[
+ K_A(n,j)=\min\{s\ge5:L(s)\ge A,\ X(s)\ge\max(n,3j)\}.
+\]
+Recall $W(x)=\Tree(S_0(\Tree(x),\Tree(x)))$ for $x>0$.
+For \emph{every} $k\ge K_A(n,j)$ for which $q(k)$ exists,
+\[
+ \boxed{\displaystyle W^{\circ j}(n)<q(k)-1.}
+\]
+Indeed $L$ and $X$ are nondecreasing. Starting at $n$, request the tree
+value, the diagonal coloring threshold at that value, and the tree value
+at the reply. Each output is an admissible next input and determinism
+fixes its value. Repeat this block $j$ times in Theorem~\ref{thm:game}.
+This is why we asked for the \emph{least} coloring threshold. No
+monotonicity estimate for $\Tree$ is needed.
+
+For a simpler sufficient index write $\log_2^* y=\min\{i:t_i\ge y\}$.
+Since $X(k)\ge L(k)\ge t_{\max(250,k)}$, we can use
+$k=\max(5,\log_2^*\max(A,n,3j))$, or just $5$ whenever
+$\max(A,n,3j)\le t_{250}$. This gives an explicit index once the proof
+charges are known. We have not obtained numerical values for those charges.
+
+\paragraph{From thresholds to periods.} Suppose $W$ is a total numerical function
 and under $\LT$ it eventually satisfies $W(k)<q(k)-1$. Then
 $W(\log_2 p_m)<m$ for every sufficiently large $m$. Indeed, if the exponents
 are bounded the corresponding finitely many outputs have a maximum.
@@ -1277,7 +1465,7 @@ The ordinary finite theorem follows in the metatheory from the uniform
 $\PA$ proof, so $W$ is total even for the remaining indices. Apply the
 same transfer. This argument uses no numerical estimate for $k_S$.
 
-\subsection{Floors of real towers}
+\subsection{Floors of real towers at the first threshold}\label{sec:floors}
 For a numerical majorant given by iteration, one can account directly for the
 proof of totality. Write
 \[
@@ -1372,7 +1560,242 @@ full floor, hence also its parity by reading the low bit, for every indicated
 height. The proof charged here is only for the numerical majorant. No estimate
 of the length of a formalization of the transcendence argument enters.
 
-\section{The optimal interval for excluded minors}\label{sec:graphs}
+In particular, assume R, the row hypotheses of H and the time estimate
+of \cite{A}. If $q(5)$ exists, set $T=2\uparrow\uparrow250$.
+For every height $0\le a\le 2\uparrow^{T+1}T$, the algorithm computes
+$\lfloor\tau_a\rfloor$ in fewer than $q(5)-1$ bit operations. Here the
+index is fixed because we have counted the proof of the majorant.
+
+\subsection{A numerical coloring bound at the first threshold}\label{sec:two}
+For two colors and two terms we can dispense with the unknown proof
+lengths. Here is one integer bound, given by a finite recursion. Put
+\[
+ E(x)=2^{(x+1)^{1000}},\qquad T=t_{250}.
+\]
+Use vectors $\alpha\in\N^{200}$ in lexicographic order, most significant
+coordinate first. For $\alpha\ne0$, let $\alpha[s]$ decrease the last
+nonzero coordinate by one and set every following coordinate to $s$.
+Define
+\[
+ \begin{split}
+ P(0,i,n)&=P(\alpha,0,n)=n,\\
+ P(\alpha,i+1,n)&=E\bigl(P(\alpha[E(m)],E(m),E(m))\bigr),
+ \qquad m=P(\alpha,i,n)\quad(\alpha\ne0).
+ \end{split}
+\]
+This recurses on $(\alpha,i)$ in lexicographic order. Write
+\[
+                     H=P((T,\ldots,T),2,T).
+\]
+Then for all $1\le b\le t_{249}$ and $2\le R\le t_{249}$,
+\[
+ \boxed{\displaystyle S(2,2,b,1,R)\le E(H).}
+\]
+In particular one may take $b=R=32$. The bound uses no coloring or
+Laver hypothesis. Under \textbf{R} and the row hypotheses of \textbf{H}, if $q(5)$ exists
+then $E(H)<q(5)-1$. Here italic $R,H$ are numerical parameters.
+
+We adapt the polynomial argument of Alweiss, Bowen and Sabok
+\cite[\S3.1]{ABS}. We give all details needed for the finite bound,
+including the polynomial progression estimate.
+
+\paragraph{A finite polynomial progression.}
+Let $\mathcal P$ be a finite set of nonzero integer polynomials of
+degree at most 200 with zero constant term. Its weight counts distinct
+leading coefficients in each degree from 200 down to 1. Suppose the
+weight is at most $\alpha$ lexicographically, the entries of $\alpha$
+and the absolute coefficients are at most $n$, and $2\le r\le n$.
+Any $r$-coloring $\chi$ of the integers in $[-h,h]$, for
+$h=P(\alpha,r,n)$, admits $1\le d\le h$ and a center $x$ such that
+$x$ and all $x+p(d)$, $p\in\mathcal P$, lie in the interval and have
+one color.
+
+In fact for $0\le i\le r$ use radius $P(\alpha,i,n)$ to obtain centers
+$x_0,\ldots,x_i$ and positive steps $s_{jl}$ for $j<l\le i$, bounded
+by that radius, with
+\[
+              \chi(x_l+p(s_{jl}))=\chi(x_j)\quad(p\in\mathcal P)
+\]
+and all indicated points in the interval. The conclusion follows by
+two centers of the same color at $i=r$. Induct on $(\alpha,i)$.
+For $i=0$ take zero. For the empty family take all centers equal to zero and unit
+steps, covering also $\alpha=0$.
+
+To extend from $i$ to $i+1$, take $m=P(\alpha,i,n)$ and a polynomial
+$p_*$ of least degree. Form the family of nonzero polynomials
+\[
+ \mathcal Q=\{p(X+s)-p(s)-p_*(X):p\in\mathcal P,\ 0\le s\le m\}
+                 \setminus\{0\}.
+\]
+Higher leading coefficients persist. At the least degree, subtraction
+translates the leading coefficients and eliminates one. Hence the
+weight decreases strictly. Since $m\ge n$, the absolute coefficients of
+$\mathcal Q$ are at most $201m\,2^{200}(m+1)^{200}+m$, and the counts
+are at most twice this. Both these bounds and $r^{2m+1}$ are at most
+$E(m)$ for $m\ge2$. The vector $\alpha[E(m)]$ is the greatest vector
+below $\alpha$ in that coordinate box. It therefore bounds the new weight.
+
+Put $K=P(\alpha[E(m)],E(m),E(m))$. In the given coloring of radius
+$E(K)$, color $u\in[-K,K]$ by the list $(\chi(u+a))_{|a|\le m}$.
+This fits since $K\ge E(m)$, by the recursion. Apply the smaller-vector
+conclusion for $\mathcal Q$ with $E(m)$ colors to obtain $u,d$.
+Now construct the old centers $x_0,\ldots,x_i$ at radius $m$ for the
+coloring $a\mapsto\chi(u+a)$. Translate them by $u$ and append
+$u+x_i-p_*(d)$. With $s_{ii}=0$ the new steps are $s_{ji}+d$.
+Indeed the new point for $p$ is
+\[
+ u+\bigl(p(d+s_{ji})-p(s_{ji})-p_*(d)\bigr)
+                +\bigl(x_i+p(s_{ji})\bigr).
+\]
+The last summand has absolute value at most $m$. The profile equality
+lets us discard the middle summand without changing color, giving
+$\chi(u+x_j)$. Steps and shifted points fit within $K+m$, and the
+appended center has absolute value at most $K+m+200m K^{200}<E(K)$.
+This proves the progression estimate.
+
+\paragraph{Forcing a separated pair.}
+Put $c=2R+1$, $l=bc(c+1)$ and $U=(l(H+1))^{320}$. For a variable $d$
+set
+\[
+ e=ld,\quad Y=\{e,ce,(c+1)e,ce^2\},\quad
+ t=ly^2\ (y\in Y),\qquad z\in\{t,t^5\}.
+\]
+For each $y$ use the following pairs $(p,v)$, taking both choices of $z$.
+\[
+ \begin{array}{ll}
+ (t,t^j)&2\le j\le24,\\
+ (z,fz^j)& f\in\{c,c+1\},\ a\in\{2,4\},\ a\le j\le2a,\\
+ (fz^a,z^{a+1})& f\in\{c,c+1\},\ a\in\{2,4\}.
+ \end{array}
+\]
+For each pair take $u\in\{0,p,v,pv,v/p,v/p+p\}$. Apply the progression
+estimate to the nonzero polynomials among
+\[
+                     u/b,\qquad u/(yb),\qquad (u/y+y)/b.
+\]
+All have integer coefficients and zero constant term. Indeed each
+monomial of $u$ is divisible by $by$ with quotient of positive degree,
+including $z/f$ since $bf$ divides $l$. The largest exponent of $z$ is
+9 and $z$ has degree at most 20. The coefficients of $y,t,z$ are at
+most $l^3,l^7,l^{35}$ respectively. Thus the degrees are at most 180
+and the coefficients at most $l^{320}$. Even twice this last bound is
+below $T$, since $l\le(4t_{249})^3$ and $T=2^{t_{249}}$.
+For $1\le d\le H$ all $y,p,v,u$ are between zero and $U$, by the same
+estimates (at most two monomials in $u$, each bounded by
+$l^{316}H^{180}$).
+
+Given a two-coloring up to $E(H)$, use the coloring of $[-H,H]$ at
+$b(F+x)$, where $F=H+1+c(U+1)$. The estimate gives $d$ and a center
+$A=b(F+x)>c(U+1)$ with all the corresponding shifts red, after naming
+its color red. All positive numbers used below fit. Indeed they are
+bounded by $(b(F+H)+1)(U+1)^3$, below $(H+1)^{4000}<E(H)$ since
+$l,b,c\le H$ and $U\le(H+1)^{640}$.
+
+Suppose no required pair exists. Some $y\in Y$ is red, since otherwise
+$e,ce$ solve the problem in blue. For this $y$ we have red $A+u$ and
+blue $Ay+u$ for every listed $u$. In fact $y,A+u/y,A+u/y+y$ are red,
+forcing their corresponding product $y(A+u/y)$ blue.
+
+If $p,v$ have different colors then $pv$ must have the color of $v$.
+Take $C=A$ or $Ay$ of the color of $p$. Both $Cp$ and $Cp+v$ must
+have the other color, by using the pairs $p,C$ and $p,C+v/p$.
+If $pv$ has the color of $p$, then $Cpv$ has the other color too,
+by $pv,C$. Now $v,Cp$ solve the problem. All these pairs consist of
+multiples of $b$ with smaller term greater than $R$ and larger term
+greater than $2R$ times the smaller. This follows from the choice of
+$A$ and $c$, also for $e,ce$. These inequalities ensure the two
+injectivities and the required intersection since the product exceeds
+the sum.
+
+The first row of pairs shows that once a power of $t$ differs in color
+from $t$, that color persists through $t^{25}$. Thus $z=t$ or $t^5$
+has its first five powers of one color. If $fz^a$ has the other color,
+the second row propagates it through $fz^{2a+1}$. The last row forces
+that same product to have the color of $z^{a+1}$, a contradiction.
+Consequently $z^2,cz^2$ solve the problem, with sum $(c+1)z^2$ and
+product $cz^4$.
+
+\paragraph{Why the recursion fits at $q(5)$.}
+We detail the charge, since merely proving termination would lose the
+fixed index. Use the pairing $\pi$ of Lemma~\ref{lem:arrows}. Give a
+calculation with input list $(\alpha,i,n)$ and output $v$ a code formed
+by nesting $\pi$ on the right, listing the 202 input entries, $v$,
+$E(v)$ and then the two subcalculation codes, with a final zero.
+Use zero for both subcodes in a base case. In particular the code
+exceeds $E(v)$.
+
+Let $D(\alpha,i,n,v,w)$ check this calculation with code $w$. To make
+the bounded formula explicit, guess a bit string below $2^{w+1}$.
+For each $a\le w$ its bit must be one exactly if the following test
+succeeds. Unpack the indicated pairs by existentially naming entries
+and tails at most $a$ and checking the pairing equations, including
+the final zero. Check the field $E(v)$. For a base input check $v=n$
+and the zero subcodes. Otherwise require the two subcodes to be
+strictly smaller than $a$ with bits set. Unpack their inputs and
+outputs in the same way, checking the first input is $(\alpha,i-1,n)$
+with output $m$, the second input is $(\alpha[E(m)],E(m),E(m))$
+with output $v'$ and $v=E(v')$. The update uses a disjunction over
+the 200 positions of the last nonzero entry. Require bit $w$ and the
+stated outer data at $w$. This is triangular in $a$, so induction
+gives precisely the calculation predicate, independently of any
+larger bit bound. Uniqueness of unpacking follows from the power of
+two dividing a positive pair code.
+
+As in Lemma~\ref{lem:arrows}, use as true universal premises the two
+base constructors and one step constructor for each position. The
+step constructor assumes a vector with a successor at that position
+and zeros thereafter, and two positive $D$ instances for the recursive
+calls. It concludes the corresponding $D$ instance with the paired
+code above. These are bounded implications with their free variables
+universally closed. Their truth follows from the bit test, without
+assuming totality. Guard each term used in an instance by an equation
+to a fresh variable, including the code term for the conclusion.
+
+For $\forall\alpha\,\forall i\,\forall n\,\exists v,w\,D(\alpha,i,n,v,w)$
+use induction successively on the 200 coordinates, leaving the suffix
+and $i,n$ universal at each step. In the base branch substitute zero
+and continue. In the step branch continue with the successor, retaining
+the hypothesis at its predecessor for \emph{all} suffixes. With all
+coordinates fixed as zeros or successors, the zero vector is immediate.
+Otherwise induct on $i$ for all $n$. After the base, use the inner
+hypothesis at $n$ to obtain $m$ and its code. Use the retained hypothesis
+at the last successor with the new suffix and the final two arguments
+all $E(m)$. The corresponding step constructor closes the branch.
+These inductions can use counterexample variables as in
+Corollary~\ref{cor:hindman}, naming successor values by equations.
+The hypotheses and conclusions collide on whole copies of $D$.
+
+Here are coarse bounds for the unshared expansion. Each list has fewer
+than 210 pairs. Name each tail once by an equation in the unpacking
+test. Even repeating an unpacking for every coordinate in each of the
+200 alternatives gives fewer than $10^8$ pairing equations per test.
+A pairing or digit equation with variable arguments and an $E$ term
+has depth below $10^4$ using unary 1000. Nested code terms add fewer
+than 210 pairings. The logical expansions, guards, copies of $D$ and
+induction prefixes thus have depth below $10^{16}$, allowing ten
+logical levels per connective or bounded quantifier before expansion
+of its children. On a branch there are at most 201 inductions, with
+at most 202 variables to instantiate per retained hypothesis.
+For the constructors, even naming every subterm of the outer code
+and argument terms separately takes fewer than $10^8$ names per use
+(the pairing uses each argument once). The internal bit tests are
+never decomposed. For each name use term evaluation and the guarded
+equation, closing the contrary branch by equality. Counting even
+$10^6$ inferences per name or quantifier and including the universal
+premises gives fewer than $10^{20}$ levels. With branching at most
+four for proofs and syntax, the charge is below $2^{10^{23}}<T$.
+This is a paper estimate in the calculus of \S\ref{sec:logic}.
+
+Finally the inputs $(T,\ldots,T),2,T$ are within $X(5)$. A single
+request in Theorem~\ref{thm:game} gives a code $w<q(5)-1$ with
+$E(H)<w$. This proves the claimed comparison.
+
+\section{Bounding a gap between excluded minors}\label{sec:graphs}
+
+The coloring search stops as soon as a finite check succeeds. With
+excluded minors, finding every obstruction up to a given size leaves
+open whether another will appear. We first determine what can be
+bounded uniformly, without using Laver tables.
 
 Graphs are finite, simple and considered up to isomorphism. We include the
 empty graph. Write $G\preceq H$ for the minor relation and $|G|$ for the
@@ -1510,6 +1933,11 @@ lengths gives the claim.
 \end{proof}
 
 \section{One bound for arithmetic and graphs}\label{sec:joint}
+
+Can the gap between obstructions also be an interval on which arithmetic
+assertions have settled down? The two separate existence theorems need
+not select overlapping intervals. We search for a common interval by
+recording, at each failed attempt, a reason for failure.
 
 Fix primitive recursive binary codings of programs and $\ZFC$ proofs
 with primitive recursive syntax, parsing and proof checking. For program searches stated
@@ -1677,10 +2105,21 @@ input sizes. In neither case does a bound for the first good interval compute
 the last obstruction.
 
 \begin{thebibliography}{99}
+\bibitem{ABS}
+R.~Alweiss, M.~Bowen and M.~Sabok,
+\emph{Sums, products, and exponents in two-colorings of the naturals},
+\href{https://arxiv.org/abs/2512.09598v1}{arXiv:2512.09598v1},
+December 2025.
+
 \bibitem{F}
 H.~M. Friedman, \emph{Finite functions and the necessary use of large
 cardinals}, Ann. of Math. (2) \textbf{148} (1998), 803--893.
 \href{https://arxiv.org/abs/math/9811187}{arXiv:math/9811187}.
+
+\bibitem{TREE}
+H.~M. Friedman, \href{https://fomarchive.ugent.be/2006-March/010279.html}
+{\emph{273:Sigma01/optimal/size}}, Foundations of Mathematics mailing
+list, 28 March 2006, definition of $\Tree[k]$.
 
 \bibitem{G}
 \emph{Monochromatic finite sums and products in Peano arithmetic},

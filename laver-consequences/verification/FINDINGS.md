@@ -8,7 +8,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D2 | [Expanded note](../research/Laver_witnesses2.tex) | `c4ad4f3ac0aa075ea9509515a7adf985dd2671352ac3ce0a830ef76fd4452409` |
 | D3 | [0.1.0 manuscript retained in 0.2.0](https://github.com/cameronfreer/astra-6-3-math/blob/ddfa660924db69f23965056f19d15d39ef0b346b/laver-consequences/manuscript/laver-consequences.tex) | `4e17da2e9c7284617fce51e8f820b864642b200a9174619549961ae8300ad8e3` |
 | D4 | [0.3.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/25e2e6e2b4fc84bd415e4765234987d9584906cb/laver-consequences/manuscript/laver-consequences.tex) | `d7688839c9e79647698e44175c72c47f1e72814c50eb681212c86162950a4a96` |
-| D5 | [0.4.0 manuscript](../manuscript/laver-consequences.tex) | `79d2590de02eea9cc17ea384ec7d8f124e1b4fdb5256bdfed1b077d990ca13c7` |
+| D5 | [0.4.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/b7e839ba3b9e25ad51129c23d2314c450d8226f0/laver-consequences/manuscript/laver-consequences.tex) | `79d2590de02eea9cc17ea384ec7d8f124e1b4fdb5256bdfed1b077d990ca13c7` |
+| D6 | [0.5.0 manuscript](../manuscript/laver-consequences.tex) | `98665f701e04ad4047f6df107cddaeeccd7cf9f6fdf3f3404c35ba441f5433e7` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -51,3 +52,13 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I17 · D4, graph tree.** The 0.3.0 proof guide suggested that the use of forward comparisons could allow longer nodes. This was incorrect. Strictly increasing orders preclude any reverse minor. Replacing every optional graph on a failing interval by the corresponding failure preserves the remaining conditions. The theorem level_iff proves equivalence at every level. This supersedes the suggestion of a weaker comparison in I14. D5 also gives the finite collection argument needed to transfer the totality of the control function from H5.
 
 **I18 · D5, second author check.** Checked all 22 numbered statements against the [map](PROOF-MAP.md), the source applications and the proofs after the cap change. The new coloring argument uses a proof of the uniform finite statement in the relevant calculus. Neither a short tableau nor a PA derivation follows from running the Lean checker. H2–H4 still cover the external interpretation, synchronization and comparison hypotheses in §4. The source limitation on the optional Friedman implications persists. The mathematical review was by the authoring agent only.
+
+## 0.5.0 author audit
+
+**I19 · D5, visibility of the application.** The title and opening described proof machinery before showing the recent coloring application. D6 leads with the ordinary least interval, gives the outer TREE comparison separately from the stronger separated threshold, and identifies the bounded-period case. Checked the program inputs and output witnesses against H5. C33–C34 give the details.
+
+**I20 · D6, explicitness.** An eventual bound alone supplies no starting index here. The trial method computes one with preliminary threshold calls. Under the finite-order hypotheses a different argument uses two proof charges and three requests per iteration. The second reply must identify the least length to justify the exact composition. The fixed-index time bound in §5.2 has its own short majorant proof. None of these steps establishes a numerical tableau length for general sums and products. See C35–C36.
+
+**I21 · D6, numerical two-color proof.** Translating previously chosen centers could destroy their color relations. The final extension is chosen first via profiles, and the shorter construction is applied to the induced coloring. We also checked the step-zero case, the largest exponent and the extra divisions needed to force multiples. The first-threshold comparison uses a 200-coordinate recursion whose totality proof is counted separately from the polynomial argument. C37–C39 record the checks. The agent who proposed the finite construction reviewed §5.3 as a contributing author.
+
+**I22 · D6, scope.** Rechecked the abstract, introduction, examples, numbered results and consumers against the [proof map](PROOF-MAP.md). The new arguments are on paper. The formal sources, recorded axiom reports and two original notes are unchanged. There was no independent review.

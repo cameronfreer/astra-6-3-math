@@ -1,5 +1,7 @@
 # External inputs and applications
 
+For the current coloring inputs use the 0.3.0 revision below. The [opening comparison](../manuscript/laver-consequences.pdf#page=1) uses S and H5 under LT. The computable trial cutoff uses S and H1–H4 under LT. The iterated comparison uses the finite-order inputs of Corollary 16 and a uniform PA proof of the ordinary finite theorem. The two-color numerical bound in §5.3 uses none of them.
+
 Read for version 0.1.0 on 18 December 2026. The 0.3.0 changes below supersede the earlier applications of R1, H1, S and G where indicated. IDs below are used in the [claim inventory](CLAIMS.md). The [protocol](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md) is procedural. Hashes identify downloaded copies without redistributing them.
 
 ## R · Finite calculus and interpretation, assumed
@@ -62,3 +64,11 @@ Rechecked the nine source hashes above. The current protocol file has the same G
 * **H.** Compared the trial definition, eligibility and support against §§5.1–5.2, the retained pairing and earlier record edges against §8.1, and the nonstandard induction and internal assignment issues against §§8.3 and 9. Section 12 uses the first six cell coordinates and the seventh column entry for the last inequality. The change in the length of the prepended chain is internal to our §4.2. Checked Definition 14.1 and (18.1), (18.5), including the input bound x at most k. A collection argument, when used, is on input k itself. No result about an explicit standard numeral is attributed to the existential statement of Hu.
 * **S, G and A.** Compared Theorem 1.1, the statement labelled thm-fin, and the two tower corollaries with §5. The first is used only after forgetting separation. The second is sufficient for the PA input. A bounds the entire floor computation, and Lemma 18 concerns only its numerical majorant.
 * **RS and F.** Rechecked the [published graph minor statement](https://www.sciencedirect.com/science/article/pii/S0095895604000784) and its passage from sets to sequences via increasing orders. Rechecked Proposition B and the implications at 4.18 and 5.91 in the recorded journal-format copy. Both F implications remain conditional because the independent comparison with a complete publisher copy is unavailable. Neither is used for the core joint bound.
+
+## Opening applications · 0.5.0
+
+**TREE convention.** Harvey M. Friedman, [273:Sigma01/optimal/size](https://fomarchive.ugent.be/2006-March/010279.html), FOM, 28 March 2006, paragraph defining TREE[k]. The first tree has at most one vertex. Labels are preserved exactly and the binary infimum is the greatest common ancestor. We use the definition only. Section 5.1 gives the well-quasi-order and finite search arguments, without relying on numerical examples or proof-theoretic estimates from the post.
+
+**ABS method.** Ryan Alweiss, Matthew Bowen and Marcin Sabok, [Sums, products, and exponents in two-colorings of the naturals](https://arxiv.org/pdf/2512.09598v1), v1, 10 December 2025, §3.1, especially Remark 3.3 and Claims 3.4–3.5. The source motivates the two centers and the propagation of colors along powers. Section 5.3 proves the required finite statements directly with integral shifts, controlled ratios and a numerical polynomial progression bound. No preprint assertion is needed as a premise here.
+
+**Numerical scope.** The ordinary coloring paper at the end of §1 and after the compactness argument on p. 10 gives no numerical interval estimate there. Report 164, Theorem 1, gives a proposed uniform PA proof, with a discussion of least search following the proof outline. Neither its TeX length nor the length of a Lean development measures the §3.1 tableau. Hu (18.5) permits a cutoff depending on the proof. The time estimate A has an actual numerical majorant, used at $k=5$ in C36.
