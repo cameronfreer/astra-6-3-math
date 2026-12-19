@@ -75,6 +75,16 @@ def lean(work, replay):
     run(['lake', 'env', 'lean', 'Consequences.lean'], project)
     audit = run(['lake', 'env', 'lean', 'Check.lean'], project)
     require(audit == (ROOT / 'verification/axioms.txt').read_bytes(), 'Lean audit differs')
+    lines = audit.decode().splitlines()
+    expected = (project / 'Check.lean').read_text().count('#print axioms')
+    allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+    require(len(lines) == expected, 'Missing axiom report')
+    for line in lines:
+        if line.endswith('does not depend on any axioms'):
+            continue
+        report = re.fullmatch(r"'.+' depends on axioms: \[([^\]]*)\]", line)
+        require(report and set(report.group(1).split(', ')) <= allowed,
+                f'Unexpected axiom report {line}')
     print(audit.decode(), end='')
     if replay:
         # The 4.36.0 checker can crash on a package prefix. Replay leaf modules separately.

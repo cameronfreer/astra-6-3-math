@@ -1,6 +1,6 @@
 # Lean proof guide
 
-Lean 4.36.0, Std only. Run `lake build` and `lake env lean Check.lean` here. The [root module](Consequences.lean) imports both proof developments. The [axiom report](../verification/axioms.txt) concerns the declarations listed in [Check.lean](Check.lean). Mathematical hypotheses appear as parameters and must be read in the statements.
+Lean 4.36.0, Std only. Run `lake build` and `lake env lean Check.lean` here. The [root module](Consequences.lean) imports all local proofs. The [axiom report](../verification/axioms.txt) concerns the declarations listed in [Check.lean](Check.lean). Mathematical hypotheses appear as parameters and must be read in the statements.
 
 ## Graphs · §6
 
@@ -28,10 +28,33 @@ A graph of order n uses the labels 0 through n−1. Symmetry and the endpoint co
 | [Columns](Consequences/Columns.lean) | `Edge.trans`, `height_to_length`, `Chain.usable` | Definition 7, the chain after Lemma 8, and numerical availability |
 | [Budget](Consequences/Budget.lean) | `tower_index`, `budget`, `game_chain` | Tower height, explicit edge costs and the initial usable chain |
 | [Game](Consequences/Game.lean) | `Interpretation.play`, `adaptive` | Adaptive replies with arbitrary finite tuples, early stopping and simultaneous terminal tests |
+| [InsertionData](Consequences/InsertionData.lean), [Headroom](Consequences/Headroom.lean) | `Extra.room`, `Supplement.transport` | Cutoff congruences, strict reading and transport of the rest of (5) |
+| [Insertion](Consequences/Insertion.lean) | `rebuild`, `Stage.update`, `insertion` | Lemma 8, including the auxiliary low row and thinning to even positions |
+| [Projection](Consequences/Projection.lean) | `projected`, `adaptive_of_rows` | Cap reduction and composition with the game |
+| [Conditional](Consequences/Conditional.lean) | `Local.select`, `Local.move`, `adaptive` | Proposition 11 with sign choices and finite counterexamples |
+| [Intervals](Consequences/Intervals.lean), [Envelope](Consequences/Envelope.lean), [Schedule](Consequences/Schedule.lean) | `common_interval`, `costs_exist`, `theorem12`, `schedule_cost` | Theorem 12 for a finite schedule, least evidence bounds and iteration |
 
-There are two separate conditional arguments.
+The [additional build](../bridge/README.md) instantiates the row laws in a binary family from the pinned repository. It identifies threshold hits, derives the small configuration and translation, applies insertion and passes to the actual smaller table. Theorem `q5_edge` needs only the first-hit hypothesis given the family. For general k the remaining scale condition is a single finite nonvanishing for each relevant E. The square proof then forces every gap to be E. Existence of q(k) is always a separate condition.
 
-1. **Before insertion.** Supply `Rows` with application, composition, the capped action laws and critical points. `Orbit` supplies the first three values, an unsaturated top, translations and square scaling. Its elementary scales are $4^{2^i}=2^{2^{i+1}}$. The combination proof removes the highest bit of the exponent of four. `Low` retains just the inequalities and row equations of (5) needed here. Proposition 6 ends at the strict inequality below $j(4N)$ with a path of length $g(n)-n$. Identifying the model with actual Laver tables and proving the input laws remain external.
-2. **After insertion.** Supply the tall edge of Lemma 8 in the projected table. Index zero in the chain is the base, hence index $X+1$ is the first game column. The budget proof uses the constants from §3, including the full terminal reserve. Supply `Starts` to realize an empty context on this chain and `Interpretation` for the local logical operations. These include the arity bound, fixed peak bound, shortening, bounded correctness, negative simulation, cut and the single-variable consequences of abstraction. Lean derives the tuple moves and game by induction. It does not derive these interpretation rules from a tableau. The intended numerical limit is $q(k)-1$.
+For `q_adaptive` supply the local interpretation for each possible base in the smaller table. This includes arities, the peak bound, shortening, bounded correctness, simulation, cut, the single-variable abstraction rules and initialization on usable chains. The base may determine the interpretation. Lean derives the tuple moves, cost bounds and game. `Win` quantifies over future inputs after the current output and allows stopping at each history.
 
-`Win` is the alternating quantifier formulation of a winning strategy. The respondent chooses a tuple before future requests, and every history has a stopping condition. This result does not compute the strategy. Lemma 8's insertion, the actual finite interpretation, Theorems 12–14 and the coloring proof length at $q(5)$ remain outside the Lean development.
+For `q_interval` use the corresponding rules with premises, a successor request, a list of simple requests with least evidence costs, and a legal batch of tail tests satisfying the stated length and meaning conditions. `costs_exist` derives least costs from soundness for requests with true premises. The tag and padding of a reply preserve its maximum. The batch can include proofs whose additional premises are false. Only genuine requests contribute to the conclusion. Enumeration of actual proofs, soundness for that calculus and executable strategy extraction remain outside this development.
+
+## Coloring and simultaneous intervals · §§5–7
+
+* [Hindman](Consequences/Hindman.lean) uses positive terms in decreasing order, so nonempty sublists encode nonempty subsets. `finiteInterval` obtains a least length from `Bare`, the ordinary assertion for colorings of the positive integers. `finiteReduction` starts with a finite length M and uses exactly $r b(R+1)(3D+2)$ colors and $\max(d,2)$ terms. It preserves M with no compactness argument.
+* [Joint](Consequences/Joint.lean) gives the first empty level and simultaneous intervals from the graph minor theorem and eventual truth of finitely many tests. Each good interval of a node requires a graph. A failed test lets that interval pass without a graph. The one-way bad sequence condition suffices, so the tree can be larger than in §7. No labels for the classes or stabilization times enter the search.
+* [Diagonal](Consequences/Diagonal.lean) computes the increasing control from lists of total functions. `simultaneous` uses these lists and finite arrays of eventual tests as the data produced by reflection. The list of programs at k acts on all inputs through n for the bound at n. The number of classes is the value at k.
+* [Eventual](Consequences/Eventual.lean) names the two output bounds precisely. `corollary17` needs only the estimate for an ordinary coloring search in the unbounded case. The concrete `period_color` uses the first zero of the actual first row. For `theorem22`, `Search` specifies one plus the maximum of the first empty level's endpoint and any optional threshold. `BoundedOutput` requires the eventual witness estimate for that very search. The least level is unique. The common endpoint works for all families at each k.
+
+## What remains external
+
+| Input family | Exact role and limit |
+| --- | --- |
+| [Robertson–Seymour](../verification/SOURCES.md) | The sequence form of the graph minor theorem. No further graph theorem is assumed. |
+| [Hu](../verification/SOURCES.md) | Square nonvanishing for larger scales and the eventual bounds on the specified searches play different roles. Applying Hu to these searches still requires their arithmetic coding and proofs of totality. The fixed-trial results of §4 need additional interpretation and comparison arguments. |
+| Ordinary sums and products | The assertion `Bare` is an input. Using it in ZFC and providing a uniform PA proof for the effective cutoff are distinct requirements. |
+| Quantitative interpretation | Realization and initialization for the actual calculus, with sign selection for conditional proofs. The local hypotheses specify what to implement. |
+| Optional applications | Friedman's finite functions and the real-tower computation are separate external results. Neither is needed for the core graph or adaptive proofs. |
+
+These five groups organize dependencies. There are more than five independent assumptions across the paper. The Lean developments do not verify the coded proof systems, Theorems 13–14, Proposition 15, the specific proof length at $q(5)$, or the optional applications.

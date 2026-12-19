@@ -19,7 +19,7 @@ structure Orbit (T : Rows) (r : Nat) where
   top : T.act j (4 ^ r * 4) < T.cap
   shift : ∀ i, i < 4 ^ r * 4 → ∃ D, T.act D 0 = i ∧ T.act D 1 = i + 1
   square : ∀ i, let E := 4 ^ (2 ^ i)
-                E * E < T.cap → ∃ D, T.crit D = 1 ∧ ∀ x, x ≤ E → T.act D x = E * x
+                E ≤ 4 ^ r → E * E < T.cap → ∃ D, T.crit D = 1 ∧ ∀ x, x ≤ E → T.act D x = E * x
 
 theorem distance (a : T.Row) (n : Nat) (h : T.act a n < T.cap) :
     T.act a 0 + n ≤ T.act a n := by
@@ -108,7 +108,7 @@ theorem scales (a : Nat) (le : a ≤ r) : ∃ W, O.Scales W (4 ^ a) := by
       exact (Nat.log2_lt z).mp (Nat.lt_succ_self _)
     obtain ⟨W, hw⟩ := ih (a - b) (by omega) (by omega)
     have fits : 4 ^ b ≤ 4 ^ r := Nat.pow_le_pow_right (by decide) (by omega)
-    obtain ⟨D, dc, scale⟩ := O.square a.log2 (O.room fits)
+    obtain ⟨D, dc, scale⟩ := O.square a.log2 fits (O.room fits)
     let V := T.app O.j D
     have cv : T.crit V = 2 := by unfold V; rw [T.critical, dc, O.one]
     refine ⟨T.comp V W, ?_, ?_, ?_⟩

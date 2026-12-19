@@ -1,6 +1,6 @@
 # External inputs and applications
 
-Read for version 0.1.0 on 18 December 2026. IDs below are used in the [claim inventory](CLAIMS.md). The [protocol](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md) is procedural. Hashes identify downloaded copies without redistributing them.
+Read for version 0.1.0 on 18 December 2026. The 0.3.0 changes below supersede the earlier applications of R1, H1, S and G where indicated. IDs below are used in the [claim inventory](CLAIMS.md). The [protocol](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md) is procedural. Hashes identify downloaded copies without redistributing them.
 
 ## R · Finite calculus and interpretation, assumed
 
@@ -45,3 +45,11 @@ a40ba9fc1530b834ca9e5e305e63c22ab1e365a50b10b6dd9246385137237aa4  G TeX
 7c1efc131171eb39159f5b874516e597a1581bb73b8d4954b64fa7f533b403d7  A TeX
 5adc50e215819ed1266354c9f5624dbaf3b0ce5b4b1fb2b7aa476db5d486247e  F arXiv PDF
 ```
+
+## Revision 0.3.0 · 19 December 2026
+
+**R1 and H1.** The [bridge](../bridge/README.md) now compiles the required low-product and action proofs from R's pinned repository, including the finite family in Existence, DyadicBasics and ProofLength.ShortAction. For this interpretation R1 and the two translated point values are proved. For each required square scale E, H Lemma 11.1 at order $E^2+1$ gives image $E^2$ at E. The valuation is below the order, precisely the nonzero entry required by Squares. Conversely the bridge proves the entire needed block of equal gaps from that one entry. No such entry is used at the initial scale.
+
+**H2–H5.** We inspected the related [Lean growth statements](https://github.com/Rogerhu12/laver-reflection/blob/90b46bfe40481994ea73a3d79de9dd3b9ff8423b/LTF/Transfer/Growth.lean) and [finite witness argument](https://github.com/Rogerhu12/laver-reflection/blob/90b46bfe40481994ea73a3d79de9dd3b9ff8423b/LTF/GROWTH/Witness/Result.lean). These files are pointers for further work. The first gives derivations in coded PA. The second obtains a length inside a model. Applying those results to our output relations requires semantic decoding and supplying the corresponding totality proofs. Extracting a specific standard length with a PA certificate also requires the argument of §4. These sources are neither compiled by K4 nor used to discharge the assumptions.
+
+**S and G.** In the revised §5.1 S asks only for ZFC provability of the ordinary theorem with distinct terms and a common color for all the nonempty sums and products. This follows from the cited separated assertion by omission. For Corollary 16 the weaker sufficient assumption is a uniform PA proof of the ordinary finite interval theorem. G supplies more, giving the separated result directly. The elementary reduction preserves the interval length, as detailed in C27. The ZFC assumption alone gives no such PA proof here.

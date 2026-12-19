@@ -6,7 +6,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | --- | --- | --- |
 | D1 | [First note](../research/Laver_witnesses1.tex) | `d7b7be4a52abc7c31fbd83eb2f9ffc630442181525d91a8ad3d953d69b6c0bc9` |
 | D2 | [Expanded note](../research/Laver_witnesses2.tex) | `c4ad4f3ac0aa075ea9509515a7adf985dd2671352ac3ce0a830ef76fd4452409` |
-| D3 | [0.1.0 manuscript](../manuscript/laver-consequences.tex) | `4e17da2e9c7284617fce51e8f820b864642b200a9174619549961ae8300ad8e3` |
+| D3 | [0.1.0 manuscript retained in 0.2.0](https://github.com/cameronfreer/astra-6-3-math/blob/ddfa660924db69f23965056f19d15d39ef0b346b/laver-consequences/manuscript/laver-consequences.tex) | `4e17da2e9c7284617fce51e8f820b864642b200a9174619549961ae8300ad8e3` |
+| D4 | [0.3.0 manuscript](../manuscript/laver-consequences.tex) | `d7688839c9e79647698e44175c72c47f1e72814c50eb681212c86162950a4a96` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -31,3 +32,13 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I10 · C18, use of conditional Lean results.** The new graph proofs discharge the old padding and extremal assumptions given RS. The two Laver arguments still leave a gap at insertion. C21 and C22–23 identify their different hypotheses. The 30-declaration audit and the module guide distinguish logical axioms from mathematical parameters. The [original evidence](https://github.com/cameronfreer/astra-6-3-math/tree/c8736ec41f7f2ed9e4e476292fac1e059bf9d593/laver-consequences) remains unchanged.
 
 **I11 · Kernel replay.** The optional aggregate Lean 4.36.0 replay exited 139, including after increasing the shell stack and requesting one worker. All ten individual module replays succeeded. The aggregate crash is unexplained. The reproduction script includes the working per-module method. The clean build, statement audit and paper claims are unchanged.
+
+## 0.3.0 supplement
+
+**I12 · C24–25, representation of rows.** The equation asserting that left application by row zero preserves the index literally fails for indices at or above the size. The concrete operation reduces them. Removed this equation from the row assumptions. Transport gives the identity action and agreement gives the required congruence. The initialization and subsequent reconstruction use these facts. K4 now derives the projected edge and closes the insertion gap of I10.
+
+**I13 · C11 and C27–28, strength of the coloring input.** A bare monochromatic configuration need not itself be separated. Refining by residues and integer bins handles this on the very same finite interval with an explicit palette. D4 replaces the separated input with the ordinary theorem at the appropriate proof strength. Rechecked the change of parameters, the effective cutoff argument and both uses of S in §§5 and 7. The PA proof-length question remains open.
+
+**I14 · C26 and C29, interpretation and growth.** Theorems about abstract transitions and finite lists do not certify that all short proofs give those transitions or that the lists can be reflected in the required theory. The new statements make those data explicit. The bridge discharges the finite table portion only. The graph search can omit every entry where the arithmetic test fails, and allowing the weaker bad sequence condition still suffices. No bound on stabilization times is used by the level test.
+
+**I15 · D4, assembly.** Rechecked the unchanged title, abstract, standing assumptions and numbering against the new §5.1 and its consumers. The [formal dependency guide](../lean/README.md) separates the formal results from paper claims and lists unresolved applications. The author and contributing agents performed the checks. There was no independent referee.

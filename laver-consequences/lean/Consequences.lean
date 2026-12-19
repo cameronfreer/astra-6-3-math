@@ -1,2 +1,4 @@
 import Consequences.Runs
-import Consequences.Game
+import Consequences.Projection
+import Consequences.Schedule
+import Consequences.Diagonal
