@@ -9,7 +9,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D3 | [0.1.0 manuscript retained in 0.2.0](https://github.com/cameronfreer/astra-6-3-math/blob/ddfa660924db69f23965056f19d15d39ef0b346b/laver-consequences/manuscript/laver-consequences.tex) | `4e17da2e9c7284617fce51e8f820b864642b200a9174619549961ae8300ad8e3` |
 | D4 | [0.3.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/25e2e6e2b4fc84bd415e4765234987d9584906cb/laver-consequences/manuscript/laver-consequences.tex) | `d7688839c9e79647698e44175c72c47f1e72814c50eb681212c86162950a4a96` |
 | D5 | [0.4.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/b7e839ba3b9e25ad51129c23d2314c450d8226f0/laver-consequences/manuscript/laver-consequences.tex) | `79d2590de02eea9cc17ea384ec7d8f124e1b4fdb5256bdfed1b077d990ca13c7` |
-| D6 | [0.5.0 manuscript](../manuscript/laver-consequences.tex) | `98665f701e04ad4047f6df107cddaeeccd7cf9f6fdf3f3404c35ba441f5433e7` |
+| D6 | [0.5.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/a840240f3b143d01f64b25fac6b61021def623b8/laver-consequences/manuscript/laver-consequences.tex) | `98665f701e04ad4047f6df107cddaeeccd7cf9f6fdf3f3404c35ba441f5433e7` |
+| D7 | [0.6.0 manuscript](../manuscript/laver-consequences.tex) | `aaa8c422045f303f2d5b80615c643a63a4b93b4f7423ba5272f10adb7b5c97bc` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -62,3 +63,9 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I21 · D6, numerical two-color proof.** Translating previously chosen centers could destroy their color relations. The final extension is chosen first via profiles, and the shorter construction is applied to the induced coloring. We also checked the step-zero case, the largest exponent and the extra divisions needed to force multiples. The first-threshold comparison uses a 200-coordinate recursion whose totality proof is counted separately from the polynomial argument. C37–C39 record the checks. The agent who proposed the finite construction reviewed §5.3 as a contributing author.
 
 **I22 · D6, scope.** Rechecked the abstract, introduction, examples, numbered results and consumers against the [proof map](PROOF-MAP.md). The new arguments are on paper. The formal sources, recorded axiom reports and two original notes are unchanged. There was no independent review.
+
+## 0.6.0 author audit
+
+**I23 · D6, location and scope.** The introductory comparison and the fixed-index proof were outside the numbered results. D7 gives Theorems A and B on page 1 and Theorem C in §5.1. The two claims in B now have separate proofs. The table on page 4 lists the inputs and the proof map links the statements to their arguments. C43 records the concordance check.
+
+**I24 · D6, cost of the recursion proof.** The former budget gave slack for subterm naming but left the conversion of guarded equations and the two recursive calls implicit. D7 specifies the two base premises, one step premise per coordinate and the generation of each branch. Naming the entire code term gives exactly the required guard. The count includes arithmetic side proofs and the syntax of the premises. C40–C42 recheck the estimate and the final application of Theorem 1. This remains an author-checked paper derivation. It provides no charge for the general 32-color theorem.

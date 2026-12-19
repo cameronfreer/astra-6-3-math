@@ -1,17 +1,19 @@
 # Project scope
 
-Version 0.5.0 is a submission to `elliotglazer/astra-6-3-math` from the Laver branch of `cameronfreer/astra-6-3-math`. The files are confined to `laver-consequences/`. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources and assumptions](lean/README.md), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). The submission implies no attribution of authorship to the maintainers or claim of priority. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
+Version 0.6.0 is a submission to `elliotglazer/astra-6-3-math` from the Laver branch of `cameronfreer/astra-6-3-math`. The files are confined to `laver-consequences/`. It includes the [complete manuscript](manuscript/laver-consequences.tex), [PDF](manuscript/laver-consequences.pdf), [Lean sources and assumptions](lean/README.md), finite-table check, [inventory](verification/CLAIMS.md) and [development record](RESEARCH.md). The submission implies no attribution of authorship to the maintainers or claim of priority. The protocol is [edition 2 as amended on 16 December](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md).
 
 ## Statements under review
+
+The [assumptions table](manuscript/laver-consequences.pdf#page=4) lists sufficient inputs for each result. Theorems A–C have paper proofs. The previous numbers 1–22 are unchanged.
 
 Work in ZFC with ordinary natural numbers including zero. Order $m$ means $2^m$ elements, indexed by residues, zero last. The partial threshold $q(k)$ minimizes over positive orders. LT means totality of this function. Arithmetic witnesses are numerical tuples and inequalities on tuples apply to every component.
 
 The [opening example](manuscript/laver-consequences.pdf#page=1) uses $W(n)=\mathrm{TREE}(S_0(\mathrm{TREE}(n),\mathrm{TREE}(n)))$ for positive inputs and zero at zero. Here $S_0$ is the ordinary least interval length. Section 5.1 proves the following on paper.
 
-* Under S and H5, LT implies $W(k)<q(k)-1$ eventually. With S and H5 alone, $W(p_m)<m$ eventually. Under S, LT and H1–H4 the trial method supplies a cutoff using preliminary threshold calls.
-* Under the assumptions of Corollary 16, let $A$ bound the two uniform proof charges specified in §5.1. Then $W^{\circ j}(n)<q(k)-1$ whenever $n,j\ge1$, $k\ge5$, $q(k)$ exists, $A\le L(k)$ and $\max(n,3j)\le X(k)$. The index is explicit in the proof charges. We have no numerical estimate of them.
+* **Theorem A.** Under S and H5, LT implies $W(k)<q(k)-1$ eventually. With S and H5 alone, $W(p_m)<m$ eventually. Under S, LT and H1–H4 the trial method supplies a cutoff using preliminary threshold calls.
+* **Theorem C.** Under the assumptions of Corollary 16, let $A$ bound the two uniform proof charges specified in §5.1. Then $W^{\circ j}(n)<q(k)-1$ whenever $n,j\ge1$, $k\ge5$, $q(k)$ exists, $A\le L(k)$ and $\max(n,3j)\le X(k)$. The index is explicit in the proof charges. We have no numerical estimate of them.
 
-Section 5.3 gives a numerical bound independent of any Laver hypothesis. For $1\le b\le t_{249}$ and $2\le R\le t_{249}$, the separated threshold $S(2,2,b,1,R)$ is at most $E(H)$ with $H$ given by the 200-coordinate recursion there. The comparison $E(H)<q(5)-1$ assumes R, the row hypotheses of H and existence of $q(5)$. Its proof charge is estimated on paper.
+**Theorem B(1)** gives a numerical bound independent of any Laver hypothesis. For $1\le b\le t_{249}$ and $2\le R\le t_{249}$, the separated threshold $S(2,2,b,1,R)$ is at most $E(H)$ with $H$ given by the 200-coordinate recursion there. **Theorem B(2)** compares $M_*=E(H)$ with $q(5)-1$. The strict upper bound assumes R, the row hypotheses of H and existence of $q(5)$. The [tableau and count](manuscript/laver-consequences.pdf#page=24) cover the totality of the numerical recursion.
 
 The numbered results use the following conventions and parameters.
 
