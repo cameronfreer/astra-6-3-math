@@ -1,4 +1,5 @@
 import RowTail
+import NextBit
 
 open Laver.Dynamics.Words
 #print axioms tables_agree
@@ -58,3 +59,13 @@ open Laver.Dynamics.Cert
 #print axioms moves_count
 #print axioms row_tail
 #print axioms row_tail_256
+
+open Laver.Dynamics
+#print axioms low_actions
+#print axioms fourth_of_next_bit
+#print axioms row_kernel
+#print axioms fibers_zero
+#print axioms Fibers.step
+#print axioms Fibers.size
+#print axioms sizes_of_next_bit
+#print axioms g23

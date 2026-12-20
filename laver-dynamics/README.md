@@ -2,7 +2,7 @@
 
 Research draft 0.2.0 · 20 December 2026
 
-How much of a Laver table does a random endomorphism see? Biane's data put over half the mass at four entries. The proposed answer gives a probability law on finite powers of two and an error bound for approximating it by a finite table.
+A random endomorphism of the inverse limit almost surely has finite image, yet its expected image size is infinite. The finite question has a striking jump. Four strict image drops under one endomorphism of a finite faithful monogenic shelf are possible on 32 elements. For five, even a tower of 32 twos is too small.
 
 | Paper | Files | Start here |
 | --- | --- | --- |

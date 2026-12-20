@@ -1,6 +1,6 @@
 # Lean supplement to the Laver papers
 
-Lean 4.36.0 · 101 audited declarations · [proof inventory](../verification/CLAIMS.md)
+Lean 4.36.0 · 109 audited declarations · [proof inventory](../verification/CLAIMS.md)
 
 The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [limiting law](HaarRows.lean) also holds without LT. The theorem `limiting_law` gives a sequence of limiting row frequencies summing to one. The theorems `haar_stabilizes` and `haar_tail` concern normalized Haar measure on $\mathbb Z_2$. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
 
@@ -93,4 +93,4 @@ The theorem `square_estimates` supplies both predicates defined in [Reset](Reset
 
 [Atoms](Atoms.lean) defines the scan on labels with generator one larger. Its invariant tracks a consecutive run and the maximum valuation among covering rows. [Factors](Factors.lean) gives the canonical product with decreasing valuations. [Intervals](Intervals.lean) proves that a run of $2^k+1$ forces an earlier crossing of $2^k$ and proves `runs_iff_LT`. No reflection hypothesis enters. The density argument and binary weight estimate remain on paper.
 
-[Fourth](Fourth.lean) uses an odd label and three explicit values of the truncated action at the successor level. It proves the cutoff for a fourth drop at every level and computes two iterates at the row label. The next-bit hypothesis for the proposed example remains open. See the [audit](../verification/DIAGONAL.md).
+[Fourth](Fourth.lean) uses an odd label and three explicit values of the truncated action at the successor level. It proves the cutoff for a fourth drop at every level and computes two iterates at the row label. [NextBit](NextBit.lean) derives the first two values for $g=2^{256}-3$ using the square estimate and proves the exact image sizes. Its theorem `g23` assumes only the next bit at level $2^{2048}+1$. The proof counts images by enumerating residue classes, with injectivity and surjectivity onto each image. The next-bit identity itself remains open in Lean. See the [audit](../verification/DIAGONAL.md).

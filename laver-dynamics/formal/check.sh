@@ -42,7 +42,7 @@ if [[ $# -ge 2 ]]; then
     python3 bytes_cert.py "$work/ByteData.lean"
     (cd "$work" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true \
         -o ByteData.olean ByteData.lean)
-    for module in ByteCheck Seed Decay Coupling FiniteTail RowTail; do
+    for module in ByteCheck Seed Decay Coupling FiniteTail RowTail NextBit; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
     lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"
