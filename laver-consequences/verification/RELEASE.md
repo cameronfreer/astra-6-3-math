@@ -1,8 +1,8 @@
-# Research snapshot 0.12.0 · 20 December 2026
+# Research snapshot 0.13.0 · 20 December 2026
 
-**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The [0.11.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/fe2192192d7173db39d68146ec88393a6e0e4d06/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper.
+**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The [0.12.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/e6e5667e71655027a168188f2acdd280fb81938e/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper.
 
-This revision adds [A and C](../lean/README.md) to K2 and K4. It proves the tree theorem, derives the two comparisons under their stated inputs and verifies the three calls per iteration. See [C63–C67](CLAIMS.md) and [I39–I41](FINDINGS.md). The separate B, D and E sources and reports are unchanged from 0.11.0.
+This revision implements the [two search checkers](../lean/Consequences/CheckedSearch.lean), verifies their use in C and formalizes the [outer arithmetic formula](../bridge/TraceFormula.lean) given the trial formulas. See [C68–C72](CLAIMS.md) and [I42–I44](FINDINGS.md). The separate B, D and E sources and reports are unchanged from 0.12.0.
 
 ## Reproduction
 
@@ -16,13 +16,13 @@ Without flags this checks the manifest, local document links, proof map numberin
 
 **K1 · Finite arithmetic.** [low_rows.py](low_rows.py) constructs the 32 by 32 residue table by descending recursion. A separate verifier checks the range, all successor equations and all 32 cubed distributivity equations. Uniqueness in §1 identifies this table. Columns 1 through 4 of row 1 give 2, 12, 14, 16, so columns 1, 2, 4 have valuations 1, 2, 4. Setting the fourth entry to zero forces rejection by the distributivity check. [Expected output](low_rows.txt). This uses Python integer and list semantics. No experimental large threshold is used.
 
-**K2 · Lean.** The script runs `lake build`, `lake env lean Consequences.lean` and `lake env lean Check.lean` in a clean copy of [lean](../lean/Consequences.lean). The [audit](axioms.txt) records the transitive axiom output for the 80 declarations. Only propext, Quot.sound and Classical.choice occur. No placeholders or external certificates are used. The Lean kernel and standard library are trusted for this supplement. See [C18–C32 and C63–C67](CLAIMS.md) for what the formal statements mean. The paper stands separately.
+**K2 · Lean.** The script runs `lake build`, `lake env lean Consequences.lean` and `lake env lean Check.lean` in a clean copy of [lean](../lean/Consequences.lean). The [audit](axioms.txt) records the transitive axiom output for the 100 declarations. Only propext, Quot.sound and Classical.choice occur. No placeholders or external certificates are used. The Lean kernel and standard library are trusted for this supplement. See [C18–C32 and C63–C72](CLAIMS.md) for what the formal statements mean. The paper stands separately.
 
 For an additional replay, add `--replay` to the command above. The package-wide invocation of `leanchecker Consequences` exited with signal 11 on this host. K2 uses the normal Lean build and axiom audit. The optional replay instead uses a fresh `lake env leanchecker Consequences.ModuleName` process for each proof module and checks every exit code. The root file only imports modules. This is a second pass by the same Lean kernel, with the imported environment trusted at each step.
 
 **K3 · Documents.** [check.py](check.py) invokes pdflatex three times with shell escape disabled. The source suppresses timestamps, trailer identifiers and optional build metadata. A warning, missing glyph, overfull box or byte mismatch fails the rebuild. Different TeX distributions or fonts may change the bytes. A successful rebuild does not check the mathematics.
 
-**K4 · Concrete tables.** The [separate check](../bridge/README.md) uses the same Lean kernel with a clean checkout at the revision specified there. From the project directory run `python3 bridge/build.py PATH_TO_LAVER_TABLE_RESULTS`. The [builder](../bridge/build.py) compiles the required source modules in dependency order and checks the axiom reports of the bridge files, including the upstream construction. [All 21 reports](bridge-axioms.txt) passed. These are additional to the 29 local modules replayed in K2. No upstream binary artifacts or external certificates enter K4.
+**K4 · Concrete tables.** The [separate check](../bridge/README.md) uses the same Lean kernel with a clean checkout at the revision specified there. From the project directory run `python3 bridge/build.py PATH_TO_LAVER_TABLE_RESULTS`. The [builder](../bridge/build.py) compiles the required source modules in dependency order and checks the axiom reports of the bridge files, including the upstream construction. [All 30 reports](bridge-axioms.txt) passed. These are additional to the 34 local modules replayed in K2. No upstream binary artifacts or external certificates enter K4.
 
 **K5 · Theorem D.** The [separate checker](../theorem-d/README.md) uses Lean 4.33.0-rc1 and two clean, pinned source checkouts. The interface check covers the numerical comparison and both ranges with the exact reflection deduction as a theorem parameter. The [eight reports](../theorem-d/TheoremD/Audit.lean) use only propext, Classical.choice and Quot.sound. The full check passed after building Goucher’s project (3,855 Lake jobs). It supplies bounded_reflection and checks [three final statements](../theorem-d/Audit.lean). All three have only the same standard axioms. See the [eleven reports](theorem-d-axioms.txt). Goucher’s theorem is imported as a proof. No additional mathematical hypothesis beyond the period crossing enters the fixed charge result. K5 is separate from K2 and K4.
 
@@ -32,9 +32,9 @@ For an additional replay, add `--replay` to the command above. The package-wide 
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [TeX](../manuscript/laver-consequences.tex) | `bc0fedb34d47dffd966a2933c723066bd30ad1965d827fd95fdbfe3d73be27fc` |
-| [PDF](../manuscript/laver-consequences.pdf) | `50fda6ef938c9027ce962ecb1e347cbdbcc60b2872a8e4b8bf652b03b9f5d65c` |
-| [Lean import root](../lean/Consequences.lean) | `e72cfdcffa41e87fad379fff87d9a502f820fe88ca3e09f032fb58fd70107954` |
+| [TeX](../manuscript/laver-consequences.tex) | `46c65b271e5003241270e6aa8b991349cfa844397e0b2be6d2d80abf85df28cb` |
+| [PDF](../manuscript/laver-consequences.pdf) | `d1a889e010a60ef04636a54609d140327a57bcdccd67051e7b22047d979f3970` |
+| [Lean import root](../lean/Consequences.lean) | `66ccd073ef75c84ee9b6143a67bb3a0181b78371e692f1ddbb64cec66ca32025` |
 | [Table checker](low_rows.py) | `47d7dd089ce64ced66f25e78b91acbdc01ed6aa1384afa507b1651d9ea822ee1` |
 
-Large finite procedures in the paper are specified by generators and termination arguments. The game, trial search, Ramsey thresholds, tower floors and graph extrema were not evaluated. The §5.3 recursion is specified symbolically. Lean bounds it directly. There is no machine-checked tableau or numerical estimate for the general coloring theorem.
+Large finite procedures in the paper are specified by generators and termination arguments. The executable tests include TREE at zero, one and two, and small coloring cases. No large instance of the game, Hu trial search, Ramsey thresholds, tower floors or graph extrema was evaluated. The §5.3 recursion is specified symbolically. Lean bounds it directly. There is no machine-checked tableau or numerical estimate for the general coloring theorem.

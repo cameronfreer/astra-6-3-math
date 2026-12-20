@@ -248,7 +248,7 @@ Reports \cite{G,A} are proposed proofs in collections maintained by
 Elliot Glazer. Lean checks B and D in full, using \cite{Q} for B(2)
 and D and \cite{R} for the extension of D. It checks the tree theorem
 and the deductions in A from S and a growth bound, in C from local rules
-and sound traces, and in E from a charge bound using \cite{Q}. The row
+for the checked searches, and in E from a charge bound using \cite{Q}. The row
 construction needs one nonzero product per scale, none for $5\le k\le16$.
 See \texttt{verification/PROOF-MAP.md} for the remaining inputs.
 
@@ -1442,20 +1442,20 @@ symbol count.
 
 \paragraph{An index for every input.}
 There is a second route to the opening bound under the hypotheses of
-Corollary~\ref{cor:hindman}. It requires no trial search, no $\LT$ and
+Corollary~\ref{cor:hindman}. It requires no Hu trial search, no $\LT$ and
 no preliminary values of $q$. We give the cost in terms of two proof
 lengths so that a better proof improves the bound directly.
 
-Use the two uniform statements that for every positive $u$ there exists
-an output equal to $\Tree(u)$, respectively $S_0(u,u)$. Use zero at
-zero. In each case require a complete successful trace of the indicated
-deterministic search as a second output. The check is bounded. For
-example, code a list of configurations as equal-width binary blocks with
-the width and count included in the code. Require the initial and final
-configurations and check each transition by bounded digit extraction.
-For trees enumerate labelled parent lists of each permitted size, test
-maps on vertices and stop at the first empty level, returning the
-preceding length. For colorings stop at the first successful length.
+For each search request the answer $y$ and a history $c$. On input $u>0$ the
+tree trial $i$ tests emptiness of level $d=i+1$. In base $D=u+d+1$, use
+$d(1+2d)$ digits for sizes and padded lists of parents and labels. Number
+parents before children. An embedding takes at most $d$ digits and paths
+of length at most $d$ suffice to check meets. The coloring trial $i$ tests
+whether $[1,i]$ works for $u$ colors and $u$ terms as above. Both searches
+stop at the first success, immediately at zero for $u=0$. In base $b=2(y+2)$
+require $\lfloor c/b^{y+1}\rfloor=1$ and digit $i$ equal to $2(i+1)$ plus
+the trial bit for $0\le i\le y$. Require success exactly at $y$ in this range.
+Lean checks this bounded formula given formulas for the two trials.
 
 Both statements have proofs in pure $Z_\omega$. For colorings use the
 uniform finite $\PA$ theorem, bounded testing and least search, with the
@@ -1493,12 +1493,12 @@ For \emph{every} $k\ge K_A(n,j)$ for which $q(k)$ exists,
 \]
 \end{application}
 \begin{proof}
-Both $L$ and $X$ are nondecreasing and unbounded. Starting at $n$, request the tree
-value, the diagonal coloring threshold at that value, and the tree value
-at the reply. Each output is an admissible next input and determinism
-fixes its value. Repeat this block $j$ times in Theorem~\ref{thm:game}.
-This is why we asked for the \emph{least} coloring threshold. No
-monotonicity estimate for $\Tree$ is needed.
+Both budgets are nondecreasing and unbounded. Request the tree value at $n$,
+the least diagonal coloring threshold there and the tree value at that reply.
+Each answer is a legal next input. Repeat $j$ times in Theorem~\ref{thm:game}.
+Minimality fixes each answer without using monotonicity of $\Tree$.
+In fact for $y=W^{\circ j}(n)$ the last history gives the stronger bound
+$(2(y+2))^{y+1}\le c<q(k)-1$ for this coding.
 \end{proof}
 
 With $\log_2^* y=\min\{i:t_i\ge y\}$, $k=\max(5,\log_2^*\max(A,n,3j))$

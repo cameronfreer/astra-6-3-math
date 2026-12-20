@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.12.0
+# Research handoff · 0.1.0 through 0.13.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -114,3 +114,9 @@ The main question for [A](lean/Consequences/TheoremA.lean) was whether the growt
 For [C](lean/Consequences/TheoremC.lean) we initially assumed the infinite coloring theorem separately. The winning strategy already supplies successful traces, so we removed that premise and retained success for every iteration in the conclusion. This also gives [A from the two requests](bridge/Concrete.lean#L197) when the requisite local rules are available. The strict first-hit bound needs only the particular crossing. For the period statement we use ordinary finite existence below the cutoff.
 
 The next step on this route is to implement the bounded arithmetic checkers for the two searches and prove their soundness against `Result` and `Diagonal`. Formalizing the two pure proofs, bounding their charges and supplying the quantitative interpretation are further tasks. The [audit](verification/FINDINGS.md) records where these issues enter.
+
+## Coding the two requests · 0.13.0
+
+A trial can be checked by finite enumeration. Recording one digit per trial therefore suffices. The [search proof](lean/Consequences/CheckedSearch.lean) identifies the answer with the desired extremum, and the [upstream formula](bridge/TraceFormula.lean) checks the complete history given the trial predicate. Retaining the final history in the game yields the stronger bound on page 20. It applies to the proof charges for this encoding.
+
+The remaining representation problem has two precise targets. Construct a bounded two-variable formula satisfying `Represents` for each operation. For coloring, encode colorings and candidate lists as bounded strings and prove that submasks test exactly the sublists in [ColorTest](lean/Consequences/ColorTest.lean). For trees, relate the padded parent lists on pages 19–20 to the vertex paths in [TreeTest](lean/Consequences/TreeTest.lean). The [node equations](bridge/TraceFormula.lean#L128) then give the statement sizes. The pure derivations and their quantitative interpretation remain separate work.

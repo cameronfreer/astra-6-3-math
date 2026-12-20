@@ -4,36 +4,37 @@ import Consequences.Kruskal
 namespace Consequences.Forest
 open Compactness
 
-private def lists {α : Type} (xs : List α) : Nat → List (List α)
+/-- Retain only child lists that fit the total vertex budget. -/
+private def lists {n : Nat} (xs : List (Tree n)) : Nat → List (List (Tree n))
   | 0 => [[]]
-  | k+1 => [] :: xs.flatMap (fun x ↦ (lists xs k).map (x :: ·))
+  | k+1 =>
+    let tails := lists xs k
+    [] :: xs.flatMap fun x ↦
+      (tails.filter fun ys ↦ decide (nodes x + (ys.map nodes).sum ≤ k+1)).map (x :: ·)
 
-private theorem lists_mem {α : Type} {xs ys : List α} {k : Nat} (le : ys.length ≤ k)
-    (sub : ∀ y ∈ ys, y ∈ xs) : ys ∈ lists xs k := by
+private theorem lists_mem {n : Nat} {xs ys : List (Tree n)} {k : Nat}
+    (le : (ys.map nodes).sum ≤ k) (sub : ∀ y ∈ ys, y ∈ xs) : ys ∈ lists xs k := by
   induction k generalizing ys with
-  | zero => simp at le; simp [le,lists]
+  | zero =>
+    cases ys with
+    | nil => simp [lists]
+    | cons y ys => cases y; simp [nodes] at le
   | succ k ih =>
     cases ys with
     | nil => simp [lists]
     | cons y ys =>
-      simp only [lists,List.mem_cons,List.mem_flatMap,List.mem_map]
-      refine Or.inr ⟨y,sub _ (by simp),ys,ih ?_ ?_,rfl⟩
-      · simpa using le
-      · exact fun z hz ↦ sub z (List.mem_cons_of_mem _ hz)
+      simp only [List.map_cons,List.sum_cons] at le
+      have pos : 0 < nodes y := by cases y; simp [nodes]
+      simp only [lists,List.mem_cons,List.mem_flatMap,List.mem_map,List.mem_filter,
+        decide_eq_true_eq]
+      refine Or.inr ⟨y,sub _ (by simp),ys,⟨ih (by omega) ?_,le⟩,rfl⟩
+      exact fun z hz ↦ sub z (List.mem_cons_of_mem _ hz)
 
 def trees (n : Nat) : Nat → List (Tree n)
   | 0 => []
   | k+1 => (List.finRange n).flatMap fun a ↦ (lists (trees n k) k).map (.node a)
 
 variable {n k : Nat}
-
-private theorem count (xs : List (Tree n)) : xs.length ≤ (xs.map nodes).sum := by
-  induction xs with
-  | nil => simp
-  | cons t xs ih =>
-    cases t
-    simp only [List.length_cons,List.map_cons,List.sum_cons,nodes]
-    omega
 
 theorem enumerated (t : Tree n) (le : nodes t ≤ k) : t ∈ trees n k := by
   induction k generalizing t with
@@ -46,7 +47,7 @@ theorem enumerated (t : Tree n) (le : nodes t ≤ k) : t ∈ trees n k := by
       rw [trees]
       apply List.mem_flatMap.mpr
       refine ⟨a,List.mem_finRange _,List.mem_map.mpr ⟨xs,?_,rfl⟩⟩
-      exact lists_mem (Nat.le_trans (count xs) l) fun x h ↦ ih x (Nat.le_trans (child_lt h) l)
+      exact lists_mem l fun x h ↦ ih x (Nat.le_trans (child_lt h) l)
 
 private theorem stable {α : Type} (l : List α) (f : Nat → α) {P : Nat → Prop}
     (often : Often P) (mem : ∀ n, P n → f n ∈ l) :
@@ -66,7 +67,7 @@ def Level (n k : Nat) :=
   ∃ x : Fin k → Tree n, (∀ i, nodes (x i) ≤ i.val+1) ∧
     ∀ i j, i.val < j.val → ¬ Emb (x i) (x j)
 
-private theorem truncate {l : Nat} (h : Level n k) (le : l ≤ k) : Level n l := by
+theorem truncate {l : Nat} (h : Level n k) (le : l ≤ k) : Level n l := by
   obtain ⟨x,bad,anti⟩ := h
   let f (i : Fin l) : Fin k := ⟨i.val,by omega⟩
   exact ⟨fun i ↦ x (f i),fun i ↦ bad (f i),fun i j ↦ anti (f i) (f j)⟩

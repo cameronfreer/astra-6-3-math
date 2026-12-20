@@ -2,7 +2,7 @@ import Tables
 import Consequences.Projection
 import Consequences.Schedule
 import Consequences.Concordance
-import Consequences.TheoremC
+import Consequences.CheckedSearch
 
 /-! Apply the abstract edge theorem in the smaller *actual* table. -/
 namespace Consequences.Tables
@@ -222,6 +222,28 @@ theorem period_A_of_games {t : Traces} {a b : Nat}
   rw [← LeastInterval.eq works] at low
   exact extend_interval works.1 (Nat.le_trans (Forest.lower _) (Nat.le_of_lt low))
 
+/-- Concrete trace verifier. At positive iteration counts its last
+history yields a stronger bound on the value than the answer alone. -/
+theorem q_checked {a b n j k : Nat} (hk : K (max a b) n j ≤ k)
+    (q : QAt F m k) (data : Available F m checked a b k) :
+    Completed n j ∧ endpoint TreeColor.W n j < m-1 ∧
+      (0 < j → (2*(endpoint TreeColor.W n j+2))^(endpoint TreeColor.W n j+1) < m-1) := by
+  have lo := scale_low (Nat.le_trans (K_spec _ _ _).1 hk)
+  exact theoremC_checked hk fun ha hb ↦
+    q_adaptive F m k _ q lo data.1 checked.requests (data.2 ha hb)
+
+theorem q5_checked {a b n j : Nat}
+    (small : max (max a b) (max n (3*j)) ≤ tower 250) (q : QAt F m 5)
+    (rules : a ≤ TreeColor.budget 5 → b ≤ TreeColor.budget 5 →
+      ∀ B, ∃ I : Interpretation checked.requests (TreeColor.budget 5) (m-1),
+        Starts (rows F (m-1)) B I) :
+    Completed n j ∧ endpoint TreeColor.W n j < m-1 ∧
+      (0 < j → (2*(endpoint TreeColor.W n j+2))^(endpoint TreeColor.W n j+1) < m-1) :=
+  theoremC_checked (Nat.le_of_eq (K_five small)) fun ha hb ↦
+    q5_adaptive F m q checked.requests (rules ha hb)
+
+#print axioms q_checked
+#print axioms q5_checked
 #print axioms q_diagonal
 #print axioms period_A_of_games
 #print axioms q5_edge

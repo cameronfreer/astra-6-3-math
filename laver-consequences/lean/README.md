@@ -10,17 +10,29 @@ Start with [TheoremA](Consequences/TheoremA.lean) for the two comparisons and [T
 | --- | --- | --- |
 | Minimal bad sequences | [Minimal](Consequences/Minimal.lean) | Immediate parts of a minimal bad sequence admit forward comparisons. Applied to tails this proves Higman's lemma for words. |
 | Tree embedding | [Kruskal](Consequences/Kruskal.lean) | Vertices are paths of child indices. An embedding preserves labels and longest common prefixes and is injective on vertices. The root can move. |
-| The TREE value | [Trees](Consequences/Trees.lean) | Enumeration covers each size bound. A diagonal argument gives an empty level. The preceding length is the unique maximum, with $n\\le\\mathrm{TREE}(n)$. |
+| The TREE value | [Trees](Consequences/Trees.lean) | Enumeration covers each size bound. A diagonal argument gives an empty level. The preceding length is the unique maximum, with $n\le\mathrm{TREE}(n)$. |
 | Ordinary interval | [Hindman](Consequences/Hindman.lean#L437) | From the infinite assertion `Bare`, compactness gives the least successful interval. Strictly decreasing lists represent distinct terms. |
 | Theorem A | [TheoremA](Consequences/TheoremA.lean#L110) | Compositions of TREE, the least diagonal interval and exponentiation have unique outputs under `Bare`. The threshold form uses unbounded periods. The period form covers bounded periods too. |
 | Least index | [Indices](Consequences/Indices.lean) | Bounded searches implement the scale, the least sufficient index and iterated logarithm. The proofs cover minimality, monotonicity of the budgets and both simpler bounds. |
-| Theorem C | [TheoremC](Consequences/TheoremC.lean#L79) | Each of three requests returns an answer and a trace code. The next request is legal at the new peak. `Completed` records a successful block for each step, even without assuming `Bare`. |
+| Theorem C | [TheoremC](Consequences/TheoremC.lean#L99) | Each of three requests returns an answer and a trace code. The next request is legal at the new peak. `Completed` records a successful block for each step, even without assuming `Bare`. |
 
-**Two routes to A.** For [the first](../bridge/Concrete.lean#L152), `TreeColor.Hu` supplies eventual output bounds for these compositions when total. It packages the application of H5, including arithmetic representation and provable totality in the source theory. Lean proves mathematical totality from `Bare`. The functions selecting TREE and the least interval are noncomputable definitions.
+**Two routes to A.** For [the first](../bridge/Concrete.lean#L152), `TreeColor.Hu` supplies eventual output bounds for these compositions when total. It packages the application of H5, including arithmetic representation and provable totality in the source theory. Lean proves mathematical totality from `Bare`. The definitions by choice specify the mathematical targets for the executable searches below.
 
 For [the second](../bridge/Concrete.lean#L197), use C at every first hit where the two proofs fit. Taking one iteration with input $k$ gives the threshold comparison. Taking input $2^k$ gives the estimate needed for period transfer. This route uses the square entries and the local interpretation for the two requests. Ordinary finite diagonal existence covers the small exponents in the period conclusion. No H5 estimate is used.
 
-The [trace interface](Consequences/TheoremC.lean) requires that acceptance imply the correct value. For a positive coloring input this includes minimality. The actual arithmetic trace verifier, the two formal proofs and the translation from their charges to local rules remain external. The indices are explicit in the charges. Evaluating the budget towers by direct recursion is impractical.
+The [trace interface](Consequences/TheoremC.lean) requires that acceptance imply the correct value. For a positive coloring input this includes minimality. The indices are explicit in the charges. Evaluating the budget towers by direct recursion is impractical.
+
+### Executable searches and arithmetic formulas
+
+The two functions in [CheckedSearch](Consequences/CheckedSearch.lean) compute both the answer and a natural number recording all trials. `computeTree` needs no input proof. For `computeColors`, the ordinary coloring theorem supplies termination. The existence proofs are erased during execution. The verifier needs neither termination proof.
+
+* [TreeTest](Consequences/TreeTest.lean) enumerates valid addresses and every assignment of images to vertices, including maps that move the root. It tests the exact embedding predicate. At trial $i$ the search stops if level $i+1$ is empty. Level zero always exists. Truncation rules out any earlier empty level when the proposed maximum is attainable.
+* [ColorTest](Consequences/ColorTest.lean) tabulates colors on $0,\ldots,i$. The extra entry at zero is ignored. Every decreasing candidate is a sublist of $i,\ldots,1$. The test requires the same color for every nonempty subset sum and product and checks both bounds. For a positive input $u$ the diagonal search stops at the first successful length with $u$ colors and $u$ terms.
+* [SearchTrace](Consequences/SearchTrace.lean) packs the results of the trials into digits. Its verifier recomputes the finite tests. The history records the outer search, with no record of individual vertex assignments or colorings. [Uniqueness](Consequences/CheckedSearch.lean#L60) covers both the answer and the code.
+
+For example, after `lake build`, run `lake env lean Check.lean` to reproduce the [executable checks](Check.lean) as well as the axiom audit. For TREE with two labels, trials 0, 1 and 2 fail and trial 3 succeeds. The base is 10, the digits in trial order are 2, 4, 6, 9 and the leading delimiter is 1. The output is `(3, 19642)`. The tests include a corrupted digit, a missing delimiter, a premature success and an answer after the first success.
+
+The [concrete game](../bridge/Concrete.lean#L227) uses this verifier directly. Its remaining premises concern the crossing, the square entries where needed and the local interpretation of the two funded requests. The [formula translation](../bridge/TraceFormula.lean) gives the bounded history check in the upstream syntax, assuming bounded formulas for the individual trials. Those representations, the two formal derivations, their charges and the quantitative interpretation remain open.
 
 ## Graphs · §6
 

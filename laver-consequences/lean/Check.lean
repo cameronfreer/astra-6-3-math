@@ -83,3 +83,40 @@ import Consequences
 #print axioms Consequences.TreeColor.iterate
 #print axioms Consequences.TreeColor.theoremC
 #print axioms Consequences.TreeColor.K_diagonal
+
+#print axioms Consequences.FiniteTests.covers
+#print axioms Consequences.FiniteTests.mem_subsets
+#print axioms Consequences.Forest.mem_vertices
+#print axioms Consequences.Forest.embeddingTest_spec
+#print axioms Consequences.Forest.levelTest_spec
+#print axioms Consequences.Hindman.intervalTest_spec
+#print axioms Consequences.SearchTrace.pack_iff
+#print axioms Consequences.SearchTrace.check_iff
+#print axioms Consequences.SearchTrace.code_bounds
+#print axioms Consequences.SearchTrace.run_ok
+#print axioms Consequences.TreeColor.first_tree
+#print axioms Consequences.TreeColor.first_colors
+#print axioms Consequences.TreeColor.verify_iff
+#print axioms Consequences.TreeColor.accepted_iff
+#print axioms Consequences.TreeColor.unique
+#print axioms Consequences.TreeColor.computeTree_spec
+#print axioms Consequences.TreeColor.computeColors_spec
+#print axioms Consequences.TreeColor.request_trace
+#print axioms Consequences.TreeColor.iterate_trace
+#print axioms Consequences.TreeColor.theoremC_checked
+
+-- Executable smoke tests only. The theorems above are independent of these runs.
+open Consequences.TreeColor Consequences.Forest Consequences.Hindman
+#guard computeTree 0 == (0,7)
+#guard computeTree 1 == (1,68)
+#guard computeTree 2 == (3,19642)
+#guard verify .tree 2 3 19642
+#guard !verify .tree 2 3 19643
+#guard !verify .tree 2 3 9642
+#guard verify .colors 0 0 7
+#guard verify .colors 1 1 68
+#guard !verify .colors 1 0 7
+#guard !verify .colors 1 2 994
+#guard !verify .colors 1 2 1002
+#guard !(intervalTest 1 2 2)
+#guard intervalTest 1 2 3

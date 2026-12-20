@@ -32,9 +32,11 @@ noncomputable def answer : Call → Nat → Nat
 
 variable {t : Traces} {limit p r : Nat} {h : List (Commitment Call)}
 
-theorem request (op : Call) {x} (le : x ≤ p) (hp : p < limit)
+theorem request_trace (op : Call) {x} (le : x ≤ p) (hp : p < limit)
     (win : Win t.requests limit (r+1) h p) :
-    ∃ h' p', answer op x ≤ p' ∧ meaning op x (answer op x) ∧ p' < limit ∧ Win t.requests limit r h' p' := by
+    ∃ h' p', answer op x ≤ p' ∧ meaning op x (answer op x) ∧
+      (∃ c, c < limit ∧ t.check op x (answer op x) c) ∧ p' < limit ∧
+      Win t.requests limit r h' p' := by
   obtain ⟨v,len,low,next⟩ := win.2 op [x] ⟨rfl,by simp [le]⟩
   change v.length = 2 at len
   match v with
@@ -46,8 +48,16 @@ theorem request (op : Call) {x} (le : x ≤ p) (hp : p < limit)
       | tree => exact Result.eq valid
       | colors => exact Diagonal.eq valid
     simp only [← eq]
-    exact ⟨_,_,(peak_le _).2 y List.mem_cons_self,valid,peak_lt hp low,next⟩
+    exact ⟨_,_,(peak_le _).2 y List.mem_cons_self,valid,
+      ⟨c,low c (by simp),ok⟩,peak_lt hp low,next⟩
   | [] | [_] | _::_::_::_ => simp at len
+
+theorem request (op : Call) {x} (le : x ≤ p) (hp : p < limit)
+    (win : Win t.requests limit (r+1) h p) :
+    ∃ h' p', answer op x ≤ p' ∧ meaning op x (answer op x) ∧
+      p' < limit ∧ Win t.requests limit r h' p' := by
+  obtain ⟨h',p',a,b,_,d,w⟩ := request_trace op le hp win
+  exact ⟨h',p',a,b,d,w⟩
 
 /-- A genuine successful search at every step rules out using the default
 value of S₀ on any positive query along the way. -/
@@ -55,24 +65,34 @@ def Completed (n : Nat) : Nat → Prop
   | 0 => True
   | j+1 => TreeColor.block.Run n (W n) ∧ Completed (W n) j
 
-theorem iterate (n j : Nat) (le : n ≤ p) (hp : p < limit)
+theorem iterate_trace (n j : Nat) (le : n ≤ p) (hp : p < limit)
     (cost : 3*j ≤ r) (win : Win t.requests limit r h p) :
-    Completed n j ∧ endpoint W n j < limit := by
+    Completed n j ∧ endpoint W n j < limit ∧
+      (0 < j → ∃ x c, c < limit ∧ t.check .tree x (endpoint W n j) c) := by
   have front (x i) : endpoint W x (i+1) = endpoint W (W x) i := by
     induction i with
     | zero => rfl
     | succ i ih => exact congrArg W ih
   induction j generalizing n p h r with
-  | zero => exact ⟨trivial,Nat.lt_of_le_of_lt le hp⟩
+  | zero => exact ⟨trivial,Nat.lt_of_le_of_lt le hp,by omega⟩
   | succ j ih =>
     have eq : r = (r-3)+3 := by omega
     rw [eq] at win
     obtain ⟨_,_,a,tree,b,w⟩ := request .tree le hp win
     obtain ⟨_,_,c,col,d,w⟩ := request .colors a b w
-    obtain ⟨_,_,e,last,f,w⟩ := request .tree c d w
+    obtain ⟨_,_,e,last,cert,f,w⟩ := request_trace .tree c d w
     rw [front]
-    obtain ⟨rest,low⟩ := ih _ e f (by omega) w
-    exact ⟨⟨⟨_,tree,_,col,last⟩,rest⟩,low⟩
+    obtain ⟨rest,low,tail⟩ := ih _ e f (by omega) w
+    refine ⟨⟨⟨_,tree,_,col,last⟩,rest⟩,low,fun _ ↦ ?_⟩
+    cases j with
+    | zero => exact ⟨_,cert⟩
+    | succ j => exact tail (Nat.succ_pos _)
+
+theorem iterate (n j : Nat) (le : n ≤ p) (hp : p < limit)
+    (cost : 3*j ≤ r) (win : Win t.requests limit r h p) :
+    Completed n j ∧ endpoint W n j < limit := by
+  obtain ⟨done,low,_⟩ := iterate_trace n j le hp cost win
+  exact ⟨done,low⟩
 
 /-- The charge hypothesis connects two specific proof lengths to the
 availability of a strategy. It does not assume any numerical value for them. -/

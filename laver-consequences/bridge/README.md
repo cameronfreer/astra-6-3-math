@@ -72,6 +72,16 @@ The [concordance proof](../lean/Consequences/Concordance.lean) supplies an alter
 
 [Theorem A](Concrete.lean#L152) uses the first-row period exponent of the given family. `q_theoremA` assumes hits at all indices. `period_A` requires only the ordinary coloring input and the specialized growth hypothesis. Its conclusion includes the interval coloring property.
 
-[Theorem C](Concrete.lean#L171) uses one first hit, square entries for its scale and the local interpretation when both charges fit. Both requests share one interpretation. The [specialization at 5](Concrete.lean#L180) needs no square entries. Neither proof derives numerical charges or supplies the trace verifier.
+[Theorem C](Concrete.lean#L171) uses one first hit, square entries for its scale and the local interpretation when both charges fit. Both requests share one interpretation. The [specialization at 5](Concrete.lean#L180) needs no square entries. The generic statements accept any sound verifier. The concrete verifier below removes that parameter.
 
-[The uniform version](Concrete.lean#L197) fixes the charges and takes every start through $2^k$ and every count with $3j\\le X(k)$. The [period deduction](Concrete.lean#L203) uses this for one iteration and assumes finite diagonal existence for the remaining cases. See the [proof guide](../lean/README.md) for the alternative premises.
+[The uniform version](Concrete.lean#L197) fixes the charges and takes every start through $2^k$ and every count with $3j\le X(k)$. The [period deduction](Concrete.lean#L203) uses this for one iteration and assumes finite diagonal existence for the remaining cases. See the [proof guide](../lean/README.md) for the alternative premises.
+
+## Arithmetic history check
+
+[Concrete](Concrete.lean#L227) instantiates the game with the two [executable tests](../lean/Consequences/CheckedSearch.lean). The game bounds every component of a reply, including the history. For $j>0$, the final answer $y$ therefore satisfies $(2(y+2))^{y+1}<q(k)-1$. The [version at five](Concrete.lean#L235) again needs no square entry. The local interpretation for these specific requests is still a hypothesis.
+
+[TraceFormula](TraceFormula.lean) imports the upstream bounded arithmetic fragment via `TableSemantics`. A trial formula has two variables, candidate and input. Inside the bounded check, renaming keeps the candidate and skips the code and answer before reaching the input. The formula checks the high digit, each recorded trial and success exactly at the last index. The flag is $1-(y-i)$ with truncated subtraction, valid for $i\le y$.
+
+Given a bounded trial formula, `bounded` verifies boundedness of the resulting matrix in the upstream language. Given a correct representation of the trial, `correct` proves agreement with the executable verifier in the standard model. `tree_total` and `colors_total` prove standard truth given the respective representations, with the latter also using the ordinary coloring theorem. The two trial representations remain to be supplied.
+
+For a trial with $s$ syntax nodes the matrix has $2s+71$ and its universal closure with two existential outputs has $2s+76$. The count treats each relation, variable occurrence, constant, function symbol, connective and binder as one node, expanding the biconditional and universal quantifiers. It excludes the derivation and its bookkeeping. These equations alone give no upper bound on the proof charges.

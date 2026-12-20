@@ -16,7 +16,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D10 | [0.9.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/28fb2899d7319355eabecc0ec7b86c9b25a619db/laver-consequences/manuscript/laver-consequences.tex) | `d0bff548f668134f588a601d79751ef33989fc56a29d4b93773fc3cc036a90b8` |
 | D11 | [0.10.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49329b904f02a39b958e11dcbbbb43a59bf4aaa0/laver-consequences/manuscript/laver-consequences.tex) | `21d3417dee9dc921a843dc3e5c55f0d09612d60bf1125815c9c678c6f63edfda` |
 | D12 | [0.11.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/fe2192192d7173db39d68146ec88393a6e0e4d06/laver-consequences/manuscript/laver-consequences.tex) | `800c3b5be80f6cfcce7c87947a5f320dd587ebda89ea85ba0b1370643862847e` |
-| D13 | [0.12.0 manuscript](../manuscript/laver-consequences.tex) | `bc0fedb34d47dffd966a2933c723066bd30ad1965d827fd95fdbfe3d73be27fc` |
+| D13 | [0.12.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/e6e5667e71655027a168188f2acdd280fb81938e/laver-consequences/manuscript/laver-consequences.tex) | `bc0fedb34d47dffd966a2933c723066bd30ad1965d827fd95fdbfe3d73be27fc` |
+| D14 | [0.13.0 manuscript](../manuscript/laver-consequences.tex) | `46c65b271e5003241270e6aa8b991349cfa844397e0b2be6d2d80abf85df28cb` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -121,3 +122,11 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I40 · Successful calls.** A bound on a function given a default value on failed searches could be vacuous. In [A](../lean/Consequences/TheoremA.lean), ordinary compactness eliminates this possibility. In [C](../lean/Consequences/TheoremC.lean), the conclusion includes a successful run for each block. A trace certifying an arbitrary working length would not suffice.
 
 **I41 · Different external inputs.** The [growth route](../bridge/Concrete.lean#L152) to A still needs the source-theory representation and totality proofs. The [alternative](../bridge/Concrete.lean#L197) needs local rules covering the two charged requests. D13 gives the simultaneous input range for the latter. Neither argument produces a numeral for either proof charge.
+
+## 0.13.0 author audit
+
+**I42 · Empty levels and trial numbers.** The first missing tree level has index one more than the answer. Coloring uses the successful length itself. D14 fixes this convention in the paragraph before C. The zero input gives output zero and code 7 for either call. The executable checks include these boundary cases.
+
+**I43 · The history is a bounded reply.** The earlier game deduction discarded the second output after verifying the answer. Keeping the final code yields the stronger estimate in D14 for positive iteration counts. The claim depends on the stated history format. Changing the format can also change the two proof charges.
+
+**I44 · Trace verification and proof length.** The original sketch allowed recording machine transitions. D14 specifies the outer trials and recomputes each finite test. The checker rejects incomplete or nonminimal runs. Lean verifies the tests and the outer arithmetic construction separately. Closing the gap requires formal representations of both tests in the upstream syntax. The node count includes two copies of the trial formula and omits the derivation.

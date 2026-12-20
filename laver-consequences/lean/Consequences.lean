@@ -3,4 +3,4 @@ import Consequences.Projection
 import Consequences.Schedule
 import Consequences.Diagonal
 import Consequences.Concordance
-import Consequences.TheoremC
+import Consequences.CheckedSearch

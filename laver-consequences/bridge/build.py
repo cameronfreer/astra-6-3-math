@@ -24,6 +24,7 @@ def check(upstream, output):
         "Consequences": LEAN,
         "Tables": HERE,
         "Concrete": HERE,
+        "TraceFormula": HERE,
         "LaverLowerBounds": upstream / "laver_table_lower_bounds/lean",
     }
     built = {"Std"}
@@ -44,10 +45,10 @@ def check(upstream, output):
             ["lean", "-R", src, "-o", obj, src / rel],
             env=env, cwd=LEAN, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         )
-        if result.returncode or name in {"Tables", "Concrete"}:
+        if result.returncode or name in {"Tables", "Concrete", "TraceFormula"}:
             print(result.stdout)
         result.check_returncode()
-        if name in {"Tables", "Concrete"}:
+        if name in {"Tables", "Concrete", "TraceFormula"}:
             reports = re.findall(r"depends on axioms: \[([^\]]*)\]", result.stdout)
             if len(reports) != text.count("#print axioms") or any(
                 set(report.split(", ")) - AXIOMS for report in reports
@@ -56,6 +57,7 @@ def check(upstream, output):
         built.add(name)
 
     build("Concrete")
+    build("TraceFormula")
 
 
 if __name__ == "__main__":
