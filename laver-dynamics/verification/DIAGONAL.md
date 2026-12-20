@@ -20,7 +20,17 @@ The upstream theorem [finite_table_reading_of_I3](https://github.com/hzyhhzy/lav
 | F16–20, G23 | At level $T=2^{2048}$ the truncated equality $J_g(256)=T$ gives only a lower bound. F19 needs the same equality at $T+1$. [G23 in Lean](../formal/NextBit.lean) takes that single equality as input for the cutoff and both rows of image sizes. F20 further distinguishes the two lifts of $g$. Generator 12 uses row 11. It is a different calculation from the fourth drop for row $g=2^{256}-3$. |
 | F21–25 | For the three proposed sets, count the row-$P$ box symbolically. The other two sets have 240 and 252 members, intersection 2, overlaps 12 and 2 with the box, and triple intersection 1. This gives $2^{32}-65536+477$ growth levels. The localization for all labels stops at the strict bound $2^{64}$. |
 
-The [small independent checks](extra.py) use direct row recursion to test the greedy scan, the earlier crossing and the sizes under iteration through level 10. The example with $p=2$ crosses at level 5. The numerical scripts check selected inputs and consequences of the digit formulas. They do not construct $A_T$ or establish the induction at arbitrary caps. The main outstanding checks are A6 with shifts, F18 with arbitrary high bits, F19 at the midpoint, F20's backward transport of products and the localization in F §10.
+The [small independent checks](extra.py) use direct row recursion to test the greedy scan, the earlier crossing and the sizes under iteration through level 10. The example with $p=2$ crosses at level 5. The numerical scripts check selected inputs and consequences of the digit formulas. They do not construct $A_T$ or establish the induction at arbitrary caps. At the 0.2.0 handoff the main outstanding checks were A6 with shifts, F18 with arbitrary high bits, F19 at the midpoint, F20's backward transport of products and the localization in F §10.
+
+## Targeted review in 0.3.0
+
+The [working notes](../research/diagonal-review.md) examine F18–20 against the earlier TeX. These are local author checks. We found no gap given the indicated finite inputs.
+
+* **F18.** The full old prefix is needed. A product known modulo $2^t$ suffices only when the argument bounds both lifts. For the exceptional transition the hit at $p$ must be visible below its cap before repetition. The estimate at $T$ is never applied as a long bound at $T+1$.
+* **F19.** In the width-one case the rank bound follows by applying left distributivity to the old diagonal at $p-1$. For the last safe column $2^{255}$ the lift matters. [Midpoint](../formal/Midpoint.lean) proves that preserving its old value is equivalent to the next bit under the old entry hypothesis. Given this preservation and the old period, it derives the midpoint at column $2^{256}$ and the full doubled row. The old diagonal and preservation itself remain on paper. G23 separately deduces the drop profile from the next bit.
+* **F20.** At the width-four endpoint the transition ending at 14 needs the strengthened bound 256. The paper now expands the last reduction by the rank bound for row 13. No Lean proof of backward transport is included.
+
+The detailed checks still needed include the shifted A6 estimate, the F16–17 transition inputs to F18 and localization in F §10. The separate long replay in K4 tests the supplied finite computations. Its transcript does not establish these universal statements.
 
 ## Bibliographic limits
 

@@ -27,6 +27,24 @@ def finite():
         rows = table(m)
         n = len(rows)
         periods.append([len(set(r)) for r in rows])
+        # Twins §2. Larger dyadic p only arise at s=0, where B=1.
+        for s in range(m+1):
+            B = 1 << s
+            for p in (1, 2, 4, 8, 16):
+                if s % p:
+                    continue
+                for V in range(n):
+                    if V % B:
+                        require(rows[V][B % n] % (1 << min(m, s+p)) == 0)
+                        continue
+                    C = V+B-1
+                    period = periods[m][C]
+                    if period <= 1 << p:
+                        require(periods[m][V] == B*period)
+                        for w in range(period):
+                            end = rows[C][(w+1) % n]
+                            for j in range(1, B+1):
+                                require(rows[V][(B*w+j) % n] == (end-B+j) % n)
         covered = set()
         last = 0
         for a in range(1, n-1):
@@ -52,7 +70,7 @@ def finite():
                 images.append({rows[1][x] for x in images[-1]})
             require(list(map(len, images)) == ([16,4,2,1,1] if m == 4 else [32,8,4,2,1]))
             require(images[3] == ({0} if m == 4 else {0,16}))
-    print("Atoms, preceding-level certificate and power image sizes through level 10 OK")
+    print("Insertion, atoms, preceding-level certificate and power image sizes through level 10 OK")
 
 
 def growth():

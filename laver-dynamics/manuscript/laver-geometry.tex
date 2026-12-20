@@ -23,7 +23,7 @@
 \newcommand{\PA}{\mathsf{PA}}
 \newcommand{\ZFC}{\mathsf{ZFC}}
 \newcommand{\THuge}{T_{\rm H}}
-\date{December 20, 2026. Version 0.2.0}
+\date{December 20, 2026. Version 0.3.0}
 \thanks{Research draft. Rewritten with ChatGPT from the supplied working
 note. The accompanying research guide records the revisions, finite
 checks and open source checks.}
@@ -102,6 +102,12 @@ The limiting law is computable in total variation and satisfies
 The parameters $a$ for which $L_a$ is injective on $\A$ form a set
 of Hausdorff dimension at most $11/12$.
 \end{theorem}
+
+The Lean proofs cover stabilization, the tail bounds, the full
+support assertion and the weaker estimate $\omega_2>0.517$.
+They also give the infinite mean and the finite fractional moments
+of the image size. The narrower interval and the dimension bound
+are proved on paper.
 
 The issue is that a word of any fixed length may admit exceptional
 extensions. We count low blocks that can distinguish two high parts
@@ -762,6 +768,34 @@ The coefficients use the worst distribution allowed by the two
 upper tail bounds, since the three lower bounds decrease.
 \end{proof}
 
+\paragraph{A shorter certificate for a majority.}
+Here is the two-block argument used in Lean. It requires no table
+above level $16$ for the numerical checks. For $1\le r\le8$ the
+same $135$ or more bytes $y$ give $T_8(y,r)=2$. Indeed test
+row $255-y$ in column two at level nine for a nonzero entry,
+and in column four at level sixteen for zero. These tests bound
+$T_8(y,1)$ below and $T_8(y,8)$ above by two, respectively.
+Use monotonicity between them. For $r=0$ check level eight directly.
+
+At level $256$ require positions $32$ through $47$ to be mixed.
+This costs $2^{-15}$ and leaves an exponent at most $16$ above the
+last two blocks. In the first block discard the all-ones word.
+Among all $65536$ words, at most $32\cdot256+224=8416$ give
+output above eight. Indeed there are $32$ upper bytes with
+unmixed low nibble, and for every other upper byte only the
+all-ones lower byte can exceed eight. At the final block there
+are at most $65536-255\cdot135=31111$ failures for input at
+most eight, and at most $65536-224\cdot135=35296$ for inputs
+up to sixteen. Thus
+\[
+ \omega_2\ge 1-2^{-15}-
+ \frac{65536+65535\cdot31111+8416\cdot4185}{2^{32}}
+ -\frac{105}{10^9}>0.517 .
+\]
+This count charges the discarded first block for all its
+continuations. It never assumes independence of successive
+exponents.
+
 \section{Heights and image sizes in the limit}
 
 \begin{corollary}\label{tail}
@@ -806,8 +840,10 @@ If $M=|L_a(\A)|$, then
 \]
 Indeed the row is the identity modulo $2^k$ with probability $2^{-k}$,
 and the upper bound again follows by comparison with level $k-1$.
-Summing the tails gives $\mathbb E M=\infty$, whereas
-$\mathbb E M^\alpha<\infty$ for $0<\alpha<1/36$.
+More explicitly, the disjoint events $v(a)=k$ each contribute
+at least $2^k2^{-k-1}=1/2$ to the mean. Thus $\mathbb E M=\infty$.
+For $0<\alpha<1/36$, summing $2^{\alpha k}\Pr(M=2^k)$ gives
+a convergent geometric majorant on the tail.
 
 \section{The abstract shelf and its metric}
 

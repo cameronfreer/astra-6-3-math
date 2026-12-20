@@ -8,7 +8,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\date{December 20, 2026. Version 0.1.0}
+\date{December 20, 2026. Version 0.3.0}
 \thanks{AI-assisted research draft prepared from a supplied manuscript.
 The research guide records dependencies and the limits of the checks.}
 \usepackage[letterpaper,textwidth=6.12in,textheight=9.28in,centering]{geometry}
@@ -242,7 +242,10 @@ Strict increase proves the gap assertion.
 \end{proof}
 
 
-We recall three tools from the companion notes. For $s>0$,
+We recall three tools from the companion notes. The finite
+arguments for the zero-bit, translation and square identities
+are in \cite[\S3]{G}. For the full insertion proof see
+\cite[\S2]{Tw}. For $s>0$,
 $b\mid s$ dyadic, $2^s\mid V$ and $C=V+E_s$, if
 $R_l(C)\le b$, insertion gives
 \begin{equation}\label{ins}
@@ -1153,10 +1156,8 @@ homomorphism assertion.
 \subsection{One more bit}\label{more}
 
 The last equality $J_g(p)=T$ at cap $T$ says only that the
-value saturates. We can decide it at $T+1$. First apply
-Corollary~\ref{single} at $T$, with $s=128$ and
-$d=p^{128}=2^{1024}$, a square scale. Indeed \eqref{diag}
-gives $g*E_{128}=2^d-2$. Hence $R_T(g*r)=p^{R_p(r)}$.
+value saturates. We can decide it at $T+1$. The proof uses only the old diagonal and the finite carry lemma
+for this last step.
 
 \begin{proposition}\label{plus}
 In $A_{T+1}$,
@@ -1172,15 +1173,31 @@ For odd $r$ we may use Lemma~\ref{lift} with $t=T$. Its
 transitions are needed only at the old level. For even $r>0$
 we need $D'*P=D'+P$ at $T+1$, where $D'=\Pi(r)$. This is the
 width-one case of the same lemma. Indeed $M\mid D'$, the
-prefix at $T$ holds by \eqref{long}, and
+prefix at $T$ holds by \eqref{long}, and the rank bound follows
+directly at the old cap. Since $0<r<2^p$, we have $R_p(r)<p$,
+so $J_r(p-1)\ge p$. The old diagonal gives
 \[
-                  R_T(D')=p^{R_p(r)}\le p^{p-1}=T/p
+ J_{D'}(T/p)=J_{g*r}(J_g(p-1))=J_g(J_r(p-1))=T .
 \]
-since $0<r<2^p$. Thus all entries through $2^{p-1}$ stay low.
-The midpoint argument proves the formula and $J_g(p)=T$.
+This saturation proves $R_T(D')\le T/p$, as needed for the
+width-one case. Thus all entries through $2^{p-1}$ stay low.
+At the last such column $w=T/p$ and $D'=0$ in the odd case.
+The low value $Z=2^T-2^{T/p}$ gives $J_Z(T/p)=T<T+1$.
+Now $g*2^p=2^T$ at the new cap. Strict increase up to this
+midpoint forces every preceding entry to be low, including the
+columns beyond the safe prefix. Projection determines the rest.
 \end{proof}
 
-In fact this calculates the next rank of every image row. For
+The Lean supplement proves this last deduction in general. Given
+the old period and the lifted entry at $2^{p-1}$,
+\texttt{doubled\_row} in \texttt{Midpoint.lean} determines both
+halves of the new row. The old diagonal and the preservation of
+the prefix remain paper arguments.
+
+To compute all the ranks, apply Corollary~\ref{single} at $T$,
+with $s=128$ and $d=p^{128}=2^{1024}$, a square scale.
+Indeed \eqref{diag} gives $g*E_{128}=2^d-2$. Hence
+$R_T(g*r)=p^{R_p(r)}$. For
 $0\le k<2^p$ one has
 \begin{equation}\label{next}
  R_{T+1}(\Pi(k))=p^{R_p(k)}+R_{p+1}(k)-R_p(k).
@@ -1306,7 +1323,13 @@ the label $Y_{14}=c$, now of rank $p=J_{14}(J_{13}(2))$.
 Thus $14*14=c$. All products in Lemma~\ref{product} through
 $12*12=X$ now repeat at the new level, using
 $14*14=c$, $c*14=W$, $W*W=H$, $H*c=X$, $H*14=H+14$
-and the rank bounds for $13$ and $12$.
+and the rank bounds for $13$ and $12$. In detail, the same
+transports give $13*12=H$, $13*14=X$ and $13*13=H+14$.
+Transporting $1*2=12$ from level $p$ by row $12$ gives
+\[
+ 12*12=13*(13*13)=13*(H+14)=13*14=X,
+\]
+where the reduction uses $2^{16}\mid H$ and $R_{T+1}(13)=16$.
 
 Finally use the consecutive prefix for $S=X$, $j=12$, $d=4$.
 The transitions for $i<12$ have $z\le12$, and the endpoint
@@ -1594,6 +1617,9 @@ arXiv:math/9503204, 1995.
 R.~Dougherty and T.~Jech, \href{https://arxiv.org/abs/math/9209202}
 {\emph{Finite left-distributive algebras and embedding algebras}},
 Adv. Math. \textbf{130} (1997), 201--241.
+\bibitem{G}
+\emph{Random endomorphisms of Laver tables and the geometry of their images},
+companion manuscript, \S3, \texttt{laver-geometry.pdf}.
 \bibitem{H}
 B.~Hu, \href{https://hexagonmath.org/pdf/2612.03816v1}
 {\emph{Classical Laver tables and the Wholeness Axiom}},

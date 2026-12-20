@@ -1,6 +1,6 @@
 # Project scope
 
-Version 0.2.0 · 20 December 2026. Five papers for review on the contributor fork of [Astra 6.3 mathematics](https://github.com/elliotglazer/astra-6-3-math). This snapshot follows the record structure of [Protocol_A, edition 2 with the December handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). The [open checks](verification/FINDINGS.md) remain part of its status. No release tag, upstream endorsement or priority claim is implied.
+Version 0.3.0 · 20 December 2026. Five papers for review on the contributor fork of [Astra 6.3 mathematics](https://github.com/elliotglazer/astra-6-3-math). This snapshot follows the record structure of [Protocol_A, edition 2 with the December handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). The [open checks](verification/FINDINGS.md) remain part of its status. No release tag, upstream endorsement or priority claim is implied.
 
 ## Objects and conventions
 
@@ -22,6 +22,6 @@ Use classical left distributive Laver tables of size $2^m$, with $a*1=a+1$ modul
 
 The ordinary arguments use classical mathematics. The equivalences with LT require finite coding and induction in PA. The further equivalences with uniform arithmetic reflection for ZFC plus the scheme of an $n$-huge cardinal for each standard positive $n$ assume Hu's comparison theorem. Domination statements assume Hu's program bound under LT. Neither assumption enters G1. Further sources are listed in the [source record](verification/SOURCES.md).
 
-A [Lean supplement](formal/README.md) accompanies the collection. Its finite results address G2 and the full twists in B1. For G1 it proves almost-sure stabilization for Haar rows, convergence of the row frequencies to a probability law and a uniform error bound over sets of exponents. These results use no LT assumption. See [exact coverage](verification/CLAIMS.md).
+A [Lean supplement](formal/README.md) accompanies the collection. Its finite results address G2 and the full twists in B1. For G1 it proves almost-sure stabilization for Haar rows, convergence of the row frequencies to a probability law and a uniform error bound over sets of exponents. It also proves exact support, $\omega_2>0.517$, almost-sure finiteness of the image, infinite mean size and finite moments of orders $0<\alpha<1/36$. These results use no LT assumption. For F19 it checks the passage from a preserved entry and old period to both halves of the doubled row. See [exact coverage](verification/CLAIMS.md).
 
 [Manuscripts and checks](README.md) · [Evidence inventory](verification/CLAIMS.md) · [Handoff](RESEARCH.md) · [Reproduction](verification/RELEASE.md).

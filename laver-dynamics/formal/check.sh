@@ -42,7 +42,7 @@ if [[ $# -ge 2 ]]; then
     python3 bytes_cert.py "$work/ByteData.lean"
     (cd "$work" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true \
         -o ByteData.olean ByteData.lean)
-    for module in ByteCheck Seed Decay Coupling FiniteTail RowTail NextBit; do
+    for module in ByteCheck Seed Decay Coupling FiniteTail RowTail NextBit FourBytes FourCount SmallPeriods Forcing Midpoint; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
     lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"
@@ -65,7 +65,7 @@ if [[ $# -ge 3 ]]; then
     for dep in batteries Qq aesop proofwidgets importGraph LeanSearchClient plausible Cli; do
         export LEAN_PATH="$LEAN_PATH:$deps/$dep/.lake/build/lib/lean"
     done
-    for module in Law HaarRows; do
+    for module in Law HaarRows Moments Support; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
     lean -DwarningAsError=true LawAudit.lean | tee "$work/lawaudit"

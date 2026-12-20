@@ -1,3 +1,7 @@
+import Midpoint
+import FourCount
+import SmallPeriods
+import Forcing
 import RowTail
 import NextBit
 
@@ -69,3 +73,16 @@ open Laver.Dynamics
 #print axioms Fibers.size
 #print axioms sizes_of_next_bit
 #print axioms g23
+
+#print axioms four_bytes
+#print axioms four_count
+#print axioms small_periods
+#print axioms forcing_count
+#print axioms scaled_period
+#print axioms positive_count
+
+#print axioms run_action
+#print axioms midpoint_action
+#print axioms low_lift_iff
+#print axioms doubled_midpoint
+#print axioms doubled_row

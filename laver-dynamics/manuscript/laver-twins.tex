@@ -8,7 +8,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\date{December 20, 2026. Version 0.1.0}
+\date{December 20, 2026. Version 0.3.0}
 \thanks{AI-assisted research draft prepared from a supplied manuscript.
 The research guide records dependencies and the limits of the checks.}
 \usepackage[letterpaper,textwidth=6in,textheight=9.15in,centering]{geometry}
@@ -143,7 +143,7 @@ The values $J_a(0),J_a(1)$ are the first two zero bits, defaulting
 to the cap \cite[Corollary~10.3]{H}.
 
 Call a power of two dyadic, including $1$, and write $\lb(t)$ for
-the largest dyadic divisor of $t>0$. We use two finite results
+the largest dyadic divisor of $t>0$. We recall two finite results
 of Hu \cite[Lemmas 10.1--10.2]{H}. With $p$ dyadic and $p\mid s$,
 \begin{align}
  v(a)<s&\ \Longrightarrow\ J_a(s)\ge s+p,\qquad
@@ -182,6 +182,59 @@ For a square scale $q$ and $q\mid s$ we use the square estimate
  \quad\Longrightarrow\quad J_a(q)\ge s+q^2 .
 \end{equation}
 A block containing both bits is called mixed.
+
+\paragraph{Finite justification of the inputs.}
+Here are the reductions to the binary block identities in
+\cite[\S3]{G}. That section proves the rule for the first two zero bits,
+translation by $2^s-1$, the carry inequality for $J_V(s+p)$
+and \eqref{sq}. The triples used below are constructed in the
+proof of its Lemma~6. We detail the other direction of
+\eqref{trans} and give a proof of Hu's insertion formula
+using the carry identity.
+
+Write $B=2^s$. If $B\nmid a$, work at level $s+p$, lifting or
+projecting as needed. The reversed word $-1-a$ has a nonfull
+bottom segment of $s$ bits. With these bits cleared its exponent
+is at most $p$ by the zero-bit bound on the corresponding row.
+Restore the segment in the descending blocks of \cite[Lemma~5]{G}.
+At each cut the incoming exponent is at most the block length.
+A nonfull block bounds the new exponent by its length, and a
+full block adds its length. Starting at the first nonfull block
+this gives final exponent at most $s$, proving \eqref{trans}.
+
+Let $r=R_m(C)\le p$. We have $r\le m-s$ by counting zero bits.
+Filling the $s$ low places of $-1-C$ with ones adds $s$ to the
+exponent, so $R_m(V)=s+r$. The carry identity of \cite[\S3]{G}
+gives $V*B=V+B$, since $J_C(p)=m$. If $m<s+p$, first lift to
+$s+p$, where the rank bound still holds by counting zero bits.
+The first $B$ entries are therefore consecutive by strict increase,
+using the last representative for zero. This proves \eqref{insert}.
+
+To obtain the full blocks, induct on $m$ with $s$ fixed. The case
+$s=0$ is immediate. For $m=s$ or $r=0$ only the first block is
+needed. Otherwise take $0<i<2^r$ and $K=V\circ(Bi)$, a multiple
+of $B$ by projection. In the table of level $s+r$ the row $Bi$
+starts with $Bi+j$ for $1\le j\le B$. Indeed each intervening
+row $Bi+j$, $0<j<B$, has rank at most $s$ by \eqref{trans}, so
+recursion adds one. Thus $K*j=V*(Bi+j)$ throughout this block.
+
+At level $m-1$ the induction hypothesis at column $Bi+1$ gives
+$K+B-1=C\circ i$ there, with equality of residues. The projected
+hypothesis is available since rank cannot increase under projection.
+At level $m$ the right hand side has rank $R_r(i)<r$ since the
+row $i$ is nonzero in $A_r$. Hence $R_m(K+B-1)\le r$ by the
+one-step bound. Applying \eqref{insert} to $K$ shows the entire
+block is consecutive. Its endpoint is
+\[
+ K*B=V*(B(i+1))=C*(i+1).
+\]
+For the last equality, strip the full blocks of $-1-V$ as in
+the carry proof of \cite[\S3]{G}, now at the reversed column
+$-B(i+1)$. Division by $B$ gives $-(i+1)$ modulo $2^{m-s}$,
+hence modulo $2^r$. This proves \eqref{blockins} and completes
+the induction. The equality at multiples of $B$ also gives
+$J_V(s+i)=J_C(i)$. Finally $V+l=V\circ l$ for $0\le l<B$
+by the first block, giving \eqref{cut}.
 The following crossing argument is from \cite[Lemma~8]{R}.
 
 For a positive integer $h$ put $h^-=h-\lb(h)$. A nonempty binary
@@ -928,8 +981,9 @@ count the maximal runs of consecutive marks. This only uses
 finite tables and a single generator for each experiment.
 
 \begin{theorem}\label{runs}
-Every run has length $p$ or $2p$. Over $\PA$, the assertion
-that the numbers $U(p)$ are unbounded on the square scales is
+Every run has length $p$ or $2p$. Over $\PA$, unboundedness of
+$U(p)$ on the square scales is equivalent to unbounded first-row
+periods. Assuming Hu's comparison theorem, these are also
 equivalent to uniform arithmetical $\Sigma^0_1$ reflection for
 $\THuge$, where $\THuge$ is $\ZFC$ with a separate axiom asserting
 an $n$-huge cardinal for each standard $n\ge1$.
@@ -958,10 +1012,11 @@ It follows that
 This gives both bounds. Unboundedness of $R_P(1)$ along these
 cofinal levels is unboundedness of the first-row periods.
 All the reductions are finite inductions formalizable in $\PA$.
-Apply Hu's Theorem~A \cite{H}.
+Only the reflection conclusion uses Hu's Theorem~A \cite{H}.
 \end{proof}
 
-Under unboundedness the least scale with $k$ runs eventually
+Assuming Hu's domination theorem and unbounded first-row periods,
+the least scale with at least $k$ runs eventually
 exceeds every $\THuge$-provably total function of $k$.
 Indeed apply the domination result for $q$ \cite[Theorem~B
 and Corollary~18.3]{H} to the square of that function.
@@ -983,6 +1038,9 @@ arXiv:math/9503204, 1995.
 R.~Dougherty and T.~Jech, \href{https://arxiv.org/abs/math/9209202}
 {\emph{Finite left-distributive algebras and embedding algebras}},
 Adv. Math. \textbf{130} (1997), 201--241.
+\bibitem{G}
+\emph{Random endomorphisms of Laver tables and the geometry of their images},
+companion manuscript, \S3, \texttt{laver-geometry.pdf}.
 \bibitem{H}
 B.~Hu, \href{https://hexagonmath.org/pdf/2612.03816v1}
 {\emph{Classical Laver tables and the Wholeness Axiom}},

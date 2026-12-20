@@ -1,6 +1,6 @@
 # Lean supplement to the Laver papers
 
-Lean 4.36.0 · 109 audited declarations · [proof inventory](../verification/CLAIMS.md)
+Lean 4.36.0 · 137 audited declarations · [proof inventory](../verification/CLAIMS.md)
 
 The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [limiting law](HaarRows.lean) also holds without LT. The theorem `limiting_law` gives a sequence of limiting row frequencies summing to one. The theorems `haar_stabilizes` and `haar_tail` concern normalized Haar measure on $\mathbb Z_2$. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
 
@@ -15,7 +15,7 @@ git clone https://github.com/hzyhhzy/laver-table-results "$deps/blocks"
 bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks"
 ```
 
-Passing just the first path checks the shelf and braid results. The two-path command also checks the finite probability results through [RowTail](RowTail.lean). To check the infinite law as well, supply a built [mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) checkout as a third argument. One way to prepare it is
+Passing just the first path checks the shelf and braid results. The two-path command also checks the finite probability results through [RowTail](RowTail.lean), [FourCount](FourCount.lean) and [Forcing](Forcing.lean), as well as [NextBit](NextBit.lean) and [Midpoint](Midpoint.lean). To check the infinite law as well, supply a built [mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) checkout as a third argument. One way to prepare it is
 
 ```sh
 git clone https://github.com/leanprover-community/mathlib4 "$deps/mathlib"
@@ -87,10 +87,22 @@ The theorem `square_estimates` supplies both predicates defined in [Reset](Reset
 
 [Law](Law.lean) works with any compatible sequence of uniform residues. Continuity of measure from below gives the infinite tail bound. Off the change event, agreement holds simultaneously for every subset of exponents. This gives a uniform total variation estimate and identifies the limiting frequencies with the masses of the disjoint events of eventual constant period.
 
-[HaarRows](HaarRows.lean) normalizes additive Haar measure on $\mathbb Z_2$. Translation identifies the masses of residue classes and the finite partition fixes their common value. The resulting bounds are $2\cdot 2^{-n/36}$ for $n\ge256$ and $105/10^9$ at 256, improving both constants in Theorem 1. The proof establishes the mathematical error estimate. Formal computability, the support and mass-at-four claims, dimension and the inverse-limit algebra remain open in Lean.
+[HaarRows](HaarRows.lean) normalizes additive Haar measure on $\mathbb Z_2$. Translation identifies the masses of residue classes and the finite partition fixes their common value. The resulting bounds are $2\cdot 2^{-n/36}$ for $n\ge256$ and $105/10^9$ at 256 as in Theorem 1.
+
+### Which images occur?
+
+[FourBytes](FourBytes.lean) reuses the short certificates to give at least 135 bytes forcing exponent two over the required range of incoming exponents. [FourCount](FourCount.lean) counts two blocks and charges the preceding failures. At level 256 the fraction of rows of period four is at least $51704/100000$. Subtracting the tail bound gives $\omega_2>0.517$.
+
+[Forcing](Forcing.lean) proves a uniform finite bound of $1/32$ at aligned cuts. [Support](Support.lean) passes to the event of infinitely many successes. Monotonicity between successes gives eventual equality, proving G14. For $2\le k\le p$ with $p=2^{2^e}\ge16$, the scaled count gives mass at least $2^{-p(k-1)-5}$. [SmallPeriods](SmallPeriods.lean) bounds the total number of rows of periods one and two by $n+1$ at level $n$. Together these give `exact_support`.
+
+[Moments](Moments.lean) measures the cardinality of the range of the map sending a 2-adic argument to its coherent sequence of output residues. A stabilized period gives that cardinality exactly. Each disjoint stratum of valuation $k$ contributes at least $1/2$ to its expectation. The theorems `haar_imageSize_finite`, `haar_imageSize_mean` and `haar_imageSize_moment` give almost-sure finiteness, infinite mean and finite moments of orders $0<\alpha<1/36$. In Support, `haar_imageSize_four` and `haar_imageSize_support` apply the distribution results to this cardinality.
+
+Formal computability, the sharper mass interval, G16, the dimension bound and classification of abstract endomorphisms remain outside these proofs.
 
 ## Atoms and the delayed drop
 
 [Atoms](Atoms.lean) defines the scan on labels with generator one larger. Its invariant tracks a consecutive run and the maximum valuation among covering rows. [Factors](Factors.lean) gives the canonical product with decreasing valuations. [Intervals](Intervals.lean) proves that a run of $2^k+1$ forces an earlier crossing of $2^k$ and proves `runs_iff_LT`. No reflection hypothesis enters. The density argument and binary weight estimate remain on paper.
 
 [Fourth](Fourth.lean) uses an odd label and three explicit values of the truncated action at the successor level. It proves the cutoff for a fourth drop at every level and computes two iterates at the row label. [NextBit](NextBit.lean) derives the first two values for $g=2^{256}-3$ using the square estimate and proves the exact image sizes. Its theorem `g23` assumes only the next bit at level $2^{2048}+1$. The proof counts images by enumerating residue classes, with injectivity and surjectivity onto each image. The next-bit identity itself remains open in Lean. See the [audit](../verification/DIAGONAL.md).
+
+[Midpoint](Midpoint.lean) checks part of F19 for any row. Given the old entry $2^t-2^u$ at column $2^j$, `low_lift_iff` makes preservation of that entry equivalent to the exact successor action at $j+1$. Given the preserved entry and old period $2^{j+1}$, `doubled_row` computes the entire new row. In F19 take $j=255$, $t=T=2^{2048}$ and $u=T/256$. The old diagonal and the carry proof of preservation are still needed.

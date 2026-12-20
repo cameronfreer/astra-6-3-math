@@ -1,4 +1,4 @@
-# Reproducing research draft 0.2.0
+# Reproducing research draft 0.3.0
 
 20 December 2026 · [Scope](../PROJECT.md) · [Handoff](../RESEARCH.md) · [Findings](FINDINGS.md)
 
@@ -28,8 +28,8 @@ The script runs pdfLaTeX three times per paper with shell escape disabled, check
 
 ## K4 · Atoms, twins and the diagonal
 
-The default command also runs [extra.py](extra.py) on small tables and checks the union count from the three digit formulas. For the longer certificate replay, run `python3 laver-dynamics/verification/extra.py --long`. This runs the alternative product comparison, the separate twin and atom checks and the combined script with assertions enabled. It compares the final transcript byte for byte with the supplied [record](../research/fifteen/verification.txt). The scripts use the standard library and can take several minutes each. See the [audit](DIAGONAL.md) for what the computations assume.
+The default command also runs [extra.py](extra.py) on small tables, including the translation bound and every column of the insertion formula of T §2 through level 10, and checks the union count from the three digit formulas. For the longer certificate replay, run `python3 laver-dynamics/verification/extra.py --long`. This runs the alternative product comparison, the separate twin and atom checks and the combined script with assertions enabled. It compares the final transcript byte for byte with the supplied [record](../research/fifteen/verification.txt). The scripts use the standard library and can take several minutes each. See the [audit](DIAGONAL.md) for what the computations assume.
 
 ## Separate Lean checks
 
-The [Lean build instructions](../formal/README.md) give the three pinned Git inputs. After preparing the mathlib cache, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks" "$deps/mathlib"` from the repository root. It audits 35 declarations for shelves, atoms, the conditional fourth drop and braids, 61 for the finite probability argument and G23 and 13 for the limiting law. Omitting mathlib skips the last group. The Python checker covers integrity of these files and runs K1–K3. Run the Lean command separately to check proofs.
+The [Lean build instructions](../formal/README.md) give the three pinned Git inputs. After preparing the mathlib cache, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks" "$deps/mathlib"` from the repository root. It audits 35 declarations for shelves, atoms, the conditional fourth drop and braids, 72 for finite counts, G23 and the F19 midpoint, and 30 for the limiting law, support and moments. Omitting mathlib skips the last group. The Python checker covers integrity of these files and runs K1–K4 (short checks). Run the Lean command separately to check proofs.

@@ -1,15 +1,15 @@
 # Laver tables, random rows and positive braids
 
-Research draft 0.2.0 · 20 December 2026
+Research draft 0.3.0 · 20 December 2026
 
 A random endomorphism of the inverse limit almost surely has finite image, yet its expected image size is infinite. The finite question has a striking jump. Four strict image drops under one endomorphism of a finite faithful monogenic shelf are possible on 32 elements. For five, even a tower of 32 twos is too small.
 
 | Paper | Files | Start here |
 | --- | --- | --- |
-| Random endomorphisms of Laver tables and the geometry of their images | [PDF](manuscript/laver-geometry.pdf) · [TeX](manuscript/laver-geometry.tex) | [Limiting law](manuscript/laver-geometry.pdf#page=1), [finite shelf question](manuscript/laver-geometry.pdf#page=2), [block recurrence](manuscript/laver-geometry.pdf#page=7), [positive mass](manuscript/laver-geometry.pdf#page=11) |
+| Random endomorphisms of Laver tables and the geometry of their images | [PDF](manuscript/laver-geometry.pdf) · [TeX](manuscript/laver-geometry.tex) | [Limiting law](manuscript/laver-geometry.pdf#page=1), [finite shelf question](manuscript/laver-geometry.pdf#page=2), [block recurrence](manuscript/laver-geometry.pdf#page=7), [positive mass](manuscript/laver-geometry.pdf#page=12) |
 | Full twists and survival times in Laver tables | [PDF](manuscript/braid-dynamics.pdf) · [TeX](manuscript/braid-dynamics.tex) | [Bounds and examples](manuscript/braid-dynamics.pdf#page=2), [two-strand reduction](manuscript/braid-dynamics.pdf#page=4), [arbitrary words](manuscript/braid-dynamics.pdf#page=5) |
 | Indecomposable generators in Laver tables | [PDF](manuscript/laver-atoms.pdf) · [TeX](manuscript/laver-atoms.tex) | [Greedy factorization](manuscript/laver-atoms.pdf#page=1), [intervals and LT](manuscript/laver-atoms.pdf#page=3), [eight growing images](manuscript/laver-atoms.pdf#page=12) |
-| Dyadic twins and gaps in the rows of Laver tables | [PDF](manuscript/laver-twins.pdf) · [TeX](manuscript/laver-twins.tex) | [First failure](manuscript/laver-twins.pdf#page=1), [finite test](manuscript/laver-twins.pdf#page=8), [runs of doublings](manuscript/laver-twins.pdf#page=11) |
+| Dyadic twins and gaps in the rows of Laver tables | [PDF](manuscript/laver-twins.pdf) · [TeX](manuscript/laver-twins.tex) | [First failure](manuscript/laver-twins.pdf#page=1), [finite test](manuscript/laver-twins.pdf#page=8), [runs of doublings](manuscript/laver-twins.pdf#page=12) |
 | Column fifteen and the diagonal in finite Laver tables | [PDF](manuscript/laver-fifteen.pdf) · [TeX](manuscript/laver-fifteen.tex) | [One-point criterion](manuscript/laver-fifteen.pdf#page=3), [short proof](manuscript/laver-fifteen.pdf#page=5), [next bit](manuscript/laver-fifteen.pdf#page=13) |
 
 The first two papers use the same sequence. Start at 1 and repeatedly take the first level whose first-row period reaches two to the current power. The resulting levels begin 1, 2, 3, 5. The first paper relates them to strict image drops in finite shelves. The second relates them to how long colors survive braid crossings.
@@ -18,6 +18,6 @@ The first two papers use the same sequence. Start at 1 and repeatedly take the f
 
 **Review status.** These are proposed paper proofs with reproducible finite checks. The distribution and finite bounds use no assumption of unbounded first-row periods. The applications to arithmetic reflection and provably total programs explicitly invoke results of Hu's preprint. See the [scope](PROJECT.md), [research guide](RESEARCH.md), [proof inventory](verification/CLAIMS.md), [source applications](verification/SOURCES.md) and [findings](verification/FINDINGS.md). Independent review and Protocol_A release checks remain open.
 
-The [Lean supplement](formal/README.md) proves the finite shelf minimum and uniqueness, the strand-independent twist bounds and both corresponding equivalences with LT. For random rows, [the Lean proof](formal/HaarRows.lean) shows that the period stabilizes almost surely and the limiting frequencies sum to one. The probability of any change after level $n\ge256$ is at most $2\cdot2^{-n/36}$. The support, the interval for $\omega_2$, the dimension bound and the internal PA arguments remain open in Lean.
+The [Lean supplement](formal/README.md) proves the finite shelf minimum and uniqueness, the strand-independent twist bounds and both corresponding equivalences with LT. For random rows, [the Lean proof](formal/HaarRows.lean) shows that the period stabilizes almost surely and the limiting frequencies sum to one. The probability of any change after level $n\ge256$ is at most $2\cdot2^{-n/36}$. [Support](formal/Support.lean) proves that the positive masses occur exactly at $2^k$ for $k\ge2$ and that $\omega_2>0.517$. [Moments](formal/Moments.lean) proves that the image is almost surely finite with infinite mean size. The sharper interval, dimension bound and internal PA arguments remain open in Lean.
 
 From the repository root run `python3 laver-dynamics/verification/check.py`. See [reproduction instructions](verification/RELEASE.md) for the environment and limitations.
