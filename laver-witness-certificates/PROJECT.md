@@ -1,6 +1,6 @@
 # Scope
 
-Version 0.1.0 · 20 December 2026. AI-assisted draft for review following the record structure of [Protocol A](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). No independent review, priority claim or release certification.
+Version 0.2.0 · 20 December 2026. AI-assisted draft for review following the record structure of [Protocol A](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). No independent review, priority claim or release certification.
 
 * **W1.** Bound the number of possible final maxima of one winning strategy with a fixed menu. Prove sharpness for general finite games.
 * **W2.** Certify an earlier period crossing from a maximal image and apply it to odd-step progressions.
