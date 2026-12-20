@@ -1,0 +1,7 @@
+# Research guide
+
+The question was how to extract more information from finite witness bounds without repeating the existing interpretation. The contributor supplied the two original witness notes already preserved as [research inputs to PR 2](https://github.com/cameronfreer/astra-6-3-math/tree/28fb2899d7319355eabecc0ec7b86c9b25a619db/laver-consequences/research). Their file hashes match those copies. That draft treats an adaptive game, then obtains a single table for a different theory with an eventual bound. The interval argument in [PR 4](https://github.com/elliotglazer/astra-6-3-math/pull/4) gives the finite certificate.
+
+The present note asks what can be recovered from a single strategy at a specified budget. For each reply the possible cutoffs form an interval, even on a sparse list of attainable maxima. A median query can remove at least half that list whenever the median fails. In the converse game a reply removes just one requested point and chooses a side. This order of moves matters, especially when requests repeat. The argument arose in preparing this AI-assisted follow-up. No literature priority is claimed.
+
+The first two pages are independent of the interpretation except for the motivation and the finite table facts in §2. To audit the transfer, first read the statement on page 3 against the pinned adaptive theorem, then check that the menu stays legal and that the two strict inequalities give the ceiling $m-3$. See the [remaining questions](verification/FINDINGS.md).
