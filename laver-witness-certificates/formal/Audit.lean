@@ -1,4 +1,4 @@
-import Certificates
+import Progressions
 open Witness
 #print axioms bound
 #print axioms relax
@@ -9,3 +9,11 @@ open Witness
 #print axioms atom_certificate
 #print axioms transfer
 #print axioms level_bound
+
+#print axioms Play.restrict
+#print axioms finite_sharp
+#print axioms odd_residue
+#print axioms good_block
+#print axioms odd_progression
+#print axioms thirty_three_odd
+#print axioms robust

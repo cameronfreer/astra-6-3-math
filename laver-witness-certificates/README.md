@@ -8,6 +8,6 @@ A respondent answers questions one by one. Earlier answers have to pass tests up
 
 The [application](manuscript/witness-cutoffs.pdf#page=3) connects two earlier drafts. One atom at a suitable residue certifies a Laver threshold. With the adaptive interpretation from [PR 2](https://github.com/elliotglazer/astra-6-3-math/pull/2), a progression of 33 atoms with odd difference suffices for the first proof budget. The fixed menu consists only of requests already legal at the start.
 
-The game proof and certificate transfer are checked in Lean. The interpretation remains an explicit external hypothesis. The [source record](verification/SOURCES.md) credits hzyhhzy's proof calculus and distinguishes the results in the two earlier drafts.
+Lean checks the finite game, [both progression tests](formal/Progressions.lean) and the conditional certificate transfer. The interpretation remains an explicit external hypothesis. The [source record](verification/SOURCES.md) credits hzyhhzy's proof calculus and distinguishes the results in the two earlier drafts.
 
 [Scope](PROJECT.md) · [Research guide](RESEARCH.md) · [Findings](verification/FINDINGS.md) · [Reproduction](verification/RELEASE.md) · [Lean instructions](formal/README.md)

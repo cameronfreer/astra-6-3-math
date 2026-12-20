@@ -11,7 +11,7 @@ export LEAN_PATH="$temp"
 for mod in LT/Rows LT/Period LT/Algebra LT/Action LT/Orbit Atoms Intervals; do
     (cd "$temp" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true -o "$mod.olean" "$mod.lean")
 done
-for mod in Cutoffs Certificates; do
+for mod in Cutoffs Certificates Progressions; do
     lean -DwarningAsError=true -o "$temp/$mod.olean" "$mod.lean"
 done
 lean -DwarningAsError=true Audit.lean | tee "$temp/audit"

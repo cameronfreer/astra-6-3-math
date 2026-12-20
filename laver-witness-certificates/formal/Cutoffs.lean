@@ -143,4 +143,23 @@ theorem midpoint_game {l u : Nat} (width : l+2^n ≤ u)
 theorem sharp (n : Nat) : Play price guard id n 0 (fun i ↦ i < 2^n) :=
   midpoint_game (l := 0) (u := 2^n) (by omega) (Nat.le_refl _) (fun _ _ hi ↦ hi)
 
+theorem Play.restrict {Q' : Type} (f : Q' → Q) (h : Play cost test cut n b P) :
+    Play (fun q ↦ cost (f q)) (fun q ↦ test (f q)) cut n b P := by
+  induction n generalizing P b with
+  | zero => exact h
+  | succ n ih =>
+    intro q
+    obtain ⟨a,ha⟩ := h (f q)
+    exact ⟨a,ih ha⟩
+
+theorem finite_sharp (n : Nat) :
+    let c := fun q : Fin (2^n) ↦ price q.val
+    let t := fun q : Fin (2^n) ↦ guard q.val
+    Play c t id n 0 (fun i ↦ i < 2^n) ∧
+    ∀ i < 2^n, ¬Common (accepts c t id) i := by
+  refine ⟨Play.restrict Fin.val (sharp n),?_⟩
+  intro i hi h
+  obtain ⟨a,ha⟩ := h ⟨i,hi⟩
+  cases a <;> simp [accepts,price,guard] at ha <;> omega
+
 end Witness
