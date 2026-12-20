@@ -67,3 +67,11 @@ The replay is conditional on the stated hypotheses. It establishes neither
 existence of a witnessing order for arbitrary k nor the local interpretation.
 
 The [concordance proof](../lean/Consequences/Concordance.lean) supplies an alternative for the coloring application. In Concrete, `firstHit_iff` identifies the two conventions for a least order at every positive exponent, since order zero cannot reach those thresholds. Theorem `period_color_of_phi` uses the local interpretation of the single uniform request at sufficiently large indices. It needs no eventual growth premise. It does not derive the local interpretation or bound the length of a PA translation.
+
+## TREE at an actual crossing
+
+[Theorem A](Concrete.lean#L152) uses the first-row period exponent of the given family. `q_theoremA` assumes hits at all indices. `period_A` requires only the ordinary coloring input and the specialized growth hypothesis. Its conclusion includes the interval coloring property.
+
+[Theorem C](Concrete.lean#L171) uses one first hit, square entries for its scale and the local interpretation when both charges fit. Both requests share one interpretation. The [specialization at 5](Concrete.lean#L180) needs no square entries. Neither proof derives numerical charges or supplies the trace verifier.
+
+[The uniform version](Concrete.lean#L197) fixes the charges and takes every start through $2^k$ and every count with $3j\\le X(k)$. The [period deduction](Concrete.lean#L203) uses this for one iteration and assumes finite diagonal existence for the remaining cases. See the [proof guide](../lean/README.md) for the alternative premises.

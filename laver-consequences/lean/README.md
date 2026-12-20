@@ -2,6 +2,26 @@
 
 Lean 4.36.0, Std only. Run `lake build` and `lake env lean Check.lean` here. The [root module](Consequences.lean) imports all local proofs. The [axiom report](../verification/axioms.txt) concerns the declarations listed in [Check.lean](Check.lean). Mathematical hypotheses appear as parameters and must be read in the statements.
 
+## TREE and interval lengths · A and C
+
+Start with [TheoremA](Consequences/TheoremA.lean) for the two comparisons and [TheoremC](Consequences/TheoremC.lean) for iteration. In the [concrete bridge](../bridge/Concrete.lean#L152) the hypotheses are visible at the table where each bound applies.
+
+| Step | Lean proof | What it checks |
+| --- | --- | --- |
+| Minimal bad sequences | [Minimal](Consequences/Minimal.lean) | Immediate parts of a minimal bad sequence admit forward comparisons. Applied to tails this proves Higman's lemma for words. |
+| Tree embedding | [Kruskal](Consequences/Kruskal.lean) | Vertices are paths of child indices. An embedding preserves labels and longest common prefixes and is injective on vertices. The root can move. |
+| The TREE value | [Trees](Consequences/Trees.lean) | Enumeration covers each size bound. A diagonal argument gives an empty level. The preceding length is the unique maximum, with $n\\le\\mathrm{TREE}(n)$. |
+| Ordinary interval | [Hindman](Consequences/Hindman.lean#L437) | From the infinite assertion `Bare`, compactness gives the least successful interval. Strictly decreasing lists represent distinct terms. |
+| Theorem A | [TheoremA](Consequences/TheoremA.lean#L110) | Compositions of TREE, the least diagonal interval and exponentiation have unique outputs under `Bare`. The threshold form uses unbounded periods. The period form covers bounded periods too. |
+| Least index | [Indices](Consequences/Indices.lean) | Bounded searches implement the scale, the least sufficient index and iterated logarithm. The proofs cover minimality, monotonicity of the budgets and both simpler bounds. |
+| Theorem C | [TheoremC](Consequences/TheoremC.lean#L79) | Each of three requests returns an answer and a trace code. The next request is legal at the new peak. `Completed` records a successful block for each step, even without assuming `Bare`. |
+
+**Two routes to A.** For [the first](../bridge/Concrete.lean#L152), `TreeColor.Hu` supplies eventual output bounds for these compositions when total. It packages the application of H5, including arithmetic representation and provable totality in the source theory. Lean proves mathematical totality from `Bare`. The functions selecting TREE and the least interval are noncomputable definitions.
+
+For [the second](../bridge/Concrete.lean#L197), use C at every first hit where the two proofs fit. Taking one iteration with input $k$ gives the threshold comparison. Taking input $2^k$ gives the estimate needed for period transfer. This route uses the square entries and the local interpretation for the two requests. Ordinary finite diagonal existence covers the small exponents in the period conclusion. No H5 estimate is used.
+
+The [trace interface](Consequences/TheoremC.lean) requires that acceptance imply the correct value. For a positive coloring input this includes minimality. The actual arithmetic trace verifier, the two formal proofs and the translation from their charges to local rules remain external. The indices are explicit in the charges. Evaluating the budget towers by direct recursion is impractical.
+
 ## Graphs · §6
 
 | File | Main declarations | Scope |
@@ -55,7 +75,7 @@ For `q_interval` use the corresponding rules with premises, a successor request,
 | --- | --- |
 | [Robertson–Seymour](../verification/SOURCES.md) | The sequence form of the graph minor theorem. No further graph theorem is assumed. |
 | [Hu](../verification/SOURCES.md) | Square nonvanishing for larger scales and the eventual bounds on the specified searches play different roles. Applying Hu to these searches still requires their arithmetic coding and proofs of totality. The fixed-trial results of §4 need additional interpretation and comparison arguments. |
-| Ordinary sums and products | The assertion `Bare` is an input. Using it in ZFC and providing a uniform PA proof for the effective cutoff are distinct requirements. |
+| Ordinary sums and products | The assertion `Bare` is an input to the H5 route. C uses the correctness of accepted traces. Using it in ZFC and providing a uniform PA proof for the effective cutoff are distinct requirements. |
 | Quantitative interpretation | Realization and initialization for the actual calculus, with sign selection for conditional proofs. The local hypotheses specify what to implement. |
 | Optional applications | Friedman's finite functions and the real-tower computation are separate external results. Neither is needed for the core graph or adaptive proofs. |
 

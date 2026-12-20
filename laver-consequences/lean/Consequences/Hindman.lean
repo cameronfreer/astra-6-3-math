@@ -417,4 +417,46 @@ theorem finiteInterval (bare : Bare) (hb : 0 < b) (hd : 1 ≤ D) (hr : 2 ≤ R)
   exact ⟨by omega, by omega, p, by omega, (agree _ (by omega)).symm.trans cs,
     (agree _ (by omega)).symm.trans cp⟩
 
+private theorem sub_bounds {xs : List Nat} (pos : ∀ x ∈ xs, 0 < x)
+    (s : List Nat) (sub : s.Sublist xs) :
+    s.sum ≤ xs.sum ∧ s.prod ≤ xs.prod ∧ 1 ≤ s.prod ∧ (s ≠ [] → 1 ≤ s.sum) := by
+  induction xs generalizing s with
+  | nil => simp [List.sublist_nil.mp sub]
+  | cons a xs ih =>
+    have ha := pos a List.mem_cons_self
+    have step := ih (fun x h ↦ pos x (List.mem_cons_of_mem _ h))
+    simp only [List.prod_cons,List.sum_cons]
+    rcases List.sublist_cons_iff.mp sub with hs | ⟨u,rfl,hu⟩
+    · obtain ⟨x,y,z⟩ := step s hs
+      exact ⟨by omega,Nat.le_trans y (Nat.le_mul_of_pos_left _ ha),z⟩
+    · obtain ⟨x,y,p,_⟩ := step u hu
+      simp only [List.sum_cons,List.prod_cons]
+      exact ⟨by omega,Nat.mul_le_mul_left a y,Nat.mul_pos ha p,fun _ ↦ by omega⟩
+
+/-- Compactness for the ordinary problem with the original palette and term count. -/
+theorem bareFinite (bare : Bare) (r d : Nat) :
+    ∃ M, BareWorks r d M ∧ ∀ m, BareWorks r d m → M ≤ m := by
+  apply least
+  apply Classical.byContradiction
+  intro no
+  let good (c : Nat → Fin r) (N : Nat) :=
+    ∃ l : List Nat, l.length = d ∧ (∀ x ∈ l, 0 < x) ∧ l.Pairwise (· > ·) ∧
+      (∃ a, Mono c l a) ∧ ∀ s : List Nat, s.Sublist l → s ≠ [] →
+        1 ≤ s.sum ∧ s.sum ≤ N ∧ 1 ≤ s.prod ∧ s.prod ≤ N
+  have bad (n : Nat) := Classical.not_forall.mp
+    (show ¬ (∀ c, good c (n+1)) from fun h ↦ no ⟨n+1,by omega,h⟩)
+  let c n := Classical.choose (bad n)
+  obtain ⟨f,approx⟩ := limitColor c
+  obtain ⟨l,len,pos,ord,a,h⟩ := bare _ (List.finRange _) f (fun _ ↦ List.mem_finRange _) d
+  obtain ⟨n,hn,agree⟩ := approx (l.sum + l.prod)
+  apply Classical.choose_spec (bad n)
+  refine ⟨l,len,pos,ord,⟨a,?_⟩,?_⟩
+  · intro s sub ne
+    obtain ⟨u,v,_⟩ := sub_bounds pos s sub
+    obtain ⟨cs,cp⟩ := h s sub ne
+    exact ⟨(agree _ (by omega)).symm.trans cs,(agree _ (by omega)).symm.trans cp⟩
+  · intro s sub ne
+    obtain ⟨u,v,p,sum⟩ := sub_bounds pos s sub
+    exact ⟨sum ne,by omega,p,by omega⟩
+
 end Consequences.Hindman

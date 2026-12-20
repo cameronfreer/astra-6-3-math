@@ -15,7 +15,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D9 | [0.8.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/3461d67a5dfcb3fd98d4c1a73e22a1d5d4903dde/laver-consequences/manuscript/laver-consequences.tex) | `fcb88a99e8a95217fdf3e6d1a00aef0b5bed3d7eaa9f115b10d72d4ec564467d` |
 | D10 | [0.9.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/28fb2899d7319355eabecc0ec7b86c9b25a619db/laver-consequences/manuscript/laver-consequences.tex) | `d0bff548f668134f588a601d79751ef33989fc56a29d4b93773fc3cc036a90b8` |
 | D11 | [0.10.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49329b904f02a39b958e11dcbbbb43a59bf4aaa0/laver-consequences/manuscript/laver-consequences.tex) | `21d3417dee9dc921a843dc3e5c55f0d09612d60bf1125815c9c678c6f63edfda` |
-| D12 | [0.11.0 manuscript](../manuscript/laver-consequences.tex) | `800c3b5be80f6cfcce7c87947a5f320dd587ebda89ea85ba0b1370643862847e` |
+| D12 | [0.11.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/fe2192192d7173db39d68146ec88393a6e0e4d06/laver-consequences/manuscript/laver-consequences.tex) | `800c3b5be80f6cfcce7c87947a5f320dd587ebda89ea85ba0b1370643862847e` |
+| D13 | [0.12.0 manuscript](../manuscript/laver-consequences.tex) | `bc0fedb34d47dffd966a2933c723066bd30ad1965d827fd95fdbfe3d73be27fc` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -112,3 +113,11 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I37 · A monomial may replace a member of the family.** In D12 the formal proof subtracts a monomial, possibly zero, at the lowest active degree. The profile induction requires only the identities for the resulting differences and a displacement bound. [Descent](../theorem-d/TheoremB/Descent.lean) and [Coefficients](../theorem-d/TheoremB/Coefficients.lean) supply both. The coordinatewise formulation in Lean is sufficient for B(1). The lexicographic version in the paper has wider scope.
 
 **I38 · Offsets and interval endpoints.** The last shift can have three terms because $u$ may itself be a sum. We checked the combined coefficient bound before applying the progression theorem. D12 uses the same coarse exponents as Lean for the final estimates. The specialization to 32 in [TheoremB](../theorem-d/TheoremB.lean#L79) places both numbers, their sum and their product inside the interval and preserves the strict gap.
+
+## 0.12.0 author audit
+
+**I39 · Exact embedding convention.** A comparison of ordered rooted trees can suffice for existence of a finite bound but give the wrong numerical function. D13 uses the [label and meet predicate](../lean/Consequences/Kruskal.lean) in the definition of every level. Only the proof of well-quasi-ordering uses a stronger comparison. Addresses serve as names. A map may send the root to a proper descendant.
+
+**I40 · Successful calls.** A bound on a function given a default value on failed searches could be vacuous. In [A](../lean/Consequences/TheoremA.lean), ordinary compactness eliminates this possibility. In [C](../lean/Consequences/TheoremC.lean), the conclusion includes a successful run for each block. A trace certifying an arbitrary working length would not suffice.
+
+**I41 · Different external inputs.** The [growth route](../bridge/Concrete.lean#L152) to A still needs the source-theory representation and totality proofs. The [alternative](../bridge/Concrete.lean#L197) needs local rules covering the two charged requests. D13 gives the simultaneous input range for the latter. Neither argument produces a numeral for either proof charge.

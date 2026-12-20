@@ -2,6 +2,7 @@ import Tables
 import Consequences.Projection
 import Consequences.Schedule
 import Consequences.Concordance
+import Consequences.TheoremC
 
 /-! Apply the abstract edge theorem in the smaller *actual* table. -/
 namespace Consequences.Tables
@@ -146,7 +147,88 @@ theorem period_color_of_phi (bare : Hindman.Bare) (K : Nat) (start : 5 ≤ K)
     exact ⟨r, hi, (q_adaptive F n k r q lo s Hindman.phi rules).2⟩)
   exact ⟨M, fun n h p hp ↦ by rw [period_eq F n p hp]; exact large n h⟩
 
+open TreeColor Forest
+
+theorem q_theoremA (bare : Hindman.Bare) (hu : Hu (exponent F))
+    (lt : ∀ k, ∃ n, QAt F n k) :
+    ∃ N, ∀ k, N ≤ k → ∀ n, QAt F n k → TREE (S₀ (TREE k) (TREE k)) < n-1 := by
+  have hits (k) : ∃ n, Hits (exponent F) k n := by
+    obtain ⟨n,q⟩ := lt (k+1)
+    obtain ⟨pos,le⟩ := ((firstHit_iff F n (Nat.succ_pos k)).mpr q).1
+    exact ⟨n,pos,by omega⟩
+  obtain ⟨N,h⟩ := theoremA_threshold bare hu hits
+  exact ⟨N+1,fun k hk n q ↦ h k (by omega) n ((firstHit_iff F n (by omega)).mpr q)⟩
+
+theorem period_A (bare : Hindman.Bare) (hu : Hu (exponent F)) :
+    ∃ M, ∀ n, M ≤ n → ∀ p, (F n).FirstZero 1 p →
+      TREE (S₀ (TREE p) (TREE p)) < n ∧ Hindman.BareWorks (TREE p) (TREE p) n := by
+  obtain ⟨u,a⟩ := theoremA_period bare hu
+  obtain ⟨v,b⟩ := theoremA_color bare hu
+  refine ⟨max u v,fun n h p hp ↦ ?_⟩
+  rw [period_eq F n p hp]
+  exact ⟨a n (by omega),b n (by omega)⟩
+
+theorem q_theoremC (t : Traces) {a b n j k : Nat}
+    (hk : K (max a b) n j ≤ k) (q : QAt F m k) (s : Squares F m (scale k))
+    (rules : a ≤ TreeColor.budget k → b ≤ TreeColor.budget k →
+      ∀ B, ∃ I : Interpretation t.requests (TreeColor.budget k) (m-1),
+        Starts (rows F (m-1)) B I) :
+    Completed n j ∧ endpoint TreeColor.W n j < m-1 := by
+  have lo := scale_low (Nat.le_trans (K_spec _ _ _).1 hk)
+  exact theoremC t hk fun ha hb ↦ q_adaptive F m k _ q lo s t.requests (rules ha hb)
+
+theorem q5_theoremC (t : Traces) {a b n j : Nat}
+    (small : max (max a b) (max n (3*j)) ≤ tower 250) (q : QAt F m 5)
+    (rules : a ≤ TreeColor.budget 5 → b ≤ TreeColor.budget 5 →
+      ∀ B, ∃ I : Interpretation t.requests (TreeColor.budget 5) (m-1),
+        Starts (rows F (m-1)) B I) :
+    Completed n j ∧ endpoint TreeColor.W n j < m-1 :=
+  theoremC t (Nat.le_of_eq (K_five small)) fun ha hb ↦
+    q5_adaptive F m q t.requests (rules ha hb)
+
+/-- Both uniform proofs provide local interpretations whenever their charges
+fit. At larger scales the required square products are separate data. -/
+def Available (t : Traces) (a b k : Nat) :=
+  Squares F m (scale k) ∧ (a ≤ TreeColor.budget k → b ≤ TreeColor.budget k →
+    ∀ B, ∃ I : Interpretation t.requests (TreeColor.budget k) (m-1),
+      Starts (rows F (m-1)) B I)
+
+/-- No assumption of unbounded periods or of an eventual growth theorem. -/
+theorem q_diagonal {t : Traces} {a b k : Nat}
+    (hk : K (max a b) 0 0 ≤ k) (q : QAt F m k) (data : Available F m t a b k) :
+    ∀ n j, n ≤ 2^k → 3*j ≤ X (TreeColor.budget k) →
+      Completed n j ∧ endpoint TreeColor.W n j < m-1 :=
+  fun _ _ hn hj ↦ q_theoremC F m t (K_diagonal hk hn hj) q data.1 data.2
+
+theorem period_A_of_games {t : Traces} {a b : Nat}
+    (data : ∀ k, K (max a b) 0 0 ≤ k → ∀ n, QAt F n k → Available F n t a b k)
+    (finite : ∀ r, 0 < r → ∃ M, Hindman.BareWorks r r M) :
+    ∃ M, ∀ n, M ≤ n → ∀ p, (F n).FirstZero 1 p →
+      TREE (S₀ (TREE p) (TREE p)) < n ∧ Hindman.BareWorks (TREE p) (TREE p) n := by
+  obtain ⟨M,h⟩ := period_transfer (exponent F) (fun k ↦ TreeColor.W (2^k)) (by
+    intro _
+    refine ⟨K (max a b) 0 0,fun k hk n hit ↦ ?_⟩
+    have lo := Nat.le_trans (K_spec _ _ _).1 hk
+    have q := (firstHit_iff F n (by omega : 0 < k)).mp hit
+    exact (q_diagonal F n hk q (data k hk n q) _ 1 (Nat.le_refl _) (one_fits k)).2)
+  refine ⟨M,fun n le p hp ↦ ?_⟩
+  rw [period_eq F n p hp]
+  have low := h n le
+  have pos := Nat.two_pow_pos (exponent F n)
+  rw [W_pos pos] at low
+  refine ⟨low,?_⟩
+  have ok := finite _ (Nat.lt_of_lt_of_le pos (Forest.lower _))
+  obtain ⟨m,works⟩ := least ok
+  rw [← LeastInterval.eq works] at low
+  exact extend_interval works.1 (Nat.le_trans (Forest.lower _) (Nat.le_of_lt low))
+
+#print axioms q_diagonal
+#print axioms period_A_of_games
 #print axioms q5_edge
+#print axioms q_theoremA
+#print axioms period_A
+#print axioms q_theoremC
+#print axioms q5_theoremC
 #print axioms firstHit_iff
 #print axioms period_color_of_phi
 #print axioms q5_adaptive

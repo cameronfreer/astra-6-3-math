@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.11.0
+# Research handoff · 0.1.0 through 0.12.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -106,3 +106,11 @@ The comparison is independent of the coloring proof. At this stage [the Lean gui
 The two arithmetic tasks in 0.10.0 are now proved. The main simplification was to reconsider the role of the least-degree polynomial in the progression induction. The new center only uses a common displacement, so a monomial with the desired leading coefficient works. This lets [Descent](theorem-d/TheoremB/Descent.lean) erase one permitted coefficient at the lowest active degree even if some permitted coefficients are unused. The special case of an empty label set uses the zero polynomial. The paper retains the more general lexicographic estimate. The coordinatewise argument suffices for Theorem B.
 
 For the second task, use the entire family of small integral polynomials. Its choice is independent of the step returned by the progression argument. Write $y=Yd^r$. A monomial $ad^i$ can safely be divided by $by$ if $bY$ divides $a$ and $r<i$. Those two conditions survive the products needed in all three rows. The exceptional quotient $z/f$ uses $bf\mid l$ in [Products](theorem-d/TheoremB/Products.lean). The [guide](theorem-d/TheoremB.md) traces the argument through the exact first-page corollary. The estimates are symbolic, including the comparison with $t_{250}$.
+
+## The two TREE comparisons · 0.12.0
+
+The main question for [A](lean/Consequences/TheoremA.lean) was whether the growth input also had to carry the combinatorial existence proof. Lean now proves the labelled tree theorem and existence of the TREE maximum from Std. It also takes ordinary infinite coloring existence to a least finite threshold. Applying H5 to the resulting compositions still requires source-theory work.
+
+For [C](lean/Consequences/TheoremC.lean) we initially assumed the infinite coloring theorem separately. The winning strategy already supplies successful traces, so we removed that premise and retained success for every iteration in the conclusion. This also gives [A from the two requests](bridge/Concrete.lean#L197) when the requisite local rules are available. The strict first-hit bound needs only the particular crossing. For the period statement we use ordinary finite existence below the cutoff.
+
+The next step on this route is to implement the bounded arithmetic checkers for the two searches and prove their soundness against `Result` and `Diagonal`. Formalizing the two pure proofs, bounding their charges and supplying the quantitative interpretation are further tasks. The [audit](verification/FINDINGS.md) records where these issues enter.

@@ -146,17 +146,16 @@ theorem tagged_pair (rs : GraphMinorTheorem) (f : Nat → Tagged t) :
   obtain ⟨i, j, h, e⟩ := rs (fun i ↦ (f (seq i)).2)
   exact ⟨seq i, seq j, inc i j h, Fin.ext ((tag i).trans (tag j).symm), e⟩
 
-/-- Diagonal extraction. The i-th column of an array of finite rows is bounded
-on all rows longer than i. Any pair of chosen values occurs in a common row. -/
-theorem diagonal (x : Nat → Nat → Tagged t) (b : Nat → Nat)
-    (bound : ∀ n i, i < n → (x n i).size ≤ b i) :
-    ∃ f : Nat → Tagged t, ∀ i j, i < j → ∃ n, j < n ∧ f i = x n i ∧ f j = x n j := by
+/-- The diagonal argument only needs stabilization on each sufficiently long column. -/
+theorem diagonalOf {α : Type} (x : Nat → Nat → α)
+    (stable : ∀ i P, Often P → (∀ n, P n → i < n) →
+      ∃ Q, Often Q ∧ (∀ n, Q n → P n) ∧ ∀ m n, Q m → Q n → x m i = x n i) :
+    ∃ f : Nat → α, ∀ i j, i < j → ∃ n, j < n ∧ f i = x n i ∧ f j = x n j := by
   let U := {P // Often P}
   have extend (i : Nat) (p : U) :
       ∃ q : U, (∀ n, q.val n → p.val n ∧ i < n) ∧
         ∀ m n, q.val m → q.val n → x m i = x n i := by
-    obtain ⟨q, hq, sub, eq⟩ := stabilize (fun n ↦ x n i) (p.property.tail i) (b i)
-      (fun n h ↦ bound n i h.2)
+    obtain ⟨q, hq, sub, eq⟩ := stable i _ (p.property.tail i) (fun _ h ↦ h.2)
     exact ⟨⟨q, hq⟩, sub, eq⟩
   let init : U := ⟨fun _ ↦ True, fun n ↦ ⟨n, Nat.le_refl _, trivial⟩⟩
   let s : Nat → U := Nat.rec init (fun i p ↦ Classical.choose (extend i p))
@@ -176,6 +175,14 @@ theorem diagonal (x : Nat → Nat → Tagged t) (b : Nat → Nat)
   refine ⟨fun i ↦ x (row i) i, fun i j hij ↦ ⟨row j, (step j _ (mem j)).2, ?_, rfl⟩⟩
   exact (Classical.choose_spec (extend i (s i))).2 _ _ (mem i)
     (nested (i + 1) (j + 1) _ (by omega) (mem j))
+
+/-- Diagonal extraction. The i-th column of an array of finite rows is bounded
+on all rows longer than i. Any pair of chosen values occurs in a common row. -/
+theorem diagonal (x : Nat → Nat → Tagged t) (b : Nat → Nat)
+    (bound : ∀ n i, i < n → (x n i).size ≤ b i) :
+    ∃ f : Nat → Tagged t, ∀ i j, i < j → ∃ n, j < n ∧ f i = x n i ∧ f j = x n j := by
+  exact diagonalOf x fun i _ hp big ↦ stabilize (fun n ↦ x n i) hp (b i)
+    (fun n h ↦ bound n i (big n h))
 
 end Compactness
 

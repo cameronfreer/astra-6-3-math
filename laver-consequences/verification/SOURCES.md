@@ -1,6 +1,6 @@
 # External inputs and applications
 
-See the [assumptions by theorem](../manuscript/laver-consequences.pdf#page=4) and the 0.3.0 correction of S and G below. The [opening comparison](../manuscript/laver-consequences.pdf#page=1) uses S and H5 under LT. The computable trial cutoff uses S and H1–H4 under LT. The iterated comparison uses the finite-order inputs of Corollary 16 and a uniform PA proof of the ordinary finite theorem. The two-color bound in B(1) uses none of them. The comparison in B(2) uses R, H1 at the initial scale and existence of the first hit.
+See the [assumptions by theorem](../manuscript/laver-consequences.pdf#page=4) and the 0.3.0 correction of S and G below. The [opening comparison](../manuscript/laver-consequences.pdf#page=1) uses S and H5 under LT. The computable trial cutoff uses S and H1–H4 under LT. The iterated comparison uses the finite-order inputs of Corollary 16 and a uniform PA proof of the ordinary finite theorem. The two-color bound in B(1) uses none of them. The revised comparison in B(2) uses Q and existence of the first hit. See the 0.10.0 update below.
 
 Read for version 0.1.0 on 18 December 2026. The 0.3.0 changes below supersede the earlier applications of R1, H1, S and G where indicated. IDs below are used in the [claim inventory](CLAIMS.md). The [protocol](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md) is procedural. Hashes identify downloaded copies without redistributing them.
 
@@ -98,3 +98,7 @@ The [direct comparison](../theorem-d/TheoremB.lean) uses the same revision of Q 
 ## Polynomial calculation · 0.11.0
 
 B(1) uses the finite method of ABS discussed above. [Coefficients](../theorem-d/TheoremB/Coefficients.lean) imports [Mathlib's Taylor expansion](https://github.com/leanprover-community/mathlib4/blob/eba3d887fc52c98627f4b81507c0efc3096e91b9/Mathlib/Algebra/Polynomial/Taylor.lean) at the revision pinned by Q. It uses the formulas for the coefficient and evaluation of a translate, together with the coefficient and degree formulas for [Hasse derivatives](https://github.com/leanprover-community/mathlib4/blob/eba3d887fc52c98627f4b81507c0efc3096e91b9/Mathlib/Algebra/Polynomial/HasseDeriv.lean). Both the polynomial estimates and the finite coloring argument are proved in the supplement. See C60–C62 and K7.
+
+## Tree and coloring searches · 0.12.0
+
+The [tree theorem](../lean/Consequences/Kruskal.lean) and [existence of the TREE maximum](../lean/Consequences/Trees.lean) are proved locally in Lean with Std. The TREE convention above fixes the comparison relation. The [program bound](../lean/Consequences/TheoremA.lean) packages the application of H5 to finite compositions of three searches. This includes external arithmetic coding and a provability argument for the programs. S enters as the ordinary infinite configuration assertion. The [alternative](../bridge/Concrete.lean#L197) uses the local consequences of R2, soundness of the two trace checks and square entries where required. The uniform PA input is used on paper to obtain the coloring proof and its charge. See [C63–C67](CLAIMS.md).
