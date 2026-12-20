@@ -14,7 +14,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D8 | [0.7.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/be5dde16c0c980f4a0550132b848444e810ffaac/laver-consequences/manuscript/laver-consequences.tex) | `42ab7ef5dbef8eeb3e35edd45714a2fb2f3a476b60992e8ebbcc37e31aa23f69` |
 | D9 | [0.8.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/3461d67a5dfcb3fd98d4c1a73e22a1d5d4903dde/laver-consequences/manuscript/laver-consequences.tex) | `fcb88a99e8a95217fdf3e6d1a00aef0b5bed3d7eaa9f115b10d72d4ec564467d` |
 | D10 | [0.9.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/28fb2899d7319355eabecc0ec7b86c9b25a619db/laver-consequences/manuscript/laver-consequences.tex) | `d0bff548f668134f588a601d79751ef33989fc56a29d4b93773fc3cc036a90b8` |
-| D11 | [0.10.0 manuscript](../manuscript/laver-consequences.tex) | `21d3417dee9dc921a843dc3e5c55f0d09612d60bf1125815c9c678c6f63edfda` |
+| D11 | [0.10.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49329b904f02a39b958e11dcbbbb43a59bf4aaa0/laver-consequences/manuscript/laver-consequences.tex) | `21d3417dee9dc921a843dc3e5c55f0d09612d60bf1125815c9c678c6f63edfda` |
+| D12 | [0.11.0 manuscript](../manuscript/laver-consequences.tex) | `800c3b5be80f6cfcce7c87947a5f320dd587ebda89ea85ba0b1370643862847e` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -104,4 +105,10 @@ All dispositions below are author resolutions. No outside review was supplied. T
 
 **I35 · Unnecessary assumptions in D10.** The earlier proof of B(2) required a charged tableau and interpretation at the first crossing. Direct comparison with the finite-type operators removes both dependencies. D11 states the two inequalities separately. The [formal proof](../theorem-d/TheoremB.lean) uses the first-hit premise only for the second one.
 
-**I36 · Matching the two recursions.** The numerical proof uses iterated functions while the coloring argument calls the predecessor on arbitrary lists. The [equations](../theorem-d/TheoremB/Recurrence.lean) relate both definitions, including trailing zeros. The [composition](../theorem-d/TheoremB/Coloring.lean) uses the same $M_*$. Its hypotheses still require a legal polynomial family with the size and shift estimates. The manuscript, guide and proof map distinguish this partial verification from B(2).
+**I36 · Matching the two recursions.** The numerical proof uses iterated functions while the coloring argument calls the predecessor on arbitrary lists. The [equations](../theorem-d/TheoremB/Recurrence.lean) relate both definitions, including trailing zeros. The [composition](../theorem-d/TheoremB/Coloring.lean) uses the same $M_*$. D11 still required a legal polynomial family with the size and shift estimates. D12 supplies them below.
+
+## 0.11.0 author audit
+
+**I37 · A monomial may replace a member of the family.** In D12 the formal proof subtracts a monomial, possibly zero, at the lowest active degree. The profile induction requires only the identities for the resulting differences and a displacement bound. [Descent](../theorem-d/TheoremB/Descent.lean) and [Coefficients](../theorem-d/TheoremB/Coefficients.lean) supply both. The coordinatewise formulation in Lean is sufficient for B(1). The lexicographic version in the paper has wider scope.
+
+**I38 · Offsets and interval endpoints.** The last shift can have three terms because $u$ may itself be a sum. We checked the combined coefficient bound before applying the progression theorem. D12 uses the same coarse exponents as Lean for the final estimates. The specialization to 32 in [TheoremB](../theorem-d/TheoremB.lean#L79) places both numbers, their sum and their product inside the interval and preserves the strict gap.

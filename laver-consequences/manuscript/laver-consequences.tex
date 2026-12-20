@@ -48,10 +48,10 @@ with $\Tree(k)$ colors and $\Tree(k)$ terms? Apply Friedman's $\Tree$
 once more to the least such length. Under the stated coloring and Laver
 hypotheses, even this number eventually falls below the first table
 order at which the first-row period reaches $2^k$.
-For two colors and two terms we give an explicit bound with prescribed
-gaps. If the period reaches 32, we prove in Lean that this bound is below
-$q(5)-1$ and
-that Goucher's proof budget can be raised from
+For two colors and two terms we prove in Lean an explicit bound with
+prescribed gaps and divisibility. If the period reaches 32, we also
+prove in Lean that this bound is below $q(5)-1$ and that Goucher's
+proof budget can be raised from
 $f_{\varepsilon_0}(120)$ to $f_{\varepsilon_0+2}(2047)$ while lowering
 the common witness bound. We also treat adaptive requests and simultaneous
 intervals of agreement. For excluded minors, the optimal uniform gap bound
@@ -248,9 +248,9 @@ Reports \cite{G,A} are proposed proofs in collections maintained by
 Elliot Glazer. Our Lean proofs include the row construction through
 insertion, the game from local rules, the coloring reduction and the
 graph bounds. The square action requires one nonzero product per scale,
-none for $5\le k\le16$. Lean checks B(2), D and the conditional bound in E
-using \cite{Q}, with \cite{R} for the extension of D. Theorems A and C,
-the proof searches and two polynomial estimates in B(1) remain on paper. See \texttt{verification/PROOF-MAP.md}.
+none for $5\le k\le16$. Lean checks B and D in full and the conditional
+bound in E. We use \cite{Q} for B(2), D and E, and \cite{R} for the extension of D.
+Theorems A and C and the proof searches remain on paper. See \texttt{verification/PROOF-MAP.md}.
 
 \clearpage
 \section*{Which hypotheses does each result use?}
@@ -283,7 +283,7 @@ Result & Conclusion & Assumptions \\
 \midrule
 \ref{thm:tree} & TREE comparison & S and H5. Add $\LT$ for the $q(k)$ form only.\\
 \S\ref{sec:color} & Computable cutoff for \ref{thm:tree} & S, H1--H4 and $\LT$ for the preliminary evaluations.\\
-\ref{thm:two}(1) & Two-color interval $M_*$ & None. The finite argument is in \S\ref{sec:two}.\\
+\ref{thm:two}(1) & Two-color interval $M_*$ & None. Lean checks the finite bound of \S\ref{sec:two}.\\
 \ref{thm:two}(2) & $M_*<q(5)-1$ & Existence of $q(5)$. Lean checks the direct comparison.\\
 \ref{thm:iterate} & Iterated TREE comparison & R, H1, $\mathbf{S}_{\PA}$ and $q(k)$ at the indicated index.\\
 \ref{thm:raise} & Larger proof budget & Existence of $q(5)$. Lean checks both ranges, including the low rows of \S\ref{sec:repeat}.\\
@@ -1755,19 +1755,19 @@ All have integer coefficients and zero constant term. Indeed each
 monomial of $u$ is divisible by $by$ with quotient of positive degree,
 including $z/f$ since $bf$ divides $l$. The largest exponent of $z$ is
 9 and $z$ has degree at most 20. The coefficients of $y,t,z$ are at
-most $l^3,l^7,l^{35}$ respectively. Thus the degrees are at most 180
-and the coefficients at most $l^{320}$. Even twice this last bound is
-below $T$, since $l\le(4t_{249})^3$ and $T=2^{t_{249}}$.
-For $1\le d\le H$ all $y,p,v,u$ are between zero and $U$, by the same
-estimates (at most two monomials in $u$, each bounded by
-$l^{316}H^{180}$).
+most $l^3,l^7,l^{35}$ respectively. Thus the degrees are at most 180.
+Each shift has at most three terms with coefficients at most $l^{316}$
+before collection. We have $6l^{316}+1\le T$, since $l\le t_{249}^5$
+and $2000t_{248}\le 2^{t_{248}}$ by induction from 120.
+For $1\le d\le H$ all $y,p,v,u$ are between zero and $U$, since
+$u$ has at most two terms each bounded by $l^{316}H^{180}$.
 
 Given a two-coloring up to $E(H)$, use the coloring of $[-H,H]$ at
 $b(F+x)$, where $F=H+1+c(U+1)$. The estimate gives $d$ and a center
 $A=b(F+x)>c(U+1)$ with all the corresponding shifts red, after naming
 its color red. All positive numbers used below fit. Indeed they are
-bounded by $(b(F+H)+1)(U+1)^3$, below $(H+1)^{4000}<E(H)$ since
-$l,b,c\le H$ and $U\le(H+1)^{640}$.
+bounded by $(b(F+H)+1)(U+1)^3\le (H+1)^{8320}\le E(H)$ since
+$l,b,c\le H$, $U\le(H+1)^{640}$ and $8320H\le(H+1)^{1000}$.
 
 Suppose no required pair exists. Some $y\in Y$ is red, since otherwise
 $e,ce$ solve the problem in blue. For this $y$ we have red $A+u$ and
@@ -1794,13 +1794,13 @@ Consequently $z^2,cz^2$ solve the problem, with sum $(c+1)z^2$ and
 product $cz^4$. This proves the claimed bound for $S(2,2,b,1,R)$.
 \end{proof}
 
-\paragraph{Lean coverage of part (1).}
-The file \texttt{TheoremB/Coloring.lean} combines the induction on
-centers with the forcing argument. The two arithmetic tasks left on paper are
-verifying the descent and size estimates for integer polynomials, and
-verifying that the initial family supplies the listed offsets within
-the chosen bounds. In part (2) the integer $M_*$ itself is compared
-with the threshold independently of both tasks.
+\paragraph{The Lean proof of part (1).}
+For this application we can bound the leading coefficients by sets of
+allowed values of size at most $\alpha_j$ in each degree $j$. Initially
+allow every integer $a$ with $2|a|+1\le T$. At the lowest degree $j$
+with positive allowance subtract $p_*=aX^j$ for an allowed $a$,
+or zero if the set is empty. Membership of $p_*$ in $\mathcal P$ was
+never used. Translate the remaining labels by $-a$ and reset lower degrees.
 
 \begin{proof}[Proof of Theorem~\ref{thm:two}(2)]
 We compare the recursion directly with the finite-type hierarchy

@@ -56,7 +56,7 @@ theorem at_center (hb : 1 ≤ b) (hr : 2 ≤ R) (layout : Layout F b R U)
   exact ⟨w,hw,dw,color _ hu,color _ hv,by rw [Nat.add_assoc]; exact color _ hy⟩
 
 /-- In particular, no coloring theorem or Laver premise is required to use
-the reduction. The two arithmetic hypotheses have paper proofs in §5.3. -/
+the reduction. The files Descent and Layout discharge the arithmetic hypotheses. -/
 theorem theoremB_one_of_descent {legal : List ℕ → ℕ → Family → Prop}
     (des : Descent legal) (initial : legal (List.replicate 200 T) T F)
     (layout : Layout F b R U) (hb : 1 ≤ b) (hr : 2 ≤ R) (χ : ℕ → Bool) :

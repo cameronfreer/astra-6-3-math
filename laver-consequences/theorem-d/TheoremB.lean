@@ -1,9 +1,9 @@
-import TheoremB.Coloring
+import TheoremB.Layout
 import TheoremB.Recurrence
 import TheoremB.Start
 import Q5Bounds.Q5.Lower.Numerical
 
-/-! Direct numerical proof of Theorem B(2). No reflection theorem is used. -/
+/-! Theorem B, including the direct numerical comparison. No reflection theorem is used. -/
 
 namespace TheoremB
 open Q5Bounds FiniteTable Q5 Q5.Lower Q5.Lower.Hierarchy TheoremD.Comparison
@@ -58,5 +58,29 @@ theorem crossing (h : ∃ d, 32 ≤ period d 1) : fastEpsilon 120 < q5 h - 1 := 
 
 theorem theoremB_two (h : ∃ d, 32 ≤ period d 1) : Mstar < q5 h - 1 :=
   numerical.trans (crossing h)
+
+/-- Theorem B(1), with the exact numerical interval of §5.3. -/
+theorem theoremB_one {b R : ℕ} (hb : 1 ≤ b) (hb' : b ≤ tower 249)
+    (hr : 2 ≤ R) (hr' : R ≤ tower 249) (χ : ℕ → Bool) : Pair.Solution χ b R Mstar :=
+  theoremB_one_of_descent Polys.descent
+    (Polys.initial ((by decide : 1 ≤ 600).trans T_large)) (Polys.layout hb hb' hr hr') hb hr χ
+
+/-- The coloring consequence at the first table whose period reaches 32. -/
+theorem theoremB_at_crossing (h : ∃ d, 32 ≤ period d 1) {b R : ℕ}
+    (hb : 1 ≤ b) (hb' : b ≤ tower 249) (hr : 2 ≤ R) (hr' : R ≤ tower 249)
+    (χ : ℕ → Bool) : Pair.Solution χ b R (q5 h - 2) := by
+  have le : Mstar ≤ q5 h - 2 := by
+    have aux {a b : ℕ} (lt : a < b-1) : a ≤ b-2 := by omega
+    exact aux (theoremB_two h)
+  obtain ⟨x,y,dx,dy,hx,hy,lx,ly,ls,lp,col⟩ := theoremB_one hb hb' hr hr' χ
+  exact ⟨x,y,dx,dy,hx,hy,lx.trans le,ly.trans le,ls.trans le,lp.trans le,col⟩
+
+/-- The example on the first page. All four color queries are inside the interval. -/
+theorem theoremB_32 (h : ∃ d, 32 ≤ period d 1) (χ : ℕ → Bool) :
+    ∃ x y : ℕ, 32 ∣ x ∧ 32 ∣ y ∧ 32 < x ∧ 64*x < y ∧
+      x ≤ q5 h - 2 ∧ y ≤ q5 h - 2 ∧ x+y ≤ q5 h - 2 ∧ x*y ≤ q5 h - 2 ∧
+      χ y = χ x ∧ χ (x+y) = χ x ∧ χ (x*y) = χ x := by
+  have le : 32 ≤ tower 249 := (by decide : 32 ≤ tower 4).trans (tower_mono (by decide))
+  exact theoremB_at_crossing h (by decide) le (by decide) le χ
 
 end TheoremB

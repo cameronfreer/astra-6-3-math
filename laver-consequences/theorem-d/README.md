@@ -1,6 +1,6 @@
 # Theorems B, D and E in Lean
 
-[Theorem B and its remaining arithmetic](TheoremB.md) · [Theorem E and its remaining hypotheses](TheoremE.md) · [Build instructions](README.md#reproduction)
+[Theorem B and the two-color example](TheoremB.md) · [Theorem E and its remaining hypotheses](TheoremE.md) · [Build instructions](README.md#reproduction)
 
 ## Theorem D
 
@@ -40,14 +40,14 @@ git -C "$deps/laver" checkout --detach d736642700645d84b608f9cf264a91f80889d543
   Mathlib.Data.Nat.Find Mathlib.Data.Nat.Pairing Mathlib.Data.Quot \
   Mathlib.Logic.Equiv.Basic Mathlib.Logic.Godel.GodelBetaFunction Mathlib.Logic.Relation \
   Mathlib.Order.Bounds.Defs Mathlib.Order.Fin.Basic Mathlib.Order.MinMax \
-  Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Pigeonhole \
+  Mathlib.Algebra.Polynomial.Taylor Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Pigeonhole \
   Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Order.Monotone.Basic Mathlib.Tactic.ByContra Mathlib.Tactic.Tauto)
 python3 check.py "$deps/q5" "$deps/laver" --interface
 python3 check.py "$deps/q5" "$deps/laver"
 ```
 
-The [checker](check.py) verifies both clean revisions, builds Goucher’s modules with Lake, and compiles the imported Laver sources and this supplement in a fresh temporary directory. The interface check stops after [eight checks](TheoremD/Audit.lean) with the reflection deduction as a theorem parameter. The full build compiles several thousand upstream modules and adds [three checks](Audit.lean) with that parameter discharged. It also checks [Theorem E](TheoremE.lean) and compares [fifteen reports](AuditE.lean) with the [recorded output](../verification/theorem-e-axioms.txt). The full build also checks [B](TheoremB.md) and compares its [seventeen reports](AuditB.lean) with the [record](../verification/theorem-b-axioms.txt). Both modes reject unexpected axiom reports. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The [checker](check.py) verifies both clean revisions, builds Goucher’s modules with Lake, and compiles the imported Laver sources and this supplement in a fresh temporary directory. The interface check stops after [eight checks](TheoremD/Audit.lean) with the reflection deduction as a theorem parameter. The full build compiles several thousand upstream modules and adds [three checks](Audit.lean) with that parameter discharged. It also checks [Theorem E](TheoremE.lean) and compares [fifteen reports](AuditE.lean) with the [recorded output](../verification/theorem-e-axioms.txt). The full build also checks [B](TheoremB.md) and compares its [twenty-nine reports](AuditB.lean) with the [record](../verification/theorem-b-axioms.txt). Both modes reject unexpected axiom reports. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
-To check B and replay its seven modules, run `python3 check.py "$deps/q5" --replay-b`. To check E and replay its sixteen proof modules separately, run `python3 check.py "$deps/q5" --replay-e`. This mode builds the basic proof of D and skips the optional longer line, so it needs only the Goucher checkout. The second pass uses Lean’s own kernel with imported environments trusted.
+To check B and replay its fifteen modules, run `python3 check.py "$deps/q5" --replay-b`. To check E and replay its sixteen proof modules separately, run `python3 check.py "$deps/q5" --replay-e`. This mode builds the basic proof of D and skips the optional longer line, so it needs only the Goucher checkout. The second pass uses Lean’s own kernel with imported environments trusted.
 
 The interface and full modes passed. See the [verification record](../verification/RELEASE.md) and [axiom output](../verification/theorem-d-axioms.txt). The new Lean files are AI-generated. These checks use the Lean kernel and the pinned definitions. Independent review of their mathematical interpretation remains welcome.

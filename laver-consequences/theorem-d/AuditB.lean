@@ -17,3 +17,15 @@ import TheoremB
 #print axioms TheoremB.Pair.from_shifts
 #print axioms TheoremB.at_center
 #print axioms TheoremB.theoremB_one_of_descent
+#print axioms TheoremB.Polys.reset_spec
+#print axioms TheoremB.Polys.change_bound
+#print axioms TheoremB.Polys.pivot_size
+#print axioms TheoremB.Polys.descent
+#print axioms TheoremB.Polys.initial
+#print axioms TheoremB.Polys.small_scale
+#print axioms TheoremB.Polys.interval_room
+#print axioms TheoremB.Polys.Site.rows
+#print axioms TheoremB.Polys.layout
+#print axioms TheoremB.theoremB_one
+#print axioms TheoremB.theoremB_at_crossing
+#print axioms TheoremB.theoremB_32
