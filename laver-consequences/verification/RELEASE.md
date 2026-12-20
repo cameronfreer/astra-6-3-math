@@ -1,12 +1,12 @@
-# Research snapshot 0.9.0 · 19 December 2026
+# Research snapshot 0.10.0 · 20 December 2026
 
-**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The [0.8.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/3461d67a5dfcb3fd98d4c1a73e22a1d5d4903dde/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper.
+**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The [0.9.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/28fb2899d7319355eabecc0ec7b86c9b25a619db/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper.
 
-This revision adds [Theorem E in Lean](../theorem-d/TheoremE.md) and a sufficient proof-size criterion. See [C53–C56](CLAIMS.md) and [I32–I34](FINDINGS.md).
+This revision strengthens [Theorem B(2)](../theorem-d/TheoremB.md) and verifies it in Lean. Two arithmetic tasks in B(1) remain on paper. See [C57–C59](CLAIMS.md) and [I35–I36](FINDINGS.md).
 
 ## Reproduction
 
-Run from the repository root with Python 3.12.3, pdfTeX 1.40.25 (TeX Live 2023/Debian, including Latin Modern and microtype), and Lean 4.36.0 through Elan. K2 uses Std with no external Lake packages. K5 and K6 share a separate toolchain and checkouts.
+Run from the repository root with Python 3.12.3, pdfTeX 1.40.25 (TeX Live 2023/Debian, including Latin Modern and microtype), and Lean 4.36.0 through Elan. K2 uses Std with no external Lake packages. K5–K7 share a separate toolchain and checkouts.
 
 ```sh
 python3 laver-consequences/verification/check.py --rebuild --lean
@@ -28,11 +28,13 @@ For an additional replay, add `--replay` to the command above. The package-wide 
 
 **K6 · Theorem E.** The same [full check](../theorem-d/README.md) builds the fifteen modules in TheoremE, the root file and [AuditE](../theorem-d/AuditE.lean). Its [fifteen reports](theorem-e-axioms.txt) passed with no axioms outside the set in K5. The checker compares them exactly. A separate leanchecker pass replayed the root and all fifteen proof modules with their imported environments trusted. Run `python3 check.py /path/to/q5_bounds --replay-e` from the theorem-d directory to reproduce this check using only Goucher’s checkout. The [verification boundary](../theorem-d/TheoremE.md) includes a primitive recursive catalogue and a charge hypothesis on the specified Hilbert derivation. A clean build does not establish that such a derivation fits.
 
+**K7 · Theorem B.** The [full check](../theorem-d/README.md) includes [AuditB](../theorem-d/AuditB.lean). All [seventeen reports](theorem-b-axioms.txt) use at most the three standard axioms. The separate `--replay-b` mode checks the same reports and replays the six modules in TheoremB and the root with imported environments trusted. The [proof guide](../theorem-d/TheoremB.md) describes the remaining arithmetic hypotheses in part (1). Part (2) is independent of them.
+
 | Artifact | SHA-256 |
 | --- | --- |
-| [TeX](../manuscript/laver-consequences.tex) | `d0bff548f668134f588a601d79751ef33989fc56a29d4b93773fc3cc036a90b8` |
-| [PDF](../manuscript/laver-consequences.pdf) | `716ecdf64b815e2651992cd64b4b9ce032478ef83e5691f94e6c8967f70c79f6` |
+| [TeX](../manuscript/laver-consequences.tex) | `21d3417dee9dc921a843dc3e5c55f0d09612d60bf1125815c9c678c6f63edfda` |
+| [PDF](../manuscript/laver-consequences.pdf) | `15656bd032836f7a6e4cca038cff7025043add7b5047ecb8bf5acc3722056f81` |
 | [Lean import root](../lean/Consequences.lean) | `1f434fccefa3550b81d61df8ed1855adeeaf4b1f426584854613ebec0db84b73` |
 | [Table checker](low_rows.py) | `47d7dd089ce64ced66f25e78b91acbdc01ed6aa1384afa507b1651d9ea822ee1` |
 
-Large finite procedures in the paper are specified by generators and termination arguments. The game, trial search, Ramsey thresholds, tower floors and graph extrema were not evaluated. The §5.3 recursion is specified symbolically. The paper estimates its proof charge. There is no machine-checked tableau or numerical estimate for the general coloring theorem.
+Large finite procedures in the paper are specified by generators and termination arguments. The game, trial search, Ramsey thresholds, tower floors and graph extrema were not evaluated. The §5.3 recursion is specified symbolically. Lean bounds it directly. There is no machine-checked tableau or numerical estimate for the general coloring theorem.

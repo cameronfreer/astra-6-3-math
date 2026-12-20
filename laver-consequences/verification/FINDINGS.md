@@ -13,7 +13,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D7 | [0.6.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49b50b88810db47fe838441089f3d246a7866e75/laver-consequences/manuscript/laver-consequences.tex) | `aaa8c422045f303f2d5b80615c643a63a4b93b4f7423ba5272f10adb7b5c97bc` |
 | D8 | [0.7.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/be5dde16c0c980f4a0550132b848444e810ffaac/laver-consequences/manuscript/laver-consequences.tex) | `42ab7ef5dbef8eeb3e35edd45714a2fb2f3a476b60992e8ebbcc37e31aa23f69` |
 | D9 | [0.8.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/3461d67a5dfcb3fd98d4c1a73e22a1d5d4903dde/laver-consequences/manuscript/laver-consequences.tex) | `fcb88a99e8a95217fdf3e6d1a00aef0b5bed3d7eaa9f115b10d72d4ec564467d` |
-| D10 | [0.9.0 manuscript](../manuscript/laver-consequences.tex) | `d0bff548f668134f588a601d79751ef33989fc56a29d4b93773fc3cc036a90b8` |
+| D10 | [0.9.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/28fb2899d7319355eabecc0ec7b86c9b25a619db/laver-consequences/manuscript/laver-consequences.tex) | `d0bff548f668134f588a601d79751ef33989fc56a29d4b93773fc3cc036a90b8` |
+| D11 | [0.10.0 manuscript](../manuscript/laver-consequences.tex) | `21d3417dee9dc921a843dc3e5c55f0d09612d60bf1125815c9c678c6f63edfda` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -87,7 +88,7 @@ All dispositions below are author resolutions. No outside review was supplied. T
 
 ## 0.8.0 author audit
 
-**I30 · Wrong image in D8.** In §8.3 put B = c ∗ a. Then B2 = θ₅ and Bθ₅ = θ₇. The image W′(θ₅) equals B(K2) = Bμ, strictly below θ₇ since μ < θ₅ and Bθ₅ is live. D8 printed equality with θ₇. D9 [corrects the table](../manuscript/laver-consequences.tex#L2451). The doubling argument only uses an upper bound. [outerRow](../theorem-d/TheoremD/Iteration.lean) proves the strict form. C46–C47.
+**I30 · Wrong image in D8.** In §8.3 put B = c ∗ a. Then B2 = θ₅ and Bθ₅ = θ₇. The image W′(θ₅) equals B(K2) = Bμ, strictly below θ₇ since μ < θ₅ and Bθ₅ is live. D8 printed equality with θ₇. D9 [corrects the table](../manuscript/laver-consequences.tex#L2368). The doubling argument only uses an upper bound. [outerRow](../theorem-d/TheoremD/Iteration.lean) proves the strict form. C46–C47.
 
 **I31 · Concordance of D9 with Lean.** The Lean grid uses more spare positions and carries the actual iterates of the fast-growing functions. It projects the input grid, low rows and precision statements to C and lifts there. The paper lifts first and projects the result. Both use C = R′(θ₇) computed at m, and neither supposes another period crossing at C. The [proof guide](../theorem-d/README.md) separates these modifications from the unchanged theorem statement. C48, C51–C52.
 
@@ -98,3 +99,9 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I33 · Exact scan and padding.** A loose upper bound for the maximum could change the sequence of admissible proof lengths. The matrix checks that a nonzero maximum occurs. It also quantifies the final value plus two within the witness, so the strict conclusion is v+2 below the relevant ceiling. C53–C54.
 
 **I34 · Cost and applicability.** A large unary numeral for the starting value or a change of encoding could invalidate an informal cost estimate. The matrix computes the start by iteration. D10 states a sufficient charge test and records the remaining hypotheses on the intended checker and Hilbert proofs. C55–C56.
+
+## 0.10.0 author audit
+
+**I35 · Unnecessary assumptions in D10.** The earlier proof of B(2) required a charged tableau and interpretation at the first crossing. Direct comparison with the finite-type operators removes both dependencies. D11 states the two inequalities separately. The [formal proof](../theorem-d/TheoremB.lean) uses the first-hit premise only for the second one.
+
+**I36 · Matching the two recursions.** The numerical proof uses iterated functions while the coloring argument calls the predecessor on arbitrary lists. The [equations](../theorem-d/TheoremB/Recurrence.lean) relate both definitions, including trailing zeros. The [composition](../theorem-d/TheoremB/Coloring.lean) uses the same $M_*$. Its hypotheses still require a legal polynomial family with the size and shift estimates. The manuscript, guide and proof map distinguish this partial verification from B(2).

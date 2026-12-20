@@ -1,0 +1,19 @@
+import TheoremB
+
+#print axioms TheoremB.P_base
+#print axioms TheoremB.P_zero
+#print axioms TheoremB.P_step
+#print axioms TheoremB.formula
+#print axioms TheoremB.full_bound
+#print axioms TheoremB.M_upper
+#print axioms TheoremB.level_three
+#print axioms TheoremB.numerical
+#print axioms TheoremB.crossing
+#print axioms TheoremB.theoremB_two
+#print axioms TheoremB.Progression.P_min
+#print axioms TheoremB.Progression.colors
+#print axioms TheoremB.Progression.progression
+#print axioms TheoremB.Pair.propagate
+#print axioms TheoremB.Pair.from_shifts
+#print axioms TheoremB.at_center
+#print axioms TheoremB.theoremB_one_of_descent

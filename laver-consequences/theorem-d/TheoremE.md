@@ -1,6 +1,6 @@
 # Theorem E in Lean
 
-[Paper, §8.5](../manuscript/laver-consequences.pdf#page=34) · [Statements](TheoremE.lean) · [Build instructions](README.md) · [Axiom reports](../verification/theorem-e-axioms.txt)
+[Paper, §8.5](../manuscript/laver-consequences.pdf#page=33) · [Statements](TheoremE.lean) · [Build instructions](README.md) · [Axiom reports](../verification/theorem-e-axioms.txt)
 
 What if an answer lets the next question use a longer proof? The formal result bounds **every legal history**, including choices made after seeing the answer, its tag and its running time. One short Hilbert derivation of the scan request suffices for all histories.
 

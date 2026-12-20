@@ -49,7 +49,8 @@ once more to the least such length. Under the stated coloring and Laver
 hypotheses, even this number eventually falls below the first table
 order at which the first-row period reaches $2^k$.
 For two colors and two terms we give an explicit bound with prescribed
-gaps. If the first-row period reaches 32, we prove in Lean
+gaps. If the period reaches 32, we prove in Lean that this bound is below
+$q(5)-1$ and
 that Goucher's proof budget can be raised from
 $f_{\varepsilon_0}(120)$ to $f_{\varepsilon_0+2}(2047)$ while lowering
 the common witness bound. We also treat adaptive requests and simultaneous
@@ -102,8 +103,8 @@ by the recursion in \S\ref{sec:two}.
 \item For $1\le b\le t_{249}$ and $2\le R\le t_{249}$, every two-coloring
 of $[1,M_*]$ admits positive multiples $x,y$ of $b$ with $x>R$ and
 $y>2Rx$ such that $x,y,x+y,xy$ lie in the interval and have one color.
-\item Under \textbf{R} and the row hypotheses of \textbf{H} below,
-if $q(5)$ exists then $M_*<q(5)-1$.
+\item We have $M_*<f_{\varepsilon_0}(120)$. If $q(5)$ exists then
+$f_{\varepsilon_0}(120)<q(5)-1$.
 \end{enumerate}
 \end{application}
 Part~(1) uses no external coloring or Laver hypothesis. Under (2), take
@@ -247,9 +248,9 @@ Reports \cite{G,A} are proposed proofs in collections maintained by
 Elliot Glazer. Our Lean proofs include the row construction through
 insertion, the game from local rules, the coloring reduction and the
 graph bounds. The square action requires one nonzero product per scale,
-none for $5\le k\le16$. See \texttt{verification/PROOF-MAP.md}.
-Lean checks Theorem~\ref{thm:raise} using \cite{Q} and, for its extension, \cite{R}.
-It also checks the conditional bound in Theorem~\ref{thm:adaptiveQ}. Theorems A--C and the proof searches are paper arguments.
+none for $5\le k\le16$. Lean checks B(2), D and the conditional bound in E
+using \cite{Q}, with \cite{R} for the extension of D. Theorems A and C,
+the proof searches and two polynomial estimates in B(1) remain on paper. See \texttt{verification/PROOF-MAP.md}.
 
 \clearpage
 \section*{Which hypotheses does each result use?}
@@ -283,7 +284,7 @@ Result & Conclusion & Assumptions \\
 \ref{thm:tree} & TREE comparison & S and H5. Add $\LT$ for the $q(k)$ form only.\\
 \S\ref{sec:color} & Computable cutoff for \ref{thm:tree} & S, H1--H4 and $\LT$ for the preliminary evaluations.\\
 \ref{thm:two}(1) & Two-color interval $M_*$ & None. The finite argument is in \S\ref{sec:two}.\\
-\ref{thm:two}(2) & $M_*<q(5)-1$ & R, H1 at the initial scale and existence of $q(5)$. No square step.\\
+\ref{thm:two}(2) & $M_*<q(5)-1$ & Existence of $q(5)$. Lean checks the direct comparison.\\
 \ref{thm:iterate} & Iterated TREE comparison & R, H1, $\mathbf{S}_{\PA}$ and $q(k)$ at the indicated index.\\
 \ref{thm:raise} & Larger proof budget & Existence of $q(5)$. Lean checks both ranges, including the low rows of \S\ref{sec:repeat}.\\
 \ref{thm:adaptiveQ} & Growing proof lengths & A sufficiently short proof of the scan request and $q(5)$. The examples also require the indicated proof sizes.\\
@@ -1668,8 +1669,8 @@ Then for all $1\le b\le t_{249}$ and $2\le R\le t_{249}$,
  \boxed{\displaystyle S(2,2,b,1,R)\le E(H).}
 \]
 In particular one may take $b=R=32$. The bound uses no coloring or
-Laver hypothesis. Under \textbf{R} and the row hypotheses of \textbf{H}, if $q(5)$ exists
-then $E(H)<q(5)-1$. Here italic $R,H$ are numerical parameters.
+Laver hypothesis. If $q(5)$ exists then $E(H)<q(5)-1$.
+Here italic $R,H$ are numerical parameters.
 
 \begin{proof}[Proof of Theorem~\ref{thm:two}(1)]
 We adapt the polynomial argument of Alweiss, Bowen and Sabok
@@ -1793,180 +1794,96 @@ Consequently $z^2,cz^2$ solve the problem, with sum $(c+1)z^2$ and
 product $cz^4$. This proves the claimed bound for $S(2,2,b,1,R)$.
 \end{proof}
 
+\paragraph{Lean coverage of part (1).}
+The file \texttt{TheoremB/Coloring.lean} combines the induction on
+centers with the forcing argument. The two arithmetic tasks left on paper are
+verifying the descent and size estimates for integer polynomials, and
+verifying that the initial family supplies the listed offsets within
+the chosen bounds. In part (2) the integer $M_*$ itself is compared
+with the threshold independently of both tasks.
+
 \begin{proof}[Proof of Theorem~\ref{thm:two}(2)]
-We detail the charge, since merely proving termination would lose the
-fixed index. Use the pairing $\pi$ of Lemma~\ref{lem:arrows}. Give a
-calculation with input list $(\alpha,i,n)$ and output $v$ a code formed
-by nesting $\pi$ on the right, listing the 202 input entries, $v$,
-$E(v)$ and then the two subcalculation codes, with a final zero.
-Use zero for both subcodes in a base case. In particular the code
-exceeds $E(v)$.
-
-Let $D(\alpha,i,n,v,w)$ check this calculation with code $w$. To make
-the bounded formula explicit, guess a bit string below $2^{w+1}$.
-For each $a\le w$ its bit must be one exactly if the following test
-succeeds. Unpack the indicated pairs by existentially naming entries
-and tails at most $a$ and checking the pairing equations, including
-the final zero. Check the field $E(v)$. For a base input check $v=n$
-and the zero subcodes. Otherwise require the two subcodes to be
-strictly smaller than $a$ with bits set. Unpack their inputs and
-outputs in the same way, checking the first input is $(\alpha,i-1,n)$
-with output $m$, the second input is $(\alpha[E(m)],E(m),E(m))$
-with output $v'$ and $v=E(v')$. The update uses a disjunction over
-the 200 positions of the last nonzero entry. Require bit $w$ and the
-stated outer data at $w$. This is triangular in $a$, so induction
-gives precisely the calculation predicate, independently of any
-larger bit bound. Uniqueness of unpacking follows from the power of
-two dividing a positive pair code.
-
-\paragraph{The 202 premises.}
-Write $J(\alpha,i,n,v,w_1,w_2)$ for the right-nested code term just
-specified, including the field $E(v)$. Take the universal closures of
-the following bounded implications. All arguments of $D$ are variables.
-In the two base cases use
+We compare the recursion directly with the finite-type hierarchy
+of \cite{Q}. Write $D_i$ for its operator \texttt{step} at type $i$.
+Type zero consists of the natural numbers. At each higher type use
+increasing (in the weak sense), inflationary endomorphisms of the
+preceding type with the pointwise order. The operator $D_i$ takes
+such an endomorphism $f$ of type $i+1$ to the diagonal of its iterates.
+At final numerical argument $x$ use $f^{x+1}$, with all intervening
+arguments unchanged. Superscripts on functions here mean iteration.
+These operators are increasing and inflationary since iteration preserves
+the order in both the map and the iteration count, and the count
+increases with $x$. Write $s(x)=x+1$. In this notation
 \[
- \begin{gathered}
- \text{either the guards }\alpha_1=0,\ldots,\alpha_{200}=0
-                 \text{ or the single guard }i=0,\\
- w=J(\alpha,i,n,n,0,0)
-       \quad\Longrightarrow\quad D(\alpha,i,n,n,w),
- \end{gathered}
+ L_i(x)=(D_iD_{i-1}\cdots D_0s)(x),\qquad
+ L_x(x)=f_{\varepsilon_0}(x).
 \]
-where the chosen guards are additional antecedents. For each
-$1\le j\le200$ take one more implication. Its guards are
+Application associates to the left. The levels increase with $i$ by
+inflationarity. Put $O_a=D_1^aD_0$, so
 \[
- \begin{gathered}
- \alpha_j=a+1,\qquad \alpha_l=0\quad(j<l\le200),\qquad i=h+1,\\
- s=E(m),\qquad v=E(v'),\qquad w=J(\alpha,i,n,v,w_1,w_2).
- \end{gathered}
+ O_0g(x)=g^{x+1}(x),\qquad O_{a+1}g(x)=(O_a^{x+1}g)(x).
 \]
-Here $a+1,h+1$ denote successors. With
-$\beta=(\alpha_1,\ldots,\alpha_{j-1},a,s,\ldots,s)$ the remaining
-antecedents and conclusion are
+
+\paragraph{Reading the coordinates.}
+Given a prefix whose one-step map is $f$, let $B_k(f,t)$ be its
+one-step map after adjoining $k$ entries equal to $t$. Explicitly,
 \[
- D(\alpha,h,n,m,w_1),\quad D(\beta,s,s,v',w_2)
-       \quad\Longrightarrow\quad D(\alpha,i,n,v,w).
+ B_0(f,t)=f,\quad R_k(f)(x)=E\bigl(B_k(f,E(x))^{E(x)}(E(x))\bigr),
+ \qquad B_{k+1}(f,t)=B_k(R_k^t(f),t).
 \]
-Write each list of antecedents as successive implications. These are
-true $\Pi^0_1$ premises. In a step, the two smaller accepted codes
-remain accepted in the longer bit table, so its bit at $w$ is set.
-This uses the local test alone. No assertion of existence of a code
-is among the premises.
+Indeed, insert entries from the left, replacing the map by $R_k^t(f)$
+when inserting $t$ with $k$ positions still to fill. Trailing zeroes
+leave the map unchanged. At the last positive entry, peeling off one
+$R_k$ decreases that entry and resets the suffix exactly as in $P$.
+Starting from the identity therefore gives $H=B_{200}(\mathrm{id},T)^2(T)$.
 
-\paragraph{Generating the tableau.}
-Put $B(\alpha,i,n)=\exists v\,\exists w\,D(\alpha,i,n,v,w)$.
-Refute the negation of its universal closure in the calculus of
-\cite[\S1.2]{R}. Use $\forall x\,U=\neg\exists x\,\neg U$ and
-$U\to V=\neg(U\wedge\neg V)$. The following instructions describe
-the unshared proof tree.
-
-\begin{enumerate}
-\item At a negative universal, use \texttt{dn} and \texttt{fresh} to
-obtain a counterexample variable. For each coordinate in turn apply
-\texttt{induction} to the matrix with the remaining coordinates and
-$i,n$ still universal. Its two children supply a variable equal to zero
-or a successor with its predecessor. In the second child keep the
-positive induction hypothesis at the predecessor for \emph{all}
-suffixes. Continue in both children at the next coordinate.
-\item After the 200 decisions use \texttt{dn} and \texttt{fresh} on
-the quantifier over $i$. For the zero vector pass directly to $n$.
-Otherwise use
-\texttt{induction} on $i$ with $n$ still universal. In all cases
-expose $n$ to obtain $\neg B(\alpha,i,n)$. The zero-vector and
-zero-stage branches use the respective base premises.
-\item On a step branch let $j$ be the last successor coordinate. Use
-the stage hypothesis at $n$ to obtain $m,w_1$. Apply \texttt{eval} to
-$E(m)$ to name $s$. The retained coordinate hypothesis at $a$ has
-the correct fixed prefix. Supply $s$ at all $200-j$ suffix positions
-and at both remaining arguments to obtain $v',w_2$. For each positive
-universal use \texttt{useAt} and \texttt{dn}, then use \texttt{fresh}
-twice for each existential pair. Name $v=E(v')$ by \texttt{eval}.
-\item In every branch name the entire $J$ term by one \texttt{eval},
-using $n$ as the output in a base case. Instantiate the chosen premise
-at the existing variable names. For each implication use
-\texttt{branch}. On the negative antecedent side, a $D$ instance
-closes by \texttt{clash}. Every guard is already present in the same
-orientation, by \texttt{induction} or \texttt{eval}. Its denial closes
-by \texttt{arithmetic} with \texttt{Conflict.deny} and \texttt{Eqn.hyp}.
-On the continuing side remove the double negation. Finally use
-\texttt{useAt} twice on $\neg B$ with the output and the code, and
-\texttt{clash} with the positive $D$.
-\end{enumerate}
-The list $\beta$ denotes the actual variables used for instantiation.
-There is no calculation of a vector index inside the tableau. Fresh
-variables lift the context uniformly, so the two occurrences in each
-collision agree literally. In particular no bit test is decomposed.
-
-\paragraph{Charging the expansion.}
-Here are bounds per path, counting the side derivations as nodes.
-Sibling branches are accounted for below by the depth of the tree.
-\begin{center}
-\small
-\begin{tabularx}{\linewidth}{@{}Xr@{}}
-\toprule
-Operation & Maximum cost on a path\\
-\midrule
-Expose 202 negative universals, induct on at most 201 variables
- & $2\cdot202+201$\\
-Instantiate the two retained hypotheses and expose their witnesses
- & $2(1+201)+4$\\
-Name $s,v,w$ including the entire code term & $3$\\
-Instantiate one constructor (fewer than 220 variables) & $2\cdot220$\\
-Split at most 206 antecedents, allowing a double negation
-and all three arithmetic nodes per split & $5\cdot206$\\
-Instantiate the negated goal twice and close & $3$\\
-\bottomrule
-\end{tabularx}
-\end{center}
-The longest suffix has 199 entries. The largest step uses 202 input
-variables and the names $a,h,s,m,v',v,w_1,w_2,w$. There are at most
-200 coordinate guards, four further guards and two recursive antecedents.
-The six rows sum to 2489. Even counting the initial 202 premises as
-separate steps gives $2691<10^4$ nodes along a branch.
-
-For the syntax count, unpack a list by naming its entries and tails,
-one pairing equation per field. The outer record, its two children
-and the final check at $w$ need at most four lists of 206 fields
-before any repetition. Even repeating these four lists in every one
-of 200 cases and at every one of 202 argument comparisons costs
-$4\cdot206\cdot200\cdot202<10^8$ field tests. A field uses at most
-two bounded names and the equality. Besides the lists there are
-fewer than $10^6$ elementary tests and binders, allowing ten per
-coordinate in each of the 200 cases for each of the two children,
-and $10^4$ for the bit, base and outer checks. These counts refer to
-the formula before expanding logical abbreviations.
-
-Write 1000 in unary. A field equation, a digit extraction by division
-and remainder or a term $E(x)$ has depth below $10^4$. In $J$ the
-206 pairings add fewer than $206\cdot 20$ levels along any path.
-Use a single equivalence for each bit test, with at most ten logical
-levels per connective or bounded quantifier after expansion. A path
-through an expanded conjunction or equivalence enters only one copy
-of a child. Even allowing $100$ nodes of logical depth per field and
-$10^4$ per elementary test, and adding the constructor guards and
-induction prefixes, gives syntax depth below $10^{16}$. Variable
-indices fit this allowance too, since the simultaneous unpacking
-uses only four lists at a time, and the tableau context adds fewer
-than $2\cdot10^4$ variables.
-
-With branching at most four, the proof has fewer than $4^{10^4+1}$
-nodes and each syntax tree fewer than $4^{10^{16}+1}$ nodes.
-Even copying the context at every node uses fewer than $10^6$ such
-trees per node, since we start with 202 premises and a negated goal
-and add at most two formulas per step. Including the inference labels,
-the total charge is therefore at most
+Write $f\preceq_n g$ if $f(x)\le g(y)$ whenever $x\le y$ and $n\le y$.
+This comparison passes to equal iterates when $g$ is inflationary.
+Call $g$ good if it is increasing, inflationary and dominates $E$ from
+120 on. Each $O_a$ preserves goodness. We claim that for good $g$,
 \[
-  2\cdot10^6\,4^{10^4+1}\,4^{10^{16}+1}<2^{10^{23}}<t_6<T.
+ f\preceq_{120}g,\quad x,t\le y,\quad 120\le y
+ \quad\Longrightarrow\quad B_k(f,t)(x)\le O_{3k}g(y).
 \]
-Here $t_5=2^{65536}>10^{23}$. This is a paper bound for the
-displayed proof generator. It charges
-the syntax of the universal premises, as required in \S\ref{sec:logic}.
-The enormous values of the inputs and of the calculation code never
-appear as numerals in the proof.
+For $k=0$ use $g\le O_0g$. Suppose the claim holds at $k$ and put
+$a=3k$. For $x\le y$, $y\ge120$, set $u=E(x)$, $v=E(y)$ and $Z=O_{a+1}g$.
+The induction hypothesis gives $B_k(f,u)\preceq_v O_ag$. Thus
+\[
+ R_k(f)(x)\le (O_ag)^{u+1}(v)\le O_a(O_ag)(v)
+ \le Z(v)\le Z(Z(y))\le O_{a+2}g(y).
+\]
+Here $u\le v$, $v\le Z(y)$ and the two diagonal counts at $v,y$ are
+at least two. Iterate this comparison $t$ times. Applying the induction
+hypothesis to the resulting maps gives
+\[
+ B_{k+1}(f,t)(x)\le O_a(O_{a+2}^t g)(y)
+ \le (O_{a+2}^{t+1}g)(y)\le O_{a+3}g(y).
+\]
 
-Finally the inputs $(T,\ldots,T),2,T$ are within $X(5)$. A single
-request in Theorem~\ref{thm:game} gives a code $w<q(5)-1$ with
-$M_*=E(H)<w$. This proves the claimed comparison.
+\paragraph{Starting the comparison.}
+Put $A=D_2D_1D_0$, so $Ag(x)=O_{x+1}g(x)$. Write $F_j=D_0^j s$.
+Then $F_1(x)\ge2x$, $F_2(x)\ge2^x$ for $x\ge1$, and for $x\ge120$
+\[
+ F_3(x)\ge 2^{2^{2^x}}\ge E(x),\qquad As(x)\ge O_1s(x)\ge F_4(x).
+\]
+Indeed $1000x\le2^x$ on this range by induction. Iterating $F_3$
+121 times from 120 reaches at least $t_{363}$. Hence $As$ is good
+and $As(120)\ge T$. Put $G=A(As)$. Since $600\le T$, the claim with
+$g=As$ gives $B_{200}(\mathrm{id},T)\preceq_T G$. It follows that
+\[
+ M_*\le G^3(T)\le G^4(120)<G^5(120)\le AG(120)\le L_3(120).
+\]
+For the last inequality put $J=D_2D_1$. At final argument 120 the
+expression for $L_3$ uses $D_2^{121}D_1$. Keeping just two iterations
+gives $D_2J$, which on $D_0$ uses $J^{121}D_0$. Keeping two again
+gives $JA\ge D_1A$. Applied to $s$ at 120 this yields at least
+$A^{121}s(120)\ge A^3s(120)=AG(120)$.
+
+Thus $M_*<L_{120}(120)$. At $m=q(5)$, \texttt{before\_six} of
+\cite{Q} gives a grid as in \S\ref{sec:client} with
+$f_{\varepsilon_0}(120)<x_{493}<x_{65535}<\theta_6<m$.
+This proves the second inequality. Both comparisons and the recursion
+equations are checked in \texttt{theorem-d/TheoremB.lean} and its imports.
 \end{proof}
 
 \section{Bounding a gap between excluded minors}\label{sec:graphs}
