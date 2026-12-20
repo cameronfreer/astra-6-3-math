@@ -1,6 +1,6 @@
 # Findings and status
 
-Version 0.1.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
+Version 0.2.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
 
 | ID | Question or change | Disposition |
 | --- | --- | --- |
@@ -15,3 +15,7 @@ Version 0.1.0. The original files are in [research](../research/). This ledger d
 The [Lean supplement](../formal/README.md) checks the finite conditioning step of F1 and the width reduction of F5 for all starting positions. For F3, [Square](../formal/Square.lean) proves the three bounds at every aligned cut and the scaling formula at every level above the square. It uses finite restoration for the carry step. F2 remains a paper argument. [Decay](../formal/Decay.lean) proves Lemma 9, and [HaarRows](../formal/HaarRows.lean) gives the limiting law with sharper constants. The estimates for the mass at four and the positive support argument still need separate verification.
 
 The current author pass covers the arguments and dependencies in [CLAIMS.md](CLAIMS.md). The highest-value next checks are the full-block entry computation in G §3, the new recurrence constants, the conditional probability estimate for the last byte and the moving suffix test in B6.
+
+## Companion papers
+
+[Audit and attribution](DIAGONAL.md) records the dependency on hzyhhzy, the missing returns note and the references that did not match the supplied geometry version. The new formalization proves the atom scan and the equivalence for runs of atoms. It leaves the next-bit identity as a hypothesis in the fourth-drop theorem.

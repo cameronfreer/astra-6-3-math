@@ -1,6 +1,6 @@
 # Proof inventory
 
-0.1.0 · AI author review of two proposed arguments. The references G and B use the numbering of the [geometry](../manuscript/laver-geometry.pdf) and [braid](../manuscript/braid-dynamics.pdf) papers separately. External letters refer to the [source record](SOURCES.md). K1–K3 refer to the [reproduction record](RELEASE.md). See [remaining checks](FINDINGS.md).
+0.2.0 · AI author review of the proposed arguments. The references G and B use the numbering of the [geometry](../manuscript/laver-geometry.pdf) and [braid](../manuscript/braid-dynamics.pdf) papers separately. External letters refer to the [source record](SOURCES.md). K1–K4 refer to the [reproduction record](RELEASE.md). See [remaining checks](FINDINGS.md).
 
 ## Lean coverage
 
@@ -13,6 +13,8 @@ The [supplement](../formal/README.md) gives the definitions, assumptions and bui
 | G7, G8 and the first comparison in G1 | [Counts](../formal/Counts.lean) bounds avoidance. [Stopping](../formal/Stopping.lean) proves the cleared inequality in G8. [Jump](../formal/Jump.lean) counts changes at a square. The theorems `square_recurrence` and `jump_count` in [Square](../formal/Square.lean) discharge the mixed-block inputs. | The recurrence uses rational parameters. |
 | G9 and finite tails | [Seed](../formal/Seed.lean) proves the exact count of 48. [Decay](../formal/Decay.lean) proves all three G9 bounds. [RowTail](../formal/RowTail.lean) counts rows changing at any intermediate level. | The other counts in the proof of G9 concern the mass at four. Those still rely on separate computations. |
 | G1 convergence | [Law](../formal/Law.lean) proves the uniform event bound, almost-sure stabilization, convergence of every frequency and total mass one. [HaarRows](../formal/HaarRows.lean) constructs the normalized Haar model and discharges all sampling assumptions. | The effective estimate is explicit. A formal computability theorem, exact support, the interval for $\omega_2$ and Hausdorff dimension remain outside the supplement. |
+| G20–21, A1–2, parts of A4–5 | [Atoms](../formal/Atoms.lean) proves the scan including the greatest valuation invariant. [Factors](../formal/Factors.lean) proves the product and strictly decreasing valuations. [Intervals](../formal/Intervals.lean) proves the earlier crossing for any run and the equivalence with LT. | Labels use earlier row membership. The subalgebra interpretation, Hamming weight bound, density variants and internal PA arguments are on paper. |
+| G22–23 | [Fourth](../formal/Fourth.lean) proves the exact first fourth drop for an odd row given the three indicated action values. | The image-size table, runs of doublings and next-bit input are paper arguments. See the [companion inventory](DIAGONAL.md) for T and F. |
 | B1 full twists, parts of B2–B5 | [Width](../formal/Width.lean) reduces each success predicate to ordered pairs. [Times](../formal/Times.lean) proves the two bounds in terms of the first zero, equality across widths, divergence iff LT and the four-twist corollary. | The proof uses passes on lists. It omits the equality involving the maximum length of a zero-free word, arbitrary-word results, orbit counts and the braid monoid presentation. |
 
 ## Random endomorphisms

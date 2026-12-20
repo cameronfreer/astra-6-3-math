@@ -1,4 +1,4 @@
-# Research guide for both papers
+# Research guide for the Laver papers
 
 ## Starting point
 
@@ -44,3 +44,9 @@ Only the count of 48 failed resets enters the convergence proof. In [Seed](forma
 Write $d=12j+4$ at the square scales starting with $d=256$. Squaring replaces $j$ by $12j^2+8j+1$. Choosing $u=2^{-j-1}$ in the recurrence preserves $\alpha_d\le 2^{-j-2}$, leaving room to combine two error terms by spending one binary digit. [FiniteTail](formal/FiniteTail.lean) gives a bound uniform in the last level $m$. At $n=256$ the first comparison with $65536$ costs at most $104/10^9$, and all further comparisons together cost at most $1/10^9$.
 
 For [Haar rows](formal/HaarRows.lean), let $m$ increase to infinity. The event of a change by $m$ increases to the event of any later change. Its probability is bounded by $2^{-\lfloor n/36\rfloor}$, so the complementary event of agreement controls every set of periods at once. The bound tends to zero. The events of settling at individual powers of two therefore exhaust a set of full measure.
+
+## Additions of 20 December
+
+The [new sources](research/fifteen/) are the supplied TeX, scripts, reading guide and transcript. A trailing blank line in the combined script was removed. The three companion PDFs were regenerated from edited TeX. The [audit](verification/DIAGONAL.md) records the use of hzyhhzy's endpoint argument and unresolved dependencies. The geometry paper now uses the stronger constants proved in Lean. Its final finite section presents the greedy scan, interval criterion and runs consequence alongside the original height problem.
+
+For the fourth drop, only three values of the action are needed. With $p=256$ and $g=2^p-3$, the trajectory of valuations starts at $0,1,p$. Its next value is the exact endpoint required in the diagonal argument. This explains why a single new bit can distinguish the third and fourth powers of one translation.

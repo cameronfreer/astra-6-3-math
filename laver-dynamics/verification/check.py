@@ -1,4 +1,4 @@
-"""Rebuild the two papers and their finite checks without changing the checkout."""
+"""Rebuild the collection and their finite checks without changing the checkout."""
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -66,8 +66,9 @@ def document(tmp, name):
 
 if __name__ == "__main__":
     verify_files()
+    print(run(sys.executable, checks / "extra.py").decode(), end="", flush=True)
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
         calculations(tmp)
-        for name in ("laver-geometry", "braid-dynamics"):
+        for name in ("laver-geometry", "braid-dynamics", "laver-twins", "laver-atoms", "laver-fifteen"):
             document(tmp, name)

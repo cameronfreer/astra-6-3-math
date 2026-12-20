@@ -23,7 +23,7 @@
 \newcommand{\PA}{\mathsf{PA}}
 \newcommand{\ZFC}{\mathsf{ZFC}}
 \newcommand{\THuge}{T_{\rm H}}
-\date{December 19, 2026. Version 0.1.0}
+\date{December 20, 2026. Version 0.2.0}
 \thanks{Research draft. Rewritten with ChatGPT from the supplied working
 note. The accompanying research guide records the revisions, finite
 checks and open source checks.}
@@ -87,8 +87,8 @@ $\omega_k=\lim_m\Pr(R_m=k)$.
 \begin{theorem}[The limiting law]\label{prob}
 For every $n\ge256$,
 \[
- \Pr(R_\infty\ne R_n)\le 3\cdot2^{-n/36},
- \qquad \Pr(R_\infty\ne R_{256})<1.1\cdot10^{-7}.
+ \Pr(R_\infty\ne R_n)\le 2\cdot2^{-n/36},
+ \qquad \Pr(R_\infty\ne R_{256})<1.05\cdot10^{-7}.
 \]
 The limiting law is computable in total variation and satisfies
 \[
@@ -167,6 +167,11 @@ $G_\delta$. Even then, each of their images has upper box dimension
 zero. In the last section on moduli we construct copies for which the
 existence of a surjection with computable modulus expresses inclusion
 modulo finite sets.
+
+Section~\ref{sec:atoms} gives another test for the first-row
+principle by inspecting maximal proper row images. It also gives
+a conditional example in which one fixed translation first has
+four strict drops at level $2^{2048}+1$.
 
 The companion paper \emph{Full twists and survival times in Laver
 tables} studies the same iterated thresholds for positive braids.
@@ -668,14 +673,18 @@ empty high part. Sum \eqref{onejump} over $d,d^2,d^4,\ldots$.
 For $d\ge256$ the sum is at most $2\cdot 2^{-d/12}$ by
 Lemma~\ref{numeric}. Indeed each summand is at most $2^{-d/12}$
 at its own scale, and the next majorant is at most half the current
-one. At $256$ use the sharper first term to get
-$1.1\cdot10^{-7}$ as a strict upper bound.
+one. At $256$ the first term is less than $104/10^9$ and the sum
+from $65536$ onward is less than $1/10^9$.
 
 For arbitrary $n\ge256$ choose $d\le n<D$. When $n<2d$, use
 monotonicity and the estimate at $d$. Otherwise compare $n$ and
 $D$ by Lemma~\ref{pairs} with $k=\lfloor n/d\rfloor$. Since
 $k-1\ge n/(3d)$, the probability of disagreement is at most
-$2^{-n/36}$. Add the estimate at $D$ to get the stated bound.
+$2^{-n/36}$. The remaining tail is at most $2\cdot 2^{-D/12}
+\le 2^{-n/36}$, since $D\ge65536$ and $n<D$. This proves
+the stated bound. The Lean supplement gives the dyadic estimate
+$2^{-\lfloor n/36\rfloor}$ directly by finite counts, then takes
+the increasing union over the last level of comparison.
 The coupling gives convergence in total variation to a law on
 finite integers, with a computable error since every finite table
 can be constructed.
@@ -741,7 +750,7 @@ changes, we obtain
  \omega_2\ge
  0.92\,\frac{34692}{65536}+0.07\,\frac{135}{256}
  +0.01\,\frac78\,\frac{135}{256}
- -\frac6{65536}-1.1\cdot10^{-7}>0.52844 .
+ -\frac6{65536}-1.05\cdot10^{-7}>0.52844 .
 \]
 Here $6/65536$ covers the initial failure and four possible discards.
 The coefficients use the worst distribution allowed by the two
@@ -756,7 +765,7 @@ surely, with a computable law. Its support is unbounded exactly
 under $\LT$. For finite $b_r\ge257$,
 \[
  2^{-b_r}\le\Pr(H(L_a)>r)=\sum_{k\ge b_r}\omega_k
-                         \le 3\cdot2^{-(b_r-1)/36}.
+                         \le 2\cdot2^{-(b_r-1)/36}.
 \]
 \end{corollary}
 \begin{proof}
@@ -780,14 +789,14 @@ Theorem~\ref{prob} gives for $f=L_a$
        \qquad \Pr(H\le1)=0.
 \]
 The probability of five or more strict drops, on the other hand,
-is at most $3\cdot2^{-(q(5)-1)/36}$ when $q(5)$ is finite, and is
+is at most $2\cdot2^{-(q(5)-1)/36}$ when $q(5)$ is finite, and is
 zero otherwise. Under $\LT$, each height $h\ge2$ has positive
 probability by Theorem~\ref{support}.
 
 There is also a distinction between finiteness and integrability.
 If $M=|L_a(\A)|$, then
 \[
-       2^{-k}\le \Pr(M\ge2^k)\le 3\cdot2^{-(k-1)/36}
+       2^{-k}\le \Pr(M\ge2^k)\le 2\cdot2^{-(k-1)/36}
                   \qquad(k\ge257).
 \]
 Indeed the row is the identity modulo $2^k$ with probability $2^{-k}$,
@@ -1154,6 +1163,126 @@ family is exactly eventual equality of the indexing sequences.
 All the copies are isomorphic as abstract shelves. The distinction
 comes from the precisions inherited from the ambient finite quotients.
 
+\section{Three finite tests for endomorphisms}\label{sec:atoms}
+
+\subsection{Maximal images}
+For $1\le a\le 2^m-2$ call $a$ an \emph{atom} if $L_a(A_m)$
+is maximal among proper singly generated subalgebras.
+The label of the generator itself is $a+1$. Inclusion in the
+image of $L_u$ amounts to the occurrence of $a+1$ in row $u$.
+Since this is the least positive entry of row $a$, only $0<u<a$
+can witness strict containment in a proper image.
+
+\begin{proposition}[Greedy factorization, {\cite[\S1]{At}}]
+Start with $w=1$ in $A_m$, $m\ge2$. For each successive label $a$
+through $2^m-2$, replace $w$ by $a$ exactly when $R_m(a)>v(w)$.
+The successive choices of $w$ are precisely the atoms. At every step
+\[
+ L_a=L_w L_{a-w},\qquad 0\le a-w<2^{v(w)} .
+\]
+Iteration gives a canonical factorization into atoms with strictly
+decreasing valuations.
+\end{proposition}
+\begin{proof}
+For clarity, the invariant proved in the Lean supplement is that
+row $w$ takes column $a-w+1$ to $a+1$ and $v(w)$ is the greatest
+valuation of a positive label whose row contains $a+1$.
+
+Suppose the invariant holds through $a-1$. If an earlier row
+contains $a+1$, take the largest such label $u$. The preceding
+entry $x$ satisfies $u<x\le a$ and $x*(u+1)=a+1$.
+Maximality gives $x=a$, so $R_m(a)\le v(u)\le v(w)$.
+Conversely this inequality with $v(w)$ lets row $w$ continue
+from $a$ to $a+1$. For a new atom the invariant is immediate.
+In the continuation case $v(a)\le R_m(a)\le v(w)$.
+If another earlier witness $u$ has $v(u)>v(w)$, take its
+preceding entry $x$ as before. Since $L_a=L_xL_u$ and
+$L_a(w)=0$, we get $L_x(w)=0$ by $v(L_u(w))=v(w)$.
+Then $L_x(u+1)=x+1$ forces $x=a$, contradicting the old invariant.
+This proves the scan, starting from $1$. Its consecutive run
+cannot include label $w+2^{v(w)}$, whose valuation is greater.
+Agreement on the generator gives the factorization. At each step
+the remainder deletes a nonempty group of leading set bits.
+\end{proof}
+
+\begin{corollary}
+Arbitrarily long intervals of atoms exist if and only if $\LT$.
+A run of $33$ already forces $m>q(5)$.
+\end{corollary}
+\begin{proof}
+Under $\LT$ the ranks of all fixed positive labels are unbounded.
+Indeed, once $R_m(a)\ge q(k)$, the inequality
+\[
+ J_{a+1}(k-1)\le J_{a+1}(J_a(k-1))
+ =J_a(J_1(k-1))<m
+\]
+gives $R_m(a+1)\ge k$. Hence every fixed initial segment
+eventually consists of atoms.
+
+Conversely a run of $2^k+1$ labels includes $H+1$ with $H>0$
+divisible by $2^k$. Its rank exceeds $v(H)$, since otherwise
+$H*2=H+2$. At the first level $e$ where its rank is $k$ we have
+$e<m$ and $H*2=(H+1)*(H+1)=H+2$ modulo $2^e$.
+Thus $L_{H+1}=L_H L_1$ there, so $q(k)\le e$. Take $k=5$.
+The companion \cite[\S2]{At} also gives the density version.
+\end{proof}
+
+\subsection{Counting runs of doublings}
+There is another way to avoid selecting the first row. At a square
+scale $p=2^{2^j}\ge4$, follow the subalgebra generated by $2^p$
+up to level $p^4$. Mark a level if its size doubles at the next
+level, and count the maximal runs of marks.
+
+\begin{corollary}[{\cite[final section]{Tw}}]
+Every run has length $p$ or $2p$. The number $U(p)$ of runs satisfies
+$U(p)\le R_{p^2}(1)\le 2U(p)$, so its unboundedness is equivalent to $\LT$.
+\end{corollary}
+\begin{proof}
+By interpolation in \cite[Lemma~7]{Tw}, each doubling of row $1$
+at $w<p^2$ supplies precisely the interval $[pw,pw+p)$ in the
+marked set, and these intervals exhaust it. No two consecutive
+doublings downstairs start at an even $w$, by the crossing argument
+in \cite[final section]{Tw}. Grouping adjacent intervals gives the result.
+\end{proof}
+
+\subsection{A prescribed translation}
+Four strict drops are possible on $32$ elements. For a fixed
+translation they can appear much later. Put $p=256$, $T=2^{2048}$,
+$g=2^p-3$ and $f=L_g$ at every level, reducing $g$ as necessary.
+
+\begin{corollary}[Conditional on the next bit]\label{late}
+Assume $J_g(p)=T$ in $A_{T+1}$, as proposed in \cite[\S8]{Fif}.
+The fourth strict drop for $f$ occurs first at level $T+1$.
+The image sizes at the transition are
+\[
+\begin{array}{c|rrrrr}
+  & A & f(A) & f^2(A) & f^3(A) & f^4(A)\\ \hline
+ A_T & 2^T & 2^{256} & 2 & 1 & 1\\
+ A_{T+1}& 2^{T+1} & 2^{257} & 4 & 2 & 1 .
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+The first two zero bits give $J_g(0)=1$ and $J_g(1)=p$.
+Thus the valuations of the first three iterates at the generator
+are $1,p,T$. At level $T+1$ we obtain $f^3(1)=2^T$ and
+$f^4(1)=0$ by strict increase. Projecting shows that $f^3$
+is the zero map at every level through $T$. The two powers
+remain distinct at all higher levels.
+
+For the sizes, composition with $f$ on the right replaces the
+logarithmic rank $r$ of an endomorphism by $R_r(g)$, since
+its kernel identifies inputs modulo $2^r$. The three action values
+give $R_T(g)=p$, $R_{T+1}(g)=p+1$, $R_p(g)=1$ and
+$R_{p+1}(g)=2$. Finally $R_2(g)=1$ and $R_1(g)=0$.
+\end{proof}
+
+The distinction between the two levels is essential. At cap $T$
+the equation $J_g(p)=T$ alone cannot detect the fourth drop.
+The companion develops the finite calculation following the work
+of hzyhhzy~\cite{Q}. The Lean supplement proves the implication
+from the three action values, leaving the next-bit calculation open.
+
 \section{Further questions}
 
 The exponent $1/36$ estimates the probability of any later change.
@@ -1163,7 +1292,7 @@ its period at level $n+1$. The upper lift always has the old period
 by projection of the final segment. Hence
 \[
            P(n)=2^{n+1}\Pr(R_{n+1}>R_n)
-                 \le 6\cdot2^{35n/36}\quad(n\ge256).
+                 \le 4\cdot2^{35n/36}\quad(n\ge256).
 \]
 What are the lower and upper exponential growth rates of $P(n)$?
 A bound $P(n)\le 2^{(\delta+o(1))n}$ would imply
@@ -1197,5 +1326,13 @@ Adv. Math. \textbf{130} (1997), 201--241.
 B.~Hu, \href{https://hexagonmath.org/pdf/2612.03816v1}
 {\emph{Classical Laver tables and the Wholeness Axiom}},
 Hexagon 2612.03816v1, 18 December 2026.
+\bibitem{At} \emph{Indecomposable generators in Laver tables},
+companion paper, \S\S1--2.
+\bibitem{Tw} \emph{Dyadic twins and gaps in the rows of Laver tables},
+companion paper, \S7.
+\bibitem{Fif} \emph{Column fifteen and the diagonal in finite Laver tables},
+companion paper, \S8.
+\bibitem{Q} hzyhhzy, \href{https://github.com/hzyhhzy/laver-table-results/tree/d736642700645d84b608f9cf264a91f80889d543/exact-values/j11-gamma3}{\emph{The exact value of $J_{11}(\gamma_3)$}},
+including the Lean theorem \texttt{finite\_table\_reading\_of\_I3}.
 \end{thebibliography}
 \end{document}

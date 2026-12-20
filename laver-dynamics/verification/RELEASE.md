@@ -1,6 +1,6 @@
-# Reproducing research draft 0.1.0
+# Reproducing research draft 0.2.0
 
-19 December 2026 · [Scope](../PROJECT.md) · [Handoff](../RESEARCH.md) · [Findings](FINDINGS.md)
+20 December 2026 · [Scope](../PROJECT.md) · [Handoff](../RESEARCH.md) · [Findings](FINDINGS.md)
 
 Run from the repository root on a clean checkout with Python 3.12.3, g++ 13.3.0, pdfTeX 1.40.25 (TeX Live 2023/Debian), Latin Modern, AMS classes, booktabs, microtype, geometry and hyperref.
 
@@ -8,7 +8,7 @@ Run from the repository root on a clean checkout with Python 3.12.3, g++ 13.3.0,
 python3 laver-dynamics/verification/check.py
 ```
 
-The [checker](check.py) checks every file in [the manifest](../SHA256SUMS), rejects missing and extra files, checks local Markdown link targets, and runs the three checks below in a temporary directory. For a standalone integrity check run `sha256sum -c SHA256SUMS` inside the project directory. The manifest excludes itself. No network requests or additional data files are needed.
+The [checker](check.py) checks every file in [the manifest](../SHA256SUMS), rejects missing and extra files, checks local Markdown link targets, and runs the checks below in a temporary directory. For a standalone integrity check run `sha256sum -c SHA256SUMS` inside the project directory. The manifest excludes itself. No network requests or additional data files are needed.
 
 ## K1 · Table counts
 
@@ -24,8 +24,12 @@ A second generator uses full residue tables at levels 1 through 6. It checks all
 
 ## K3 · Documents
 
-The script runs pdfLaTeX three times per paper with shell escape disabled, checks the final logs, then requires byte equality with both committed PDFs. The TeX suppresses volatile metadata. Font or distribution changes may affect the bytes. These tests cover integrity and reproducibility. The mathematical claims remain subject to review.
+The script runs pdfLaTeX three times per paper with shell escape disabled, checks the final logs, then requires byte equality with all five committed PDFs. The TeX suppresses volatile metadata. Font or distribution changes may affect the bytes. These tests cover integrity and reproducibility. The mathematical claims remain subject to review.
+
+## K4 · Atoms, twins and the diagonal
+
+The default command also runs [extra.py](extra.py) on small tables and checks the union count from the three digit formulas. For the longer certificate replay, run `python3 laver-dynamics/verification/extra.py --long`. This runs the alternative product comparison, the separate twin and atom checks and the combined script with assertions enabled. It compares the final transcript byte for byte with the supplied [record](../research/fifteen/verification.txt). The scripts use the standard library and can take several minutes each. See the [audit](DIAGONAL.md) for what the computations assume.
 
 ## Separate Lean checks
 
-The [Lean build instructions](../formal/README.md) give the three pinned Git inputs. After preparing the mathlib cache, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks" "$deps/mathlib"` from the repository root. It audits 28 shelf and braid declarations, 53 for the finite probability argument and 13 for the limiting law. Omitting mathlib skips the last group. The Python checker covers integrity of these files and runs K1–K3. Run the Lean command separately to check proofs.
+The [Lean build instructions](../formal/README.md) give the three pinned Git inputs. After preparing the mathlib cache, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks" "$deps/mathlib"` from the repository root. It audits 35 declarations for shelves, atoms, the conditional fourth drop and braids, 53 for the finite probability argument and 13 for the limiting law. Omitting mathlib skips the last group. The Python checker covers integrity of these files and runs K1–K3. Run the Lean command separately to check proofs.

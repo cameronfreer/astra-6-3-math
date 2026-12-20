@@ -14,7 +14,7 @@ def estimates():
     check(Q(37,128)+eps/u < u)
     bound = eps**7 + u**13/(1-eps/u**2)
     check(bound < Q(103,10**9) < Q(1,2**23))
-    check(bound + Q(1,2**255) + Q(2,2**5461) < Q(11,10**8))
+    check(bound + Q(1,2**255) + Q(2,2**5461) < Q(105,10**9))
     # At d=256 the two induction terms are small. Test after taking
     # twelfth powers to avoid floating point. Also test the second ratio.
     d = 256
@@ -26,7 +26,7 @@ def estimates():
         z.append(Q(2,256)+(Q(1,8)+Q(1,256))*z[-1])
     check(z[4] < Q(1,100) and Q(19,256)+z[3]/8 < Q(8,100))
     low = (92*Q(34692,65536)+7*Q(135,256)+Q(7,8)*Q(135,256))/100
-    low -= Q(6,65536) + Q(11,10**8)
+    low -= Q(6,65536) + Q(105,10**9)
     high = Q(555106,2**20)
     check(Q(52844,100000) < low < high < Q(52940,100000))
     print("alpha256 upper", bound)

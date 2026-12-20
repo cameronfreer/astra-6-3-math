@@ -1,4 +1,7 @@
 import Times
+import Factors
+import Intervals
+import Fourth
 
 open Laver.Dynamics
 #print axioms stabilizes_iff
@@ -31,3 +34,11 @@ open Laver.Dynamics.Braid
 #print axioms divergence_iff_LT
 #print axioms level_four
 #print axioms four_twists
+
+#print axioms Atoms.classification
+#print axioms Atoms.remainder
+#print axioms Atoms.factorization
+#print axioms Atoms.run_crossing
+#print axioms Atoms.thirty_three
+#print axioms Atoms.runs_iff_LT
+#print axioms delayed_fourth

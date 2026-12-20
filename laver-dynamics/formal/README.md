@@ -1,6 +1,6 @@
-# Lean supplement to the two Laver papers
+# Lean supplement to the Laver papers
 
-Lean 4.36.0 · 94 audited declarations · [proof inventory](../verification/CLAIMS.md)
+Lean 4.36.0 · 101 audited declarations · [proof inventory](../verification/CLAIMS.md)
 
 The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [limiting law](HaarRows.lean) also holds without LT. The theorem `limiting_law` gives a sequence of limiting row frequencies summing to one. The theorems `haar_stabilizes` and `haar_tail` concern normalized Haar measure on $\mathbb Z_2$. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
 
@@ -88,3 +88,9 @@ The theorem `square_estimates` supplies both predicates defined in [Reset](Reset
 [Law](Law.lean) works with any compatible sequence of uniform residues. Continuity of measure from below gives the infinite tail bound. Off the change event, agreement holds simultaneously for every subset of exponents. This gives a uniform total variation estimate and identifies the limiting frequencies with the masses of the disjoint events of eventual constant period.
 
 [HaarRows](HaarRows.lean) normalizes additive Haar measure on $\mathbb Z_2$. Translation identifies the masses of residue classes and the finite partition fixes their common value. The resulting bounds are $2\cdot 2^{-n/36}$ for $n\ge256$ and $105/10^9$ at 256, improving both constants in Theorem 1. The proof establishes the mathematical error estimate. Formal computability, the support and mass-at-four claims, dimension and the inverse-limit algebra remain open in Lean.
+
+## Atoms and the delayed drop
+
+[Atoms](Atoms.lean) defines the scan on labels with generator one larger. Its invariant tracks a consecutive run and the maximum valuation among covering rows. [Factors](Factors.lean) gives the canonical product with decreasing valuations. [Intervals](Intervals.lean) proves that a run of $2^k+1$ forces an earlier crossing of $2^k$ and proves `runs_iff_LT`. No reflection hypothesis enters. The density argument and binary weight estimate remain on paper.
+
+[Fourth](Fourth.lean) uses an odd label and three explicit values of the truncated action at the successor level. It proves the cutoff for a fourth drop at every level and computes two iterates at the row label. The next-bit hypothesis for the proposed example remains open. See the [audit](../verification/DIAGONAL.md).
