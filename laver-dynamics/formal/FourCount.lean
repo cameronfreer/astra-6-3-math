@@ -6,7 +6,7 @@ grid of bytes before summing over the high part. -/
 namespace Laver.Dynamics.Words
 open Classical
 
-private theorem neg_count (p : Nat → Prop) (n : Nat) :
+theorem neg_count (p : Nat → Prop) (n : Nat) :
     count (fun i ↦ ¬p i) n + count p n = n := by
   induction n with
   | zero => rfl
@@ -16,7 +16,7 @@ private theorem neg_count (p : Nat → Prop) (n : Nat) :
 
 variable {r i j : Nat}
 
-private theorem middle (hr : r ≤ 16) (hi : i < 256)
+theorem middle (hr : r ≤ 16) (hi : i < 256)
     (good : Mixed 4 (i%16) ∨ (r ≤ 8 ∧ i < 255)) :
     ell ((2^r-1)*65536 + 256*i) ≤ 8 := by
   let B := (2^r-1)*65536
@@ -35,7 +35,7 @@ private theorem middle (hr : r ≤ 16) (hi : i < 256)
     rw [hb] at eq
     exact Nat.le_trans (Nat.le_of_eq eq) (small ⟨3,rfl⟩ (by omega) lo)
 
-private theorem finish_byte (hr : r ≤ 16) (hi : i < 256)
+theorem finish_byte (hr : r ≤ 16) (hi : i < 256)
     (good : Mixed 4 (i%16) ∨ (r ≤ 8 ∧ i < 255)) (hj : j < 256) :
     T 16 (256*i+j) r = T 8 j (ell ((2^r-1)*65536 + 256*i)) := by
   let B := (2^r-1)*65536 + 256*i
@@ -65,7 +65,7 @@ private theorem last_grid {q : Nat → Prop} (hr : r ≤ 16)
       (fun j hj bad ↦ ?_)) (by omega)
     rwa [finish_byte hr hi eq hj] at bad
 
-private theorem above_eight (hr : r ≤ 16) :
+theorem above_eight (hr : r ≤ 16) :
     count (fun y ↦ 8 < T 16 y r) 65536 ≤ 8416 := by
   have h := grid (m := 256) (n := 256) (p := fun y ↦ 8 < T 16 y r)
     (q := fun i ↦ ¬Mixed 4 (i%16)) (a := 1) (b := 255)

@@ -1,3 +1,6 @@
+import Congruence
+import LimitShelf
+import LimitingLaw
 import Support
 
 open Laver.Dynamics.Words
@@ -33,3 +36,29 @@ open Laver.Dynamics.Words
 #print axioms haar_imageSize_mass
 #print axioms haar_imageSize_four
 #print axioms haar_imageSize_support
+
+#print axioms UniformRows.strict_256
+#print axioms jump_cover
+#print axioms nonstabilizing_dim
+#print axioms injective_dim
+#print axioms UniformRows.interval_of_check
+#print axioms UniformRows.sharp_interval
+#print axioms haar_imageSize_interval
+#print axioms precision
+#print axioms approximate_length
+#print axioms approximate_error
+#print axioms limiting_law_quantitative
+
+#print axioms periodic
+#print axioms final_segment
+#print axioms star_res
+#print axioms star_ld
+#print axioms star_cut
+#print axioms Laver.Dynamics.Words.continuous_star
+#print axioms EndRow.reduce
+#print axioms translations
+#print axioms EndRow.continuous
+#print axioms EndRow.identity
+#print axioms imageSize_star
+#print axioms star_injective_dim
+#print axioms congruences

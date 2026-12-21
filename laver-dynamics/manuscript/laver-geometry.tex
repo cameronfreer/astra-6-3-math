@@ -23,7 +23,7 @@
 \newcommand{\PA}{\mathsf{PA}}
 \newcommand{\ZFC}{\mathsf{ZFC}}
 \newcommand{\THuge}{T_{\rm H}}
-\date{December 20, 2026. Version 0.3.0}
+\date{December 21, 2026. Version 0.4.0}
 \thanks{Research draft. Rewritten with ChatGPT from the supplied working
 note. The accompanying research guide records the revisions, finite
 checks and open source checks.}
@@ -47,7 +47,7 @@ has finite image almost surely, yet the expected image size is
 infinite. More than half the time the image has exactly four elements. We address
 a question of Biane by bounding the chance that any later table
 changes the observed period. The limiting frequencies sum to one,
-with mass between $0.52844$ and $0.52940$ at four.
+with mass between $0.52851$ and $0.529366$ at four.
 
 How many times can iterating one endomorphism strictly shrink a
 finite faithful monogenic shelf? Four drops are possible on $32$
@@ -97,17 +97,17 @@ The limiting law is computable in total variation and satisfies
 \[
  \sum_{k\ge0}\omega_k=1,\qquad
  \omega_k>0\ \Longleftrightarrow\ k\ge2,\qquad
- 0.52844<\omega_2<0.52940.
+ 0.52851<\omega_2<0.529366.
 \]
 The parameters $a$ for which $L_a$ is injective on $\A$ form a set
 of Hausdorff dimension at most $11/12$.
 \end{theorem}
 
-The Lean proofs cover stabilization, the tail bounds, the full
-support assertion and the weaker estimate $\omega_2>0.517$.
-They also give the infinite mean and the finite fractional moments
-of the image size. The narrower interval and the dimension bound
-are proved on paper.
+The Lean supplement proves the probability estimates, exact support,
+interval and dimension bound, as well as the moment estimates in
+\S5. For precision $2^{-k}$ it gives a terminating procedure. List the period exponents at level $256+36k$, with one entry
+per row and equal weights. The error bound holds simultaneously
+for all sets of exponents. The list is impractically large.
 
 The issue is that a word of any fixed length may admit exceptional
 extensions. We count low blocks that can distinguish two high parts
@@ -630,23 +630,31 @@ $R_{20}(a)\le2$, $0\le a<2^{20}$ & 555106\\
 \bottomrule
 \end{tabular}
 \end{center}
-For reproducibility, store one period $P[a]$ of each row, starting at
-offset zero in column one. Put $M=2^{20}$. The following is the entire
-table construction.
-\begin{quote}\small\ttfamily
-P[0] = [1,2,...,M-1,0]\\
-for a = M-1 down to 1 do\\
-\hspace*{1.4em}P[a] = [(a+1) mod M]\\
-\hspace*{1.4em}while last(P[a]) is nonzero do\\
-\hspace*{2.8em}Q = P[last(P[a])]\\
-\hspace*{2.8em}append Q[a mod length(Q)] to P[a]
-\end{quote}
-The loop is $a*(j+1)=(a*j)*(a+1)$. Each nonzero entry exceeds
-$a$, so its row is available. The first zero ends the period.
-Thus $2^{T_d(y,t)}=|P[M-2^{d+t}+2^d-1-y]|$ for $d+t\le20$.
-The companion program \texttt{rows.cpp} checks the cyclic successor
-equations on the resulting table before counting. Only the first count
-is needed for convergence.
+For the mass estimate write $b_t$ for the number of bytes $y$ with
+$T_8(y,t)\le2$, and $e_t$ for the number with
+$T_{16}(255\cdot256+y,t)\le2$. The additional counts are
+\[
+ (b_0,\ldots,b_8)=(145,136,136,135,135,135,135,135,135),
+ \qquad (e_0,e_1,e_4)=(135,132,132).
+\]
+Here is a short way to check them. For $b_t$ and $e_t$, test
+whether column four in row $255-y$ vanishes modulo $2^{8+t}$
+and $2^{16+t}$ respectively. Thus one needs only $256$ rows
+of queries, with projection from level $20$.
+The Lean checker verifies $73176$ entries in $5523$ row prefixes
+at this level. It uses the insertion formula of \cite[\S2]{Tw}
+for aligned rows, proved separately in the supplement.
+
+For an independent calculation take $M=2^{20}$. Store one period
+$P[a]$ per row, beginning with column one at offset zero.
+Start with $P[0]=(1,\ldots,M-1,0)$. For $a=M-1,\ldots,1$
+start the list with $(a+1)\bmod M$. While its last entry $x$ is
+nonzero append $P[x][a\bmod |P[x]|]$. This is row recursion.
+Since $x>a$ its list is available, and strict increase up to
+the final zero gives termination. For $d+t\le20$ we have
+$2^{T_d(y,t)}=|P[M-2^{d+t}+2^d-1-y]|$.
+The program \texttt{rows.cpp} checks the cyclic successor equations
+before counting. Only the $48$ failures enter the convergence proof.
 
 Compare a uniform $16$-bit word to the same word with $16$ ones
 prepended. With probability $7/8$ positions $8$ through $11$ are
@@ -710,91 +718,64 @@ Taking tails proves the dimension assertion.
 \end{proof}
 
 \begin{proof}[The mass at four]
-The exponent is at most one on just $m+1$ rows at level $m$, by the
-first two zero bits. Thus $\omega_2=\Pr(R_\infty\le2)$.
-Monotonicity and the table in Lemma~\ref{numeric} give
+Put $N=65536$ and let $C(t)$ count words $y<N$ with
+$T_{16}(y,t)\le2$. Write $y=256u+v$. For $t\le8$ and
+$u<255$, the intermediate exponent $r=T_8(u,t)$ is at most
+eight, so precisely $b_r$ final bytes work. Each such $u$ gives a base
+count of $135$, with one extra if $r\le2$ and nine more
+if $r=0$. The latter occurs just for $t=u=0$.
+The omitted byte $u=255$ gives $e_t$ successes. Hence
 \[
-                 \omega_2\le555106/2^{20}<0.52940 .
+ C(t)=255\cdot135+b_t+9\,\mathbf1_{t=0}+e_t \qquad(t\le8).
 \]
-For a lower bound start at level $256$ and expose positions $80$
-and higher in $w$. Except on an event of probability $2^{-15}$,
-positions $80$ through $95$ are mixed. By Lemma~\ref{square} the
-high part with the lower positions zeroed then has exponent at most
-$16$. Read the remaining five $16$-bit blocks towards the low end.
-Each step takes an incoming $t\le16$ to $T_{16}(Y,t)$ for a fresh
-uniform word $Y$, by \eqref{block}. Discard a path if it exceeds
-$16$. This requires the all-ones word by \eqref{small}.
+By monotonicity $e_1=e_2=e_3=e_4$. Thus
+$C(0)=34714$, $C(1)=C(2)=34693$, $C(3)=C(4)=34692$.
 
-Write $Y=256U+V$. If $t\le8$ and $U\ne255$, inserting the upper
-byte first gives $r=T_8(U,t)\le8$. For any $t\le16$ we also get
-$r\le8$ if the low four bits of $U$ are mixed, by the $32$-bit
-argument of Lemma~\ref{numeric} applied to the compressed word.
-In either case the final output is $T_8(V,r)$. The chance of output
-above eight is at most $1/256$ conditional on this upper byte.
-Hence the surviving mass above eight after $i$ steps is bounded by
+Now use two $16$-bit blocks. For upper word $i$ the lower block
+has $C(\ell(i))$ successes by \eqref{block}. Only $34714$
+upper words have exponent at most two, and only zero has
+exponent zero. Monotonicity bounds the limiting mass by
 \[
- z_0=1,\qquad z_{i+1}=2/256+(1/8+1/256)z_i.
+ \omega_2\le\Pr(R_{32}\le2)
+ \le\frac{34692N+34714+21}{N^2}<0.529366 .
 \]
-In particular $z_4<0.01$. For the threshold four use the third
-count in Lemma~\ref{numeric}. The surviving mass above four after
-four steps is at most $19/256+z_3/8<0.08$.
 
-At the last step the following lower bounds apply to output at most two.
+For the lower bound expose positions $80$ and higher at level
+$256$, then read five $16$-bit blocks downwards. At each cut let
+$A,B,C'$ be the probabilities that the exponent of the word with
+unread bits set to zero exceeds $16,8,4$ respectively. Initially
+$A\le2/N$ and $B\le1$. Indeed by Lemma~\ref{square} only the
+two unmixed blocks at positions $80$ through $95$ can
+contribute to $A$.
+
+For each of the first four steps use
 \[
-\begin{array}{cc}
-\toprule
-\text{Incoming exponent}&\text{Lower bound}\\
-\midrule
-0\le t\le4 &34692/65536\\
-5\le t\le8 &135/256\\
-9\le t\le16 &(7/8)(135/256)\\
-\bottomrule
-\end{array}
+ A_+\le A+1/N,\qquad
+ B_+\le A+(511+7905B)/N,\qquad C'_+\le A+19/256+B/8 .
 \]
-The first uses monotonicity in $t$. For the second, each of the
-$255$ choices $U\ne255$ gives at least $135$ good final bytes.
-At least $135$ of these choices have $T_8(U,t)=2$, each giving
-an extra good byte. The last row uses just the mixed nibble.
-Charging the discarded mass at unit cost and allowing for later
-changes, we obtain
+Indeed an incoming exponent above $16$ is charged in full.
+Otherwise only the all-ones word can give output above $16$.
+For input at most eight, all $255$ choices $u<255$ permit the
+byte calculation above. For larger input up to $16$, the $224$
+choices with mixed low nibble still give intermediate exponent
+at most eight, by the same $32$-bit estimate as in
+Lemma~\ref{numeric}. For each such $u$, just the all-ones $v$
+can exceed eight, and at most $18$ choices exceed four. Thus
+at most $255+256=511$ or $224+32\cdot256=8416$ words exceed
+eight. The same count with $18$ in place of one gives the
+stated bound for $C'_+$.
+
+For the last step $C(t)\ge34560$ up to eight, and
+$C(t)\ge224\cdot135=30240$ up to sixteen. Substitution of
+the four preceding bounds gives
 \[
- \omega_2\ge
- 0.92\,\frac{34692}{65536}+0.07\,\frac{135}{256}
- +0.01\,\frac78\,\frac{135}{256}
- -\frac6{65536}-1.05\cdot10^{-7}>0.52844 .
+ \Pr(R_{256}\le2)\ge
+ \frac{34692-132C'-4320B}{N}-A\ge0.52851015 .
 \]
-Here $6/65536$ covers the initial failure and four possible discards.
-The coefficients use the worst distribution allowed by the two
-upper tail bounds, since the three lower bounds decrease.
+The first two zero bits leave only $257$ rows of exponent below
+two at level $256$. Subtracting $257/2^{256}$ and the probability
+of any later change gives $\omega_2>0.52851$.
 \end{proof}
-
-\paragraph{A shorter certificate for a majority.}
-Here is the two-block argument used in Lean. It requires no table
-above level $16$ for the numerical checks. For $1\le r\le8$ the
-same $135$ or more bytes $y$ give $T_8(y,r)=2$. Indeed test
-row $255-y$ in column two at level nine for a nonzero entry,
-and in column four at level sixteen for zero. These tests bound
-$T_8(y,1)$ below and $T_8(y,8)$ above by two, respectively.
-Use monotonicity between them. For $r=0$ check level eight directly.
-
-At level $256$ require positions $32$ through $47$ to be mixed.
-This costs $2^{-15}$ and leaves an exponent at most $16$ above the
-last two blocks. In the first block discard the all-ones word.
-Among all $65536$ words, at most $32\cdot256+224=8416$ give
-output above eight. Indeed there are $32$ upper bytes with
-unmixed low nibble, and for every other upper byte only the
-all-ones lower byte can exceed eight. At the final block there
-are at most $65536-255\cdot135=31111$ failures for input at
-most eight, and at most $65536-224\cdot135=35296$ for inputs
-up to sixteen. Thus
-\[
- \omega_2\ge 1-2^{-15}-
- \frac{65536+65535\cdot31111+8416\cdot4185}{2^{32}}
- -\frac{105}{10^9}>0.517 .
-\]
-This count charges the discarded first block for all its
-continuations. It never assumes independence of successive
-exponents.
 
 \section{Heights and image sizes in the limit}
 
@@ -853,16 +834,16 @@ for $t\ge0$. Every abstract endomorphism is a unique $L_a$.
 The identity is the only automorphism.
 \end{proposition}
 \begin{proof}
-In a nontrivial congruence $\theta$ take a distinct related pair
-minimizing $t=v(x-y)$. Write $e=2^t$. The map $L_{-2e}$ sends
-each argument to its representative modulo $2e$ in $[1-2e,0]$.
-Indeed its reduction there is the identity and at every higher
-level its outputs are confined to this final segment. Thus the
-two related outputs differ by $e$. Apply the successor map $z\mapsto
-z*1$ until the larger becomes zero. This gives $-e\mathrel\theta0$,
-so $L_{-e}(z)\mathrel\theta z$ for every $z$. The same representative
-argument gives every pair congruent modulo $e$. Minimality proves
-the reverse inclusion.
+For $e=2^t$, $L_{-e}$ takes each argument to its representative
+modulo $e$ in $[1-e,0]$. Indeed it is the identity modulo $e$,
+and at higher levels its outputs lie in this final segment.
+
+Take a distinct pair $x\mathrel\theta y$ minimizing $t=v(x-y)$.
+Apply $z\mapsto z*1=z+1$ until the first residue modulo $2e$
+is zero. The second is then $e$. Applying $L_{-2e}$ gives
+$0\mathrel\theta -e$, so $z\mathrel\theta L_{-e}(z)$ for all $z$.
+This gives every pair congruent modulo $e$, and minimality gives
+the converse.
 
 For an abstract endomorphism $f$, the kernel of each finite projection
 of $f$ is a finite-index congruence and therefore open. This proves

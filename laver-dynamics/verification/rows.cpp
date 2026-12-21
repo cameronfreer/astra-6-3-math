@@ -77,6 +77,19 @@ int main() {
         std::cout << ' ' << two;
     }
     std::cout << "\nT8 max above 4 " << max_big << ", nonresets " << exceptions << '\n';
+    std::cout << "T8 output <=2 counts";
+    for (Word t = 0; t <= 8; ++t) {
+        Word hits = 0;
+        for (Word y = 0; y < 256; ++y) hits += period(8,y,t) <= 4;
+        std::cout << ' ' << hits;
+    }
+    std::cout << "\nT16 all-ones high byte, input 0 1 4";
+    for (Word t : {0u,1u,4u}) {
+        Word hits = 0;
+        for (Word y = 0; y < 256; ++y) hits += period(16,255*256+y,t) <= 4;
+        std::cout << ' ' << hits;
+    }
+    std::cout << '\n';
     for (Word t = 0; t <= 4; ++t) require(period(4,5,t) == 4);
     require(period(4,0,2)==4 && period(4,13,2)==8 && period(4,3,2)==16);
     std::cout << "T4 reset and three suffixes verified\n";

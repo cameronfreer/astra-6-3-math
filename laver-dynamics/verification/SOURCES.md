@@ -38,6 +38,8 @@ The [build record](../formal/README.md) identifies the exact revisions of Rogerh
 
 [Law](../formal/Law.lean) and [HaarRows](../formal/HaarRows.lean) use [mathlib at fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) for real powers, measure theory, additive Haar measure and the reduction maps on the 2-adic integers. The normalized law and the convergence of finite frequencies are proved in the supplement.
 
+The [edition review](EDITIONS.md) records the published editions located, the versions inspected and the remaining limitations of F6. The Lean proof of the insertion formulas is now in [Insertion](../formal/Insertion.lean). [Dimension](../formal/Dimension.lean) uses mathlib's Hausdorff measure and dimension with the 2-adic metric. [LimitShelf](../formal/LimitShelf.lean) uses compactness of the 2-adic integers and their residue maps.
+
 ## S6 · The diagonal and the three companion manuscripts
 
 The [companion audit](DIAGONAL.md) maps the uses of hzyhhzy's exact-value paper and its Lean endpoint, the original supplied notes, the unavailable returns manuscript and the edited cross-references.

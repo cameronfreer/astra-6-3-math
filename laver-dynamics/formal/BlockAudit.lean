@@ -1,3 +1,6 @@
+import LastByte
+import SharpCount
+import TwentyCheck
 import Midpoint
 import FourCount
 import SmallPeriods
@@ -86,3 +89,26 @@ open Laver.Dynamics
 #print axioms low_lift_iff
 #print axioms doubled_midpoint
 #print axioms doubled_row
+
+#print axioms insertion_first
+#print axioms insertion_endpoint
+#print axioms insertion_rank
+#print axioms insertion_cut
+#print axioms insertion_action
+#print axioms insertion_comp
+#print axioms insertion_block
+#print axioms row_tail_fine
+#print axioms byte_le_two
+#print axioms byte_gt_four
+#print axioms two_bytes
+#print axioms two_bytes_lower
+#print axioms two_above_four
+#print axioms two_above_eight
+#print axioms five_steps
+#print axioms Laver.Dynamics.Cert.Prefix.correct
+#print axioms Laver.Dynamics.Cert.Twenty.valid
+#print axioms last_byte
+#print axioms upper32
+#print axioms sharp_count
+#print axioms exact_four
+#print axioms sharp_rows

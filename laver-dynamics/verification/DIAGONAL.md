@@ -35,3 +35,7 @@ The detailed checks still needed include the shifted A6 estimate, the F16–17 t
 ## Bibliographic limits
 
 The supplied T note cites a longer geometry manuscript whose section and theorem numbers do not match the geometry paper here. The edited version includes the ordinary digit calculation with its proof and omits the aside on entropy. The cited working note on returns was unavailable. Its provenance is recorded for the question and crossing argument. T3 gives the crossing proof explicitly. Independent checks of the source editions and all proof dependencies remain open.
+
+## Insertion in 0.4.0
+
+[Insertion](../formal/Insertion.lean) now proves the finite identities used in T §2 under their stated hypotheses. The full block statement adds the remaining distance to the endpoint and reduces modulo $2^m$ to handle a zero endpoint without natural-number underflow. This also supplies the aligned-row shortcut in the probability certificate. The pending A6 and F16–17 checks have wider scope.

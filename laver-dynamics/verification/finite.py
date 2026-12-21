@@ -32,6 +32,20 @@ def estimates():
     low -= Q(6,65536) + Q(105,10**9)
     high = Q(555106,2**20)
     check(Q(52844,100000) < low < high < Q(52940,100000))
+    # Exact bounds for the five successive low blocks. Variables are probabilities.
+    N = 65536
+    a, b = eps, Q(1)
+    for _ in range(4):
+        c = Q(19,256) + b/8 + a
+        b = (511 + 7905*b)/N + a
+        a += Q(1,N)
+    fine = (34692 - 132*c - 4320*b)/N - a
+    check(fine >= Q(52851015,10**8))
+    check(fine - Q(514,2**256) >= Q(52851014,10**8))
+    check(Q(52851014,10**8) - Q(105,10**9) > Q(52851,100000))
+    cap = Q(N*34692 + 34714 + 21, N**2)
+    check(fine < cap < Q(529366,10**6))
+    print("Five steps and two-block upper bound", fine, cap)
     print("alpha256 upper", bound)
     print("period four lower", low, "upper", high)
 

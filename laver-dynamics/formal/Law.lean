@@ -96,6 +96,12 @@ theorem level_256 (h : UniformRows μ a) :
   simpa only [Nat.cast_pow, Nat.cast_ofNat] using h.tail_of_count (n := 256) (C := 105) (D := 10^9) (by decide)
     (fun _ le ↦ row_tail_256 le)
 
+theorem strict_256 (h : UniformRows μ a) :
+    μ.real (ever a 256) < 105 / (10:ℝ)^9 := by
+  refine lt_of_le_of_lt (h.tail_of_count (n := 256) (C := 1041) (D := 10^10)
+    (by decide) (fun _ le ↦ row_tail_fine le)) ?_
+  norm_num
+
 theorem exponential_tail (h : UniformRows μ a) {n : ℕ} (hn : 256 ≤ n) :
     μ.real (ever a n) ≤ 2 * (2:ℝ)^(-(n:ℝ)/36) := by
   apply (h.row_tail_real hn).trans

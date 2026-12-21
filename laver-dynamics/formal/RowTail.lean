@@ -79,30 +79,40 @@ private theorem first_jump {d : Nat} (hd : d = 256) :
 
 set_option exponentiation.threshold 65536 in
 private theorem two_jumps {k : Nat} (hk : k = 65536) (le : 256 ≤ m) :
-    changes 256 m * 10^9 ≤ 105 * 2^m := by
-  have jump : changes 256 k * 10^9 ≤ 104 * 2^k := by
-    exact Eq.subst (motive := fun t ↦ changes 256 t * 10^9 ≤ 104 * 2^t)
+    changes 256 m * 10^10 ≤ 1041 * 2^m := by
+  have jump : changes 256 k * 10^10 ≤ 1040 * 2^k := by
+    have base := Eq.subst (motive := fun t ↦ changes 256 t * 10^9 ≤ 104 * 2^t)
       (show 256*256 = k by omega) (first_jump rfl)
+    rw [show 10^10 = 10^9*10 by decide, ← Nat.mul_assoc]
+    apply Nat.le_trans (Nat.mul_le_mul_right 10 base)
+    rw [Nat.mul_right_comm]
+    exact Nat.le_refl _
   by_cases short : m ≤ k
   · apply Nat.le_of_mul_le_mul_left _ (Nat.two_pow_pos (k-m))
-    rw [← Nat.mul_assoc, Nat.mul_left_comm _ 105, ← Nat.pow_add, Nat.sub_add_cancel short]
+    rw [← Nat.mul_assoc, Nat.mul_left_comm _ 1041, ← Nat.pow_add, Nat.sub_add_cancel short]
     exact Nat.le_trans (Nat.mul_le_mul_right _ (lift_changes le short))
       (Nat.le_trans jump (Nat.mul_le_mul_right _ (by decide)))
   have le' : k ≤ m := by omega
   have tail := square_tail 4 (d := k) hk (by omega) le'
-  have last : changes k m * 10^9 ≤ 2^m :=
-    Nat.le_trans (Nat.mul_le_mul_left _ (by decide : 10^9 ≤ 2^30))
+  have last : changes k m * 10^10 ≤ 2^m :=
+    Nat.le_trans (Nat.mul_le_mul_left _ (by decide : 10^10 ≤ 2^34))
       (tail.weaken (by omega))
   have first := Nat.mul_le_mul_left (2^(m-k)) jump
-  rw [Nat.mul_left_comm _ 104, ← Nat.pow_add, Nat.sub_add_cancel le', ← Nat.mul_assoc] at first
+  rw [Nat.mul_left_comm _ 1040, ← Nat.pow_add, Nat.sub_add_cancel le', ← Nat.mul_assoc] at first
   apply Nat.le_trans (Nat.mul_le_mul_right _ (split_changes (by omega : 256 ≤ k) le'))
-  rw [Nat.add_mul, show 105 = Nat.succ 104 from rfl, Nat.succ_mul]
+  rw [Nat.add_mul, show 1041 = Nat.succ 1040 from rfl, Nat.succ_mul]
   exact Nat.add_le_add first last
+
+theorem row_tail_fine (le : 256 ≤ m) :
+    count (Moves 256 m) (2^m) * 10^10 ≤ 1041 * 2^m := by
+  rw [moves_count le]
+  exact two_jumps rfl le
 
 /-- Reserve 104 parts in a billion for the first jump and one more for the rest. -/
 theorem row_tail_256 (le : 256 ≤ m) :
     count (Moves 256 m) (2^m) * 10^9 ≤ 105 * 2^m := by
-  rw [moves_count le]
-  exact two_jumps rfl le
+  apply Nat.le_of_mul_le_mul_right _ (by decide : 0 < 10)
+  rw [Nat.mul_assoc, Nat.mul_right_comm 105]
+  exact Nat.le_trans (row_tail_fine le) (Nat.mul_le_mul_right _ (by decide))
 
 end Laver.Dynamics.Words

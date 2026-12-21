@@ -18,7 +18,7 @@ def needed(rows, small):
     # Multiples of 256 have a separate formula. Other rows have period
     # dividing 256, or 16 if the first available nibble is mixed.
     length = {}
-    tasks = [(a, len(small[a])) for a in range(1, 256)]
+    tasks = [(a, b) for a in range(1, 256) for b in (len(small[a]), 4, 16)]
     while tasks:
         a, b = tasks.pop()
         if a % 256 == 0:

@@ -1,6 +1,6 @@
 # Findings and status
 
-Initial record for 0.2.0, followed by the 0.3.0 update. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
+Initial record for 0.2.0, with updates through 0.4.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
 
 | ID | Question or change | Disposition |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Initial record for 0.2.0, followed by the 0.3.0 update. The original files are i
 
 The [Lean supplement](../formal/README.md) checks the finite conditioning step of F1 and the width reduction of F5 for all starting positions. For F3, [Square](../formal/Square.lean) proves the three bounds at every aligned cut and the scaling formula at every level above the square. It uses finite restoration for the carry step. At 0.2.0 F2 remained a paper argument. [Decay](../formal/Decay.lean) proves Lemma 9, and [HaarRows](../formal/HaarRows.lean) gives the limiting law with sharper constants. The estimates for the mass at four and the positive support argument still needed separate verification at that stage.
 
-The initial author pass covered the arguments and dependencies in [CLAIMS.md](CLAIMS.md). The highest-value next checks are the full-block entry computation in G §3, the new recurrence constants, the conditional probability estimate for the last byte and the moving suffix test in B6.
+The initial author pass covered the arguments and dependencies in [CLAIMS.md](CLAIMS.md). The priorities at that stage were the full-block entry computation in G §3, the new recurrence constants, the conditional probability estimate for the last byte and the moving suffix test in B6.
 
 ## Companion papers
 
@@ -30,3 +30,14 @@ The initial author pass covered the arguments and dependencies in [CLAIMS.md](CL
 | F11 | Can the old cap alone determine the next hit? | Saturation alone cannot. The [review](../research/diagonal-review.md) checks the additional carry argument of F18–20 conditional on its finite inputs. [Midpoint](../formal/Midpoint.lean) checks the deduction after preservation of the critical entry. See the [outstanding checks](DIAGONAL.md). |
 
 F6 remains open. These records describe AI-assisted author verification. Independent review and a complete Protocol_A check remain outstanding.
+
+## Update for 0.4.0
+
+| ID | Question or change | Disposition |
+| --- | --- | --- |
+| F12 | Can the sharp estimate in F8 be checked without constructing a level-32 table? | [SharpCount](../formal/SharpCount.lean) combines two 16-bit blocks for the upper bound. The five-step lower bound uses three thresholds. [LimitingLaw](../formal/LimitingLaw.lean) gives $0.52851<\omega_2<0.529366$ after the tail deduction. |
+| F13 | Does the all-ones byte invalidate the count? | [LastByte](../formal/LastByte.lean) treats it separately. [TwentyCheck](../formal/TwentyCheck.lean) checks 73,176 cells in 5,523 row prefixes. The shortcut uses [insertion](../formal/Insertion.lean), now proved in Lean under the finite hypotheses of T §2 (F10). K1 checks the complete level-20 table separately. |
+| F14 | Can one cover the exceptional parameters using only the first block? | [JumpCover](../formal/JumpCover.lean) also uses cylinders of length $2d$ for a boundary case. [Dimension](../formal/Dimension.lean) sums the costs of both lengths for each exponent above $11/12$. This concerns parameters of embeddings. G13 on individual images remains separate. |
+| F15 | Must continuity be assumed to classify endomorphisms? | [LimitShelf](../formal/LimitShelf.lean) proves continuity directly from a finite orbit and identifies the translation uniquely. [Congruence](../formal/Congruence.lean) checks the general congruence classification separately. |
+
+The [edition checks](EDITIONS.md) record the versions inspected, substitutions and correction searches. F6 remains open for five published texts. The [diagonal audit](DIAGONAL.md) records the remaining hypotheses in F19 and G23.

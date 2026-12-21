@@ -1,8 +1,8 @@
 # Lean supplement to the Laver papers
 
-Lean 4.36.0 · 137 audited declarations · [proof inventory](../verification/CLAIMS.md)
+Lean 4.36.0 · 183 audited declarations · [proof inventory](../verification/CLAIMS.md)
 
-The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [limiting law](HaarRows.lean) also holds without LT. The theorem `limiting_law` gives a sequence of limiting row frequencies summing to one. The theorems `haar_stabilizes` and `haar_tail` concern normalized Haar measure on $\mathbb Z_2$. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
+The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [quantitative limiting law](LimitingLaw.lean) also holds without LT. The theorem `limiting_law_quantitative` gives a sequence of limiting row frequencies summing to one with explicit bounds. The theorems `haar_stabilizes` and `haar_tail` concern normalized Haar measure on $\mathbb Z_2$. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
 
 ## Reproduce
 
@@ -15,7 +15,7 @@ git clone https://github.com/hzyhhzy/laver-table-results "$deps/blocks"
 bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks"
 ```
 
-Passing just the first path checks the shelf and braid results. The two-path command also checks the finite probability results through [RowTail](RowTail.lean), [FourCount](FourCount.lean) and [Forcing](Forcing.lean), as well as [NextBit](NextBit.lean) and [Midpoint](Midpoint.lean). To check the infinite law as well, supply a built [mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) checkout as a third argument. One way to prepare it is
+Passing just the first path checks the shelf and braid results. The two-path command also checks the finite probability results through [RowTail](RowTail.lean), [FourCount](FourCount.lean) and [Forcing](Forcing.lean), as well as [NextBit](NextBit.lean), [Midpoint](Midpoint.lean), [Insertion](Insertion.lean) and the two finite counts in [SharpCount](SharpCount.lean). Allow several minutes for kernel reduction of the level-20 prefixes. To check the infinite law as well, supply a built [mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) checkout as a third argument. One way to prepare it is
 
 ```sh
 git clone https://github.com/leanprover-community/mathlib4 "$deps/mathlib"
@@ -77,7 +77,7 @@ The theorem `square_estimates` supplies both predicates defined in [Reset](Reset
 
 ### Starting and iterating the estimate
 
-[bytes_cert.py](bytes_cert.py) proposes row entries. [RowCert](RowCert.lean) proves by descending induction that the checked entries agree with the table. [ByteRules](ByteRules.lean) handles aligned rows and period bounds. [ByteCheck](ByteCheck.lean) uses kernel reduction to check 2,681 entries in 255 rows at level 8 and 10,150 entries in 2,024 rows at level 16. The second certificate stores only the prefixes needed for the queries and their dependencies.
+[bytes_cert.py](bytes_cert.py) proposes row entries. [RowCert](RowCert.lean) proves by descending induction that the checked entries agree with the table. [ByteRules](ByteRules.lean) handles aligned rows and period bounds. [ByteCheck](ByteCheck.lean) uses kernel reduction to check 2,681 entries in 255 rows at level 8 and 10,167 entries in 2,024 rows at level 16. The second certificate stores only the prefixes needed for the queries and their dependencies.
 
 [Seed](Seed.lean) tests a byte by reading the level-16 row at its level-8 period. This gives exactly 48 failures among 256 bytes. [Decay](Decay.lean) proves Lemma 9 with denominators cleared. The induction gives $\alpha_d\le 2^{-\lfloor d/12\rfloor-2}$ at each square scale $d\ge256$.
 
@@ -97,7 +97,17 @@ The theorem `square_estimates` supplies both predicates defined in [Reset](Reset
 
 [Moments](Moments.lean) measures the cardinality of the range of the map sending a 2-adic argument to its coherent sequence of output residues. A stabilized period gives that cardinality exactly. Each disjoint stratum of valuation $k$ contributes at least $1/2$ to its expectation. The theorems `haar_imageSize_finite`, `haar_imageSize_mean` and `haar_imageSize_moment` give almost-sure finiteness, infinite mean and finite moments of orders $0<\alpha<1/36$. In Support, `haar_imageSize_four` and `haar_imageSize_support` apply the distribution results to this cardinality.
 
-Formal computability, the sharper mass interval, G16, the dimension bound and classification of abstract endomorphisms remain outside these proofs.
+### A sharper interval from the same byte split
+
+[Insertion](Insertion.lean) proves the finite insertion identity of Hu used in T §2. [prefix_cert.py](prefix_cert.py) proposes 73,176 cells in 5,523 row prefixes at level 20. [Prefix](Prefix.lean) and [TwentyCheck](TwentyCheck.lean) verify the successor equations by kernel reduction. In an aligned row, the shortcut tests the hypotheses for insertion before using it. A lookup outside a stored prefix needs either a verified zero at its end or an insertion calculation. Missing lookups return a sentinel outside the table. Each stored successor must be in range. The values at row zero come directly from the identity.
+
+[ByteStats](ByteStats.lean) counts short outputs for one byte. [LastByte](LastByte.lean) checks the exceptional case of a high byte of all ones. [TwoBytes](TwoBytes.lean) combines them. [FiveSteps](FiveSteps.lean) propagates bounds at thresholds 16, 8 and 4 before the final block. [SharpCount](SharpCount.lean) proves the level-256 lower count and a level-32 upper count using just two blocks of 16 bits. [Interval](Interval.lean) and [LimitingLaw](LimitingLaw.lean) discharge the count assumptions and give $0.52851<\omega_2<0.529366$.
+
+### The limiting law and the inverse limit
+
+[JumpCover](JumpCover.lean) supplies covers at lengths $d$ and $2d$. [Dimension](Dimension.lean) bounds the Hausdorff dimension of nonstabilizing parameters and of injective rows by $11/12$. In [LimitingLaw](LimitingLaw.lean), `limiting_law_quantitative` assembles the estimates. The executable `approximate k` returns a list of equally weighted exponents. Its length is $2^{256+36k}$. The theorem `approximate_error` gives error at most $2^{-k}$ on every event. This proves an effective approximation with no efficiency claim.
+
+[LimitShelf](LimitShelf.lean) constructs the operation on the 2-adic integers by compactness. [DynamicsCycle](DynamicsCycle.lean) proves the finite orbit shortcut in G11. The theorem `translations` classifies all abstract endomorphisms, and `EndRow.continuous` and `EndRow.identity` give automatic continuity and uniqueness of the surjective endomorphism. The theorems `imageSize_star` and `star_injective_dim` connect the coordinate results to this operation. [Congruence](Congruence.lean) proves the classification of all congruences in G11. G12–13 and G16 remain on paper.
 
 ## Atoms and the delayed drop
 

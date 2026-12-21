@@ -36,13 +36,18 @@ if [[ $# -ge 2 ]]; then
             *) lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean" ;;
         esac
     done
-    for module in RowCert ByteRules; do
+    for module in RowCert ByteRules Insertion Prefix; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
+    python3 prefix_cert.py "$work/TwentyData.lean"
+    (cd "$work" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true \
+        -o TwentyData.olean TwentyData.lean)
+    lean -j6 -DwarningAsError=true -o "$work/TwentyCheck.olean" TwentyCheck.lean
     python3 bytes_cert.py "$work/ByteData.lean"
     (cd "$work" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true \
         -o ByteData.olean ByteData.lean)
-    for module in ByteCheck Seed Decay Coupling FiniteTail RowTail NextBit FourBytes FourCount SmallPeriods Forcing Midpoint; do
+    for module in ByteCheck Seed Decay Coupling FiniteTail RowTail NextBit FourBytes FourCount SmallPeriods Forcing Midpoint \
+        ByteStats TwoBytes FiveSteps LastByte SharpCount; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
     lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"
@@ -65,7 +70,7 @@ if [[ $# -ge 3 ]]; then
     for dep in batteries Qq aesop proofwidgets importGraph LeanSearchClient plausible Cli; do
         export LEAN_PATH="$LEAN_PATH:$deps/$dep/.lake/build/lib/lean"
     done
-    for module in Law HaarRows Moments Support; do
+    for module in Law HaarRows Moments Support JumpCover Dimension Interval LimitingLaw DynamicsCycle LimitShelf Congruence; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
     lean -DwarningAsError=true LawAudit.lean | tee "$work/lawaudit"
