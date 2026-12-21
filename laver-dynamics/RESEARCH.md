@@ -78,3 +78,9 @@ The exceptional inner digit also admits a shorter argument. At $pw$ its two defi
 Fix $u=p^k$. At a level $u<t\le pu$, the prefix of length $2^k$ ends with $g*E_k=U_u$. The successor rule gives $g*2^k=U_u*P$. The existing repetition theorem computes this at $pu$ and projection gives $2^t-2^u$. That one value supplies both the period at $t$ and the rank bound for the next carry. Only at $pu$ do we need to reconstruct the rest of the row. The [proof](formal/BlockEnd.lean) uses its known residue modulo $2^u$ and its position above the halfway entry.
 
 The period at the left endpoint $u$ already handles the exceptional outer label $g$. In the first block only the entries at zero and one need to persist. This gives the diagonal at $p^2$ before the first transition is used. It is why [the final theorem](formal/CapInduction.lean) can start the remaining small-table tests at $s=2$.
+
+## Repetition at a cubic cap in 0.7.0
+
+At a square scale $d$, the first $2^d$ entries of row $2^d-2$ already repeat bits at level $d^3$. For the difficult low digit, choose the first dyadic interval $[b,2b)$ above the low $d$ bits that contains a one. If it is full, insertion at $b$ reduces the rank to the rank below the cut. Otherwise the mixed digit gives a bound at $4b$, or at $d^3$ in the last interval. The [terminal case](formal/CubeTerminal.lean) propagates this gain using the doubling inequality. This uses the finite anchors, crossing lemmas and stretch calculations of hzyhhzy through the pinned build.
+
+Now group the input into $d$ digits of $d$ bits. A carry changes one digit and clears its predecessors. For that digit the prefix calculation applies, and insertion at the larger scale $d^2$ handles the cleared digits. This gives [all $d^2$ input bits](formal/CubeFull.lean). Composition gives the two entries of [the exceptional row](formal/Exceptional.lean) for every width in the diagonal.

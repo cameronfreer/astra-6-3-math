@@ -12,18 +12,16 @@ theorem skip_period {m a D : Nat} (per : rowPeriod m a ∣ D) (j : Nat) :
 variable {m H l w : Nat}
 
 /-- Before the final carry, each step increases the entry by one block of size 2^l. -/
-theorem low_fill (dy : IsDyadic w) (mult : w ∣ l) (room : l+w ≤ m)
+theorem low_fill_at (dy : IsDyadic w) (mult : w ∣ l) (room : l+w ≤ m)
     (div : 2^(l+w) ∣ H) (fit : H+2^(l+w) ≤ 2^m)
     (guard : ∀ x, 1 ≤ x → x ≤ 2^w-2 → table m (H+2^l*x+2^l-1) (2^w) = 0) :
-    table m (H+(2^l-1)) (2^w-1) = H+2^l*(2^w-1) := by
+    ∀ i, 1 ≤ i → i < 2^w → table m (H+(2^l-1)) i = H+2^l*i := by
   have pos := Nat.two_pow_pos l
   have two : 2 ≤ 2^w := by
     obtain ⟨b, rfl⟩ := dy
     exact Nat.pow_le_pow_right (by decide : 0 < 2) (show 1 ≤ 2^b from Nat.two_pow_pos b)
   rw [Nat.pow_add] at fit div
   have base : H+(2^l-1)+1 = H+2^l := by omega
-  suffices ∀ i, 1 ≤ i → i < 2^w → table m (H+(2^l-1)) i = H+2^l*i from
-    this _ (by omega) (by omega)
   intro i hi hi'
   induction i with
   | zero => omega
@@ -45,6 +43,15 @@ theorem low_fill (dy : IsDyadic w) (mult : w ∣ l) (room : l+w ≤ m)
     rw [Nat.mul_one, table_one, Nat.sub_add_cancel (by omega)] at endpoint
     rw [table_step, ih (by omega) (by omega), base, skip_period per, endpoint,
       Nat.add_assoc, ← Nat.mul_succ, Nat.mod_eq_of_lt small]
+
+theorem low_fill (dy : IsDyadic w) (mult : w ∣ l) (room : l+w ≤ m)
+    (div : 2^(l+w) ∣ H) (fit : H+2^(l+w) ≤ 2^m)
+    (guard : ∀ x, 1 ≤ x → x ≤ 2^w-2 → table m (H+2^l*x+2^l-1) (2^w) = 0) :
+    table m (H+(2^l-1)) (2^w-1) = H+2^l*(2^w-1) := by
+  have two : 2 ≤ 2^w := by
+    obtain ⟨b, rfl⟩ := dy
+    exact Nat.pow_le_pow_right (by decide : 0 < 2) (show 1 ≤ 2^b from Nat.two_pow_pos b)
+  exact low_fill_at dy mult room div fit guard _ (by omega) (by omega)
 
 theorem low_step {D : Nat} (dy : IsDyadic w) (mult : w ∣ l) (room : l+w ≤ m)
     (div : 2^(l+w) ∣ H) (fit : H+2^(l+w) ≤ 2^m)

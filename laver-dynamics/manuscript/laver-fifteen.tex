@@ -8,7 +8,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\date{December 21, 2026. Version 0.6.0}
+\date{December 21, 2026. Version 0.7.0}
 \thanks{AI-assisted research draft prepared from a supplied manuscript.
 The research guide records dependencies and the limits of the checks.}
 \usepackage[letterpaper,textwidth=6.12in,textheight=9.28in,centering]{geometry}
@@ -901,8 +901,12 @@ powers of two $f$ in the binary expansion of $s$, in increasing
 order. If the previous exponents sum to $r$, then $r<f$ and
 $p^{r+2}\le(p^f)^2$. At square scale $d=p^f$, full repetition
 on $A_{d^2}$ holds at $d^3$ by \cite[Lemma~6]{Tw}. Project it
-to the required height at each step. The composite sends $1$
-to $E_w$, proving \eqref{wide} by generation. In particular,
+to the required height at each step. Indeed, at cap $dh$
+with $h\le d^2$, the first gap gives $J_{U_d}(h)\ge dh$,
+so only the low $h$ bits of the argument matter. The composite
+sends $1$ to $E_w$, proving \eqref{wide} by generation.
+The Lean proof of \eqref{wide} uses only the cubic cap in
+\cite[Lemma~6]{Tw}. In particular,
 $J_{U_w}(j)=wj$ through $j=p$ at any cap at least $pw$,
 with no truncation at $pw+1$. We will also use
 \begin{equation}\label{interp}
@@ -1179,14 +1183,16 @@ Hence $g*M=2^T$, the period doubles and projection determines
 the upper half.
 \end{proof}
 
-The Lean theorem \texttt{diagonal\_256} derives \eqref{diag},
+The Lean theorem \texttt{diagonal\_of\_regular} derives \eqref{diag},
 the embedding and Proposition~\ref{plus} from two finite inputs.
 For $1\le i<g$ at $T$, it needs rank below $p$ or a strict
 transition as in Lemma~\ref{strict}. For $w=p^s$, $2\le s<p$,
-it needs the alternatives of Lemma~\ref{weak} with the two
-adjacent entries for the exception. These inputs remain open
-in Lean. The case $s=1$ follows by projection, using the first
-two completed blocks for $g$ and the identity row for $P$.
+it needs rank below $w$ or a transition at $pw$ for
+$1\le x<U_w$, $x\ne X_w$. Both inputs remain open.
+The exceptional columns follow from \eqref{wide} in Lean,
+and $U_w$ has rank $p<w$. The case $s=1$ follows by projection,
+using the first two completed blocks for $g$ and the identity
+row for $P$.
 
 To compute all the ranks, apply Corollary~\ref{single} at $T$,
 with $s=128$ and $d=p^{128}=2^{1024}$, a square scale.

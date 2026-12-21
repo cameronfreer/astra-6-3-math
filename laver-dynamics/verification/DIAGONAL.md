@@ -50,7 +50,7 @@ The supplied T note cites a longer geometry manuscript whose section and theorem
 | [First](../formal/Diagonal.lean) | For $1\le i<P$, $i*2^p=0$ at $T$. If the period is $2^p$ and $i\ne g$, a strict transition with $z<P$ exists. | The unshifted part of (12) and [F16](../manuscript/laver-fifteen.pdf#page=9). |
 | [Second](../formal/Diagonal.lean) | For $w=p^s$, $1\le s<p$, each $1\le x\le U_w$ at level $pw$ has rank below $w$, a transition to a larger label at most $U_w$, or a row $B'$ with $B'*P=x$ and $B'\circ P=U_w$. | [F17](../manuscript/laver-fifteen.pdf#page=10) and the two exceptional entries of F18. For the exception take $B'=U_{w/p}$ using repetition on $p^2$ source bits. |
 
-The last condition on $B'$ specifies its column $P+1$. The composition identity gives $J_{B'}(p)=w$ because $J_P(1)=p$. Thus the exceptional step needs no interpolation hypothesis. [WideScale](../formal/WideScale.lean) proves repetition on $p$ source bits for the regular steps. It does not establish repetition on $p^2$ source bits for the exceptional columns.
+The last condition on $B'$ specifies its column $P+1$. The composition identity gives $J_{B'}(p)=w$ because $J_P(1)=p$. Thus the exceptional step needs no interpolation hypothesis. In 0.5.0 the repetition proof covered $p$ source bits. The extension to $p^2$ bits is recorded below.
 
 The proof checks the instance of F18 needed at the last cap. In that instance all nonzero diagonal images have rank at most $T/p$ by [old_rank](../formal/Aligned.lean), including the width-one case. The induction at earlier caps was added in 0.6.0. The formal conclusions concern $g$. The backward propagation to row 11 in F20 is separate.
 
@@ -66,3 +66,16 @@ The theorem `diagonal_256` in [CapInduction](../formal/CapInduction.lean) now pr
 [BlockEnd](../formal/BlockEnd.lean) uses the already proved repetition on $p$ bits to compute the next entry by recursion. In particular the first two blocks are available before using any transition assumption. The proof of `base_steps` uses them for $g$ at $p^2$, projects `Short` for smaller labels and uses the identity row for $P$. This discharges $s=1$ without invoking the diagonal at $T$.
 
 At each later step, `Short.project_to` projects the strict witnesses to the working cap. For $u=p^k$ the period at $u$ divides $2^{p-1}$ whenever $k<p$. Its projection therefore handles $g$ in the first descent. The rank bound needed for the other diagonal images follows from the halfway entry at the current cap. This proves just the cases of F18 used by the construction, including the final passage to $T+1$. Full F18 for arbitrary high bits and the separate argument for row 11 in F20 remain outside this theorem.
+
+## Exceptional columns in 0.7.0
+
+[Equation (18)](../manuscript/laver-fifteen.pdf#page=10) is now proved in [WideScale](../formal/WideScale.lean) as `wide_square`. For any $a=p^r$, repeating each of $p^2$ source bits $a$ times gives the entry of row $U_a$ at level $ap^2$. The Lean statement quantifies over every representative below $2^{p^2}$. The theorem `wide_embedding` in [Exceptional](../formal/Exceptional.lean) also proves the period is exactly $2^{p^2}$ and the map is an injective shelf homomorphism. The proof uses [the cubic part of T6](../formal/CubeFull.lean). T6 also describes higher lifts at the fourth power. Those lifts are outside this proof.
+
+At $w=pa$ the cap $ap^2$ equals $pw$. Applying repetition to $P$ and $P+1$ gives $2^w-2^a=X_w$ and $2^w-1$ respectively. Consequently $U_a\circ P=U_w$. These are unconditional checks in [Exceptional](../formal/Exceptional.lean). At the other endpoint $J_{U_w}(p)=pw$ after projection. Thus $R_{pw}(U_w)\le p<w$ when $s\ge2$.
+
+The combined theorem `diagonal_of_regular` has exactly two remaining inputs.
+
+* `Short` is unchanged. At $T$ and $1\le i<g$ it requires rank below $p$ or a strict transition.
+* `Regular` concerns $w=p^s$, $2\le s<p$, and $1\le x<U_w$ with $x\ne X_w$. At $pw$ it requires rank below $w$ or witnesses $b,\beta,z$ with $x<z\le U_w$, $x*b=z$ and $J_b(\beta)=w\le J_x(\beta)$. The proof supplies the two excluded labels before invoking `diagonal_256`.
+
+In F17, transporting a transition for a pure label still needs a proof about actions and ranks of repeated labels. The entry formula alone leaves that step open.

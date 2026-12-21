@@ -2,7 +2,7 @@ import Diagonal
 namespace Laver.Dynamics.Diagonal
 open Gamma11
 
-private theorem penultimate (w n : Nat) :
+theorem penultimate (w n : Nat) :
     repeatBits w (n+1) (2^(n+1)-2) = 2^((n+1)*w)-2^w := by
   have := Nat.two_pow_pos n
   rw [Nat.pow_succ 2 n, repeatBits, ite_eq_left (by omega : (2^n*2-2)%2 = 0),

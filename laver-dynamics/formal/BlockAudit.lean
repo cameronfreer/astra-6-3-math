@@ -1,3 +1,4 @@
+import Exceptional
 import CapInduction
 import Diagonal
 import LastByte
@@ -180,3 +181,28 @@ open Laver.Dynamics
 #print axioms Laver.Dynamics.Diagonal.from_transitions
 #print axioms Laver.Dynamics.Diagonal.Old.embeds
 #print axioms Laver.Dynamics.Diagonal.diagonal_256
+
+#print axioms Laver.Dynamics.Diagonal.low_fill_at
+#print axioms Laver.Dynamics.Diagonal.mixed_cap
+#print axioms Laver.Dynamics.Diagonal.cube_amp
+#print axioms Laver.Dynamics.Diagonal.cube_guard
+#print axioms Laver.Dynamics.Diagonal.dyad_cut
+#print axioms Laver.Dynamics.Diagonal.dyad_cross
+#print axioms Laver.Dynamics.Diagonal.dyad_full
+#print axioms Laver.Dynamics.Diagonal.cube_jump
+#print axioms Laver.Dynamics.Diagonal.cube_cut
+#print axioms Laver.Dynamics.Diagonal.cube_prefix
+#print axioms Laver.Dynamics.Diagonal.cube_terminal
+#print axioms Laver.Dynamics.Diagonal.cube_repeat
+#print axioms Laver.Dynamics.Diagonal.repeat_split
+#print axioms Laver.Dynamics.Diagonal.cube_digits
+#print axioms Laver.Dynamics.Diagonal.cube_full
+#print axioms Laver.Dynamics.Diagonal.wide_square
+#print axioms Laver.Dynamics.Diagonal.wide_precision
+#print axioms Laver.Dynamics.Diagonal.penultimate
+#print axioms Laver.Dynamics.Diagonal.exceptional_columns
+#print axioms Laver.Dynamics.Diagonal.exceptional_step
+#print axioms Laver.Dynamics.Diagonal.top_slack
+#print axioms Laver.Dynamics.Diagonal.Regular.higher
+#print axioms Laver.Dynamics.Diagonal.diagonal_of_regular
+#print axioms Laver.Dynamics.Diagonal.wide_embedding

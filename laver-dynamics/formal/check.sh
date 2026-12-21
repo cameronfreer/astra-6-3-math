@@ -48,8 +48,9 @@ if [[ $# -ge 2 ]]; then
         -o ByteData.olean ByteData.lean)
     for module in ByteCheck Seed Decay Coupling FiniteTail RowTail NextBit FourBytes FourCount SmallPeriods Forcing Midpoint \
         ByteStats TwoBytes FiveSteps LastByte SharpCount \
-        DiagonalDigits RankDescent WideScale Aligned F19 LowFill Outer Inner OldFill Weak Lift Diagonal \
-        BlockEnd CapInduction; do
+        DiagonalDigits RankDescent LowFill Amplify DyadCut CubeJump CubePrefix CubeCut CubeTerminal \
+        CubeDigits CubeFull WideScale Aligned F19 Outer Inner OldFill Weak Lift Diagonal \
+        BlockEnd CapInduction Exceptional; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
     lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"

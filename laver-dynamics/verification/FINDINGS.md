@@ -1,6 +1,6 @@
 # Findings and status
 
-Initial record for 0.2.0, with updates through 0.6.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
+Initial record for 0.2.0, with updates through 0.7.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
 
 | ID | Question or change | Disposition |
 | --- | --- | --- |
@@ -53,3 +53,8 @@ The [edition checks](EDITIONS.md) record the versions inspected, substitutions a
 * **Old diagonal.** [CapInduction](../formal/CapInduction.lean) derives it as a conclusion. Between consecutive powers of $p$ only the already completed digits are carried. Computing the next entry by recursion removes the separate geometric growth estimate from this induction.
 * **Base case of F17.** The first two blocks suffice for the exceptional short row at $p^2$. With the projected short-label alternatives this proves the $s=1$ case. The [two remaining hypotheses](DIAGONAL.md) exclude that case and exclude the target row $g$ from the short-label tests.
 * **Open checks.** The proof still needs both families of transitions. In particular the repetition proved at $pw$ uses $p$ source bits. The proposed construction of the exceptional witness for $s\ge2$ uses $p^2$ source bits. The edition checks in F6 and the separate backward computation for row 11 also remain open.
+
+## Update for 0.7.0
+
+* **Precision in F17.** The composition uses only the cubic part of T6. At a reduced cap $dh$ the first gap gives $J_{U_d}(h)\ge dh$ with the action computed at the cubic cap and $h\le d^2$. This justifies reducing the inner argument modulo $2^h$. The [formal proof](../formal/WideScale.lean) includes this step.
+* **Exceptions.** The [two columns and the upper endpoint](../formal/Exceptional.lean) now follow without transition hypotheses. The short labels and the remaining ordinary labels still require witnesses as specified in the [audit](DIAGONAL.md). The higher lifts in T6 and the separate propagation to row 11 remain open in Lean.
