@@ -100,8 +100,8 @@ noncomputable def long : Long Ordinal.{0} where
   z_lt := Ordinal.omega0_pos
   limit x hx := ⟨Order.succ x, Order.lt_succ x, Ordinal.isSuccLimit_omega0.succ_lt hx⟩
 
-/-- The hypotheses of `SetChain.zfc` hold for some chain, for every `s`. -/
-theorem exists_chain (s : Nat) : ∃ U : Type 1, Nonempty (SetChain U s) :=
+/-- The clauses hold for some chain, for every `s`. -/
+theorem exists_chain (s : Nat) : ∃ U : Type 1, Nonempty (ClauseChain U s) :=
   ⟨_, ⟨long.chain s⟩⟩
 
 end Samples.Ordinals

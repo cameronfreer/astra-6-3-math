@@ -21,23 +21,6 @@ theorem pt_of_unique {A : U → Prop} (h : C.Def C.Pt (fun e : Fin 1 → U => A 
   obtain ⟨m', p, a', _⟩ := h.least_pt ⟨m, a⟩
   exact u m' a' ▸ p
 
-theorem le_trans {x y z : U} (h : ¬C.lt y x) (k : ¬C.lt z y) : ¬C.lt z x := fun l => by
-  rcases C.tri z y with e | e | e
-  · exact k e
-  · exact h (e ▸ l)
-  · exact h (C.trans e l)
-theorem lt_of_le_lt {x y z : U} (h : ¬C.lt y x) (k : C.lt y z) : C.lt x z := by
-  rcases C.tri x y with e | e | e
-  · exact C.trans e k
-  · exact e ▸ k
-  · exact absurd e h
-theorem lt_of_lt_le {x y z : U} (h : C.lt x y) (k : ¬C.lt z y) : C.lt x z := by
-  rcases C.tri y z with e | e | e
-  · exact C.trans h e
-  · exact e ▸ h
-  · exact absurd e k
-theorem lt_le {x y : U} (h : C.lt x y) : ¬C.lt y x := fun k => C.irrefl _ (C.trans h k)
-
 end Samples.Chain
 
 namespace Samples.SetChain
@@ -85,44 +68,46 @@ theorem collect_unary {F : U → U → Prop} (hF : C.Avail F) {h : U} (hh : C.Pt
     (fn : ∀ x y y', F x y → F x y' → y = y') :
     ∃ b, ∀ x y, ¬C.lt h x → F x y → ¬C.lt b y := by
   obtain ⟨z, b, hb, hz, inj, lo, hi, lb⟩ := six_above hh
-  let Ro (x y t : U) : Prop := ∀ k, C.E t k ↔ ¬C.lt x k ∨ k = y
+  let Ro (x y t : U) : Prop := ∀ k, ¬k = z 0 → (C.Row t k ↔ ¬C.lt x k ∨ k = y)
   let Φ : U → Prop := fun t => ∃ x, ¬C.lt h x ∧ ∃ y, F x y ∧ C.lt b y ∧ Ro x y t
+  have a0 := hz 0
   have hΦ : C.Def C.Pt (fun e : Fin 1 → U => Φ (e 0)) := by
     show C.Def C.Pt (fun e : Fin 1 → U => ∃ x, ¬C.lt h x ∧ ∃ y, F x y ∧ C.lt b y ∧
-      ∀ k, C.E (e 0) k ↔ ¬C.lt x k ∨ k = y)
+      ∀ k, ¬k = z 0 → (C.Row (e 0) k ↔ ¬C.lt x k ∨ k = y))
     dfn
   -- the greatest member through `h`
-  let Last : U → U → Prop := fun k t => (¬C.lt h k ∧ C.E t k) ∧
-    ∀ m, ¬C.lt h m → C.E t m → ¬C.lt k m
+  let Last : U → U → Prop := fun k t => (¬C.lt h k ∧ C.Row t k) ∧
+    ∀ m, ¬C.lt h m → C.Row t m → ¬C.lt k m
   have hL : C.Avail Last := Def.avail <| by dfn
-  obtain ⟨g, bound⟩ := bounded_family hΦ (by
+  have off0 : ∀ k, ¬C.lt h k → ¬k = z 0 := fun k hk e => hk (e ▸ lo 0)
+  obtain ⟨g, bound⟩ := C.bounded hΦ hz inj h lo (by
       rintro t t' e ⟨x, hx, y, f, ly, r⟩
-      exact ⟨x, hx, y, f, ly, fun k => (e k).symm.trans (r k)⟩) hz inj (by
-      rintro t ⟨x, hx, y, _, ly, r⟩ i e
-      rcases (r _).1 e with k | k
+      exact ⟨x, hx, y, f, ly, fun k n => (e k n).symm.trans (r k n)⟩) (by
+      rintro t ⟨x, hx, y, _, ly, r⟩ i i0 e
+      rcases (r _ fun k => i0 (inj _ _ k)).1 e with k | k
       · exact k (lt_of_le_lt hx (lo i))
-      · exact C.irrefl _ (C.trans ly (k ▸ hi i))) h (by
-      intro i _ hhi t t' ht ht'
+      · exact C.irrefl _ (C.trans ly (k ▸ hi i))) (by
+      intro j _ t t' ht ht'
       -- compare two members of the family with `x < x'`
-      have step : ∀ {t t' x x' y y'}, C.D (i+1) t' → ¬C.lt h x' → C.lt b y → C.lt b y' →
+      have step : ∀ {t t' x x' y y'}, C.D j t' → ¬C.lt h x' → C.lt b y → C.lt b y' →
           Ro x y t → Ro x' y' t' → C.lt x x' →
-          (∃ k, C.D (i+2+s) k ∧ ¬C.lt h k ∧ ¬(C.E t k ↔ C.E t' k)) ∧
-            ∀ k, ¬C.lt h k → C.E t k → C.E t' k := by
+          (∃ k, C.D (j+1+s) k ∧ ¬C.lt h k ∧ ¬(C.Row t k ↔ C.Row t' k)) ∧
+            ∀ k, ¬C.lt h k → C.Row t k → C.Row t' k := by
         intro t t' x x' y y' ht' hx' ly ly' r r' lx
         have off : ∀ {y}, C.lt b y → ∀ k, ¬C.lt h k → k ≠ y := fun l k hk e =>
           hk (e ▸ C.trans lb l)
-        refine ⟨?_, fun k hk e => (r' k).2 (.inl ?_)⟩
-        · obtain ⟨k, hk, ⟨⟨kh, ke⟩, km⟩, _⟩ := hL.least ht' ⟨x', ⟨hx', (r' x').2 (.inl (C.irrefl _))⟩,
+        refine ⟨?_, fun k hk e => (r' k (off0 k hk)).2 (.inl ?_)⟩
+        · obtain ⟨k, hk, ⟨⟨kh, ke⟩, km⟩, _⟩ := hL.least ht' ⟨x', ⟨hx', (r' x' (off0 x' hx')).2 (.inl (C.irrefl _))⟩,
             fun m hm e => by
-              rcases (r' m).1 e with e | e
+              rcases (r' m (off0 m hm)).1 e with e | e
               · exact e
               · exact absurd e (off ly' m hm)⟩
-          have : ¬C.lt k x' := km x' hx' ((r' x').2 (.inl (C.irrefl _)))
+          have : ¬C.lt k x' := km x' hx' ((r' x' (off0 x' hx')).2 (.inl (C.irrefl _)))
           refine ⟨k, mono (by omega) hk, kh, fun e => ?_⟩
-          rcases (r k).1 (e.2 ke) with a | a
+          rcases (r k (off0 k kh)).1 (e.2 ke) with a | a
           · exact this (lt_of_le_lt a lx)
           · exact off ly k kh a
-        · rcases (r k).1 e with a | a
+        · rcases (r k (off0 k hk)).1 e with a | a
           · exact lt_le (lt_of_le_lt a lx)
           · exact absurd a (off ly k hk)
       rintro ⟨x, hx, y, f, ly, r⟩ ⟨x', hx', y', f', ly', r'⟩ ne
@@ -132,7 +117,7 @@ theorem collect_unary {F : U → U → Prop} (hF : C.Avail F) {h : U} (hh : C.Pt
       · subst l
         have := fn x y y' f f'
         subst this
-        exact absurd (fun k => (r k).trans (r' k).symm) ne
+        exact absurd (fun k n => (r k n).trans (r' k n).symm) ne
       · obtain ⟨⟨k, a1, a2, a3⟩, b⟩ := step ht hx ly' ly r' r l
         exact ⟨⟨k, a1, a2, fun e => a3 e.symm⟩, .inr b⟩)
   -- every large value occurs in a row of the family
@@ -146,9 +131,9 @@ theorem collect_unary {F : U → U → Prop} (hF : C.Avail F) {h : U} (hh : C.Pt
         rintro k (k' | k')
         · exact lt_le (lt_of_le_lt (le_trans k' hx) (C.trans lb ly))
         · exact k' ▸ C.irrefl _) y
-      exact ⟨t, r⟩
+      exact ⟨t, fun k _ => r k⟩
     obtain ⟨t, r⟩ := this
-    exact bound t ⟨x, hx, y, f, ly, r⟩ y ((r y).2 (.inr rfl))
+    exact bound t ⟨x, hx, y, f, ly, r⟩ y ((r y fun e => C.irrefl _ (C.trans ly (e ▸ hi 0))).2 (.inr rfl))
   rcases C.tri b g with l | l | l
   · refine ⟨g, fun x y hx f k => ?_⟩
     exact large x y hx f (C.trans l k) k
@@ -231,13 +216,13 @@ theorem omega_least {z} (h : C.Lim z) : ¬C.lt z C.omega :=
 
 /-- Rows past the first limit, and initial segments through it. -/
 def Q (C : SetChain U s) (v x : U) : Prop :=
-  (C.lt C.omega v ∧ C.E v x) ∨ (¬C.lt C.omega v ∧ C.lt x v)
+  (C.lt C.omega v ∧ C.Row v x) ∨ (¬C.lt C.omega v ∧ C.lt x v)
 
-theorem Q_lt {v x} (h : C.Q v x) : C.lt x v := h.elim (fun h => C.E_lt h.2) (fun h => h.2)
+theorem Q_lt {v x} (h : C.Q v x) : C.lt x v := h.elim (fun h => C.Row_lt h.2) (fun h => h.2)
 
 theorem avail_Q : C.Avail C.Q := Def.avail <| by
   have := omega_pt (C := C)
-  show C.Def C.Pt (fun e : Fin 2 → U => (C.lt C.omega (e 0) ∧ C.E (e 0) (e 1)) ∨
+  show C.Def C.Pt (fun e : Fin 2 → U => (C.lt C.omega (e 0) ∧ C.Row (e 0) (e 1)) ∨
     (¬C.lt C.omega (e 0) ∧ C.lt (e 1) (e 0)))
   dfn
 

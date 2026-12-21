@@ -130,24 +130,27 @@ theorem subsets_bounded (hs : 1 ≤ s) (h : U) :
       exact le_trans (r l S cS bS) ly)
   obtain ⟨z, b, pb, hz, inj, lo, hi, lb⟩ := six_above pβ
   -- the lexicographic cut of each large subset, marked by its label
-  let Ro (u t : U) : Prop := ∀ k, C.E t k ↔ (¬C.lt β k ∧ Short k ∧ ¬C.Lex u k) ∨ k = u
+  let Ro (u t : U) : Prop :=
+    ∀ k, ¬k = z 0 → (C.Row t k ↔ (¬C.lt β k ∧ Short k ∧ ¬C.Lex u k) ∨ k = u)
   let Φ : U → Prop := fun t => ∃ u, (C.Can u ∧ C.Below u a) ∧ C.lt b u ∧ Ro u t
+  have a0 := hz 0
   have hΦ : C.Def C.Pt (fun e : Fin 1 → U => Φ (e 0)) := by
     show C.Def C.Pt (fun e : Fin 1 → U => ∃ u, (C.Can u ∧ C.Below u a) ∧ C.lt b u ∧
-      ∀ k, C.E (e 0) k ↔ (¬C.lt β k ∧ Short k ∧ ¬C.Lex u k) ∨ k = u)
+      ∀ k, ¬k = z 0 → (C.Row (e 0) k ↔ (¬C.lt β k ∧ Short k ∧ ¬C.Lex u k) ∨ k = u))
     dfn
-  obtain ⟨g, bound⟩ := bounded_family hΦ (by
+  have off0 : ∀ k, ¬C.lt β k → ¬k = z 0 := fun k hk e => hk (e ▸ lo 0)
+  obtain ⟨g, bound⟩ := C.bounded hΦ hz inj β lo (by
       rintro t t' e ⟨u, hu, lu, r⟩
-      exact ⟨u, hu, lu, fun k => (e k).symm.trans (r k)⟩) hz inj (by
-      rintro t ⟨u, _, lu, r⟩ i e
-      rcases (r _).1 e with k | k
+      exact ⟨u, hu, lu, fun k n => (e k n).symm.trans (r k n)⟩) (by
+      rintro t ⟨u, _, lu, r⟩ i i0 e
+      rcases (r _ fun k => i0 (inj _ _ k)).1 e with k | k
       · exact k.1 (lo i)
-      · exact C.irrefl _ (C.trans lu (k ▸ hi i))) β (by
-      intro i i3 _ t t' ht ht'
-      have step : ∀ {t t' u u'}, C.D (i+1) t → C.D (i+1) t' → C.Below u' a → C.Can u' →
+      · exact C.irrefl _ (C.trans lu (k ▸ hi i))) (by
+      intro j j4 t t' ht ht'
+      have step : ∀ {t t' u u'}, C.D j t → C.D j t' → C.Below u' a → C.Can u' →
           C.lt b u → C.lt b u' → Ro u t → Ro u' t' → C.Lex u u' →
-          (∃ k, C.D (i+2+s) k ∧ ¬C.lt β k ∧ ¬(C.E t k ↔ C.E t' k)) ∧
-            ∀ k, ¬C.lt β k → C.E t k → C.E t' k := by
+          (∃ k, C.D (j+1+s) k ∧ ¬C.lt β k ∧ ¬(C.Row t k ↔ C.Row t' k)) ∧
+            ∀ k, ¬C.lt β k → C.Row t k → C.Row t' k := by
         intro t t' u u' ht ht' bu' cu' lu lu' r r' lx
         have off : ∀ {u}, C.lt b u → ∀ k, ¬C.lt β k → k ≠ u := fun l k hk e =>
           hk (e ▸ C.trans lb l)
@@ -160,26 +163,26 @@ theorem subsets_bounded (hs : 1 ≤ s) (h : U) :
           obtain ⟨S, cS, hS'⟩ := exists_can (C := C) (A := fun x => C.Q u' x ∧ ¬C.lt ξ x) (b := ξ)
             (by dfn) (fun x k => k.2)
           have sh : Short S := ⟨cS, v, va, fun x k => lt_of_le_lt ((hS' x).1 k).2 lv⟩
-          have e' : C.E t' S := (r' S).2 (.inl ⟨hβ S sh, sh, fun ⟨η, ⟨y1, y2⟩, _⟩ =>
+          have e' : C.Row t' S := (r' S (off0 S (hβ S sh))).2 (.inl ⟨hβ S sh, sh, fun ⟨η, ⟨y1, y2⟩, _⟩ =>
             y2 ((hS' η).1 y1).1⟩)
-          have ne : ¬C.E t S := fun e => by
-            rcases (r S).1 e with e | e
+          have ne : ¬C.Row t S := fun e => by
+            rcases (r S (off0 S (hβ S sh))).1 e with e | e
             · refine e.2.2 ⟨ξ, ⟨(hS' ξ).2 ⟨x1, C.irrefl _⟩, x2⟩, fun k lk => ?_⟩
               exact (x3 k lk).trans ⟨fun q => (hS' k).2 ⟨q, lt_le lk⟩, fun q => ((hS' k).1 q).1⟩
             · exact off lu S (hβ S sh) e
-          have h1 : C.Avail (fun k t => ¬C.lt β k ∧ C.E t k) := Def.avail (by dfn)
-          have h2 : C.Avail (fun k t => ¬C.E t k) := Def.avail (by dfn)
-          obtain ⟨k, hk, q, n⟩ := h1.two_steps h2 (j := i+1) (by omega) ht' ht
+          have h1 : C.Avail (fun k t => ¬C.lt β k ∧ C.Row t k) := Def.avail (by dfn)
+          have h2 : C.Avail (fun k t => ¬C.Row t k) := Def.avail (by dfn)
+          obtain ⟨k, hk, q, n⟩ := h1.two_steps h2 (j := j) (by omega) ht' ht
             ⟨S, ⟨hβ S sh, e'⟩, ne⟩
           exact ⟨k, mono (by omega) hk, q.1, fun e => n (e.2 q.2)⟩
-        · rcases (r k).1 e with e | e
-          · exact (r' k).2 (.inl ⟨e.1, e.2.1, fun l => e.2.2 (lx.trans l)⟩)
+        · rcases (r k (off0 k hk)).1 e with e | e
+          · exact (r' k (off0 k hk)).2 (.inl ⟨e.1, e.2.1, fun l => e.2.2 (lx.trans l)⟩)
           · exact absurd e (off lu k hk)
       rintro ⟨u, hu, lu, r⟩ ⟨u', hu', lu', r'⟩ ne
       by_cases e : ∀ x, C.Q u x ↔ C.Q u' x
       · have := hu.1.ext hu'.1 e
         subst this
-        exact absurd (fun k => (r k).trans (r' k).symm) ne
+        exact absurd (fun k n => (r k n).trans (r' k n).symm) ne
       · rcases lex_total e with l | l
         · obtain ⟨x, y⟩ := step ht ht' hu'.2 hu'.1 lu lu' r r' l
           exact ⟨x, .inl y⟩
@@ -195,6 +198,6 @@ theorem subsets_bounded (hs : 1 ≤ s) (h : U) :
       rintro k (e | e)
       · exact lt_le (lt_of_le_lt e.1 (C.trans lb lu))
       · exact e ▸ C.irrefl _) u
-  exact bound t ⟨u, ⟨cu, bu⟩, lu, r⟩ u ((r u).2 (.inr rfl)) (lt_of_le_lt m2 l)
+  exact bound t ⟨u, ⟨cu, bu⟩, lu, fun k _ => r k⟩ u ((r u).2 (.inr rfl)) (lt_of_le_lt m2 l)
 
 end Samples.SetChain

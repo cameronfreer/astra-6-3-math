@@ -20,20 +20,24 @@ noncomputable def ultra : Ultra where
 /-- Lists passing the tests at unboundedly many lengths. -/
 def Unbounded (s : ℕ) : Prop := ∀ m, ∃ d, m ≤ d ∧ ∃ C : Choice d, C.Passes s
 
-noncomputable def lists {s : ℕ} (h : Unbounded s) : Lists s where
+noncomputable def lists {s : ℕ} (h : Unbounded s) : Lists where
   d k := (h k).choose
   long k := (h k).choose_spec.1
   C k := (h k).choose_spec.2.choose
-  passes k := (h k).choose_spec.2.choose_spec
+  basic k := (h k).choose_spec.2.choose_spec.basic
+
+/-- The chain obtained from the lists. -/
+noncomputable def limitChain {s : ℕ} (h : Unbounded s) :=
+  ((lists h).chain ultra fun k => (h k).choose_spec.2.choose_spec).toSetChain
 
 /-- For any delay such lists give a model of ZFC without Power Set. -/
 theorem zfcMinus_of_lists {s : ℕ} (h : Unbounded s) :
     ∃ (M : Type) (mem : M → M → Prop), ZFCminus mem :=
-  ⟨_, _, ((lists h).chain ultra).zfcMinus⟩
+  ⟨_, _, (limitChain h).zfcMinus⟩
 
 /-- **One more sample gives a model of ZFC.** -/
 theorem zfc_of_lists {s : ℕ} (hs : 1 ≤ s) (h : Unbounded s) :
     ∃ (M : Type) (mem : M → M → Prop), ZFC mem :=
-  ⟨_, _, ((lists h).chain ultra).zfc hs⟩
+  ⟨_, _, (limitChain h).zfc hs⟩
 
 end Samples

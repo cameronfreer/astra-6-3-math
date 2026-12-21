@@ -1,4 +1,4 @@
-import Strong
+import Clauses
 
 /-! A certificate gives the relation space tested by clause (b). -/
 

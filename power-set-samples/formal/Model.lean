@@ -290,7 +290,7 @@ theorem no_twins {V : Type u} {lt E : V → V → Prop} {K Y : V → Prop} (h : 
   exact d (e k hk)
 
 /-- **A chain satisfying every clause**, for any number `s` of further samples. -/
-noncomputable def chain (s : Nat) : SetChain O.Label s where
+noncomputable def chain (s : Nat) : ClauseChain O.Label s where
   at_ := O.rule
   depth _ := rfl
   lt x y := O.lt x.1 y.1

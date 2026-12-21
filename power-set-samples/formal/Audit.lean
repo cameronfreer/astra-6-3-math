@@ -27,13 +27,16 @@ import Lists
 #print axioms Samples.finiteSetsChain
 #print axioms Samples.FiniteLists.exists_list
 #print axioms Samples.SetChain.late_row
-#print axioms Samples.SetChain.bounded_family
+#print axioms Samples.ClauseChain.bounded_family
 #print axioms Samples.SetChain.collect
 #print axioms Samples.SetChain.subsets_bounded
 #print axioms Samples.SetChain.zfcMinus
 #print axioms Samples.SetChain.zfc
 #print axioms Samples.ZFCminus.replacement
+#print axioms Samples.ClauseChain.toSetChain
+#print axioms Samples.EdgeChain.toSetChain
 #print axioms Samples.Cycle.relations
 #print axioms Samples.Long.chain
 #print axioms Samples.Choice.Passes.certified
 #print axioms Samples.Lists.chain
+#print axioms Samples.Lists.edgeChain

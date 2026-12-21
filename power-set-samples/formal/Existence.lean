@@ -93,6 +93,13 @@ theorem St.extend (S : St) {Q : Set O} (hQ : Q.Finite) :
 /-- The class of labels whose type with `a` belongs to `Θ`. -/
 def X {r} (Θ : Set (T r)) (a : O) : Set O := {x | typ r x a ∈ Θ}
 
+/-- Labels that come first for their type with `a`. -/
+def firsts (q : ℕ) (a : O) : Set O := {x | ∀ y, typ q y a = typ q x a → x ≤ y}
+
+theorem firsts_finite (q : ℕ) (a : O) : (firsts q a).Finite :=
+  Finite.of_injOn (f := fun x => typ q x a) (t := Set.univ) (fun _ _ => trivial)
+    (fun _ hx _ hy e => le_antisymm (hx _ e.symm) (hy _ e)) finite_univ
+
 /-- What the sample after `D` contains, for witnesses of rank `r` and faces of
 rank `q`. -/
 structure Good (r q : ℕ) (D D' : Set O) : Prop where
@@ -102,7 +109,9 @@ structure Good (r q : ℕ) (D D' : Set O) : Prop where
   row : ∀ a ∈ D, ∀ c ∈ D, ∀ Θ : Set (T q), (∀ x ∈ X Θ a, x ≤ c) →
     ∃ t ∈ D', c < t ∧ ∀ x, E t x ↔ x ∈ X Θ a
   twins : ∀ a ∈ D, ∀ c ∈ D, ∀ Θ : Set (T q), (∃ g ∈ D', ∀ x ∈ X Θ a, x ≤ g) ∨
-    ∃ u ∈ D', ∃ v ∈ D', u ∈ X Θ a ∧ v ∈ X Θ a ∧ u ≠ v ∧ ∀ k ≤ c, E u k ↔ E v k
+    ∃ u ∈ D', ∃ v ∈ D', u ∈ X Θ a ∧ v ∈ X Θ a ∧ u ≠ v ∧ (∀ k ≤ c, E u k ↔ E v k) ∧ c < u ∧ c < v
+  bdd : ∀ a ∈ D, ∀ Θ : Set (T q), (∃ g, ∀ x ∈ X Θ a, x ≤ g) → ∃ t ∈ D', ∀ x, E t x ↔ x ∈ X Θ a
+  sub : ∀ a ∈ D, ∀ S : Set (T q), ∃ t ∈ D', ∀ x, E t x ↔ typ q x a ∈ S ∧ x ∈ firsts q a
 
 /-- Finitely many requests have a finite set of answers. -/
 theorem answers {ι : Type*} [Finite ι] (P : ι → O → Prop) :
@@ -124,12 +133,17 @@ theorem exists_good (r q : ℕ) {D : Set O} (hD : D.Finite) :
     i.1.2.1 < t ∧ ∀ x, E t x ↔ x ∈ X i.2 i.1.1.1
   obtain ⟨Q5, f5, h5⟩ := answers fun (i : D × Set (T q)) g => ∀ x ∈ X i.2 i.1.1, x ≤ g
   obtain ⟨Q6, f6, h6⟩ := answers fun (i : (D × D) × Set (T q)) u => ∃ v, u ∈ X i.2 i.1.1.1 ∧
-    v ∈ X i.2 i.1.1.1 ∧ u ≠ v ∧ ∀ k ≤ i.1.2.1, E u k ↔ E v k
+    v ∈ X i.2 i.1.1.1 ∧ u ≠ v ∧ (∀ k ≤ i.1.2.1, E u k ↔ E v k) ∧ i.1.2.1 < u ∧ i.1.2.1 < v
   have : Finite Q6 := f6
   obtain ⟨Q7, f7, h7⟩ := answers fun (i : Q6 × (D × D) × Set (T q)) v => i.1.1 ∈ X i.2.2 i.2.1.1.1 ∧
-    v ∈ X i.2.2 i.2.1.1.1 ∧ i.1.1 ≠ v ∧ ∀ k ≤ i.2.1.2.1, E i.1.1 k ↔ E v k
-  refine ⟨Q1 ∪ Q2 ∪ Q3 ∪ Q4 ∪ Q5 ∪ Q6 ∪ Q7,
-    ((((((f1.union f2).union f3).union f4).union f5).union f6).union f7), fun D' s => ?_⟩
+    v ∈ X i.2.2 i.2.1.1.1 ∧ i.1.1 ≠ v ∧ (∀ k ≤ i.2.1.2.1, E i.1.1 k ↔ E v k) ∧
+      i.2.1.2.1 < i.1.1 ∧ i.2.1.2.1 < v
+  obtain ⟨Q8, f8, h8⟩ := answers fun (i : D × Set (T q)) t => ∀ x, E t x ↔ x ∈ X i.2 i.1.1
+  obtain ⟨Q9, f9, h9⟩ := answers fun (i : D × Set (T q)) t =>
+    ∀ x, E t x ↔ typ q x i.1.1 ∈ i.2 ∧ x ∈ firsts q i.1.1
+  refine ⟨Q1 ∪ Q2 ∪ Q3 ∪ Q4 ∪ Q5 ∪ Q6 ∪ Q7 ∪ Q8 ∪ Q9,
+    ((((((((f1.union f2).union f3).union f4).union f5).union f6).union f7).union f8).union f9),
+    fun D' s => ?_⟩
   have s1 : Q1 ⊆ D' := fun x h => s (by simp [h])
   have s2 : Q2 ⊆ D' := fun x h => s (by simp [h])
   have s3 : Q3 ⊆ D' := fun x h => s (by simp [h])
@@ -137,8 +151,10 @@ theorem exists_good (r q : ℕ) {D : Set O} (hD : D.Finite) :
   have s5 : Q5 ⊆ D' := fun x h => s (by simp [h])
   have s6 : Q6 ⊆ D' := fun x h => s (by simp [h])
   have s7 : Q7 ⊆ D' := fun x h => s (by simp [h])
+  have s8 : Q8 ⊆ D' := fun x h => s (by simp [h])
+  have s9 : Q9 ⊆ D' := fun x h => s (by simp [h])
   refine ⟨fun x hx y hy z => ?_, fun a ha Θ ⟨x, hx⟩ => ?_, fun a ha c hc Θ h => ?_,
-    fun a ha c hc Θ h => ?_, fun a ha c hc Θ => ?_⟩
+    fun a ha c hc Θ h => ?_, fun a ha c hc Θ => ?_, fun a ha Θ ⟨g, hg⟩ => ?_, fun a ha S => ?_⟩
   · obtain ⟨z', h, k⟩ := h1 ((⟨x, hx⟩, ⟨y, hy⟩), typ r x z, typ r z y) ⟨z, rfl, rfl⟩
     exact ⟨z', s1 h, k⟩
   · obtain ⟨m, hm, l⟩ := long.least (· ∈ X Θ a) ⟨x, hx⟩
@@ -152,13 +168,22 @@ theorem exists_good (r q : ℕ) {D : Set O} (hD : D.Finite) :
   · by_cases b : ∃ g, ∀ x ∈ X Θ a, x ≤ g
     · obtain ⟨g, h, k⟩ := h5 (⟨a, ha⟩, Θ) b
       exact .inl ⟨g, s5 h, k⟩
-    · obtain ⟨u, v, hu, hv, ne, e⟩ := long.twins (· ∈ X Θ a) (fun b' => by
+    · obtain ⟨u, v, ⟨hu, cu⟩, ⟨hv, cv⟩, ne, e⟩ := long.twins (fun x => x ∈ X Θ a ∧ c < x) (fun b' => by
         by_contra n
-        exact b ⟨b', fun x hx => not_lt.1 fun l => n ⟨x, hx, l⟩⟩) c
+        exact b ⟨max b' c, fun x hx => not_lt.1 fun l =>
+          n ⟨x, ⟨hx, (le_max_right _ _).trans_lt l⟩, (le_max_left _ _).trans_lt l⟩⟩) c
       obtain ⟨u, h, w⟩ := h6 ((⟨a, ha⟩, ⟨c, hc⟩), Θ)
-        ⟨u, v, hu, hv, ne, fun k hk => e k (not_lt.2 hk)⟩
+        ⟨u, v, hu, hv, ne, fun k hk => e k (not_lt.2 hk), cu, cv⟩
       obtain ⟨v, h', w⟩ := h7 (⟨u, h⟩, (⟨a, ha⟩, ⟨c, hc⟩), Θ) w
       exact .inr ⟨u, s6 h, v, s7 h', w⟩
+  · obtain ⟨t, _, k⟩ := long.late (· ∈ X Θ a) g (fun x hx => not_lt.2 (hg x hx)) g
+    obtain ⟨t, h, k⟩ := h8 (⟨a, ha⟩, Θ) ⟨t, k⟩
+    exact ⟨t, s8 h, k⟩
+  · obtain ⟨g, hg⟩ := (firsts_finite q a).bddAbove
+    obtain ⟨t, _, k⟩ := long.late (fun x => typ q x a ∈ S ∧ x ∈ firsts q a) g
+      (fun x hx => not_lt.2 (hg hx.2)) g
+    obtain ⟨t, h, k⟩ := h9 (⟨a, ha⟩, S) ⟨t, k⟩
+    exact ⟨t, s9 h, k⟩
 
 theorem St.next (S : St) (r q : ℕ) : ∃ m, ∀ n' ≥ m, ∃ S' : St, S'.n = n' ∧ S.n < n' ∧
     S.U ⊆ S'.U ∧ Good r q S.D S'.D := by
@@ -471,7 +496,7 @@ theorem Seq.passes {d : ℕ} (s : Seq d) (k : ℕ) : s.choice.Passes k := by
   · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha)
     obtain ⟨c, hc, tc⟩ := s.choice.exists_top i
     rcases (s.good i).twins _ (mem (by omega) ha) _ (mem (by omega) hc) Θ with
-      ⟨g, hg, l⟩ | ⟨u, hu, v, hv, mu, mv, ne, e⟩
+      ⟨g, hg, l⟩ | ⟨u, hu, v, hv, mu, mv, ne, e, _⟩
     · obtain ⟨g, dg, rfl⟩ := s.label (by omega) hg
       exact ⟨g, dg, (s.le_iff hi (by omega) hx.1 dg).1 (l _ ((f x).1 hx).2)⟩
     · obtain ⟨u, du, rfl⟩ := s.label (by omega) hu
@@ -490,12 +515,9 @@ theorem Seq.passes {d : ℕ} (s : Seq d) (k : ℕ) : s.choice.Passes k := by
       rw [s.E_iff (by omega) le_rfl du dk, s.E_iff (by omega) le_rfl dv dk]
       exact e _ ((s.le_iff le_rfl (by omega) dk hc).2 (l.trans (tc b hb)))
 
-/-- **Passing lists exist** at every length, for every delay, with sizes in any
-unbounded set. Each sample has as many upper labels as lower ones. -/
-theorem exists_list {A : ℕ → Prop} (hA : ∀ m, ∃ n ≥ m, A n) (d : ℕ) :
-    ∃ C : Choice d, (∀ s, C.Passes s) ∧ ∀ i ≤ d, A (C.n i) ∧ {x | C.Up i x}.ncard = C.n i := by
-  obtain ⟨s, h⟩ := exists_seq hA d
-  refine ⟨s.choice, s.passes, fun i hi => ⟨h i, ?_⟩⟩
+/-- Each sample has as many upper labels as lower ones. -/
+theorem Seq.card {d : ℕ} (s : Seq d) {i} (hi : i ≤ d) :
+    {x | s.choice.Up i x}.ncard = s.choice.n i := by
   have e : s.φ '' {x | s.choice.Up i x} = (s.S i).U := by
     ext y
     constructor
@@ -509,6 +531,13 @@ theorem exists_list {A : ℕ → Prop} (hA : ∀ m, ∃ n ≥ m, A n) (d : ℕ) 
     exact s.inj hi hi a b e
   rw [← inj.ncard_image, e, ncard_coe_finset]
   exact (s.S i).card
+
+/-- **Passing lists exist** at every length, for every delay, with sizes in any
+unbounded set. Each sample has as many upper labels as lower ones. -/
+theorem exists_list {A : ℕ → Prop} (hA : ∀ m, ∃ n ≥ m, A n) (d : ℕ) :
+    ∃ C : Choice d, (∀ s, C.Passes s) ∧ ∀ i ≤ d, A (C.n i) ∧ {x | C.Up i x}.ncard = C.n i :=
+  let ⟨s, h⟩ := exists_seq hA d
+  ⟨s.choice, s.passes, fun i hi => ⟨h i, s.card hi⟩⟩
 
 theorem unbounded (s : ℕ) : Unbounded s := fun m =>
   let ⟨C, h, _⟩ := exists_list (A := fun _ => True) (fun m => ⟨m, le_rfl, trivial⟩) m
