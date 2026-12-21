@@ -1,6 +1,6 @@
 # Laver tables, random rows and positive braids
 
-Research draft 0.8.0 · 21 December 2026
+Research draft 0.9.0 · 21 December 2026
 
 A random endomorphism of the inverse limit almost surely has finite image, yet its expected image size is infinite. The finite question has a striking jump. Four strict image drops under one endomorphism of a finite faithful monogenic shelf are possible on 32 elements. For five, even a tower of 32 twos is too small.
 
@@ -14,7 +14,7 @@ A random endomorphism of the inverse limit almost surely has finite image, yet i
 
 The first two papers use the same sequence. Start at 1 and repeatedly take the first level whose first-row period reaches two to the current power. The resulting levels begin 1, 2, 3, 5. The first paper relates them to strict image drops in finite shelves. The second relates them to how long colors survive braid crossings.
 
-[Section 9 of the geometry paper](manuscript/laver-geometry.pdf#page=14) connects the new papers. A run of 33 atoms forces a first-row period of at least 32 at a strictly earlier level. For the fixed translation by $2^{256}-3$, a proposed next-bit identity implies that the fourth strict drop first occurs at level $2^{2048}+1$. The [Lean proof](formal/Transitions.lean) derives the diagonal, the next bit and the cutoff from one condition on the labels below $2^{256}-3$ at level $2^{2048}$. It proves the [repetition formula](formal/WideScale.lean) on all 65,536 input bits and computes the exceptional columns unconditionally. The [audit](verification/DIAGONAL.md) distinguishes this argument from the existing work of hzyhhzy.
+[Section 9 of the geometry paper](manuscript/laver-geometry.pdf#page=14) connects the new papers. A run of 33 atoms forces a first-row period of at least 32 at a strictly earlier level. For the fixed translation by $2^{256}-3$, a proposed next-bit identity implies that the fourth strict drop first occurs at level $2^{2048}+1$. The [Lean proof](formal/StrictSteps.lean) derives the diagonal, the next bit and the cutoff from [eight open inputs](verification/DIAGONAL.md#remaining-inputs-in-090) about small rows and the bottom digit. It constructs all the strict transitions at width 256 from these inputs. It proves the [repetition formula](formal/WideScale.lean) on all 65,536 input bits and computes the exceptional columns unconditionally. The [audit](verification/DIAGONAL.md) distinguishes this argument from the existing work of hzyhhzy.
 
 **Review status.** These are proposed paper proofs with reproducible finite checks. The distribution and finite bounds use no assumption of unbounded first-row periods. The applications to arithmetic reflection and provably total programs explicitly invoke results of Hu's preprint. See the [scope](PROJECT.md), [research guide](RESEARCH.md), [proof inventory](verification/CLAIMS.md), [source applications](verification/SOURCES.md) and [findings](verification/FINDINGS.md). Independent review and Protocol_A release checks remain open.
 

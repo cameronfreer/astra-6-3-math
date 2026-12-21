@@ -36,7 +36,7 @@ def square_inputs():
         + part("TailRestore", 11, 19) + part("TailRestore", 30, 125)
         + "namespace Backward\n" + part("BackwardBlocks", 81, 135)
         + part("BackwardCompression", 113, 113) + "end Backward\n"
-        + part("EndpointReduction", 27, 77) + part("EndpointGrowth", 8, 66)
+        + part("EndpointReduction", 27, 77) + part("EndpointGrowth", 8, 127)
         + part("IndexRigidity", 21, 159) + part("CriticalSixteen", 117, 132)
         + part("WideCrossing", 20, 28) + part("WideCrossing", 78, 86)
         + part("WideCrossing", 145, 146) + part("BinarySlices", 10, 78)

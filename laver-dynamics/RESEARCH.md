@@ -90,3 +90,9 @@ Now group the input into $d$ digits of $d$ bits. A carry changes one digit and c
 To transport a transition through $F_d$ it suffices to compute the action at multiples of $d$. The smaller table has level $pe$, the larger one $dpe$. If a row has rank below $e$ in the smaller table, then the repeated row has rank at most $d(e-1)$. Otherwise transport the witness or the exceptional digit. A separate descent on the transition targets proves the full rank bound.
 
 For the shifted case, write $e=p^r$ and let $b$ be the largest square scale at most $e$. Then $pe\le b^2$ and $b$ divides $e$. In the row $K=2^{e-1}$ fill the bottom $e-b$ bits with ones. The remaining $b$-bit digit has a single one, so the shifted square bound applies. The carry inequality gives $J_K(e)\ge pe$. This bounds the rank of $E_{e-1}$ by two and the rank of the repeated shift row by $2d$. See the [proof of F17](manuscript/laver-fifteen.pdf#page=11) and the [Lean argument](formal/ShiftRank.lean).
+
+## Reducing the short labels in 0.9.0
+
+[The proof of F16](formal/StrictSteps.lean) splits a 256-bit label into sixteen digits. If a mixed digit occurs above the units, F12 and restoration exclude all offsets except 240, and at 240 the remaining low bits must vanish. Insertion transports the width-16 witness in this case. Repetition transports it for a pure label. The units case accounts for the two remaining background estimates in [the audit](verification/DIAGONAL.md#remaining-inputs-in-090).
+
+The small entry to check independently is $13*3=65534$ at level 257. By [application](formal/Thirteen.lean), $J_{13}(4)=J_{65534}(16)=256$ and $J_{14}(16)=256$. These hits suffice for the valuation-four step of [the jump proof](formal/LongRank.lean) and the edge from 4 to 16. Once proved independently, this entry would give the unshifted bounds (12) and (13) without any further table inputs.

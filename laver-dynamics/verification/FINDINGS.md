@@ -1,6 +1,6 @@
 # Findings and status
 
-Initial record for 0.2.0, with updates through 0.8.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
+Initial record for 0.2.0, with updates through 0.9.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
 
 | ID | Question or change | Disposition |
 | --- | --- | --- |
@@ -64,3 +64,9 @@ The [edition checks](EDITIONS.md) record the versions inspected, substitutions a
 * **A single hypothesis.** [`diagonal_of_short`](../formal/Transitions.lean) takes `Short` at $T$. The induction proving F17 needs its projection to $p^3/2$ and works for all positive exponents, extending the earlier range $1\le s<p$.
 * **Pure digits.** [The action identity](../formal/Repeated.lean) holds at digit boundaries even at saturation. The resulting rank inequality suffices. The proof of F17 no longer needs full interpolation.
 * **Shifted digits.** [The bound at input two](../formal/ShiftRank.lean) uses the shifted square estimate at a scale dividing the source width. This removes the appeal to the stronger shifted estimate (13) in F17. Other uses of the shifted estimates remain subject to review.
+
+## Update for 0.9.0
+
+* **Level 257.** At that level the single product $13*3=65534$ gives both exact hits used in the growth argument. In the Lean proof of (12) the transported edge from 4 to 16 can use the row $14*14$ without evaluating its label. The shifted form of A6 remains open.
+* **Last interval.** The [proof](../formal/LastInterval.lean) checks the small residues at level 8 and uses the rank bound for $g$ for the twelfth row. The [individual transitions](../formal/LastRows.lean) use the same hit at 256 obtained from row 13.
+* **Open computations.** [The eight inputs](DIAGONAL.md#remaining-inputs-in-090) distinguish the level-256 tests from the bounds at $T$. A proof using the long estimates to bound the two carries needs an independent check at 257 to avoid circularity.

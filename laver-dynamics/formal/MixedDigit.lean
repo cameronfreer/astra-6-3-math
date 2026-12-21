@@ -50,7 +50,7 @@ theorem shifted_fill {d e : Nat} (j : Nat) (hd : d = 2^(2^j)) (lo : 256 ≤ e) (
   simp only [Nat.zero_add] at fill
   exact fill (shifted_hit j hd lo le)
 
-private theorem digit_cases {d e x : Nat} (fit : x < 2^(e*d)) :
+theorem digit_cases {d e x : Nat} (fit : x < 2^(e*d)) :
     (∃ y, y < 2^e ∧ x = repeatBits d e y) ∨
     ∃ s, d ∣ s ∧ s+d ≤ e*d ∧ 1 ≤ x/2^s%2^d ∧ x/2^s%2^d ≤ 2^d-2 := by
   induction e generalizing x with

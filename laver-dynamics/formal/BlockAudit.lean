@@ -1,3 +1,4 @@
+import StrictSteps
 import Transitions
 import Exceptional
 import CapInduction
@@ -237,3 +238,25 @@ open Laver.Dynamics
 #print axioms Laver.Dynamics.Diagonal.f17
 #print axioms Laver.Dynamics.Diagonal.Short.regular
 #print axioms Laver.Dynamics.Diagonal.diagonal_of_short
+
+#print axioms Gamma11.exponential_growth
+#print axioms Laver.Dynamics.Diagonal.thirteen_hits
+#print axioms Laver.Dynamics.Diagonal.long_jump
+#print axioms Laver.Dynamics.Diagonal.long_rank
+#print axioms Laver.Dynamics.Diagonal.last_digits
+#print axioms Laver.Dynamics.Diagonal.last_shift
+#print axioms Laver.Dynamics.Diagonal.last_pure
+#print axioms Laver.Dynamics.Diagonal.last_shift_period
+#print axioms Laver.Dynamics.Diagonal.last_prefix
+#print axioms Laver.Dynamics.Diagonal.last_interval_rank
+#print axioms Laver.Dynamics.Diagonal.last_interval_fill
+#print axioms Laver.Dynamics.Diagonal.last_interval_strict
+#print axioms Laver.Dynamics.Diagonal.thirteen_of_carries
+#print axioms Laver.Dynamics.Diagonal.last_rows
+#print axioms Laver.Dynamics.Diagonal.final_fill
+#print axioms Laver.Dynamics.Diagonal.last_product
+#print axioms Laver.Dynamics.Diagonal.last_offset
+#print axioms Laver.Dynamics.Diagonal.last_mixed
+#print axioms Laver.Dynamics.Diagonal.DigitInputs.short
+#print axioms Laver.Dynamics.Diagonal.f16
+#print axioms Laver.Dynamics.Diagonal.diagonal_of_digits

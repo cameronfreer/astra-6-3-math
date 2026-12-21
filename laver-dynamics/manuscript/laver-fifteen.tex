@@ -8,7 +8,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\date{December 21, 2026. Version 0.8.0}
+\date{December 21, 2026. Version 0.9.0}
 \thanks{AI-assisted research draft prepared from a supplied manuscript.
 The research guide records dependencies and the limits of the checks.}
 \usepackage[letterpaper,textwidth=6.12in,textheight=9.28in,centering]{geometry}
@@ -857,10 +857,12 @@ M-D&14&16&M-D+14\\ \bottomrule
 \end{array}
 \]
 The products were proved in Lemma~\ref{product} and its preparation.
-The short hits at inputs $4,16$ are checked at $n$.
-For $a_*$ the first zero bit at or above its valuation $4$ is
-$p$, so $J_{a_*}(4)=p$ by the successor rule.
-For $M-D=W*W$ use $J_W(1)=q$ and $J_W(q)=p$.
+The hits follow from the same products. Since $13*3=W$,
+$J_{13}(2)=16$ and $J_3(2)=4$, we get
+$J_{13}(4)=J_W(16)=p$. Applying the same rule to
+$13*1=14$, $12*1=13$ and $14*14=c$ gives
+$J_{14}(16)=J_{12}(4)=J_c(16)=p$.
+The runs of ones give $J_{a_*}(4)=J_{M-D}(16)=p$.
 
 If $x=F_q(y)$ is pure, then $R_p(y)=q$ by
 Proposition~\ref{pure}. The case $y=W$ is in the last line.
@@ -1206,12 +1208,15 @@ Hence $g*M=2^T$, the period doubles and projection determines
 the upper half.
 \end{proof}
 
-The Lean theorem \texttt{diagonal\_of\_short} derives \eqref{diag},
-the embedding and Proposition~\ref{plus} from one finite hypothesis.
-For every $1\le i<g$ at $T$, it requires rank below $p$ or a
-transition with $z<P$. This remains open in Lean. Its projection
-to $2^{23}$ suffices for the whole of Lemma~\ref{weak}, including
-all positive exponents $s$.
+The Lean theorem \texttt{diagonal\_of\_digits} derives \eqref{diag},
+the embedding and Proposition~\ref{plus} from the small rows
+and the bottom digit. Its open inputs are the level-$p$ product
+$1*2=12$ and small transition test of Lemma~\ref{bottom},
+the two carries $14*14=c$, $c*14=W$, the rank bounds on
+the short rows, and Lemma~\ref{bottom} on repeated backgrounds.
+The unshifted bounds \eqref{long} and \eqref{jump} need only
+$13*3=W$ at level $p+1$, which also follows by projecting
+the two carries.
 
 To compute all the ranks, apply Corollary~\ref{single} at $T$,
 with $s=128$ and $d=p^{128}=2^{1024}$, a square scale.

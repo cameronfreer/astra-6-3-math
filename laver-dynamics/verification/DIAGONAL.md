@@ -82,7 +82,7 @@ At this stage the transport of transitions through pure labels remained open. Th
 
 ## One remaining hypothesis in 0.8.0
 
-The current [combined theorem](../formal/Transitions.lean) is `diagonal_of_short`. Its only hypothesis is [`Short T 256`](../formal/Diagonal.lean). For each $1\le i<g=2^{256}-3$, at $T=2^{2048}$, prove either
+The 0.8.0 [combined theorem](../formal/Transitions.lean) is `diagonal_of_short`. Its only hypothesis is [`Short T 256`](../formal/Diagonal.lean). For each $1\le i<g=2^{256}-3$, at $T=2^{2048}$, prove either
 
 * $i*2^{255}=0$, or
 * there exist $1\le b\le P$, $\beta<256$ and $i<z<P$ with $J_b(\beta)=256\le J_i(\beta)$ and $i*b=z$.
@@ -92,3 +92,24 @@ The current [combined theorem](../formal/Transitions.lean) is `diagonal_of_short
 [Theorem `f17`](../formal/Transitions.lean) uses just `Short (2^23) 256`. It proves the full statement of [Lemma 17](../manuscript/laver-fifteen.pdf#page=10) for every positive $s$. At $w=p^s$ and $1\le x\le U_w$ it proves that the period divides $2^w$. At equality it gives $x=X_w$ or a transition with all bounds of (17). In particular, [`Transition`](../formal/Transition.lean) requires $1\le b\le U_w$ and $\beta<w$ in addition to the conditions in `Regular`.
 
 The reduction to $2^{23}=p^3/2$ is specific to F17. For $x<P$, the rank bound at the half level starts from $g$, whose rank at $p^2$ is two. Seven doublings give rank at most $p$. Descending on the strict targets $z<P$ keeps this bound. A final doubling gives rank at most $2p<p^2$. This argument does not supply the witnesses at $T$ used in F18. Proving those, the separate backward calculation for row 11 in F20 and the localization in §10 remain open in Lean.
+
+## Remaining inputs in 0.9.0
+
+[StrictSteps](../formal/StrictSteps.lean) proves `f16` and `DigitInputs.short` at every cap $257\le t\le T$. Its theorem `diagonal_of_digits` specializes to $T=2^{2048}$ and proves the conclusions of `diagonal_of_short`. The [statement in the paper](../manuscript/laver-fifteen.pdf#page=13) uses $q=16$, $p=256$, $W=65534$, $c=65520$ and $M=2^{256}$. The eight fields below are open hypotheses. For the last six, all products and ranks are at level $T$.
+
+| Field of `DigitInputs` | Required assertion |
+| --- | --- |
+| `small` | At level 256, $1*2=12$. |
+| `steps` | At level 256, for $1\le y<W$, the rank is at most 15 or there is a [transition](../formal/SmallStep.lean) at width 16. Both the column and the target are at most $W$. |
+| `carry` | $14*14=c$. |
+| `next` | $c*14=W$. |
+| `rank13` | $R_T(13)\le16$. |
+| `scan` | $R_T(i)<256$ for $1\le i<W$ outside $12,14,c$. The stronger row-13 bound above is used in F15. |
+| `bottom` | $R_T(F_{16}(y)+i)\le16$ for positive even $y\le65532$ and $1\le i\le W$. |
+| `full` | $R_T(M-65536+i)\le16$ for $1\le i<c$. The strict upper endpoint matters. |
+
+The [bottom-digit lemma](../manuscript/laver-fifteen.pdf#page=7) covers the last two fields. For `bottom`, the upper fifteen digits contain at least one full digit and at least one zero digit. The proof needs only these repeated backgrounds. For `full`, all fifteen digits are full. Recursion gives the entry at column $c$ using ranks only through $c-1$.
+
+[LongRank](../formal/LongRank.lean) uses the finite exponential growth estimate in hzyhhzy’s [EndpointGrowth](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/exact-values/j11-gamma3/lean/EndpointGrowth.lean). Its sole table input for the unshifted (12) and (13) is $13*3=W$ at level 257. [LastRows](../formal/LastRows.lean) obtains this by projecting the two carries. To use (12) or (13) in a proof of those carries, first establish the level-257 product independently. The supplied numerical computations and the Lean checks have different scopes.
+
+[LastMixed](../formal/LastMixed.lean) proves F12 under that same product and uses restoration to leave only offset 240 with zero lower remainder. [LastInterval](../formal/LastInterval.lean) bounds the twelve interior rows by rank four. The [witnesses of F16](../manuscript/laver-fifteen.pdf#page=10) now follow without assuming any transition at width 256. The backward calculation for row 11 and the localization argument in §10 remain separate.
