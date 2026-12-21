@@ -13,23 +13,43 @@ def First (t p : Nat) : Prop :=
   ∀ i, 1 ≤ i → i < 2^p-2 →
     table t i (2^p) = 0 ∧ (i ≠ 2^p-3 → rowPeriod t i = 2^p → Strict t p i)
 
+/-- Either an earlier period already suffices, or there is a strict
+transition. The last short label g is handled by the growing diagonal. -/
+def Short (t p : Nat) : Prop :=
+  ∀ i, 1 ≤ i → i < 2^p-3 → table t i (2^(p-1)) = 0 ∨ Strict t p i
+
+theorem First.short (first : First t p) (hp : 2 ≤ p) : Short t p := by
+  intro i lo hi
+  obtain ⟨bound,strict⟩ := first i lo (by omega)
+  obtain ⟨j,_,per⟩ := rowPeriod_power t i
+  rw [zero_iff,per,Nat.pow_dvd_pow_iff_le_right (by decide)] at bound
+  by_cases eq : j = p
+  · exact Or.inr (strict (by omega) (eq ▸ per))
+  left
+  rw [zero_iff,per]
+  exact Nat.pow_dvd_pow _ (by omega)
+
+theorem alternatives_of_zero (old : 2^u ∣ table t (2^p-3) (2^(p-1)))
+    (rank : rowPeriod t A ∣ 2^u) (first : Short t p) (i : Nat) (lo : 1 ≤ i)
+    (hi : i < 2^p-2) :
+    table t (comp t A i) (2^(p-1)) = 0 ∨ Strict t p i := by
+  by_cases ne : i = 2^p-3
+  · left
+    rw [comp_table,ne,zero_iff]
+    exact Nat.dvd_trans rank old
+  rcases first i lo (by omega) with slack | step
+  · left
+    rw [comp_table,slack,table_col_zero]
+  exact Or.inr step
+
 theorem alternatives (hp : 2 ≤ p) (room : u ≤ t)
     (old : table t (2^p-3) (2^(p-1)) = 2^t-2^u)
     (rank : rowPeriod t A ∣ 2^u) (first : First t p) (i : Nat) (lo : 1 ≤ i)
     (hi : i < 2^p-2) :
     table t (comp t A i) (2^(p-1)) = 0 ∨ Strict t p i := by
-  obtain ⟨bound,strict⟩ := first i lo hi
-  by_cases ne : i = 2^p-3
-  · left
-    rw [comp_table,ne,old,zero_iff]
-    exact Nat.dvd_trans rank (Nat.dvd_sub (Nat.pow_dvd_pow 2 room) (Nat.dvd_refl _))
-  obtain ⟨j,_,per⟩ := rowPeriod_power t i
-  rw [zero_iff,per,Nat.pow_dvd_pow_iff_le_right (by decide)] at bound
-  by_cases eq : j = p
-  · exact Or.inr (strict ne (eq ▸ per))
-  left
-  rw [comp_table, (zero_iff ..).mpr (show rowPeriod t i ∣ 2^(p-1) by
-    rw [per]; exact Nat.pow_dvd_pow _ (by omega)),table_col_zero]
+  apply alternatives_of_zero _ rank (first.short hp) i lo hi
+  rw [old]
+  exact Nat.dvd_sub (Nat.pow_dvd_pow 2 room) (Nat.dvd_refl _)
 
 /-- Recover the initial actions of an aligned row and the exact hit of the
 unshifted row. The latter needs one extra level, even at p*w = t. -/
@@ -100,13 +120,13 @@ theorem transport (hp : 2 ≤ p) (hw : 2 ≤ w) (room : p*w ≤ t)
 inner digits. -/
 def Second : Prop := ∀ s, 1 ≤ s → s < 256 → SmallSteps 256 (256^s)
 
-theorem carries (pt : 256 < t) (room : u ≤ t)
-    (old : table t (2^256-3) (2^255) = 2^t-2^u)
-    (first : First t 256) (second : Second) : OneLevel 256 t u := by
+theorem carries_of_zero (pt : 256 < t)
+    (old : 2^u ∣ table t (2^256-3) (2^255))
+    (first : Short t 256) (second : Second) : OneLevel 256 t u := by
   intro s D hs size _ div rank pre i lo hi
   have scale := fun j hj ↦ wide_scale s j hj
   obtain ⟨hit,big,exactHit⟩ := actions (Nat.pow_pos (by decide : 0 < 256)) size div scale
-  have steps := alternatives (by decide : 2 ≤ 256) room old rank first
+  have steps := alternatives_of_zero old rank first
   have rep (j) (jl : 1 ≤ j) (jh : j ≤ 2^256-2) :
       table t (D+(2^(256^s)-2)) j = D+repeatBits (256^s) 256 j := by
     rw [pre j jl jh,wide_repeat s j (by omega)]
@@ -126,12 +146,17 @@ theorem carries (pt : 256 < t) (room : u ≤ t)
   exact (lift_prefix (by decide) (Nat.pow_pos (by decide)) dy size div name pt rep pre
     hit big exactHit weak steps lo hi).trans (pre i lo hi)
 
+theorem carries (pt : 256 < t) (room : u ≤ t)
+    (old : table t (2^256-3) (2^255) = 2^t-2^u)
+    (first : First t 256) (second : Second) : OneLevel 256 t u := by
+  apply carries_of_zero pt _ (first.short (by decide)) second
+  rw [old]
+  exact Nat.dvd_sub (Nat.pow_dvd_pow 2 room) (Nat.dvd_refl _)
+
 set_option exponentiation.threshold 2048
 
-/-- F19 and G23 from the old diagonal and the two old-level transition inputs.
-No hypothesis concerns a value of the table at T+1. -/
-theorem diagonal_and_drops {t : Nat} (cap : 256^256 = t)
-    (old : Old t) (first : First t 256) (second : Second) :
+theorem finish_diagonal {t : Nat} (cap : 256^256 = t)
+    (old : Old t) (first : Short t 256) (second : Second) :
     Doubled t ∧ act (t+1) (2^256-3) 256 = t ∧
     (∀ m, fourth m (2^256-3) ↔ t < m) ∧
     Profile t (2^256-3) 256 1 0 0 ∧ Profile (t+1) (2^256-3) 257 2 1 0 := by
@@ -140,11 +165,23 @@ theorem diagonal_and_drops {t : Nat} (cap : 256^256 = t)
     exact Nat.pow_lt_pow_right (by decide : 1 < 256) (by decide : 1 < 256)
   obtain ⟨u,prev⟩ : ∃ u, 256^255 = u := ⟨_,rfl⟩
   have room : u ≤ t := by rw [← prev,← cap]; exact Nat.pow_le_pow_right (by decide) (by decide)
-  have lift := carries pt room (half_entry cap prev old) first second
+  have vanishes : 2^u ∣ table t (2^256-3) (2^255) := by
+    rw [half_entry cap prev old]
+    exact Nat.dvd_sub (Nat.pow_dvd_pow 2 room) (Nat.dvd_refl _)
+  have lift := carries_of_zero pt vanishes first second
   obtain ⟨both,exactHit⟩ := f19 cap prev old lift
   refine ⟨both,exactHit,?_⟩
   have eq := cap.symm.trans cap_eq
   rw [eq] at exactHit ⊢
   exact g23 exactHit
+
+/-- F19 and G23 from the old diagonal and the two old-level transition inputs.
+No hypothesis concerns a value of the table at T+1. -/
+theorem diagonal_and_drops {t : Nat} (cap : 256^256 = t)
+    (old : Old t) (first : First t 256) (second : Second) :
+    Doubled t ∧ act (t+1) (2^256-3) 256 = t ∧
+    (∀ m, fourth m (2^256-3) ↔ t < m) ∧
+    Profile t (2^256-3) 256 1 0 0 ∧ Profile (t+1) (2^256-3) 257 2 1 0 := by
+  exact finish_diagonal cap old (first.short (by decide)) second
 
 end Laver.Dynamics.Diagonal

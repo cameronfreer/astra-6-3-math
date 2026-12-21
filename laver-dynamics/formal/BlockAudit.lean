@@ -1,3 +1,4 @@
+import CapInduction
 import Diagonal
 import LastByte
 import SharpCount
@@ -157,3 +158,25 @@ open Laver.Dynamics
 #print axioms Laver.Dynamics.Diagonal.transport
 #print axioms Laver.Dynamics.Diagonal.carries
 #print axioms Laver.Dynamics.Diagonal.diagonal_and_drops
+
+#print axioms Laver.Dynamics.Diagonal.low
+#print axioms Laver.Dynamics.Diagonal.high
+#print axioms Laver.Dynamics.Diagonal.ones
+#print axioms Laver.Dynamics.Diagonal.preserve_block
+#print axioms Laver.Dynamics.Diagonal.First.short
+#print axioms Laver.Dynamics.Diagonal.alternatives_of_zero
+#print axioms Laver.Dynamics.Diagonal.carries_of_zero
+#print axioms Laver.Dynamics.Diagonal.finish_diagonal
+#print axioms Laver.Dynamics.Diagonal.next_half
+#print axioms Laver.Dynamics.Diagonal.complete_block
+#print axioms Laver.Dynamics.Diagonal.Short.project_to
+#print axioms Laver.Dynamics.Diagonal.first_digit
+#print axioms Laver.Dynamics.Diagonal.block_period
+#print axioms Laver.Dynamics.Diagonal.base_steps
+#print axioms Laver.Dynamics.Diagonal.Higher.second
+#print axioms Laver.Dynamics.Diagonal.grow_block
+#print axioms Laver.Dynamics.Diagonal.at_block
+#print axioms Laver.Dynamics.Diagonal.old_of_transitions
+#print axioms Laver.Dynamics.Diagonal.from_transitions
+#print axioms Laver.Dynamics.Diagonal.Old.embeds
+#print axioms Laver.Dynamics.Diagonal.diagonal_256

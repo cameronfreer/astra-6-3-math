@@ -27,7 +27,7 @@ The [small independent checks](extra.py) use direct row recursion to test the gr
 The [working notes](../research/diagonal-review.md) examine F18–20 against the earlier TeX. These are local author checks. We found no gap given the indicated finite inputs.
 
 * **F18.** The full old prefix is needed. A product known modulo $2^t$ suffices only when the argument bounds both lifts. For the exceptional transition the hit at $p$ must be visible below its cap before repetition. The estimate at $T$ is never applied as a long bound at $T+1$.
-* **F19.** In the width-one case the rank bound follows by applying left distributivity to the old diagonal at $p-1$. For the last safe column $2^{255}$ the lift matters. [Midpoint](../formal/Midpoint.lean) proves that preserving its old value is equivalent to the next bit under the old entry hypothesis. Given this preservation and the old period, it derives the midpoint at column $2^{256}$ and the full doubled row. The old diagonal and preservation itself remain on paper. G23 separately deduces the drop profile from the next bit.
+* **F19.** In the width-one case the rank bound follows by applying left distributivity to the old diagonal at $p-1$. For the last safe column $2^{255}$ the lift matters. [Midpoint](../formal/Midpoint.lean) proves that preserving its old value is equivalent to the next bit under the old entry hypothesis. Given this preservation and the old period, it derives the midpoint at column $2^{256}$ and the full doubled row. At that stage the old diagonal and preservation remained on paper. G23 separately deduces the drop profile from the next bit.
 * **F20.** At the width-four endpoint the transition ending at 14 needs the strengthened bound 256. The paper now expands the last reduction by the rank bound for row 13. No Lean proof of backward transport is included.
 
 The detailed checks still needed include the shifted A6 estimate, the F16–17 transition inputs to F18 and localization in F §10. The separate long replay in K4 tests the supplied finite computations. Its transcript does not establish these universal statements.
@@ -42,7 +42,7 @@ The supplied T note cites a longer geometry manuscript whose section and theorem
 
 ## From the old diagonal to the fourth drop in 0.5.0
 
-[Proposition 19](../manuscript/laver-fifteen.pdf#page=13) and [Corollary 23](../manuscript/laver-geometry.pdf#page=15) are linked by `diagonal_and_drops` in [Diagonal](../formal/Diagonal.lean). Write $p=256$, $T=p^p$, $P=2^p-2$, $g=P-1$ and $U_w=2^w-2$. The three hypotheses below are still open in Lean.
+[Proposition 19](../manuscript/laver-fifteen.pdf#page=13) and [Corollary 23](../manuscript/laver-geometry.pdf#page=15) are linked by `diagonal_and_drops` in [Diagonal](../formal/Diagonal.lean). Write $p=256$, $T=p^p$, $P=2^p-2$, $g=P-1$ and $U_w=2^w-2$. These were the three hypotheses in 0.5.0. The next section records the reduction to two in 0.6.0.
 
 | Input | Content | Location in the paper |
 | --- | --- | --- |
@@ -52,4 +52,17 @@ The supplied T note cites a longer geometry manuscript whose section and theorem
 
 The last condition on $B'$ specifies its column $P+1$. The composition identity gives $J_{B'}(p)=w$ because $J_P(1)=p$. Thus the exceptional step needs no interpolation hypothesis. [WideScale](../formal/WideScale.lean) proves repetition on $p$ source bits for the regular steps. It does not establish repetition on $p^2$ source bits for the exceptional columns.
 
-The proof checks the instance of F18 needed at the last cap. In that instance all nonzero diagonal images have rank at most $T/p$ by [old_rank](../formal/Aligned.lean), including the width-one case. It leaves the construction of the old diagonal at earlier caps open. The formal conclusions concern $g$. The backward propagation to row 11 in F20 is separate.
+The proof checks the instance of F18 needed at the last cap. In that instance all nonzero diagonal images have rank at most $T/p$ by [old_rank](../formal/Aligned.lean), including the width-one case. The induction at earlier caps was added in 0.6.0. The formal conclusions concern $g$. The backward propagation to row 11 in F20 is separate.
+
+## Constructing the diagonal in 0.6.0
+
+The theorem `diagonal_256` in [CapInduction](../formal/CapInduction.lean) now proves `Old` and `Embeds` as well as the doubled row, next bit and both conclusions of G23. It has two remaining mathematical hypotheses.
+
+| Input | Required alternatives | Source of the proposed argument |
+| --- | --- | --- |
+| [Short](../formal/Diagonal.lean) | For each $1\le i<g$ at $T$, either $i*2^{p-1}=0$ or there are $1\le b\le P$, $\beta<p$ and $i<z<P$ with $J_b(\beta)=p\le J_i(\beta)$ and $i*b=z$. | The unshifted bound (12) with [F16](../manuscript/laver-fifteen.pdf#page=9) suffices. The new statement imposes no rank bound on $g$. |
+| [Higher](../formal/CapInduction.lean) | For $w=p^s$, $2\le s<p$, each $1\le x\le U_w$ at $pw$ has rank below $w$, a transition to a larger label at most $U_w$, or the two adjacent entries of `SmallSteps` above. | [F17](../manuscript/laver-fifteen.pdf#page=10) and the exceptional entries from repetition on $p^2$ bits. |
+
+[BlockEnd](../formal/BlockEnd.lean) uses the already proved repetition on $p$ bits to compute the next entry by recursion. In particular the first two blocks are available before using any transition assumption. The proof of `base_steps` uses them for $g$ at $p^2$, projects `Short` for smaller labels and uses the identity row for $P$. This discharges $s=1$ without invoking the diagonal at $T$.
+
+At each later step, `Short.project_to` projects the strict witnesses to the working cap. For $u=p^k$ the period at $u$ divides $2^{p-1}$ whenever $k<p$. Its projection therefore handles $g$ in the first descent. The rank bound needed for the other diagonal images follows from the halfway entry at the current cap. This proves just the cases of F18 used by the construction, including the final passage to $T+1$. Full F18 for arbitrary high bits and the separate argument for row 11 in F20 remain outside this theorem.

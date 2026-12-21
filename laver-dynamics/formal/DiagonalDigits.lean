@@ -12,12 +12,12 @@ def pi (p : Nat) : Nat → Nat → Nat
     let k := j % 2^(n+1)
     if k < 2^n then pi p n k else digit p n + pi p n (k - 2^n)
 
-private theorem low {n j : Nat} (p : Nat) (h : j < 2^n) :
+theorem low {n j : Nat} (p : Nat) (h : j < 2^n) :
     pi p (n+1) j = pi p n j := by
   have fit := Nat.lt_trans h (Nat.pow_lt_pow_right (by decide : 1 < 2) (Nat.lt_succ_self n))
   simp only [pi, Nat.mod_eq_of_lt fit, ite_eq_left h]
 
-private theorem high {n j : Nat} (p : Nat) (h : 2^n ≤ j) (fit : j < 2^(n+1)) :
+theorem high {n j : Nat} (p : Nat) (h : 2^n ≤ j) (fit : j < 2^(n+1)) :
     pi p (n+1) j = digit p n + pi p n (j - 2^n) := by
   simp only [pi, Nat.mod_eq_of_lt fit, ite_eq_right (Nat.not_lt.mpr h)]
 
@@ -36,7 +36,7 @@ theorem single {p n i : Nat} (hi : i < n) : pi p n (2^i) = digit p i := by
       rw [high p (Nat.le_refl _) fit, Nat.sub_self, zero, Nat.add_zero]
     rw [low p (Nat.pow_lt_pow_right (by decide) (show i < n by omega)), ih (by omega)]
 
-private theorem ones {p : Nat} (hp : 2 ≤ p) (n : Nat) :
+theorem ones {p : Nat} (hp : 2 ≤ p) (n : Nat) :
     pi p n (2^n - 1) = 2^(p^n) - 2 := by
   induction n with
   | zero => rfl

@@ -1,6 +1,6 @@
 # Findings and status
 
-Initial record for 0.2.0, with updates through 0.5.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
+Initial record for 0.2.0, with updates through 0.6.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
 
 | ID | Question or change | Disposition |
 | --- | --- | --- |
@@ -47,3 +47,9 @@ The [edition checks](EDITIONS.md) record the versions inspected, substitutions a
 * **Outer descent.** The old diagonal supplies more than its period. The half-period entry bounds the rank of every nonzero diagonal image. This removes the separate width-one calculation at the final cap and discharges the exceptional outer label by projection.
 * **Inner descent.** The exceptional label needs only two adjacent entries of one row. Composition and left distributivity give the transport identities. The [conditional Lean theorem](../formal/Diagonal.lean) checks this deduction.
 * **Scope.** Preservation of the safe column now follows under the [three earlier inputs](DIAGONAL.md). The remaining checks include the old diagonal, the two groups of finite transition conditions and the backward products in F20. The general one-level lemma at arbitrary intermediate caps remains outside this formalization.
+
+## Update for 0.6.0
+
+* **Old diagonal.** [CapInduction](../formal/CapInduction.lean) derives it as a conclusion. Between consecutive powers of $p$ only the already completed digits are carried. Computing the next entry by recursion removes the separate geometric growth estimate from this induction.
+* **Base case of F17.** The first two blocks suffice for the exceptional short row at $p^2$. With the projected short-label alternatives this proves the $s=1$ case. The [two remaining hypotheses](DIAGONAL.md) exclude that case and exclude the target row $g$ from the short-label tests.
+* **Open checks.** The proof still needs both families of transitions. In particular the repetition proved at $pw$ uses $p$ source bits. The proposed construction of the exceptional witness for $s\ge2$ uses $p^2$ source bits. The edition checks in F6 and the separate backward computation for row 11 also remain open.

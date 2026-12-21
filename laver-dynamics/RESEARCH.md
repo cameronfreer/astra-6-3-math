@@ -72,3 +72,9 @@ For [G11](manuscript/laver-geometry.pdf#page=10), shift the first residue to zer
 At the final cap every digit that changes under $r\mapsto r+1$ fits entirely below $T$. Thus the endpoint in the old row and strict increase determine the whole required prefix, even for width one. The half-period argument bounds the rank of every nonzero image of the diagonal by $T/p$. At that smaller cap the old halfway entry of $g$ vanishes. This handles the exceptional outer label without the general gap bound.
 
 The exceptional inner digit also admits a shorter argument. At $pw$ its two defining columns in the repetition row $B'$ give $B'*P=x$ and $B'\circ P=U_w$. The identities for the actions follow by composition. A transition at input $j$ can use $J_{B'}(j)$ directly, without computing that input by interpolation. The [audit](verification/DIAGONAL.md) records where this leaves the formal argument.
+
+## Carrying only completed digits in 0.6.0
+
+Fix $u=p^k$. At a level $u<t\le pu$, the prefix of length $2^k$ ends with $g*E_k=U_u$. The successor rule gives $g*2^k=U_u*P$. The existing repetition theorem computes this at $pu$ and projection gives $2^t-2^u$. That one value supplies both the period at $t$ and the rank bound for the next carry. Only at $pu$ do we need to reconstruct the rest of the row. The [proof](formal/BlockEnd.lean) uses its known residue modulo $2^u$ and its position above the halfway entry.
+
+The period at the left endpoint $u$ already handles the exceptional outer label $g$. In the first block only the entries at zero and one need to persist. This gives the diagonal at $p^2$ before the first transition is used. It is why [the final theorem](formal/CapInduction.lean) can start the remaining small-table tests at $s=2$.

@@ -93,6 +93,54 @@ theorem small_survives (s : Nat) :
   have pos : 0 < 256^s := Nat.pow_pos (by decide)
   omega
 
+/-- Propagate just the first k complete digits. The current cap may be
+strictly inside the next block. -/
+theorem preserve_block (hp : 2 ≤ p) (width : k ≤ p) (early : p ≤ t) (sizeCap : p^k ≤ t)
+    (survives : ∀ s, table (p*p^s) (2^(p^s)-2) (2^(p-1)) ≠ 0)
+    (old : ∀ j, j < 2^k → table t (2^p-3) j = pi p k j)
+    (ranks : ∀ r, 0 < r → r < 2^k → rowPeriod t (table t (2^p-3) r) ∣ 2^u)
+    (lift : OneLevel p t u) :
+    ∀ j, j < 2^k → table (t+1) (2^p-3) j = pi p k j := by
+  have four : 4 ≤ 2^p := Nat.pow_le_pow_right (by decide : 0 < 2) hp
+  have one : 2^p-3+1 = 2^p-2 := by omega
+  intro j fit
+  induction j with
+  | zero => rw [table_col_zero,zero]
+  | succ r ih =>
+    by_cases pos : r = 0
+    · subst r
+      have big := Nat.pow_le_pow_right (by decide : 0 < 2) early
+      have bigger := Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.le_succ t)
+      rw [← old _ fit,table_one,table_one, Nat.mod_eq_of_lt (by omega : 2^p-3+1 < 2^(t+1)),
+        Nat.mod_eq_of_lt (by omega)]
+    have lr : r < 2^k := by omega
+    obtain ⟨s,d,hs,div,first,last⟩ := step hp fit
+    rw [Nat.pow_succ'] at div
+    rw [digit,Nat.pow_succ' (m := p) (n := s)] at last
+    have room : p*p^s ≤ t := by
+      rw [← Nat.pow_succ']
+      exact Nat.le_trans (Nat.pow_le_pow_right (by omega) hs) sizeCap
+    have at_r := (old _ lr).trans first
+    have size := table_lt t (2^p-3) r
+    rw [at_r] at size
+    have rank := ranks r (by omega) lr
+    rw [at_r] at rank
+    have endpt := old (r+1) fit
+    rw [table_step, at_r, one] at endpt
+    have small : table t (d+(2^(p^s)-2)) (2^p-2) < d+2^(p*p^s) := by
+      rw [endpt,last]
+      have := Nat.two_pow_pos (p*p^s)
+      have := Nat.two_pow_pos (p^s)
+      omega
+    have pre : ∀ i, 1 ≤ i → i ≤ 2^p-2 →
+        table t (d+(2^(p^s)-2)) i = d+table (p*p^s) (2^(p^s)-2) i :=
+      fun i lo hi ↦ aligned_prefix room size div (survives s)
+        (by rwa [Nat.sub_add_cancel (by omega : 1 ≤ p)]) lo
+        (by rwa [Nat.sub_add_cancel (by omega : 1 ≤ p)])
+    have new := lift s d (Nat.lt_of_lt_of_le hs width) room (by omega) div rank pre
+    rw [table_step, ih lr, first, one, new _ (by omega) (Nat.le_refl _),
+      ← pre _ (by omega) (Nat.le_refl _), endpt]
+
 /-- At the last cap every carry ends in a complete digit. This lets us use the
 same prefix argument at every position, including those with no trailing ones. -/
 theorem preserved (hp : 2 ≤ k+1) (cap : (k+1)^(k+1) = t) (prev : (k+1)^k = u)
@@ -110,40 +158,6 @@ theorem preserved (hp : 2 ≤ k+1) (cap : (k+1)^(k+1) = t) (prev : (k+1)^k = u)
   have half := old (2^k) (Nat.pow_lt_pow_right (by decide) (Nat.lt_succ_self _))
   rw [single (Nat.lt_succ_self _), digit, cap, prev] at half
   have ranks := (old_rank lt early half).2
-  have four : 4 ≤ 2^(k+1) := Nat.pow_le_pow_right (by decide : 0 < 2) hp
-  have one : 2^(k+1)-3+1 = 2^(k+1)-2 := by omega
-  intro j fit
-  induction j with
-  | zero => rw [table_col_zero,zero]
-  | succ r ih =>
-    by_cases pos : r = 0
-    · subst r
-      have big := Nat.pow_le_pow_right (by decide : 0 < 2) early
-      have bigger := Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.le_succ t)
-      rw [← old _ fit,table_one,table_one, Nat.mod_eq_of_lt (by omega : 2^(k+1)-3+1 < 2^(t+1)),
-        Nat.mod_eq_of_lt (by omega)]
-    have lr : r < 2^(k+1) := by omega
-    obtain ⟨s,d,hs,div,first,last⟩ := step hp fit
-    rw [Nat.pow_succ'] at div
-    rw [digit,Nat.pow_succ' (m := k+1) (n := s)] at last
-    have room : (k+1)*(k+1)^s ≤ t := by
-      rw [← Nat.pow_succ', ← cap]
-      exact Nat.pow_le_pow_right (by omega) hs
-    have at_r := (old _ lr).trans first
-    have size := table_lt t (2^(k+1)-3) r
-    rw [at_r] at size
-    have rank := ranks r (by omega) lr
-    rw [at_r] at rank
-    have endpt := old (r+1) fit
-    rw [table_step, at_r, one] at endpt
-    have small : table t (d+(2^((k+1)^s)-2)) (2^(k+1)-2) < d+2^((k+1)*(k+1)^s) := by
-      rw [endpt,last]
-      have := Nat.two_pow_pos ((k+1)*(k+1)^s)
-      have := Nat.two_pow_pos ((k+1)^s)
-      omega
-    have pre := fun i ↦ aligned_prefix (i := i) room size div (survives s) small
-    have new := lift s d hs room (by omega) div rank pre
-    rw [table_step, ih lr, first, one, new _ (by omega) (Nat.le_refl _),
-      ← pre _ (by omega) (Nat.le_refl _), endpt]
+  exact preserve_block hp (Nat.le_refl _) early (Nat.le_of_eq cap) survives old ranks lift
 
 end Laver.Dynamics.Diagonal

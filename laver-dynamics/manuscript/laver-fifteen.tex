@@ -8,7 +8,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\date{December 21, 2026. Version 0.5.0}
+\date{December 21, 2026. Version 0.6.0}
 \thanks{AI-assisted research draft prepared from a supplied manuscript.
 The research guide records dependencies and the limits of the checks.}
 \usepackage[letterpaper,textwidth=6.12in,textheight=9.28in,centering]{geometry}
@@ -1110,49 +1110,48 @@ $A*1=Y_1$, ordinary induction on $i$ proves the lemma.
 \end{proof}
 
 \begin{proof}[Proof of the diagonal formula \eqref{diag}]
-Induct on $t$ from $p$ to $T$, proving the formula modulo $2^t$.
-At $p$ the rank is one and $g*1=P$. For $p\le t<T$ take
-$h$ with $p^{h-1}<t\le p^h$. The formula at $t$ gives
-$R_t(g)=h$, since exactly the first $h$ blocks are visible.
+We induct on the number $k$ of completed blocks. At $u=p^k$
+we claim that $g*j=\Pi(j)$ for $0\le j<2^k$ and the period is
+$2^k$. For $k=1$ this is $g*1=P$ and $g*2=0$ at $p$.
 
-At level $t+1$ we first prove
+Let $1\le k<p$. From $u$ to $pu$ we carry only the prefix
+$j<2^k$. Whenever it holds at $u<t\le pu$, its last value
+is $g*E_k=U_u$. Recursion and projection of \eqref{wide} give
 \begin{equation}\label{safe}
- g*j=\Pi(j)\quad\text{as integers for }\quad
- 1\le j<2^{h-1},\quad\text{also for }j=2^{h-1}\text{ if }t=p^h .
+                 g*2^k=U_u*P=2^t-2^u .
 \end{equation}
-The first column is immediate. Given the assertion at $j-1$,
-write $r=j-1>0$. If $r$ is even, $M\mid\Pi(r)$, and
-$\Pi(r)*P=\Pi(r)+P$ by \eqref{long} on all intervening labels.
-For odd $r$ set $s=v(j)\ge1$, $w=p^s$, $D'=\Pi(r-E_s)$.
-The block endpoints give
+Indeed $F_u(P)=2^{pu}-2^u$. Thus $J_g(k)=u$ and
+$J_g(k+1)=t$ by \eqref{ld}, since $J_{2^k}(k)=k+1$ and
+$J_{2^t-2^u}(u)=t$. This gives period $2^{k+1}$.
+
+To carry the prefix from $t$ to $t+1$ for $u\le t<pu$,
+take $1\le r<2^k$ and put $A=g*r$. At $t=u$ the bound
+$R_t(A)\le u$ is automatic. Otherwise $J_r(k)\ge k+1$
+since $r$ is nonzero in $A_{k+1}$, and
 \[
- pw\le t,\qquad 2^{pw}\mid D',\qquad
- \Pi(r)=D'+U_w,\qquad \Pi(j)=D'+F_w(P)<2^t .
+                 J_A(u)=J_g(J_r(k))=t.
 \]
-At the old level the row $A=\Pi(r)$ satisfies $A*P=\Pi(j)$
-by recursion in row $g$. At $pw$ its rank is $p$ and its first
-$P$ entries are repetitions by \eqref{wide}. Strict increase
-through the displayed endpoint forces $A*i=D'+F_w(i)$ at $t$
-for $1\le i\le P$. Lemma~\ref{lift} now gives the same endpoint
-at $t+1$, proving \eqref{safe}.
+Thus $R_t(A)\le u\le T/p$ throughout. In the first descent of
+Lemma~\ref{lift} the exceptional label $g$ always has slack,
+since $g*2^{p-1}=0$ modulo $2^u$ by the period at $u$.
 
-Put $u=p^{h-1}$ and $Z=g*2^{h-1}$ at the new level. Then
-$v(Z)=u$ and $J_Z(u)=J_g(h)$ since
-$J_{2^{h-1}}(h-1)=h$. If $t<p^h$, the geometric lower bound
-gives $J_g(h)=t+1$. Hence $Z=2^{t+1}-2^u$ by the first two
-zero bits of $Z-1$. The rank stays $h$, and every later
-nonzero entry in the period lies in the upper half. This is
-exactly the extension of the last visible block by one bit.
+Induct on the column, starting with $g*1=P$. To pass from $r$
+to $r+1<2^k$, put $s=v(r+1)$ and $w=p^s$. The digits give
+\[
+ A=D'+U_w,\quad \Pi(r+1)=D'+2^{pw}-2^w,\quad 2^{pw}\mid D'.
+\]
+At $t$, recursion gives $A*P=\Pi(r+1)$. At $pw\le u$ the
+row $U_w$ has period $M$ by \eqref{wide}. Hence the entries
+of $A$ through $P$ lie strictly between $D'$ and $D'+2^{pw}$.
+Projection determines each entry and Lemma~\ref{lift} preserves
+them, including for $s=0$. Recursion proves the next column.
 
-If $t=p^h$, \eqref{safe} instead gives $Z=2^t-2^u$, so
-$J_Z(u)=t$. Thus $J_g(h)=t$ and $g*2^h=2^t$.
-All entries preceding this midpoint are low, and all subsequent
-nonzero entries in the doubled period are high. Projection
-therefore gives precisely the first bit of the next block.
-This completes the induction, and generation by $1$ proves the
-homomorphism assertion.
+At $pu$ the upper half of the period starts at $2^{pu}-2^u$
+by \eqref{safe}. Strict increase and projection to $u$ give
+$g*(2^k+j)=2^{pu}-2^u+\Pi(j)$ for $0\le j<2^k$.
+This completes the induction. At $T$ the period is $M$,
+so left distributivity gives the asserted embedding.
 \end{proof}
-
 
 \subsection{One more bit}\label{more}
 
@@ -1169,34 +1168,25 @@ In $A_{T+1}$,
 In particular $J_g(p)=T$ is an exact hit.
 \end{proposition}
 \begin{proof}
-We can treat every carry alike. For $1\le r<P+1$ put $A=\Pi(r)$
-and $u=p^{p-1}$. Since $R_p(r)<p$, we have $J_r(p-1)\ge p$, so
-\[
- J_A(u)=J_{g*r}(J_g(p-1))=J_g(J_r(p-1))=T .
-\]
-Thus $R_T(A)\le u$ for every such row. This also handles the
-exception $i=g$ in the first descent, since $g*2^{p-1}=2^T-2^u$
-vanishes modulo $2^u$.
-
-Induct on the column, starting with $g*1=P$. To pass from $r$ to
-$r+1<M$, let $s=v(r+1)$, $w=p^s$. The digits give
-\[
- A=D'+U_w,\quad \Pi(r+1)=D'+2^{pw}-2^w,\quad 2^{pw}\mid D'.
-\]
-At level $T$, recursion gives $A*P=\Pi(r+1)$. At $pw$ the
-row $U_w$ has period $M$ by \eqref{wide}. Thus through column
-$P$ the entries of $A$ lie strictly between $D'$ and $D'+2^{pw}$.
-Projection determines each of them. Lemma~\ref{lift} preserves
-this prefix, including when $s=0$. Recursion now gives the new
-column. In particular $g*2^{p-1}=2^T-2^u$ still holds. As in
-the preceding proof this forces $J_g(p)=T$ and the doubled row.
+Now use the same column induction with $k=p$ at $t=T$.
+This time put $u=p^{p-1}$. By \eqref{safe},
+$g*2^{p-1}=2^T-2^u$ and $J_g(p-1)=u$.
+Every $0<r<M$ has $J_r(p-1)\ge p$, so again
+$J_{g*r}(u)=T$. The exceptional product vanishes modulo $2^u$
+as before. Thus all $M$ entries stay low. At $T+1$ the
+unchanged halfway entry gives $J_g(p)=J_{2^T-2^u}(u)=T$.
+Hence $g*M=2^T$, the period doubles and projection determines
+the upper half.
 \end{proof}
 
-The Lean theorem \texttt{diagonal\_and\_drops} checks this passage
-from the old diagonal, the unshifted short-label bound and strict
-transitions of Lemma~\ref{strict}, and the alternatives in
-Lemma~\ref{weak} with the two entries above. These inputs remain
-to be proved in Lean. No value at $T+1$ is assumed.
+The Lean theorem \texttt{diagonal\_256} derives \eqref{diag},
+the embedding and Proposition~\ref{plus} from two finite inputs.
+For $1\le i<g$ at $T$, it needs rank below $p$ or a strict
+transition as in Lemma~\ref{strict}. For $w=p^s$, $2\le s<p$,
+it needs the alternatives of Lemma~\ref{weak} with the two
+adjacent entries for the exception. These inputs remain open
+in Lean. The case $s=1$ follows by projection, using the first
+two completed blocks for $g$ and the identity row for $P$.
 
 To compute all the ranks, apply Corollary~\ref{single} at $T$,
 with $s=128$ and $d=p^{128}=2^{1024}$, a square scale.
