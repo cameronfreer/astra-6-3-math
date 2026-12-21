@@ -254,8 +254,8 @@ theorem exists_chain {r s : ℕ} {K : ∀ {d}, Choice d → ℕ → ℕ → Set 
     (hK : ∀ {d} (C : Choice d) i b, sampled C r (1+s) i b ⊆ K C i b) :
     ∃ U : Type, Nonempty (EdgeChain U r s) := by
   choose d long C n u hu hp using h
-  let L : Lists := ⟨d, long, C, fun k => Passes.basic (hp k) (hK (C k))⟩
-  exact ⟨_, ⟨L.edgeChain ultra fun k => Passes.cert (hu k) (hp k) (hK (C k))⟩⟩
+  let L : Lists := ⟨d, long, C⟩
+  exact ⟨_, ⟨L.edgeChain ultra (fun k => Passes.basic (hp k) (hK (C k))) fun k => Passes.cert (hu k) (hp k) (hK (C k))⟩⟩
 
 /-- Projection through the next sample gives ZFC without Power Set. -/
 theorem zfcMinus_of_lists {r m : ℕ} (hr : 1 ≤ r) (hm : 1 ≤ m)

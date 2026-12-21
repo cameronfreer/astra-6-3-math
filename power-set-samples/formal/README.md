@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last five modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 35 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those five, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last six modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those six, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -13,7 +13,7 @@ Lean 4.36.0. The last five modules in the table use Mathlib. The others use no e
 | [FiniteLists](FiniteLists.lean) | Finite samples satisfying `OneLabel` at every depth |
 | [Classes](Classes.lean) | Definability with constants, and the tactic `dfn` |
 | [Strong](Strong.lean) | `SetChain`, the two principles used by the interpretation, and late rows |
-| [Clauses](Clauses.lean) | The six-vertex clauses give a `SetChain` |
+| [Clauses](Clauses.lean) | The cycle argument (`Sixes`). The six-vertex clauses give a `SetChain` |
 | [Edges](Edges.lean) | The diameter-edge condition gives a `SetChain` |
 | [Bounds](Bounds.lean) | Definable functions on initial segments are bounded, the first limit, canonical labels |
 | [Subsets](Subsets.lean) | Canonical labels of subsets of an initial segment are bounded |
@@ -23,15 +23,20 @@ Lean 4.36.0. The last five modules in the table use Mathlib. The others use no e
 | [Cycle](Cycle.lean) | A certificate gives the relation space of clause (b) on finite samples |
 | [Model](Model.lean) | A chain with the six-vertex clauses, built from a long well-order |
 | [Lists](Lists.lean) | The finite lists of the papers, `Choice.Passes`, and ultraproducts for both rules |
+| [Squares](Squares.lean) | One motion. Squares, blocks, and the zero test between blocks |
+| [Codes](Codes.lean) | Pair codes from different blocks, composition and `six_steps` |
+| [Motion](Motion.lean) | `MotionChain`, every sixth sample as a `Chain`, `fast`, and the resulting `SetChain` |
+| [OneMotion](OneMotion.lean) | Finite lists with an origin, `Choice.OneMotion`, and their ultraproduct |
 | [Ordinals](Ordinals.lean) | The small ordinals are such an order |
 | [Compactness](Compactness.lean) | `zfcMinus_of_lists` and `zfc_of_lists` |
 | [Existence](Existence.lean) | `exists_list`, passing lists of every length |
 | [Simplex](Simplex.lean) | The diameter-edge condition in Euclidean space, `Edge.Passes`, and the resulting models |
 | [EdgeExistence](EdgeExistence.lean) | Simplices with the two lengths, and lists satisfying the condition |
+| [MotionExistence](MotionExistence.lean) | Lists for one motion, and the resulting models |
 
 ## Reading the main theorems
 
-The two rules have parallel statements, for the six-vertex rule in `Compactness` and `Existence` and for diameter edges in `Simplex` and `EdgeExistence`.
+The three rules have parallel statements, for the six-vertex rule in `Compactness` and `Existence` for diameter edges in `Simplex` and `EdgeExistence`, and for one motion in `MotionExistence`.
 
 `zfc_of_lists` assumes that for each `m` some list of length at least `m` passes with delay `s ≥ 1`, and gives a model of ZFC. `Choice.Passes` states clauses (i), (a) and (b) for all tables generated from constants, order and nonincidence over the integers. A list that passes with the rational spaces of the papers also passes here, because there are fewer faces to test. The statement does not mention PA or definable classes. `exists_list` proves the hypothesis, and Lean can prove the conclusion directly, so the substance is the construction `Lists.chain` followed by `SetChain.zfc`.
 

@@ -7,11 +7,24 @@ open Classical
 
 namespace Samples
 
+/-- The rows of a family are nested below `h`, and different rows differ there,
+not counting `a`. If `s = 0` the difference must also be found by an available
+relation, which selects members of the larger row missing from the smaller. -/
+structure Chain.Differ {U : Type u} (C : Chain U) (s : Nat) (Row : U → U → Prop) (Φ : U → Prop)
+    (a h : U) : Prop where
+  nested : ∀ t t', Φ t → Φ t' →
+    (∀ k, ¬C.lt h k → Row t k → Row t' k) ∨ ∀ k, ¬C.lt h k → Row t' k → Row t k
+  apart : ∀ t t', Φ t → Φ t' → (¬∀ k, ¬k = a → (Row t k ↔ Row t' k)) →
+    ∃ k, ¬C.lt h k ∧ ¬(Row t k ↔ Row t' k)
+  wit : 1 ≤ s ∨ ∃ W, C.Avail W ∧ ∀ t t', Φ t → Φ t' → (∀ k, ¬C.lt h k → Row t k → Row t' k) →
+    (∃ k, ¬C.lt h k ∧ Row t' k ∧ ¬Row t k) →
+    (∃ k, W k t') ∧ ∀ k, W k t' → ¬C.lt h k ∧ Row t' k ∧ ¬Row t k
+
 /-- A chain with a relation `Row` satisfying two principles. Bounded classes
 are rows of arbitrarily late labels. A family of rows is bounded if its rows
-are nested and any two of them differ below a fixed `h` on the sample `s+1`
-stages after their indices. Membership of `z 0`, and nonmembership of the
-other labels `z i`, can be used by the rule to mark the family. -/
+are nested and differ below some `h`. Membership of `z 0`, and nonmembership of
+the other labels `z i`, can be used by the finite rule to mark the family. The
+number `s` is the delay, and Power Set needs `1 ≤ s`. -/
 structure SetChain (U : Type u) (s : Nat) extends Chain U where
   Row : U → U → Prop
   avail_Row : toChain.Avail (fun t x => Row t x)
@@ -21,14 +34,10 @@ structure SetChain (U : Type u) (s : Nat) extends Chain U where
     ∀ h, ∃ t, lt h t ∧ ∀ x, Row t x ↔ A x
   bounded : ∀ {Φ : U → Prop}, toChain.Def toChain.Pt (fun e : Fin 1 → U => Φ (e 0)) →
     ∀ {z : Fin 6 → U}, (∀ i, toChain.Pt (z i)) → (∀ i j, z i = z j → i = j) →
-    ∀ h, (∀ i, lt h (z i)) →
+    ∀ {h}, toChain.Pt h → (∀ i, lt h (z i)) →
     (∀ t t', (∀ k, ¬k = z 0 → (Row t k ↔ Row t' k)) → Φ t → Φ t') →
     (∀ t, Φ t → ∀ i, i ≠ 0 → ¬Row t (z i)) →
-    (∀ j, 4 ≤ j → ∀ t t', D j t → D j t' → Φ t → Φ t' →
-      (¬∀ k, ¬k = z 0 → (Row t k ↔ Row t' k)) →
-      (∃ k, D (j+1+s) k ∧ ¬lt h k ∧ ¬(Row t k ↔ Row t' k)) ∧
-        ((∀ k, ¬lt h k → Row t k → Row t' k) ∨ ∀ k, ¬lt h k → Row t' k → Row t k)) →
-    ∃ g, ∀ t, Φ t → ∀ k, Row t k → ¬lt g k
+    toChain.Differ s Row Φ (z 0) h → ∃ g, ∀ t, Φ t → ∀ k, Row t k → ¬lt g k
 
 namespace Chain
 variable {U : Type u} {C : Chain U}
@@ -64,7 +73,7 @@ theorem face {R : U → U → Prop} {j a : _} (n : Nat) (ne : ∃ x, C.D j x ∧
   · dsimp only; rw [bit_true k]
     rcases bit_cases (R z a) with ⟨_, e⟩ | ⟨_, e⟩ <;> omega
 
-theorem le_top {i c x} (h : ∀ x, C.D i x → ¬C.lt c x) (hx : C.D i x) {y} (l : ¬C.lt x y) :
+theorem le_top {D : U → Prop} {c x} (h : ∀ x, D x → ¬C.lt c x) (hx : D x) {y} (l : ¬C.lt x y) :
     ¬C.lt c y := fun k => by
   rcases C.tri c x with e | e | e
   · exact h x hx e
@@ -104,6 +113,38 @@ theorem late_of {Row : U → U → Prop} (hR : C.Avail (fun t x => Row t x))
     exact .rel hT (.var 0) (.con hc))
   obtain ⟨t, l, k⟩ := late hU b1 h0
   exact no t l k
+
+/-- Two different rows of the family, both indexed in `D j`, differ on the
+sample `s+1` stages later. -/
+theorem Differ.at {s : Nat} {Row : U → U → Prop} (hR : C.Avail (fun t x => Row t x))
+    {Φ : U → Prop} {a h : U} (hh : C.Pt h) (d : C.Differ s Row Φ a h) {j} (hj : 3 ≤ j) {t t' : U}
+    (ht : C.D j t) (ht' : C.D j t') (f : Φ t) (f' : Φ t')
+    (ne : ¬∀ k, ¬k = a → (Row t k ↔ Row t' k)) :
+    (∃ k, C.D (j+1+s) k ∧ ¬C.lt h k ∧ ¬(Row t k ↔ Row t' k)) ∧
+      ((∀ k, ¬C.lt h k → Row t k → Row t' k) ∨ ∀ k, ¬C.lt h k → Row t' k → Row t k) := by
+  have step : ∀ {t t'}, C.D j t → C.D j t' → Φ t → Φ t' →
+      (∀ k, ¬C.lt h k → Row t k → Row t' k) → (∃ k, ¬C.lt h k ∧ Row t' k ∧ ¬Row t k) →
+      ∃ k, C.D (j+1+s) k ∧ ¬C.lt h k ∧ Row t' k ∧ ¬Row t k := by
+    intro t t' ht ht' f f' sub ⟨k, lk, r, n⟩
+    rcases d.wit with hs | ⟨W, hW, w⟩
+    · have h1 : C.Avail (fun k t => ¬C.lt h k ∧ Row t k) :=
+        Def.avail (.and (.not (.lt (.con hh) (.var 0))) (.rel hR (.var 1) (.var 0)))
+      have h2 : C.Avail (fun k t => ¬Row t k) := Def.avail (.not (.rel hR (.var 1) (.var 0)))
+      obtain ⟨k, hk, q, n⟩ := h1.two_steps h2 hj ht' ht ⟨k, ⟨lk, r⟩, n⟩
+      exact ⟨k, mono (by omega) hk, q.1, q.2, n⟩
+    · obtain ⟨e, all⟩ := w t t' f f' sub ⟨k, lk, r, n⟩
+      obtain ⟨m, hm, wm, _⟩ := hW.least ht' e
+      exact ⟨m, mono (by omega) hm, all m wm⟩
+  have o := d.nested t t' f f'
+  obtain ⟨k, lk, n⟩ := d.apart t t' f f' ne
+  refine ⟨?_, o⟩
+  rcases o with o | o
+  · obtain ⟨k, hk, lk, r, n⟩ := step ht ht' f f' o ⟨k, lk, Classical.byContradiction fun q =>
+      n ⟨o k lk, fun e => Classical.byContradiction fun m => q ⟨e, m⟩⟩⟩
+    exact ⟨k, hk, lk, fun e => n (e.2 r)⟩
+  · obtain ⟨k, hk, lk, r, n⟩ := step ht' ht f' f o ⟨k, lk, Classical.byContradiction fun q =>
+      n ⟨fun e => Classical.byContradiction fun m => q ⟨e, m⟩, o k lk⟩⟩
+    exact ⟨k, hk, lk, fun e => n (e.1 r)⟩
 
 end Chain
 

@@ -24,7 +24,6 @@ noncomputable def lists {s : ℕ} (h : Unbounded s) : Lists where
   d k := (h k).choose
   long k := (h k).choose_spec.1
   C k := (h k).choose_spec.2.choose
-  basic k := (h k).choose_spec.2.choose_spec.basic
 
 /-- The chain obtained from the lists. -/
 noncomputable def limitChain {s : ℕ} (h : Unbounded s) :=

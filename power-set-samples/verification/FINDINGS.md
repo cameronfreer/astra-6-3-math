@@ -10,11 +10,16 @@
 * The two finite rules enter the interpretation only through two principles. Bounded classes are rows arbitrarily late, and a definable family of nested rows is bounded if its rows differ early enough. For the diameter-edge condition both hold for rows without their greatest member.
 * For that condition one list and one simplex work for either tested sample and every target spanned by labels up to the anchor.
 * For the six-vertex rule the anchor of clause (b) can be `max F` in both uses. This agrees with the restriction allowed in the theorem of [One more sample](../papers/One_more.tex).
+* For one motion the block lemma is needed only as a test for zero. Potentials with values one, zero and minus one separate two different blocks, so powers of ten are not needed.
+* In the pair codes it is enough to read the first row member in each block. The first two members are used only in the two-stage bound.
+* Every sixth sample of a chain for one motion satisfies the rule with two costs, after enlarging the tables to all bounded ones with available level sets. The formula interpretation is then the same.
+* The Power Set step for one motion can be separated from the cuts. Any family of rows nested below $h$ is copied with each $d\le h$ replaced by a label for $\{d\}$, and the two-stage bound applies to the copies.
+* One list passes both the six-vertex rule and the rule with one motion, for every delay.
 
 ## Open checks
 
 * Independent review of [III](../papers/Unary_threshold.tex), Section 4, where two places are filled after the next size is known.
 * Formalization of the comparison of arithmetic, including the upper bounds in the right set theories.
-* Diameter edges with arbitrary lengths, where real tables replace integer ones, and the rule with one repeated motion.
+* Diameter edges with arbitrary lengths, where real tables replace integer ones.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.

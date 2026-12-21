@@ -78,7 +78,9 @@ def toSetChain (C : EdgeChain U r s) (hr : 1 ≤ r) : SetChain U s where
   limit := C.limit
   late := late
   bounded := by
-    intro Φ hΦ z hz _ h lo inv _ nest
+    intro Φ hΦ z hz _ h hh lo inv _ diff
+    have nest := fun j hj t t' ht ht' f f' ne =>
+      diff.at (j := j) (t := t) (t' := t') (avail_Trim (C := C)) hh hj ht ht' f f' ne
     have hR := avail_Trim (C := C)
     generalize hb : z 0 = b at *
     have pb : C.Pt b := hb ▸ hz 0

@@ -12,6 +12,8 @@ The step from three to four samples rests on a bound for common witnesses ([Lemm
 
 **The diameter-edge condition is treated in the same way.** Lean states it with points in Euclidean space, the two prescribed lengths and orthogonal projection, and proves the [corresponding implications](formal/Simplex.lean) and the [existence of lists](formal/EdgeExistence.lean).
 
+**One repeated cost suffices.** For the rule with squares in place of products, Lean proves the [same implications](formal/MotionExistence.lean) and that lists exist. This is the matrix form of [One label and one motion](papers/One_motion_threshold.pdf). Its equivalence with shortest paths under a Euclidean motion is not in Lean.
+
 The equivalences with arithmetic theories are paper proofs. Lean does check that [passing lists exist](formal/Existence.lean) at every length and for every delay, with sizes in any unbounded set. That proof uses more than ZFC, so it does not give the upper bounds, and strictness is not formalized. Since Lean's logic already proves that ZFC has a model, the content of these implications is the construction from the lists.
 
 | Paper | Contribution |

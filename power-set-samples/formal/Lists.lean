@@ -123,25 +123,28 @@ def EdgeCert (r s : Nat) : Prop := ∀ {i A b}, i + 2 ≤ d → C.D i b → C.Vi
   Nested (· < ·) C.E (C.D (i+r+1+s)) (fun t => C.D (i+r) t ∧ C.tables.Face (i+2) A b t) b →
   ∃ g, C.D (i+1) g ∧ ∀ x, C.tables.Face (i+2) A b x → x < g
 
-/-- The list passes the three tests, with delay `s` in (b). Faces are sets of
-maximizers of visible integer columns, together with the empty set. -/
-structure Passes (s : Nat) : Prop where
-  first : ∀ {i A a}, i + 2 ≤ d → C.D i a → C.Vis (i+2) A →
+/-- The three tests for tables in the class `W`, with delay `s` in (b). Faces
+are sets of maximizers of integer columns in `W`, together with the empty set. -/
+structure Tests (W : Nat → (Nat → Nat → Int) → Prop) (s : Nat) : Prop where
+  first : ∀ {i A a}, i + 2 ≤ d → C.D i a → W (i+2) A →
     (∃ x, C.tables.Face (i+2) A a x) →
     ∃ m, C.D (i+1) m ∧ C.tables.Face (i+2) A a m ∧ ∀ x, C.tables.Face (i+2) A a x → m ≤ x
-  row : ∀ {i A a}, i + 2 ≤ d → C.D i a → C.Vis (i+2) A →
+  row : ∀ {i A a}, i + 2 ≤ d → C.D i a → W (i+2) A →
     (∀ x, C.tables.Face (i+2) A a x → ∃ c, C.D i c ∧ x ≤ c) →
     ∃ t, C.D (i+1) t ∧ (∀ c, C.D i c → c < t) ∧
       ∀ x, C.D (i+2) x → (C.E t x ↔ C.tables.Face (i+2) A a x)
   empty : ∀ {i}, i + 2 ≤ d →
     ∃ t, C.D (i+1) t ∧ (∀ c, C.D i c → c < t) ∧ ∀ x, C.D (i+2) x → ¬C.E t x
-  six : ∀ {i A a}, i + 2 ≤ d → C.D i a → C.Vis (i+2) A →
+  six : ∀ {i A a}, i + 2 ≤ d → C.D i a → W (i+2) A →
     (∀ x, C.tables.Face (i+2) A a x → ∀ c, C.D i c → c < x) →
     ∀ K Y : List Nat, Y.Nodup → (∀ k, k ∈ K ↔ C.D (i+2+s) k ∧ ∃ c, C.D i c ∧ k ≤ c) →
       (∀ t, t ∈ Y ↔ C.D (i+1) t ∧ C.tables.Face (i+2) A a t) → Cycle.SixVertex C.E K Y →
       ∀ x, C.tables.Face (i+2) A a x → ∃ g, C.D (i+1) g ∧ x ≤ g
 
-theorem Passes.basic {C : Choice d} {s} (h : C.Passes s) : C.Basic where
+/-- The list passes the tests for the six-vertex rule. -/
+abbrev Passes (s : Nat) : Prop := C.Tests C.Vis s
+
+theorem Tests.basic {C : Choice d} {s} (h : C.Passes s) : C.Basic where
   first := h.first
   row hi ha hA _ b :=
     let ⟨t, ht, _, r⟩ := h.row hi ha hA fun x hx => ⟨_, ha, b x hx⟩
@@ -205,8 +208,8 @@ theorem exists_top (i) : ∃ m, C.D i m ∧ ∀ x, C.D i x → x ≤ m := by
   exact ⟨m, hm, fun z hz => by have := l z hz; omega⟩
 
 /-- Clause (b) for a certified face, at the anchor `max F`. -/
-theorem Passes.certified {C : Choice d} {s} (h : C.Passes s) {i A c} (hi : i + 2 ≤ d)
-    (hc : C.D i c) (tc : ∀ x, C.D i x → ¬c < x) (hA : C.Vis (i+2) A)
+theorem Tests.certified {C : Choice d} {W s} (h : C.Tests W s) {i A c} (hi : i + 2 ≤ d)
+    (hc : C.D i c) (tc : ∀ x, C.D i x → ¬c < x) (hA : W (i+2) A)
     (ab : ∀ x, C.tables.Face (i+2) A c x → c < x)
     (cert : Certificate (· < ·) C.E (fun k => C.D (i+2+s) k ∧ ¬c < k)
       (fun t => C.D (i+1) t ∧ C.tables.Face (i+2) A c t)) :
@@ -280,12 +283,11 @@ theorem big_fin_ex {n} {P : Fin n → Nat → Prop} : F.big (fun k => ∃ i, P i
 
 end Ultra
 
-/-- Lists of unbounded length satisfying the common conditions. -/
+/-- Lists of unbounded length. -/
 structure Lists where
   d : Nat → Nat
   long : ∀ k, k ≤ d k
   C : ∀ k, Choice (d k)
-  basic : ∀ k, (C k).Basic
 
 namespace Lists
 variable (L : Lists) (F : Ultra)
@@ -352,29 +354,34 @@ theorem big_all {i} {P : Nat → Nat → Prop} :
 theorem deep (i : Nat) : F.big fun k => i ≤ L.d k :=
   F.mono (fun k h => Nat.le_trans h (L.long k)) (F.tail i)
 
-/-- A table with standard values, given by visible tables on the lists. -/
-def Repr (L : Lists) (F : Ultra) (i : Nat) (A : L.Point F → L.Point F → Int)
+/-- A table with standard values, given by tables on the lists in the classes `W`. -/
+def Repr (L : Lists) (F : Ultra) (W : Nat → Nat → (Nat → Nat → Int) → Prop) (i : Nat) (A : L.Point F → L.Point F → Int)
     (B : Nat → Nat → Nat → Int) : Prop :=
-  (F.big fun k => (L.C k).Vis i (B k)) ∧
+  (F.big fun k => W k i (B k)) ∧
     ∀ x y, L.D F i x → L.D F i y → F.big fun k => B k (x.at_ k) (y.at_ k) = A x y
 variable (L F) in
-def Vis (i : Nat) (A : L.Point F → L.Point F → Int) : Prop := ∃ B, L.Repr F i A B
+def Vis (i : Nat) (A : L.Point F → L.Point F → Int) : Prop :=
+  ∃ B, L.Repr F (fun k => (L.C k).Vis) i A B
 
 theorem mono {i} {x : L.Point F} (h : L.D F i x) : L.D F (i+1) x :=
   F.mono (fun k => (L.C k).D_mono) h
 theorem mono2 {i} {x : L.Point F} (h : L.D F i x) : L.D F (i+2) x := mono (mono h)
 
 /-- Relations defined pointwise from visible bits are visible. -/
-theorem vis_bit {i} {R : Nat → Nat → Nat → Prop}
-    (h : F.big fun k => (L.C k).Vis i fun x y => bit (R k x y)) :
-    L.Vis F i fun x y => bit (F.big fun k => R k (x.at_ k) (y.at_ k)) := by
-  refine ⟨_, h, fun x y _ _ => ?_⟩
+theorem repr_bit {W : Nat → Nat → (Nat → Nat → Int) → Prop} {i} {R : Nat → Nat → Nat → Prop}
+    (h : F.big fun k => W k i fun x y => bit (R k x y)) :
+    L.Repr F W i (fun x y => bit (F.big fun k => R k (x.at_ k) (y.at_ k))) fun k x y => bit (R k x y) := by
+  refine ⟨h, fun x y _ _ => ?_⟩
   rcases bit_cases (F.big fun k => R k (x.at_ k) (y.at_ k)) with ⟨r, e⟩ | ⟨r, e⟩
   · dsimp only; rw [e]; exact F.mono (fun _ => bit_true) r
   · dsimp only; rw [e]; exact F.mono (fun _ => bit_false) (F.big_not.2 r)
 
+theorem vis_bit {i} {R : Nat → Nat → Nat → Prop}
+    (h : F.big fun k => (L.C k).Vis i fun x y => bit (R k x y)) :
+    L.Vis F i fun x y => bit (F.big fun k => R k (x.at_ k) (y.at_ k)) := ⟨_, repr_bit h⟩
+
 /-- Faces are computed on the lists. -/
-theorem face {j A B} (h : L.Repr F j A B) {a : L.Point F} (ha : L.D F j a) (x : L.Point F) :
+theorem face {W j A B} (h : L.Repr F W j A B) {a : L.Point F} (ha : L.D F j a) (x : L.Point F) :
     (L.D F j x ∧ ∀ z, L.D F j z → A z a ≤ A x a) ↔
       F.big fun k => (L.C k).tables.Face j (B k) (a.at_ k) (x.at_ k) := by
   constructor
@@ -402,7 +409,7 @@ theorem request {i} {P : Nat → Nat → Prop}
     (h : F.big fun k => ∃ x, (L.C k).D i x ∧ P k x) :
     ∃ x, L.D F i x ∧ F.big fun k => P k (x.at_ k) := big_ex.1 h
 
-theorem rows' {i A B a} (h : L.Repr F (i+2) A B) (ha : L.D F i a)
+theorem rows' (hb : ∀ k, (L.C k).Basic) {i A B a} (h : L.Repr F (fun k => (L.C k).Vis) (i+2) A B) (ha : L.D F i a)
     (ne : ∃ x, L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z a ≤ A x a)
     (b : ∀ x, (L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z a ≤ A x a) → ¬L.lt F a x) :
     ∃ t, L.D F (i+1) t ∧
@@ -415,11 +422,11 @@ theorem rows' {i A B a} (h : L.Repr F (i+2) A B) (ha : L.D F i a)
   obtain ⟨t, ht, r⟩ := request (F.mp (F.and (deep (L := L) (i+2)) (F.and ha (F.and h.1
       (F.and low ((face h (mono2 ha) x).1 hx)))))
     fun k ⟨d, ha, v, low, f⟩ =>
-      (L.basic k).row d ha v ⟨_, f⟩ fun x hx => Nat.le_of_not_lt (low x hx.1 hx))
+      (hb k).row d ha v ⟨_, f⟩ fun x hx => Nat.le_of_not_lt (low x hx.1 hx))
   exact ⟨t, ht, fun x hx => (F.big_iff.1 (big_all.1 r x hx)).trans
     (face h (mono2 ha) x).symm⟩
 
-theorem rows {s} (hp : ∀ k, (L.C k).Passes s) {i A B a} (h : L.Repr F (i+2) A B) (ha : L.D F i a)
+theorem rows {W : Nat → Nat → (Nat → Nat → Int) → Prop} {s} (hp : ∀ k, (L.C k).Tests (W k) s) {i A B a} (h : L.Repr F W (i+2) A B) (ha : L.D F i a)
     (b : ∀ x, (L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z a ≤ A x a) →
       ∃ c, L.D F i c ∧ ¬L.lt F c x) :
     ∃ t, L.D F (i+1) t ∧ (∀ c, L.D F i c → L.lt F c t) ∧
@@ -436,25 +443,43 @@ theorem rows {s} (hp : ∀ k, (L.C k).Passes s) {i A B a} (h : L.Repr F (i+2) A 
   exact ⟨t, ht, big_all.1 r1, fun x hx => (F.big_iff.1 (big_all.1 r2 x hx)).trans
     (face h (mono2 ha) x).symm⟩
 
+theorem lt_irrefl (x : L.Point F) : ¬L.lt F x x := fun h => F.proper (F.mono (fun _ => Nat.lt_irrefl _) h)
+theorem lt_trans {x y z : L.Point F} (h : L.lt F x y) (k : L.lt F y z) : L.lt F x z :=
+  F.mono (fun _ h => Nat.lt_trans h.1 h.2) (F.and h k)
+theorem lt_tri (x y : L.Point F) : L.lt F x y ∨ x = y ∨ L.lt F y x := by
+  have := F.big_or.1 (F.all fun k => Nat.lt_trichotomy (x.at_ k) (y.at_ k))
+  exact this.imp id fun h => (F.big_or.1 h).imp big_eq.1 id
+theorem E_lt {t x : L.Point F} (h : L.E F t x) : L.lt F x t := F.mono (fun k h => ((L.C k).E_lt h).2) h
+
 variable (L F) in
-noncomputable def rule (n : Nat) : Rule (L.Point F) where
+noncomputable def p : L.Point F := exists_first.choose
+variable (L F) in
+noncomputable def q : L.Point F := exists_upper.choose
+theorem p_spec : F.big fun k => (L.p F).at_ k = 1 := exists_first.choose_spec
+theorem q_spec : F.big fun k => (L.q F).at_ k = (L.C k).n (L.d k) + 1 := exists_upper.choose_spec
+theorem p_mem : L.D F 0 (L.p F) := F.mono (fun k h => by rw [h]; exact (L.C k).one_mem 0) p_spec
+theorem q_mem : L.D F 0 (L.q F) := F.mono (fun k h => by rw [h]; exact (L.C k).tables.q_mem) q_spec
+theorem p_lt_q : L.lt F (L.p F) (L.q F) :=
+  F.mono (fun k h => by rw [h.1, h.2]; exact (L.C k).tables.p_lt_q) (F.and p_spec q_spec)
+theorem p_le {i} {x : L.Point F} (hx : L.D F i x) : ¬L.lt F x (L.p F) :=
+  F.big_not.1 (F.mono (fun k h => by
+    have := (L.C k).D_pos h.1; have e : (L.p F).at_ k = 1 := h.2; omega) (F.and hx p_spec))
+
+variable (L F) in
+noncomputable def rule (hb : ∀ k, (L.C k).Basic) (n : Nat) : Rule (L.Point F) where
   lt := L.lt F
-  irrefl x h := F.proper (F.mono (fun _ => Nat.lt_irrefl _) h)
-  trans h k := F.mono (fun _ h => Nat.lt_trans h.1 h.2) (F.and h k)
-  tri x y := by
-    have := F.big_or.1 (F.all fun k => Nat.lt_trichotomy (x.at_ k) (y.at_ k))
-    exact this.imp id fun h => (F.big_or.1 h).imp big_eq.1 id
+  irrefl := lt_irrefl
+  trans := lt_trans
+  tri := lt_tri
   d := n
   D := L.D F
   mono := mono
-  p := exists_first.choose
-  q := exists_upper.choose
-  p_mem := F.mono (fun k h => by rw [h]; exact (L.C k).one_mem 0) exists_first.choose_spec
-  q_mem := F.mono (fun k h => by rw [h]; exact (L.C k).tables.q_mem) exists_upper.choose_spec
-  p_lt_q := F.mono (fun k h => by rw [h.1, h.2]; exact (L.C k).tables.p_lt_q)
-    (F.and exists_first.choose_spec exists_upper.choose_spec)
-  p_le hx := F.big_not.1 (F.mono (fun k h => by
-    have := (L.C k).D_pos h.1; have := h.2; omega) (F.and hx exists_first.choose_spec))
+  p := L.p F
+  q := L.q F
+  p_mem := p_mem
+  q_mem := q_mem
+  p_lt_q := p_lt_q
+  p_le := p_le
   Vis := L.Vis F
   ext := fun e ⟨B, v, h⟩ => ⟨B, v, fun x y hx hy => e x y hx hy ▸ h x y hx hy⟩
   const {i} c _ := ⟨fun _ _ _ => c, F.mono (fun _ => .const c) (deep i), fun _ _ _ _ => F.all fun _ => rfl⟩
@@ -485,7 +510,7 @@ noncomputable def rule (n : Nat) : Rule (L.Point F) where
     have := (q.2 (x.at_ k) (y.at_ k)).2 _ hz
     omega
   E := L.E F
-  E_lt h := F.mono (fun k h => ((L.C k).E_lt h).2) h
+  E_lt := E_lt
   vis_E {i} _ := by
     have v := F.mono (fun k h => (L.C k).incidence.vis_E (i := i) h) (deep (L := L) (F := F) (i+5))
     exact ⟨vis_bit (F.mono (fun _ h => h.1) v), vis_bit (F.mono (fun _ h => h.2) v)⟩
@@ -493,16 +518,16 @@ noncomputable def rule (n : Nat) : Rule (L.Point F) where
     rintro i A a _ ha ⟨⟨B, h⟩, _⟩ ⟨x, hx⟩
     have fx := (face h (mono2 ha) x).1 hx
     obtain ⟨m, hm, r⟩ := request (F.mp (F.and (deep (L := L) (i+2)) (F.and ha (F.and h.1 fx)))
-      fun k ⟨d, ha, v, f⟩ => (L.basic k).first d ha v ⟨_, f⟩)
+      fun k ⟨d, ha, v, f⟩ => (hb k).first d ha v ⟨_, f⟩)
     obtain ⟨r1, r2⟩ := F.big_and.1 r
     exact ⟨m, hm, (face h (mono2 ha) m).2 r1, fun x hx => F.big_not.1 (F.mono (fun k h => by
       have := h.1 _ h.2; omega) (F.and r2 ((face h (mono2 ha) x).1 hx)))⟩
   row := by
     rintro i A a _ ha ⟨⟨B, h⟩, _⟩ ne b
-    exact rows' h ha ne b
+    exact rows' hb h ha ne b
 
 /-- Certificates pass to the lists. -/
-theorem certificate {i j A B c} (h : L.Repr F (i+1) A B) (hc : L.D F (i+1) c)
+theorem certificate {W i j A B c} (h : L.Repr F W (i+1) A B) (hc : L.D F (i+1) c)
     (cert : Certificate (L.lt F) (L.E F) (fun k => L.D F j k ∧ ¬L.lt F c k)
       (fun t => L.D F i t ∧ L.D F (i+1) t ∧ ∀ z, L.D F (i+1) z → A z c ≤ A t c)) :
     F.big fun k => Certificate (· < ·) (L.C k).E
@@ -550,8 +575,8 @@ theorem certificate {i j A B c} (h : L.Repr F (i+1) A B) (hc : L.D F (i+1) c)
 
 variable (L F) in
 /-- The ultraproduct with its standard stages. -/
-noncomputable def base : Chain (L.Point F) where
-  at_ := L.rule F
+noncomputable def base (hb : ∀ k, (L.C k).Basic) : Chain (L.Point F) where
+  at_ := L.rule F hb
   depth _ := rfl
   lt := L.lt F
   E := L.E F
@@ -586,39 +611,53 @@ theorem limit : ∃ w z, L.lt F z w ∧ ∀ x, L.lt F x w → ∃ y, L.lt F x y 
     obtain ⟨k1, k2⟩ := F.big_and.1 key
     obtain ⟨y, hy⟩ := point _ k1
     exact ⟨y, F.mono (fun k h => by omega) hy, F.mono (fun k h => by omega) (F.and hy k2)⟩
+
+theorem tops (i : Nat) : ∃ c, L.D F i c ∧ ∀ x, L.D F i x → ¬L.lt F c x := by
+  obtain ⟨c, hc, h⟩ := request (L := L) (F := F) (F.all fun k => (L.C k).exists_top i)
+  exact ⟨c, hc, fun x hx => F.big_not.1 (F.mono (fun k h => by
+    have := h.1 _ h.2; omega) (F.and h hx))⟩
+
+theorem empties {W : Nat → Nat → (Nat → Nat → Int) → Prop} {s} (hp : ∀ k, (L.C k).Tests (W k) s) (i : Nat) : ∃ t, L.D F (i+1) t ∧
+    (∀ c, L.D F i c → L.lt F c t) ∧ ∀ x, L.D F (i+2) x → ¬L.E F t x := by
+  obtain ⟨t, ht, r⟩ := request (F.mono (fun k h => (hp k).empty h)
+    (deep (L := L) (F := F) (i+2)))
+  obtain ⟨r1, r2⟩ := F.big_and.1 r
+  exact ⟨t, ht, big_all.1 r1, fun x hx => F.big_not.1 (big_all.1 r2 x hx)⟩
+
+/-- Transfer of clause (b). -/
+theorem six {W : Nat → Nat → (Nat → Nat → Int) → Prop} {s} (hp : ∀ k, (L.C k).Tests (W k) s) {i A B c} (hc : L.D F i c)
+    (tc : ∀ x, L.D F i x → ¬L.lt F c x) (h : L.Repr F W (i+2) A B)
+    (ab : ∀ x, (L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z c ≤ A x c) → L.lt F c x)
+    (cert : Certificate (L.lt F) (L.E F) (fun k => L.D F (i+2+s) k ∧ ¬L.lt F c k)
+      (fun t => L.D F (i+1) t ∧ L.D F (i+2) t ∧ ∀ z, L.D F (i+2) z → A z c ≤ A t c)) (x : L.Point F)
+    (hx : L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z c ≤ A x c) :
+    ∃ g, L.D F (i+1) g ∧ ¬L.lt F g x := by
+  have fc := face h (mono2 hc)
+  have tc' : F.big fun k => ∀ x, (L.C k).D i x → ¬c.at_ k < x :=
+    big_all.2 fun x hx => F.big_not.2 (tc x hx)
+  have ab' : F.big fun k => ∀ x, (L.C k).D (i+2) x →
+      (L.C k).tables.Face (i+2) (B k) (c.at_ k) x → c.at_ k < x :=
+    big_all.2 fun x _ => F.big_imp.2 fun f => ab x ((fc x).2 f)
+  obtain ⟨g, hg, l⟩ := request (F.mp (F.and (deep (L := L) (i+2)) (F.and hc (F.and tc'
+    (F.and h.1 (F.and ab' (F.and (certificate h (mono2 hc) cert) ((fc x).1 hx)))))))
+    fun k ⟨d, hc, tc, v, ab, cert, f⟩ =>
+      (hp k).certified d hc tc v (fun x hx => ab x hx.1 hx) cert _ f)
+  exact ⟨g, hg, F.big_not.1 l⟩
+
 variable (L F) in
 /-- **Compactness.** Lists passing the clauses give a chain satisfying them. -/
 noncomputable def chain {s} (hp : ∀ k, (L.C k).Passes s) : ClauseChain (L.Point F) s where
-  toChain := L.base F
+  toChain := L.base F fun k => (hp k).basic
   limit := limit
-  top i := by
-    obtain ⟨c, hc, h⟩ := request (L := L) (F := F) (F.all fun k => (L.C k).exists_top i)
-    exact ⟨c, hc, fun x hx => F.big_not.1 (F.mono (fun k h => by
-      have := h.1 _ h.2; omega) (F.and h hx))⟩
-  late := fun ha ⟨⟨_, h⟩, _⟩ b => rows hp h ha b
-  empty i := by
-    obtain ⟨t, ht, r⟩ := request (F.mono (fun k h => (hp k).empty h)
-      (deep (L := L) (F := F) (i+2)))
-    obtain ⟨r1, r2⟩ := F.big_and.1 r
-    exact ⟨t, ht, big_all.1 r1, fun x hx => F.big_not.1 (big_all.1 r2 x hx)⟩
-  six := by
-    rintro i A c hc tc ⟨⟨B, h⟩, _⟩ ab cert x hx
-    have fc := face h (mono2 hc)
-    have tc' : F.big fun k => ∀ x, (L.C k).D i x → ¬c.at_ k < x :=
-      big_all.2 fun x hx => F.big_not.2 (tc x hx)
-    have ab' : F.big fun k => ∀ x, (L.C k).D (i+2) x →
-        (L.C k).tables.Face (i+2) (B k) (c.at_ k) x → c.at_ k < x :=
-      big_all.2 fun x _ => F.big_imp.2 fun f => ab x ((fc x).2 f)
-    obtain ⟨g, hg, l⟩ := request (F.mp (F.and (deep (L := L) (i+2)) (F.and hc (F.and tc'
-      (F.and h.1 (F.and ab' (F.and (certificate h (mono2 hc) cert) ((fc x).1 hx)))))))
-      fun k ⟨d, hc, tc, v, ab, cert, f⟩ =>
-        (hp k).certified d hc tc v (fun x hx => ab x hx.1 hx) cert _ f)
-    exact ⟨g, hg, F.big_not.1 l⟩
+  top := tops
+  late := fun ha ⟨⟨_, h⟩, _⟩ b => rows (W := fun k => (L.C k).Vis) hp h ha b
+  empty := empties (W := fun k => (L.C k).Vis) hp
+  six := fun hc tc ⟨⟨_, h⟩, _⟩ ab cert => six (W := fun k => (L.C k).Vis) hp hc tc h ab cert
 
 variable (L F) in
 /-- Compactness for the diameter-edge condition. -/
-noncomputable def edgeChain {r s} (hp : ∀ k, (L.C k).EdgeCert r s) : EdgeChain (L.Point F) r s where
-  toChain := L.base F
+noncomputable def edgeChain (hb : ∀ k, (L.C k).Basic) {r s} (hp : ∀ k, (L.C k).EdgeCert r s) : EdgeChain (L.Point F) r s where
+  toChain := L.base F hb
   limit := limit
   edge := by
     rintro i A b hb ⟨⟨B, h⟩, _⟩ ⟨x, hx⟩ ⟨hYb, h0, lb, nest⟩

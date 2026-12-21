@@ -16,13 +16,17 @@ chain Tables Sections TwoSteps Chains Definable
 chain Rules FiniteLists & lists=$!
 chain Classes Strong
 chain Clauses Cycle Model & model=$!
+chain Squares Codes & codes=$!
 build Edges & edges=$!
 chain Bounds Subsets
 join "$sets"
 chain Interpretation Axioms
-join "$lists" "$model" "$edges"
+join "$lists" "$model" "$edges" "$codes"
+build Motion & motion=$!
 build Lists
-lean -DwarningAsError=true Audit.lean > "$temp/audit"
+join "$motion"
+build OneMotion
+lean -DwarningAsError=true Audit.lean > "$temp/audit" || { cat "$temp/audit"; exit 1; }
 diff -u axioms.txt "$temp/audit"
 echo "Lean modules and axiom reports OK"
 if [ -n "${MATHLIB_PATH:-}" ]; then
@@ -33,10 +37,12 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     build Existence & existence=$!
     build Simplex
     join "$existence"
-    build EdgeExistence
-    lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib"
+    build EdgeExistence & edgelists=$!
+    build MotionExistence
+    join "$edgelists"
+    lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib" || { cat "$temp/audit-mathlib"; exit 1; }
     diff -u axioms-mathlib.txt "$temp/audit-mathlib"
     echo "Mathlib modules OK"
 else
-    echo "Ordinals, Compactness, Existence, Simplex and EdgeExistence SKIPPED (MATHLIB_PATH is not set)"
+    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence and MotionExistence SKIPPED (MATHLIB_PATH is not set)"
 fi

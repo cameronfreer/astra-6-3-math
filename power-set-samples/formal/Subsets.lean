@@ -9,12 +9,6 @@ namespace Samples.SetChain
 open Chain
 variable {U : Type u} {s : Nat} {C : SetChain U s}
 
-theorem exists_ub (a b : U) : ∃ m, ¬C.lt m a ∧ ¬C.lt m b := by
-  rcases C.tri a b with l | l | l
-  · exact ⟨b, lt_le l, C.irrefl b⟩
-  · exact ⟨a, C.irrefl a, l ▸ C.irrefl a⟩
-  · exact ⟨a, C.irrefl a, lt_le l⟩
-
 /-- All members of `u` are below `h`. -/
 def Below (C : SetChain U s) (u h : U) : Prop := ∀ x, C.Q u x → C.lt x h
 
@@ -139,19 +133,18 @@ theorem subsets_bounded (hs : 1 ≤ s) (h : U) :
       ∀ k, ¬k = z 0 → (C.Row (e 0) k ↔ (¬C.lt β k ∧ Short k ∧ ¬C.Lex u k) ∨ k = u))
     dfn
   have off0 : ∀ k, ¬C.lt β k → ¬k = z 0 := fun k hk e => hk (e ▸ lo 0)
-  obtain ⟨g, bound⟩ := C.bounded hΦ hz inj β lo (by
+  obtain ⟨g, bound⟩ := C.bounded hΦ hz inj pβ lo (by
       rintro t t' e ⟨u, hu, lu, r⟩
       exact ⟨u, hu, lu, fun k n => (e k n).symm.trans (r k n)⟩) (by
       rintro t ⟨u, _, lu, r⟩ i i0 e
       rcases (r _ fun k => i0 (inj _ _ k)).1 e with k | k
       · exact k.1 (lo i)
       · exact C.irrefl _ (C.trans lu (k ▸ hi i))) (by
-      intro j j4 t t' ht ht'
-      have step : ∀ {t t' u u'}, C.D j t → C.D j t' → C.Below u' a → C.Can u' →
+      have step : ∀ {t t' u u'}, C.Below u' a → C.Can u' →
           C.lt b u → C.lt b u' → Ro u t → Ro u' t' → C.Lex u u' →
-          (∃ k, C.D (j+1+s) k ∧ ¬C.lt β k ∧ ¬(C.Row t k ↔ C.Row t' k)) ∧
+          (∃ k, ¬C.lt β k ∧ ¬(C.Row t k ↔ C.Row t' k)) ∧
             ∀ k, ¬C.lt β k → C.Row t k → C.Row t' k := by
-        intro t t' u u' ht ht' bu' cu' lu lu' r r' lx
+        intro t t' u u' bu' cu' lu lu' r r' lx
         have off : ∀ {u}, C.lt b u → ∀ k, ¬C.lt β k → k ≠ u := fun l k hk e =>
           hk (e ▸ C.trans lb l)
         refine ⟨?_, fun k hk e => ?_⟩
@@ -170,24 +163,25 @@ theorem subsets_bounded (hs : 1 ≤ s) (h : U) :
             · refine e.2.2 ⟨ξ, ⟨(hS' ξ).2 ⟨x1, C.irrefl _⟩, x2⟩, fun k lk => ?_⟩
               exact (x3 k lk).trans ⟨fun q => (hS' k).2 ⟨q, lt_le lk⟩, fun q => ((hS' k).1 q).1⟩
             · exact off lu S (hβ S sh) e
-          have h1 : C.Avail (fun k t => ¬C.lt β k ∧ C.Row t k) := Def.avail (by dfn)
-          have h2 : C.Avail (fun k t => ¬C.Row t k) := Def.avail (by dfn)
-          obtain ⟨k, hk, q, n⟩ := h1.two_steps h2 (j := j) (by omega) ht' ht
-            ⟨S, ⟨hβ S sh, e'⟩, ne⟩
-          exact ⟨k, mono (by omega) hk, q.1, fun e => n (e.2 q.2)⟩
+          exact ⟨S, hβ S sh, fun e => ne (e.2 e')⟩
         · rcases (r k (off0 k hk)).1 e with e | e
           · exact (r' k (off0 k hk)).2 (.inl ⟨e.1, e.2.1, fun l => e.2.2 (lx.trans l)⟩)
           · exact absurd e (off lu k hk)
-      rintro ⟨u, hu, lu, r⟩ ⟨u', hu', lu', r'⟩ ne
-      by_cases e : ∀ x, C.Q u x ↔ C.Q u' x
-      · have := hu.1.ext hu'.1 e
-        subst this
-        exact absurd (fun k n => (r k n).trans (r' k n).symm) ne
-      · rcases lex_total e with l | l
-        · obtain ⟨x, y⟩ := step ht ht' hu'.2 hu'.1 lu lu' r r' l
-          exact ⟨x, .inl y⟩
-        · obtain ⟨⟨k, a1, a2, a3⟩, y⟩ := step ht' ht hu.2 hu.1 lu' lu r' r l
-          exact ⟨⟨k, a1, a2, fun e => a3 e.symm⟩, .inr y⟩)
+      have all : ∀ {t t'}, Φ t → Φ t' → (∀ k, ¬k = z 0 → (C.Row t k ↔ C.Row t' k)) ∨
+          (∃ k, ¬C.lt β k ∧ ¬(C.Row t k ↔ C.Row t' k)) ∧
+            ((∀ k, ¬C.lt β k → C.Row t k → C.Row t' k) ∨ ∀ k, ¬C.lt β k → C.Row t' k → C.Row t k) := by
+        rintro t t' ⟨u, hu, lu, r⟩ ⟨u', hu', lu', r'⟩
+        by_cases e : ∀ x, C.Q u x ↔ C.Q u' x
+        · have := hu.1.ext hu'.1 e
+          subst this
+          exact .inl fun k n => (r k n).trans (r' k n).symm
+        · rcases lex_total e with l | l
+          · obtain ⟨x, y⟩ := step hu'.2 hu'.1 lu lu' r r' l
+            exact .inr ⟨x, .inl y⟩
+          · obtain ⟨⟨k, a2, a3⟩, y⟩ := step hu.2 hu.1 lu' lu r' r l
+            exact .inr ⟨⟨k, a2, fun e => a3 e.symm⟩, .inr y⟩
+      exact ⟨fun t t' f f' => (all f f').elim (fun e => .inl fun k hk => (e k (off0 k hk)).1)
+        fun h => h.2, fun t t' f f' ne => ((all f f').resolve_left ne).1, .inl hs⟩)
   obtain ⟨m, m1, m2⟩ := exists_ub (C := C) b g
   refine na ⟨m, fun u cu bu l => ?_⟩
   have lu := lt_of_le_lt m1 l

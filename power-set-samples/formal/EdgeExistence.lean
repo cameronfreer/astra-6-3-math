@@ -129,7 +129,7 @@ theorem seq_passes {d : ℕ} (s : Seq d) {V : Type*} [NormedAddCommGroup V] [Inn
       fun x hx => (s.E_iff (by omega) hi dv hx).trans (r x hx)⟩
   rcases hl.eq_or_lt with rfl | hl
   · -- no tilt: the face is a union of types
-    obtain ⟨Θ, f⟩ := s.face hi hA hb2
+    obtain ⟨Θ, f⟩ := s.face s.vis_typ hi hA hb2
     have f : ∀ x, LiftedFace s.choice (i+2) A b 0 x ↔ s.choice.D (i+2) x ∧ s.φ x ∈ X Θ (s.φ b) :=
       fun x => (face_iff _ x).trans (f x)
     have low : ∃ y, s.choice.D (i+1) y ∧ LiftedFace s.choice (i+2) A b 0 y := by

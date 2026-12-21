@@ -1,7 +1,7 @@
 import FiniteLists
 import Axioms
 import Model
-import Lists
+import OneMotion
 
 /-! Axiom reports for the main declarations. -/
 
@@ -27,7 +27,7 @@ import Lists
 #print axioms Samples.finiteSetsChain
 #print axioms Samples.FiniteLists.exists_list
 #print axioms Samples.SetChain.late_row
-#print axioms Samples.ClauseChain.bounded_family
+#print axioms Samples.Sixes.bounded_family
 #print axioms Samples.SetChain.collect
 #print axioms Samples.SetChain.subsets_bounded
 #print axioms Samples.SetChain.zfcMinus
@@ -37,6 +37,12 @@ import Lists
 #print axioms Samples.EdgeChain.toSetChain
 #print axioms Samples.Cycle.relations
 #print axioms Samples.Long.chain
-#print axioms Samples.Choice.Passes.certified
+#print axioms Samples.Choice.Tests.certified
 #print axioms Samples.Lists.chain
 #print axioms Samples.Lists.edgeChain
+#print axioms Samples.Squares.B.comp
+#print axioms Samples.Squares.six_steps
+#print axioms Samples.Squares.fast
+#print axioms Samples.MotionChain.strong
+#print axioms Samples.MotionChain.toSetChain
+#print axioms Samples.Lists.motionChain

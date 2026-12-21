@@ -8,10 +8,10 @@
 | I, Lemma 2(2) | [`Rule.two_steps`](../formal/TwoSteps.lean), [`Avail.two_steps`](../formal/Chains.lean) | Relations and transposes are visible, with the stated spare samples. |
 | Composition and pair codes, I and II | [`Avail.comp`, `exists_pair`](../formal/Chains.lean) | Chains only. |
 | Formula interpretation, II, Section 3 | [`truth`, `definable_avail`, `definable_least`, `definable_row`](../formal/Definable.lean) | Chains only. |
-| Rows occur arbitrarily late, including the empty row | [`late_row`](../formal/Strong.lean) | For any `SetChain`. This structure assumes late rows without parameters and a bound for nested families. The next two rows derive it from the finite rules. |
+| Rows occur arbitrarily late, including the empty row | [`late_row`](../formal/Strong.lean) | For any `SetChain`. This structure assumes late rows without parameters and a bound for nested families. `ClauseChain`, `EdgeChain` and `MotionChain` derive it from the finite rules. |
 | The clauses give a `SetChain` | [`ClauseChain.toSetChain`](../formal/Clauses.lean) | Clause (b) is assumed for certified six-cycles, at the anchor `max F`. |
 | The diameter-edge condition gives a `SetChain`, [V](../papers/Diameter_faces.tex), Section 5, and [VI](../papers/Sampled_faces.tex), Section 2 | [`EdgeChain.toSetChain`](../formal/Edges.lean) | Rows are trimmed of their greatest member. The condition is assumed for faces with a triangular certificate. |
-| Bound from clause (b), II, Section 4 | [`bounded_family`](../formal/Clauses.lean) | As above. |
+| Bound from clause (b), II, Section 4 | [`Sixes.bounded_family`](../formal/Clauses.lean) | As above. `Sixes` lists what is used, and is shared with the rule for one motion. |
 | Certified six-cycles satisfy the hypothesis of clause (b) | [`Cycle.relations`](../formal/Cycle.lean) | Finite samples, with integer relations. Rational ones follow by clearing denominators, which is not in Lean. |
 | Replacement, II, Section 4 | [`collect`](../formal/Bounds.lean) | `SetChain`, any delay. |
 | Power Set step, I | [`subsets_bounded`](../formal/Subsets.lean) | `SetChain` with delay at least one. The proof differs from the paper's. |
@@ -25,6 +25,12 @@
 | `ClauseChain` can be satisfied for every delay | [`exists_chain`](../formal/Ordinals.lean) | Samples are infinite. Uses Mathlib. This is not the upper bound of the papers. |
 | The clauses imply the Lean conditions | [`OneLabel.toRule`, `DiameterEdge.toRule`](../formal/Rules.lean) | Used for the finite form of Lemma 2. The dimension test is replaced by two of its uses, which `Passes.basic` justifies. |
 | The conditions can be met | [`finiteSetsChain`](../formal/Rules.lean), [`exists_list`](../formal/FiniteLists.lean) | The chain has infinite samples. The finite lists omit the two halves of the label set, the empty face and clause (b). |
+| One label and one motion, [IV](../papers/One_motion_threshold.tex), Lemma 2 | [`paths`, `leg`, `comp1`](../formal/Squares.lean) | Zero tests between blocks, visible in one step. |
+| IV, Lemmas 3 and 4, and composition | [`expose`, `code`, `six_steps`, `B.comp`](../formal/Codes.lean) | Infinite chains `Squares`. |
+| IV, Lemma 5 | [`fast`](../formal/Motion.lean) | Common witnesses two stages later, for parameters in one block and witnesses in another. |
+| The rule with one motion gives a `SetChain`, IV | [`MotionChain.toSetChain`](../formal/Motion.lean) | The chain takes every sixth sample. Clause (b) is used on the original ones. The Power Set step differs from the paper's. |
+| Removal of the origin, [one Euclidean motion](../papers/Metric_rule.tex), Section 3 | [`Pos.lt`, `Pos.first`, `Pos.sq`](../formal/OneMotion.lean) | Finite lists. The tables are the integer ones in the least rational spaces. |
+| Lists for one motion give models of set theory, and exist | [`zfcMinus_of_motion_lists`, `zfc_of_motion_lists`, `exists_motion_list`](../formal/MotionExistence.lean) | Uses Mathlib. The remarks on content and metatheory apply. The rule is stated with squares of the Gram table. |
 
 ## Paper proofs only
 
@@ -33,5 +39,5 @@
 * The upper bounds, including the reservation argument in [III](../papers/Unary_threshold.tex), Section 4.
 * The comparison of arithmetic and the interpretation in second-order arithmetic.
 * Failure of the one-stage bound, which assumes consistency of ZFC.
-* The paper on one motion.
+* The equivalence of squares with shortest broken paths under one Euclidean motion of order three.
 * The diameter-edge condition with arbitrary lengths or affine dependences, and its reformulation by shortest paths.

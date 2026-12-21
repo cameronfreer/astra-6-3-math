@@ -411,13 +411,18 @@ theorem vis_typ {i A} (h : s.choice.Vis i A) : i ≤ d → ∀ x y x' y', s.choi
     exact fun x y x' y' hx hy hx' hy' t =>
       le_antisymm (half x y x' y' hx hy hx' hy' t) (half x' y' x y hx' hy' hx hy t.symm)
 
+/-- Tables in the class `W` depend only on the type of a pair. -/
+def Inv (W : ℕ → (ℕ → ℕ → ℤ) → Prop) : Prop := ∀ {i A}, W i A → i ≤ d → ∀ x y x' y',
+  s.choice.D i x → s.choice.D i y → s.choice.D i x' → s.choice.D i y' →
+    typ (d-i) (s.φ x) (s.φ y) = typ (d-i) (s.φ x') (s.φ y') → A x y = A x' y'
+
 /-- Faces are traces of classes given by types. -/
-theorem face {j A a} (hj : j ≤ d) (hA : s.choice.Vis j A) (ha : s.choice.D j a) :
+theorem face {W} (hW : s.Inv W) {j A a} (hj : j ≤ d) (hA : W j A) (ha : s.choice.D j a) :
     ∃ Θ : Set (T (d-j)), ∀ x, s.choice.tables.Face j A a x ↔
       s.choice.D j x ∧ s.φ x ∈ X Θ (s.φ a) := by
   refine ⟨{t | ∃ x, s.choice.tables.Face j A a x ∧ t = typ (d-j) (s.φ x) (s.φ a)}, fun x =>
     ⟨fun h => ⟨h.1, x, h, rfl⟩, fun ⟨hx, y, hy, e⟩ => ⟨hx, fun z hz => ?_⟩⟩⟩
-  rw [s.vis_typ hA hj x a y a hx ha hy.1 ha e]
+  rw [hW hA hj x a y a hx ha hy.1 ha e]
   exact hy.2 z hz
 
 end Seq
@@ -456,7 +461,8 @@ theorem no_twins {E : ℕ → ℕ → Prop} {K Y : List ℕ} (h : Cycle.SixVerte
   rw [pos, Cycle.sum_add, one u hu fun _ => 1, one v hv fun _ => 1] at le
   omega
 
-theorem Seq.passes {d : ℕ} (s : Seq d) (k : ℕ) : s.choice.Passes k := by
+/-- The lists pass the tests for every invariant class of tables. -/
+theorem Seq.tests {d : ℕ} (s : Seq d) {W} (hW : s.Inv W) (k : ℕ) : s.choice.Tests W k := by
   have up : ∀ {i j x}, i ≤ j → s.choice.D i x → s.choice.D j x := fun h => s.choice.tables.mono_le h
   have mem : ∀ {i x}, i ≤ d → s.choice.D i x → s.φ x ∈ (s.S i).D := fun h k => ((s.D_iff h _).1 k).2
   -- a face not passing `c` on its sample is a class not passing `c`
@@ -483,17 +489,17 @@ theorem Seq.passes {d : ℕ} (s : Seq d) (k : ℕ) : s.choice.Passes k := by
     exact (tc b hb).trans_lt ((s.lt_iff (by omega) (by omega) hc dt).1 lt)
   refine ⟨fun {i A a} hi ha hA ⟨x, hx⟩ => ?_, fun {i A a} hi ha hA h => ?_, fun {i} hi => ?_,
     fun {i A a} hi ha hA ab K Y nd hK hY six x hx => ?_⟩
-  · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha)
+  · obtain ⟨Θ, f⟩ := s.face hW hi hA (up (by omega) ha)
     obtain ⟨m, hm, mm, l⟩ := (s.good i).first _ (mem (by omega) ha) Θ ⟨_, ((f x).1 hx).2⟩
     obtain ⟨m, dm, rfl⟩ := s.label (by omega) hm
     exact ⟨m, dm, (f m).2 ⟨up (by omega) dm, mm⟩, fun x hx =>
       (s.le_iff (by omega) hi dm hx.1).1 (l _ ((f x).1 hx).2)⟩
-  · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha)
+  · obtain ⟨Θ, f⟩ := s.face hW hi hA (up (by omega) ha)
     obtain ⟨t, ht, l, r⟩ := row hi ha fun x hx m => h x ((f x).2 ⟨hx, m⟩)
     exact ⟨t, ht, l, fun x hx => (r x hx).trans ⟨fun m => (f x).2 ⟨hx, m⟩, fun m => ((f x).1 m).2⟩⟩
   · obtain ⟨t, ht, l, r⟩ := row (Θ := ∅) hi (s.choice.one_mem i) fun x _ m => m.elim
     exact ⟨t, ht, l, fun x hx m => (r x hx).1 m⟩
-  · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha)
+  · obtain ⟨Θ, f⟩ := s.face hW hi hA (up (by omega) ha)
     obtain ⟨c, hc, tc⟩ := s.choice.exists_top i
     rcases (s.good i).twins _ (mem (by omega) ha) _ (mem (by omega) hc) Θ with
       ⟨g, hg, l⟩ | ⟨u, hu, v, hv, mu, mv, ne, e, _⟩
@@ -514,6 +520,8 @@ theorem Seq.passes {d : ℕ} (s : Seq d) (k : ℕ) : s.choice.Passes k := by
         exact this hk
       rw [s.E_iff (by omega) le_rfl du dk, s.E_iff (by omega) le_rfl dv dk]
       exact e _ ((s.le_iff le_rfl (by omega) dk hc).2 (l.trans (tc b hb)))
+
+theorem Seq.passes {d : ℕ} (s : Seq d) (k : ℕ) : s.choice.Passes k := s.tests s.vis_typ k
 
 /-- Each sample has as many upper labels as lower ones. -/
 theorem Seq.card {d : ℕ} (s : Seq d) {i} (hi : i ≤ d) :

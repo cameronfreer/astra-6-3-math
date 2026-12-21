@@ -34,6 +34,12 @@ theorem exists_gt (h : U) : ∃ t, C.lt h t := by
     (b := h) (fun x k => absurd rfl k) h
   exact ⟨t, l⟩
 
+theorem exists_ub (a b : U) : ∃ m, ¬C.lt m a ∧ ¬C.lt m b := by
+  rcases C.tri a b with l | l | l
+  · exact ⟨b, lt_le l, C.irrefl b⟩
+  · exact ⟨a, C.irrefl a, l ▸ C.irrefl a⟩
+  · exact ⟨a, C.irrefl a, lt_le l⟩
+
 /-- Six definable labels above a definable label, with a definable bound. -/
 theorem six_above {h : U} (hh : C.Pt h) : ∃ (z : Fin 6 → U) (b : U), C.Pt b ∧ (∀ i, C.Pt (z i)) ∧
     (∀ i j, z i = z j → i = j) ∧ (∀ i, C.lt h (z i)) ∧ (∀ i, C.lt (z i) b) ∧ C.lt h b := by
@@ -80,46 +86,36 @@ theorem collect_unary {F : U → U → Prop} (hF : C.Avail F) {h : U} (hh : C.Pt
     ∀ m, ¬C.lt h m → C.Row t m → ¬C.lt k m
   have hL : C.Avail Last := Def.avail <| by dfn
   have off0 : ∀ k, ¬C.lt h k → ¬k = z 0 := fun k hk e => hk (e ▸ lo 0)
-  obtain ⟨g, bound⟩ := C.bounded hΦ hz inj h lo (by
+  obtain ⟨g, bound⟩ := C.bounded hΦ hz inj hh lo (by
       rintro t t' e ⟨x, hx, y, f, ly, r⟩
       exact ⟨x, hx, y, f, ly, fun k n => (e k n).symm.trans (r k n)⟩) (by
       rintro t ⟨x, hx, y, _, ly, r⟩ i i0 e
       rcases (r _ fun k => i0 (inj _ _ k)).1 e with k | k
       · exact k (lt_of_le_lt hx (lo i))
       · exact C.irrefl _ (C.trans ly (k ▸ hi i))) (by
-      intro j _ t t' ht ht'
-      -- compare two members of the family with `x < x'`
-      have step : ∀ {t t' x x' y y'}, C.D j t' → ¬C.lt h x' → C.lt b y → C.lt b y' →
-          Ro x y t → Ro x' y' t' → C.lt x x' →
-          (∃ k, C.D (j+1+s) k ∧ ¬C.lt h k ∧ ¬(C.Row t k ↔ C.Row t' k)) ∧
-            ∀ k, ¬C.lt h k → C.Row t k → C.Row t' k := by
-        intro t t' x x' y y' ht' hx' ly ly' r r' lx
-        have off : ∀ {y}, C.lt b y → ∀ k, ¬C.lt h k → k ≠ y := fun l k hk e =>
-          hk (e ▸ C.trans lb l)
-        refine ⟨?_, fun k hk e => (r' k (off0 k hk)).2 (.inl ?_)⟩
-        · obtain ⟨k, hk, ⟨⟨kh, ke⟩, km⟩, _⟩ := hL.least ht' ⟨x', ⟨hx', (r' x' (off0 x' hx')).2 (.inl (C.irrefl _))⟩,
-            fun m hm e => by
-              rcases (r' m (off0 m hm)).1 e with e | e
-              · exact e
-              · exact absurd e (off ly' m hm)⟩
-          have : ¬C.lt k x' := km x' hx' ((r' x' (off0 x' hx')).2 (.inl (C.irrefl _)))
-          refine ⟨k, mono (by omega) hk, kh, fun e => ?_⟩
-          rcases (r k (off0 k kh)).1 (e.2 ke) with a | a
-          · exact this (lt_of_le_lt a lx)
-          · exact off ly k kh a
-        · rcases (r k (off0 k hk)).1 e with a | a
-          · exact lt_le (lt_of_le_lt a lx)
-          · exact absurd a (off ly k hk)
-      rintro ⟨x, hx, y, f, ly, r⟩ ⟨x', hx', y', f', ly', r'⟩ ne
-      rcases C.tri x x' with l | l | l
-      · obtain ⟨a, b⟩ := step ht' hx' ly ly' r r' l
-        exact ⟨a, .inl b⟩
-      · subst l
-        have := fn x y y' f f'
-        subst this
-        exact absurd (fun k n => (r k n).trans (r' k n).symm) ne
-      · obtain ⟨⟨k, a1, a2, a3⟩, b⟩ := step ht hx ly' ly r' r l
-        exact ⟨⟨k, a1, a2, fun e => a3 e.symm⟩, .inr b⟩)
+      have off : ∀ {y}, C.lt b y → ∀ k, ¬C.lt h k → k ≠ y := fun l k hk e =>
+        hk (e ▸ C.trans lb l)
+      -- below `h` a member of the family is an initial segment
+      have mem : ∀ {t x y}, C.lt b y → Ro x y t → ∀ k, ¬C.lt h k → (C.Row t k ↔ ¬C.lt x k) :=
+        fun ly r k hk => (r k (off0 k hk)).trans (or_iff_left (off ly k hk))
+      refine ⟨?_, ?_, .inr ⟨Last, hL, ?_⟩⟩
+      · rintro t t' ⟨x, hx, y, f, ly, r⟩ ⟨x', hx', y', f', ly', r'⟩
+        by_cases l : C.lt x' x
+        · exact .inr fun k hk e => (mem ly r k hk).2 (le_trans ((mem ly' r' k hk).1 e) (lt_le l))
+        · exact .inl fun k hk e => (mem ly' r' k hk).2 (le_trans ((mem ly r k hk).1 e) l)
+      · rintro t t' ⟨x, hx, y, f, ly, r⟩ ⟨x', hx', y', f', ly', r'⟩ ne
+        rcases C.tri x x' with l | l | l
+        · exact ⟨x', hx', fun e => (mem ly r x' hx').1 (e.2 ((mem ly' r' x' hx').2 (C.irrefl _))) l⟩
+        · subst l
+          have := fn x y y' f f'
+          subst this
+          exact absurd (fun k n => (r k n).trans (r' k n).symm) ne
+        · exact ⟨x, hx, fun e => (mem ly' r' x hx).1 (e.1 ((mem ly r x hx).2 (C.irrefl _))) l⟩
+      · rintro t t' ⟨x, hx, y, f, ly, r⟩ ⟨x', hx', y', f', ly', r'⟩ _ ⟨k, hk, e, n⟩
+        have top := (mem ly' r' x' hx').2 (C.irrefl _)
+        refine ⟨⟨x', ⟨hx', top⟩, fun m hm e => (mem ly' r' m hm).1 e⟩, fun m ⟨⟨lm, em⟩, h⟩ =>
+          ⟨lm, em, fun e' => n ((mem ly r k hk).2 ?_)⟩⟩
+        exact le_trans ((mem ly' r' k hk).1 e) (le_trans (h x' hx' top) ((mem ly r m lm).1 e')))
   -- every large value occurs in a row of the family
   have large : ∀ x y, ¬C.lt h x → F x y → C.lt b y → ¬C.lt g y := by
     intro x y hx f ly
