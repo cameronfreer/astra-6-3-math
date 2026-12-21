@@ -1,0 +1,24 @@
+# One more sample for Power Set
+
+Research draft 0.1.0 · 21 December 2026
+
+[Main paper](papers/One_more.pdf) · [TeX](papers/One_more.tex) · [Lean proof of Lemma 2](formal/TwoSteps.lean) · [Claim inventory](verification/CLAIMS.md)
+
+Take a finite list of nested samples of ordered labels, with a row of earlier labels attached to each label. Three tests on consecutive samples are imposed for every standard length. The papers show that the arithmetic strength of the resulting scheme over PA depends on the last sample used by the projection test. **Stopping at the third sample gives the arithmetic of ZFC without Power Set. Using the fourth gives the arithmetic of ZFC.**
+
+The step from three to four samples rests on a bound for common witnesses ([Lemma 2](papers/One_more.pdf)). If available relations $R(z,a)$ and $S(z,b)$ have a common solution $z$, with $a,b$ in the $j$th sample and $j\ge 3$, then they have one in sample $j+2$, however late the original solution occurred.
+
+**Lean proves this lemma** from first occurrence and the row clause, along with the truncation identity it uses. It then derives closure under composition, codes for ordered pairs, least members of definable classes and the realization of nonempty bounded definable classes as rows. The arithmetic equivalences themselves are paper proofs. They are not formalized.
+
+| Paper | Contribution |
+| --- | --- |
+| [One more sample for Power Set](papers/One_more.pdf) | The two-stage bound and the threshold for ZFC |
+| [One label and omitted pairs](papers/One_label.pdf) | Pair codes, Replacement and the comparison of arithmetic |
+| [The exact strength of one label without delay](papers/Unary_threshold.pdf) | The matching upper bound without Power Set |
+| [One label and one motion](papers/One_motion_threshold.pdf) | The same threshold for a single repeated cost |
+| [Diameter edges, lifted faces and the arithmetic of set theory](papers/Diameter_faces.pdf) | One geometric extension condition in place of three tests |
+| [How many samples does a diameter edge need?](papers/Sampled_faces.pdf) | The thresholds for sampled projections |
+
+Four earlier papers cited in these arguments are in the same [folder](papers).
+
+[Scope](PROJECT.md) · [Lean guide](formal/README.md) · [Findings](verification/FINDINGS.md) · [Reproduction](verification/RELEASE.md)

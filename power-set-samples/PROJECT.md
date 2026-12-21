@@ -1,0 +1,14 @@
+# Scope
+
+Version 0.1.0 · 21 December 2026. AI-assisted draft for review. No independent review, priority claim or release certification.
+
+* **S1.** Common witnesses for two available sections occur within two samples, and pairs have codes within two samples.
+* **S2.** Available relations include every parameter-free binary definition. Definable classes have least members, and nonempty bounded ones are rows.
+* **S3.** With one label per face, projection through the third sample gives the arithmetic of ZFC without Power Set, and projection through the fourth gives that of ZFC.
+* **S4.** The corresponding thresholds for the diameter-edge condition.
+
+S1 and S2 are checked in Lean under the hypotheses in the [inventory](verification/CLAIMS.md). S3 and S4 rest on the papers. ZFC without Power Set is taken with Collection and the well-ordering principle. Strictness in S3 and S4 assumes consistency.
+
+## Source
+
+The papers come from a collection of 69 dated 20 December 2026, copied without changes. This folder has the six papers on the sample threshold and four that they cite: [Minkowski sums](papers/Minkowski_lifts.pdf), [two anchors](papers/Bounded_anchors.pdf), [truncation in two rounds](papers/Clipping.pdf) and [one Euclidean motion](papers/Metric_rule.pdf). Those four cite further papers that are not included. The collection's work on comparison depth two and on forward motion is also left out.
