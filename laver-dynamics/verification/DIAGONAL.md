@@ -78,4 +78,17 @@ The combined theorem `diagonal_of_regular` has exactly two remaining inputs.
 * `Short` is unchanged. At $T$ and $1\le i<g$ it requires rank below $p$ or a strict transition.
 * `Regular` concerns $w=p^s$, $2\le s<p$, and $1\le x<U_w$ with $x\ne X_w$. At $pw$ it requires rank below $w$ or witnesses $b,\beta,z$ with $x<z\le U_w$, $x*b=z$ and $J_b(\beta)=w\le J_x(\beta)$. The proof supplies the two excluded labels before invoking `diagonal_256`.
 
-In F17, transporting a transition for a pure label still needs a proof about actions and ranks of repeated labels. The entry formula alone leaves that step open.
+At this stage the transport of transitions through pure labels remained open. The next section records the proof.
+
+## One remaining hypothesis in 0.8.0
+
+The current [combined theorem](../formal/Transitions.lean) is `diagonal_of_short`. Its only hypothesis is [`Short T 256`](../formal/Diagonal.lean). For each $1\le i<g=2^{256}-3$, at $T=2^{2048}$, prove either
+
+* $i*2^{255}=0$, or
+* there exist $1\le b\le P$, $\beta<256$ and $i<z<P$ with $J_b(\beta)=256\le J_i(\beta)$ and $i*b=z$.
+
+[Equation (12)](../manuscript/laver-fifteen.pdf#page=6) and [Lemma 16](../manuscript/laver-fifteen.pdf#page=9) give the proposed route. The rank estimate is needed only for unshifted labels. The target $g$ has no test. This is a family of open finite assertions. The axiom audit checks the deductions from it.
+
+[Theorem `f17`](../formal/Transitions.lean) uses just `Short (2^23) 256`. It proves the full statement of [Lemma 17](../manuscript/laver-fifteen.pdf#page=10) for every positive $s$. At $w=p^s$ and $1\le x\le U_w$ it proves that the period divides $2^w$. At equality it gives $x=X_w$ or a transition with all bounds of (17). In particular, [`Transition`](../formal/Transition.lean) requires $1\le b\le U_w$ and $\beta<w$ in addition to the conditions in `Regular`.
+
+The reduction to $2^{23}=p^3/2$ is specific to F17. For $x<P$, the rank bound at the half level starts from $g$, whose rank at $p^2$ is two. Seven doublings give rank at most $p$. Descending on the strict targets $z<P$ keeps this bound. A final doubling gives rank at most $2p<p^2$. This argument does not supply the witnesses at $T$ used in F18. Proving those, the separate backward calculation for row 11 in F20 and the localization in §10 remain open in Lean.

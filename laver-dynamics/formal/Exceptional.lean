@@ -7,7 +7,7 @@ open Gamma11
 
 open Words Gamma11.Backward
 
-private theorem exact_period {d m k : Nat} (eq : m = k*d) (pos : 0 < d)
+theorem exact_period {d m k : Nat} (eq : m = k*d) (pos : 0 < d)
     (scale : ∀ j, j ≤ 1 → act m (2^d-2) j = d*j)
     (rep : ∀ i, i < 2^k → table m (2^d-2) i = repeatBits d k i) :
     rowPeriod m (2^d-2) = 2^k := by

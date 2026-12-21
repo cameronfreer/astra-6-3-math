@@ -1,6 +1,6 @@
 # Findings and status
 
-Initial record for 0.2.0, with updates through 0.7.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
+Initial record for 0.2.0, with updates through 0.8.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
 
 | ID | Question or change | Disposition |
 | --- | --- | --- |
@@ -58,3 +58,9 @@ The [edition checks](EDITIONS.md) record the versions inspected, substitutions a
 
 * **Precision in F17.** The composition uses only the cubic part of T6. At a reduced cap $dh$ the first gap gives $J_{U_d}(h)\ge dh$ with the action computed at the cubic cap and $h\le d^2$. This justifies reducing the inner argument modulo $2^h$. The [formal proof](../formal/WideScale.lean) includes this step.
 * **Exceptions.** The [two columns and the upper endpoint](../formal/Exceptional.lean) now follow without transition hypotheses. The short labels and the remaining ordinary labels still require witnesses as specified in the [audit](DIAGONAL.md). The higher lifts in T6 and the separate propagation to row 11 remain open in Lean.
+
+## Update for 0.8.0
+
+* **A single hypothesis.** [`diagonal_of_short`](../formal/Transitions.lean) takes `Short` at $T$. The induction proving F17 needs its projection to $p^3/2$ and works for all positive exponents, extending the earlier range $1\le s<p$.
+* **Pure digits.** [The action identity](../formal/Repeated.lean) holds at digit boundaries even at saturation. The resulting rank inequality suffices. The proof of F17 no longer needs full interpolation.
+* **Shifted digits.** [The bound at input two](../formal/ShiftRank.lean) uses the shifted square estimate at a scale dividing the source width. This removes the appeal to the stronger shifted estimate (13) in F17. Other uses of the shifted estimates remain subject to review.

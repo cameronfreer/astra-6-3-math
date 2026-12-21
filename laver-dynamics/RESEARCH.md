@@ -84,3 +84,9 @@ The period at the left endpoint $u$ already handles the exceptional outer label 
 At a square scale $d$, the first $2^d$ entries of row $2^d-2$ already repeat bits at level $d^3$. For the difficult low digit, choose the first dyadic interval $[b,2b)$ above the low $d$ bits that contains a one. If it is full, insertion at $b$ reduces the rank to the rank below the cut. Otherwise the mixed digit gives a bound at $4b$, or at $d^3$ in the last interval. The [terminal case](formal/CubeTerminal.lean) propagates this gain using the doubling inequality. This uses the finite anchors, crossing lemmas and stretch calculations of hzyhhzy through the pinned build.
 
 Now group the input into $d$ digits of $d$ bits. A carry changes one digit and clears its predecessors. For that digit the prefix calculation applies, and insertion at the larger scale $d^2$ handles the cleared digits. This gives [all $d^2$ input bits](formal/CubeFull.lean). Composition gives the two entries of [the exceptional row](formal/Exceptional.lean) for every width in the diagonal.
+
+## Transport in 0.8.0
+
+To transport a transition through $F_d$ it suffices to compute the action at multiples of $d$. The smaller table has level $pe$, the larger one $dpe$. If a row has rank below $e$ in the smaller table, then the repeated row has rank at most $d(e-1)$. Otherwise transport the witness or the exceptional digit. A separate descent on the transition targets proves the full rank bound.
+
+For the shifted case, write $e=p^r$ and let $b$ be the largest square scale at most $e$. Then $pe\le b^2$ and $b$ divides $e$. In the row $K=2^{e-1}$ fill the bottom $e-b$ bits with ones. The remaining $b$-bit digit has a single one, so the shifted square bound applies. The carry inequality gives $J_K(e)\ge pe$. This bounds the rank of $E_{e-1}$ by two and the rank of the repeated shift row by $2d$. See the [proof of F17](manuscript/laver-fifteen.pdf#page=11) and the [Lean argument](formal/ShiftRank.lean).

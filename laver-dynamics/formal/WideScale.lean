@@ -93,7 +93,7 @@ theorem wide_scale (s i : Nat) (hi : i ≤ 256) :
     exact act_zero (by omega)
   · exact fun e hb pos fit ↦ scale_step e hb pos fit hi
 
-private theorem repeat_comp (b a n k i : Nat) (fit : k*a ≤ n) :
+theorem repeat_comp (b a n k i : Nat) (fit : k*a ≤ n) :
     repeatBits b n (repeatBits a k i) = repeatBits (b*a) k i := by
   induction k generalizing i n with
   | zero => simp [repeatBits,repeatBits_zero]
@@ -116,7 +116,7 @@ private theorem repeat_unit (k i : Nat) (fit : i < 2^k) : repeatBits 1 k i = i :
     rw [repeatBits, ih (i/2) (by omega)]
     split <;> omega
 
-private theorem repeat_trim {n k i : Nat} (w : Nat) (le : k ≤ n) (fit : i < 2^k) :
+theorem repeat_trim {n k i : Nat} (w : Nat) (le : k ≤ n) (fit : i < 2^k) :
     repeatBits w n i = repeatBits w k i := by
   simpa only [Nat.mul_zero,Nat.add_zero,repeatBits_zero] using repeat_split w k n i 0 le fit
 

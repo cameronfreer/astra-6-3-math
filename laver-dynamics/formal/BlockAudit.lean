@@ -1,3 +1,4 @@
+import Transitions
 import Exceptional
 import CapInduction
 import Diagonal
@@ -206,3 +207,33 @@ open Laver.Dynamics
 #print axioms Laver.Dynamics.Diagonal.Regular.higher
 #print axioms Laver.Dynamics.Diagonal.diagonal_of_regular
 #print axioms Laver.Dynamics.Diagonal.wide_embedding
+
+#print axioms Laver.Dynamics.valuation_run
+#print axioms Laver.Dynamics.Diagonal.repeat_comp
+#print axioms Laver.Dynamics.Diagonal.repeat_trim
+#print axioms Laver.Dynamics.Diagonal.exact_period
+#print axioms Laver.Dynamics.Diagonal.cube_at
+#print axioms Laver.Dynamics.Diagonal.cube_period
+#print axioms Laver.Dynamics.Diagonal.cube_scale
+#print axioms Laver.Dynamics.Diagonal.repeat_action
+#print axioms Laver.Dynamics.Diagonal.repeat_slack
+#print axioms Laver.Dynamics.Diagonal.repeat_strict
+#print axioms Laver.Dynamics.Diagonal.repeat_range
+#print axioms Laver.Dynamics.Diagonal.repeat_exception
+#print axioms Laver.Dynamics.Diagonal.pure_ready
+#print axioms Laver.Dynamics.Diagonal.short_two
+#print axioms Laver.Dynamics.Diagonal.dyad_double
+#print axioms Laver.Dynamics.Diagonal.dyad_iterate
+#print axioms Laver.Dynamics.Diagonal.short_square
+#print axioms Laver.Dynamics.Diagonal.shift_ready
+#print axioms Laver.Dynamics.Diagonal.shifted_hit
+#print axioms Laver.Dynamics.Diagonal.shifted_fill
+#print axioms Laver.Dynamics.Diagonal.mixed_cases
+#print axioms Laver.Dynamics.Diagonal.short_ready
+#print axioms Laver.Dynamics.Diagonal.CasesAt.at_double
+#print axioms Laver.Dynamics.Diagonal.shift_period
+#print axioms Laver.Dynamics.Diagonal.Short.all_cases
+#print axioms Laver.Dynamics.Diagonal.CasesAt.rank
+#print axioms Laver.Dynamics.Diagonal.f17
+#print axioms Laver.Dynamics.Diagonal.Short.regular
+#print axioms Laver.Dynamics.Diagonal.diagonal_of_short

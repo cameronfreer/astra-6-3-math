@@ -10,7 +10,7 @@ variable {u t m j a : Nat}
 private theorem power_word (i : Nat) : ell (2^i) = 1 := by
   simpa using run (s := i) (d := 1) (r := 1) ⟨0,rfl⟩ (Nat.one_dvd _) (Nat.le_refl _)
 
-private theorem valuation_run (lt : u < t) (room : t ≤ m) :
+theorem valuation_run (lt : u < t) (room : t ≤ m) :
     v m (2^t-2^u) = u := by
   have pos := Nat.pow_lt_pow_right (by decide : 1 < 2) lt
   have lo := (le_v (Nat.le_trans (Nat.le_of_lt lt) room) (2^t-2^u)).mpr

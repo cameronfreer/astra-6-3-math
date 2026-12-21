@@ -50,7 +50,8 @@ if [[ $# -ge 2 ]]; then
         ByteStats TwoBytes FiveSteps LastByte SharpCount \
         DiagonalDigits RankDescent LowFill Amplify DyadCut CubeJump CubePrefix CubeCut CubeTerminal \
         CubeDigits CubeFull WideScale Aligned F19 Outer Inner OldFill Weak Lift Diagonal \
-        BlockEnd CapInduction Exceptional; do
+        BlockEnd CapInduction Exceptional Transition Repeated Pure ShiftRank ShortRanks \
+        ShiftTransport MixedDigit ShortReady Transitions; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
     lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"

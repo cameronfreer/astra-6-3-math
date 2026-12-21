@@ -8,7 +8,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\date{December 21, 2026. Version 0.7.0}
+\date{December 21, 2026. Version 0.8.0}
 \thanks{AI-assisted research draft prepared from a supplied manuscript.
 The research guide records dependencies and the limits of the checks.}
 \usepackage[letterpaper,textwidth=6.12in,textheight=9.28in,centering]{geometry}
@@ -908,16 +908,21 @@ sends $1$ to $E_w$, proving \eqref{wide} by generation.
 The Lean proof of \eqref{wide} uses only the cubic cap in
 \cite[Lemma~6]{Tw}. In particular,
 $J_{U_w}(j)=wj$ through $j=p$ at any cap at least $pw$,
-with no truncation at $pw+1$. We will also use
+with no truncation at $pw+1$.
+
+For the next lemma only the boundaries of the repeated digits matter.
+At a square scale $d$, project the cubic formula to $c=du$,
+$1\le u\le d^2$. The single-bit columns give $J_{U_d}(j)=dj$
+through $u$, including saturation. Thus \eqref{ld} gives
 \begin{equation}\label{interp}
- J_{F_w(y)}(wj)=wJ_y(j),\qquad R_{wu}(F_w(y))=wR_u(y)
- \quad (u\le p^2,\ 0\le y<2^u)
+ J_{F_d(y)}(dj)=dJ_y(j),\qquad R_c(F_d(y))\le dR_u(y)
+ \quad (0\le j\le u,\ 0\le y<2^u)
 \end{equation}
-at cap $wu$, with $J_y$ computed at $u$. These follow from
-\eqref{ld} and \cite[Lemma~7]{Tw} by projection.
+with $J_y$ computed at $u$. The inequality follows by taking
+$j=R_u(y)$.
 
 \begin{lemma}[Transitions with one exception]\label{weak}
-Let $w=p^s$, $1\le s<p$. For $1\le x\le U_w$ we have
+Let $w=p^s$ for any $s\ge1$. For $1\le x\le U_w$ we have
 $R_{pw}(x)\le w$. If equality holds, then $x$ has a transition
 at $pw$ or
 \begin{equation}\label{exception}
@@ -925,54 +930,72 @@ at $pw$ or
 \end{equation}
 \end{lemma}
 \begin{proof}
-Induct on $s$. For $s=1$ the bound is \eqref{square}. If
-$x<P$ and $R_n(x)=p$, then $R_T(x)=p$ by \eqref{long}
-and $x\ne g$ since $R_n(g)=2$. Project Lemma~\ref{strict}.
+Write $h=p^3/2=2^{23}$. We use only the following consequence
+of \eqref{long} and Lemma~\ref{strict}. For $1\le x<g$ at $h$,
+either $R_h(x)<p$ or there is a transition with $z<P$.
+Indeed both alternatives at $T$ project to $h$.
+
+Induct on $s$, proving that every label has rank below $w$,
+has a transition, or equals $X_w$. For $s=1$ project once more
+to $p^2$. Here $g$ has rank two by \eqref{square}, since
+$g*2=P*P=2^{p^2}-2^p$ and $J_g(2)=J_P(p)=p^2$.
 The remaining label $P$ is $X_p$.
 
-For $s\ge2$ write $w=de$, with $d$ the largest square scale
-strictly less than $w$. Both $d,e$ are powers of $p$ and
-$p\le e\le d$. Put $c'=pw=d(pe)\le d^3$.
-By \cite[Lemmas~6--7]{Tw}, at this cap $U_d$ acts by full
-repetition on $A_{pe}$, with $J_{U_d}(j)=dj$ through $pe$.
-For a pure label $x=F_d(y)$ the rank is $dR_{pe}(y)\le de$ by
-induction. In case of equality an inductive transition transports
-to $(F_d(b'),d\beta',F_d(z'))$. The exception transports to $X_w$.
+For $s\ge2$ put $w=de$, where $d$ is the largest square scale
+strictly below $w$. Both factors are powers of $p$ and
+$p\le e\le d$. Work at $c=pw=d(pe)\le d^3$.
 
-If $x$ has a mixed $d$-bit digit at positive offset $t$, the
-adjusted label with the low $t$ bits replaced by ones has rank
-at most $d$ by \cite[Theorem~5]{Tw}, since $t<w\le d^2$.
-Thus $R_{c'}(x)\le t+d\le w$. As before equality forces
-$t=w-d$ and $x=2^t y$, where $1\le y\le U_d$.
-Write $L=E_t=F_d(E_{e-1})$. The same adjusted bounds and
-insertion give $L*u=2^t u$ through $E_d$. In particular
-$x+E_t=L\circ y$. We claim
+\emph{Pure digits.}
+If $x=F_d(y)$, a rank below $e$ at $pe$ gives a rank below $w$
+by \eqref{interp}. A transition transports by \eqref{ld} and
+\eqref{interp} to $(F_d(b),d\beta,F_d(z))$, and $F_d(X_e)=X_w$.
+
+\emph{A mixed digit above the units.}
+Suppose the digit starts at $t>0$. Replacing the bottom $t$ bits
+by ones gives rank at most $d$ by \cite[Theorem~5]{Tw}.
+Restoration gives rank at most $t+d$, and at most $t$ if the
+bottom $t$ bits were nonzero. This leaves only $t=w-d$ and
+$x=2^t y$, $1\le y\le U_d$. Put $L=E_t=F_d(E_{e-1})$.
+
+We need only $R_c(L)\le2d$. Let $b$ be the largest square scale
+at most $e$. Then $b\mid e$ and $pe\le b^2$, since $e$ is a
+power of $p$ strictly below $b^2$. Put $K=2^{e-1}$.
+Filling its bottom $e-b$ bits with ones leaves the mixed digit
+$2^{b-1}$ above them. The shifted square bound and the carry
+inequality of \cite[\S2]{Tw} give $J_K(e)\ge pe$.
+Since $J_{E_{e-1}}(1)=e$, $E_{e-1}*1=K$ and $J_1(1)=2$,
+we have $J_{E_{e-1}}(2)=J_K(e)$. Now apply \eqref{interp}.
+
+As in \cite[Lemma~6]{Tw}, insertion gives $L*u=2^t u$ through
+$E_d$, hence $J_L(d)=w$ by recursion at the last entry.
+For $1\le u\le U_d$, the filled row of $2^t u$ is $L\circ u$.
+Thus
 \[
-                  R_{c'}(L)=dR_{pe}(E_{e-1})=2d .
+ J_{2^t u}(t+j)=J_L(J_u(j)),\qquad
+ (2^t u)*(2^t b)=L*(u*b).
 \]
-Indeed $K=2^{e-1}$ has $J_K(e-1)=e$. Apply the shifted form of
-\eqref{jump} at displacement $e-p$, with relative valuation
-$p-1$, to get $J_K(e)\ge pe$ since $pe\le T$.
-By the successor rule this is $J_{E_{e-1}}(2)$, while
-$J_{E_{e-1}}(1)=e$.
+A rank below $d$ for $y$ at $2d$ therefore suffices. This
+includes $X_d$, whose rank at $d$ is at most $d/p$ by its run
+of ones, and at $2d$ at most $2d/p$ by crossing.
+Otherwise the inductive transition at $pd$ transports to
+$(2^t b,t+\beta,2^t z)$ since $R_c(L)\le2d\le pd$.
 
-It follows that $d=R_{2d}(y)\le R_{pd}(y)\le d$ by induction.
-The exception $X_d$ has rank $d/p$ at $d$ by valuation and
-zero count, and at most $2d/p<d$ at $2d$ by crossing.
-We can therefore transport a transition for $y$ by $L$, taking
-$(2^t b',t+\beta',2^t z')$, since $J_L(j)=t+j$ through $d$
-and $R_{c'}(L)\le pd$.
+\emph{A mixed units digit.}
+A nonzero higher part gives rank at most $d$ at $d^3$ by
+\cite[Theorem~5]{Tw}, including its last case. For $x\le U_d$
+and $e<d$, use \eqref{square} since $pe\le d$.
+If $e=d>p$, start at $d^2$ with rank at most $d$. Crossing
+at eight successive doublings gives rank at most $pd<w$.
+When $e=d=p$, take $(P,p,F_p(P))$ for $x=P$. For $x<P$,
+seven doublings from $p^2$ give $R_h(g)\le 2\cdot 2^7=p$.
+Descend on $x$ at $h$. Each strict transition gives
+$J_x(p)=J_z(J_x(\beta))\ge J_z(p)$, so $R_h(x)\le p$.
+One more doubling gives $R_c(x)\le2p<w$.
 
-Finally suppose only the low digit is mixed. If $e<d$, then
-$c'\le d^2$ and the square bound for a mixed low digit gives
-rank at most $d$. For $e=d$ and a nonzero higher part, use
-\cite[Theorem~5]{Tw} unless $x=U_w$, which has rank $p$ by
-\eqref{wide}. For a short label $x\le U_d$ and $d>p$, start
-with $R_{d^2}(x)\le d$ and use crossing at the dyadic levels
-$w,2w,\ldots,pw/2$. At each doubling the rank at most doubles,
-so $R_{c'}(x)\le pd<w$. When $e=d=p$, use \eqref{long}
-for $x<P$. For $x=P$ take $(P,p,F_p(P))$, valid by
-\cite[Lemma~6]{Tw} at $p^3$.
+Finally $R_w(X_w)\le w/p$ by the same run calculation as above.
+Eight doublings give $R_{pw}(X_w)\le w$. Descending on $x$ at
+$pw$ now gives the rank bound for every label, since a transition
+again gives $J_x(w)\ge J_z(w)$.
 \end{proof}
 
 \section{Lifting a carry and proving the diagonal}\label{lifting}
@@ -1183,16 +1206,12 @@ Hence $g*M=2^T$, the period doubles and projection determines
 the upper half.
 \end{proof}
 
-The Lean theorem \texttt{diagonal\_of\_regular} derives \eqref{diag},
-the embedding and Proposition~\ref{plus} from two finite inputs.
-For $1\le i<g$ at $T$, it needs rank below $p$ or a strict
-transition as in Lemma~\ref{strict}. For $w=p^s$, $2\le s<p$,
-it needs rank below $w$ or a transition at $pw$ for
-$1\le x<U_w$, $x\ne X_w$. Both inputs remain open.
-The exceptional columns follow from \eqref{wide} in Lean,
-and $U_w$ has rank $p<w$. The case $s=1$ follows by projection,
-using the first two completed blocks for $g$ and the identity
-row for $P$.
+The Lean theorem \texttt{diagonal\_of\_short} derives \eqref{diag},
+the embedding and Proposition~\ref{plus} from one finite hypothesis.
+For every $1\le i<g$ at $T$, it requires rank below $p$ or a
+transition with $z<P$. This remains open in Lean. Its projection
+to $2^{23}$ suffices for the whole of Lemma~\ref{weak}, including
+all positive exponents $s$.
 
 To compute all the ranks, apply Corollary~\ref{single} at $T$,
 with $s=128$ and $d=p^{128}=2^{1024}$, a square scale.

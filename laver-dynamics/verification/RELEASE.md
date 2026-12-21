@@ -1,4 +1,4 @@
-# Reproducing research draft 0.7.0
+# Reproducing research draft 0.8.0
 
 21 December 2026 · [Scope](../PROJECT.md) · [Handoff](../RESEARCH.md) · [Findings](FINDINGS.md)
 
@@ -32,6 +32,6 @@ The default command also runs [extra.py](extra.py) on small tables, including th
 
 ## Separate Lean checks
 
-The [Lean build instructions](../formal/README.md) give the three pinned Git inputs. After preparing the mathlib cache, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks" "$deps/mathlib"` from the repository root. It audits 35 declarations for shelves, atoms, the conditional fourth drop and braids, 182 for insertion, finite counts, cubic repetition, the exceptional case of F17, the F18–19 inductions and G23, and 54 for the limiting law, support, moments, geometry and endomorphisms. Omitting mathlib skips the last group. The Python checker covers integrity of these files and runs K1–K4 (short checks). Run the Lean command separately to check proofs.
+The [Lean build instructions](../formal/README.md) give the three pinned Git inputs. After preparing the mathlib cache, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks" "$deps/mathlib"` from the repository root. It audits 35 declarations for shelves, atoms, the conditional fourth drop and braids, 211 for insertion, finite counts, cubic repetition, the F17–19 inductions and G23, and 54 for the limiting law, support, moments, geometry and endomorphisms. Omitting mathlib skips the last group. The Python checker covers integrity of these files and runs K1–K4 (short checks). Run the Lean command separately to check proofs.
 
 The level-20 Lean check regenerates its candidate data from [prefix_cert.py](../formal/prefix_cert.py) in the temporary build directory. The logical input consists of the rows checked by [TwentyCheck](../formal/TwentyCheck.lean). [Prefix](../formal/Prefix.lean) proves correctness for any candidate passing those checks. [LastByte](../formal/LastByte.lean) checks availability separately. The Python generator and the independent C++ checker carry no logical assumptions into the resulting theorem.
