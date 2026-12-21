@@ -35,6 +35,15 @@ inductive Frame : {g : Ctx} → Hyps g → Nat → Prop
       Frame (succF (.s .z) .z::a.up n::(a.ren (FiniteTypes.keepArg n n)).neg::
         more n (more n Γ)) j → Frame Γ (weight Γ + nodes a + k + j)
 
+  | collect {g : Ctx} {Γ : Hyps g} (a : Form (n::g)) {k} :
+      Frame (setDef a::more (pwr n) Γ) k → Frame Γ (weight Γ + nodes a + k)
+  | useSet {g : Ctx} {Γ : Hyps g} {a : Form (pwr n::g)} {k}
+      (x : FiniteTypes.V g (pwr n)) :
+      (Form.ex (pwr n) a).neg ∈ Γ → Frame ((a.atV x).neg::Γ) k → Frame Γ (weight Γ + k)
+
+  | thin {g : Ctx} {Γ Δ : Hyps g} {k} :
+      (∀ a, a ∈ Δ → a ∈ Γ) → Frame Δ k → Frame Γ (weight Γ + k)
+
 theorem Frame.refute {g : Ctx} {Γ : Hyps g} {k} (h : Frame Γ k) : Refute Γ := by
   induction h with
   | clash a u v => exact .clash a u v
@@ -46,6 +55,9 @@ theorem Frame.refute {g : Ctx} {Γ : Hyps g} {k} (h : Frame Γ k) : Refute Γ :=
   | cut a _ _ u v => exact .cut a u v
   | eval t _ h => exact .eval t h
   | induction a x i _ _ u v => exact .induction a x i u v
+  | collect a _ h => exact .collect a h
+  | useSet x i _ h => exact .useAt x i h
+  | thin e _ h => exact .thin e h
 
 variable {g : Ctx} {Γ : Hyps g} {k : Nat}
 

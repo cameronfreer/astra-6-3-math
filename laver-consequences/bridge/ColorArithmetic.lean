@@ -91,14 +91,25 @@ theorem condition_iff (w : Nat) (len : l.length = r)
   rw [atX i (by omega),atX j (by omega)]
   exact h j i _ _ hj
 
-theorem trial_iff (hr : 0 < r) : trial r m ↔ BareWorks r r m := by
+def found (r m : Nat) (c : Nat → Fin r) :=
+  ∃ l : List Nat, l.length = r ∧ (∀ x ∈ l, 0 < x) ∧ l.Pairwise (· > ·) ∧
+    (∃ a, Mono c l a) ∧ ∀ s : List Nat, s.Sublist l → s ≠ [] →
+      1 ≤ s.sum ∧ s.sum ≤ m ∧ 1 ≤ s.prod ∧ s.prod ≤ m
+
+def restricted (r m : Nat) (A : (Nat → Nat) → Prop) :=
+  0 < r → 0 < m ∧ ∀ c, c < room r (m+1) → A (digit c r) →
+    ∃ a, a < r ∧ ∃ w, w < room (m+1) r ∧ condition r m c a w
+
+theorem restricted_iff (hr : 0 < r) (A : (Nat → Nat) → Prop)
+    (locality : ∀ f g : Nat → Nat, (∀ i, i < m+1 → f i = g i) → A g → A f) :
+    restricted r m A ↔ 1 ≤ m ∧ ∀ c : Nat → Fin r, A (fun i ↦ (c i).val) → found r m c := by
   constructor
   · intro trialOk
     obtain ⟨pos,h⟩ := trialOk hr
-    refine ⟨pos,fun coloring ↦ ?_⟩
+    refine ⟨pos,fun coloring yes ↦ ?_⟩
     obtain ⟨code,lt,read⟩ := encode (k := m+1) hr (fun z ↦ (coloring z).val)
       (fun _ _ ↦ Fin.isLt _)
-    obtain ⟨col,hcol,w,_,ok⟩ := h code lt
+    obtain ⟨col,hcol,w,_,ok⟩ := h code lt (locality _ _ read yes)
     let l := List.ofFn fun i : Fin r ↦ digit w (m+1) i.val
     have len : l.length = r := List.length_ofFn
     obtain ⟨ord,sums,prods⟩ := (condition_iff w len (by intros; simp [l])).mp ok
@@ -114,9 +125,9 @@ theorem trial_iff (hr : 0 < r) : trial r m ↔ BareWorks r r m := by
     obtain ⟨d,e,_⟩ := prods s hs ne
     exact ⟨a,by omega,d,by omega⟩
   rintro ⟨pos,h⟩ _
-  refine ⟨pos,fun c _ ↦ ?_⟩
+  refine ⟨pos,fun c _ yes ↦ ?_⟩
   let coloring (z) : Fin r := ⟨digit c r z,Nat.mod_lt _ hr⟩
-  obtain ⟨l,len,_,ord,⟨a,mono⟩,bound⟩ := h coloring
+  obtain ⟨l,len,_,ord,⟨a,mono⟩,bound⟩ := h coloring yes
   let x (i : Nat) := l[i]?.getD 0
   have get (i) (hi : i < l.length) : x i = l[i] := by
     simp [x,List.getElem?_eq_getElem hi]
@@ -134,5 +145,9 @@ theorem trial_iff (hr : 0 < r) : trial r m ↔ BareWorks r r m := by
   intro s hs ne
   obtain ⟨_,_,d,e⟩ := bound s hs ne
   exact ⟨d,by omega,congrArg Fin.val (mono s hs ne).2⟩
+
+theorem trial_iff (hr : 0 < r) : trial r m ↔ BareWorks r r m := by
+  have e := restricted_iff (m := m) hr (fun _ ↦ True) (by simp)
+  simpa only [restricted,true_implies,found,trial,BareWorks] using e
 
 end Consequences.ColorArithmetic

@@ -114,3 +114,7 @@ The [two trial representations](../bridge/README.md) use the R syntax and standa
 ## Pure alternative · 0.15.0
 
 The pure deduction uses induction, cut and term evaluation from the same pinned calculus. The [closed form](../bridge/History.lean) is proved from the packing definitions in K2. The [spare-round estimate](../bridge/PureGame.lean#L62) uses the singleton lower bound in K2 and the current game peak. The [table application](../bridge/PureGame.lean#L125) uses K4 and assumes the local interpretation for the three-output requests. No additional external mathematical result is used.
+
+## Binary compactness · 0.16.0
+
+The [tableau](../bridge/Compact.lean) uses the comprehension and instantiation rules of the same pinned Calculus module. The [path argument](../bridge/ColorPath.lean) takes S in the form of the ordinary infinite coloring assertion already used by K2. The finite coloring theorem is not used to prove the path assertion. The [side conditions](../bridge/ColorCompact.lean) are proved in the standard model using the coding of C73. No additional outside theorem is required.

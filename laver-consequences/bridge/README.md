@@ -93,7 +93,7 @@ The last step in each proof identifies satisfaction in the standard model with e
 * [ColorArithmetic](ColorArithmetic.lean) represents all nonempty subset sums and products by two tables indexed by suffix and value. Any pair of tables closed under the stated steps forces the desired colors. Conversely actual sums and products give such tables. [ColorFormula](ColorFormula.lean#L66) proves the equivalence for every input and length, including zero.
 * [TreeRecords](TreeRecords.lean) indexes vertices by numbers and proves that adjoining a first child preserves the numbering, labels and meet equations. [TreeCoding](TreeCoding.lean) encodes every tree of the permitted size. [TreeMaps](TreeMaps.lean) checks the exact embedding condition without imposing root preservation. [TreeLevel](TreeLevel.lean#L60) verifies both directions for the registry of records and the bounded bad sequence. [TreeFormula](TreeFormula.lean#L127) negates that level test at the next length.
 
-The [equality of requests](Wrapper.lean#L158) identifies the standard interpretations with the executable checkers used by [q_checked](Concrete.lean#L227). The TREE statement holds in the standard model unconditionally. Coloring uses the ordinary infinite assertion for standard totality. Neither equivalence of tests requires that assertion.
+The [equality of requests](Wrapper.lean#L170) identifies the standard interpretations with the executable checkers used by [q_checked](Concrete.lean#L227). The TREE statement holds in the standard model unconditionally. Coloring uses the ordinary infinite assertion for standard totality. Neither equivalence of tests requires that assertion.
 
 ## From any success to the first success
 
@@ -104,9 +104,9 @@ Write P for the trial, U for the statement that each input has some successful t
 | Coloring | 600 | 604 | 1,271 | 1,276 | 1,904 | 293,760 |
 | TREE | 1,466 | 1,470 | 3,003 | 3,008 | 4,502 | 695,584 |
 
-[Wrapper](Wrapper.lean#L70) formalizes the deduction in the pinned tableau. Each new inference counts all formulas in the conclusion sequent, one unit per formula and three for the rule and its variable or sort. The cut formula is charged again. For a trial of size s the branch with U, E and the negation of V costs 452s + 14,978. Cut and thinning bring the overhead to 464s + 15,360. This counts the added steps only and uses E as an allowed true universal premise. The [pure version](Wrapper.lean#L119) needs a separate proof of E.
+[Wrapper](Wrapper.lean#L82) formalizes the deduction in the pinned tableau. Each new inference counts all formulas in the conclusion sequent, one unit per formula and three for the rule and its variable or sort. The cut formula is charged again. For a trial of size s the branch with U, E and the negation of V costs 452s + 14,978. Cut and thinning bring the overhead to 464s + 15,360. This counts the added steps only and uses E as an allowed true universal premise. The [pure version](Wrapper.lean#L119) needs a separate proof of E.
 
-The charges of proofs of U remain unknown. [Theorem five](Wrapper.lean#L167) checks that starting charges through the tower of height 249 leave room for these additions at index 5, subject to the separate input and round limits. It does not supply proofs with those charges.
+The charges of proofs of U remain unknown. [Theorem five](Wrapper.lean#L179) checks that starting charges through the tower of height 249 leave room for these additions at index 5, subject to the separate input and round limits. It does not supply proofs with those charges.
 
 ## Pure deduction with a predecessor
 
@@ -115,3 +115,17 @@ The charges of proofs of U remain unknown. [Theorem five](Wrapper.lean#L167) che
 [History](History.lean) gives an arithmetic expression for the entire history $C(y)$ at a first success $y$. Write $T_h$ for $h$ iterations of $u\mapsto 2^u$. [RecordTerm](RecordTerm.lean) turns $T_h(C(y))$ into a term of size $91+4h$. The three outputs are $y$, its predecessor $v$ when positive, and this term. At $y=0$ any $v$ works. At $h=0$ projecting away $v$ gives exactly the original arithmetic relation in the standard model.
 
 [PureGame](PureGame.lean#L125) keeps the actual peak of all three replies. For starting charges $a,b$ in TREE, coloring order, set $A_h=\max(a+876712,b+364906)+236h$. For $j>0$ the bound on $C(W^{\circ j}(n))$ survives $(h+1)(X(k)-3j)+h$ exponentiations at any eligible $k$. [At five](PureGame.lean#L133), $a,b,h\le t_{249}$ and $\max(n,3j)\le t_{250}$ suffice for the budget. The crossing and local rules for the three-output formulas are still required. No proof of the underlying existence statements or numerical estimate of their charges is supplied.
+
+## Compactness for the coloring request
+
+[Bar](Bar.lean) defines the sentence $B$ in set form. Every set containing the nodes $p$ with $D(r,p,p)$ and closed under the two-child rule contains the root. [Compact](Compact.lean#L86) instantiates this with the set defined by $\exists m\,D(r,p,m)$. The proof uses comprehension and opens the membership equivalence in both directions. The extra arithmetic premises identify the root and combine the child bounds. The [charge](Compact.lean#L120) for a matrix of size $a$ and trial of size $s$ is $1940a+184s+30071$.
+
+For coloring, [restricted_iff](ColorArithmetic.lean#L103) allows a condition depending only on the colors through the interval endpoint. [ColorBar](ColorBar.lean) supplies the condition and proves the two implications. [ColorCompact](ColorCompact.lean) implements the condition in the bounded language and proves the premises true. The matrix has 710 nodes and $B$ has 767. [ColorPath](ColorPath.lean#L133) verifies $B$ in the standard model given the ordinary infinite coloring theorem. The dummy position zero is included in each coloring but never used as a positive term.
+
+| Starting proofs | Additional true arithmetic premises | Result | Added charge |
+| --- | --- | --- | ---: |
+| $B$ | Root and child laws | [Some trial succeeds](ColorCompact.lean#L100) | 1,517,871 |
+| $B$ | Both laws and the history premise | [Least answer and history](ColorCompact.lean#L118) | 1,828,046 |
+| $B$ and both laws | None | [Some trial succeeds](ColorPath.lean#L153) | 1,534,483 |
+
+The last row can be combined with the pure deduction above. The [index-five calculation](ColorPath.lean#L165) uses the second row with the two-output TREE request. The charges begin after the starting proofs. In particular, 767 is a formula size.

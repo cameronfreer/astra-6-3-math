@@ -24,6 +24,7 @@ def check(upstream, output):
         "Tables", "Concrete", "TraceFormula", "Digits", "ColorArithmetic", "ColorFormula",
         "TreeRecords", "TreeCoding", "TreeMaps", "TreeLevel", "TreeFormula",
         "Transfer", "Wrapper", "Crossing", "History", "RecordTerm", "PureGame",
+        "Bar", "Compact", "ColorBar", "ColorCompact", "ColorPath",
     }
     roots = {
         "Consequences": LEAN,
@@ -63,6 +64,8 @@ def check(upstream, output):
     build("Concrete")
     build("Wrapper")
     build("PureGame")
+    build("Compact")
+    build("ColorPath")
 
 
 if __name__ == "__main__":

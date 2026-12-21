@@ -2786,6 +2786,66 @@ and \texttt{PureGame.lean} check the deduction, the term and the game
 argument. The local interpretation for the three replies is a hypothesis
 in Lean, as are the required table entries at higher scales.
 
+\paragraph{The cost of compactness for colorings.}
+We can separate a further part of the coloring proof. Replace the proof
+of $U$ by a proof about infinite binary trees. The deduction below costs
+$1\,517\,871$ in addition to that proof and uses two true universal
+arithmetic premises. This gives a way to price the passage from an
+infinite argument to the finite interval in Theorem~\ref{thm:iterate}.
+
+Fix the input $r>0$. Number binary strings by reading a leading one
+followed by their bits in order. Node $p$ has children $2p,2p+1$.
+Bit $i$, starting at zero, answers the question whether the color at
+$\lfloor i/r\rfloor$ is $i\bmod r$. Allow a dummy color position at zero.
+Write $D(r,p,m)$ for the following bounded test. Require $m>0$ and
+require a configuration in $[1,m]$ for every coloring of $[0,m]$ agreeing
+with all the bits of $p$ that concern this interval. Set $D(0,p,m)$
+true, and regard node zero as compatible with no coloring.
+
+Here is the infinite statement $B$. For every $r$ and every set $Y$ of
+numbers containing each $p$ with $D(r,p,p)$ and closed under passing
+from both children to their parent, $1\in Y$. To see why the infinite
+sums and products theorem implies $B$, suppose $1\notin Y$. Starting
+there, always choose the first child outside $Y$. Each node $p_k$ at
+depth $k$ on this path has a countercoloring through $p_k$, since
+$D(r,p_k,p_k)$ fails. In particular $r>0$. Once $k\ge(z+1)r$, the bits
+for position $z$ are all fixed and $p_k\ge 2^k>k$. All these
+countercolorings must agree at $z$. Read off the resulting infinite
+coloring and apply the infinite theorem to it. The finitely many sums
+and products of the resulting configuration eventually have these same
+colors in every countercoloring, a contradiction.
+
+To pass from $B$ to $U$, use comprehension with the formula
+$\exists m\,D(r,p,m)$ to define $Y$. The required arithmetic premises,
+universally closed, are
+\begin{align*}
+ p=1\ \wedge\ D(r,p,d)&\ \Longrightarrow\ P(d,r),\\
+ l=2p\ \wedge\ u=l+1\ \wedge\ D(r,l,d)\ \wedge\ D(r,u,e)
+ &\ \Longrightarrow\ D(r,p,d)\ \vee\ D(r,p,e).
+\end{align*}
+At the root there are no restrictions. For the second implication,
+increase the shorter interval to the longer by restriction of colorings.
+Each coloring compatible with the parent is compatible with at least
+one child, even when the next question falls outside the interval.
+Thus $Y$ satisfies both conditions in $B$ and the root gives $U$.
+
+For $a$ nodes in $D$ and $s$ in $P$ the tableau including the cut on
+$B$ costs $1940a+184s+30071$, charging the comprehension formula once
+beyond the sequent count. Here $a=710$, $s=600$, and $B$ has $767$
+nodes. With the earlier premise $E$ and a further cut on $U$, the
+total addition for the original two replies is $1\,828\,046$, including
+the enlarged contexts. Thus $a_{\rm tree},\operatorname{charge}(B)\le
+t_{249}$ suffice for the proof budget at five, where the second charge
+is for a pure proof of $B$. Alternatively, given pure proofs of both
+arithmetic premises as well, add $1\,534\,483$ to the three proof
+charges to obtain a pure proof of $U$.
+
+Lean checks the tableau in \texttt{Bar.lean} and \texttt{Compact.lean},
+the arithmetic in \texttt{ColorBar.lean} and \texttt{ColorCompact.lean},
+and the infinite argument in \texttt{ColorPath.lean}. The latter proves
+standard truth given the infinite theorem. A priced $Z_\omega$ proof of
+$B$ remains open.
+
 \begin{thebibliography}{99}
 \bibitem{ABS}
 R.~Alweiss, M.~Bowen and M.~Sabok,

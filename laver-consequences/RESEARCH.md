@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.15.0
+# Research handoff · 0.1.0 through 0.16.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -136,3 +136,11 @@ A successful trial stays successful. This suggests looking for a change from fai
 The [stronger estimate](bridge/PureGame.lean#L125) uses the game after the last iteration. Naming the history costs a fixed amount, and each exponential written into the reply costs 236 more units on each proof. Even at zero extra height the spare rounds alone yield a tower whose height depends on the round budget.
 
 The two initial existence proofs and the quantitative interpretation remain the main tasks for C. A useful intermediate target for the first proofs would be a metered derivation of bounded finite branching compactness in the object calculus. The current semantic compactness proofs in Lean give no tableau lengths. The three-output route needs local rules for its own matrices.
+
+## Binary compactness in the tableau · 0.16.0
+
+[Bar](bridge/Bar.lean) and [Compact](bridge/Compact.lean) implement a general deduction with three ingredients. The root identifies the target test. Two bounds at the children give one of these same bounds at the parent. Every set containing the successful nodes and closed under this rule contains the root. Apply the last statement to the set of nodes admitting *some* bound. This is the only use of comprehension in the new deduction.
+
+For coloring the bit at index $i$ says whether position $i/r$ has color $i\bmod r$, with integer division. Using binary branching makes the rule independent of the palette size. The two arithmetic facts now have machine-checked proofs of standard truth. The [infinite argument](bridge/ColorPath.lean) does not invoke compactness of colorings or the finite theorem. For a path avoiding a solution, countercolorings at later nodes agree at each fixed position, so the infinite theorem gives a contradiction.
+
+The [remaining coloring sentence](bridge/Bar.lean#L59) is instantiated with [D](bridge/ColorCompact.lean). Giving this sentence a numerical proof charge still requires an object-calculus proof. A next step is to formalize least-child path selection using comprehension over finite bit strings. The analogous TREE application would need a coherent prefix encoding of sequences of tree records, including a check that changing the size bound preserves earlier records. The existing trial uses a radix that varies with the level. The quantitative interpretation remains separate.
