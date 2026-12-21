@@ -1,3 +1,4 @@
+import Diagonal
 import LastByte
 import SharpCount
 import TwentyCheck
@@ -112,3 +113,47 @@ open Laver.Dynamics
 #print axioms sharp_count
 #print axioms exact_four
 #print axioms sharp_rows
+
+#print axioms Laver.Dynamics.Diagonal.zero
+#print axioms Laver.Dynamics.Diagonal.single
+#print axioms Laver.Dynamics.Diagonal.step
+#print axioms Laver.Dynamics.Diagonal.persist
+#print axioms Laver.Dynamics.Diagonal.grow
+#print axioms Laver.Dynamics.Diagonal.descend
+#print axioms Laver.Dynamics.Diagonal.descending
+#print axioms Laver.Dynamics.Diagonal.before
+#print axioms Laver.Dynamics.Diagonal.wide_scale
+#print axioms Laver.Dynamics.Diagonal.wide_repeat
+#print axioms Laver.Dynamics.Diagonal.aligned_prefix
+#print axioms Laver.Dynamics.Diagonal.old_rank
+#print axioms Laver.Dynamics.Diagonal.small_survives
+#print axioms Laver.Dynamics.Diagonal.preserved
+#print axioms Laver.Dynamics.Diagonal.half_entry
+#print axioms Laver.Dynamics.Diagonal.f19
+#print axioms Laver.Dynamics.Diagonal.cap_eq
+#print axioms Laver.Dynamics.Diagonal.g23_of_carries
+#print axioms Laver.Dynamics.Diagonal.skip_period
+#print axioms Laver.Dynamics.Diagonal.low_fill
+#print axioms Laver.Dynamics.Diagonal.low_step
+#print axioms Laver.Dynamics.Diagonal.comp_lift
+#print axioms Laver.Dynamics.Diagonal.transfer_bound
+#print axioms Laver.Dynamics.Diagonal.outer
+#print axioms Laver.Dynamics.Diagonal.insert_bound
+#print axioms Laver.Dynamics.Diagonal.inner
+#print axioms Laver.Dynamics.Diagonal.short_zero
+#print axioms Laver.Dynamics.Diagonal.old_fill
+#print axioms Laver.Dynamics.Diagonal.old_comp
+#print axioms Laver.Dynamics.Diagonal.at_least
+#print axioms Laver.Dynamics.Diagonal.extend
+#print axioms Laver.Dynamics.Diagonal.forget
+#print axioms Laver.Dynamics.Diagonal.inner_steps
+#print axioms Laver.Dynamics.Diagonal.prepare
+#print axioms Laver.Dynamics.Diagonal.Fill.entries
+#print axioms Laver.Dynamics.Diagonal.Fill.compose
+#print axioms Laver.Dynamics.Diagonal.Fill.reach
+#print axioms Laver.Dynamics.Diagonal.lift_prefix
+#print axioms Laver.Dynamics.Diagonal.alternatives
+#print axioms Laver.Dynamics.Diagonal.actions
+#print axioms Laver.Dynamics.Diagonal.transport
+#print axioms Laver.Dynamics.Diagonal.carries
+#print axioms Laver.Dynamics.Diagonal.diagonal_and_drops

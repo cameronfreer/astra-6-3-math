@@ -39,3 +39,17 @@ The supplied T note cites a longer geometry manuscript whose section and theorem
 ## Insertion in 0.4.0
 
 [Insertion](../formal/Insertion.lean) now proves the finite identities used in T §2 under their stated hypotheses. The full block statement adds the remaining distance to the endpoint and reduces modulo $2^m$ to handle a zero endpoint without natural-number underflow. This also supplies the aligned-row shortcut in the probability certificate. The pending A6 and F16–17 checks have wider scope.
+
+## From the old diagonal to the fourth drop in 0.5.0
+
+[Proposition 19](../manuscript/laver-fifteen.pdf#page=13) and [Corollary 23](../manuscript/laver-geometry.pdf#page=15) are linked by `diagonal_and_drops` in [Diagonal](../formal/Diagonal.lean). Write $p=256$, $T=p^p$, $P=2^p-2$, $g=P-1$ and $U_w=2^w-2$. The three hypotheses below are still open in Lean.
+
+| Input | Content | Location in the paper |
+| --- | --- | --- |
+| [Old](../formal/F19.lean) | At $T$, $g*j=\Pi(j)$ for $0\le j<2^p$. The old period is deduced. | The induction in F §8 up to and including the old cap. |
+| [First](../formal/Diagonal.lean) | For $1\le i<P$, $i*2^p=0$ at $T$. If the period is $2^p$ and $i\ne g$, a strict transition with $z<P$ exists. | The unshifted part of (12) and [F16](../manuscript/laver-fifteen.pdf#page=9). |
+| [Second](../formal/Diagonal.lean) | For $w=p^s$, $1\le s<p$, each $1\le x\le U_w$ at level $pw$ has rank below $w$, a transition to a larger label at most $U_w$, or a row $B'$ with $B'*P=x$ and $B'\circ P=U_w$. | [F17](../manuscript/laver-fifteen.pdf#page=10) and the two exceptional entries of F18. For the exception take $B'=U_{w/p}$ using repetition on $p^2$ source bits. |
+
+The last condition on $B'$ specifies its column $P+1$. The composition identity gives $J_{B'}(p)=w$ because $J_P(1)=p$. Thus the exceptional step needs no interpolation hypothesis. [WideScale](../formal/WideScale.lean) proves repetition on $p$ source bits for the regular steps. It does not establish repetition on $p^2$ source bits for the exceptional columns.
+
+The proof checks the instance of F18 needed at the last cap. In that instance all nonzero diagonal images have rank at most $T/p$ by [old_rank](../formal/Aligned.lean), including the width-one case. It leaves the construction of the old diagonal at earlier caps open. The formal conclusions concern $g$. The backward propagation to row 11 in F20 is separate.

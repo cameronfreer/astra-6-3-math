@@ -8,7 +8,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\date{December 20, 2026. Version 0.3.0}
+\date{December 21, 2026. Version 0.5.0}
 \thanks{AI-assisted research draft prepared from a supplied manuscript.
 The research guide records dependencies and the limits of the checks.}
 \usepackage[letterpaper,textwidth=6.12in,textheight=9.28in,centering]{geometry}
@@ -1070,32 +1070,33 @@ on $z>x$ and \eqref{descent} prove \eqref{inner}.
 
 \smallskip
 \noindent\emph{The exceptional digit.}
-Suppose $x=X_w=F_a(P)$, $a=w/p$. If $R_r(i)<p$, then
+Only two adjacent entries are needed. At level $pw$ let $x=X_w$,
+$a=w/p$ and $B'=U_a$. By \eqref{wide} at $ap^2=pw$,
 \[
- J_Y(w(p-1))=J_A(J_i(p-1))=t .
+ B'*P=x,\qquad B'*(P+1)=E_w,\qquad\text{so}\quad B'\circ P=U_w.
 \]
-But at $pw$, by \eqref{interp},
+In fact any $B'$ with these entries works. Since $J_P(1)=p$,
+composition gives $J_{B'}(p)=w$. For every $j<p$ we have
 \[
- J_x(w-1)\ge J_x(a(p-1))=aJ_P(p-1)=w(p-1).
+ \beta=J_{B'}(j)<w,\qquad J_x(\beta)=J_{U_w}(j)=wj .
 \]
-Thus $R_t(C_x)<w$ and we are done. Otherwise take a strict
-transition $(b',\beta',z')$ for $i$, as in the first descent.
-Use $b=F_a(b')$ and $\beta=a\beta'$. At level $pw=ap^2$ we have
-\[
- J_b(\beta)=w,\qquad J_x(\beta)=w\beta',\qquad
- x*b=F_a(P*b')=F_w(b')
-\]
-by \eqref{wide} and \eqref{square}. At level $t$, therefore,
-\begin{align*}
- C_x*b &=Y*F_w(b')=Y*(A*b')=A*z'=Y_{z'},\\
- J_{C_x}(\beta)&=J_Y(w\beta')=J_A(J_i(\beta'))\ge pw .
-\end{align*}
-For the middle equality of products use $R_t(Y)\le pw$ and
-$2^{pw}\mid D'$. Both lifts of $Y_{z'}$ have rank at most $pw$
-by the first descent. This gives \eqref{inner} by \eqref{descent}
-even when the exceptional digit has no transition of its own.
+If $R_r(i)<p$, take $j=p-1$. Then $J_Y(wj)=J_A(J_i(j))=t$,
+so $J_{C_x}(\beta)=t$ and one rank increment is harmless.
 
-\smallskip
+Otherwise take a strict transition $(b',j,z')$ for $i$ and put
+$b=B'*b'$. The hit $J_{b'}(j)=p$ projects to $pw>p$.
+Hence at $pw$,
+\[
+ J_b(\beta)=J_{B'}(p)=w,\qquad x*b=B'*(P*b')=U_w*b'.
+\]
+At level $t$, $R_t(Y)\le pw$ now gives
+\[
+ C_x*b=Y*(A*b')=A*z'=Y_{z'},\qquad
+ J_{C_x}(\beta)\ge J_Y(wj)=J_A(J_i(j))\ge pw .
+\]
+The first descent already bounds both lifts of $Y_{z'}$.
+Apply \eqref{descent} to conclude.
+
 \noindent\emph{The low lifts.}
 Now work at level $t+1$. For $1\le x\le U_w$, \eqref{inner}
 and insertion give
@@ -1168,31 +1169,34 @@ In $A_{T+1}$,
 In particular $J_g(p)=T$ is an exact hit.
 \end{proposition}
 \begin{proof}
-Repeat the step $t=p^h$ of the preceding proof with $h=p$.
-For odd $r$ we may use Lemma~\ref{lift} with $t=T$. Its
-transitions are needed only at the old level. For even $r>0$
-we need $D'*P=D'+P$ at $T+1$, where $D'=\Pi(r)$. This is the
-width-one case of the same lemma. Indeed $M\mid D'$, the
-prefix at $T$ holds by \eqref{long}, and the rank bound follows
-directly at the old cap. Since $0<r<2^p$, we have $R_p(r)<p$,
-so $J_r(p-1)\ge p$. The old diagonal gives
+We can treat every carry alike. For $1\le r<P+1$ put $A=\Pi(r)$
+and $u=p^{p-1}$. Since $R_p(r)<p$, we have $J_r(p-1)\ge p$, so
 \[
- J_{D'}(T/p)=J_{g*r}(J_g(p-1))=J_g(J_r(p-1))=T .
+ J_A(u)=J_{g*r}(J_g(p-1))=J_g(J_r(p-1))=T .
 \]
-This saturation proves $R_T(D')\le T/p$, as needed for the
-width-one case. Thus all entries through $2^{p-1}$ stay low.
-At the last such column $w=T/p$ and $D'=0$ in the odd case.
-The low value $Z=2^T-2^{T/p}$ gives $J_Z(T/p)=T<T+1$.
-Now $g*2^p=2^T$ at the new cap. Strict increase up to this
-midpoint forces every preceding entry to be low, including the
-columns beyond the safe prefix. Projection determines the rest.
+Thus $R_T(A)\le u$ for every such row. This also handles the
+exception $i=g$ in the first descent, since $g*2^{p-1}=2^T-2^u$
+vanishes modulo $2^u$.
+
+Induct on the column, starting with $g*1=P$. To pass from $r$ to
+$r+1<M$, let $s=v(r+1)$, $w=p^s$. The digits give
+\[
+ A=D'+U_w,\quad \Pi(r+1)=D'+2^{pw}-2^w,\quad 2^{pw}\mid D'.
+\]
+At level $T$, recursion gives $A*P=\Pi(r+1)$. At $pw$ the
+row $U_w$ has period $M$ by \eqref{wide}. Thus through column
+$P$ the entries of $A$ lie strictly between $D'$ and $D'+2^{pw}$.
+Projection determines each of them. Lemma~\ref{lift} preserves
+this prefix, including when $s=0$. Recursion now gives the new
+column. In particular $g*2^{p-1}=2^T-2^u$ still holds. As in
+the preceding proof this forces $J_g(p)=T$ and the doubled row.
 \end{proof}
 
-The Lean supplement proves this last deduction in general. Given
-the old period and the lifted entry at $2^{p-1}$,
-\texttt{doubled\_row} in \texttt{Midpoint.lean} determines both
-halves of the new row. The old diagonal and the preservation of
-the prefix remain paper arguments.
+The Lean theorem \texttt{diagonal\_and\_drops} checks this passage
+from the old diagonal, the unshifted short-label bound and strict
+transitions of Lemma~\ref{strict}, and the alternatives in
+Lemma~\ref{weak} with the two entries above. These inputs remain
+to be proved in Lean. No value at $T+1$ is assumed.
 
 To compute all the ranks, apply Corollary~\ref{single} at $T$,
 with $s=128$ and $d=p^{128}=2^{1024}$, a square scale.

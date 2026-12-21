@@ -1,6 +1,6 @@
 # Findings and status
 
-Initial record for 0.2.0, with updates through 0.4.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
+Initial record for 0.2.0, with updates through 0.5.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
 
 | ID | Question or change | Disposition |
 | --- | --- | --- |
@@ -41,3 +41,9 @@ F6 remains open. These records describe AI-assisted author verification. Indepen
 | F15 | Must continuity be assumed to classify endomorphisms? | [LimitShelf](../formal/LimitShelf.lean) proves continuity directly from a finite orbit and identifies the translation uniquely. [Congruence](../formal/Congruence.lean) checks the general congruence classification separately. |
 
 The [edition checks](EDITIONS.md) record the versions inspected, substitutions and correction searches. F6 remains open for five published texts. The [diagonal audit](DIAGONAL.md) records the remaining hypotheses in F19 and G23.
+
+## Update for 0.5.0
+
+* **Outer descent.** The old diagonal supplies more than its period. The half-period entry bounds the rank of every nonzero diagonal image. This removes the separate width-one calculation at the final cap and discharges the exceptional outer label by projection.
+* **Inner descent.** The exceptional label needs only two adjacent entries of one row. Composition and left distributivity give the transport identities. The [conditional Lean theorem](../formal/Diagonal.lean) checks this deduction.
+* **Scope.** Preservation of the safe column now follows under the [three earlier inputs](DIAGONAL.md). The remaining checks include the old diagonal, the two groups of finite transition conditions and the backward products in F20. The general one-level lemma at arbitrary intermediate caps remains outside this formalization.

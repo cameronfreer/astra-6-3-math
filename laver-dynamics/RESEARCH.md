@@ -66,3 +66,9 @@ The exception is important. When the high byte is all ones, the intermediate exp
 [LimitingLaw](formal/LimitingLaw.lean) gives a finite list for each requested precision. Even the first list has at least $2^{256}$ entries. Its purpose is to certify the approximation guarantee. The much smaller counts above serve the numerical question.
 
 For [G11](manuscript/laver-geometry.pdf#page=10), shift the first residue to zero before taking representatives. The second becomes exactly half a period. This proves the [congruence classification](formal/Congruence.lean). There is also a direct proof of automatic continuity. For an endomorphism followed by projection to level $m$, write $F$ for the composite and $e=2^m$. From $F(-2e)$, right multiplication by $F(1)$ reaches zero within $e$ steps and then follows a row whose period divides $e$. The values after $e$ and $2e$ steps agree. Hence $F(-e)=F(0)=0$, since zero is the only idempotent. Applying $F$ to $L_{-e}(x)$ now shows that $F$ factors through reduction modulo $e$.
+
+## The last carry in 0.5.0
+
+At the final cap every digit that changes under $r\mapsto r+1$ fits entirely below $T$. Thus the endpoint in the old row and strict increase determine the whole required prefix, even for width one. The half-period argument bounds the rank of every nonzero image of the diagonal by $T/p$. At that smaller cap the old halfway entry of $g$ vanishes. This handles the exceptional outer label without the general gap bound.
+
+The exceptional inner digit also admits a shorter argument. At $pw$ its two defining columns in the repetition row $B'$ give $B'*P=x$ and $B'\circ P=U_w$. The identities for the actions follow by composition. A transition at input $j$ can use $J_{B'}(j)$ directly, without computing that input by interpolation. The [audit](verification/DIAGONAL.md) records where this leaves the formal argument.

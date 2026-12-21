@@ -47,7 +47,8 @@ if [[ $# -ge 2 ]]; then
     (cd "$work" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true \
         -o ByteData.olean ByteData.lean)
     for module in ByteCheck Seed Decay Coupling FiniteTail RowTail NextBit FourBytes FourCount SmallPeriods Forcing Midpoint \
-        ByteStats TwoBytes FiveSteps LastByte SharpCount; do
+        ByteStats TwoBytes FiveSteps LastByte SharpCount \
+        DiagonalDigits RankDescent WideScale Aligned F19 LowFill Outer Inner OldFill Weak Lift Diagonal; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
     lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"

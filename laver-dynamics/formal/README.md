@@ -1,6 +1,6 @@
 # Lean supplement to the Laver papers
 
-Lean 4.36.0 · 183 audited declarations · [proof inventory](../verification/CLAIMS.md)
+Lean 4.36.0 · 226 audited declarations · [proof inventory](../verification/CLAIMS.md)
 
 The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [quantitative limiting law](LimitingLaw.lean) also holds without LT. The theorem `limiting_law_quantitative` gives a sequence of limiting row frequencies summing to one with explicit bounds. The theorems `haar_stabilizes` and `haar_tail` concern normalized Haar measure on $\mathbb Z_2$. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
 
@@ -15,7 +15,7 @@ git clone https://github.com/hzyhhzy/laver-table-results "$deps/blocks"
 bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks"
 ```
 
-Passing just the first path checks the shelf and braid results. The two-path command also checks the finite probability results through [RowTail](RowTail.lean), [FourCount](FourCount.lean) and [Forcing](Forcing.lean), as well as [NextBit](NextBit.lean), [Midpoint](Midpoint.lean), [Insertion](Insertion.lean) and the two finite counts in [SharpCount](SharpCount.lean). Allow several minutes for kernel reduction of the level-20 prefixes. To check the infinite law as well, supply a built [mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) checkout as a third argument. One way to prepare it is
+Passing just the first path checks the shelf and braid results. The two-path command also checks the finite probability results through [RowTail](RowTail.lean), [FourCount](FourCount.lean) and [Forcing](Forcing.lean), as well as [NextBit](NextBit.lean), [Midpoint](Midpoint.lean), [Insertion](Insertion.lean), the two finite counts in [SharpCount](SharpCount.lean) and the conditional [diagonal theorem](Diagonal.lean). Allow several minutes for kernel reduction of the level-20 prefixes. To check the infinite law as well, supply a built [mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) checkout as a third argument. One way to prepare it is
 
 ```sh
 git clone https://github.com/leanprover-community/mathlib4 "$deps/mathlib"
@@ -113,6 +113,15 @@ The theorem `square_estimates` supplies both predicates defined in [Reset](Reset
 
 [Atoms](Atoms.lean) defines the scan on labels with generator one larger. Its invariant tracks a consecutive run and the maximum valuation among covering rows. [Factors](Factors.lean) gives the canonical product with decreasing valuations. [Intervals](Intervals.lean) proves that a run of $2^k+1$ forces an earlier crossing of $2^k$ and proves `runs_iff_LT`. No reflection hypothesis enters. The density argument and binary weight estimate remain on paper.
 
-[Fourth](Fourth.lean) uses an odd label and three explicit values of the truncated action at the successor level. It proves the cutoff for a fourth drop at every level and computes two iterates at the row label. [NextBit](NextBit.lean) derives the first two values for $g=2^{256}-3$ using the square estimate and proves the exact image sizes. Its theorem `g23` assumes only the next bit at level $2^{2048}+1$. The proof counts images by enumerating residue classes, with injectivity and surjectivity onto each image. The next-bit identity itself remains open in Lean. See the [audit](../verification/DIAGONAL.md).
+[Fourth](Fourth.lean) uses an odd label and three explicit values of the truncated action at the successor level. It proves the cutoff for a fourth drop at every level and computes two iterates at the row label. [NextBit](NextBit.lean) derives the first two values for $g=2^{256}-3$ using the square estimate and proves the exact image sizes. Its theorem `g23` assumes only the next bit at level $2^{2048}+1$. The proof counts images by enumerating residue classes, with injectivity and surjectivity onto each image. The proof below supplies this bit under three earlier hypotheses. See the [audit](../verification/DIAGONAL.md).
 
-[Midpoint](Midpoint.lean) checks part of F19 for any row. Given the old entry $2^t-2^u$ at column $2^j$, `low_lift_iff` makes preservation of that entry equivalent to the exact successor action at $j+1$. Given the preserved entry and old period $2^{j+1}$, `doubled_row` computes the entire new row. In F19 take $j=255$, $t=T=2^{2048}$ and $u=T/256$. The old diagonal and the carry proof of preservation are still needed.
+[Midpoint](Midpoint.lean) checks part of F19 for any row. Given the old entry $2^t-2^u$ at column $2^j$, `low_lift_iff` makes preservation of that entry equivalent to the exact successor action at $j+1$. Given the preserved entry and old period $2^{j+1}$, `doubled_row` computes the entire new row. In F19 take $j=255$, $t=T=2^{2048}$ and $u=T/256$. The general lemma needs the preserved entry. We derive it for the diagonal below.
+
+## The diagonal at the successor level
+
+The theorem `diagonal_and_drops` in [Diagonal](Diagonal.lean) combines F18, F19 and G23. Put $p=256$, $T=p^p=2^{2048}$ and $g=2^p-3$. It takes three mathematical hypotheses, all at levels at most $T$. Their exact statements are in [the audit](../verification/DIAGONAL.md). They remain open in Lean. The conclusions include the whole doubled row, $J_g(p)=T$ at level $T+1$, the threshold at every level and the two image-size profiles.
+
+* [DiagonalDigits](DiagonalDigits.lean) computes the change in the digit formula under addition of one. [WideScale](WideScale.lean) derives repetition at $pw$ and scaling at $pw+1$ for $w=p^s$ by composing the finite square estimates. It uses hzyhhzy's repeated digits and the finite adaptation of the stretch proof described above.
+* [Aligned](Aligned.lean) recovers each old prefix from its endpoint. Its theorem `old_rank` gets the period and all the needed rank bounds from one old entry. [F19](F19.lean) deduces the lifted diagonal from the restricted one-level lemma.
+* [RankDescent](RankDescent.lean) works with both possible lifts of an old label. [OldFill](OldFill.lean) computes intermediate entries by projection and insertion. [Outer](Outer.lean) bounds the outer rows and [Inner](Inner.lean) handles the smaller digits. [Weak](Weak.lean) lets the exceptional digit use the completed outer descent.
+* [LowFill](LowFill.lean) turns these rank bounds into integer entries. [Lift](Lift.lean) combines the two descents and ordinary recursion. The theorem `transport` in [Diagonal](Diagonal.lean) reduces the exceptional case to adjacent entries in a single smaller row. The final theorem uses neither an I3 hypothesis nor a successor-table computation as input.
