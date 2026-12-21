@@ -1,7 +1,7 @@
-# Optional finite-table replay
+# Finite tables, bounded arithmetic and proof costs
 
 The main Lean package uses only Std. This separate check combines it with
-[the finite-table proofs in hzyhhzy/laver-table-results](https://github.com/hzyhhzy/laver-table-results/tree/d736642700645d84b608f9cf264a91f80889d543).
+[the finite-table and arithmetic proofs in hzyhhzy/laver-table-results](https://github.com/hzyhhzy/laver-table-results/tree/d736642700645d84b608f9cf264a91f80889d543).
 No copy of the upstream source is distributed here.
 
 From this directory with Python 3, Git and Lean 4.36.0 available through elan, run
@@ -22,7 +22,7 @@ also compiles here with 4.36.0. The check takes several minutes.
 
 ## What Lean proves
 
-All bridge declarations live in `Consequences.Tables`. A binary family `F`
+The finite-table declarations live in `Consequences.Tables`. A binary family `F`
 supplies a finite table at each order. Upstream `LaverConstruction.family`
 provides one unconditionally. Rows use natural-number indices, reduced by
 the finite operations. Point actions fix inputs above the cap.
@@ -82,6 +82,28 @@ The [concordance proof](../lean/Consequences/Concordance.lean) supplies an alter
 
 [TraceFormula](TraceFormula.lean) imports the upstream bounded arithmetic fragment via `TableSemantics`. A trial formula has two variables, candidate and input. Inside the bounded check, renaming keeps the candidate and skips the code and answer before reaching the input. The formula checks the high digit, each recorded trial and success exactly at the last index. The flag is $1-(y-i)$ with truncated subtraction, valid for $i\le y$.
 
-Given a bounded trial formula, `bounded` verifies boundedness of the resulting matrix in the upstream language. Given a correct representation of the trial, `correct` proves agreement with the executable verifier in the standard model. `tree_total` and `colors_total` prove standard truth given the respective representations, with the latter also using the ordinary coloring theorem. The two trial representations remain to be supplied.
+Given a bounded trial formula, `bounded` verifies boundedness of the resulting matrix in the upstream language. Given a correct representation of the trial, `correct` proves agreement with the executable verifier in the standard model. `tree_total` and `colors_total` prove standard truth given the respective representations, with the latter also using the ordinary coloring theorem. Both trial representations are now proved below.
 
 For a trial with $s$ syntax nodes the matrix has $2s+71$ and its universal closure with two existential outputs has $2s+76$. The count treats each relation, variable occurrence, constant, function symbol, connective and binder as one node, expanding the biconditional and universal quantifiers. It excludes the derivation and its bookkeeping. These equations alone give no upper bound on the proof charges.
+
+## Two complete trial formulas
+
+The last step in each proof identifies satisfaction in the standard model with exactly the Boolean test in the Std package. [Digits](Digits.lean) encodes finite arrays and bit tables by bounded integers. All quantifiers used by the trials are bounded in the sense of the pinned upstream language.
+
+* [ColorArithmetic](ColorArithmetic.lean) represents all nonempty subset sums and products by two tables indexed by suffix and value. Any pair of tables closed under the stated steps forces the desired colors. Conversely actual sums and products give such tables. [ColorFormula](ColorFormula.lean#L66) proves the equivalence for every input and length, including zero.
+* [TreeRecords](TreeRecords.lean) indexes vertices by numbers and proves that adjoining a first child preserves the numbering, labels and meet equations. [TreeCoding](TreeCoding.lean) encodes every tree of the permitted size. [TreeMaps](TreeMaps.lean) checks the exact embedding condition without imposing root preservation. [TreeLevel](TreeLevel.lean#L60) verifies both directions for the registry of records and the bounded bad sequence. [TreeFormula](TreeFormula.lean#L127) negates that level test at the next length.
+
+The [equality of requests](Wrapper.lean#L146) identifies the standard interpretations with the executable checkers used by [q_checked](Concrete.lean#L227). The TREE statement holds in the standard model unconditionally. Coloring uses the ordinary infinite assertion for standard totality. Neither equivalence of tests requires that assertion.
+
+## From any success to the first success
+
+Write P for the trial, U for the statement that each input has some successful trial, and V for the full history statement. Given a successful trial z, the [transfer premise E](Transfer.lean) says that the first success and its history exist within bounds determined by z and the first successful index. Its universal truth follows by finite minimization. This works even if the search fails to halt on other inputs.
+
+| Search | P nodes | U nodes | History matrix | V nodes | E nodes | Added charge |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Coloring | 600 | 604 | 1,271 | 1,276 | 1,904 | 293,760 |
+| TREE | 1,466 | 1,470 | 3,003 | 3,008 | 4,502 | 695,584 |
+
+[Wrapper](Wrapper.lean#L58) formalizes the deduction in the pinned tableau. Each new inference counts all formulas in the conclusion sequent, one unit per formula and three for the rule and its variable or sort. The cut formula is charged again. For a trial of size s the branch with U, E and the negation of V costs 452s + 14,978. Cut and thinning bring the overhead to 464s + 15,360. This counts the added steps only and uses E as an allowed true universal premise. The [pure version](Wrapper.lean#L119) needs a separate proof of E.
+
+The charges of proofs of U remain unknown. [Theorem five](Wrapper.lean#L155) checks that starting charges through the tower of height 249 leave room for these additions at index 5, subject to the separate input and round limits. It does not supply proofs with those charges.

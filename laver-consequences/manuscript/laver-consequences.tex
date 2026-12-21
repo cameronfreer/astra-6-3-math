@@ -1447,15 +1447,15 @@ no preliminary values of $q$. We give the cost in terms of two proof
 lengths so that a better proof improves the bound directly.
 
 For each search request the answer $y$ and a history $c$. On input $u>0$ the
-tree trial $i$ tests emptiness of level $d=i+1$. In base $D=u+d+1$, use
-$d(1+2d)$ digits for sizes and padded lists of parents and labels. Number
-parents before children. An embedding takes at most $d$ digits and paths
-of length at most $d$ suffice to check meets. The coloring trial $i$ tests
+tree trial $i$ tests emptiness of level $d=i+1$. Code each tree by its
+size, labels and meet table. A bounded collection of records certifies
+the recursive construction of the trees. Check maps on vertices for the
+embedding relation as in the appendix. The coloring trial $i$ tests
 whether $[1,i]$ works for $u$ colors and $u$ terms as above. Both searches
 stop at the first success, immediately at zero for $u=0$. In base $b=2(y+2)$
 require $\lfloor c/b^{y+1}\rfloor=1$ and digit $i$ equal to $2(i+1)$ plus
 the trial bit for $0\le i\le y$. Require success exactly at $y$ in this range.
-Lean checks this bounded formula given formulas for the two trials.
+Lean checks both formulas. The appendix gives a proof cost for adding histories.
 
 Both statements have proofs in pure $Z_\omega$. For colorings use the
 uniform finite $\PA$ theorem, bounded testing and least search, with the
@@ -2639,6 +2639,95 @@ $T$, or exhibit the required short derivation. For the examples it
 uses two functions with certified codes of the stated sizes.
 Instantiating them with the indicated combinatorial functions
 remains open.
+
+\section*{Appendix. What does a search history cost?}\label{sec:cost}
+For Theorem~\ref{thm:iterate} we can separate the mathematical problem of
+proving that some trial succeeds from the cost of finding the first such
+trial and certifying the answer. We give a quantitative alternative to
+the two pure proofs in that theorem. It uses the true universal arithmetic
+premises allowed in $\T$.
+
+\paragraph{The two trials.}
+Write $P(i,x)$ for success at trial $i$ on input $x$. Both predicates are
+bounded arithmetic formulas. The files \texttt{ColorFormula.lean} and
+\texttt{TreeFormula.lean} in \texttt{bridge/} verify them against the
+executable searches. A list of $k$ digits in base $b>0$ can be stored
+below $2b^k$ by adding a leading one. Only the specified digits need be
+read. The bound also works for the singleton alphabet in base one.
+
+For the coloring trial at $x>0$, require $i>0$. For every coloring of
+$0,\ldots,i$ with $x$ colors, request one color, a strictly decreasing
+list of $x$ numbers in $[1,i]$, and two tables of bits. In the first table
+mark possible nonempty sums for each suffix of the list. A mark counts
+only if its value lies in the interval and has the requested color.
+Require the singleton at each position to be marked. For each mark in
+the next suffix require both that value and its translate by the current
+term to be marked here. Use multiplication in place of translation for
+the other table. Induction from the end forces all the required marks.
+Conversely the actual sums and products give the two tables.
+
+For the tree trial put $d=i+1$. A record has $1+d+d^2$ digits in base
+$x+d+1$ for the size, labels and meet table, with the root numbered zero.
+Let $B=2(x+d+1)^{1+d+d^2}$. Certify a collection of records by a string
+of $B$ bits. Each marked record must have positive size and be either a
+correct singleton or a join of two marked records. To join, add the first
+tree's size to the vertex numbers of the second, keep the labels and
+internal meets, and put every cross meet at zero. This attaches the second
+tree as the first child of the root of the first tree. Both pieces have
+smaller size, so every marked record describes a tree. Conversely splitting
+off the first child recursively produces records for every tree of size
+at most $d$. The trial succeeds if no certified collection contains a bad
+sequence of length $d$ with the prescribed sizes. For each forward pair
+test all maps by $d$ digits in base $d$, requiring injectivity and preservation
+of labels and meets. The root is free to move.
+
+\paragraph{A short deduction in $\T$.}
+Let $M(c,y,x)$ check the history in \S\ref{sec:color}. Write $U$ for
+$\forall x\,\exists z\,P(z,x)$ and $V$ for
+$\forall x\,\exists y\,\exists c\,M(c,y,x)$. Use the single premise
+\[
+ E:\quad \forall x,z\ \left(P(z,x)\ \longrightarrow\
+   \exists y<z+1\ \exists c<2(2(y+2))^{y+1}\ M(c,y,x)\right).
+\]
+This is true even without assuming $U$. Among the successful trials
+through $z$ choose the first and pack its history. The leading digit gives
+the displayed bound. Thus $E$ is an admissible true $\Pi^0_1$ premise.
+Cut on $U$ in the tableau for $E,\neg V$. One branch reuses the given
+proof of $U$ by thinning. In the other, name a counterexample $x$ to $V$,
+instantiate $U$ and $E$ there and name a successful trial $z$.
+Instantiating $E$ at $z$ gives either a contradiction to $P(z,x)$ or
+witnesses $y,c$ contradicting the choice of $x$.
+
+The following counts use one node per variable occurrence, constant,
+function symbol, relation, connective and binder after expansion.
+For $s$ nodes in $P$, the sizes of $M,V,E$ are $2s+71,2s+76,3s+104$.
+For each new inference count three units plus the size of each formula
+in its entire conclusion sequent plus one per formula. This includes the
+premise $E$ and allows for the rule and its numerical variable or sort.
+Charge the cut formula once more. No arithmetic side derivation occurs
+in the added steps. The checked branch with $U,E,\neg V$ costs
+$452s+14978$. Including the cut and thinning gives $464s+15360$.
+\[
+\begin{array}{lrrrrrr}
+\toprule
+& P & U & M & V & E & \text{Added charge}\\
+\midrule
+\text{Coloring}&600&604&1271&1276&1904&293760\\
+\text{Trees}&1466&1470&3003&3008&4502&695584\\
+\bottomrule
+\end{array}
+\]
+In particular, given pure proofs of the two sentences $U$ of charges
+$a_{\rm tree}$ and $a_{\rm color}$, Theorem~\ref{thm:game} gives the
+conclusion of Theorem~\ref{thm:iterate} with
+\[
+ A=\max(a_{\rm tree}+695584,\ a_{\rm color}+293760).
+\]
+If both starting charges are at most $t_{249}$ and $\max(n,3j)\le t_{250}$,
+the index $5$ suffices whenever $q(5)$ exists. Lean checks the additional
+deduction and its charge in \texttt{Wrapper.lean}. The two starting proofs
+and their numerical charges remain open in Lean. Standard truth of a
+sentence in Lean by itself gives no such charge.
 
 \begin{thebibliography}{99}
 \bibitem{ABS}

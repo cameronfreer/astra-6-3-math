@@ -1,4 +1,4 @@
-# Claim inventory · 0.13.0
+# Claim inventory · 0.14.0
 
 Locations refer to the [revised manuscript](../manuscript/laver-consequences.tex). See [inputs](SOURCES.md) for the meanings of R1–R3, H1–H5, S, G, A, F and RS. Each entry records an author check for the versions in [RELEASE](RELEASE.md). The original drafts are outside these verdicts. C01–C23 record the [0.2.0 text](https://github.com/cameronfreer/astra-6-3-math/tree/ddfa660924db69f23965056f19d15d39ef0b346b/laver-consequences) and earlier checks. For the revised §5.1 use C27 in place of C11. C24–C29 record the new evidence.
 
@@ -185,3 +185,17 @@ C39–C42 concern the [previous proof](https://github.com/cameronfreer/astra-6-3
 **C71 · Last reply.** C66, C68–C70. [The game induction](../lean/Consequences/TheoremC.lean) retains the final tree certificate whenever the iteration count is positive. [Concrete](../bridge/Concrete.lean#L227) applies the lower bound on its code to the game ceiling. The stronger estimate is for this choice of request and charge.
 
 **C72 · Arithmetic syntax.** [TraceFormula](../bridge/TraceFormula.lean) proves that a bounded representation of a single trial extends to a bounded representation of the checker. The equation for standard truth is proved separately from the node count. The two occurrences of the trial in the expanded biconditional account for the coefficient two. Standard truth does not provide a tableau proof or its length.
+
+## Arithmetic trials and the first-success deduction · 0.14.0
+
+**C73 · Coloring trial.** C69. [Digits](../bridge/Digits.lean) encodes one-dimensional tables and arbitrary bit relations on bounded rectangles. [Closure](../bridge/ColorArithmetic.lean) propagates marked values from the next suffix, with and without its preceding term. The induction splits a nonempty sublist at the head, treating singletons separately. The converse uses all actual nonempty aggregates. One color is shared by both tables. [ColorFormula](../bridge/ColorFormula.lean) gives a bounded formula in the source language with exactly the semantics of the executable coloring trial.
+
+**C74 · Coded trees.** C68. In [TreeRecords](../bridge/TreeRecords.lean) the first piece contains the root and all but its first child subtree. Its nonempty paths have the first child index shifted up by one. Vertices of the second piece acquire a leading zero and follow the first piece numerically. This preserves the internal meets and makes all cross meets zero. [TreeCoding](../bridge/TreeCoding.lean) represents every allowed tree by induction on size.
+
+**C75 · Levels and embeddings.** C74. [TreeMaps](../bridge/TreeMaps.lean) passes between functions on bounded indices and functions on addresses. Only images of vertices matter. The target size bounds each digit, including for a one-vertex target. The [registry](../bridge/TreeLevel.lean) certifies a singleton or a decomposition into two positive smaller records for each marked entry. Induction on size rules out circular certificates. Conversely marking constructible records suffices. The resulting [trial](../bridge/TreeFormula.lean) tests absence of the next level.
+
+**C76 · The two requests.** C70, C72–C75. The coloring and tree trials contain 600 and 1,466 syntax nodes. [Equality](../bridge/Wrapper.lean#L146) identifies the resulting arithmetic checks with the two game predicates. Their standard totality uses the ordinary coloring assertion for coloring only. The translation of the quantitative interpretation into local rules remains external.
+
+**C77 · Obtaining the first success.** For either trial formula P the [universal premise](../bridge/Transfer.lean) has a bounded matrix and is true independently of totality. It suffices that the given trial succeed. Minimize the index, construct its code and use C70 for the strict upper bound. [The tableau](../bridge/Wrapper.lean) specializes the two universals at a counterexample, introduces fresh witnesses and closes each branch by a clash. Cutting on U reuses the original proof of U via thinning.
+
+**C78 · Added charge.** C77. For s nodes in P, the conclusion sequent at the cut has weight 5s + 186. Thinning contributes 6s + 192 and the cut formula s + 4. The positive branch costs 452s + 14,978. This gives the [charges](../bridge/Wrapper.lean#L109) in the appendix. The [index lemma](../bridge/Wrapper.lean#L155) uses only these numbers and the tower inequality. It does not establish the two starting charges.

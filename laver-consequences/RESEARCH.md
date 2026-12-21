@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.13.0
+# Research handoff · 0.1.0 through 0.14.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -120,3 +120,11 @@ The next step on this route is to implement the bounded arithmetic checkers for 
 A trial can be checked by finite enumeration. Recording one digit per trial therefore suffices. The [search proof](lean/Consequences/CheckedSearch.lean) identifies the answer with the desired extremum, and the [upstream formula](bridge/TraceFormula.lean) checks the complete history given the trial predicate. Retaining the final history in the game yields the stronger bound on page 20. It applies to the proof charges for this encoding.
 
 The remaining representation problem has two precise targets. Construct a bounded two-variable formula satisfying `Represents` for each operation. For coloring, encode colorings and candidate lists as bounded strings and prove that submasks test exactly the sublists in [ColorTest](lean/Consequences/ColorTest.lean). For trees, relate the padded parent lists on pages 19–20 to the vertex paths in [TreeTest](lean/Consequences/TreeTest.lean). The [node equations](bridge/TraceFormula.lean#L128) then give the statement sizes. The pure derivations and their quantitative interpretation remain separate work.
+
+## Arithmetic trials and measured deduction · 0.14.0
+
+Both representation targets from 0.13.0 are now checked. Two changes simplified the proofs. For coloring, suffix tables avoid computing a separate sum and product for every mask. For trees, use records with meet tables. A marked record either describes a singleton or splits into smaller records with all cross meets at the root. The reconstruction and representation proofs run in opposite directions. [TreeMaps](bridge/TreeMaps.lean) checks transport of the precise embedding relation.
+
+The next question is the size of a proof that some trial succeeds at each input. [Transfer](bridge/Transfer.lean) isolates the least-search argument in a true universal premise. [Wrapper](bridge/Wrapper.lean) measures the new tableau steps using that premise. In the theory of Theorem 1 this leaves two exact input statements, `simple TreeFormula.formula` and `simple ColorFormula.formula`. The [appendix](manuscript/laver-consequences.pdf#page=35) gives the arithmetic and cost.
+
+For the TREE statement the remaining derivation must carry the minimal bad sequence and finite branching arguments into the finite-order calculus. For coloring it must supply a uniform proof of the ordinary finite theorem and connect its coding to the suffix tables. A purely syntactic proof charge requires accounting for the arithmetic side conditions in those derivations as well. The separate quantitative interpretation remains a paper proof.

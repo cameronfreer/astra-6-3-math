@@ -17,7 +17,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D11 | [0.10.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/49329b904f02a39b958e11dcbbbb43a59bf4aaa0/laver-consequences/manuscript/laver-consequences.tex) | `21d3417dee9dc921a843dc3e5c55f0d09612d60bf1125815c9c678c6f63edfda` |
 | D12 | [0.11.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/fe2192192d7173db39d68146ec88393a6e0e4d06/laver-consequences/manuscript/laver-consequences.tex) | `800c3b5be80f6cfcce7c87947a5f320dd587ebda89ea85ba0b1370643862847e` |
 | D13 | [0.12.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/e6e5667e71655027a168188f2acdd280fb81938e/laver-consequences/manuscript/laver-consequences.tex) | `bc0fedb34d47dffd966a2933c723066bd30ad1965d827fd95fdbfe3d73be27fc` |
-| D14 | [0.13.0 manuscript](../manuscript/laver-consequences.tex) | `46c65b271e5003241270e6aa8b991349cfa844397e0b2be6d2d80abf85df28cb` |
+| D14 | [0.13.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/457c8985faf793b2b7f1b009d41204759ee21a10/laver-consequences/manuscript/laver-consequences.tex) | `46c65b271e5003241270e6aa8b991349cfa844397e0b2be6d2d80abf85df28cb` |
+| D15 | [0.14.0 manuscript](../manuscript/laver-consequences.tex) | `bc3155059b8dc90dbc64d53f75bdbcb17ae01c8423706cb8ffcd734793f607d5` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -130,3 +131,11 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I43 · The history is a bounded reply.** The earlier game deduction discarded the second output after verifying the answer. Keeping the final code yields the stronger estimate in D14 for positive iteration counts. The claim depends on the stated history format. Changing the format can also change the two proof charges.
 
 **I44 · Trace verification and proof length.** The original sketch allowed recording machine transitions. D14 specifies the outer trials and recomputes each finite test. The checker rejects incomplete or nonminimal runs. Lean verifies the tests and the outer arithmetic construction separately. Closing the gap requires formal representations of both tests in the upstream syntax. The node count includes two copies of the trial formula and omits the derivation.
+
+## 0.14.0 author audit
+
+**I45 · Arithmetic representations.** D14 described trees by parent pointers. D15 uses labels and an explicit meet table with a bounded registry. This avoids separately computing ancestry and has a checked reconstruction proof. The coloring formula uses tables of possible values for suffixes. Both interpretations agree with the original trials on all inputs.
+
+**I46 · Source proof versus standard truth.** The [transfer premise](../bridge/Transfer.lean) is true with two leading universal quantifiers and a bounded matrix. The added deduction may use this premise under the theory of Theorem 1. The two original pure proofs in C remain a separate route. Quoting the same overhead for a pure deduction without paying for a proof of this premise would be unjustified.
+
+**I47 · What is measured.** The formal charge counts the newly constructed tableau fragment, including repeated contexts. It leaves a proof of U as a parameter on the negative cut branch. The [appendix](../manuscript/laver-consequences.pdf#page=35) distinguishes the sizes of five formulas from the extra proof cost. No numerical charge for the input derivation follows from the size of U.
