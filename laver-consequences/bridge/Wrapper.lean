@@ -44,6 +44,9 @@ inductive Frame : {g : Ctx} → Hyps g → Nat → Prop
   | thin {g : Ctx} {Γ Δ : Hyps g} {k} :
       (∀ a, a ∈ Δ → a ∈ Γ) → Frame Δ k → Frame Γ (weight Γ + k)
 
+  | freshSet {g : Ctx} {Γ : Hyps g} {a : Form (pwr n::g)} {k} :
+      Form.ex (pwr n) a ∈ Γ → Frame (a::more (pwr n) Γ) k → Frame Γ (weight Γ + k)
+
 theorem Frame.refute {g : Ctx} {Γ : Hyps g} {k} (h : Frame Γ k) : Refute Γ := by
   induction h with
   | clash a u v => exact .clash a u v
@@ -58,6 +61,7 @@ theorem Frame.refute {g : Ctx} {Γ : Hyps g} {k} (h : Frame Γ k) : Refute Γ :=
   | collect a _ h => exact .collect a h
   | useSet x i _ h => exact .useAt x i h
   | thin e _ h => exact .thin e h
+  | freshSet i _ h => exact .fresh i h
 
 variable {g : Ctx} {Γ : Hyps g} {k : Nat}
 

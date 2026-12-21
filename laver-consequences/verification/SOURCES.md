@@ -118,3 +118,7 @@ The pure deduction uses induction, cut and term evaluation from the same pinned 
 ## Binary compactness · 0.16.0
 
 The [tableau](../bridge/Compact.lean) uses the comprehension and instantiation rules of the same pinned Calculus module. The [path argument](../bridge/ColorPath.lean) takes S in the form of the ordinary infinite coloring assertion already used by K2. The finite coloring theorem is not used to prove the path assertion. The [side conditions](../bridge/ColorCompact.lean) are proved in the standard model using the coding of C73. No additional outside theorem is required.
+
+## Infinite path statement · 0.17.0
+
+The new [tableau](../bridge/PathBar.lean) uses the pinned R calculus with induction and set quantifiers. The [equivalence](../bridge/InfiniteColor.lean#L39) uses the same ordinary infinite assertion S as the preceding path argument, here also proving the converse. No external result on recursion, pairing functions or binary paths enters the deduction. The interpretation and the costs of the starting proofs are separate issues.

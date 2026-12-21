@@ -1,4 +1,4 @@
-# Claim inventory · 0.16.0
+# Claim inventory · 0.17.0
 
 Locations refer to the [revised manuscript](../manuscript/laver-consequences.tex). See [inputs](SOURCES.md) for the meanings of R1–R3, H1–H5, S, G, A, F and RS. Each entry records an author check for the versions in [RELEASE](RELEASE.md). The original drafts are outside these verdicts. C01–C23 record the [0.2.0 text](https://github.com/cameronfreer/astra-6-3-math/tree/ddfa660924db69f23965056f19d15d39ef0b346b/laver-consequences) and earlier checks. For the revised §5.1 use C27 in place of C11. C24–C29 record the new evidence.
 
@@ -194,11 +194,11 @@ C39–C42 concern the [previous proof](https://github.com/cameronfreer/astra-6-3
 
 **C75 · Levels and embeddings.** C74. [TreeMaps](../bridge/TreeMaps.lean) passes between functions on bounded indices and functions on addresses. Only images of vertices matter. The target size bounds each digit, including for a one-vertex target. The [registry](../bridge/TreeLevel.lean) certifies a singleton or a decomposition into two positive smaller records for each marked entry. Induction on size rules out circular certificates. Conversely marking constructible records suffices. The resulting [trial](../bridge/TreeFormula.lean) tests absence of the next level.
 
-**C76 · The two requests.** C70, C72–C75. The coloring and tree trials contain 600 and 1,466 syntax nodes. [Equality](../bridge/Wrapper.lean#L170) identifies the resulting arithmetic checks with the two game predicates. Their standard totality uses the ordinary coloring assertion for coloring only. The translation of the quantitative interpretation into local rules remains external.
+**C76 · The two requests.** C70, C72–C75. The coloring and tree trials contain 600 and 1,466 syntax nodes. [Equality](../bridge/Wrapper.lean#L174) identifies the resulting arithmetic checks with the two game predicates. Their standard totality uses the ordinary coloring assertion for coloring only. The translation of the quantitative interpretation into local rules remains external.
 
 **C77 · Obtaining the first success.** For either trial formula P the [universal premise](../bridge/Transfer.lean) has a bounded matrix and is true independently of totality. It suffices that the given trial succeed. Minimize the index, construct its code and use C70 for the strict upper bound. [The tableau](../bridge/Wrapper.lean) specializes the two universals at a counterexample, introduces fresh witnesses and closes each branch by a clash. Cutting on U reuses the original proof of U via thinning.
 
-**C78 · Added charge.** C77. For s nodes in P, the conclusion sequent at the cut has weight 5s + 186. Thinning contributes 6s + 192 and the cut formula s + 4. The positive branch costs 452s + 14,978. This gives the [charges](../bridge/Wrapper.lean#L133) in the appendix. The [index lemma](../bridge/Wrapper.lean#L179) uses only these numbers and the tower inequality. It does not establish the two starting charges.
+**C78 · Added charge.** C77. For s nodes in P, the conclusion sequent at the cut has weight 5s + 186. Thinning contributes 6s + 192 and the cut formula s + 4. The positive branch costs 452s + 14,978. This gives the [charges](../bridge/Wrapper.lean#L137) in the appendix. The [index lemma](../bridge/Wrapper.lean#L183) uses only these numbers and the tower inequality. It does not establish the two starting charges.
 
 ## Pure histories and spare rounds · 0.15.0
 
@@ -219,3 +219,13 @@ C39–C42 concern the [previous proof](https://github.com/cameronfreer/astra-6-3
 **C85 · Infinite implication.** S, C84. [ColorPath](../bridge/ColorPath.lean#L133) follows the first child outside the given set. Failure of the test at each prefix gives colorings avoiding a configuration on increasingly long intervals. Each position stabilizes once all its bit queries are present. Applying S contradicts this avoidance. The proof verifies standard truth of the sentence B from the appendix.
 
 **C86 · Quantitative transfer.** C77–C78, C83–C84. The [binary deduction](../bridge/Compact.lean#L120) adds $1940a+184s+30071$ for matrix size $a$ and target trial size $s$. At $710,600$ this gives 1,517,871. The final cut and its branches add $7394+604+7999+286178+8000$ for the [two-output version](../bridge/ColorCompact.lean#L118). Alternatively, removing the two arithmetic premises by cuts adds 16,612 to the first figure plus the cost of their proofs. C85 supplies no source proof charge.
+
+## The infinite path input · 0.17.0
+
+**C87 · Following a choice.** For a selector $F$, [Route](../bridge/Route.lean) defines a reachable pair by universal quantification over closed sets. [SelectPath](../bridge/SelectPath.lean) and [IteratePath](../bridge/IteratePath.lean) verify the base pair and the forced move. If the left child belongs to $F$, the right child must be outside it whenever the parent is outside and $F$ is closed under the two-child rule.
+
+**C88 · Uniform deduction.** C87. The [induction](../bridge/PathBar.lean#L12) costs 65,661. Apply it at the time given by the path statement to find a node outside the set. The leaf alternative follows. The transfer costs $304a+97232$ for matrix size $a$. The cut and thinning bring this to $308a+97656$.
+
+**C89 · Standard interpretation.** C84–C85. [PathModel](../bridge/PathModel.lean#L137) uses the graph of the walk to exclude all other nodes. The finite color choices of an infinite coloring give a path. [InfiniteColor](../bridge/InfiniteColor.lean#L39) restricts the coloring at the time of success to prove the original infinite assertion. The forward implication uses the stabilization argument of C85. This equivalence requires no Laver hypothesis.
+
+**C90 · History charges.** C81, C86, C88. With the 710-node matrix the added charge is 316,336. Add 1,828,046 from C86 for the [two-output deduction](../bridge/InfiniteColor.lean#L67). Alternatively, add 1,534,483 for the pure proof of U from the three starting proofs and $364906+236h$ from C81 for the [pure three-output deduction](../bridge/InfiniteColor.lean#L79). The [index calculation](../bridge/InfiniteColor.lean#L96) for the first route assumes bounds on both starting proofs.

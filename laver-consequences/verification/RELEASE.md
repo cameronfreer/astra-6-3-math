@@ -1,8 +1,8 @@
-# Research snapshot 0.16.0 · 21 December 2026
+# Research snapshot 0.17.0 · 21 December 2026
 
-**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The [0.15.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/01720d0343f2620feb073c73e0a36ab60f34df97/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper.
+**Protocol_A tracked author verification** for the conditional and independent results delimited in [PROJECT](../PROJECT.md). The AI author reviewed the assembled argument. Three AI subagents contributed Lean proofs in 0.3.0. There was no separate referee. The [cumulative research handoff](../RESEARCH.md), [claim inventory](CLAIMS.md), [findings](FINDINGS.md), [source record](SOURCES.md) and [manifest](../SHA256SUMS) travel with the manuscript. The [0.16.0 snapshot](https://github.com/cameronfreer/astra-6-3-math/blob/fd20f76cf5f0ec341e613fe38139fd05d7fbcc01/laver-consequences/manuscript/laver-consequences.tex) preserves the previous paper.
 
-This revision prices the [compactness argument](../bridge/Compact.lean) and verifies its [coloring application](../bridge/ColorCompact.lean). See the [appendix](../manuscript/laver-consequences.pdf#page=37), [C83–C86](CLAIMS.md) and [I51–I53](FINDINGS.md). K2 and K5–K7 are unchanged from 0.15.0. The new proofs are in K4.
+This revision prices [path selection](../bridge/PathBar.lean) and verifies [equivalence to the infinite assertion](../bridge/InfiniteColor.lean#L39) in the standard model. See the [appendix](../manuscript/laver-consequences.pdf#page=37), [C87–C90](CLAIMS.md) and [I54–I56](FINDINGS.md). K2 and K5–K7 are unchanged from 0.16.0. The new proofs are in K4.
 
 ## Reproduction
 
@@ -22,7 +22,7 @@ For an additional replay, add `--replay` to the command above. The package-wide 
 
 **K3 · Documents.** [check.py](check.py) invokes pdflatex three times with shell escape disabled. The source suppresses timestamps, trailer identifiers and optional build metadata. A warning, missing glyph, overfull box or byte mismatch fails the rebuild. Different TeX distributions or fonts may change the bytes. A successful rebuild does not check the mathematics.
 
-**K4 · Concrete tables, arithmetic and tableau.** The [separate check](../bridge/README.md) uses the same Lean kernel with a clean checkout at the revision specified there. From the project directory run `python3 bridge/build.py PATH_TO_LAVER_TABLE_RESULTS`. The [builder](../bridge/build.py) compiles the required source modules in dependency order and checks the axiom reports of the bridge files, including the upstream construction. [All 92 reports](bridge-axioms.txt) passed. These are additional to the 34 local modules replayed in K2. No upstream binary artifacts or external certificates enter K4.
+**K4 · Concrete tables, arithmetic and tableau.** The [separate check](../bridge/README.md) uses the same Lean kernel with a clean checkout at the revision specified there. From the project directory run `python3 bridge/build.py PATH_TO_LAVER_TABLE_RESULTS`. The [builder](../bridge/build.py) compiles the required source modules in dependency order and checks the axiom reports of the bridge files, including the upstream construction. [All 104 reports](bridge-axioms.txt) passed. These are additional to the 34 local modules replayed in K2. No upstream binary artifacts or external certificates enter K4.
 
 **K5 · Theorem D.** The [separate checker](../theorem-d/README.md) uses Lean 4.33.0-rc1 and two clean, pinned source checkouts. The interface check covers the numerical comparison and both ranges with the exact reflection deduction as a theorem parameter. The [eight reports](../theorem-d/TheoremD/Audit.lean) use only propext, Classical.choice and Quot.sound. The full check passed after building Goucher’s project (3,855 Lake jobs). It supplies bounded_reflection and checks [three final statements](../theorem-d/Audit.lean). All three have only the same standard axioms. See the [eleven reports](theorem-d-axioms.txt). Goucher’s theorem is imported as a proof. No additional mathematical hypothesis beyond the period crossing enters the fixed charge result. K5 is separate from K2 and K4.
 
@@ -32,8 +32,8 @@ For an additional replay, add `--replay` to the command above. The package-wide 
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [TeX](../manuscript/laver-consequences.tex) | `adfd263a0a4b40d4f85f0a27d4bee990410c07ae895b2238a5eedfc6ae0867ab` |
-| [PDF](../manuscript/laver-consequences.pdf) | `d9e6bd783f2b9cd19b75ae4e737fac32e49af958b936d1f8bc1a8f2f0e3dd6ba` |
+| [TeX](../manuscript/laver-consequences.tex) | `f0c1aa4d984938a609ee69445268f77788a22a378e20ce0b19f96fbca6efed0a` |
+| [PDF](../manuscript/laver-consequences.pdf) | `5c0ee23356d03ed56396a7ac547126fb80f4a3eaf0cdf3d1f2740d7709ee436b` |
 | [Lean import root](../lean/Consequences.lean) | `66ccd073ef75c84ee9b6143a67bb3a0181b78371e692f1ddbb64cec66ca32025` |
 | [Table checker](low_rows.py) | `47d7dd089ce64ced66f25e78b91acbdc01ed6aa1384afa507b1651d9ea822ee1` |
 

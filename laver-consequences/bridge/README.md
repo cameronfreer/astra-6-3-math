@@ -93,7 +93,7 @@ The last step in each proof identifies satisfaction in the standard model with e
 * [ColorArithmetic](ColorArithmetic.lean) represents all nonempty subset sums and products by two tables indexed by suffix and value. Any pair of tables closed under the stated steps forces the desired colors. Conversely actual sums and products give such tables. [ColorFormula](ColorFormula.lean#L66) proves the equivalence for every input and length, including zero.
 * [TreeRecords](TreeRecords.lean) indexes vertices by numbers and proves that adjoining a first child preserves the numbering, labels and meet equations. [TreeCoding](TreeCoding.lean) encodes every tree of the permitted size. [TreeMaps](TreeMaps.lean) checks the exact embedding condition without imposing root preservation. [TreeLevel](TreeLevel.lean#L60) verifies both directions for the registry of records and the bounded bad sequence. [TreeFormula](TreeFormula.lean#L127) negates that level test at the next length.
 
-The [equality of requests](Wrapper.lean#L170) identifies the standard interpretations with the executable checkers used by [q_checked](Concrete.lean#L227). The TREE statement holds in the standard model unconditionally. Coloring uses the ordinary infinite assertion for standard totality. Neither equivalence of tests requires that assertion.
+The [equality of requests](Wrapper.lean#L174) identifies the standard interpretations with the executable checkers used by [q_checked](Concrete.lean#L227). The TREE statement holds in the standard model unconditionally. Coloring uses the ordinary infinite assertion for standard totality. Neither equivalence of tests requires that assertion.
 
 ## From any success to the first success
 
@@ -104,9 +104,9 @@ Write P for the trial, U for the statement that each input has some successful t
 | Coloring | 600 | 604 | 1,271 | 1,276 | 1,904 | 293,760 |
 | TREE | 1,466 | 1,470 | 3,003 | 3,008 | 4,502 | 695,584 |
 
-[Wrapper](Wrapper.lean#L82) formalizes the deduction in the pinned tableau. Each new inference counts all formulas in the conclusion sequent, one unit per formula and three for the rule and its variable or sort. The cut formula is charged again. For a trial of size s the branch with U, E and the negation of V costs 452s + 14,978. Cut and thinning bring the overhead to 464s + 15,360. This counts the added steps only and uses E as an allowed true universal premise. The [pure version](Wrapper.lean#L119) needs a separate proof of E.
+[Wrapper](Wrapper.lean#L86) formalizes the deduction in the pinned tableau. Each new inference counts all formulas in the conclusion sequent, one unit per formula and three for the rule and its variable or sort. The cut formula is charged again. For a trial of size s the branch with U, E and the negation of V costs 452s + 14,978. Cut and thinning bring the overhead to 464s + 15,360. This counts the added steps only and uses E as an allowed true universal premise. The [pure version](Wrapper.lean#L119) needs a separate proof of E.
 
-The charges of proofs of U remain unknown. [Theorem five](Wrapper.lean#L179) checks that starting charges through the tower of height 249 leave room for these additions at index 5, subject to the separate input and round limits. It does not supply proofs with those charges.
+The charges of proofs of U remain unknown. [Theorem five](Wrapper.lean#L183) checks that starting charges through the tower of height 249 leave room for these additions at index 5, subject to the separate input and round limits. It does not supply proofs with those charges.
 
 ## Pure deduction with a predecessor
 
@@ -129,3 +129,19 @@ For coloring, [restricted_iff](ColorArithmetic.lean#L103) allows a condition dep
 | $B$ and both laws | None | [Some trial succeeds](ColorPath.lean#L153) | 1,534,483 |
 
 The last row can be combined with the pure deduction above. The [index-five calculation](ColorPath.lean#L165) uses the second row with the two-output TREE request. The charges begin after the starting proofs. In particular, 767 is a formula size.
+
+## Individual infinite paths
+
+[Route](Route.lean#L51) defines the infinite input sentence $\mathcal I$. At node $p$ the selector goes right exactly if $2p$ is in its set. A node is reachable at time $i$ when its time–node pair belongs to every set containing the initial pair and closed under this move. [SelectPath](SelectPath.lean) and [IteratePath](IteratePath.lean#L72) implement the initial and successor cases inside the tableau.
+
+[PathBar](PathBar.lean#L12) proves the induction under the denial of the root and fork alternatives. Use the putative counterexample set itself as selector. A reachable node stays outside, contradicting the leaf condition at the time supplied by $\mathcal I$. The [pure deduction](PathBar.lean#L67) adds $308a+97656$ for matrix size $a$. For coloring this is 316,336.
+
+[PathModel](PathModel.lean) verifies that reachability in the standard model gives exactly the recursively defined walk. [Equivalence](InfiniteColor.lean#L39) proves that $\mathcal I$ holds there if and only if the ordinary infinite assertion holds. It covers arbitrary finite palettes and requested lengths.
+
+| Starting proofs | Additional true arithmetic premises | Result | Added charge |
+| --- | --- | --- | ---: |
+| $\mathcal I$ | None | [Bar statement](InfiniteColor.lean#L61) | 316,336 |
+| $\mathcal I$ | Root, child and history laws | [Two replies](InfiniteColor.lean#L67) | 2,144,382 |
+| $\mathcal I$ and the root and child laws | None | [Three replies](InfiniteColor.lean#L79) | $2\,215\,725+236h$ |
+
+Each row starts from the indicated proofs. The proof of $\mathcal I$ has unknown length. The [budget calculation](InfiniteColor.lean#L96) uses the second row with the earlier two-output TREE request.

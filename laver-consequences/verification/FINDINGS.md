@@ -20,7 +20,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D14 | [0.13.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/457c8985faf793b2b7f1b009d41204759ee21a10/laver-consequences/manuscript/laver-consequences.tex) | `46c65b271e5003241270e6aa8b991349cfa844397e0b2be6d2d80abf85df28cb` |
 | D15 | [0.14.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/2c0402406bff97068abaaf4665f0ac420705ab25/laver-consequences/manuscript/laver-consequences.tex) | `bc3155059b8dc90dbc64d53f75bdbcb17ae01c8423706cb8ffcd734793f607d5` |
 | D16 | [0.15.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/01720d0343f2620feb073c73e0a36ab60f34df97/laver-consequences/manuscript/laver-consequences.tex) | `6fd4b0bf95923e9e2c6b62d21b15ebf18a0a9a3a0b41b36bef028838fe3acac8` |
-| D17 | [0.16.0 manuscript](../manuscript/laver-consequences.tex) | `adfd263a0a4b40d4f85f0a27d4bee990410c07ae895b2238a5eedfc6ae0867ab` |
+| D17 | [0.16.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/fd20f76cf5f0ec341e613fe38139fd05d7fbcc01/laver-consequences/manuscript/laver-consequences.tex) | `adfd263a0a4b40d4f85f0a27d4bee990410c07ae895b2238a5eedfc6ae0867ab` |
+| D18 | [0.17.0 manuscript](../manuscript/laver-consequences.tex) | `f0c1aa4d984938a609ee69445268f77788a22a378e20ce0b19f96fbca6efed0a` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -157,3 +158,11 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I52 · Avoiding circular compactness.** [The path argument](../bridge/ColorPath.lean#L75) reads position $z$ after $(z+1)r$ bits. All later countercolorings agree there. It uses the ordinary infinite theorem on the resulting coloring. The root is node one, whose empty bit string imposes no color condition. The cases of zero input and the invalid node zero are handled in the definitions.
 
 **I53 · Cost of enlarged contexts.** Adding 293,760 to the compactness cost misses the extra context in the cut on U. The [certificate](../bridge/ColorCompact.lean#L118) counts the new cut sequent, its explicit argument and both thinning sequents. This gives 1,828,046 including compactness. A proof of the bar statement is still required. The [pure variant](../bridge/ColorPath.lean#L153) stops at U and requires proofs of the arithmetic laws as well.
+
+## 0.17.0 author audit
+
+**I54 · Existence at the requested time.** A universal condition on reachable nodes could be vacuous. The induction in [PathBar](../bridge/PathBar.lean#L12) produces a reachable node outside the counterexample set at every time under the denial of the root and fork alternatives. This uses the actual source induction rule, including the zero case and the step with both children named.
+
+**I55 · Pairing and paths.** [PathModel](../bridge/PathModel.lean#L100) uses injectivity to identify the reachable nodes with the graph of a walk. The source induction uses only closure under moves, so the cost of a separate arithmetic proof of injectivity does not enter the transfer. A selector can prescribe arbitrary choices along a path because the node labels strictly increase.
+
+**I56 · Scope of the equivalence.** [InfiniteColor](../bridge/InfiniteColor.lean#L39) proves the standard-model equivalence in both directions. In the reverse implication the palette index bound and the term count may differ. Encoding with their maximum and taking a prefix gives the requested length even at zero. The size 859 is for the sentence. The [deductions](../bridge/InfiniteColor.lean#L67) require its source proof.

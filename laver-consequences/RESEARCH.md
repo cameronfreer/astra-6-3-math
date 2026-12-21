@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.16.0
+# Research handoff · 0.1.0 through 0.17.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -144,3 +144,11 @@ The two initial existence proofs and the quantitative interpretation remain the 
 For coloring the bit at index $i$ says whether position $i/r$ has color $i\bmod r$, with integer division. Using binary branching makes the rule independent of the palette size. The two arithmetic facts now have machine-checked proofs of standard truth. The [infinite argument](bridge/ColorPath.lean) does not invoke compactness of colorings or the finite theorem. For a path avoiding a solution, countercolorings at later nodes agree at each fixed position, so the infinite theorem gives a contradiction.
 
 The [remaining coloring sentence](bridge/Bar.lean#L59) is instantiated with [D](bridge/ColorCompact.lean). Giving this sentence a numerical proof charge still requires an object-calculus proof. A next step is to formalize least-child path selection using comprehension over finite bit strings. The analogous TREE application would need a coherent prefix encoding of sequences of tree records, including a check that changing the size bound preserves earlier records. The existing trial uses a radix that varies with the level. The quantitative interpretation remains separate.
+
+## From a single path to the bar · 0.17.0
+
+Path selection now has a pure tableau proof. [Route](bridge/Route.lean) defines reachability by quantifying over sets containing the initial pair and closed under the move. The [induction](bridge/PathBar.lean#L12) constructs one reachable node outside a proposed closed set at each time. This avoids having to price a general recursion theorem or even pairing injectivity for this direction of the argument.
+
+[PathModel](bridge/PathModel.lean) proves injectivity for the standard interpretation. The graph of the actual walk then witnesses that each time has only one reachable node. [InfiniteColor](bridge/InfiniteColor.lean#L39) identifies the remaining sentence with the ordinary infinite theorem in both directions. The converse feeds in a stream answering every color query and takes a sublist to handle arbitrary requested lengths.
+
+The remaining coloring target is a proof of the sentence at [paths D](bridge/Route.lean#L51) in the finite-order calculus, with its charge. A proof of an equivalent statement with different syntax would need a priced translation. The standard-model equivalence does not supply that translation. The separate TREE and interpretation questions from 0.16.0 remain open.

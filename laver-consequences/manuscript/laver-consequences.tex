@@ -2843,8 +2843,63 @@ charges to obtain a pure proof of $U$.
 Lean checks the tableau in \texttt{Bar.lean} and \texttt{Compact.lean},
 the arithmetic in \texttt{ColorBar.lean} and \texttt{ColorCompact.lean},
 and the infinite argument in \texttt{ColorPath.lean}. The latter proves
-standard truth given the infinite theorem. A priced $Z_\omega$ proof of
-$B$ remains open.
+standard truth given the infinite theorem. The next deduction reduces $B$ to an assertion about individual paths.
+
+\paragraph{From one infinite path to a uniform interval.}
+We can also price the choice of a path in this argument. The input
+sentence $\mathcal I$ now concerns one path at a time. In the standard
+model it is equivalent to the ordinary infinite sums and products
+theorem. A pure proof of $\mathcal I$ gives a pure proof of $B$ for
+$316\,336$ additional units.
+
+A set $F$ of numbers specifies a path. At $p$ go right if $2p\in F$,
+left otherwise. Code a time and node by
+$\langle i,p\rangle=(i+p)^2+i$. Say that $p$ is reachable at time $i$
+if \emph{every} set of codes containing $\langle 0,1\rangle$ and
+closed under the specified move with time advanced by one contains
+$\langle i,p\rangle$. Write this as $R_F(i,p)$. The input is
+\[
+ \mathcal I:\qquad
+ \forall r\,\forall F\,\exists k\,\forall p\
+     (R_F(k,p)\ \longrightarrow\ D(r,p,p)).
+\]
+Here $k$ may depend on the entire path.
+
+For the deduction in $Z_\omega$, suppose $Y$ satisfies the two closure
+conditions in $B$ but omits the root. Take $F=Y$. Induct on $i$ to
+prove $\exists p\,(R_Y(i,p)\wedge p\notin Y)$. At zero use the root.
+At the step, name $2p$ and its successor. If the left child belongs
+to $Y$, the right child cannot belong to $Y$, since otherwise the
+parent would belong. In either case the chosen child lies outside
+$Y$. Every set used to test reachability contains the preceding pair
+and hence the next one. Applying the induction at the time given by
+$\mathcal I$ contradicts the condition on $D(r,p,p)$. The tableau
+needs neither a recursion axiom nor a proof that the code is injective.
+
+To verify the meaning of $\mathcal I$ in the standard model, the code
+is injective since successive values of $i+p$ give disjoint intervals.
+The graph of the walk itself is one of the closed sets, so the reachable
+node at each time is unique. Every binary path occurs, since its nodes
+strictly increase and we can prescribe the choice at each of them.
+The infinite theorem therefore implies $\mathcal I$ by the
+countercoloring argument above. Conversely, for an infinite coloring
+answer each bit question truthfully. At the time supplied by
+$\mathcal I$, the coloring itself is compatible with the prefix and
+gives the required configuration. For a palette of size $s$ and $d$
+requested terms, take $r=\max(s,d)$, inject the palette into $r$ colors
+and keep the first $d$ terms.
+
+The induction fragment costs $65\,661$. For $a$ nodes in $D$, the
+tableau from $\mathcal I$ to $B$ costs $304a+97232$ before the outer
+cut and $308a+97656$ including it and the thinning. Thus, starting
+with a proof of $\mathcal I$, add $2\,144\,382$ for the original
+two replies using the three true universal arithmetic premises.
+Starting instead with pure proofs of $\mathcal I$ and both arithmetic
+laws for $D$, add $2\,215\,725+236h$ for the pure three-reply version.
+The files \texttt{PathBar.lean} and \texttt{InfiniteColor.lean} check
+these deductions. The latter also proves the standard equivalence.
+The $859$ nodes of $\mathcal I$ measure the sentence alone. We have
+no numerical bound on its proof charge.
 
 \begin{thebibliography}{99}
 \bibitem{ABS}
