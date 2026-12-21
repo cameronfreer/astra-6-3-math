@@ -6,12 +6,12 @@
 * The finite form of the bound uses 13 spare samples after the given solution, or 18 from the nonincidence matrix. We have not tried to reduce these numbers.
 * Replacement needs clause (b) only in the form that a definable function on an initial segment of labels is bounded.
 * The Power Set step does not need ordinals. Subsets of an initial segment have canonical labels, compared lexicographically, and these labels are bounded once the projection uses one more sample.
+* When power sets exist, every unbounded class has two labels whose rows agree below a given bound. Then lists can be built without the reserved places of [III](../papers/Unary_threshold.tex), Section 4. The same lists pass for every delay. This does not check that section, which works without Power Set.
 * In both uses the anchor of clause (b) is `max F`. This agrees with the restriction allowed in the theorem of [One more sample](../papers/One_more.tex).
 
 ## Open checks
 
 * Independent review of [III](../papers/Unary_threshold.tex), Section 4, where two places are filled after the next size is known.
-* Formalization of the existence of passing lists and of the comparison of arithmetic.
-* Existence of finite lists with both halves of the label set.
+* Formalization of the comparison of arithmetic, including the upper bounds in the right set theories.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.

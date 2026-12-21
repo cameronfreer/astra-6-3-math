@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. Only [Ordinals](Ordinals.lean) and [Compactness](Compactness.lean) use an external library, Mathlib. Run `bash check.sh`. It builds the other modules in a temporary directory with warnings as errors and compares 32 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those two, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. Only [Ordinals](Ordinals.lean), [Compactness](Compactness.lean) and [Existence](Existence.lean) use an external library, Mathlib. Run `bash check.sh`. It builds the other modules in a temporary directory with warnings as errors and compares 32 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those three, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -23,10 +23,11 @@ Lean 4.36.0. Only [Ordinals](Ordinals.lean) and [Compactness](Compactness.lean) 
 | [Ordinals](Ordinals.lean) | The small ordinals are such an order |
 | [Lists](Lists.lean) | The finite lists of the papers, `Choice.Passes`, and their ultraproduct |
 | [Compactness](Compactness.lean) | `zfcMinus_of_lists` and `zfc_of_lists` |
+| [Existence](Existence.lean) | `exists_list`, passing lists of every length |
 
 ## Reading the main theorems
 
-`zfc_of_lists` assumes that for each `m` some list of length at least `m` passes with delay `s ≥ 1`, and gives a model of ZFC. `Choice.Passes` states clauses (i), (a) and (b) for all tables generated from constants, order and nonincidence over the integers. A list that passes with the rational spaces of the papers also passes here, because there are fewer faces to test. The statement does not mention PA or definable classes.
+`zfc_of_lists` assumes that for each `m` some list of length at least `m` passes with delay `s ≥ 1`, and gives a model of ZFC. `Choice.Passes` states clauses (i), (a) and (b) for all tables generated from constants, order and nonincidence over the integers. A list that passes with the rational spaces of the papers also passes here, because there are fewer faces to test. The statement does not mention PA or definable classes. `exists_list` proves the hypothesis, and Lean can prove the conclusion directly, so the substance is the construction `Lists.chain` followed by `SetChain.zfc`.
 
 The proof goes through `SetChain`, with an ultraproduct in place of a nonstandard list. `SetChain.zfc` takes a `SetChain U s` with `1 ≤ s` and proves the ZFC axioms for a relation on part of `U`. For `s = 0`, `SetChain.zfcMinus` gives all of them except Power Set. The number `s` is the delay in the papers, so `s = 0` stops at the third sample.
 

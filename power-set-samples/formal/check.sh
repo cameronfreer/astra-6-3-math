@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build every module in a temporary directory and compare the axiom reports.
 # Set MATHLIB_PATH to a LEAN_PATH for a built Mathlib to include
-# Ordinals.lean and Compactness.lean.
+# Ordinals.lean, Compactness.lean and Existence.lean.
 set -euo pipefail
 cd "$(dirname "$0")"
 temp=$(mktemp -d)
@@ -29,9 +29,10 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     build Ordinals & ordinals=$!
     build Compactness
     join "$ordinals"
+    build Existence
     lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib"
     diff -u axioms-mathlib.txt "$temp/audit-mathlib"
     echo "Mathlib modules OK"
 else
-    echo "Ordinals.lean and Compactness.lean SKIPPED (MATHLIB_PATH is not set)"
+    echo "Ordinals.lean, Compactness.lean and Existence.lean SKIPPED (MATHLIB_PATH is not set)"
 fi
