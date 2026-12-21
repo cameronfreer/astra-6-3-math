@@ -23,7 +23,7 @@ def check(upstream, output):
     local = {
         "Tables", "Concrete", "TraceFormula", "Digits", "ColorArithmetic", "ColorFormula",
         "TreeRecords", "TreeCoding", "TreeMaps", "TreeLevel", "TreeFormula",
-        "Transfer", "Wrapper",
+        "Transfer", "Wrapper", "Crossing", "History", "RecordTerm", "PureGame",
     }
     roots = {
         "Consequences": LEAN,
@@ -62,6 +62,7 @@ def check(upstream, output):
 
     build("Concrete")
     build("Wrapper")
+    build("PureGame")
 
 
 if __name__ == "__main__":

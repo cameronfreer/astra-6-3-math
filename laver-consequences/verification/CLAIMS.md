@@ -1,4 +1,4 @@
-# Claim inventory · 0.14.0
+# Claim inventory · 0.15.0
 
 Locations refer to the [revised manuscript](../manuscript/laver-consequences.tex). See [inputs](SOURCES.md) for the meanings of R1–R3, H1–H5, S, G, A, F and RS. Each entry records an author check for the versions in [RELEASE](RELEASE.md). The original drafts are outside these verdicts. C01–C23 record the [0.2.0 text](https://github.com/cameronfreer/astra-6-3-math/tree/ddfa660924db69f23965056f19d15d39ef0b346b/laver-consequences) and earlier checks. For the revised §5.1 use C27 in place of C11. C24–C29 record the new evidence.
 
@@ -194,8 +194,18 @@ C39–C42 concern the [previous proof](https://github.com/cameronfreer/astra-6-3
 
 **C75 · Levels and embeddings.** C74. [TreeMaps](../bridge/TreeMaps.lean) passes between functions on bounded indices and functions on addresses. Only images of vertices matter. The target size bounds each digit, including for a one-vertex target. The [registry](../bridge/TreeLevel.lean) certifies a singleton or a decomposition into two positive smaller records for each marked entry. Induction on size rules out circular certificates. Conversely marking constructible records suffices. The resulting [trial](../bridge/TreeFormula.lean) tests absence of the next level.
 
-**C76 · The two requests.** C70, C72–C75. The coloring and tree trials contain 600 and 1,466 syntax nodes. [Equality](../bridge/Wrapper.lean#L146) identifies the resulting arithmetic checks with the two game predicates. Their standard totality uses the ordinary coloring assertion for coloring only. The translation of the quantitative interpretation into local rules remains external.
+**C76 · The two requests.** C70, C72–C75. The coloring and tree trials contain 600 and 1,466 syntax nodes. [Equality](../bridge/Wrapper.lean#L158) identifies the resulting arithmetic checks with the two game predicates. Their standard totality uses the ordinary coloring assertion for coloring only. The translation of the quantitative interpretation into local rules remains external.
 
 **C77 · Obtaining the first success.** For either trial formula P the [universal premise](../bridge/Transfer.lean) has a bounded matrix and is true independently of totality. It suffices that the given trial succeed. Minimize the index, construct its code and use C70 for the strict upper bound. [The tableau](../bridge/Wrapper.lean) specializes the two universals at a counterexample, introduces fresh witnesses and closes each branch by a clash. Cutting on U reuses the original proof of U via thinning.
 
-**C78 · Added charge.** C77. For s nodes in P, the conclusion sequent at the cut has weight 5s + 186. Thinning contributes 6s + 192 and the cut formula s + 4. The positive branch costs 452s + 14,978. This gives the [charges](../bridge/Wrapper.lean#L109) in the appendix. The [index lemma](../bridge/Wrapper.lean#L155) uses only these numbers and the tower inequality. It does not establish the two starting charges.
+**C78 · Added charge.** C77. For s nodes in P, the conclusion sequent at the cut has weight 5s + 186. Thinning contributes 6s + 192 and the cut formula s + 4. The positive branch costs 452s + 14,978. This gives the [charges](../bridge/Wrapper.lean#L121) in the appendix. The [index lemma](../bridge/Wrapper.lean#L167) uses only these numbers and the tower inequality. It does not establish the two starting charges.
+
+## Pure histories and spare rounds · 0.15.0
+
+**C79 · First success.** C76. [Crossing](../bridge/Crossing.lean#L44) cuts on failure at a known successful trial and inducts on failure under the denial of the proposed request. Either branch contradicts the denial. The new matrix recognizes first success by monotonicity, using truncation for trees and restriction of colorings.
+
+**C80 · History term.** C68, C79. The [pack identity](../bridge/History.lean) evaluates the weighted geometric sum from a variable starting index. It determines the entire record from the answer. [RecordTerm](../bridge/RecordTerm.lean) proves that the third output equals this record with $h$ exponentiations and verifies projection at height zero.
+
+**C81 · Proof charge.** C79–C80. The two proofs using a previous statement cost $381s+2744$ and $196s+57d+2039$. The cuts and thinnings add $6s+58$ and $8s+2d+96$. [Composition](../bridge/Crossing.lean#L131) and $d=91+4h$ give the costs in D16. These additions begin with a pure proof of U.
+
+**C82 · Final tower.** C66, C79–C81. The [three-output game](../bridge/PureGame.lean#L125) has one input and no tests. Feed the peak to TREE after the last requested block. TREE dominates its input and the history dominates two to the power of the answer. Induction on the available rounds proves the stated height. The [index-five proof](../bridge/PureGame.lean#L133) needs no square entries. The interpretation is an explicit hypothesis throughout.

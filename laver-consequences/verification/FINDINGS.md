@@ -18,7 +18,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D12 | [0.11.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/fe2192192d7173db39d68146ec88393a6e0e4d06/laver-consequences/manuscript/laver-consequences.tex) | `800c3b5be80f6cfcce7c87947a5f320dd587ebda89ea85ba0b1370643862847e` |
 | D13 | [0.12.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/e6e5667e71655027a168188f2acdd280fb81938e/laver-consequences/manuscript/laver-consequences.tex) | `bc0fedb34d47dffd966a2933c723066bd30ad1965d827fd95fdbfe3d73be27fc` |
 | D14 | [0.13.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/457c8985faf793b2b7f1b009d41204759ee21a10/laver-consequences/manuscript/laver-consequences.tex) | `46c65b271e5003241270e6aa8b991349cfa844397e0b2be6d2d80abf85df28cb` |
-| D15 | [0.14.0 manuscript](../manuscript/laver-consequences.tex) | `bc3155059b8dc90dbc64d53f75bdbcb17ae01c8423706cb8ffcd734793f607d5` |
+| D15 | [0.14.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/2c0402406bff97068abaaf4665f0ac420705ab25/laver-consequences/manuscript/laver-consequences.tex) | `bc3155059b8dc90dbc64d53f75bdbcb17ae01c8423706cb8ffcd734793f607d5` |
+| D16 | [0.15.0 manuscript](../manuscript/laver-consequences.tex) | `6fd4b0bf95923e9e2c6b62d21b15ebf18a0a9a3a0b41b36bef028838fe3acac8` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -139,3 +140,11 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I46 · Source proof versus standard truth.** The [transfer premise](../bridge/Transfer.lean) is true with two leading universal quantifiers and a bounded matrix. The added deduction may use this premise under the theory of Theorem 1. The two original pure proofs in C remain a separate route. Quoting the same overhead for a pure deduction without paying for a proof of this premise would be unjustified.
 
 **I47 · What is measured.** The formal charge counts the newly constructed tableau fragment, including repeated contexts. It leaves a proof of U as a parameter on the negative cut branch. The [appendix](../manuscript/laver-consequences.pdf#page=35) distinguishes the sizes of five formulas from the extra proof cost. No numerical charge for the input derivation follows from the size of U.
+
+## 0.15.0 author audit
+
+**I48 · Which proof is pure?** The [induction](../bridge/Crossing.lean#L44) finds a success immediately after a failure or at zero. This could be a later success for a general predicate. [Persistence](../bridge/RecordTerm.lean) excludes that possibility for the actual trials. The pure proof concludes a new three-output statement. Its projection agrees in the standard model with the two-output request at height zero. We do not claim the original two-output formula has a pure proof of either quoted length.
+
+**I49 · History arithmetic.** A first success has exactly one positive flag at the last trial. The [closed form](../bridge/History.lean) uses truncated subtraction only after adding the positive terms in the numerator. The denominator is positive. The result at zero is seven. The term count expands all repeated powers and both copies of the denominator.
+
+**I50 · Remaining rounds.** The predecessor may be arbitrary at answer zero. Dropping it could reduce the game peak. The [proof](../bridge/PureGame.lean#L62) uses the actual peak. The last regular reply contributes $h$ exponentiations of the record and every additional TREE reply contributes at least $h+1$. For zero iterations there is no last reply, so the stronger conclusion requires $j>0$.

@@ -110,3 +110,7 @@ The [formula proof](../bridge/TraceFormula.lean) uses the same pinned R checkout
 ## Concrete trials and the tableau · 0.14.0
 
 The [two trial representations](../bridge/README.md) use the R syntax and standard model pinned above. [Wrapper](../bridge/Wrapper.lean) implements a fragment of [Calculus](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/finite-order/lean/Calculus.lean), using the variable substitution identities in [Enumeration](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/finite-order/lean/Enumeration.lean). The [new deduction](../manuscript/laver-consequences.pdf#page=35) uses the allowance for true universal premises under R. It does not price a pure proof of that premise or the initial existence proofs. The executable and arithmetic coloring tests agree without S. Their totality in the standard model still uses S.
+
+## Pure alternative · 0.15.0
+
+The pure deduction uses induction, cut and term evaluation from the same pinned calculus. The [closed form](../bridge/History.lean) is proved from the packing definitions in K2. The [spare-round estimate](../bridge/PureGame.lean#L62) uses the singleton lower bound in K2 and the current game peak. The [table application](../bridge/PureGame.lean#L125) uses K4 and assumes the local interpretation for the three-output requests. No additional external mathematical result is used.

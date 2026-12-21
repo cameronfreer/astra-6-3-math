@@ -26,6 +26,15 @@ inductive Frame : {g : Ctx} → Hyps g → Nat → Prop
   | useAt {g : Ctx} {Γ : Hyps g} {a : Form (n::g)} {k} (x : FiniteTypes.VN g) :
       (Form.ex n a).neg ∈ Γ → Frame ((a.atV x).neg::Γ) k → Frame Γ (weight Γ + k)
 
+  | cut {g : Ctx} {Γ : Hyps g} (a : Form g) {k j} :
+      Frame (a::Γ) k → Frame (a.neg::Γ) j → Frame Γ (weight Γ + nodes a + k + j)
+  | eval {g : Ctx} {Γ : Hyps g} (t : Tm g) {k} :
+      Frame (value t::more n Γ) k → Frame Γ (weight Γ + terms t + k)
+  | induction {g : Ctx} {Γ : Hyps g} (a : Form (n::g)) (x : FiniteTypes.VN g) {k j} :
+      (a.atV x).neg ∈ Γ → Frame (zeroF .z::a.neg::more n Γ) k →
+      Frame (succF (.s .z) .z::a.up n::(a.ren (FiniteTypes.keepArg n n)).neg::
+        more n (more n Γ)) j → Frame Γ (weight Γ + nodes a + k + j)
+
 theorem Frame.refute {g : Ctx} {Γ : Hyps g} {k} (h : Frame Γ k) : Refute Γ := by
   induction h with
   | clash a u v => exact .clash a u v
@@ -34,6 +43,9 @@ theorem Frame.refute {g : Ctx} {Γ : Hyps g} {k} (h : Frame Γ k) : Refute Γ :=
   | branch a _ _ h j => exact .branch a h j
   | fresh a _ h => exact .fresh a h
   | useAt x a _ h => exact .useAt x a h
+  | cut a _ _ u v => exact .cut a u v
+  | eval t _ h => exact .eval t h
+  | induction a x i _ _ u v => exact .induction a x i u v
 
 variable {g : Ctx} {Γ : Hyps g} {k : Nat}
 

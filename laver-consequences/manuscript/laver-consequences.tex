@@ -2643,9 +2643,9 @@ remains open.
 \section*{Appendix. What does a search history cost?}\label{sec:cost}
 For Theorem~\ref{thm:iterate} we can separate the mathematical problem of
 proving that some trial succeeds from the cost of finding the first such
-trial and certifying the answer. We give a quantitative alternative to
-the two pure proofs in that theorem. It uses the true universal arithmetic
-premises allowed in $\T$.
+trial and certifying the answer. We give two deductions. The first uses
+a true universal premise allowed in $\T$. The second stays in pure
+$Z_\omega$ and uses the remaining game rounds to strengthen the bound.
 
 \paragraph{The two trials.}
 Write $P(i,x)$ for success at trial $i$ on input $x$. Both predicates are
@@ -2728,6 +2728,63 @@ the index $5$ suffices whenever $q(5)$ exists. Lean checks the additional
 deduction and its charge in \texttt{Wrapper.lean}. The two starting proofs
 and their numerical charges remain open in Lean. Standard truth of a
 sentence in Lean by itself gives no such charge.
+
+\paragraph{A pure deduction.}
+There is also a way to get the same answer and history without $E$.
+Ask for one more number $v$. In place of testing all earlier trials use
+\[
+ P(y,x)\ \wedge\ \bigl(y\ne0\ \longrightarrow\
+        (y=v+1\ \wedge\ \neg P(v,x))\bigr).
+\]
+A pure tableau derives the existence of $y,v$ from $U$. Fix $x$ and
+suppose that no such pair exists. Induct on $i$ to show $\neg P(i,x)$.
+At zero, success would give the pair $(0,0)$. At a successor, success
+would give the pair $(i+1,i)$ by the induction hypothesis. This contradicts
+$U$. The deduction works for any $P$. To read the answer we use the fact
+that both trials stay true after success. Tree levels truncate, and a
+coloring restricts to a shorter interval. Thus $y$ is the first success.
+This last argument takes place in the standard model.
+
+For a first success the entire history is a term in $y$. Put $b=2(y+2)$,
+$D=(b-1)^2$. Then
+\[
+ C(y)=b^{y+1}+b^y+2\sum_{i=0}^y(i+1)b^i
+ =\frac{D(b^{y+1}+b^y)+2(1+(y+1)b^{y+2})-2(y+2)b^{y+1}}{D}.
+\]
+The first two powers supply the leading digit and the only success bit.
+Multiply the sum twice by $b-1$ and cancel adjacent terms to get the
+quotient. Its numerator is nonnegative and the division is exact.
+In particular $C(0)=7$.
+
+Write $T_0(u)=u$, $T_{h+1}(u)=2^{T_h(u)}$. The tableau can name
+$T_h(C(y))$ as the third reply by its term evaluation rule. For $h=0$
+forgetting $v$ gives precisely the earlier check on $y,c$.
+Charge each explicit induction formula and evaluated term once in
+addition to the sequent count above. For $s$ trial nodes and $d$ nodes
+in the term, the two branches using the supplied statements cost
+$381s+2744$ and $196s+57d+2039$, respectively. The two cuts and
+thinnings add $14s+2d+154$. Since $d=91+4h$, use
+\[
+ A_h=\max(a_{\rm tree}+876712,\ a_{\rm color}+364906)+236h.
+\]
+
+\paragraph{Spending the remaining rounds.}
+Take $j\ge1$ and $k\ge K_{A_h}(n,j)$ under the hypotheses of
+Theorem~\ref{thm:iterate}. Whenever $q(k)$ exists, for $y=W^{\circ j}(n)$
+we obtain
+\[
+ \boxed{\displaystyle T_{h+(h+1)(X(k)-3j)}(C(y))<q(k)-1.}
+\]
+After $3j$ rounds the largest available number is at least $T_h(C(y))$.
+Use that maximum $p$ as the next tree input. Since $\Tree(p)\ge p$ and
+$C(u)\ge2^u$, the new maximum is at least $T_{h+1}(p)$. Repeat until
+the rounds run out. Even $h=0$ gives one exponential per spare round.
+If $a_{\rm tree},a_{\rm color},h\le t_{249}$ and $\max(n,3j)\le t_{250}$,
+then $A_h\le t_{250}$ and $k=5$ suffices. The files
+\texttt{Crossing.lean}, \texttt{History.lean}, \texttt{RecordTerm.lean}
+and \texttt{PureGame.lean} check the deduction, the term and the game
+argument. The local interpretation for the three replies is a hypothesis
+in Lean, as are the required table entries at higher scales.
 
 \begin{thebibliography}{99}
 \bibitem{ABS}

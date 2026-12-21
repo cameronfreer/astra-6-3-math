@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.14.0
+# Research handoff · 0.1.0 through 0.15.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -128,3 +128,11 @@ Both representation targets from 0.13.0 are now checked. Two changes simplified 
 The next question is the size of a proof that some trial succeeds at each input. [Transfer](bridge/Transfer.lean) isolates the least-search argument in a true universal premise. [Wrapper](bridge/Wrapper.lean) measures the new tableau steps using that premise. In the theory of Theorem 1 this leaves two exact input statements, `simple TreeFormula.formula` and `simple ColorFormula.formula`. The [appendix](manuscript/laver-consequences.pdf#page=35) gives the arithmetic and cost.
 
 For the TREE statement the remaining derivation must carry the minimal bad sequence and finite branching arguments into the finite-order calculus. For coloring it must supply a uniform proof of the ordinary finite theorem and connect its coding to the suffix tables. A purely syntactic proof charge requires accounting for the arithmetic side conditions in those derivations as well. The separate quantitative interpretation remains a paper proof.
+
+## Pure deduction and remaining rounds · 0.15.0
+
+A successful trial stays successful. This suggests looking for a change from failure to success. The [tableau](bridge/Crossing.lean#L44) proves that a change exists by induction, counting immediate success at zero. Monotonicity is needed only to read the answer outside the calculus. At that answer, all the earlier bits vanish. The [closed formula](bridge/History.lean) uses this fact to eliminate the extra premise for histories. This gives a second route from the same two starting statements. The reply has three entries. For the relation to the two-entry version see [erase](bridge/RecordTerm.lean).
+
+The [stronger estimate](bridge/PureGame.lean#L125) uses the game after the last iteration. Naming the history costs a fixed amount, and each exponential written into the reply costs 236 more units on each proof. Even at zero extra height the spare rounds alone yield a tower whose height depends on the round budget.
+
+The two initial existence proofs and the quantitative interpretation remain the main tasks for C. A useful intermediate target for the first proofs would be a metered derivation of bounded finite branching compactness in the object calculus. The current semantic compactness proofs in Lean give no tableau lengths. The three-output route needs local rules for its own matrices.
