@@ -8,9 +8,9 @@ Take a finite list of nested samples of ordered labels, with a row of earlier la
 
 The step from three to four samples rests on a bound for common witnesses ([Lemma 2](papers/One_more.pdf)). If available relations $R(z,a)$ and $S(z,b)$ have a common solution $z$, with $a,b$ in the $j$th sample and $j\ge 3$, then they have one in sample $j+2$, however late the original solution occurred.
 
-**Lean proves this lemma** and the interpretation of set theory. An infinite chain of samples satisfying the three tests, with a limit label, interprets [ZFC without Power Set](formal/Axioms.lean), and [ZFC](formal/Axioms.lean) when the projection uses the fourth sample. The hypotheses [can be met](formal/Ordinals.lean), using the small ordinals.
+**Lean proves this lemma** and one direction of the threshold in terms of models. If lists of unbounded length pass the tests, there is a [model of ZFC without Power Set](formal/Compactness.lean), and a [model of ZFC](formal/Compactness.lean) when the projection uses the fourth sample. The proof forms an infinite chain of samples and interprets set theory in it.
 
-The equivalences with arithmetic theories are paper proofs. Lean does not contain the passage from long finite lists to a chain, the upper bounds or strictness.
+The equivalences with arithmetic theories are paper proofs. Lean does not show that long passing lists exist, which is the upper bound in the papers, and does not contain strictness. It does check that infinite chains with the same clauses [exist](formal/Ordinals.lean).
 
 | Paper | Contribution |
 | --- | --- |

@@ -272,9 +272,9 @@ noncomputable def rule (n : Nat) : Rule O.Label :=
         ⟨fun k => (O.face ha h x).2 ⟨hx, k⟩, fun k => ((O.face ha h x).1 k).2⟩⟩ }
 
 /-- Two labels of `Y` with the same row on `K` exclude a certificate. -/
-theorem no_twins {V : Type u} {E : V → V → Prop} {K Y : V → Prop} (h : Certificate E K Y) {u v}
+theorem no_twins {V : Type u} {lt E : V → V → Prop} {K Y : V → Prop} (h : Certificate lt E K Y) {u v}
     (hu : Y u) (hv : Y v) (ne : u ≠ v) (e : ∀ k, K k → (E u k ↔ E v k)) : False := by
-  obtain ⟨z, y, zi, hz, _, edge, split, L, LK, nest⟩ := h
+  obtain ⟨z, y, zi, hz, _, edge, split, h, nest⟩ := h
   have ez : ∀ i j, E (y i) (z j) ↔ j = i ∨ j = i+1 := fun i j =>
     (edge i (z j) (hz j)).trans (or_congr ⟨zi _ _, congrArg z⟩ ⟨zi _ _, congrArg z⟩)
   have cyc : ∀ {u v}, Y v → u ≠ v → (∀ k, K k → (E u k ↔ E v k)) → ∀ i, u ≠ y i := by
@@ -286,8 +286,8 @@ theorem no_twins {V : Type u} {E : V → V → Prop} {K Y : V → Prop} (h : Cer
     · exact n i a
   have nu := (split u hu).resolve_left fun ⟨i, k⟩ => cyc hv ne e i k
   have nv := (split v hv).resolve_left fun ⟨i, k⟩ => cyc hu ne.symm (fun k h => (e k h).symm) i k
-  obtain ⟨⟨k, lk, d⟩, _⟩ := nest u v hu hv nu nv ne
-  exact d (e k (LK k lk))
+  obtain ⟨⟨k, hk, _, d⟩, _⟩ := nest u v hu hv nu nv ne
+  exact d (e k hk)
 
 /-- **A chain satisfying every clause**, for any number `s` of further samples. -/
 noncomputable def chain (s : Nat) : SetChain O.Label s where

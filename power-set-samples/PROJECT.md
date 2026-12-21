@@ -7,7 +7,7 @@ Version 0.1.0 · 21 December 2026. AI-assisted draft for review. No independent 
 * **S3.** With one label per face, projection through the third sample gives the arithmetic of ZFC without Power Set, and projection through the fourth gives that of ZFC.
 * **S4.** The corresponding thresholds for the diameter-edge condition.
 
-S1 and S2 are checked in Lean under the hypotheses in the [inventory](verification/CLAIMS.md). For S3 Lean proves the ZFC axioms in a chain that satisfies the clauses. The comparison with arithmetic, the upper bounds and all of S4 rest on the papers. ZFC without Power Set is taken with Collection and the well-ordering principle. Strictness in S3 and S4 assumes consistency.
+S1 and S2 are checked in Lean under the hypotheses in the [inventory](verification/CLAIMS.md). For S3 Lean obtains models of the two set theories from passing lists of unbounded length. The comparison with arithmetic, the upper bounds and all of S4 rest on the papers. ZFC without Power Set is taken with Collection and the well-ordering principle. Strictness in S3 and S4 assumes consistency.
 
 ## Source
 

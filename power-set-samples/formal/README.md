@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. Only [Ordinals](Ordinals.lean) uses an external library, Mathlib. Run `bash check.sh`. It builds the other modules in a temporary directory with warnings as errors and compares 30 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks Ordinals, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. Only [Ordinals](Ordinals.lean) and [Compactness](Compactness.lean) use an external library, Mathlib. Run `bash check.sh`. It builds the other modules in a temporary directory with warnings as errors and compares 32 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those two, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -21,10 +21,14 @@ Lean 4.36.0. Only [Ordinals](Ordinals.lean) uses an external library, Mathlib. R
 | [Cycle](Cycle.lean) | A certificate gives the relation space of clause (b) on finite samples |
 | [Model](Model.lean) | A `SetChain` built from a long well-order |
 | [Ordinals](Ordinals.lean) | The small ordinals are such an order |
+| [Lists](Lists.lean) | The finite lists of the papers, `Choice.Passes`, and their ultraproduct |
+| [Compactness](Compactness.lean) | `zfcMinus_of_lists` and `zfc_of_lists` |
 
 ## Reading the main theorems
 
-`SetChain.zfc` takes a `SetChain U s` with `1 ≤ s` and proves the ZFC axioms for a relation on part of `U`. For `s = 0`, `SetChain.zfcMinus` gives all of them except Power Set. The number `s` is the delay in the papers, so `s = 0` stops at the third sample.
+`zfc_of_lists` assumes that for each `m` some list of length at least `m` passes with delay `s ≥ 1`, and gives a model of ZFC. `Choice.Passes` states clauses (i), (a) and (b) for all tables generated from constants, order and nonincidence over the integers. A list that passes with the rational spaces of the papers also passes here, because there are fewer faces to test. The statement does not mention PA or definable classes.
+
+The proof goes through `SetChain`, with an ultraproduct in place of a nonstandard list. `SetChain.zfc` takes a `SetChain U s` with `1 ≤ s` and proves the ZFC axioms for a relation on part of `U`. For `s = 0`, `SetChain.zfcMinus` gives all of them except Power Set. The number `s` is the delay in the papers, so `s = 0` stops at the third sample.
 
 `SetChain` adds to `Chain` a limit label, a greatest label in each sample, rows above the old maximum, the empty row and clause (b). Clause (b) is assumed for faces that carry an explicit six-cycle, called a `Certificate`. `Cycle.relations` shows that on finite samples such a face satisfies the hypothesis in the papers.
 

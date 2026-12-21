@@ -1,6 +1,7 @@
 import FiniteLists
 import Axioms
 import Model
+import Lists
 
 /-! Axiom reports for the main declarations. -/
 
@@ -34,3 +35,5 @@ import Model
 #print axioms Samples.ZFCminus.replacement
 #print axioms Samples.Cycle.relations
 #print axioms Samples.Long.chain
+#print axioms Samples.Choice.Passes.certified
+#print axioms Samples.Lists.chain

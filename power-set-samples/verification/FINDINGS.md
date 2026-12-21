@@ -11,7 +11,7 @@
 ## Open checks
 
 * Independent review of [III](../papers/Unary_threshold.tex), Section 4, where two places are filled after the next size is known.
-* Formalization of the passage from nonstandard lists to chains, and of the comparison of arithmetic.
+* Formalization of the existence of passing lists and of the comparison of arithmetic.
 * Existence of finite lists with both halves of the label set.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.

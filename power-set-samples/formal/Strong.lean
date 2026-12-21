@@ -8,16 +8,16 @@ open Classical
 namespace Samples
 
 /-- Six rows of `Y` restrict on `K` to the edges of a six-cycle on columns
-avoided by every other row. On some of the columns the other rows are distinct
-and form a chain. For finite samples this gives exactly the relation space of
+avoided by every other row. On the columns up to some label `h` the other rows
+are distinct and form a chain. For finite samples this gives exactly the relation space of
 clause (b), by `Cycle.relations`. -/
-def Certificate {U : Type u} (E : U → U → Prop) (K Y : U → Prop) : Prop :=
+def Certificate {U : Type u} (lt E : U → U → Prop) (K Y : U → Prop) : Prop :=
   ∃ z y : Fin 6 → U, (∀ i j, z i = z j → i = j) ∧ (∀ i, K (z i)) ∧ (∀ i, Y (y i)) ∧
     (∀ i k, K k → (E (y i) k ↔ k = z i ∨ k = z (i+1))) ∧
     (∀ t, Y t → (∃ i, t = y i) ∨ ∀ i, ¬E t (z i)) ∧
-    ∃ L : U → Prop, (∀ k, L k → K k) ∧ ∀ t t', Y t → Y t' → (∀ i, ¬E t (z i)) →
-      (∀ i, ¬E t' (z i)) → t ≠ t' → (∃ k, L k ∧ ¬(E t k ↔ E t' k)) ∧
-        ((∀ k, L k → E t k → E t' k) ∨ ∀ k, L k → E t' k → E t k)
+    ∃ h, ∀ t t', Y t → Y t' → (∀ i, ¬E t (z i)) → (∀ i, ¬E t' (z i)) → t ≠ t' →
+      (∃ k, K k ∧ ¬lt h k ∧ ¬(E t k ↔ E t' k)) ∧
+        ((∀ k, K k → ¬lt h k → E t k → E t' k) ∨ ∀ k, K k → ¬lt h k → E t' k → E t k)
 
 /-- A chain with all the clauses. The projection in `six` uses the sample `s`
 stages after the one carrying the face. -/
@@ -32,7 +32,7 @@ structure SetChain (U : Type u) (s : Nat) extends Chain U where
   empty : ∀ i, ∃ t, D (i+1) t ∧ (∀ c, D i c → lt c t) ∧ ∀ x, D (i+2) x → ¬E t x
   six : ∀ {i A c}, D i c → (∀ x, D i x → ¬lt c x) → (at_ (i+2)).V (i+2) A →
     (∀ x, (at_ (i+2)).Face (i+2) A c x → lt c x) →
-    Certificate E (fun k => D (i+2+s) k ∧ ¬lt c k)
+    Certificate lt E (fun k => D (i+2+s) k ∧ ¬lt c k)
       (fun t => D (i+1) t ∧ (at_ (i+2)).Face (i+2) A c t) →
     ∀ x, (at_ (i+2)).Face (i+2) A c x → ∃ g, D (i+1) g ∧ ¬lt g x
 
@@ -175,7 +175,7 @@ theorem bounded_family {Φ : U → Prop} (hΦ : C.Def C.Pt (fun e : Fin 1 → U 
     refine ⟨z, y, inj, fun j => ⟨mono (by omega) (hzi j), tc _ (hzi j)⟩,
       fun j => ⟨(hy j).1, (f _).2 ⟨mono (by omega) (hy j).1, (hy j).2.1⟩⟩,
       fun j k _ => (hy j).2.2 k, fun t ⟨_, ht⟩ => ?_,
-      fun k => C.D (i+2+s) k ∧ ¬C.lt h k, fun k hk => ⟨hk.1, le_top tc hh hk.2⟩, ?_⟩
+      h, ?_⟩
     · have ht := ((f t).1 ht).2
       rcases ht.2.1 with a | ⟨j, a⟩
       · exact .inr (av t a)
@@ -190,7 +190,7 @@ theorem bounded_family {Φ : U → Prop} (hΦ : C.Def C.Pt (fun e : Fin 1 → U 
         · exact absurd ((b _).2 (.inl rfl)) (n j)
       obtain ⟨⟨k, hk, lk, d⟩, o⟩ := nest i hi hh t t' ht ht' (isΦ a n) (isΦ a' n')
         (fun e => ne (same a a' e))
-      exact ⟨⟨k, ⟨hk, lk⟩, d⟩, o.imp (fun o k hk => o k hk.2) (fun o k hk => o k hk.2)⟩
+      exact ⟨⟨k, ⟨hk, le_top tc hh lk⟩, lk, d⟩, o.imp (fun o k _ => o k) (fun o k _ => o k)⟩
   -- The least index of a row passing `g` would be a first copy.
   refine ⟨g, fun t pt k ek lk => ?_⟩
   have hZ : C.Avail (fun t g => Φ t ∧ ∃ k, C.E t k ∧ C.lt g k) :=

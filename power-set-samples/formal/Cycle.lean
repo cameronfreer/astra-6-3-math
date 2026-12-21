@@ -143,9 +143,9 @@ theorem chain_independent {E : U → U → Prop} {Y : List U} (nd : Y.Nodup) {L 
     exact hm.2 this.symm
 
 /-- **The hypothesis of clause (b).** -/
-theorem relations {E : U → U → Prop} {K Y : List U} (nd : Y.Nodup)
-    (h : Certificate E (· ∈ K) (· ∈ Y)) : SixVertex E K Y := by
-  obtain ⟨z, y, zi, hz, hy, edge, split, L, LK, nest⟩ := h
+theorem relations {lt E : U → U → Prop} {K Y : List U} (nd : Y.Nodup)
+    (h : Certificate lt E (· ∈ K) (· ∈ Y)) : SixVertex E K Y := by
+  obtain ⟨z, y, zi, hz, hy, edge, split, h, nest⟩ := h
   have ez : ∀ i j, E (y i) (z j) ↔ j = i ∨ j = i+1 := fun i j =>
     (edge i (z j) (hz j)).trans (or_congr ⟨zi _ _, congrArg z⟩ ⟨zi _ _, congrArg z⟩)
   have yi : ∀ i j, y i = y j → i = j := by
@@ -210,19 +210,21 @@ theorem relations {E : U → U → Prop} {K Y : List U} (nd : Y.Nodup)
     have : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by omega
     rcases this with e | e | e | e | e | e <;> subst e <;> simp [s0, s1, s2, s3, s4, s5] <;> omega
   -- subtract that multiple and use independence of the other rows
-  have rest := chain_independent (E := E) (L := L) (μ := fun t => μ t + -μ (y 0) * v t) nd
+  have rest := chain_independent (E := E) (L := fun k => k ∈ K ∧ ¬lt h k) (μ := fun t => μ t + -μ (y 0) * v t) nd
     (by rw [sum_add, sum_mul, hμ.1, relv.1]; simp) (fun k hk => by
       have : sum Y (fun t => (μ t + -μ (y 0) * v t) * bit (E t k)) =
           sum Y (fun t => μ t * bit (E t k) + -μ (y 0) * (v t * bit (E t k))) :=
         sum_congr fun t _ => by rw [Int.add_mul, Int.mul_assoc]
-      rw [this, sum_add, sum_mul, hμ.2 k (LK k hk), relv.2 k (LK k hk)]; simp) (by
+      rw [this, sum_add, sum_mul, hμ.2 k hk.1, relv.2 k hk.1]; simp) (by
       have av : ∀ t, t ∈ Y → μ t + -μ (y 0) * v t ≠ 0 → ∀ i, ¬E t (z i) := by
         intro t ht n
         rcases split t ht with ⟨i, e⟩ | a
         · refine absurd ?_ n
           subst e; rw [alt i, Int.neg_mul]; omega
         · exact a
-      exact fun t t' ht ht' n n' ne => nest t t' ht ht' (av t ht n) (av t' ht' n') ne)
+      intro t t' ht ht' n n' ne
+      obtain ⟨⟨k, hk, lk, d⟩, o⟩ := nest t t' ht ht' (av t ht n) (av t' ht' n') ne
+      exact ⟨⟨k, ⟨hk, lk⟩, d⟩, o.imp (fun o k hk => o k hk.1 hk.2) (fun o k hk => o k hk.1 hk.2)⟩)
   intro t ht
   have := rest t ht
   rw [Int.neg_mul] at this; omega
