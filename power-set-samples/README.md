@@ -8,7 +8,9 @@ Take a finite list of nested samples of ordered labels, with a row of earlier la
 
 The step from three to four samples rests on a bound for common witnesses ([Lemma 2](papers/One_more.pdf)). If available relations $R(z,a)$ and $S(z,b)$ have a common solution $z$, with $a,b$ in the $j$th sample and $j\ge 3$, then they have one in sample $j+2$, however late the original solution occurred.
 
-**Lean proves this lemma** from first occurrence and the row clause, along with the truncation identity it uses. It then derives closure under composition, codes for ordered pairs, least members of definable classes and the realization of nonempty bounded definable classes as rows. The arithmetic equivalences themselves are paper proofs. They are not formalized.
+**Lean proves this lemma** and the interpretation of set theory. An infinite chain of samples satisfying the three tests, with a limit label, interprets [ZFC without Power Set](formal/Axioms.lean), and [ZFC](formal/Axioms.lean) when the projection uses the fourth sample. The hypotheses [can be met](formal/Ordinals.lean), using the small ordinals.
+
+The equivalences with arithmetic theories are paper proofs. Lean does not contain the passage from long finite lists to a chain, the upper bounds or strictness.
 
 | Paper | Contribution |
 | --- | --- |

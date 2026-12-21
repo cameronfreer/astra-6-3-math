@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0, with no external libraries. Run `bash check.sh`. It builds everything in a temporary directory with warnings as errors and compares 21 reports with [axioms.txt](axioms.txt). Only the standard axioms occur.
+Lean 4.36.0. Only [Ordinals](Ordinals.lean) uses an external library, Mathlib. Run `bash check.sh`. It builds the other modules in a temporary directory with warnings as errors and compares 30 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks Ordinals, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -11,8 +11,22 @@ Lean 4.36.0, with no external libraries. Run `bash check.sh`. It builds everythi
 | [Definable](Definable.lean) | First-order formulas, `definable_avail`, `definable_least` and `definable_row` |
 | [Rules](Rules.lean) | The clauses of the papers imply `Rule`. A chain with hereditarily finite rows |
 | [FiniteLists](FiniteLists.lean) | Finite samples satisfying `OneLabel` at every depth |
+| [Classes](Classes.lean) | Definability with constants, and the tactic `dfn` |
+| [Strong](Strong.lean) | `SetChain`, late rows and the bound from clause (b) |
+| [Bounds](Bounds.lean) | Definable functions on initial segments are bounded, the first limit, canonical labels |
+| [Subsets](Subsets.lean) | Canonical labels of subsets of an initial segment are bounded |
+| [SetTheory](SetTheory.lean) | The axioms of ZFC, with and without Power Set |
+| [Interpretation](Interpretation.lean) | The interpreted sets, comprehension, Collection and pairs |
+| [Axioms](Axioms.lean) | `zfcMinus` and `zfc` |
+| [Cycle](Cycle.lean) | A certificate gives the relation space of clause (b) on finite samples |
+| [Model](Model.lean) | A `SetChain` built from a long well-order |
+| [Ordinals](Ordinals.lean) | The small ordinals are such an order |
 
-## Reading the main theorem
+## Reading the main theorems
+
+`SetChain.zfc` takes a `SetChain U s` with `1 ≤ s` and proves the ZFC axioms for a relation on part of `U`. For `s = 0`, `SetChain.zfcMinus` gives all of them except Power Set. The number `s` is the delay in the papers, so `s = 0` stops at the third sample.
+
+`SetChain` adds to `Chain` a limit label, a greatest label in each sample, rows above the old maximum, the empty row and clause (b). Clause (b) is assumed for faces that carry an explicit six-cycle, called a `Certificate`. `Cycle.relations` shows that on finite samples such a face satisfies the hypothesis in the papers.
 
 `Rule.two_steps` concerns a list with last sample `S.d`. The relations and their transposes are visible on sample `l+1`, where `l+13 ≤ S.d`. A common solution in `D l` for parameters in `D j`, `j ≥ 3`, gives one in `D (j+2)`. The spare samples pay for truncation. `OneLabel.two_steps` starts from the nonincidence matrix used in the papers and needs five more.
 

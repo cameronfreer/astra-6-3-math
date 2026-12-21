@@ -1,4 +1,6 @@
 import FiniteLists
+import Axioms
+import Model
 
 /-! Axiom reports for the main declarations. -/
 
@@ -23,3 +25,12 @@ import FiniteLists
 #print axioms Samples.Chain.definable_row
 #print axioms Samples.finiteSetsChain
 #print axioms Samples.FiniteLists.exists_list
+#print axioms Samples.SetChain.late_row
+#print axioms Samples.SetChain.bounded_family
+#print axioms Samples.SetChain.collect
+#print axioms Samples.SetChain.subsets_bounded
+#print axioms Samples.SetChain.zfcMinus
+#print axioms Samples.SetChain.zfc
+#print axioms Samples.ZFCminus.replacement
+#print axioms Samples.Cycle.relations
+#print axioms Samples.Long.chain

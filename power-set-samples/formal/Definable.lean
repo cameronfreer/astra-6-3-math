@@ -65,10 +65,10 @@ theorem exists_code : ∀ {n} (e : Fin n → U), ∃ c, C.Codes e c
     revert this
     refine Fin.cases (fun h => h) (fun i h => h) i
 
-/-- The section of a formula at a code for its other variables. -/
-theorem section_of {n} {φ : Fml (n+1)} {T : U → U → Prop} (hT : C.Avail T)
-    (h : ∀ e c, C.Codes e c → (T c c ↔ C.Sat φ e)) :
-    ∃ A, C.Avail A ∧ ∀ e c, C.Codes e c → ∀ x, (A x c ↔ C.Sat φ (cons x e)) := by
+/-- The section of a predicate at a code for its other variables. -/
+theorem section_of {n} {P : (Fin (n+1) → U) → Prop} {T : U → U → Prop} (hT : C.Avail T)
+    (h : ∀ e c, C.Codes e c → (T c c ↔ P e)) :
+    ∃ A, C.Avail A ∧ ∀ e c, C.Codes e c → ∀ x, (A x c ↔ P (cons x e)) := by
   refine ⟨fun x c => ∃ c', C.Right x c' ∧ ∃ d, (T c' d ∧ c' = d) ∧ C.Left c d,
     avail_Right.comp ((hT.and avail_eq).comp avail_Left.flip), fun e c hc x => ⟨?_, fun k => ?_⟩⟩
   · rintro ⟨c', r, _, ⟨t, rfl⟩, l⟩
