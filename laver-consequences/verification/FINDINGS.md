@@ -21,7 +21,8 @@ All dispositions below are author resolutions. No outside review was supplied. T
 | D15 | [0.14.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/2c0402406bff97068abaaf4665f0ac420705ab25/laver-consequences/manuscript/laver-consequences.tex) | `bc3155059b8dc90dbc64d53f75bdbcb17ae01c8423706cb8ffcd734793f607d5` |
 | D16 | [0.15.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/01720d0343f2620feb073c73e0a36ab60f34df97/laver-consequences/manuscript/laver-consequences.tex) | `6fd4b0bf95923e9e2c6b62d21b15ebf18a0a9a3a0b41b36bef028838fe3acac8` |
 | D17 | [0.16.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/fd20f76cf5f0ec341e613fe38139fd05d7fbcc01/laver-consequences/manuscript/laver-consequences.tex) | `adfd263a0a4b40d4f85f0a27d4bee990410c07ae895b2238a5eedfc6ae0867ab` |
-| D18 | [0.17.0 manuscript](../manuscript/laver-consequences.tex) | `f0c1aa4d984938a609ee69445268f77788a22a378e20ce0b19f96fbca6efed0a` |
+| D18 | [0.17.0 manuscript](https://github.com/cameronfreer/astra-6-3-math/blob/84ec57e53bb824f5eb7aa077b4730f8c39d4a6e2/laver-consequences/manuscript/laver-consequences.tex) | `f0c1aa4d984938a609ee69445268f77788a22a378e20ce0b19f96fbca6efed0a` |
+| D19 | [0.18.0 manuscript](../manuscript/laver-consequences.tex) | `17b34b17bb79b4f8c9a3f3eeab436ef6a0a35dfc940374bc90527868d8bde466` |
 
 **I01 · D1 and D2, proof status.** The original caveat about the quantitative interpretation is substantive. The cited fixed existential result alone does not imply a game with arbitrary final tests. D3 specifies the R2 assumptions before the final cut and uses persistence, conditioning on numerical parameters and universal instantiation explicitly. Rechecked C01–07, C11–12. The unpublished interpretation remains conditional.
 
@@ -166,3 +167,15 @@ All dispositions below are author resolutions. No outside review was supplied. T
 **I55 · Pairing and paths.** [PathModel](../bridge/PathModel.lean#L100) uses injectivity to identify the reachable nodes with the graph of a walk. The source induction uses only closure under moves, so the cost of a separate arithmetic proof of injectivity does not enter the transfer. A selector can prescribe arbitrary choices along a path because the node labels strictly increase.
 
 **I56 · Scope of the equivalence.** [InfiniteColor](../bridge/InfiniteColor.lean#L39) proves the standard-model equivalence in both directions. In the reverse implication the palette index bound and the term count may differ. Encoding with their maximum and taking a prefix gives the requested length even at zero. The size 859 is for the sentence. The [deductions](../bridge/InfiniteColor.lean#L67) require its source proof.
+
+## 0.18.0 author audit
+
+**I57 · Identity of the theorem.** The upstream challenge and solution declare the same theorem name. [FromHindman](../hindman/FromHindman.lean) imports Main. The [audit](hindman-axioms.txt) includes the imported theorem itself. Its proof covers arbitrary lengths and finite palettes. The separation and collision conditions follow from the local reduction.
+
+**I58 · Repeated colors and repeated entries.** The palette list may repeat colors, so choose one index for each input and decode after applying the theorem. The output list cannot repeat terms since it is the sorted enumeration of a finite set. This distinction justifies the sum and product identities for every sublist. At length zero the nonempty-sublist requirement is vacuous.
+
+**I59 · Order of quantifiers.** Fix the depth and initial program before applying the growth implication. The cutoff may depend on both. The output bound is fixed before any choices of parameters. The proof applies TREE to this particular bound and never needs monotonicity of TREE. Corollary 17 uses a power at the start so that $R=2$ is allowed even for period one.
+
+**I60 · Standard truth and source proof.** The [joint theorem](../hindman/FromHindman.lean#L52) has four satisfaction conclusions. None establishes a tableau derivation. In particular 859 is still a formula size and the numerical additions of C90 have the same starting hypotheses.
+
+**I61 · A varying program.** Applying the fixed-program estimate separately at every depth would leave no control over the cutoffs. The new [loop relation](../lean/Consequences/ColorRounds.lean#L159) includes the computation of the depth. Its input is $k$ alone. The coverage argument holds at every $k$ and the single growth estimate bounds its final output eventually. The proof does not apply the finite-order game at more than its permitted number of rounds.

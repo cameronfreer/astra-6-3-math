@@ -145,3 +145,7 @@ The last row can be combined with the pure deduction above. The [index-five calc
 | $\mathcal I$ and the root and child laws | None | [Three replies](InfiniteColor.lean#L79) | $2\,215\,725+236h$ |
 
 Each row starts from the indicated proofs. The proof of $\mathcal I$ has unknown length. The [budget calculation](InfiniteColor.lean#L96) uses the second row with the earlier two-output TREE request.
+
+## Checking the infinite theorem
+
+The [optional check](../hindman/README.md) imports the ordinary coloring proof. The [standard-model theorem](../hindman/FromHindman.lean#L52) verifies the truth of $\mathcal I$, $B$ and the two requests for least answers with histories. The charges in the last table still require proofs in the tableau.

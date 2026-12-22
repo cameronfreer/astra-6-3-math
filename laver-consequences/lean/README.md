@@ -2,6 +2,8 @@
 
 Lean 4.36.0, Std only. Run `lake build` and `lake env lean Check.lean` here. The [root module](Consequences.lean) imports all local proofs. The [axiom report](../verification/axioms.txt) concerns the declarations listed in [Check.lean](Check.lean). Mathematical hypotheses appear as parameters and must be read in the statements.
 
+The [optional Hindman build](../hindman/README.md) supplies the ordinary coloring theorem for the results below. It recompiles the required sources with Lean 4.34.1 to match the imported proof.
+
 ## TREE and interval lengths · A and C
 
 Start with [TheoremA](Consequences/TheoremA.lean) for the two comparisons and [TheoremC](Consequences/TheoremC.lean) for iteration. In the [concrete bridge](../bridge/Concrete.lean#L152) the hypotheses are visible at the table where each bound applies.
@@ -81,13 +83,19 @@ For `q_interval` use the corresponding rules with premises, a successor request,
 
 * [Concordance](Consequences/Concordance.lean) also defines Φ as a game request. Theorem `of_win` uses a single reply with no tests. The bound on the scale gives $2^k\le X$ in `diagonal_of_win`. The alternative `period_of_games` uses these games above a cutoff, with ordinary existence handling every smaller exponent. The bridge supplies the concrete version `period_color_of_phi`. Its hypotheses include the local interpretation for Φ, the necessary square entries and `Bare`. A uniform PA proof supplies ordinary existence on paper.
 
+## Adaptive coloring questions
+
+[ColorRounds](Consequences/ColorRounds.lean) gives the questioner all five parameters. The answer is the least valid interval length. The proof first bounds all next answers by one diagonal search with sufficient room for the enlarged palette. It then iterates this bound, taking TREE once at the end. The cutoff may depend on the chosen number of rounds. The same argument with a single round proves Corollary 17 from the growth input of A. [FromHindman](../hindman/FromHindman.lean#L71) instantiates both statements for actual table periods.
+
+[The growing-depth proof](Consequences/ColorRounds.lean#L194) uses the estimate for one specific loop. Compute $J=\mathrm{TREE}(X(k))$, build the program of $J$ updates starting at $J$, and return TREE of the resulting bound. The [executable evaluator](Consequences/ColorRounds.lean#L141) calls the checked searches for both primitives. The [coverage proof](Consequences/ColorRounds.lean#L181) requires no growth input. Only the eventual comparison uses `LoopGrowth`.
+
 ## What remains external
 
 | Input family | Exact role and limit |
 | --- | --- |
 | [Robertson–Seymour](../verification/SOURCES.md) | The sequence form of the graph minor theorem. No further graph theorem is assumed. |
 | [Hu](../verification/SOURCES.md) | Square nonvanishing for larger scales and the eventual bounds on the specified searches play different roles. Applying Hu to these searches still requires their arithmetic coding and proofs of totality. The fixed-trial results of §4 need additional interpretation and comparison arguments. |
-| Ordinary sums and products | The assertion `Bare` is an input to the H5 route. C uses the correctness of accepted traces. Using it in ZFC and providing a uniform PA proof for the effective cutoff are distinct requirements. |
+| Ordinary sums and products | The Std package takes `Bare` as an input to the H5 route. [K8](../hindman/README.md) proves it using Xu’s formalization. C uses the correctness of accepted traces. Using it in ZFC and providing a uniform PA proof for the effective cutoff are distinct requirements. |
 | Quantitative interpretation | Realization and initialization for the actual calculus, with sign selection for conditional proofs. The local hypotheses specify what to implement. |
 | Optional applications | Friedman's finite functions and the real-tower computation are separate external results. Neither is needed for the core graph or adaptive proofs. |
 

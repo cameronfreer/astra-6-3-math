@@ -1,4 +1,4 @@
-# Claim inventory · 0.17.0
+# Claim inventory · 0.18.0
 
 Locations refer to the [revised manuscript](../manuscript/laver-consequences.tex). See [inputs](SOURCES.md) for the meanings of R1–R3, H1–H5, S, G, A, F and RS. Each entry records an author check for the versions in [RELEASE](RELEASE.md). The original drafts are outside these verdicts. C01–C23 record the [0.2.0 text](https://github.com/cameronfreer/astra-6-3-math/tree/ddfa660924db69f23965056f19d15d39ef0b346b/laver-consequences) and earlier checks. For the revised §5.1 use C27 in place of C11. C24–C29 record the new evidence.
 
@@ -229,3 +229,15 @@ C39–C42 concern the [previous proof](https://github.com/cameronfreer/astra-6-3
 **C89 · Standard interpretation.** C84–C85. [PathModel](../bridge/PathModel.lean#L137) uses the graph of the walk to exclude all other nodes. The finite color choices of an infinite coloring give a path. [InfiniteColor](../bridge/InfiniteColor.lean#L39) restricts the coloring at the time of success to prove the original infinite assertion. The forward implication uses the stabilization argument of C85. This equivalence requires no Laver hypothesis.
 
 **C90 · History charges.** C81, C86, C88. With the 710-node matrix the added charge is 316,336. Add 1,828,046 from C86 for the [two-output deduction](../bridge/InfiniteColor.lean#L67). Alternatively, add 1,534,483 for the pure proof of U from the three starting proofs and $364906+236h$ from C81 for the [pure three-output deduction](../bridge/InfiniteColor.lean#L79). The [index calculation](../bridge/InfiniteColor.lean#L96) for the first route assumes bounds on both starting proofs.
+
+## Infinite coloring and adaptive least answers · 0.18.0
+
+**C91 · Ordinary theorem.** Xu’s proof, K8. [Palette indices and sorting](../hindman/FromHindman.lean#L16) give the ordinary list statement. The finite reduction, the least interval and the certified diagonal computation now have proofs without a coloring hypothesis.
+
+**C92 · Satisfaction.** C91, C89 and the previous arithmetic representations. [Standard truth](../hindman/FromHindman.lean#L52) holds for the path and bar sentences and for both two-output requests. The combined build also proves the [two comparisons in A](../hindman/FromHindman.lean#L62) under the growth implication for the specified programs, adding totality for the threshold form.
+
+**C93 · Common bound on all plays.** C91. [ColorRounds](../lean/Consequences/ColorRounds.lean) pads the current numerical bound by seven successive powers of two. The diagonal interval at the padded value works for every legal choice and dominates the previous bound. The induction uses minimality of each particular reply. The number of compositions is fixed.
+
+**C94 · Eventual comparisons.** C93 and the same growth input as in A. [The two conclusions](../hindman/FromHindman.lean#L76) bound TREE of a common bound on the peak, with totality used only for the threshold form. The [one-round specialization](../lean/Consequences/ColorRounds.lean#L127) covers Corollary 17. See [page 38](../manuscript/laver-consequences.pdf#page=38).
+
+**C95 · Growing depth.** C91, C93. A [single program](../lean/Consequences/ColorRounds.lean#L159) computes $J=\mathrm{TREE}(X(k))$, performs $J$ updates from $J$, then returns TREE of the resulting bound. The [program specification](../lean/Consequences/ColorRounds.lean#L171) and the [coverage proof](../hindman/FromHindman.lean#L106) are independent of growth. The [eventual comparison](../hindman/FromHindman.lean#L93) uses the growth input for this loop, plus totality of the thresholds. For the paper argument use S and H5 under LT. The additional uniformity here gives no numerical cutoff.

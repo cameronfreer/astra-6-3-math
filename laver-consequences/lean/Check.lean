@@ -105,6 +105,13 @@ import Consequences
 #print axioms Consequences.TreeColor.iterate_trace
 #print axioms Consequences.TreeColor.theoremC_checked
 
+#print axioms Consequences.ColorRounds.threshold
+#print axioms Consequences.ColorRounds.period
+#print axioms Consequences.ColorRounds.period17
+#print axioms Consequences.ColorRounds.execute_spec
+#print axioms Consequences.ColorRounds.covers
+#print axioms Consequences.ColorRounds.growing
+
 -- Executable smoke tests only. The theorems above are independent of these runs.
 open Consequences.TreeColor Consequences.Forest Consequences.Hindman
 #guard computeTree 0 == (0,7)

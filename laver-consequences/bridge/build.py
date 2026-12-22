@@ -13,7 +13,10 @@ LEAN = HERE.parent / "lean"
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
-def check(upstream, output):
+DEFAULT = ("Concrete", "Wrapper", "PureGame", "Compact", "ColorPath", "PathBar", "InfiniteColor")
+
+
+def check(upstream, output, *, project=LEAN, targets=DEFAULT):
     def git(*args):
         return subprocess.check_output(["git", "-C", upstream, *args], text=True).strip()
 
@@ -48,7 +51,7 @@ def check(upstream, output):
         print(name, flush=True)
         result = subprocess.run(
             ["lean", "-R", src, "-o", obj, src / rel],
-            env=env, cwd=LEAN, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            env=env, cwd=project, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         )
         if result.returncode or name in local:
             print(result.stdout)
@@ -62,13 +65,8 @@ def check(upstream, output):
                 sys.exit("Unexpected axiom report")
         built.add(name)
 
-    build("Concrete")
-    build("Wrapper")
-    build("PureGame")
-    build("Compact")
-    build("ColorPath")
-    build("PathBar")
-    build("InfiniteColor")
+    for target in targets:
+        build(target)
 
 
 if __name__ == "__main__":

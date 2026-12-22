@@ -1,4 +1,4 @@
-# Research handoff · 0.1.0 through 0.17.0
+# Research handoff · 0.1.0 through 0.18.0
 
 This handoff covers the two available AI-generated mathematical drafts and their revision for this project. The question was which very ineffective existence results acquire useful finite bounds from Laver tables. Throughout, the order is the logarithm of the table size. The two-parameter coloring threshold of the first note becomes a five-parameter threshold in the second.
 
@@ -152,3 +152,13 @@ Path selection now has a pure tableau proof. [Route](bridge/Route.lean) defines 
 [PathModel](bridge/PathModel.lean) proves injectivity for the standard interpretation. The graph of the actual walk then witnesses that each time has only one reachable node. [InfiniteColor](bridge/InfiniteColor.lean#L39) identifies the remaining sentence with the ordinary infinite theorem in both directions. The converse feeds in a stream answering every color query and takes a sublist to handle arbitrary requested lengths.
 
 The remaining coloring target is a proof of the sentence at [paths D](bridge/Route.lean#L51) in the finite-order calculus, with its charge. A proof of an equivalent statement with different syntax would need a priced translation. The standard-model equivalence does not supply that translation. The separate TREE and interpretation questions from 0.16.0 remain open.
+
+## From the infinite theorem to adaptive least answers · 0.18.0
+
+Yao Xu’s [formalization](https://github.com/cadamcat/hindman-sums-products-lean4/blob/09b8fde6e5cd5c7217c93f212b5162092aaa848b/HindmanSumsProducts/Main.lean) proves the ordinary theorem for every palette size and requested length. This is enough. Our finite reduction already provides the extra conditions, including separate injectivity. The [new build](hindman/README.md) uses Xu’s Lean version for all three projects and checks the actual import of the proof.
+
+For a fixed number of questions one can replace the proof-length argument by a sequence of ordinary diagonal searches. A single answer bounds all requests in the current range. The key is to show it also bounds the old range, so taking maxima adds no new operation to the growth hypothesis. [ColorRounds](lean/Consequences/ColorRounds.lean) uses a constant coloring and the sum of all the terms for this step. This gives a common bound even when the questioner receives each exact minimum. The composition depends on the number of questions, so this argument gives no cutoff uniform in that number.
+
+The remaining proof-cost problem is to derive the path sentence in the actual finite-order calculus. The import proves standard truth. Even if the number of Lean declarations were small, counting them would omit the cost of translating the definitions, library results and reasoning principles. No such translation is assumed by the fixed-round argument.
+
+To allow the number of questions to grow, apply H5 to the entire [loop](lean/Consequences/ColorRounds.lean#L159) once. For example set the starting allowance and number of questions both equal to $\mathrm{TREE}(X(k))$. All branches are covered by one numerical computation whose only argument is $k$. The paper uses S and H5 under LT. In Lean the estimate for this particular loop is a separate input. It would be invalid to substitute a varying program into a result with a program-dependent cutoff.

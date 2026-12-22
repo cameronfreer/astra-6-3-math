@@ -118,12 +118,12 @@ we repeat this while staying below $q(k)-1$?
 
 \begin{itemize}
 \item \textbf{Adaptive witnesses (Theorem~\ref{thm:game}).}
-One value $q(k)$ suffices for $X(k)$ rounds of requests from short
-proofs in finite-order arithmetic. Answers may become inputs, and we
-can test earlier answers all the way up to the largest value reached.
-Corollary~\ref{cor:hindman} gives the coloring example under a uniform
-Peano arithmetic hypothesis. Theorem~\ref{thm:iterate} gives an index
-for iterating the construction of Theorem~\ref{thm:tree} in terms of two proof lengths.
+One $q(k)$ covers $X(k)$ rounds from short proofs in finite-order
+arithmetic. Earlier answers may be inputs. Theorem~\ref{thm:iterate}
+gives an index in terms of two proof lengths. For coloring alone the
+appendix gives $\Tree(X(k))$ rounds with \emph{least} answers, under
+the hypotheses of Theorem~\ref{thm:tree} with $\LT$, for all sufficiently
+large $k$. Here the cutoff is unspecified.
 Section~\ref{sec:floors} bounds the time to compute floors of real
 towers already at $q(5)$ under its stated hypotheses.
 \item \textbf{A larger proof budget (Theorem~\ref{thm:raise}).}
@@ -246,10 +246,10 @@ tests to wait until the last round.
 The interpretation in \cite[\S\S5--9]{R} is a paper argument.
 Reports \cite{G,A} are proposed proofs in collections maintained by
 Elliot Glazer. Lean checks B and D in full, using \cite{Q} for B(2)
-and D and \cite{R} for the extension of D. It checks the tree theorem
-and the deductions in A from S and a growth bound, in C from local rules
-for the checked searches, and in E from a charge bound using \cite{Q}. The row
-construction needs one nonzero product per scale, none for $5\le k\le16$.
+and D and \cite{R} for the extension of D. With Xu's proof \cite{Xu}
+it checks A given a growth bound, with $\LT$ for the threshold form.
+It checks C given local rules for the searches, and E given a charge bound
+using \cite{Q}. The rows need one nonzero product per scale, none at $5\le k\le16$.
 See \texttt{verification/PROOF-MAP.md} for the remaining inputs.
 
 \clearpage
@@ -2901,6 +2901,63 @@ these deductions. The latter also proves the standard equivalence.
 The $859$ nodes of $\mathcal I$ measure the sentence alone. We have
 no numerical bound on its proof charge.
 
+\paragraph{Which coloring input remains?}
+Xu's formalization \cite{Xu} proves the ordinary infinite theorem.
+The file \texttt{FromHindman.lean} imports the proof. For each value of
+a coloring with a listed palette pick an index in that list. Sort the
+resulting finite set of positive integers in decreasing order. Each
+nonempty sublist has distinct entries, so converting it back to a set
+preserves its sum and product. Decoding the common index gives the
+required color. This proves $\mathcal I$ and $B$ in the standard model.
+The finite reduction of \S\ref{sec:color} also gives divisibility,
+separation and the two injectivity assertions without any further
+coloring assumption. Hypothesis S concerns provability in $\ZFC$.
+The Lean proof supplies neither that translation nor a tableau charge.
+
+\paragraph{A fixed number of adaptive questions.}
+Under the hypotheses of Theorem~\ref{thm:tree}, fix $j$ in advance.
+Start with allowance $\Tree(k)$ and ask for the \emph{least} interval
+$S(r,d,b,D,R)$ up to $j$ times. Each parameter must be within the
+current allowance. After each answer raise the allowance to the larger
+of its old value and the answer. Under $\LT$, for all sufficiently large
+$k$ there is one bound $B_*$ on the allowance for every possible play,
+with $\Tree(B_*)<q(k)-1$. With initial allowance $\Tree(p_m)$ the
+conclusion is $\Tree(B_*)<m$ for all sufficiently large $m$, even for
+bounded periods. Either initial occurrence of $\Tree$ may be replaced
+by a fixed composition of $\Tree$, $n\mapsto 2^n$ and the diagonal
+ordinary search $n\mapsto S_0(n,n)$, returning zero at input zero
+for the last search.
+
+Here is a proof using only the growth implication for these compositions.
+Given a bound $n$ for the current allowance, put $x=T_4(n)$,
+$y=2^x$, $z=2^y$ and $s=2^z$, where $T_i$ iterates exponentiation
+to base two. Since $x\ge\max(16,n)$, each of $r,b,R+1,3D+2$ is at
+most $y$. Thus $rb(R+1)(3D+2)\le z^2\le s$ and $\max(d,2)\le s$.
+The single length $S_0(s,s)$ therefore works for every request by
+restricting the palette and taking a prefix before the finite reduction.
+It bounds the least answer and is at least $s$, by summing all $s$
+positive terms for a constant coloring. Iterate this update $j$ times
+to obtain $B_*$. Apply the growth implication to the composition ending
+in $\Tree(B_*)$, using the period transfer for the second form.
+This proof allows the cutoff to depend on $j$.
+
+\paragraph{Letting the number of questions grow.}
+Still under S, H5 and $\LT$, for all sufficiently large $k$ we may
+take \emph{both} the initial allowance and the number of questions to be
+$J=\Tree(X(k))$. Again there is a common bound $B_*$ with
+$\Tree(B_*)<q(k)-1$. Indeed, use one algorithm on input $k$. Compute
+$X(k)$ by the recursion in the introduction, using $r=0$ for $k<5$,
+then compute $J$. Starting at $J$, run the preceding update $J$ times
+and return $\Tree$ of the result. Arithmetic recursion and the two
+totality proofs in \S\ref{sec:color} prove termination in $\ZFC$ by
+induction on the loop count. Apply H5 to this single algorithm with
+its output included in the witness. No questioner needs to be encoded.
+The proof of coverage is the same induction as before.
+The Lean file \texttt{ColorRounds.lean} checks the computation and
+coverage. It takes the growth implication for the entire loop as input
+since the estimates for fixed compositions have no common cutoff.
+This gives no particular index at which the bound starts to hold.
+
 \begin{thebibliography}{99}
 \bibitem{ABS}
 R.~Alweiss, M.~Bowen and M.~Sabok,
@@ -2957,5 +3014,10 @@ September 2026.
 N.~Robertson and P.~D. Seymour, \emph{Graph Minors. XX. Wagner's conjecture},
 \href{https://doi.org/10.1016/j.jctb.2004.08.001}{J. Combin. Theory Ser. B
 \textbf{92} (2004), 325--357}.
+
+\bibitem{Xu}
+Y.~Xu, \emph{Hindman sums and products in Lean 4},
+\href{https://github.com/cadamcat/hindman-sums-products-lean4/blob/09b8fde6e5cd5c7217c93f212b5162092aaa848b/HindmanSumsProducts/Main.lean}{formal proof},
+revision \texttt{09b8fde6}, 2026.
 \end{thebibliography}
 \end{document}

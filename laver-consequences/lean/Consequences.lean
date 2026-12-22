@@ -4,3 +4,4 @@ import Consequences.Schedule
 import Consequences.Diagonal
 import Consequences.Concordance
 import Consequences.CheckedSearch
+import Consequences.ColorRounds
