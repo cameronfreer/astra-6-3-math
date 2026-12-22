@@ -33,7 +33,7 @@ Here $q(k)$ is the first **order** $m$ at which the first-row period $p_m$ reach
 
 ### Lean coverage
 
-**Standard lengths in Theorem 13.** Given a checked totality proof in B. Hu’s embedding theory, [Lean proves](trials/TupleStandard.lean#L78) that some positive standard length works provably in PA. Each witness in a finite tuple gets its own bound by the trial level. This requires no LT. Under LT, the [single-witness comparison](trials/EmbeddingFailure.lean#L36) follows. The [trial supplement](trials/README.md) explains the remaining proof translation from the huge-cardinal scheme.
+**Standard lengths in Theorem 13.** Given a totality proof in B. Hu’s huge-cardinal calculus, [Lean proves](trials/HugeStandard.lean#L33) that some positive standard length works provably in PA. Every component of a finite witness tuple is bounded separately by the trial level. This requires no LT. The [trial supplement](trials/README.md) includes the conversion through Hu’s embedding theory. LT gives the [single-witness comparison](trials/HugeStandard.lean#L44). The proof search and the larger range in Theorem 14 remain on paper.
 
 [Theorem A](lean/Consequences/TheoremA.lean) now includes a proof of [Kruskal’s tree theorem](lean/Consequences/Kruskal.lean#L106) for the embeddings used here. The [combined proof](hindman/FromHindman.lean#L62) imports Yao Xu’s proof of the infinite sums and products theorem. Both comparisons use a growth implication for the specified searches, with unbounded periods required only for the threshold form. The [least lengths](hindman/FromHindman.lean#L40) and [standard truth of the path sentence](hindman/FromHindman.lean#L52) require no growth assumption.
 

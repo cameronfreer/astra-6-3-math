@@ -27,3 +27,24 @@ path.write_text(text[:text.index("theorem smallOfGeometry ")] + "end LTF.GROWTH.
 path = root/"Small/Complete.lean"
 text = path.read_text()
 path.write_text(text[:text.index("\nnamespace LTF.GROWTH\n")])
+
+# The forward comparison needs neither the LT reflection corollary nor
+# the converse transfer. Keep Hu's proofs through toEmbeddings verbatim.
+def through(module, stop, namespace, omit):
+    target = Path('LTF') / (module + '.lean')
+    source = target.read_text()
+    prefix = source[:source.index(stop)]
+    if omit:
+        line = 'import LTF.' + omit + '\n'
+        assert line in prefix
+        prefix = prefix.replace(line, '')
+    target.write_text(prefix + 'end LTF.' + namespace + '\n')
+
+through('Transfer/Use', 'theorem withTransfers ', 'Transfer', 'TOPQUOT.Proof')
+through('HUGE/Assembly', 'theorem reflectionOf ', 'HUGE', None)
+through('HUGE/Replace', 'theorem reflectHuge ', 'HUGE', 'GROWTH.Transfer')
+through('Transfer/Forward', 'def inclusion ', 'Transfer', 'Transfer.Remaining')
+through('HUGE/Closed', 'theorem reflectionBound ', 'HUGE', None)
+# ArInput used to see Checked transitively via TOPQUOT.Proof.
+ar = Path('LTF/GROWTH/Witness/ArInput.lean')
+ar.write_text('import LTF.I.ReferenceHorn\n' + ar.read_text())

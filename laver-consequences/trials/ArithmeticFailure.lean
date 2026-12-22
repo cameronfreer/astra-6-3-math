@@ -52,10 +52,15 @@ theorem Labeling.refutes (a : Labeling r p x) (ok : Agreement a.value) :
   rw [env] at yes
   exact yes i.val i.property (fun y hy ↦ miss ⟨y,hy⟩)
 
-theorem countermodel {η : Fin 33 → M} (hi : Infinite l) (ok : Trial.Realizes η l)
+open B.ArithGraph (AddGraph MulGraph PowGraph)
+
+theorem arithmeticModel {η : Fin 33 → M} (hi : Infinite l) (ok : Trial.Realizes η l)
     (fit : Trial.Fits η x) (no : ¬ Reaches p x η) :
     ∃ (X : Type) (r : X → X → Prop) (o : Output r p x),
-      o.motion.Internal ∧ Agreement o.numbers.value ∧ ¬ B.Valid r (totalFormula p) := by
+      Agreement o.numbers.value ∧
+      Computes o.numbers.value add (AddGraph r) ∧
+      Computes o.numbers.value mul (MulGraph r) ∧
+      Computes o.numbers.value pow (PowGraph r) := by
   obtain ⟨D,k,v,F,hd,hk,g,marks,obs⟩ := capture hi ok fit no
   obtain ⟨b,u,sample⟩ := readNumbers hk obs
   let d : Scored k (bit v) := ⟨hk,g.1⟩
@@ -73,7 +78,14 @@ theorem countermodel {η : Fin 33 → M} (hi : Infinite l) (ok : Trial.Realizes 
   obtain ⟨add,mul,pow⟩ := a.arithmetic laws (w.lower.isInductive laws) zf plus times power
   have agreement : Agreement a.value :=
     fun e q ↦ a.transfer zf (sample.search d raw marks.1 laws) add mul pow e q
-  exact ⟨_,_,⟨laws,zf,w,moved,a⟩,w.internal laws zf,agreement,a.refutes agreement⟩
+  exact ⟨_,_,⟨laws,zf,w,moved,a⟩,agreement,add,mul,pow⟩
+
+theorem countermodel {η : Fin 33 → M} (hi : Infinite l) (ok : Trial.Realizes η l)
+    (fit : Trial.Fits η x) (no : ¬ Reaches p x η) :
+    ∃ (X : Type) (r : X → X → Prop) (o : Output r p x),
+      o.motion.Internal ∧ Agreement o.numbers.value ∧ ¬ B.Valid r (totalFormula p) := by
+  obtain ⟨X,r,o,agree,_⟩ := arithmeticModel hi ok fit no
+  exact ⟨X,r,o,o.motion.internal o.laws o.zf,agree,o.numbers.refutes agree⟩
 
 theorem certificate (valid : ∀ (X : Type) (r : X → X → Prop), B.Satisfies r .zf →
     ∀ w : Motion r, w.Internal → B.Valid r (totalFormula p)) :

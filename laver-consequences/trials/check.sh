@@ -15,5 +15,7 @@ else
 fi
 lake build LTF.GROWTH.Small.Complete LTF.GROWTH.GroundPeriod LTF.A.TruthPA LTF.SUPPLY.NumericTrial \
   LTF.GROWTH.Witness.Model LTF.TOP2.BranchMergeSeparation LTF.TOP2.BranchGrowInfinity \
-  LTF.TOP2.LanguageCuts LTF.TOP3.Matrix LTF.TOP3.OffsetRank LTF.D.Bind LTF.A.HoldsComplete LTF.A.HoldsSound LTF.DESCENT.ReadLayout
+  LTF.TOP2.LanguageCuts LTF.TOP3.Matrix LTF.TOP3.OffsetRank LTF.D.Bind LTF.A.HoldsComplete \
+  LTF.A.HoldsSound LTF.DESCENT.ReadLayout LTF.HUGE.Natural LTF.GROWTH.Witness.ArBind \
+  LTF.Transfer.Language.Emit LTF.Transfer.Language.Unique LTF.Transfer.Forward
 bash "$here/replay.sh"

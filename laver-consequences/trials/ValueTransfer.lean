@@ -26,7 +26,7 @@ private theorem twoValues {a b : X} {P : X → X → Prop} :
     exact h
   exact fun h ↦ ⟨a,b,rfl,rfl,h⟩
 
-private theorem termValue (l : Labeling r p x) (zf : B.Satisfies r .zf)
+theorem termValue (l : Labeling r p x) (zf : B.Satisfies r .zf)
     (plus : Computes l.value add (AddGraph r)) (times : Computes l.value mul (MulGraph r))
     (power : Computes l.value pow (PowGraph r)) (e : Fin n → Numbers r) (t : Term n) :
     ∃ z : Numbers r, l.value z = val (l.value ∘ e) t ∧
@@ -44,15 +44,15 @@ private theorem termValue (l : Labeling r p x) (zf : B.Satisfies r .zf)
     simp only [val,TV,ha,hb,twoValues,← ea,← eb]
     first | exact plus a b | exact times a b | exact power a b
 
-private theorem satAnd (σ : Fin n → X) (a b : Form n) :
+theorem satAnd (σ : Fin n → X) (a b : Form n) :
     Sat r σ (.and a b) ↔ Sat r σ a ∧ Sat r σ b := by
   simp [Form.and,Sat]
 
-private theorem satEx (σ : Fin n → X) (a : Form (n+1)) :
+theorem satEx (σ : Fin n → X) (a : Form (n+1)) :
     Sat r σ (.ex a) ↔ ∃ y : Numbers r, Sat r (extendVal y.val σ) a := by
   simp [Form.ex,Sat,Subtype.exists]
 
-private theorem belowTerm (σ : Fin n → X) (t : Term n) (y z : X)
+theorem belowTerm (σ : Fin n → X) (t : Term n) (y z : X)
     (h : ∀ v, TV r σ t v ↔ v = z) :
     Sat r (extendVal y σ) (.lt (.var 0) t.lift) ↔ r y z := by
   simp only [Sat,TV,tv_lift,h,extendVal,Fin.cases_zero]
@@ -66,7 +66,7 @@ private theorem pushValue {Y : Type} (f : Numbers r → Y) (e : Fin n → Number
   funext i
   cases i using Fin.cases <;> rfl
 
-private theorem satAll (σ : Fin n → X) (a : Form (n+1)) :
+theorem satAll (σ : Fin n → X) (a : Form (n+1)) :
     Sat r σ (.all a) ↔ ∀ y : Numbers r, Sat r (extendVal y.val σ) a := by
   simp [Sat,Subtype.forall]
 
