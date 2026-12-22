@@ -1,6 +1,6 @@
 # Lean supplement to the Laver papers
 
-Lean 4.36.0 · 321 audited declarations · [proof inventory](../verification/CLAIMS.md)
+Lean 4.36.0 · 334 audited declarations · [proof inventory](../verification/CLAIMS.md)
 
 The [finite shelf theorem](Minimum.lean) and the [full-twist bounds](Times.lean) hold for the actual Laver tables with no assumption of LT. The [quantitative limiting law](LimitingLaw.lean) also holds without LT. The theorem `limiting_law_quantitative` gives a sequence of limiting row frequencies summing to one with explicit bounds. The theorems `haar_stabilizes` and `haar_tail` concern normalized Haar measure on $\mathbb Z_2$. The proofs concern ordinary mathematical propositions in Lean. The internal PA proofs and the applications to reflection remain outside this supplement.
 
@@ -119,9 +119,10 @@ The theorem `square_estimates` supplies both predicates defined in [Reset](Reset
 
 ## The diagonal at the successor level
 
-The theorem `diagonal_of_digits` in [StrictSteps](StrictSteps.lean) combines F16–19 and G23. Put $p=256$, $T=p^p=2^{2048}$ and $g=2^p-3$. The eight fields of `DigitInputs T` in [the audit](../verification/DIAGONAL.md#remaining-inputs-in-090) remain open in Lean. They imply `Short T 256`. The conclusions include the diagonal at $T$, its embedding property, the whole doubled row, $J_g(p)=T$ at level $T+1$, the threshold at every level and both image-size profiles.
+The theorem `diagonal_of_digits` in [StrictSteps](StrictSteps.lean) combines F16–19 and G23. Put $p=256$, $T=p^p=2^{2048}$ and $g=2^p-3$. The six fields of `DigitInputs T` in [the audit](../verification/DIAGONAL.md#remaining-inputs-in-0100) remain open in Lean. They imply `Short T 256`. The conclusions include the diagonal at $T$, its embedding property, the whole doubled row, $J_g(p)=T$ at level $T+1$, the threshold at every level and both image-size profiles.
 
-* [Thirteen](Thirteen.lean) reduces the exact hits to one product at level 257. [LongRank](LongRank.lean) proves (12) and (13) for zero shift using hzyhhzy’s finite exponential growth estimate from EndpointGrowth, extracted by [blocks.py](blocks.py).
+* [FourCarry](FourCarry.lean) reduces two products at level 257 to 195 rank bounds. [carry_cert.py](carry_cert.py) searches for a proof of those bounds. [CarryRows](CarryRows.lean) checks 60,792 cells in 13,855 level-16 prefixes. [CarryEdge](CarryEdge.lean) proves the two rules in the [appendix](../manuscript/laver-fifteen.pdf#page=18). [CarryCheck](CarryCheck.lean) verifies the 594 applications and checks that they cover every required pair.
+* [Certified](Certified.lean) proves `thirteen_product`, `rank_256`, `jump_256`, `rank_thirteen` and `offset_16` without table hypotheses. [Thirteen](Thirteen.lean) supplies the exact hits. [LongRank](LongRank.lean) uses hzyhhzy’s finite exponential growth estimate from EndpointGrowth, extracted by [blocks.py](blocks.py). [SmallProduct](SmallProduct.lean) descends from row 13 to prove $1*2=12$ at level 256.
 * [LastDigits](LastDigits.lean) splits the labels into three cases. [LastPrefix](LastPrefix.lean) supplies the repetition prefix from the bottom-digit estimate. [LastPure](LastPure.lean) and [LastShift](LastShift.lean) transport the [small witnesses](SmallStep.lean). [LastMixed](LastMixed.lean) restores the lower bits and handles all positive offsets.
 * [LastInterval](LastInterval.lean) excludes the twelve rows above $2^{256}-16$ through $g-1$. [LastRows](LastRows.lean) proves the products of F15 and the five other individual transitions under the stated inputs. [StrictSteps](StrictSteps.lean) assembles `f16` and the combined theorem.
 * [Transition](Transition.lean) retains all the witness bounds of F17. [Repeated](Repeated.lean) computes the action at the boundaries of repeated digits. [Pure](Pure.lean) transports rank bounds and transitions there. The stronger interpolation statement of T7 is unnecessary.

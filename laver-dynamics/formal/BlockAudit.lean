@@ -260,3 +260,17 @@ open Laver.Dynamics
 #print axioms Laver.Dynamics.Diagonal.DigitInputs.short
 #print axioms Laver.Dynamics.Diagonal.f16
 #print axioms Laver.Dynamics.Diagonal.diagonal_of_digits
+
+#print axioms Laver.Dynamics.Diagonal.four_carries
+#print axioms Laver.Dynamics.jump_witness
+#print axioms Laver.Dynamics.jump_fourteen
+#print axioms Laver.Dynamics.jump_edge
+#print axioms Laver.Dynamics.Cert.GuardRows.valid
+#print axioms Laver.Dynamics.Cert.GuardRows.node
+#print axioms Laver.Dynamics.Cert.GuardRows.guards
+#print axioms Laver.Dynamics.Diagonal.thirteen_product
+#print axioms Laver.Dynamics.Diagonal.rank_256
+#print axioms Laver.Dynamics.Diagonal.jump_256
+#print axioms Laver.Dynamics.Diagonal.offset_16
+#print axioms Laver.Dynamics.Diagonal.small_product
+#print axioms Laver.Dynamics.Diagonal.rank_thirteen

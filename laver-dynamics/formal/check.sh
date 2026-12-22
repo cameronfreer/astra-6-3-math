@@ -46,13 +46,21 @@ if [[ $# -ge 2 ]]; then
     python3 bytes_cert.py "$work/ByteData.lean"
     (cd "$work" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true \
         -o ByteData.olean ByteData.lean)
+    python3 -B carry_cert.py "$work/CarryData.lean"
+    (cd "$work" && lean +leanprover/lean4:v4.36.0 -DwarningAsError=true \
+        -o CarryData.olean CarryData.lean)
     for module in ByteCheck Seed Decay Coupling FiniteTail RowTail NextBit FourBytes FourCount SmallPeriods Forcing Midpoint \
         ByteStats TwoBytes FiveSteps LastByte SharpCount \
         DiagonalDigits RankDescent LowFill Amplify DyadCut CubeJump CubePrefix CubeCut CubeTerminal \
         CubeDigits CubeFull WideScale Aligned F19 Outer Inner OldFill Weak Lift Diagonal \
         BlockEnd CapInduction Exceptional Transition Repeated Pure ShiftRank ShortRanks \
         ShiftTransport MixedDigit ShortReady Transitions SmallStep Thirteen LongRank \
-        LastDigits LastShift LastPure LastPrefix LastInterval LastRows LastMixed StrictSteps; do
+        LastDigits LastShift LastPure LastPrefix LastInterval LastRows LastMixed \
+        FourCarry CarryEdge; do
+        lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
+    done
+    lean -j6 -DwarningAsError=true -o "$work/CarryRows.olean" CarryRows.lean
+    for module in CarryCheck Certified SmallProduct StrictSteps; do
         lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
     done
     lean -DwarningAsError=true BlockAudit.lean | tee "$work/blockaudit"

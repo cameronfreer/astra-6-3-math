@@ -1,6 +1,6 @@
 # Findings and status
 
-Initial record for 0.2.0, with updates through 0.9.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
+Initial record for 0.2.0, with updates through 0.10.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
 
 | ID | Question or change | Disposition |
 | --- | --- | --- |
@@ -69,4 +69,10 @@ The [edition checks](EDITIONS.md) record the versions inspected, substitutions a
 
 * **Level 257.** At that level the single product $13*3=65534$ gives both exact hits used in the growth argument. In the Lean proof of (12) the transported edge from 4 to 16 can use the row $14*14$ without evaluating its label. The shifted form of A6 remains open.
 * **Last interval.** The [proof](../formal/LastInterval.lean) checks the small residues at level 8 and uses the rank bound for $g$ for the twelfth row. The [individual transitions](../formal/LastRows.lean) use the same hit at 256 obtained from row 13.
-* **Open computations.** [The eight inputs](DIAGONAL.md#remaining-inputs-in-090) distinguish the level-256 tests from the bounds at $T$. A proof using the long estimates to bound the two carries needs an independent check at 257 to avoid circularity.
+* **Open computations.** The eight inputs in 0.9.0 distinguish the level-256 tests from the bounds at $T$. A proof using the long estimates to bound the two carries needs an independent check at 257 to avoid circularity.
+
+## Update for 0.10.0
+
+* **Independent products.** The proof in the [appendix](../manuscript/laver-fifteen.pdf#page=18) obtains $13*3=65534$ at level 257 and $1*2=12$ at level 256. This removes the potential cycle through the scan in §6. The unshifted estimates (12) and (13) and F12 now have Lean proofs without any assumed table entries. Applying (13) to $13*14$ also settles the rank bound on row 13.
+* **Negative tests.** In temporary copies of [CarryCheck](../formal/CarryCheck.lean), replacing the child index by the current index made the kernel decide that the node test was false. Reusing column one for every root lookup made the coverage test false.
+* **Boundary.** The level-257 carries alone give no proof of their lifts to $T$. Both remain among the [six open inputs](DIAGONAL.md#remaining-inputs-in-0100). The translated estimates in A6 also remain open.

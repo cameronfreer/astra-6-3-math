@@ -93,23 +93,31 @@ The 0.8.0 [combined theorem](../formal/Transitions.lean) is `diagonal_of_short`.
 
 The reduction to $2^{23}=p^3/2$ is specific to F17. For $x<P$, the rank bound at the half level starts from $g$, whose rank at $p^2$ is two. Seven doublings give rank at most $p$. Descending on the strict targets $z<P$ keeps this bound. A final doubling gives rank at most $2p<p^2$. This argument does not supply the witnesses at $T$ used in F18. Proving those, the separate backward calculation for row 11 in F20 and the localization in §10 remain open in Lean.
 
-## Remaining inputs in 0.9.0
+## Remaining inputs in 0.10.0
 
-[StrictSteps](../formal/StrictSteps.lean) proves `f16` and `DigitInputs.short` at every cap $257\le t\le T$. Its theorem `diagonal_of_digits` specializes to $T=2^{2048}$ and proves the conclusions of `diagonal_of_short`. The [statement in the paper](../manuscript/laver-fifteen.pdf#page=13) uses $q=16$, $p=256$, $W=65534$, $c=65520$ and $M=2^{256}$. The eight fields below are open hypotheses. For the last six, all products and ranks are at level $T$.
+[StrictSteps](../formal/StrictSteps.lean) proves `f16` and `DigitInputs.short` at every cap $257\le t\le T$. Its theorem `diagonal_of_digits` specializes to $T=2^{2048}$ and proves the conclusions of `diagonal_of_short`. The [statement in the paper](../manuscript/laver-fifteen.pdf#page=13) uses $q=16$, $p=256$, $W=65534$, $c=65520$ and $M=2^{256}$. The six fields below are open hypotheses. For the last five, all products and ranks are at level $T$.
 
 | Field of `DigitInputs` | Required assertion |
 | --- | --- |
-| `small` | At level 256, $1*2=12$. |
 | `steps` | At level 256, for $1\le y<W$, the rank is at most 15 or there is a [transition](../formal/SmallStep.lean) at width 16. Both the column and the target are at most $W$. |
 | `carry` | $14*14=c$. |
 | `next` | $c*14=W$. |
-| `rank13` | $R_T(13)\le16$. |
-| `scan` | $R_T(i)<256$ for $1\le i<W$ outside $12,14,c$. The stronger row-13 bound above is used in F15. |
+| `scan` | $R_T(i)<256$ for $1\le i<W$ outside $12,13,14,c$. The row-13 case follows independently from `rank_thirteen`. |
 | `bottom` | $R_T(F_{16}(y)+i)\le16$ for positive even $y\le65532$ and $1\le i\le W$. |
 | `full` | $R_T(M-65536+i)\le16$ for $1\le i<c$. The strict upper endpoint matters. |
 
 The [bottom-digit lemma](../manuscript/laver-fifteen.pdf#page=7) covers the last two fields. For `bottom`, the upper fifteen digits contain at least one full digit and at least one zero digit. The proof needs only these repeated backgrounds. For `full`, all fifteen digits are full. Recursion gives the entry at column $c$ using ranks only through $c-1$.
 
-[LongRank](../formal/LongRank.lean) uses the finite exponential growth estimate in hzyhhzy’s [EndpointGrowth](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/exact-values/j11-gamma3/lean/EndpointGrowth.lean). Its sole table input for the unshifted (12) and (13) is $13*3=W$ at level 257. [LastRows](../formal/LastRows.lean) obtains this by projecting the two carries. To use (12) or (13) in a proof of those carries, first establish the level-257 product independently. The supplied numerical computations and the Lean checks have different scopes.
+[LongRank](../formal/LongRank.lean) uses the finite exponential growth estimate in hzyhhzy’s [EndpointGrowth](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/exact-values/j11-gamma3/lean/EndpointGrowth.lean). Its sole table input for the unshifted (12) and (13) is $13*3=W$ at level 257. [Certified](../formal/Certified.lean) proves this product independently. In particular the rank and jump bounds are available when proving the two carries at $T$.
 
-[LastMixed](../formal/LastMixed.lean) proves F12 under that same product and uses restoration to leave only offset 240 with zero lower remainder. [LastInterval](../formal/LastInterval.lean) bounds the twelve interior rows by rank four. The [witnesses of F16](../manuscript/laver-fifteen.pdf#page=10) now follow without assuming any transition at width 256. The backward calculation for row 11 and the localization argument in §10 remain separate.
+The [appendix](../manuscript/laver-fifteen.pdf#page=18) works at level 257. [CarryEdge](../formal/CarryEdge.lean) transports a rank bound for an entire residue class modulo $2^{16}$ by left distributivity. At the eight starting rows the square bound only guarantees a hit at or above 256. Increasing the input by one reaches 257. [CarryCheck](../formal/CarryCheck.lean) checks that every subsequent application uses an earlier bound and that all 195 pairs in [FourCarry](../formal/FourCarry.lean) are covered. The resulting products are at level 257. Lifting them to $T$ is still open.
+
+The stronger bound $R_T(13)\le16$ used in F15 follows by applying (13) to $13*14$. The valuation and the next hit suffice, even though we do not yet know the label of this product in Lean. [SmallProduct](../formal/SmallProduct.lean) uses $J_{13}(4)=256$ to prove $1*2=12$ at level 256. In particular the product is independent of the transition test at that same level.
+
+[LastMixed](../formal/LastMixed.lean) proves F12 with the certified product and uses restoration to leave only offset 240 with zero lower remainder. [LastInterval](../formal/LastInterval.lean) bounds the twelve interior rows by rank four. The [witnesses of F16](../manuscript/laver-fifteen.pdf#page=10) now follow without assuming any transition at width 256. The backward calculation for row 11 and the localization argument in §10 remain separate.
+
+## A smaller test for the transition candidates
+
+The numerical [filter](transition_scan.py) uses only the table at level 16. Set $U(y)=16$ for $1\le y\le65534$. This bounds the rank at level 256 of every lift of $y$ by the square estimate. Work downwards in $y$. For $w\in\{1,2,3,14,15,255\}$ let $z=y*w$ at level 16. Use the first rule of the [appendix](../manuscript/laver-fifteen.pdf#page=18) at cap 256 whenever $y<z\le65534$. A value $j=J_w(i)<16$ is exact at that cap. If $J_y(i)\ge U(z)$ at level 16, then $U(y)$ may be reduced to $j$ whenever this improves it.
+
+Of the 65,533 labels in the range of `steps`, only the thirteen listed in F13 retain the bound 16. This one-sided calculation does not require equality of the computed bounds with the true ranks. The remaining products $y*w=z$ must hold as integer entries at level 256. The long replay checks those entries numerically. Both the filter and the transition witnesses still need Lean proofs.

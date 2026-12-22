@@ -93,6 +93,14 @@ For the shifted case, write $e=p^r$ and let $b$ be the largest square scale at m
 
 ## Reducing the short labels in 0.9.0
 
-[The proof of F16](formal/StrictSteps.lean) splits a 256-bit label into sixteen digits. If a mixed digit occurs above the units, F12 and restoration exclude all offsets except 240, and at 240 the remaining low bits must vanish. Insertion transports the width-16 witness in this case. Repetition transports it for a pure label. The units case accounts for the two remaining background estimates in [the audit](verification/DIAGONAL.md#remaining-inputs-in-090).
+[The proof of F16](formal/StrictSteps.lean) splits a 256-bit label into sixteen digits. If a mixed digit occurs above the units, F12 and restoration exclude all offsets except 240, and at 240 the remaining low bits must vanish. Insertion transports the width-16 witness in this case. Repetition transports it for a pure label. The units case accounts for the two remaining background estimates in [the audit](verification/DIAGONAL.md#remaining-inputs-in-0100).
 
-The small entry to check independently is $13*3=65534$ at level 257. By [application](formal/Thirteen.lean), $J_{13}(4)=J_{65534}(16)=256$ and $J_{14}(16)=256$. These hits suffice for the valuation-four step of [the jump proof](formal/LongRank.lean) and the edge from 4 to 16. Once proved independently, this entry would give the unshifted bounds (12) and (13) without any further table inputs.
+In 0.9.0 the small entry left to check independently was $13*3=65534$ at level 257. By [application](formal/Thirteen.lean), $J_{13}(4)=J_{65534}(16)=256$ and $J_{14}(16)=256$. These hits suffice for the valuation-four step of [the jump proof](formal/LongRank.lean) and the edge from 4 to 16. Once proved independently, this entry would give the unshifted bounds (12) and (13) without any further table inputs.
+
+## Closing the two small products in 0.10.0
+
+The [appendix](manuscript/laver-fifteen.pdf#page=18) bounds the ranks of all lifts of a residue at level 257. Grouping rows this way lets the proof use just the low 16 bits of a product when transporting a bound. The eight starting bounds cost one extra action input each. The 586 subsequent applications cost none. This proves the entry for row 13 without relying on the scan at $T$. The [descent to row one](formal/SmallProduct.lean) removes a second computation from the assumptions of F16.
+
+Since $J_{13}(1)=4$ and $J_{13}(4)=256$, applying row 13 to the triple $(1,4,16)$ gives $(4,256,J_{13}(16))$. Thus (13) gives $J_{13}(16)=T$. This removes the separate rank hypothesis on row 13.
+
+The [six remaining inputs](verification/DIAGONAL.md#remaining-inputs-in-0100) separate the level-256 transition table from the calculations at $T$. A [level-16 calculation](verification/DIAGONAL.md#a-smaller-test-for-the-transition-candidates) narrows that table to thirteen candidates. The next finite target is to verify the reduction and the thirteen witnesses in Lean.

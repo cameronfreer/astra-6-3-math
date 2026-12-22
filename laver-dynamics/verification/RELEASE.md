@@ -1,6 +1,6 @@
-# Reproducing research draft 0.9.0
+# Reproducing research draft 0.10.0
 
-21 December 2026 · [Scope](../PROJECT.md) · [Handoff](../RESEARCH.md) · [Findings](FINDINGS.md)
+22 December 2026 · [Scope](../PROJECT.md) · [Handoff](../RESEARCH.md) · [Findings](FINDINGS.md)
 
 Run from the repository root on a clean checkout with Python 3.12.3, g++ 13.3.0, pdfTeX 1.40.25 (TeX Live 2023/Debian), Latin Modern, AMS classes, booktabs, microtype, geometry and hyperref.
 
@@ -28,10 +28,12 @@ The script runs pdfLaTeX three times per paper with shell escape disabled, check
 
 ## K4 · Atoms, twins and the diagonal
 
-The default command also runs [extra.py](extra.py) on small tables, including the translation bound and every column of the insertion formula of T §2 through level 10, and checks the union count from the three digit formulas. For the longer certificate replay, run `python3 laver-dynamics/verification/extra.py --long`. This runs the alternative product comparison, the separate twin and atom checks and the combined script with assertions enabled. It compares the final transcript byte for byte with the supplied [record](../research/fifteen/verification.txt). The scripts use the standard library and can take several minutes each. See the [audit](DIAGONAL.md) for what the computations assume.
+The default command runs the [level-16 filter](transition_scan.py) for the thirteen candidates in F13. See [the derivation](DIAGONAL.md#a-smaller-test-for-the-transition-candidates) for the bound and the remaining product checks. It also runs [extra.py](extra.py) on small tables, including the translation bound and every column of the insertion formula of T §2 through level 10, and checks the union count from the three digit formulas. For the longer certificate replay, run `python3 laver-dynamics/verification/extra.py --long`. This runs the alternative product comparison, the separate twin and atom checks and the combined script with assertions enabled. It compares the final transcript byte for byte with the supplied [record](../research/fifteen/verification.txt). The scripts use the standard library and can take several minutes each. See the [audit](DIAGONAL.md) for what the computations assume.
 
 ## Separate Lean checks
 
-The [Lean build instructions](../formal/README.md) give the three pinned Git inputs. After preparing the mathlib cache, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks" "$deps/mathlib"` from the repository root. It audits 35 declarations for shelves, atoms, the conditional fourth drop and braids, 232 for insertion, finite counts, cubic repetition, the F16–19 inductions and G23, and 54 for the limiting law, support, moments, geometry and endomorphisms. Omitting mathlib skips the last group. The Python checker covers integrity of these files and runs K1–K4 (short checks). Run the Lean command separately to check proofs.
+The [Lean build instructions](../formal/README.md) give the three pinned Git inputs. After preparing the mathlib cache, run `bash laver-dynamics/formal/check.sh "$deps/hu" "$deps/blocks" "$deps/mathlib"` from the repository root. It audits 35 declarations for shelves, atoms, the conditional fourth drop and braids, 245 for insertion, finite counts, cubic repetition, the F16–19 inductions and G23, and 54 for the limiting law, support, moments, geometry and endomorphisms. Omitting mathlib skips the last group. The Python checker covers integrity of these files and runs K1–K4 (short checks). Run the Lean command separately to check proofs.
 
 The level-20 Lean check regenerates its candidate data from [prefix_cert.py](../formal/prefix_cert.py) in the temporary build directory. The logical input consists of the rows checked by [TwentyCheck](../formal/TwentyCheck.lean). [Prefix](../formal/Prefix.lean) proves correctness for any candidate passing those checks. [LastByte](../formal/LastByte.lean) checks availability separately. The Python generator and the independent C++ checker carry no logical assumptions into the resulting theorem.
+
+The level-257 proof regenerates its candidate with `python3 -B carry_cert.py` inside the build. [CarryRows](../formal/CarryRows.lean) verifies the sparse prefixes at level 16. [CarryCheck](../formal/CarryCheck.lean) checks the dependencies and coverage by kernel reduction. The build needs neither a stored table at level 257 nor the output of K4.

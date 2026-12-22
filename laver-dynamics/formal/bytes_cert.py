@@ -14,11 +14,11 @@ def build(size):
     return rows
 
 
-def needed(rows, small):
+def needed(rows, tasks):
     # Multiples of 256 have a separate formula. Other rows have period
     # dividing 256, or 16 if the first available nibble is mixed.
     length = {}
-    tasks = [(a, b) for a in range(1, 256) for b in (len(small[a]), 4, 16)]
+    tasks = list(tasks)
     while tasks:
         a, b = tasks.pop()
         if a % 256 == 0:
@@ -34,6 +34,15 @@ def needed(rows, small):
 
 def pack(values):
     return "0x" + "".join(f"{v:04x}" for v in reversed(values))
+
+
+def array(values, start=0):
+    # Shorter numerals keep parsing and kernel shifts inexpensive.
+    if len(values) <= 2048:
+        return f"get {pack(values)} (i-{start})"
+    m = len(values)//2
+    left, right = array(values[:m], start), array(values[m:], start+m)
+    return f"(if i < {start+m} then {left} else {right})"
 
 
 def emit(rows, length, label, aligned, bound):
@@ -54,20 +63,20 @@ def emit(rows, length, label, aligned, bound):
     lookup = [used.get(i, len(keys)) for i in range(max(used)+1)]
     return f"""
 namespace {label}
-private def keys := {pack(keys)}
-private def offsets := {pack(offsets)}
-private def lengths := {pack(lengths)}
-private def cells := {pack(cells)}
-private def slots := {pack(slots)}
-private def lookup := {pack(lookup)}
+private def keys (i : Nat) := {array(keys)}
+private def offsets (i : Nat) := {array(offsets)}
+private def lengths (i : Nat) := {array(lengths)}
+private def cells (i : Nat) := {array(cells)}
+private def slots (i : Nat) := {array(slots)}
+private def lookup (i : Nat) := {array(lookup)}
 
-def index (a : Nat) := get lookup (get slots (a/256) + a%256)
+def index (a : Nat) := lookup (slots (a/256) + a%256)
 def data : Data where
   size := {len(keys)}
-  key := get keys
+  key := keys
   index := index
-  len a := get lengths (index a)
-  cell a j := get cells (get offsets (index a) + (j-1))
+  len a := lengths (index a)
+  cell a j := cells (offsets (index a) + (j-1))
   bound := {bound}
   aligned := {aligned}
 
@@ -77,12 +86,13 @@ end {label}
 
 def generate():
     small, wide = build(256), build(65536)
+    tasks = [(a, b) for a in range(1, 256) for b in (len(small[a]), 4, 16)]
     return """import ByteRules
 namespace Laver.Dynamics.Cert
 
 def get (x i : Nat) : Nat := (x >>> (16*i)) % 65536
 """ + emit(small, {a: len(small[a]) for a in range(1, 256)}, "Small",
-           "fun _ b ↦ b % 256", "fun _ ↦ 256") + emit(wide, needed(wide, small), "Wide",
+           "fun _ b ↦ b % 256", "fun _ ↦ 256") + emit(wide, needed(wide, tasks), "Wide",
            "aligned16 Small.data", "bound16") + """
 end Laver.Dynamics.Cert
 """

@@ -8,7 +8,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\date{December 21, 2026. Version 0.9.0}
+\date{December 22, 2026. Version 0.10.0}
 \thanks{AI-assisted research draft prepared from a supplied manuscript.
 The research guide records dependencies and the limits of the checks.}
 \usepackage[letterpaper,textwidth=6.12in,textheight=9.28in,centering]{geometry}
@@ -1210,13 +1210,13 @@ the upper half.
 
 The Lean theorem \texttt{diagonal\_of\_digits} derives \eqref{diag},
 the embedding and Proposition~\ref{plus} from the small rows
-and the bottom digit. Its open inputs are the level-$p$ product
-$1*2=12$ and small transition test of Lemma~\ref{bottom},
-the two carries $14*14=c$, $c*14=W$, the rank bounds on
-the short rows, and Lemma~\ref{bottom} on repeated backgrounds.
-The unshifted bounds \eqref{long} and \eqref{jump} need only
-$13*3=W$ at level $p+1$, which also follows by projecting
-the two carries.
+and the bottom digit. The six open inputs are the level-$p$
+transition test of Lemma~\ref{bottom}, the two carries
+$14*14=c$, $c*14=W$ at $T$, the short-row scan and the
+two cases of Lemma~\ref{bottom} on repeated backgrounds.
+The appendix proves $1*2=12$ at level $p$ and closes the
+unshifted bounds \eqref{long} and \eqref{jump} independently
+of these inputs.
 
 To compute all the ranks, apply Corollary~\ref{single} at $T$,
 with $s=128$ and $d=p^{128}=2^{1024}$, a square scale.
@@ -1627,6 +1627,82 @@ to that label range stops at $n^4$. Beyond it the next repetition
 argument would need control of longer prefixes and of exceptional
 digits whose ranks exceed the width of the cut. The unrestricted
 twin and single-row conjectures remain open here.
+
+\section*{Appendix. Two products at small caps}
+
+There is a potential circularity in using \eqref{long} and
+\eqref{jump} to justify the scan in \S6. The proof of those bounds
+in the Lean supplement uses $13*3=W$ at level $257$. The scan
+would give this product by projection from $T$. We give a direct
+calculation at $257$ using only the square bound, scaling and
+entries of $A_{16}$. It also gives the product at level $256$
+used in Lemma~\ref{product}.
+
+\subsection*{Transporting a bound}
+Work at cap $257$ and write $B(y,u)$ if $J_X(u)=257$ for
+\emph{every} $X\equiv y\pmod D$. For a factor $w$ and index $i$ put
+\[
+  z=y*w\text{ in }A_{16},\qquad b=J_y(i)\text{ capped at }16,
+  \qquad j=J_w(i)\text{ capped at }257.
+\]
+For any such $X$, $X*w\equiv z\pmod D$ and $J_X(i)\ge b$.
+Hence \eqref{ld} gives two rules.
+\begin{enumerate}
+\item If $B(z,r)$ is known and $b\ge r$, then $B(y,j)$.
+Indeed $J_X(j)=J_{X*w}(J_X(i))\ge J_{X*w}(r)=257$.
+\item If $1\le z\le W$ and $b=16$, then $B(y,j+1)$.
+The square bound gives $J_{X*w}(16)\ge256$. This gets us to
+$J_X(j)\ge256$, and strict increase up to the cap finishes.
+\end{enumerate}
+For example, take $y=65533$, $w=i=1$. Then $z=W$, $b=16$,
+$j=2$, giving $B(65533,3)$. The extra input in the second rule
+accounts for the possible change of period on lifting one level.
+
+\subsection*{The finite check}
+For $1\le k\le14$ put $s=4v(k+1)$. We require
+\[
+             B(F_4(k)+2^s h,4)\qquad (1\le h\le14),
+\]
+omitting $(k,h)=(14,14)$. These $195$ bounds follow from a list
+of $594$ applications of the rules. The eight starting triples
+$(y,w,i)$ for the second rule are
+\[
+\begin{gathered}
+ (65533,1,1),\quad (65519,1,1),\quad (65504,16,5),\quad (65295,15,4),\\
+ (y,4096,13)\qquad(y=28672,45056,53248,57344).
+\end{gathered}
+\]
+The other $586$ steps use the first rule with
+$w\in\{1,2,3,4,14,15\}$ and $z>y$. Every $j$ is visible
+at level $16$ except $J_{14}(4)=16$, given by scaling.
+The file \texttt{carry\_cert.py} searches in descending order of
+$y$ and retains the dependencies of the required bounds.
+\texttt{CarryRows.lean} verifies the row prefixes by recursion.
+\texttt{CarryCheck.lean} verifies each application and the coverage
+of all $195$ pairs.
+
+The first thirteen groups give $14*k=F_4(k)$ through $k=14$
+by the carry calculation of \S6. The final group gives
+$c*h=c+h$ through $h=14$. Thus $13*2=14*14=c$ and $13*3=c*14=W$.
+
+\subsection*{Two consequences}
+The hit $J_{13}(4)=256$ now follows as in \S7, and persists
+at every cap up to $T$. At cap $T$, apply $L_{13}$ to the
+triple $(1,4,16)$ witnessed by row $14$. Since $J_{13}(1)=4$,
+the new triple is $(4,256,J_{13}(16))$. By \eqref{jump},
+$J_{13}(16)=T$. This proves the rank bound on row $13$
+without the scan or the value of $13*14$ at $T$.
+
+Return to cap $257$ and put
+\[
+ (u_5,\ldots,u_{13})=(2,2,2,4,2,2,2,4,4).
+\]
+Descend from $x=12$ to $5$. Take $i=1$ when $u_x=2$ and $i=2$
+otherwise. Then $J_1(i)=u_x$ and $J_x(i)\ge u_{x+1}$, as one
+checks in $A_8$. Hence $J_x(u_x)=J_{x+1}(J_x(i))\ge256$.
+At level $256$ the periods of rows $5,6,7$ and $9,10,11$
+therefore divide four. Recursion gives $4*4=8$, $8*4=12$ and
+$1*2=2*2=3*3=(4*4)*4=12$.
 
 \begin{thebibliography}{9}\raggedright
 \bibitem{B}

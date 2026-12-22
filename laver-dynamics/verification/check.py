@@ -66,6 +66,7 @@ def document(tmp, name):
 
 if __name__ == "__main__":
     verify_files()
+    print(run(sys.executable, "-B", checks / "transition_scan.py").decode(), end="", flush=True)
     print(run(sys.executable, checks / "extra.py").decode(), end="", flush=True)
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)

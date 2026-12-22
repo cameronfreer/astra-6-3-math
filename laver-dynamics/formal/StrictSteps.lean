@@ -1,9 +1,8 @@
 import LastDigits
-import LastRows
+import SmallProduct
 import LastPrefix
-import LastMixed
 
-/-! Reduction of (12), F16 and the diagonal to the bottom digit and small rows.
+/-! Reduction of F16 and the diagonal to the bottom digit and small rows.
 No strict transition at width 256 is an input. -/
 namespace Laver.Dynamics.Diagonal
 open Words Gamma11
@@ -11,12 +10,10 @@ open Words Gamma11
 /-- The remaining inputs of §§5–6. Only the two bottom-digit bounds involve
 a nonzero background. The small transitions all live at level 256. -/
 structure DigitInputs (t : Nat) : Prop where
-  small : table 256 1 2 = 12
   steps : ∀ y, 1 ≤ y → y < 65534 → table 256 y (2^15) = 0 ∨ SmallStep y
   carry : table t 14 14 = 65520
   next : table t 65520 14 = 65534
-  rank13 : table t 13 (2^16) = 0
-  scan : ∀ i, 1 ≤ i → i < 65534 → i ≠ 12 → i ≠ 14 → i ≠ 65520 →
+  scan : ∀ i, 1 ≤ i → i < 65534 → i ≠ 12 → i ≠ 13 → i ≠ 14 → i ≠ 65520 →
     table t i (2^255) = 0
   bottom : ∀ y, 1 ≤ y → y ≤ 65532 → y%2 = 0 →
     ∀ i, 1 ≤ i → i ≤ 65534 → table t (repeatBits 16 16 y + i) (2^16) = 0
@@ -34,9 +31,9 @@ attribute [local irreducible] repeatBits
 
 theorem DigitInputs.short (data : DigitInputs t) (room : 257 ≤ t) (cap : t ≤ 256^256) :
     Short t 256 := by
-  have prod := thirteen_of_carries room data.carry data.next
-  have cross := long_jump room cap prod
-  have bound := long_rank room cap prod
+  have prod := thirteen_product
+  have cross := jump_256 room cap
+  have bound := rank_256 room cap
   have g := bound (2^256-3) (by decide) (by decide)
   have rank := bound 65534 (by decide) (by decide)
   have fill (k : Nat) (_ : 1 ≤ k) (fit : k ≤ 65534) :=
@@ -45,7 +42,7 @@ theorem DigitInputs.short (data : DigitInputs t) (room : 257 ≤ t) (cap : t ≤
     (by decide : 1 ≤ 16)
   have wide := (fill 65534 (by decide) (by decide)).trans top
   have entry := (last_product room cap data.carry data.next wide data.full
-    data.small data.rank13).2.2
+    small_product (rank_thirteen room cap)).2.2
   obtain ⟨s12,s14,sc,sw,sh⟩ := last_rows room entry data.carry data.next fill
     (final_fill room data.full 14 (by decide) (by decide))
   intro x pos fit
@@ -58,13 +55,15 @@ theorem DigitInputs.short (data : DigitInputs t) (room : 257 ≤ t) (cap : t ≤
   · rw [first,repeatBits_zero,Nat.zero_add]
     by_cases h12 : i = 12
     · subst i; exact Or.inr s12
+    by_cases h13 : i = 13
+    · subst i; exact Or.inl (widen (k := 16) (by decide) (rank_thirteen room cap))
     by_cases h14 : i = 14
     · subst i; exact Or.inr s14
     by_cases hc : i = 65520
     · subst i; exact Or.inr sc
     by_cases hw : i = 65534
     · subst i; exact Or.inr sw
-    exact Or.inl (data.scan i p (by omega) h12 h14 hc)
+    exact Or.inl (data.scan i p (by omega) h12 h13 h14 hc)
   by_cases last : y = 65534
   · rw [last,top] at fit ⊢
     by_cases low : i < 65520
@@ -80,8 +79,7 @@ theorem DigitInputs.short (data : DigitInputs t) (room : 257 ≤ t) (cap : t ≤
 /-- The full first descent, including the rank bound at g. -/
 theorem f16 (data : DigitInputs t) (room : 257 ≤ t) (cap : t ≤ 256^256) : First t 256 := by
   intro i lo hi
-  have prod := thirteen_of_carries room data.carry data.next
-  refine ⟨long_rank room cap prod i (by rw [Nat.mod_eq_of_lt (by omega)]; exact lo)
+  refine ⟨rank_256 room cap i (by rw [Nat.mod_eq_of_lt (by omega)]; exact lo)
     (by rw [Nat.mod_eq_of_lt (by omega)]; omega),?_⟩
   intro ne eq
   rcases data.short room cap i lo (by omega) with early | step
