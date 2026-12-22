@@ -66,48 +66,54 @@ theorem isSum_iff {b : ℕ} {Y : List ℕ} (nd : Y.Nodup) {P : ℕ → Prop} (hY
     have : v = ∑ t ∈ Finset.range b, g t := by rw [← total] at h; exact_mod_cast h
     exact this ▸ sum
 
+/-- A relation given by its two parts is a relation with integer entries. -/
+theorem irel_iff {b : ℕ} {E : ℕ → ℕ → Prop} {K Y : ℕ → Prop} {KL YL : List ℕ} (nd : YL.Nodup)
+    (hK : ∀ k, k ∈ KL ↔ K k) (hY : ∀ t, t ∈ YL ↔ Y t) (hb : ∀ t, Y t → t < b) {p q : ℕ → ℕ} (d : DF p ∧ DF q) :
+    IRel b E K Y p q ↔ Cycle.Relation E KL YL fun t => (p t : ℤ) - q t := by
+  have total : ∀ {f g : ℕ → ℕ}, (∃ v, IsSum b (fun t => if Y t then f t else 0) v ∧
+      IsSum b (fun t => if Y t then g t else 0) v) ↔ Cycle.sum YL (fun t => (f t : ℤ) - g t) = 0 := by
+    intro f g
+    have e : Cycle.sum YL (fun t => (f t : ℤ) - g t) = Cycle.sum YL (fun t => (f t : ℤ)) - Cycle.sum YL fun t => (g t : ℤ) := by
+      have := Cycle.sum_add YL (fun t => (f t : ℤ)) fun t => -1 * (g t : ℤ)
+      rw [Cycle.sum_mul] at this
+      rw [show (fun t => (f t : ℤ) - g t) = fun t => (f t : ℤ) + -1 * (g t : ℤ) from funext fun t => by ring, this]; ring
+    simp only [isSum_iff nd hY hb]
+    constructor
+    · rintro ⟨v, a, c⟩; rw [e, ← a, ← c]; ring
+    · intro z
+      have n : 0 ≤ Cycle.sum YL fun t => (f t : ℤ) := List.sum_nonneg fun x hx => by
+        obtain ⟨t, _, rfl⟩ := List.mem_map.1 hx; exact Int.natCast_nonneg _
+      exact ⟨(Cycle.sum YL fun t => (f t : ℤ)).toNat, by omega, by omega⟩
+  have col : ∀ k, (∃ v, IsSum b (fun t => if Y t ∧ E t k then p t else 0) v ∧
+      IsSum b (fun t => if Y t ∧ E t k then q t else 0) v) ↔
+        Cycle.sum YL (fun t => ((p t : ℤ) - q t) * bit (E t k)) = 0 := fun k => by
+    have e : ∀ f : ℕ → ℕ, (fun t => if Y t ∧ E t k then f t else 0) =
+        fun t => if Y t then (if E t k then f t else 0) else 0 := fun f => funext fun t => by
+      by_cases a : Y t <;> by_cases c : E t k <;> simp [a, c]
+    rw [e, e, total]
+    refine iff_of_eq (congrArg (· = 0) (congrArg _ (funext fun t => ?_)))
+    by_cases c : E t k <;> simp [c, bit]
+  exact ⟨fun r => ⟨total.1 r.total, fun k hk => (col k).1 (r.column k ((hK k).1 hk))⟩,
+    fun r => ⟨d.1, d.2, total.2 r.1, fun k hk => (col k).2 (r.2 k ((hK k).2 hk))⟩⟩
+
+/-- Internal counting is counting. -/
+theorem count_iff {b : ℕ} {Y : ℕ → Prop} {YL : List ℕ} (nd : YL.Nodup) (hY : ∀ t, t ∈ YL ↔ Y t) (hb : ∀ t, Y t → t < b)
+    {R : ℕ → Prop} [DecidablePred R] {c : ℕ} :
+    IsSum b (fun t => if Y t ∧ R t then 1 else 0) c ↔ Cycle.sum YL (fun t => bit (R t)) = c := by
+  have e : (fun t => if Y t ∧ R t then 1 else 0) = fun t => if Y t then (if R t then 1 else 0) else 0 := funext fun t => by
+    by_cases a : Y t <;> by_cases c : R t <;> simp [a, c]
+  rw [e, isSum_iff nd hY hb (f := fun t => if R t then 1 else 0), eq_comm]
+  refine iff_of_eq (congrArg (· = (c : ℤ)) (congrArg _ (funext fun t => ?_)))
+  by_cases c : R t <;> simp [c, bit]
+
 /-- The relation spaces of clause (b) agree. -/
 theorem sixVertex_of_isix {b : ℕ} {E : ℕ → ℕ → Prop} {K Y : ℕ → Prop} {KL YL : List ℕ} (nd : YL.Nodup)
     (hK : ∀ k, k ∈ KL ↔ K k) (hY : ∀ t, t ∈ YL ↔ Y t) (hb : ∀ t, Y t → t < b) (h : ISix b E K Y) :
     Cycle.SixVertex E KL YL := by
-  -- a relation in parts is a relation with integer entries
-  have rel : ∀ p q : ℕ → ℕ, (DF p ∧ DF q) →
-      (IRel b E K Y p q ↔ Cycle.Relation E KL YL fun t => (p t : ℤ) - q t) := by
-    intro p q d
-    have total : ∀ {f g : ℕ → ℕ}, (∃ v, IsSum b (fun t => if Y t then f t else 0) v ∧
-        IsSum b (fun t => if Y t then g t else 0) v) ↔ Cycle.sum YL (fun t => (f t : ℤ) - g t) = 0 := by
-      intro f g
-      have e : Cycle.sum YL (fun t => (f t : ℤ) - g t) = Cycle.sum YL (fun t => (f t : ℤ)) - Cycle.sum YL fun t => (g t : ℤ) := by
-        have := Cycle.sum_add YL (fun t => (f t : ℤ)) fun t => -1 * (g t : ℤ)
-        rw [Cycle.sum_mul] at this
-        rw [show (fun t => (f t : ℤ) - g t) = fun t => (f t : ℤ) + -1 * (g t : ℤ) from funext fun t => by ring, this]; ring
-      simp only [isSum_iff nd hY hb]
-      constructor
-      · rintro ⟨v, a, c⟩; rw [e, ← a, ← c]; ring
-      · intro z
-        have n : 0 ≤ Cycle.sum YL fun t => (f t : ℤ) := List.sum_nonneg fun x hx => by
-          obtain ⟨t, _, rfl⟩ := List.mem_map.1 hx; exact Int.natCast_nonneg _
-        exact ⟨(Cycle.sum YL fun t => (f t : ℤ)).toNat, by omega, by omega⟩
-    have col : ∀ k, (∃ v, IsSum b (fun t => if Y t ∧ E t k then p t else 0) v ∧
-        IsSum b (fun t => if Y t ∧ E t k then q t else 0) v) ↔
-          Cycle.sum YL (fun t => ((p t : ℤ) - q t) * bit (E t k)) = 0 := fun k => by
-      have e : ∀ f : ℕ → ℕ, (fun t => if Y t ∧ E t k then f t else 0) =
-          fun t => if Y t then (if E t k then f t else 0) else 0 := fun f => funext fun t => by
-        by_cases a : Y t <;> by_cases c : E t k <;> simp [a, c]
-      rw [e, e, total]
-      refine iff_of_eq (congrArg (· = 0) (congrArg _ (funext fun t => ?_)))
-      by_cases c : E t k <;> simp [c, bit]
-    exact ⟨fun r => ⟨total.1 r.total, fun k hk => (col k).1 (r.column k ((hK k).1 hk))⟩,
-      fun r => ⟨d.1, d.2, total.2 r.1, fun k hk => (col k).2 (r.2 k ((hK k).2 hk))⟩⟩
+  have rel := fun p q d => irel_iff (p := p) (q := q) nd hK hY hb (E := E) d
   obtain ⟨p, q, r, pos, neg, gen⟩ := h
-  have count : ∀ {R : ℕ → Prop} [DecidablePred R] {c : ℕ}, IsSum b (fun t => if Y t ∧ R t then 1 else 0) c →
-      Cycle.sum YL (fun t => bit (R t)) = c := by
-    intro R _ c h
-    have h := (isSum_iff nd hY hb (f := fun t => if R t then 1 else 0)).1 (h.congr fun t => by
-      by_cases a : Y t <;> by_cases c : R t <;> simp [a, c])
-    rw [h]; exact congrArg _ (funext fun t => by by_cases c : R t <;> simp [c, bit])
-  have pos := count pos
-  have neg := count neg
+  have pos := (count_iff nd hY hb).1 pos
+  have neg := (count_iff nd hY hb).1 neg
   have rv := (rel p q ⟨r.left, r.right⟩).1 r
   -- divide the generator by the greatest common divisor of its entries
   have ne : YL.toFinset.Nonempty := by
@@ -163,6 +169,34 @@ theorem sixVertex_of_isix {b : ℕ} {E : ℕ → ℕ → Prop} {K Y : ℕ → Pr
   have a1 : (a : ℤ) ≠ 0 := by exact_mod_cast a0
   refine mul_left_cancel₀ a1 ?_
   rw [k t ht]; linear_combination v t * hm
+
+theorem isix_of_sixVertex {b : ℕ} {E : ℕ → ℕ → Prop} {K Y : ℕ → Prop} {KL YL : List ℕ} (nd : YL.Nodup)
+    (hK : ∀ k, k ∈ KL ↔ K k) (hY : ∀ t, t ∈ YL ↔ Y t) (hb : ∀ t, Y t → t < b)
+    (h : Cycle.SixVertex E KL YL) : ISix b E K Y := by
+  obtain ⟨v, r, pos, neg, gen⟩ := h
+  let p t := if t ∈ YL then (v t).toNat else 0
+  let q t := if t ∈ YL then (-v t).toNat else 0
+  have ep : ∀ t ∈ YL, p t = (v t).toNat := fun t ht => ite_eq_left ht
+  have eq : ∀ t ∈ YL, q t = (-v t).toNat := fun t ht => ite_eq_left ht
+  have out : ∀ t, b ≤ t → t ∉ YL := fun t h k => absurd (hb t ((hY t).1 k)) (not_lt.2 h)
+  refine ⟨p, q, (irel_iff nd hK hY hb ⟨df_finite b fun t h => ite_eq_right (out t h),
+    df_finite b fun t h => ite_eq_right (out t h)⟩).2 ?_, (count_iff nd hY hb).2 ?_, (count_iff nd hY hb).2 ?_, fun p' q' r' => ?_⟩
+  · have e : ∀ t ∈ YL, (p t : ℤ) - q t = v t := fun t ht => by rw [ep t ht, eq t ht]; omega
+    exact ⟨(Cycle.sum_congr e).trans r.1, fun k hk => (Cycle.sum_congr fun t ht => by dsimp only; rw [e t ht]).trans (r.2 k hk)⟩
+  · refine .trans (Cycle.sum_congr fun t ht => congrArg bit (propext ?_)) pos
+    rw [ep t ht, eq t ht]; omega
+  · refine .trans (Cycle.sum_congr fun t ht => congrArg bit (propext ?_)) neg
+    rw [ep t ht, eq t ht]; omega
+  · obtain ⟨m, hm⟩ := gen _ ((irel_iff nd hK hY hb ⟨r'.left, r'.right⟩).1 r')
+    refine ⟨1, m.toNat, (-m).toNat, one_ne_zero, fun t ht => ?_⟩
+    have ht := (hY t).2 ht
+    have h := hm t ht
+    have e : (p t : ℤ) - q t = v t := by rw [ep t ht, eq t ht]; omega
+    have m' : (m.toNat : ℤ) - (-m).toNat = m := by omega
+    have : (1 * p' t + m.toNat * q t + (-m).toNat * p t : ℤ) = 1 * q' t + m.toNat * p t + (-m).toNat * q t := by
+      rw [← e, ← m'] at h
+      linear_combination h
+    exact_mod_cast this
 
 namespace Seq
 variable {d : ℕ} (s : Seq d)

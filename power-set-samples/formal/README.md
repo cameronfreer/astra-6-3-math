@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last thirty-two modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those thirty-two, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last thirty-five modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 43 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those thirty-five, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -26,6 +26,8 @@ Lean 4.36.0. The last thirty-two modules in the table use Mathlib. The others us
 | [Squares](Squares.lean) | One motion. Squares, blocks, and the zero test between blocks |
 | [Codes](Codes.lean) | Pair codes from different blocks, composition and `six_steps` |
 | [Motion](Motion.lean) | `MotionChain`, every sixth sample as a `Chain`, `fast`, and the resulting `SetChain` |
+| [Levels](Levels.lean) | Nested samples of labels of any type with tables, and their ultraproducts |
+| [Origin](Origin.lean) | Removal of the origin for one motion, and `Levels.motionChain` |
 | [OneMotion](OneMotion.lean) | Finite lists with an origin, `Choice.OneMotion`, and their ultraproduct |
 | [Ordinals](Ordinals.lean) | The small ordinals are such an order |
 | [Compactness](Compactness.lean) | `zfcMinus_of_lists` and `zfc_of_lists` |
@@ -39,7 +41,7 @@ Lean 4.36.0. The last thirty-two modules in the table use Mathlib. The others us
 | [Arithmetic](Arithmetic.lean) | Models of PA (`Peano`), definability with parameters and the tactic `ar`, leastness and collection |
 | [Sums](Sums.lean) | Sums inside a model of PA, and the relation space of clause (b) for a certified cycle |
 | [Internal](Internal.lean) | The six-vertex rule inside a model of PA, `IList.Passes`, and its reduction to integer tables |
-| [Stages](Stages.lean) | The ultraproduct of `Lists` for labels of any type |
+| [Stages](Stages.lean) | The ultraproducts for the six-vertex and diameter-edge rules, for labels of any type |
 | [Omega](Omega.lean) | Truth of an arithmetic sentence at the natural numbers of a universe, `ZFCProves`, `exists_translation` |
 | [Match](Match.lean) | The interpreted natural numbers are a cut in the ultrapower, with the same addition and multiplication. `omega_iff` |
 | [Coding](Coding.lean) | Codes for finite definable sets, and the iterates of a definable function |
@@ -59,6 +61,9 @@ Lean 4.36.0. The last thirty-two modules in the table use Mathlib. The others us
 | [UpperBound](UpperBound.lean) | With Power Set. `eventual_omega`, `selection_iff_zfc` and `zf_iff_zfc` |
 | [Reserve](Reserve.lean) | Without Power Set. The reservation argument `St.plan`, `eventual_omega_minus`, `selection_iff_zfcMinus` and `zfMinus_iff_zfcMinus` |
 | [EdgeThreshold](EdgeThreshold.lean) | The lists satisfy the diameter-edge rule, `edge_iff_zfc`, `edge_sampled_iff_zfc` and `edge_sampled_iff_zfcMinus` |
+| [MotionArithmetic](MotionArithmetic.lean) | The rule with one motion inside a model of PA, `IList.OneMotion`, and the lower bounds on arithmetic |
+| [MotionThreshold](MotionThreshold.lean) | The lists satisfy that rule, `motion_iff_zfc` and `motion_iff_zfcMinus` |
+| [Standard](Standard.lean) | In the standard model the rules inside PA are those for finite lists. `motion_selection` |
 
 ## Reading the main theorems
 
@@ -77,6 +82,10 @@ The three rules have parallel statements, for the six-vertex rule in `Compactnes
 `IList` requires as many upper labels as lower ones in each sample, by a definable bijection. `IList.Passes` states the tests for the least spaces `Tab`, given by their nonnegative members with entries in `N`. Rational tables have the same faces after a constant is added and denominators are cleared. The constructor `Tab.sum` admits the sum of any definable family of tables with a number of terms in `N`, so linear combinations are those of the model. By `passes_iff` the rule is the same as asking for any spaces with these closure properties that pass the tests. Clause (b) states its hypothesis through relations with entries in `N`, given as differences.
 
 `edge_iff_zfc` is the comparison for diameter edges. `IList.EdgePasses` asks for one test on three samples. `LFace A b l` is the face maximizing `A(x, b) - l * x`, where a rational tilt is made integral by scaling `A`. `Preserved` says that the projection keeps the dimension, meaning that no nonzero affine relation among the vertices of the face is orthogonal to the target. It uses only the Gram matrix `gram`, since the points need not exist outside `N`. For `N = ℕ` and points with the two lengths, `preserves_iff_preserved` identifies it with `Edge.Preserves`. In `EdgeTests r (sampled r m)` dimension is tested on sample `i+r` and the target lies in sample `i+r+m`.
+
+`motion_iff_zfc` and `motion_iff_zfcMinus` are the comparisons for one motion. `IList.OneMotion` states the same tests for the least spaces `Sq`, which contain the Gram table with a vertex at the origin and are closed under squares $S(x,y)=\min_z(A(x,z)+A(z,y))$ in place of products. Labels and the origin `0` occur as entries, and only labels are tested. For the lower bounds `Origin` removes the origin, for the finite lists and inside PA by the same proof. For the upper bounds `Shadow.typed_sq` shows that tables still depend only on types, where the row and column of the origin depend on the type of one label.
+
+For `N = ℕ` the theorems `passes_iff_choice` and `oneMotion_iff_choice` say that these rules are `Choice.Passes` and `Choice.OneMotion`. So clearing denominators and adding constants, used to state the rules with entries in `N`, changes nothing there.
 
 The proofs of `zfc_of_lists` and `zfcMinus_of_lists` go through `SetChain`, with an ultraproduct in place of a nonstandard list. `SetChain.zfc` takes a `SetChain U s` with `1 ≤ s` and proves the ZFC axioms for a relation on part of `U`. For `s = 0`, `SetChain.zfcMinus` gives all of them except Power Set. The number `s` is the delay in the papers, so `s = 0` stops at the third sample.
 

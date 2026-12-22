@@ -26,11 +26,14 @@
 * The lists for the six-vertex rule also satisfy the diameter-edge rule, with nothing added. A face with positive tilt consists of first members of classes, and its class is given by types of the next rank. The separate requests for subsets of first members in [V](../papers/Diameter_faces.tex), Section 3, are not needed in the upper bound.
 * For diameter edges the matching upper bound without Power Set holds whether dimension is tested on the second or the third sample. In the second case the two members with equal projections are taken from the last sample tested.
 * That projection fixes faces inside the target follows from diagonal dominance, by comparing the greatest and the least entry of a relation. No determinant is needed inside the model.
-* Neither upper bound uses the axiom of well-orderings. With the lower bounds this shows that choice proves no new arithmetic, without the constructible universe.
+* The same lists satisfy the rule with one motion inside every model, again with nothing added. For a square at a label $x$ and the origin, the turning label is found from the type of the pair $x,x$, with the first label as the other member of the request.
+* The origin can be removed without using that labels are integers. The argument needs an order with a first label, samples that grow, and bounded tables.
+* In the standard model, tables with natural entries up to a constant and a positive factor give the same tests as integer tables.
+* No upper bound uses the axiom of well-orderings. With the lower bounds this shows that choice proves no new arithmetic, without the constructible universe.
 
 ## Open checks
 
-* Formalization of the comparison of arithmetic for one repeated cost, and of strictness.
+* Formalization of strictness.
 * Diameter edges with arbitrary lengths, where real tables replace integer ones.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.

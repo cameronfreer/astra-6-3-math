@@ -29,7 +29,7 @@
 | IV, Lemmas 3 and 4, and composition | [`expose`, `code`, `six_steps`, `B.comp`](../formal/Codes.lean) | Infinite chains `Squares`. |
 | IV, Lemma 5 | [`fast`](../formal/Motion.lean) | Common witnesses two stages later, for parameters in one block and witnesses in another. |
 | The rule with one motion gives a `SetChain`, IV | [`MotionChain.toSetChain`](../formal/Motion.lean) | The chain takes every sixth sample. Clause (b) is used on the original ones. The Power Set step differs from the paper's. |
-| Removal of the origin, [one Euclidean motion](../papers/Metric_rule.tex), Section 3 | [`Pos.lt`, `Pos.first`, `Pos.sq`](../formal/OneMotion.lean) | Finite lists. The tables are the integer ones in the least rational spaces. |
+| Removal of the origin, [one Euclidean motion](../papers/Metric_rule.tex), Section 3 | [`Pos.lt`, `Pos.first`, `Pos.sq`](../formal/Origin.lean) | One proof for finite lists and for lists in a model of PA. The tables are the integer ones in the least rational spaces. |
 | Lists for one motion give models of set theory, and exist | [`zfcMinus_of_motion_lists`, `zfc_of_motion_lists`, `exists_motion_list`](../formal/MotionExistence.lean) | Uses Mathlib. The remarks on content and metatheory apply. The rule is stated with squares of the Gram table. |
 | Squares and motions of order three, [one Euclidean motion](../papers/Metric_rule.tex), Lemma 2 | [`exists_motion`](../formal/Isometry.lean), [`path_iff`](../formal/Motions.lean) | Uses Mathlib. Dimension $3N+2$, isometries of order three. The versions with all isometries, or with distances near a constant, are not stated. |
 | The projection in clause (b) and truncated rows, IV, Section 1 | [`affine_iff`, `six_iff`](../formal/Motions.lean) | For $Y$ above $K$. Affine relations with real coefficients agree with integral ones. |
@@ -49,6 +49,11 @@
 | The schemes for diameter edges and ZFC have the same arithmetic theorems, V, Theorem 1 | [`edge_iff_zfc`, `edge_eventual_iff_zfc`](../formal/EdgeThreshold.lean) | Two prescribed lengths, one test on three samples, full target. The remarks on models apply. |
 | The threshold for sampled targets, VI | [`edge_sampled_iff_zfc`, `edge_sampled_iff_zfcMinus`](../formal/EdgeThreshold.lean) | Dimension is tested on the second or third sample. The versions for the eventual scheme are included. |
 | The scheme for diameter edges holds in the standard model | [`edgePasses_selection`](../formal/EdgeStandard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
+| Lower bounds on arithmetic for one motion, IV, Theorem 1 | [`motion_zfc_arithmetic`, `motion_zfcMinus_arithmetic`](../formal/MotionArithmetic.lean) | Uses Mathlib. The rule is stated with squares of the Gram table. The remarks on models apply. |
+| The schemes for one motion and the set theory have the same arithmetic theorems, IV, Theorem 1 | [`motion_iff_zfc`, `motion_eventual_iff_zfc`, `motion_iff_zfcMinus`, `motion_eventual_iff_zfcMinus`](../formal/MotionThreshold.lean) | Delay at least one for ZFC, and zero for ZFC without Power Set. The Euclidean form is not stated inside models of PA. The remarks on models apply. |
+| The tests for one motion cover the least spaces, and any choice of spaces implies them | [`SqSpaces.least`, `oneMotion_iff`](../formal/MotionArithmetic.lean) | As for the rule with three tests, including the argument on paper. |
+| In the standard model these rules are those for finite lists | [`passes_iff_choice`, `oneMotion_iff_choice`](../formal/Standard.lean) | Uses Mathlib. For the rules with two costs and with one. |
+| The scheme for one motion holds in the standard model | [`motion_selection`](../formal/Standard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
 | Definable rows on the ordinals of a model of ZF without Power Set | [`exists_rows`](../formal/Rows.lean) | For types of a fixed standard rank. |
 | The selection scheme holds in the standard model | [`selection`](../formal/ArithmeticStandard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
 
@@ -56,7 +61,7 @@
 
 * The comparison in III with set theory that has Replacement but not Collection.
 * The exact criterion for three sizes, III, last section.
-* The comparison of arithmetic for one repeated cost, and the interpretation in second-order arithmetic.
+* The interpretation in second-order arithmetic.
 * Strictness, and failure of the one-stage bound, which assume consistency.
 * That the condition on affine relations in clause (b) recognizes iterated pyramids over the cyclic four-polytope with six vertices.
 * Faces of the hull in a product of several copies. Lean tests one column at a time.

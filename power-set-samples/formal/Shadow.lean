@@ -100,6 +100,7 @@ structure Shadow {N : Type u} [CommSemiring N] [LinearOrder N] [IsStrictOrderedR
   label : ∀ {i y}, i ≤ d → S i y → ∃ x, C.D i x ∧ φ x = y
   lt_iff : ∀ {x y}, C.D d x → C.D d y → (φ x < φ y ↔ x < y)
   E_iff : ∀ {t x}, C.D d t → C.D d x → (C.E t x ↔ E (φ t) (φ x))
+  irr : ∀ x, ¬E x x
   all : ∀ {x}, 1 ≤ x → x ≤ 2 * C.n d → C.D d x
   base : ∀ {i}, i < d → Base E d (S (i-1)) (S i) (S (i+1))
   twin : ∀ {i}, i + 2 ≤ d → Twin E d (S i) (S (i+1)) (S (min (i+2+m) d))
@@ -117,8 +118,14 @@ include s
 theorem le_iff {x y} (hx : C.D d x) (hy : C.D d y) : s.φ x ≤ s.φ y ↔ x ≤ y := by
   rw [← not_lt, s.lt_iff hy hx, not_lt]
 
-/-- Tables depend only on the type of a pair, for pairs with a member in the
+/-- Tables that depend only on the type of a pair, for pairs with a member in the
 sample before. -/
+def Inv (W : ℕ → (N → N → N) → Prop) : Prop :=
+  ∀ {i A}, W i A → i ≤ d → ∀ x y x' y', C.D i x → C.D i y → C.D i x' → C.D i y' →
+    C.D (i-1) x ∨ C.D (i-1) y → C.D (i-1) x' ∨ C.D (i-1) y' →
+    typ s.E (d-i) (s.φ x) (s.φ y) = typ s.E (d-i) (s.φ x') (s.φ y') → A x y = A x' y'
+
+/-- The tables of the six-vertex rule are of this kind. -/
 theorem tab_typ {i A} (h : C.Tab i A) : i ≤ d → ∀ x y x' y', C.D i x → C.D i y → C.D i x' → C.D i y' →
     C.D (i-1) x ∨ C.D (i-1) y → C.D (i-1) x' ∨ C.D (i-1) y' →
     typ s.E (d-i) (s.φ x) (s.φ y) = typ s.E (d-i) (s.φ x') (s.φ y') → A x y = A x' y' := by
@@ -196,11 +203,11 @@ theorem tab_typ {i A} (h : C.Tab i A) : i ≤ d → ∀ x y x' y', C.D i x → C
       le_antisymm (half x y x' y' hx hy hx' hy' o t) (half x' y' x y hx' hy' hx hy o' t.symm)
 
 /-- Faces are traces of classes given by types. -/
-theorem face {j A a} (hj : j ≤ d) (hA : C.Tab j A) (hb : C.D (j-1) a) (ha : C.D j a) :
+theorem face {W} (hW : s.Inv W) {j A a} (hj : j ≤ d) (hA : W j A) (hb : C.D (j-1) a) (ha : C.D j a) :
     ∃ Θ : Set (T d), ∀ x, C.Face j A a x ↔ C.D j x ∧ typ s.E d (s.φ x) (s.φ a) ∈ Θ := by
   refine ⟨{t | ∃ x, C.Face j A a x ∧ t = typ s.E d (s.φ x) (s.φ a)}, fun x =>
     ⟨fun h => ⟨h.1, x, h, rfl⟩, fun ⟨hx, y, hy, e⟩ => ⟨hx, fun z hz => ?_⟩⟩⟩
-  rw [s.tab_typ hA hj x a y a hx ha hy.1 ha (.inr hb) (.inr hb) (ty_down (by omega) e)]
+  rw [hW hA hj x a y a hx ha hy.1 ha (.inr hb) (.inr hb) (ty_down (by omega) e)]
   exact hy.2 z hz
 
 /-- A class is bounded, or has two late members. -/
@@ -233,16 +240,16 @@ theorem row : ∀ {i a} {Θ : Set (T d)}, i + 2 ≤ d → C.D i a → (∃ b, �
   refine ⟨t, dt, fun b hb => ?_, fun x hx => (s.E_iff (up (by omega) dt) (up hi hx)).trans (r _)⟩
   exact (tc b hb).trans_lt ((s.lt_iff (up (by omega) hc) (up (by omega) dt)).1 lt)
 
-/-- **Such lists pass the rule.** -/
-theorem passes : C.Passes m := by
+/-- **Such lists pass the tests** for tables of this kind. -/
+theorem tests {W} (hW : s.Inv W) : C.Tests W m := by
   refine ⟨fun {i A a} hi ha hA ⟨x, hx⟩ => ?_, fun {i A a} hi ha hA h => ?_, fun {i} hi => ?_,
     fun {i A a} hi ha hA ab six x hx => ?_⟩
-  · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha) (up (by omega) ha)
+  · obtain ⟨Θ, f⟩ := s.face hW hi hA (up (by omega) ha) (up (by omega) ha)
     obtain ⟨m, hm, mm, l⟩ := (s.base (by omega)).first _ (s.mem (by omega) ha) Θ ⟨_, ((f x).1 hx).2⟩
     obtain ⟨m, dm, rfl⟩ := s.label (by omega) hm
     exact ⟨m, dm, (f m).2 ⟨up (by omega) dm, mm⟩, fun x hx =>
       (s.le_iff (up (by omega) dm) (up hi hx.1)).1 (l _ ((f x).1 hx).2)⟩
-  · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha) (up (by omega) ha)
+  · obtain ⟨Θ, f⟩ := s.face hW hi hA (up (by omega) ha) (up (by omega) ha)
     obtain ⟨c, hc, tc⟩ := C.exists_top i
     rcases s.dich Θ hi ha hc with b | ⟨u, _, ⟨du, _⟩, ⟨mu, _⟩, _, ⟨l, _⟩, _⟩
     · obtain ⟨t, ht, l, r⟩ := s.row hi ha b
@@ -251,12 +258,15 @@ theorem passes : C.Passes m := by
       exact absurd (k.trans (tc b hb)) (not_le.2 l)
   · obtain ⟨t, ht, l, r⟩ := s.row (Θ := ∅) hi (C.one_mem i) ⟨s.φ 1, fun x m => m.elim⟩
     exact ⟨t, ht, l, fun x hx m => (r x hx).1 m⟩
-  · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha) (up (by omega) ha)
+  · obtain ⟨Θ, f⟩ := s.face hW hi hA (up (by omega) ha) (up (by omega) ha)
     obtain ⟨c, hc, tc⟩ := C.exists_top i
     rcases s.dich Θ hi ha hc with b | ⟨u, v, ⟨du, dv⟩, ⟨mu, mv⟩, ne, _, e⟩
     · obtain ⟨t, ht, l, r⟩ := s.row hi ha b
       exact ⟨t, ht, (C.E_lt ((r x hx.1).2 ((f x).1 hx).2)).2.le⟩
     · exact (six.no_twins (fun t ht => Peano.lt_succ.2 (C.D_le ht.1)) ⟨du, (f u).2 ⟨up (by omega) du, mu⟩⟩
         ⟨dv, (f v).2 ⟨up (by omega) dv, mv⟩⟩ ne fun k ⟨hk, b, hb, l⟩ => e k hk (l.trans (tc b hb))).elim
+
+/-- Such lists pass the six-vertex rule. -/
+theorem passes : C.Passes m := s.tests s.tab_typ
 end Shadow
 end Samples

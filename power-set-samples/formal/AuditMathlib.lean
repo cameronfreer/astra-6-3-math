@@ -6,6 +6,8 @@ import ArithmeticStandard
 import Reserve
 import EdgeThreshold
 import EdgeStandard
+import MotionThreshold
+import Standard
 
 /-! Axiom reports for the files that use Mathlib. -/
 
@@ -89,3 +91,17 @@ import EdgeStandard
 #print axioms Samples.edge_sampled_eventual_iff_zfcMinus
 #print axioms Samples.Edge.preserves_iff_preserved
 #print axioms Samples.Edge.edgePasses_selection
+#print axioms Samples.IList.SqSpaces.least
+#print axioms Samples.IList.oneMotion_iff
+#print axioms Samples.motion_zfc_arithmetic
+#print axioms Samples.motion_zfcMinus_arithmetic
+#print axioms Samples.Shadow.oneMotion
+#print axioms Samples.motion_eventual
+#print axioms Samples.motion_eventual_minus
+#print axioms Samples.motion_iff_zfc
+#print axioms Samples.motion_eventual_iff_zfc
+#print axioms Samples.motion_iff_zfcMinus
+#print axioms Samples.motion_eventual_iff_zfcMinus
+#print axioms Samples.IList.passes_iff_choice
+#print axioms Samples.IList.oneMotion_iff_choice
+#print axioms Samples.motion_selection

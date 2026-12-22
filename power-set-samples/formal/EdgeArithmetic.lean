@@ -163,8 +163,9 @@ theorem SelectionOf.edge_universe {r s : ℕ} (hr : 1 ≤ r) {K : ∀ {d}, IList
     | succ j ih => exact IList.D_mono ih
   have good : ∀ {d} {C : IList N d}, C.EdgeTests r (K C) → C.Good := fun {d C} p =>
     p.good fun i b k hk l => hK C i b k ⟨up _ hk, l⟩
-  exact SelectionOf.universe h good (fun L p F => ((L.stages.edgeChain F (r := r) (s := s) fun k =>
-    IList.EdgeTests.cert (p k) (fun i b x hx l => hK _ i b x ⟨by rw [← Nat.add_assoc]; exact hx, l⟩) (L.good k)).toSetChain hr).toSetRows) σ
+  exact SelectionOf.universe h (fun L p => L.stageChains (fun k => good (p k)) fun F =>
+    ((Stages.edgeChain _ F (r := r) (s := s) fun k => IList.EdgeTests.cert (p k)
+      (fun i b x hx l => hK _ i b x ⟨by rw [← Nat.add_assoc]; exact hx, l⟩) (good (p k))).toSetChain hr).toSetRows) σ
 
 /-- **The lower bound for diameter edges.** If the target reaches two samples past
 the tested part, models of the scheme satisfy the arithmetic theorems of ZFC. -/

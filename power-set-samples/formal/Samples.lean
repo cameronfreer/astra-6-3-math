@@ -331,6 +331,7 @@ theorem exists_ilist {W : Od M} (hW : ∀ x, x ε W.1 ↔ Num Uni.mem x) {E : M 
       lt_iff := fun hx hy => (rl_mono t (φ_rl hx) (φ_rl hy)).symm
       E_iff := fun {x y} hx hy => ⟨fun ⟨x', y', r, r', k⟩ => by rw [φ_spec r, φ_spec r']; exact k,
         fun k => ⟨_, _, φ_rl hx, φ_rl hy, k⟩⟩
+      irr := fun x h => irr x.1 (low x x.1 h)
       all := fun {x} h1 h2 => by
         by_cases l : x ≤ (s d).n
         · exact .inl ⟨h1, by rw [min_self]; exact l⟩

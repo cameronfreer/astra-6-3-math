@@ -45,4 +45,6 @@ import OneMotion
 #print axioms Samples.Squares.fast
 #print axioms Samples.MotionChain.strong
 #print axioms Samples.MotionChain.toSetChain
+#print axioms Samples.Origin.tables
+#print axioms Samples.Levels.motionChain
 #print axioms Samples.Lists.motionChain

@@ -1,5 +1,4 @@
-import Lists
-import Motion
+import Origin
 
 /-! Finite lists for the rule with one motion, in terms of squares of the Gram
 table with the origin. After a few stages the origin can be removed, and an
@@ -179,415 +178,104 @@ theorem orig {i} (h : i < d) : C.Sq i (fun x y => bit (x = 0 ∧ y = 0)) := by
   · rw [ite_eq_right hx, ite_eq_left hy, bit_false (by omega)]; omega
   · rw [ite_eq_right hx, ite_eq_right hy, bit_false (by omega)]; omega
 
-/-- The number of labels that are the origin. -/
-theorem side {i} (h : i < d) : C.Sq i (fun x y => bit (x = 0) + bit (y = 0)) :=
-  .ext (fun x y _ _ => by
-    by_cases hx : x = 0 <;> by_cases hy : y = 0
-    · rw [bit_true hx, bit_true hy, bit_false (by omega), bit_true ⟨hx, hy⟩]; rfl
-    · rw [bit_true hx, bit_false hy, bit_false (by omega), bit_false (by omega)]; rfl
-    · rw [bit_false hx, bit_true hy, bit_false (by omega), bit_false (by omega)]; rfl
-    · rw [bit_false hx, bit_false hy, bit_true (by omega), bit_false (by omega)]; rfl)
-    (((Sq.const 1 (by omega)).sub (pos h)).add (orig h))
-
-/-- Forcing the turn at the origin. -/
-theorem cross {i A} (hi : i + 1 < d) (h : C.Sq (i+1) A) : C.Sq i (fun x y => A x 0 + A 0 y) := by
-  obtain ⟨L, L0, b⟩ := bounded (C := C) A
-  have : C.Sq i (fun x y => A x 0 + A 0 y - 4 * L * (bit (x = 0) + bit (y = 0) + 2)) := by
-    refine read (by omega) (h.sub ((side hi).smul (4*L))) fun x y m hx hy ⟨z, hz, e⟩ l => ?_
-    have b1 := b (D0_mono hx) (zero_mem _); have b2 := b (zero_mem _) (D0_mono hy)
-    have b4 := b (D0_mono hx) hz; have b5 := b hz (D0_mono hy)
-    have l0 := l 0 (zero_mem _)
-    rw [bit_true (rfl : (0:Nat) = 0)] at l0
-    by_cases z0 : z = 0
-    · subst z0
-      rw [bit_true (rfl : (0:Nat) = 0)] at e
-      rcases bit_cases (x = 0) with ⟨_, f⟩ | ⟨_, f⟩ <;> rcases bit_cases (y = 0) with ⟨_, g⟩ | ⟨_, g⟩ <;>
-        rw [f, g] at e ⊢ <;> omega
-    · rw [bit_false z0] at e
-      rcases bit_cases (x = 0) with ⟨_, f⟩ | ⟨_, f⟩ <;> rcases bit_cases (y = 0) with ⟨_, g⟩ | ⟨_, g⟩ <;>
-        rw [f, g] at e l0 ⊢ <;> omega
-  refine .ext (fun x y _ _ => ?_) (this.add (((side (by omega : i < d)).add (.const 2 (by omega))).smul (4*L)))
-  omega
-
 end Sq
 
-/-- A table on positive labels, extended by zero. -/
-def ext0 (A : Nat → Nat → Int) (x y : Nat) : Int := if x = 0 ∨ y = 0 then 0 else A x y
-theorem ext0_pos {A : Nat → Nat → Int} {x y : Nat} (hx : 0 < x) (hy : 0 < y) : ext0 A x y = A x y :=
-  ite_eq_right (by omega)
-theorem ext0_left {A : Nat → Nat → Int} {y : Nat} : ext0 A 0 y = 0 := ite_eq_left (.inl rfl)
-theorem ext0_right {A : Nat → Nat → Int} {x : Nat} : ext0 A x 0 = 0 := ite_eq_left (.inr rfl)
+/-- The samples of a list, without tables. -/
+def level (C : Choice d) : Level Nat where
+  lt := (· < ·)
+  irrefl := Nat.lt_irrefl
+  trans := Nat.lt_trans
+  tri := Nat.lt_trichotomy
+  d := d
+  D := C.D
+  mono := C.D_mono
+  p := 1
+  q := C.n d + 1
+  p_mem := C.tables.p_mem
+  q_mem := C.tables.q_mem
+  p_lt_q := C.tables.p_lt_q
+  p_le := C.tables.p_le
+  E := C.E
+  E_lt h := (C.E_lt h).2
+  top i := let ⟨m, hm, l⟩ := C.exists_top i; ⟨m, hm, fun x hx => Nat.not_lt.2 (l x hx)⟩
+  next {i x} h hx l := by
+    have h : i < d := h
+    have g := C.grow h
+    have g' := C.n_mono (i := i+1) (j := d) (by omega) (Nat.le_refl _)
+    have e : min i d = i := by omega
+    have e' : min (i+1) d = i+1 := by omega
+    unfold D at hx ⊢
+    rw [e] at hx; rw [e']
+    have hx := hx.resolve_right fun k => by have := (C.up k).1; omega
+    exact ⟨x+1, .inl (by omega), by omega, by omega⟩
 
-variable (C) in
-/-- Tables on positive labels, visible when extended by zero. -/
-def Pos (i : Nat) (A : Nat → Nat → Int) : Prop := C.Sq i (ext0 A)
+/-- Tables on the samples with the origin, for the argument of `Origin`. -/
+def origin (C : Choice d) : Origin C.level where
+  o := 0
+  o_lt h := C.D_pos h
+  V := C.Sq
+  ext := .ext
+  bdd {_ A} _ := let ⟨L, L0, b⟩ := Sq.bounded (C := C) A; ⟨L, L0, fun _ _ hx hy => b hx hy⟩
+  flip := .flip
+  const := .const
+  add := .add
+  smul := .smul
+  half h := .div (c := 2) (by omega) h
+  lt := .lt
+  pos h := .ext (fun x y _ _ => congrArg bit (propext (and_congr Nat.pos_iff_ne_zero Nat.pos_iff_ne_zero))) (Sq.pos h)
+  orig := Sq.orig
+  inc {i} h := by
+    refine .ext (fun x y _ _ => ?_) (Sq.sub (.gram (Nat.le_of_lt h)) (.smul (4 * C.n d : Nat)
+      ((Sq.sub (.const 1 (Nat.le_of_lt h)) (Sq.ne (Nat.le_of_lt h))).sub (Sq.orig h))))
+    show _ = bit ((¬x = 0 ∧ ¬y = 0) ∧ ¬x = y ∧ ¬(C.E x y ∨ C.E y x))
+    unfold gram
+    by_cases z : x = 0 ∨ y = 0
+    · rw [ite_eq_left z, bit_false (p := (¬x = 0 ∧ ¬y = 0) ∧ _) fun h => z.elim h.1.1 h.1.2]
+      by_cases e : x = y
+      · rw [bit_false (p := ¬x = y) fun h => h e, bit_true (p := x = 0 ∧ y = 0) (by omega)]; omega
+      · rw [bit_true (p := ¬x = y) e, bit_false (p := x = 0 ∧ y = 0) (by omega)]; omega
+    · rw [ite_eq_right z, bit_false (p := x = 0 ∧ y = 0) (by omega)]
+      by_cases e : x = y
+      · rw [ite_eq_left e, bit_false (p := ¬x = y) fun h => h e, bit_false (p := _ ∧ ¬x = y ∧ _) fun h => h.2.1 e]; omega
+      · rw [ite_eq_right e, bit_true (p := ¬x = y) e, Int.sub_self, Int.sub_zero, Int.mul_zero, Int.sub_zero]
+        exact congrArg bit (propext ⟨fun h => ⟨by omega, e, fun k => h k.symm⟩, fun h k => h.2.2 k.symm⟩)
+  sq := .sq
 
-namespace Pos
+/-- The tests see only labels. -/
+theorem face_pos {i j a} {A : Nat → Nat → Int} (ha : C.D i a) :
+    C.level.Face j A a = C.level.Face j (C.origin.ext0 A) a := by
+  have n : ∀ {j x}, C.D j x → ¬x = C.origin.o := fun h => Origin.ne (T := C.origin) h
+  refine funext fun x => propext (and_congr_right fun hx => forall_congr' fun z => forall_congr' fun hz => ?_)
+  rw [Origin.ext0_pos (n hz) (n ha), Origin.ext0_pos (n hx) (n ha)]
 
-theorem of {i A B} (h : C.Sq i B) (e : ∀ x y, 0 < x → 0 < y → B x y = A x y)
-    (l : ∀ y, B 0 y = 0) (r : ∀ x, B x 0 = 0) : C.Pos i A :=
-  Sq.ext (fun x y _ _ => by
-    by_cases hx : x = 0
-    · subst hx; rw [l, ext0_left]
-    · by_cases hy : y = 0
-      · subst hy; rw [r, ext0_right]
-      · rw [ext0_pos (by omega) (by omega), e x y (by omega) (by omega)]) h
+/-- The tables on labels given by the rule with one motion. -/
+def OneMotion.tables {s} (h : C.OneMotion s) : LevelTables C.level :=
+  C.origin.tables (fun {i A a} hi ha hA => by
+      rw [face_pos ha]
+      obtain ⟨m, hm, f, l⟩ := h.first hi ha hA (C.exists_face _ _ _)
+      exact ⟨m, hm, f, fun x hx => Nat.not_lt.2 (l x hx)⟩)
+    fun {i A a} hi ha hA b => by
+      rw [face_pos ha] at b ⊢
+      obtain ⟨t, ht, _, r⟩ := h.row hi ha hA fun x hx => ⟨a, ha, Nat.not_lt.1 (b x hx)⟩
+      exact ⟨t, ht, r⟩
 
-theorem ext {i A B} (e : ∀ x y, C.D i x → C.D i y → A x y = B x y) (h : C.Pos i A) : C.Pos i B :=
-  Sq.ext (fun x y hx hy => by
-    unfold ext0
-    by_cases k : x = 0 ∨ y = 0
-    · rw [ite_eq_left k, ite_eq_left k]
-    · rw [ite_eq_right k, ite_eq_right k]
-      exact e x y (hx.resolve_left fun h => k (.inl h)) (hy.resolve_left fun h => k (.inr h))) h
-
-theorem add {i A B} (h : C.Pos i A) (k : C.Pos i B) : C.Pos i (fun x y => A x y + B x y) :=
-  of (Sq.add h k) (fun x y hx hy => by rw [ext0_pos hx hy, ext0_pos hx hy])
-    (fun y => by rw [ext0_left, ext0_left]; rfl) fun x => by rw [ext0_right, ext0_right]; rfl
-theorem smul {i A} (c : Int) (h : C.Pos i A) : C.Pos i (fun x y => c * A x y) :=
-  of (Sq.smul c h) (fun x y hx hy => by rw [ext0_pos hx hy])
-    (fun y => by rw [ext0_left, Int.mul_zero]) fun x => by rw [ext0_right, Int.mul_zero]
-theorem sub {i A B} (h : C.Pos i A) (k : C.Pos i B) : C.Pos i (fun x y => A x y - B x y) :=
-  ext (fun _ _ _ _ => by omega) (h.add (k.smul (-1)))
-theorem flip {i A} (h : C.Pos i A) : C.Pos i (fun x y => A y x) :=
-  of (Sq.flip h) (fun _ _ hx hy => ext0_pos hy hx) (fun _ => ext0_right) fun _ => ext0_left
-theorem const {i} (c : Int) (h : i < d) : C.Pos i (fun _ _ => c) :=
-  of ((Sq.pos h).smul c) (fun x y hx hy => by rw [bit_true ⟨hx, hy⟩, Int.mul_one])
-    (fun y => by rw [bit_false (by omega), Int.mul_zero])
-    fun x => by rw [bit_false (by omega), Int.mul_zero]
-
-theorem lt {i} (h : i + 1 < d) : C.Pos i (fun x y => bit (x < y)) := by
-  -- remove the order between the origin and the other labels
-  have k := (Sq.cross (C := C) h (Sq.lt (by omega))).sub (Sq.pos (by omega : i < d))
-  refine of ((Sq.lt (by omega : i ≤ d)).sub k) (fun x y hx hy => ?_) (fun y => ?_) fun x => ?_
-  · rw [bit_false (by omega : ¬x < 0), bit_true hy, bit_true (p := 0 < x ∧ 0 < y) ⟨hx, hy⟩]; omega
-  · rw [bit_false (by omega : ¬0 < 0), bit_false (by omega : ¬(0 < 0 ∧ 0 < y))]; omega
-  · rw [bit_false (by omega : ¬x < 0), bit_false (by omega : ¬0 < 0),
-      bit_false (by omega : ¬(0 < x ∧ 0 < 0))]; rfl
-
-theorem eq {i} (h : i + 1 < d) : C.Pos i (fun x y => bit (x = y)) :=
-  ext (fun x y _ _ => by
-    rcases Nat.lt_trichotomy x y with k | k | k
-    · rw [bit_true k, bit_false (by omega), bit_false (by omega)]; rfl
-    · rw [bit_false (by omega), bit_false (by omega), bit_true k]; rfl
-    · rw [bit_true k, bit_false (by omega), bit_false (by omega)]; rfl)
-    (((const 1 (by omega)).sub (lt h)).sub (lt h).flip)
-
-theorem inc {i} (h : i + 1 < d) : C.Pos i (fun x y => bit (¬x = y ∧ ¬(C.E x y ∨ C.E y x))) := by
-  have g : C.Pos i C.gram := of (.gram (by omega)) (fun _ _ _ _ => rfl)
-    (fun _ => ite_eq_left (.inl rfl)) fun _ => ite_eq_left (.inr rfl)
-  refine ext (fun x y hx hy => ?_) (g.sub ((eq h).smul (4 * C.n d : Nat)))
-  have := C.D_pos hx; have := C.D_pos hy
-  unfold gram
-  rw [ite_eq_right (by omega)]
-  by_cases e : x = y
-  · rw [ite_eq_left e, bit_true e, bit_false fun h => h.1 e]; omega
-  · rw [ite_eq_right e, bit_false e, Int.mul_zero, Int.sub_zero]
-    exact congrArg bit (propext ⟨fun h => ⟨e, fun k => h k.symm⟩, fun h k => h.2 k.symm⟩)
-
-/-- The first label against the origin. This uses that samples grow. -/
-theorem corner {i} (h : i + 2 < d) (grow : ∀ x, C.D i x → ∃ z, C.D (i+1) z ∧ x < z) :
-    C.Sq i (fun x y => bit (x = 1 ∧ y = 0)) := by
-  have hA : C.Pos (i+1) (fun x y => 1 - bit (y < x)) := (const 1 (by omega)).sub (lt (by omega)).flip
-  refine Sq.read (by omega) (Sq.add hA ((Sq.orig (by omega)).smul 3)) fun x y m hx hy ⟨z, hz, e⟩ l => ?_
-  have A0 : ∀ x y, 0 ≤ ext0 (fun x y => 1 - bit (y < x)) x y := fun x y => by
-    unfold ext0
-    by_cases k : x = 0 ∨ y = 0
-    · rw [ite_eq_left k]; omega
-    · rw [ite_eq_right k]; have := bit_range (y < x); dsimp only; omega
-  have o := fun x y => bit_range (x = 0 ∧ y = 0)
-  have p1 := A0 x z; have p2 := A0 z y; have p3 := o x z; have p4 := o z y
-  by_cases x0 : x = 0
-  · subst x0
-    rw [bit_false (by omega)]
-    by_cases y0 : y = 0
-    · subst y0
-      have := l 1 (.inr (C.one_mem _))
-      rw [ext0_left, ext0_right, bit_false (by omega), bit_false (by omega)] at this
-      omega
-    · obtain ⟨w, hw, lw⟩ := grow y (hy.resolve_left y0)
-      have := l w (.inr hw)
-      rw [ext0_left, ext0_pos (by omega) (by omega), bit_true lw, bit_false (by omega),
-        bit_false (by omega)] at this
-      omega
-  · by_cases y0 : y = 0
-    · subst y0
-      by_cases x1 : x = 1
-      · subst x1
-        rw [bit_true ⟨rfl, rfl⟩]
-        have := l 1 (.inr (C.one_mem _))
-        rw [ext0_right, ext0_pos (by omega) (by omega), bit_false (by omega : ¬1 < 1),
-          bit_false (by omega), bit_false (by omega)] at this
-        by_cases z0 : z = 0
-        · subst z0; rw [bit_true (p := 0 = 0 ∧ 0 = 0) ⟨rfl, rfl⟩] at e; omega
-        · rw [ext0_pos (by omega) (by omega), bit_false (by omega : ¬z < 1)] at e; omega
-      · rw [bit_false (by omega)]
-        have := l 1 (.inr (C.one_mem _))
-        rw [ext0_right, ext0_pos (by omega) (by omega), bit_true (by omega : 1 < x),
-          bit_false (by omega), bit_false (by omega)] at this
-        omega
-    · rw [bit_false (by omega)]
-      have := l 0 (Sq.zero_mem _)
-      rw [ext0_right, ext0_left, bit_false (by omega), bit_false (by omega)] at this
-      omega
-/-- The first label is visible as a row. -/
-theorem first {i} (h : i + 3 < d) (grow : ∀ j ≤ i + 1, ∀ x, C.D j x → ∃ z, C.D (j+1) z ∧ x < z) :
-    C.Pos i (fun x _ => bit (x = 1)) := by
-  refine of ((Sq.cross (by omega) (corner (by omega) (grow (i+1) (by omega)))).sub
-    (corner (by omega) (grow i (by omega)))) (fun x y hx hy => ?_) (fun y => ?_) fun x => ?_
-  · rw [bit_false (p := 0 = 1 ∧ y = 0) (by omega), bit_false (p := x = 1 ∧ y = 0) (by omega)]
-    rw [propext (and_iff_left rfl : x = 1 ∧ 0 = 0 ↔ x = 1)]; omega
-  · rw [bit_false (p := 0 = 1 ∧ 0 = 0) (by omega), bit_false (p := 0 = 1 ∧ y = 0) (by omega)]; rfl
-  · rw [bit_false (p := 0 = 1 ∧ 0 = 0) (by omega)]; omega
-
-/-- The least entry of the square over positive turns. -/
-theorem least_turn (A : Nat → Nat → Int) (i x y : Nat) :
-    ∃ m, (∃ z, C.D (i+1) z ∧ m = A x z + A z y) ∧ ∀ z, C.D (i+1) z → m ≤ A x z + A z y := by
-  obtain ⟨z, hz, l⟩ := exists_least (P := C.D (i+1)) (fun z => A x z + A z y) (2 * C.n d)
-    (fun x h => C.D_le h) ⟨1, C.one_mem _⟩
-  exact ⟨_, ⟨z, hz, rfl⟩, l⟩
-
-/-- Turns at the origin truncate a square at any height. -/
-theorem clip {i A} {m : Nat → Nat → Int} (h : i + 1 < d) (hA : C.Pos (i+1) A)
-    (hm : ∀ x y, C.D i x → C.D i y → (∃ z, C.D (i+1) z ∧ m x y = A x z + A z y) ∧
-      ∀ z, C.D (i+1) z → m x y ≤ A x z + A z y) (s : Int) :
-    C.Pos i (fun x y => min s (m x y)) := by
-  obtain ⟨L, L0, b⟩ := Sq.bounded (C := C) (ext0 A)
-  let N : Int := 2 * (s.natAbs : Int) + 2 * L + 1
-  have k : C.Sq i (fun x y => 2 * ext0 (fun x y => min s (m x y)) x y +
-      (3*s - N) * (bit (x = 0) + bit (y = 0)) - 2 * s * bit (x = 0 ∧ y = 0)) := by
-    refine Sq.read (by omega) (((Sq.smul 2 hA).add ((Sq.side h).smul s)).sub ((Sq.orig h).smul N))
-      fun x y t hx hy ⟨z, hz, e⟩ l => ?_
-    have hx' := Sq.D0_mono hx
-    have hy' := Sq.D0_mono hy
-    have b1 := b hx' hz; have b2 := b hz hy'
-    have l0 := l 0 (Sq.zero_mem _)
-    by_cases x0 : x = 0 <;> by_cases y0 : y = 0
-    · subst x0; subst y0
-      rw [ext0_left, bit_true (rfl : (0:Nat) = 0), bit_true (p := (0:Nat) = 0 ∧ (0:Nat) = 0) ⟨rfl, rfl⟩] at l0 ⊢
-      by_cases z0 : z = 0
-      · subst z0
-        rw [ext0_left, bit_true (rfl : (0:Nat) = 0), bit_true (p := (0:Nat) = 0 ∧ (0:Nat) = 0) ⟨rfl, rfl⟩] at e
-        dsimp only [N] at *; omega
-      · rw [ext0_left, ext0_right, bit_true (rfl : (0:Nat) = 0), bit_false z0, bit_false (by omega),
-          bit_false (by omega)] at e
-        dsimp only [N] at *; omega
-    · subst x0
-      rw [ext0_left, ext0_left, bit_true (rfl : (0:Nat) = 0), bit_false y0, bit_true (p := (0:Nat) = 0 ∧ (0:Nat) = 0) ⟨rfl, rfl⟩,
-        bit_false (by omega)] at l0
-      rw [ext0_left, bit_true (rfl : (0:Nat) = 0), bit_false y0, bit_false (by omega)]
-      by_cases z0 : z = 0
-      · subst z0
-        rw [ext0_left, ext0_left, bit_true (rfl : (0:Nat) = 0), bit_false y0,
-          bit_true (p := (0:Nat) = 0 ∧ (0:Nat) = 0) ⟨rfl, rfl⟩, bit_false (by omega)] at e
-        dsimp only [N] at *; omega
-      · rw [ext0_left, bit_true (rfl : (0:Nat) = 0), bit_false z0, bit_false y0, bit_false (by omega),
-          bit_false (by omega)] at e
-        dsimp only [N] at *; omega
-    · subst y0
-      rw [ext0_right, ext0_right, bit_true (rfl : (0:Nat) = 0), bit_false x0, bit_true (p := (0:Nat) = 0 ∧ (0:Nat) = 0) ⟨rfl, rfl⟩,
-        bit_false (by omega)] at l0
-      rw [ext0_right, bit_true (rfl : (0:Nat) = 0), bit_false x0, bit_false (by omega)]
-      by_cases z0 : z = 0
-      · subst z0
-        rw [ext0_right, ext0_right, bit_true (rfl : (0:Nat) = 0), bit_false x0,
-          bit_true (p := (0:Nat) = 0 ∧ (0:Nat) = 0) ⟨rfl, rfl⟩, bit_false (by omega)] at e
-        dsimp only [N] at *; omega
-      · rw [ext0_right, bit_true (rfl : (0:Nat) = 0), bit_false z0, bit_false x0, bit_false (by omega),
-          bit_false (by omega)] at e
-        dsimp only [N] at *; omega
-    · obtain ⟨⟨w, hw, f⟩, lm⟩ := hm x y (hx.resolve_left x0) (hy.resolve_left y0)
-      have w0 := C.D_pos hw
-      have lw := l w (.inr hw)
-      rw [ext0_right, ext0_left, bit_true (rfl : (0:Nat) = 0), bit_false y0, bit_false x0,
-        bit_false (by omega), bit_false (by omega)] at l0
-      rw [ext0_pos (by omega) (by omega), ext0_pos (by omega) (by omega), bit_false (by omega : ¬w = 0),
-        bit_false y0, bit_false x0, bit_false (by omega), bit_false (by omega)] at lw
-      rw [ext0_pos (by omega) (by omega), bit_false x0, bit_false y0, bit_false (by omega)]
-      by_cases z0 : z = 0
-      · subst z0
-        rw [ext0_right, ext0_left, bit_true (rfl : (0:Nat) = 0), bit_false y0, bit_false x0,
-          bit_false (by omega), bit_false (by omega)] at e
-        omega
-      · have := lm z (hz.resolve_left z0)
-        rw [ext0_pos (by omega) (by omega), ext0_pos (by omega) (by omega), bit_false z0,
-          bit_false y0, bit_false x0, bit_false (by omega), bit_false (by omega)] at e
-        omega
-  refine .div (c := 2) (by omega) (.ext (fun x y _ _ => ?_) ((k.sub ((Sq.side (by omega)).smul (3*s-N))).add
-    ((Sq.orig (by omega)).smul (2*s))))
-  omega
-
-/-- Any function of a square is visible one stage earlier. -/
-theorem sq {i A} {m : Nat → Nat → Int} (h : i + 1 < d) (hA : C.Pos (i+1) A)
-    (hm : ∀ x y, C.D i x → C.D i y → (∃ z, C.D (i+1) z ∧ m x y = A x z + A z y) ∧
-      ∀ z, C.D (i+1) z → m x y ≤ A x z + A z y) (G : Int → Int) :
-    C.Pos i (fun x y => G (m x y)) := by
-  obtain ⟨L, L0, b⟩ := Sq.bounded (C := C) A
-  have up : ∀ n : Nat, C.Pos i (fun x y => G (min (-(2*L) + n) (m x y))) := by
-    intro n
-    have lo : ∀ x y, C.D i x → C.D i y → -(2*L) ≤ m x y := fun x y hx hy => by
-      obtain ⟨⟨z, hz, e⟩, _⟩ := hm x y hx hy
-      have := b (.inr (C.D_mono hx)) (.inr hz); have := b (.inr hz) (.inr (C.D_mono hy)); omega
-    induction n with
-    | zero =>
-      refine ext (fun x y hx hy => ?_) (const (G (-(2*L))) (by omega))
-      have := lo x y hx hy
-      show _ = G _
-      congr 1; omega
-    | succ n ih =>
-      refine ext (fun x y _ _ => ?_) (ih.add (((clip h hA hm (-(2*L)+(n+1 : Nat))).sub
-        (clip h hA hm (-(2*L)+n))).smul (G (-(2*L)+(n+1 : Nat)) - G (-(2*L)+n))))
-      by_cases k : m x y ≤ -(2*L)+n
-      · have e1 : min (-(2*L)+(n+1 : Nat)) (m x y) = m x y := by omega
-        have e2 : min (-(2*L)+(n : Int)) (m x y) = m x y := by omega
-        rw [e1, e2, Int.sub_self, Int.mul_zero, Int.add_zero]
-      · have e1 : min (-(2*L)+(n+1 : Nat)) (m x y) = -(2*L)+(n+1 : Nat) := by omega
-        have e2 : min (-(2*L)+(n : Int)) (m x y) = -(2*L)+n := by omega
-        rw [e1, e2, show (-(2*L)+((n+1 : Nat) : Int)) - (-(2*L)+(n : Int)) = 1 by omega, Int.mul_one]
-        omega
-  refine ext (fun x y hx hy => ?_) (up (4*L).toNat)
-  obtain ⟨⟨z, hz, e⟩, _⟩ := hm x y hx hy
-  have := b (.inr (C.D_mono hx)) (.inr hz); have := b (.inr hz) (.inr (C.D_mono hy))
-  congr 1; omega
-
-end Pos
-
-/-- The tests see only positive labels. -/
-theorem Tests.pos {s} (h : C.OneMotion s) : C.Tests C.Pos s := by
-  have e : ∀ {i j a} {A : Nat → Nat → Int}, C.D i a →
-      C.tables.Face j A a = C.tables.Face j (ext0 A) a := by
-    intro i j a A ha
-    have a0 := C.D_pos ha
-    refine funext fun x => propext (and_congr_right fun hx => forall_congr' fun z => ?_)
-    refine ⟨fun k hz => ?_, fun k hz => ?_⟩
-    · have := k hz; have := C.D_pos hz; have := C.D_pos hx
-      rwa [ext0_pos (by omega) (by omega), ext0_pos (by omega) (by omega)]
-    · have k := k hz; have := C.D_pos hz; have := C.D_pos hx
-      rwa [ext0_pos (by omega) (by omega), ext0_pos (by omega) (by omega)] at k
-  refine ⟨fun hi ha hA => ?_, fun hi ha hA => ?_, h.empty, fun hi ha hA => ?_⟩
-  · rw [e ha]; exact h.first hi ha hA
-  · rw [e ha]; exact h.row hi ha hA
-  · rw [e ha]; exact h.six hi ha hA
-
-theorem Tests.grow {W s} (h : C.Tests W s) {i} (hi : i + 2 ≤ d) (x : Nat) (hx : C.D i x) :
-    ∃ z, C.D (i+1) z ∧ x < z :=
-  let ⟨t, ht, l, _⟩ := h.empty hi
-  ⟨t, ht, l x hx⟩
-
+theorem OneMotion.six {s} (h : C.OneMotion s) : (OneMotion.tables h).Six s where
+  late {i A a} hi ha hA b := by
+    rw [face_pos ha] at b ⊢
+    exact h.row hi ha hA fun x hx => (b x hx).imp fun c k => ⟨k.1, Nat.not_lt.1 k.2⟩
+  empty := h.empty
+  six {i A c} hi hc tc hA ab cert := by
+    rw [face_pos hc] at ab cert ⊢
+    exact h.certified hi hc tc hA ab cert
 end Choice
 
 namespace Lists
-variable {L : Lists} {F : Ultra}
+/-- The samples of the lists. -/
+def levels (L : Lists) : Levels Nat := ⟨fun k => (L.C k).level, L.long⟩
 
-/-- Tables with standard values and a standard bound. -/
-def SqVis (L : Lists) (F : Ultra) (i : Nat) (A : L.Point F → L.Point F → Int) : Prop :=
-  ∃ B, L.Repr F (fun k => (L.C k).Pos) i A B ∧ ∃ K : Int, 0 ≤ K ∧
-    F.big fun k => ∀ x, (L.C k).D i x → ∀ y, (L.C k).D i y → -K ≤ B k x y ∧ B k x y ≤ K
-
-theorem sqVis_bit {i} {R : Nat → Nat → Nat → Prop}
-    (h : F.big fun k => (L.C k).Pos i fun x y => bit (R k x y)) :
-    L.SqVis F i fun x y => bit (F.big fun k => R k (x.at_ k) (y.at_ k)) :=
-  ⟨_, repr_bit h, 1, by omega, F.all fun k x _ y _ => by have := bit_range (R k x y); omega⟩
-
-variable (L F) in
 /-- **Compactness for the rule with one motion.** -/
-noncomputable def motionChain {s} (hp : ∀ k, (L.C k).OneMotion s) : MotionChain (L.Point F) s where
-  lt := L.lt F
-  irrefl := lt_irrefl
-  trans := lt_trans
-  tri := lt_tri
-  D := L.D F
-  mono1 := mono
-  cover x := x.2
-  p := L.p F
-  q := L.q F
-  p_mem := p_mem
-  q_mem := q_mem
-  p_lt_q := p_lt_q
-  p_le x := x.2.elim fun _ h => p_le h
-  E := L.E F
-  E_lt := E_lt
-  Vis := L.SqVis F
-  ext := fun e ⟨B, h, k⟩ => ⟨B, ⟨h.1, fun x y hx hy => e x y hx hy ▸ h.2 x y hx hy⟩, k⟩
-  bdd := fun ⟨B, h, K, K0, k⟩ => ⟨K, K0, fun x y hx hy => F.const (F.mono (fun _ h => by
-    have := h.1 _ h.2.1 _ h.2.2.1; have := h.2.2.2; omega) (F.and k (F.and hx (F.and hy (h.2 x y hx hy)))))⟩
-  flip := fun ⟨B, h, K, K0, k⟩ => ⟨fun k x y => B k y x, ⟨F.mono (fun _ => .flip) h.1,
-    fun x y hx hy => h.2 y x hy hx⟩, K, K0, F.mono (fun _ h x hx y hy => h y hy x hx) k⟩
-  const {i} c := ⟨fun _ _ _ => c, ⟨F.mono (fun k (h : i + 1 ≤ L.d k) => .const c (by omega)) (deep (i+1)),
-    fun _ _ _ _ => F.all fun _ => rfl⟩, (c.natAbs : Int), by omega, F.all fun _ _ _ _ _ => by dsimp only; omega⟩
-  add := fun ⟨B, h, K, K0, k⟩ ⟨B', h', K', K0', k'⟩ => ⟨fun k x y => B k x y + B' k x y,
-    ⟨F.mono (fun _ h => .add h.1 h.2) (F.and h.1 h'.1), fun x y hx hy =>
-      F.mono (fun _ h => by dsimp only; rw [h.1, h.2]) (F.and (h.2 x y hx hy) (h'.2 x y hx hy))⟩,
-    K + K', by omega, F.mono (fun _ h x hx y hy => by
-      have := h.1 x hx y hy; have := h.2 x hx y hy; dsimp only; omega) (F.and k k')⟩
-  smul := fun c ⟨B, h, K, K0, k⟩ => by
-    obtain ⟨M, M0, m⟩ := Squares.range_bound (fun a => c * a) K (2*K+1).toNat
-    refine ⟨fun k x y => c * B k x y, ⟨F.mono (fun _ h => .smul c h) h.1, fun x y hx hy =>
-      F.mono (fun _ h => by dsimp only; rw [h]) (h.2 x y hx hy)⟩, M, M0, F.mono (fun _ h x hx y hy => ?_) k⟩
-    obtain ⟨n, hn, e⟩ := Squares.index (h x hx y hy)
-    dsimp only; rw [e]; exact m n hn
-  vis_lt {i} := sqVis_bit (F.mono (fun k (h : i + 2 ≤ L.d k) => .lt (by omega)) (deep (i+2)))
-  vis_inc {i} := by
-    have h := sqVis_bit (L := L) (F := F) (i := i) (F.mono (fun k (h : i + 2 ≤ L.d k) =>
-      Choice.Pos.inc (C := L.C k) (i := i) (by omega)) (deep (i+2)))
-    have e : ∀ x y : L.Point F, (F.big fun k => ¬x.at_ k = y.at_ k ∧
-        ¬((L.C k).E (x.at_ k) (y.at_ k) ∨ (L.C k).E (y.at_ k) (x.at_ k))) ↔
-        (¬x = y ∧ ¬(L.E F x y ∨ L.E F y x)) := fun x y =>
-      F.big_and.trans (and_congr (F.big_not.trans (not_congr big_eq))
-        (F.big_not.trans (not_congr F.big_or)))
-    have e' := funext fun x => funext fun y => congrArg bit (propext (e x y))
-    exact e' ▸ h
-  vis_first {i} := by
-    refine ⟨fun k x _ => bit (x = 1), ⟨F.mono (fun k (h : i + 4 ≤ L.d k) => .first (by omega) fun j hj x hx =>
-      ((hp k).grow (by omega) x hx)) (deep (i+4)), fun x y _ _ => ?_⟩, 1, by omega,
-      F.all fun k x _ y _ => by have := bit_range (x = 1); dsimp only; omega⟩
-    rcases bit_cases (x = L.p F) with ⟨h, e⟩ | ⟨h, e⟩
-    · dsimp only; rw [e]; subst h; exact F.mono (fun _ => bit_true) p_spec
-    · dsimp only; rw [e]
-      exact F.mono (fun k h => bit_false fun e => h.1 (e.trans h.2.symm))
-        (F.and (F.big_not.2 fun k => h (big_eq.1 k)) p_spec)
-  sq := by
-    rintro i A T G ⟨B, h, K, K0, k⟩ sp
-    let m k x y := (Choice.Pos.least_turn (C := L.C k) (B k) i x y).choose
-    have hm : ∀ k x y, (∃ z, (L.C k).D (i+1) z ∧ m k x y = B k x z + B k z y) ∧
-        ∀ z, (L.C k).D (i+1) z → m k x y ≤ B k x z + B k z y := fun k x y =>
-      (Choice.Pos.least_turn (C := L.C k) (B k) i x y).choose_spec
-    obtain ⟨M, M0, hM⟩ := Squares.range_bound G (2*K) (2*(2*K)+1).toNat
-    refine ⟨fun k x y => G (m k x y), ⟨F.mono (fun k (h : i + 2 ≤ L.d k ∧ _) =>
-      Choice.Pos.sq (C := L.C k) (by omega) h.2 (fun x y _ _ => hm k x y) G)
-      (F.and (deep (i+2)) h.1), fun x y hx hy => ?_⟩, M, M0, F.mono (fun j h x hx y hy => ?_) k⟩
-    · obtain ⟨t, ⟨z, hz, e⟩, l, f⟩ := sp x y hx hy
-      obtain ⟨w, hw, ew⟩ := big_ex.1 (F.all fun k => (hm k (x.at_ k) (y.at_ k)).1)
-      have lw := l w hw
-      refine F.mono ?_ (F.and ew (F.and hz (F.and (F.and (h.2 x z (mono hx) hz) (h.2 z y hz (mono hy)))
-        (F.and (h.2 x w (mono hx) hw) (h.2 w y hw (mono hy))))))
-      rintro k ⟨ew, hz, ⟨a, b⟩, c, d⟩
-      have := (hm k (x.at_ k) (y.at_ k)).2 _ hz
-      dsimp only
-      rw [f]; congr 1; omega
-    · obtain ⟨⟨z, hz, e⟩, _⟩ := hm j x y
-      have b1 := h x ((L.C j).D_mono hx) z hz
-      have b2 := h z hz y ((L.C j).D_mono hy)
-      obtain ⟨n, hn, e⟩ := Squares.index (L := 2*K) (a := m j x y) (by omega)
-      dsimp only
-      rw [e]; exact hM n hn
-  first := by
-    rintro i A a ha ⟨B, h, _⟩
-    obtain ⟨m, hm, r⟩ := request (F.mp (F.and (deep (L := L) (i+2)) (F.and ha h.1))
-      fun k ⟨d, ha, v⟩ => (hp k).pos.first d ha v ((L.C k).exists_face _ _ _))
-    obtain ⟨r1, r2⟩ := F.big_and.1 r
-    exact ⟨m, hm, ((face h (mono2 ha) m).2 r1).2, fun x hx fx => F.big_not.1 (F.mono (fun k h => by
-      have := h.1 _ h.2; omega) (F.and r2 ((face h (mono2 ha) x).1 ⟨hx, fx⟩)))⟩
-  row := by
-    rintro i A a ha ⟨B, h, _⟩ b
-    obtain ⟨t, ht, l, r⟩ := rows (W := fun k => (L.C k).Pos) (fun k => (hp k).pos) h ha
-      fun x hx => ⟨a, ha, b x hx.1 hx.2⟩
-    exact ⟨t, ht, l, fun x hx => (r x hx).trans (and_iff_right hx)⟩
-  empty := empties (W := fun k => (L.C k).Pos) fun k => (hp k).pos
-  limit := limit
-  top := tops
-  six := fun hc tc ⟨_, h, _⟩ ab cert =>
-    six (W := fun k => (L.C k).Pos) (fun k => (hp k).pos) hc tc h ab cert
-
+noncomputable def motionChain (L : Lists) (F : Ultra) {s} (hp : ∀ k, (L.C k).OneMotion s) :
+    MotionChain (L.levels.Point F) s :=
+  Levels.motionChain L.levels F (fun k => (L.C k).origin) (fun k => (hp k).tables) (fun _ => rfl) fun k => (hp k).six
 end Lists
 end Samples

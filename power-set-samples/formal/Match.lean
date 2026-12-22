@@ -21,24 +21,54 @@ structure ILists0 (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrdered
   d : ℕ → ℕ
   long : ∀ k, k ≤ d k
   C : ∀ k, IList N (d k)
-  good : ∀ k, (C k).Good
   sq : ∀ k i, i < d k → ((C k).n i + 1) * ((C k).n i + 1) ≤ (C k).n (i+1)
 
-def ILists0.stages (L : ILists0 N) : Stages N := ⟨fun k => IList.stage (L.good k), L.long⟩
+/-- The samples of the lists. -/
+def ILists0.levels (L : ILists0 N) : Levels N := ⟨fun k => (L.C k).level, L.long⟩
 
-/-- Such lists whose ultraproducts have rows satisfying the two principles, as
-each of the rules ensures. -/
+/-- Chains on the ultraproducts of the lists, as each of the rules gives them.
+The samples of the chain may skip some of the samples of the lists. -/
+structure ILists0.Chains (L : ILists0 N) (s : ℕ) where
+  K : ∀ F, SetChain (L.levels.Point F) s
+  e : ℕ → ℕ
+  le_e : ∀ i, i ≤ e i
+  lt_eq : ∀ F, (K F).lt = L.levels.lt F
+  D_eq : ∀ F i, (K F).D i = L.levels.D F (e i)
+  /-- Available relations are definable in the model on each standard sample. -/
+  def_vis : ∀ F {R : L.levels.Point F → L.levels.Point F → Prop}, (K F).Avail R → ∀ j,
+    ∃ T : ℕ → N → N → Prop, (∀ k, D2 (T k)) ∧ ∀ x y, L.levels.D F (e j) x → L.levels.D F (e j) y →
+      (R x y ↔ F.big fun k => T k (x.at_ k) (y.at_ k))
+
+/-- Such lists with their chains. -/
 structure ILists (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
-    [CanonicallyOrderedAdd N] [Peano N] (s : ℕ) extends ILists0 N where
-  rows : ∀ F, SetRows (toILists0.stages.base F) s
+    [CanonicallyOrderedAdd N] [Peano N] (s : ℕ) extends ILists0 N, toILists0.Chains s
+
+/-- Visible relations are definable on the lists, if the level sets of their
+tables are. -/
+theorem ILists0.internal_vis (L : ILists0 N) {F : Ultra} (T : ∀ k, LevelTables (L.levels.S k)) {j : ℕ}
+    (df : ∀ k B, (T k).Vis j B → D2 fun x y => ((L.C k).D j x ∧ (L.C k).D j y) ∧ B x y = 1)
+    {R : L.levels.Point F → L.levels.Point F → Prop} (h : Levels.Vis T F j fun x y => bit (R x y)) :
+    ∃ T : ℕ → N → N → Prop, (∀ k, D2 (T k)) ∧ ∀ x y, L.levels.D F j x → L.levels.D F j y →
+      (R x y ↔ F.big fun k => T k (x.at_ k) (y.at_ k)) := by
+  obtain ⟨B, hB, e⟩ := h
+  refine ⟨fun k x y => (T k).Vis j (B k) ∧ (((L.C k).D j x ∧ (L.C k).D j y) ∧ B k x y = 1), fun k => ?_,
+    fun x y hx hy => ⟨fun r => ?_, fun r => ?_⟩⟩
+  · by_cases q : (T k).Vis j (B k)
+    · exact (df k _ q).iff fun _ => (and_iff_right q).symm
+    · exact (Dfn.const False).iff fun _ => ⟨False.elim, fun h => q h.1⟩
+  · refine F.mono (fun k h => ⟨h.1, ⟨h.2.1, h.2.2.1⟩, ?_⟩) (F.and hB (F.and hx (F.and hy (e x y hx hy))))
+    exact h.2.2.2.trans (bit_true r)
+  · by_contra n
+    refine F.proper (F.mono (fun k h => ?_) (F.and r (e x y hx hy)))
+    have a := h.1.2.2; have b := h.2
+    have b := (a.symm.trans b).trans (bit_false n)
+    omega
 
 namespace ILists
 variable {s : ℕ} (L : ILists N s) (F : Ultra)
 
-abbrev stages : Stages N := L.toILists0.stages
-abbrev Pt := L.stages.Point F
-/-- The chain with its interpreted universe. -/
-noncomputable def K : SetChain (L.Pt F) s := ⟨L.stages.base F, L.rows F⟩
+abbrev levels : Levels N := L.toILists0.levels
+abbrev Pt := L.levels.Point F
 abbrev V := (L.K F).Sets
 
 variable {L F}
@@ -48,16 +78,20 @@ def Rep (x : L.Pt F) (g : ℕ → N) : Prop := F.big fun k => x.at_ k = g k + 1
 /-- Numbers below a standard size. -/
 def Bdd (L : ILists N s) (F : Ultra) (g : ℕ → N) : Prop := ∃ i, F.big fun k => g k + 1 ≤ (L.C k).n i
 
-theorem deep (i : ℕ) : F.big fun k => i ≤ L.d k := Stages.deep (L := L.stages) i
+theorem deep (i : ℕ) : F.big fun k => i ≤ L.d k := Levels.deep (L := L.levels) i
+
+theorem K_lt {x y : L.Pt F} : (L.K F).lt x y ↔ F.big fun k => x.at_ k < y.at_ k := by rw [L.lt_eq]; rfl
+theorem K_D {i} {x : L.Pt F} : (L.K F).D i x ↔ F.big fun k => (L.C k).D (L.e i) (x.at_ k) := by rw [L.D_eq]; rfl
 
 theorem Rep.congr {x : L.Pt F} {g h : ℕ → N} (a : Rep x g) (e : F.big fun k => g k = h k) : Rep x h :=
   F.mono (fun k h => h.1.trans (by rw [h.2])) (F.and a e)
 theorem Rep.unique {x y : L.Pt F} {g : ℕ → N} (a : Rep x g) (b : Rep y g) : x = y :=
-  Stages.big_eq.1 (F.mono (fun _ h => h.1.trans h.2.symm) (F.and a b))
+  Levels.big_eq.1 (F.mono (fun _ h => h.1.trans h.2.symm) (F.and a b))
 theorem Rep.eq {x : L.Pt F} {g h : ℕ → N} (a : Rep x g) (b : Rep x h) : F.big fun k => g k = h k :=
   F.mono (fun _ h => add_right_cancel (h.1.symm.trans h.2)) (F.and a b)
 theorem Rep.lt {x y : L.Pt F} {g h : ℕ → N} (a : Rep x g) (b : Rep y h) :
     (L.K F).lt x y ↔ F.big fun k => g k < h k := by
+  rw [K_lt]
   constructor
   · intro l
     exact F.mono (fun k h => by
@@ -70,9 +104,9 @@ theorem Rep.lt {x y : L.Pt F} {g h : ℕ → N} (a : Rep x g) (b : Rep y h) :
       rw [h.2.1, h.2.2]; exact add_lt_add_left h.1 1) (F.and l (F.and a b))
 theorem Rep.mem {x : L.Pt F} {g : ℕ → N} (a : Rep x g) {i} (h : F.big fun k => g k + 1 ≤ (L.C k).n i) :
     (L.K F).D i x :=
-  F.mono (fun k h => by
-    show (L.C k).D i (x.at_ k)
-    rw [h.1]; exact IList.low h.2.2 le_add_self h.2.1) (F.and a (F.and h (deep (L := L) i)))
+  K_D.2 <| F.mono (fun k h => by
+    rw [h.1]; exact IList.low h.2.2 le_add_self (h.2.1.trans (IList.n_mono (L.le_e i) h.2.2)))
+      (F.and a (F.and h (deep (L := L) (L.e i))))
 
 theorem Bdd.common {g h : ℕ → N} (a : Bdd L F g) (b : Bdd L F h) :
     ∃ i, F.big fun k => g k + 1 ≤ (L.C k).n i ∧ h k + 1 ≤ (L.C k).n i := by
@@ -104,18 +138,19 @@ theorem Bdd.succ {g : ℕ → N} (a : Bdd L F g) : Bdd L F fun k => g k + 1 :=
 
 theorem exists_rep {g : ℕ → N} (h : Bdd L F g) : ∃ x : L.Pt F, Rep x g := by
   obtain ⟨i, h⟩ := h
-  exact Stages.point (L := L.stages) (fun k => g k + 1) (i := i) (F.mono (fun k h => by
+  exact Levels.point (L := L.levels) (fun k => g k + 1) (i := i) (F.mono (fun k h => by
     show (L.C k).D i (g k + 1)
     exact IList.low h.2 le_add_self h.1) (F.and h (deep (L := L) i)))
 
-theorem q_at : F.big fun k => (L.stages.q F).at_ k = (L.C k).n (L.d k) + 1 := Stages.q_spec
-theorem Rep.lt_q {x : L.Pt F} {g : ℕ → N} (a : Rep x g) (h : Bdd L F g) : (L.K F).lt x (L.stages.q F) := by
+theorem q_at : F.big fun k => (L.levels.q F).at_ k = (L.C k).n (L.d k) + 1 := Levels.q_spec
+theorem Rep.lt_q {x : L.Pt F} {g : ℕ → N} (a : Rep x g) (h : Bdd L F g) : (L.K F).lt x (L.levels.q F) := by
   obtain ⟨i, h⟩ := h
-  exact F.mono (fun k h => by
+  exact K_lt.2 <| F.mono (fun k h => by
     obtain ⟨a, b, c, d⟩ := h
     show x.at_ k < _
     rw [a, b]; exact Peano.lt_succ.2 (c.trans (IList.n_mono d le_rfl))) (F.and a (F.and q_at (F.and h (deep (L := L) i))))
-theorem rep_of_lt {x : L.Pt F} (h : (L.K F).lt x (L.stages.q F)) : ∃ g, Rep x g ∧ Bdd L F g := by
+theorem rep_of_lt {x : L.Pt F} (h : (L.K F).lt x (L.levels.q F)) : ∃ g, Rep x g ∧ Bdd L F g := by
+  have h := K_lt.1 h
   obtain ⟨i, hi⟩ := x.2
   have hi : F.big fun k => (L.C k).D i (x.at_ k) := hi
   have c : ∀ k, ∃ g, x.at_ k ≠ 0 → x.at_ k = g + 1 := fun k => by
@@ -132,9 +167,11 @@ theorem rep_of_lt {x : L.Pt F} (h : (L.K F).lt x (L.stages.q F)) : ∃ g, Rep x 
     i, F.mono (fun k h => by rw [← hg k (Peano.one_le.1 h.1)]; exact h.2) k1⟩
 
 /-- The first limit label is the first upper label. -/
-theorem omega_eq : (L.K F).omega = L.stages.q F := by
-  have lim : (L.K F).Lim (L.stages.q F) := ⟨⟨_, Stages.p_lt_q⟩, Stages.q_lim⟩
-  rcases (L.K F).tri (L.K F).omega (L.stages.q F) with h | h | h
+theorem omega_eq : (L.K F).omega = L.levels.q F := by
+  have lim : (L.K F).Lim (L.levels.q F) := by
+    unfold SetChain.Lim; rw [L.lt_eq]
+    exact ⟨⟨_, Levels.p_lt_q⟩, Levels.q_lim⟩
+  rcases (L.K F).tri (L.K F).omega (L.levels.q F) with h | h | h
   · exfalso
     obtain ⟨g, r, b⟩ := rep_of_lt h
     obtain ⟨⟨z, hz⟩, l⟩ := omega_lim (C := L.K F)
@@ -224,22 +261,7 @@ theorem num_iff {x : L.V F} : Num (L.K F).Mem x ↔ ∃ g, Rep x.1 g ∧ Bdd L F
 theorem internal {R : L.Pt F → L.Pt F → Prop} (h : (L.K F).Avail R) (j : ℕ) :
     ∃ T : ℕ → N → N → Prop, (∀ k, D2 (T k)) ∧ ∀ x y, (L.K F).D j x → (L.K F).D j y →
       (R x y ↔ F.big fun k => T k (x.at_ k) (y.at_ k)) := by
-  obtain ⟨B, hB, e⟩ : L.stages.Vis F j fun x y => bit (R x y) := (h j j).1
-  have hB : F.big fun k => j ≤ L.d k ∧ (L.C k).Std j (B k) := hB
-  refine ⟨fun k x y => (L.C k).Std j (B k) ∧ (((L.C k).D j x ∧ (L.C k).D j y) ∧ B k x y = 1), fun k => ?_,
-    fun x y hx hy => ⟨fun r => ?_, fun r => ?_⟩⟩
-  · by_cases q : (L.C k).Std j (B k)
-    · have q' := q
-      obtain ⟨_, _, df, _⟩ := q
-      exact (df 1).iff fun _ => (and_iff_right q').symm
-    · exact (Dfn.const False).iff fun _ => ⟨False.elim, fun h => q h.1⟩
-  · refine F.mono (fun k h => ⟨h.1.2, ⟨h.2.1, h.2.2.1⟩, ?_⟩) (F.and hB (F.and hx (F.and hy (e x y hx hy))))
-    exact h.2.2.2.trans (bit_true r)
-  · by_contra n
-    refine F.proper (F.mono (fun k h => ?_) (F.and r (e x y hx hy)))
-    have a := h.1.2.2; have b := h.2
-    have b := (a.symm.trans b).trans (bit_false n)
-    omega
+  rw [L.D_eq]; exact L.def_vis F h j
 
 theorem internal_def {R : L.Pt F → L.Pt F → Prop}
     (h : (L.K F).Def Any fun e : Fin 2 → L.Pt F => R (e 0) (e 1)) {j} (hj : 3 ≤ j) :
@@ -250,23 +272,24 @@ theorem internal_def {R : L.Pt F → L.Pt F → Prop}
   obtain ⟨T0, d0, h0⟩ := internal (avail_Entry (C := (L.K F).toChain) 0) (j+2)
   obtain ⟨T1, d1, h1⟩ := internal (avail_Entry (C := (L.K F).toChain) 1) (j+2)
   obtain ⟨T2, d2, h2⟩ := internal hT (j+2+i)
-  refine ⟨fun k x y => ∃ c, (L.C k).D (j+2) c ∧ (T0 k x c ∧ T1 k y c) ∧ T2 k c (d.at_ k), fun k => ?_, fun x y hx hy => ?_⟩
+  refine ⟨fun k x y => ∃ c, (L.C k).D (L.e (j+2)) c ∧ (T0 k x c ∧ T1 k y c) ∧ T2 k c (d.at_ k), fun k => ?_, fun x y hx hy => ?_⟩
   · have a0 := d0 k; have a1 := d1 k; have a2 := d2 k
-    have aD := IList.def_D (C := L.C k) (j+2)
+    have aD := IList.def_D (C := L.C k) (L.e (j+2))
     show Dfn _; ar
   have up : ∀ {x}, (L.K F).D j x → (L.K F).D (j+2) x := mono (by omega)
   have code : ∀ c, (L.K F).Entry 0 x c → (L.K F).Entry 1 y c → (T c d ↔ R x y) := fun c a b =>
     h (cons x (cons y Fin.elim0)) c fun i => Fin.cases a (fun i => Fin.cases b (fun i => i.elim0) i) i
-  refine Iff.trans ?_ (Stages.big_ex (L := L.stages) (i := j+2)
+  refine Iff.trans ?_ (Levels.big_ex (L := L.levels) (i := L.e (j+2))
     (P := fun k c => (T0 k (x.at_ k) c ∧ T1 k (y.at_ k) c) ∧ T2 k c (d.at_ k))).symm
   constructor
   · intro r
     obtain ⟨c0, hc0⟩ := (L.K F).exists_code (cons x (cons y Fin.elim0))
     obtain ⟨c, hc, a, b⟩ := (avail_Entry (C := (L.K F).toChain) 0).flip.two_steps (avail_Entry 1).flip hj hx hy
       ⟨c0, hc0 0, hc0 1⟩
-    exact ⟨c, hc, F.and (F.and ((h0 _ _ (up hx) hc).1 a) ((h1 _ _ (up hy) hc).1 b))
+    exact ⟨c, K_D.1 hc, F.and (F.and ((h0 _ _ (up hx) hc).1 a) ((h1 _ _ (up hy) hc).1 b))
       ((h2 _ _ (mono (by omega) hc) (mono (by omega) hi)).1 ((code c a b).2 r))⟩
   · rintro ⟨c, hc, r⟩
+    have hc : (L.K F).D (j+2) c := K_D.2 hc
     obtain ⟨r1, r2⟩ := F.big_and.1 r
     obtain ⟨r0, r1⟩ := F.big_and.1 r1
     exact (code c ((h0 _ _ (up hx) hc).2 r0) ((h1 _ _ (up hy) hc).2 r1)).1

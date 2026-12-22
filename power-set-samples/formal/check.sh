@@ -29,7 +29,7 @@ fi
 chain Interpretation Axioms
 join "$lists" "$model" "$edges" "$codes"
 build Motion & motion=$!
-build Lists
+chain Lists Levels
 if [ -n "${MATHLIB_PATH:-}" ]; then
     (with_mathlib Ordinals) & ordinals=$!
     (with_mathlib Compactness) & compact=$!
@@ -41,7 +41,7 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     (with_mathlib Simplex) & simplex=$!
 fi
 join "$motion"
-build OneMotion
+chain Origin OneMotion
 lean -DwarningAsError=true Audit.lean > "$temp/audit" || { cat "$temp/audit"; exit 1; }
 diff -u axioms.txt "$temp/audit"
 echo "Lean modules and axiom reports OK"
@@ -62,15 +62,17 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     join "$strength"
     build EdgeArithmetic & edge=$!
     build ArithmeticStandard & standard=$!
+    build MotionArithmetic & motion=$!
     join "$finite"
     chain UpperBound Reserve
-    join "$edgelists" "$edge" "$standard"
-    build EdgeThreshold & threshold=$!
+    join "$edgelists" "$edge" "$standard" "$motion"
+    chain EdgeThreshold MotionThreshold & threshold=$!
+    build Standard & finite=$!
     build EdgeStandard
-    join "$threshold"
+    join "$threshold" "$finite"
     lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib" || { cat "$temp/audit-mathlib"; exit 1; }
     diff -u axioms-mathlib.txt "$temp/audit-mathlib"
     echo "Mathlib modules OK"
 else
-    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists and the twenty-three modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
+    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists and the twenty-six modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
 fi

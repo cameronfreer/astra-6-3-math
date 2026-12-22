@@ -195,11 +195,22 @@ theorem EventualOf.selection {P : ∀ {d}, IList N d → Prop} (h : EventualOf N
   obtain ⟨x, hx, _⟩ := unb 0
   exact key d le_rfl _ (fun _ _ => hx) (h d x (pos x hx))
 
+/-- Stages for the lists give chains, if their ultraproducts have rows satisfying
+the two principles. -/
+noncomputable def ILists0.stageChains {s : ℕ} (L : ILists0 N) (good : ∀ k, (L.C k).Good)
+    (rows : ∀ F, SetRows ((⟨fun k => IList.stage (good k), L.long⟩ : Stages N).base F) s) : L.Chains s where
+  K F := ⟨_, rows F⟩
+  e := id
+  le_e _ := le_rfl
+  lt_eq _ := rfl
+  D_eq _ _ := rfl
+  def_vis F R h j := L.internal_vis (fun k => (IList.stage (good k)).tables)
+    (fun k B h => by obtain ⟨_, _, _, df, _⟩ := h; exact df 1) (h j j).1
+
 /-- For each sentence there is a universe with the same truth value, if the
-ultraproducts of lists with `P` have rows satisfying the two principles. -/
+lists with `P` give chains. -/
 theorem SelectionOf.universe {P : ∀ {d}, IList N d → Prop} {s} (h : SelectionOf N P)
-    (good : ∀ {d} {C : IList N d}, P C → C.Good)
-    (rows : ∀ L : ILists0 N, (∀ k, P (L.C k)) → ∀ F, SetRows (L.stages.base F) s) (σ : ArFml Empty 0) :
+    (chains : ∀ L : ILists0 N, (∀ k, P (L.C k)) → L.Chains s) (σ : ArFml Empty 0) :
     ∃ (U : Type u) (K : SetChain U s), σ.Omega K.Mem ↔ σ.True N := by
   let R (a b : N) := (a + 1) * (a + 1) ≤ b ∧ Grow N σ a b
   have dR : D2 R := by
@@ -213,14 +224,14 @@ theorem SelectionOf.universe {P : ∀ {d}, IList N d → Prop} {s} (h : Selectio
   choose C pass hX using fun d => h d X dX pos unb
   have step : ∀ k i, i < k → R ((C k).n i) ((C k).n (i+1)) := fun k i hi =>
     rel _ _ (hX k i (by omega)) (hX k (i+1) (by omega)) ((C k).grow hi)
-  let L0 : ILists0 N := ⟨id, fun _ => le_rfl, C, fun k => good (pass k), fun k i hi => (step k i hi).1⟩
-  let L : ILists N s := ⟨L0, rows L0 pass⟩
+  let L0 : ILists0 N := ⟨id, fun _ => le_rfl, C, fun k i hi => (step k i hi).1⟩
+  let L : ILists N s := ⟨L0, chains L0 pass⟩
   exact ⟨_, L.K ultra, ILists.omega_iff (L := L) σ fun k i hi => (step k i hi).2⟩
 
 theorem Selection.universe {s} (h : Selection N s) (σ : ArFml Empty 0) :
     ∃ (U : Type u) (K : SetChain U s), σ.Omega K.Mem ↔ σ.True N :=
-  SelectionOf.universe h (fun h => h.good)
-    (fun L p F => (L.stages.chain F fun k => (p k).stage_six).toSetChain.toSetRows) σ
+  SelectionOf.universe h (fun L p => L.stageChains (fun k => (p k).good) fun F =>
+    (Stages.chain _ F fun k => (p k).stage_six).toSetChain.toSetRows) σ
 
 /-- **Every model of the selection scheme with positive delay satisfies the
 arithmetic theorems of ZFC.** -/
