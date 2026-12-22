@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last nine modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those nine, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last eighteen modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those eighteen, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -36,6 +36,15 @@ Lean 4.36.0. The last nine modules in the table use Mathlib. The others use no e
 | [Isometry](Isometry.lean) | Any table on a simplex as distances to its image under a motion of order three |
 | [Motions](Motions.lean) | The Euclidean rule `Motions.Passes`, `path_iff`, and the resulting models |
 | [MotionLists](MotionLists.lean) | Simplices with the prescribed Gram matrix, and lists satisfying the Euclidean rule |
+| [Arithmetic](Arithmetic.lean) | Models of PA (`Peano`), definability with parameters and the tactic `ar`, leastness and collection |
+| [Sums](Sums.lean) | Sums inside a model of PA, and the relation space of clause (b) for a certified cycle |
+| [Internal](Internal.lean) | The six-vertex rule inside a model of PA, `IList.Passes`, and its reduction to integer tables |
+| [Stages](Stages.lean) | The ultraproduct of `Lists` for labels of any type |
+| [Omega](Omega.lean) | Truth of an arithmetic sentence at the natural numbers of a universe, `ZFCProves`, `exists_translation` |
+| [Match](Match.lean) | The interpreted natural numbers are a cut in the ultrapower, with the same addition and multiplication. `omega_iff` |
+| [Coding](Coding.lean) | Codes for finite definable sets, and the iterates of a definable function |
+| [ArithmeticStrength](ArithmeticStrength.lean) | The selection and eventual schemes, `zfc_arithmetic` and `zfcMinus_arithmetic` |
+| [ArithmeticStandard](ArithmeticStandard.lean) | `selection`, the scheme in the standard model |
 
 ## Reading the main theorems
 
@@ -43,7 +52,11 @@ The three rules have parallel statements, for the six-vertex rule in `Compactnes
 
 `zfc_of_lists` assumes that for each `m` some list of length at least `m` passes with delay `s ≥ 1`, and gives a model of ZFC. `Choice.Passes` states clauses (i), (a) and (b) for all tables generated from constants, order and nonincidence over the integers. A list that passes with the rational spaces of the papers also passes here, because there are fewer faces to test. The statement does not mention PA or definable classes. `exists_list` proves the hypothesis, and Lean can prove the conclusion directly, so the substance is the construction `Lists.chain` followed by `SetChain.zfc`.
 
-The proof goes through `SetChain`, with an ultraproduct in place of a nonstandard list. `SetChain.zfc` takes a `SetChain U s` with `1 ≤ s` and proves the ZFC axioms for a relation on part of `U`. For `s = 0`, `SetChain.zfcMinus` gives all of them except Power Set. The number `s` is the delay in the papers, so `s = 0` stops at the third sample.
+`zfc_arithmetic` concerns a model `N` of PA. `Selection N s` says that for every standard `d` each unbounded class of positive numbers, definable with parameters, contains the sizes of a passing list of length `d+1`. If `1 ≤ s`, then `N` satisfies every sentence `σ` with `ZFCProves σ`, that is, true at the natural numbers of every model of ZFC. By `exists_translation` this is truth of one sentence of set theory, so by completeness it means that ZFC proves `σ`. Completeness is not formalized, and neither is a syntactic derivation from PA. `zfcMinus_arithmetic` is the version for every `s` without Power Set, and both have versions for the eventual scheme.
+
+`IList.Passes` differs from the rule of the papers in ways that only weaken the hypothesis. The tables are those obtained in finitely many steps from the generators, with natural entries in `N`, and the number of upper labels is free. Clause (b) states its hypothesis through relations with entries in `N`, given as differences.
+
+The proofs of `zfc_of_lists` and `zfcMinus_of_lists` go through `SetChain`, with an ultraproduct in place of a nonstandard list. `SetChain.zfc` takes a `SetChain U s` with `1 ≤ s` and proves the ZFC axioms for a relation on part of `U`. For `s = 0`, `SetChain.zfcMinus` gives all of them except Power Set. The number `s` is the delay in the papers, so `s = 0` stops at the third sample.
 
 `ClauseChain` adds to `Chain` a limit label, a greatest label in each sample, rows above the old maximum, the empty row and clause (b). It gives a `SetChain`. Clause (b) is assumed for faces that carry an explicit six-cycle, called a `Certificate`. `Cycle.relations` shows that on finite samples such a face satisfies the hypothesis in the papers.
 

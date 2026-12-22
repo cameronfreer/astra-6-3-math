@@ -34,13 +34,16 @@
 | Squares and motions of order three, [one Euclidean motion](../papers/Metric_rule.tex), Lemma 2 | [`exists_motion`](../formal/Isometry.lean), [`path_iff`](../formal/Motions.lean) | Uses Mathlib. Dimension $3N+2$, isometries of order three. The versions with all isometries, or with distances near a constant, are not stated. |
 | The projection in clause (b) and truncated rows, IV, Section 1 | [`affine_iff`, `six_iff`](../formal/Motions.lean) | For $Y$ above $K$. Affine relations with real coefficients agree with integral ones. |
 | The Euclidean rule gives models of set theory, and its lists exist | [`zfcMinus_of_lists`, `zfc_of_lists`](../formal/Motions.lean), [`exists_list`](../formal/MotionLists.lean) | Uses Mathlib. Faces are tested one column at a time, so a list that passes in the paper passes here. |
+| The interpreted natural numbers and their arithmetic, II, last section | [`omega_eq`, `num_iff`, `add_iff`, `mul_iff`, `omega_iff`](../formal/Match.lean) | Uses Mathlib. An ultrapower of the model replaces an elementary extension. The universe may depend on the sentence. |
+| Selection proves the arithmetic theorems of the set theory, I and II, lower bounds | [`zfc_arithmetic`, `zfcMinus_arithmetic`](../formal/ArithmeticStrength.lean) | Uses Mathlib. Stated for models of PA, with provability in set theory as truth in all models. Any delay at least one gives ZFC. The papers allow a global well-order without delay, and Lean uses ZFC without Power Set. |
+| The eventual scheme implies selection, II | [`Eventual.selection`](../formal/ArithmeticStrength.lean) | Uses Mathlib. |
+| The selection scheme holds in the standard model | [`selection`](../formal/ArithmeticStandard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
 
 ## Paper proofs only
 
 * Existence of passing lists of each standard length within the two set theories.
-* The interpreted arithmetic is that of the ambient model.
 * The upper bounds, including the reservation argument in [III](../papers/Unary_threshold.tex), Section 4.
-* The comparison of arithmetic and the interpretation in second-order arithmetic.
+* The lower bounds on arithmetic for diameter edges and for one repeated cost, and the interpretation in second-order arithmetic.
 * Failure of the one-stage bound, which assumes consistency of ZFC.
 * That the condition on affine relations in clause (b) recognizes iterated pyramids over the cyclic four-polytope with six vertices.
 * Faces of the hull in a product of several copies. Lean tests one column at a time.

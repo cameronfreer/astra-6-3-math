@@ -14,7 +14,9 @@ The step from three to four samples rests on a bound for common witnesses ([Lemm
 
 **One repeated cost suffices.** For the rule with squares in place of products, Lean proves the [same implications](formal/MotionExistence.lean) and that lists exist. This is the matrix form of [One label and one motion](papers/One_motion_threshold.pdf). Lean also proves that for a simplex in dimension $3N+2$ it is [equivalent](formal/Motions.lean) to the condition on shortest broken paths under isometries of order three, and that [lists satisfying the Euclidean rule](formal/MotionLists.lean) exist.
 
-The equivalences with arithmetic theories are paper proofs. Lean does check that [passing lists exist](formal/Existence.lean) at every length and for every delay, with sizes in any unbounded set. That proof uses more than ZFC, so it does not give the upper bounds, and strictness is not formalized. Since Lean's logic already proves that ZFC has a model, the content of these implications is the construction from the lists.
+**Lean also proves the lower bounds on arithmetic for the rule with three tests.** Take any model of PA in which every unbounded definable class contains passing lists of each standard length. It satisfies [every arithmetic theorem of ZFC](formal/ArithmeticStrength.lean) when the projection uses the fourth sample, and every one of ZFC without Power Set when it stops at the third. The natural numbers of the interpreted universe are matched with a cut in an ultrapower of the given model. The scheme [holds in the standard model](formal/ArithmeticStandard.lean).
+
+The upper bounds, that these theories prove each instance of the schemes, are paper proofs, and strictness is not formalized. Lean does check that [passing lists exist](formal/Existence.lean) at every length and for every delay, with sizes in any unbounded set, but that proof uses more than ZFC. Since Lean's logic already proves that ZFC has a model, the content of the theorems giving models of set theory is the construction from the lists. The theorem on arithmetic has no such shortcut, because its conclusion concerns an arbitrary model of PA.
 
 | Paper | Contribution |
 | --- | --- |

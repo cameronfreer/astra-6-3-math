@@ -9,6 +9,8 @@ trap 'rm -rf "$temp"' EXIT
 export LEAN_PATH="$temp"
 build() { lean -DwarningAsError=true -o "$temp/$1.olean" "$1.lean"; }
 chain() { for mod in "$@"; do build "$mod"; done; }
+# The same with Mathlib available.
+with_mathlib() { export LEAN_PATH="$temp:$MATHLIB_PATH"; chain "$@"; }
 join() { for pid in "$@"; do wait "$pid"; done; }
 # Independent branches of the import graph run together.
 build SetTheory & sets=$!
@@ -20,10 +22,23 @@ chain Squares Codes & codes=$!
 build Edges & edges=$!
 chain Bounds Subsets
 join "$sets"
+if [ -n "${MATHLIB_PATH:-}" ]; then
+    (with_mathlib Isometry) & isometry=$!
+    (with_mathlib Arithmetic Omega Coding) & omega=$!
+fi
 chain Interpretation Axioms
 join "$lists" "$model" "$edges" "$codes"
 build Motion & motion=$!
 build Lists
+if [ -n "${MATHLIB_PATH:-}" ]; then
+    (with_mathlib Ordinals) & ordinals=$!
+    (with_mathlib Compactness) & compact=$!
+    join "$omega"
+    (with_mathlib Sums Internal Stages Match) & match=$!
+    join "$ordinals" "$compact"
+    (with_mathlib Existence) & existence=$!
+    (with_mathlib Simplex) & simplex=$!
+fi
 join "$motion"
 build OneMotion
 lean -DwarningAsError=true Audit.lean > "$temp/audit" || { cat "$temp/audit"; exit 1; }
@@ -31,21 +46,18 @@ diff -u axioms.txt "$temp/audit"
 echo "Lean modules and axiom reports OK"
 if [ -n "${MATHLIB_PATH:-}" ]; then
     export LEAN_PATH="$temp:$MATHLIB_PATH"
-    build Ordinals & ordinals=$!
-    build Isometry & isometry=$!
-    build Compactness
-    join "$ordinals"
-    build Existence & existence=$!
-    build Simplex
     join "$existence"
+    build MotionExistence & motionlists=$!
+    join "$simplex"
     build EdgeExistence & edgelists=$!
-    build MotionExistence
-    join "$isometry"
+    join "$match"
+    chain ArithmeticStrength ArithmeticStandard & strength=$!
+    join "$isometry" "$motionlists"
     chain Motions MotionLists
-    join "$edgelists"
+    join "$edgelists" "$strength"
     lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib" || { cat "$temp/audit-mathlib"; exit 1; }
     diff -u axioms-mathlib.txt "$temp/audit-mathlib"
     echo "Mathlib modules OK"
 else
-    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions and MotionLists SKIPPED (MATHLIB_PATH is not set)"
+    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists and the nine modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
 fi

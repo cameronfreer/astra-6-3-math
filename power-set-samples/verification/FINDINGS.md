@@ -16,11 +16,13 @@
 * The Power Set step for one motion can be separated from the cuts. Any family of rows nested below $h$ is copied with each $d\le h$ replaced by a label for $\{d\}$, and the two-stage bound applies to the copies.
 * One list passes both the six-vertex rule and the rule with one motion, for every delay.
 * The configuration of three copies has an explicit Gram matrix. If all vertices have norm $r$ from a common centre, products $r^2+1$ minus half the squared distance within copies and zero between them are positive definite, and small changes keep them so. Centring at the centroid saves the last dimension, so no equilateral triangle is needed.
+* For the lower bounds on arithmetic it is enough to test tables obtained in finitely many steps from the generators, and in them only entries at a standard distance from each other. The large diagonal of the Gram matrix is removed first.
+* The universe can be chosen after the arithmetic sentence. Then only finitely many existential formulas need witnesses in the next size, and no truth definition or elementary diagram is used.
 
 ## Open checks
 
 * Independent review of [III](../papers/Unary_threshold.tex), Section 4, where two places are filled after the next size is known.
-* Formalization of the comparison of arithmetic, including the upper bounds in the right set theories.
+* Formalization of the upper bounds in the right set theories, and of the lower bounds on arithmetic for the other two rules.
 * Diameter edges with arbitrary lengths, where real tables replace integer ones.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.

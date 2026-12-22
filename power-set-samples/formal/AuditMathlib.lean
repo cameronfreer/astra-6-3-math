@@ -2,6 +2,7 @@ import Ordinals
 import Compactness
 import EdgeExistence
 import MotionLists
+import ArithmeticStandard
 
 /-! Axiom reports for the files that use Mathlib. -/
 
@@ -28,3 +29,19 @@ import MotionLists
 #print axioms Samples.Motions.zfc_of_lists
 #print axioms Samples.Motions.exists_list
 #print axioms Samples.Motions.unbounded
+#print axioms Samples.Peano.exists_code
+#print axioms Samples.Peano.exists_sparse
+#print axioms Samples.isix_of_certificate
+#print axioms Samples.IList.stage
+#print axioms Samples.Stages.chain
+#print axioms Samples.exists_translation
+#print axioms Samples.ILists.omega_eq
+#print axioms Samples.ILists.add_iff
+#print axioms Samples.ILists.mul_iff
+#print axioms Samples.ILists.omega_iff
+#print axioms Samples.Eventual.selection
+#print axioms Samples.zfc_arithmetic
+#print axioms Samples.zfcMinus_arithmetic
+#print axioms Samples.zfc_arithmetic_eventual
+#print axioms Samples.zfcMinus_arithmetic_eventual
+#print axioms Samples.Existence.selection
