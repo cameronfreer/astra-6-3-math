@@ -31,6 +31,9 @@
 | The rule with one motion gives a `SetChain`, IV | [`MotionChain.toSetChain`](../formal/Motion.lean) | The chain takes every sixth sample. Clause (b) is used on the original ones. The Power Set step differs from the paper's. |
 | Removal of the origin, [one Euclidean motion](../papers/Metric_rule.tex), Section 3 | [`Pos.lt`, `Pos.first`, `Pos.sq`](../formal/OneMotion.lean) | Finite lists. The tables are the integer ones in the least rational spaces. |
 | Lists for one motion give models of set theory, and exist | [`zfcMinus_of_motion_lists`, `zfc_of_motion_lists`, `exists_motion_list`](../formal/MotionExistence.lean) | Uses Mathlib. The remarks on content and metatheory apply. The rule is stated with squares of the Gram table. |
+| Squares and motions of order three, [one Euclidean motion](../papers/Metric_rule.tex), Lemma 2 | [`exists_motion`](../formal/Isometry.lean), [`path_iff`](../formal/Motions.lean) | Uses Mathlib. Dimension $3N+2$, isometries of order three. The versions with all isometries, or with distances near a constant, are not stated. |
+| The projection in clause (b) and truncated rows, IV, Section 1 | [`affine_iff`, `six_iff`](../formal/Motions.lean) | For $Y$ above $K$. Affine relations with real coefficients agree with integral ones. |
+| The Euclidean rule gives models of set theory, and its lists exist | [`zfcMinus_of_lists`, `zfc_of_lists`](../formal/Motions.lean), [`exists_list`](../formal/MotionLists.lean) | Uses Mathlib. Faces are tested one column at a time, so a list that passes in the paper passes here. |
 
 ## Paper proofs only
 
@@ -39,5 +42,6 @@
 * The upper bounds, including the reservation argument in [III](../papers/Unary_threshold.tex), Section 4.
 * The comparison of arithmetic and the interpretation in second-order arithmetic.
 * Failure of the one-stage bound, which assumes consistency of ZFC.
-* The equivalence of squares with shortest broken paths under one Euclidean motion of order three.
+* That the condition on affine relations in clause (b) recognizes iterated pyramids over the cyclic four-polytope with six vertices.
+* Faces of the hull in a product of several copies. Lean tests one column at a time.
 * The diameter-edge condition with arbitrary lengths or affine dependences, and its reformulation by shortest paths.

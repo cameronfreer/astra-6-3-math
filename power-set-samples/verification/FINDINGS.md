@@ -15,6 +15,7 @@
 * Every sixth sample of a chain for one motion satisfies the rule with two costs, after enlarging the tables to all bounded ones with available level sets. The formula interpretation is then the same.
 * The Power Set step for one motion can be separated from the cuts. Any family of rows nested below $h$ is copied with each $d\le h$ replaced by a label for $\{d\}$, and the two-stage bound applies to the copies.
 * One list passes both the six-vertex rule and the rule with one motion, for every delay.
+* The configuration of three copies has an explicit Gram matrix. If all vertices have norm $r$ from a common centre, products $r^2+1$ minus half the squared distance within copies and zero between them are positive definite, and small changes keep them so. Centring at the centroid saves the last dimension, so no equilateral triangle is needed.
 
 ## Open checks
 

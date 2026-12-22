@@ -32,6 +32,7 @@ echo "Lean modules and axiom reports OK"
 if [ -n "${MATHLIB_PATH:-}" ]; then
     export LEAN_PATH="$temp:$MATHLIB_PATH"
     build Ordinals & ordinals=$!
+    build Isometry & isometry=$!
     build Compactness
     join "$ordinals"
     build Existence & existence=$!
@@ -39,10 +40,12 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     join "$existence"
     build EdgeExistence & edgelists=$!
     build MotionExistence
+    join "$isometry"
+    chain Motions MotionLists
     join "$edgelists"
     lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib" || { cat "$temp/audit-mathlib"; exit 1; }
     diff -u axioms-mathlib.txt "$temp/audit-mathlib"
     echo "Mathlib modules OK"
 else
-    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence and MotionExistence SKIPPED (MATHLIB_PATH is not set)"
+    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions and MotionLists SKIPPED (MATHLIB_PATH is not set)"
 fi

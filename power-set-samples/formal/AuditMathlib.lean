@@ -1,7 +1,7 @@
 import Ordinals
 import Compactness
 import EdgeExistence
-import MotionExistence
+import MotionLists
 
 /-! Axiom reports for the files that use Mathlib. -/
 
@@ -21,3 +21,10 @@ import MotionExistence
 #print axioms Samples.zfc_of_motion_lists
 #print axioms Samples.Existence.exists_motion_list
 #print axioms Samples.unbounded_motion
+#print axioms Samples.Isometry.exists_motion
+#print axioms Samples.Motions.path_iff
+#print axioms Samples.Motions.Passes.oneMotion
+#print axioms Samples.Motions.zfcMinus_of_lists
+#print axioms Samples.Motions.zfc_of_lists
+#print axioms Samples.Motions.exists_list
+#print axioms Samples.Motions.unbounded

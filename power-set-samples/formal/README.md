@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last six modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those six, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last nine modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those nine, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -33,10 +33,13 @@ Lean 4.36.0. The last six modules in the table use Mathlib. The others use no ex
 | [Simplex](Simplex.lean) | The diameter-edge condition in Euclidean space, `Edge.Passes`, and the resulting models |
 | [EdgeExistence](EdgeExistence.lean) | Simplices with the two lengths, and lists satisfying the condition |
 | [MotionExistence](MotionExistence.lean) | Lists for one motion, and the resulting models |
+| [Isometry](Isometry.lean) | Any table on a simplex as distances to its image under a motion of order three |
+| [Motions](Motions.lean) | The Euclidean rule `Motions.Passes`, `path_iff`, and the resulting models |
+| [MotionLists](MotionLists.lean) | Simplices with the prescribed Gram matrix, and lists satisfying the Euclidean rule |
 
 ## Reading the main theorems
 
-The three rules have parallel statements, for the six-vertex rule in `Compactness` and `Existence` for diameter edges in `Simplex` and `EdgeExistence`, and for one motion in `MotionExistence`.
+The three rules have parallel statements, for the six-vertex rule in `Compactness` and `Existence`, for diameter edges in `Simplex` and `EdgeExistence`, and for one motion in `MotionExistence`. For motions in Euclidean space see `Motions` and `MotionLists`.
 
 `zfc_of_lists` assumes that for each `m` some list of length at least `m` passes with delay `s ≥ 1`, and gives a model of ZFC. `Choice.Passes` states clauses (i), (a) and (b) for all tables generated from constants, order and nonincidence over the integers. A list that passes with the rational spaces of the papers also passes here, because there are fewer faces to test. The statement does not mention PA or definable classes. `exists_list` proves the hypothesis, and Lean can prove the conclusion directly, so the substance is the construction `Lists.chain` followed by `SetChain.zfc`.
 
@@ -49,3 +52,5 @@ The proof goes through `SetChain`, with an ultraproduct in place of a nonstandar
 `Rule` assumes no finiteness. A `Chain` satisfies the conditions at every natural stage and is meant for the standard stages of a nonstandard list. `Lists.base` obtains one from finite lists by an ultraproduct.
 
 `DiameterEdge` states what the geometric condition gives for singletons and for faces bounded by their anchor. `Edge.Passes` is the full condition. Its parameter `K i b` is the set of vertices spanning the target. `full` takes all labels up to `b`, and `sampled` those in one later sample. The projection is given by its linear part on differences of points, which has the same dimensions.
+
+`Motions.Passes` is the rule of the one-motion paper in Euclidean space. A table is visible if it is an affine function of the points `p i x y`. The simplex `u` has the Gram matrix given by the rows. Clause `six` projects vertices onto the span of the earlier ones and states its hypothesis through affine relations, as in the papers, without recognizing the polytope. The tests use the faces of one column `A · a`. The papers allow sums over several `a`, so they test more faces.
