@@ -1,3 +1,4 @@
+import Period32.Finish
 import Period32.Rigidity
 import Period32.Tail
 import Period32.Small

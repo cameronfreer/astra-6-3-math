@@ -100,82 +100,11 @@ inequalities. A common final multiplication by $x$ cancels. The
   $u_4=t*u_3=(t*x)*(t*u_2)$. Descending through the common left factor
   $t*x$ leaves $t*u_2$ and $u_2$ of combined length ten.
 
-The finite checks use Lean's kernel. The proof that the single inequality
-suffices stops at thirteen. The [all-length equivalence](Seven.md) gives
-existence at every length under unbounded periods, without identifying
-the exact minimum in general.
-
-## What remains at fourteen
-
-The following reduction is on paper. The kernel-checked result above
-ends at thirteen. Set $n=10$ in the [layer enumeration](Period32/Layers.lean)
-and count failed comparisons, including both orders for equal lengths.
-An exploratory evaluation gives twelve ordered pairs. **Three comparisons
-would suffice** after the following reductions.
-
-Write $1=x$, $i+1=i*x$ for the left-associated terms, and put
-$$
-s=4*2=5*5,\qquad v=4*3=s*5,\qquad
-w=3*2=4*4=v*5,\qquad r=5*u_2.
-$$
-These identities follow by left distributivity. In particular
-$u_2=2*2=3*3=w*4$.
-
-Suppose $u_{11}$ survives. Three pairs compare $r$ with
-$x*(x*(2*2))$, $x*(2*u_2)$ and $2*u_3$. All three left sides equal
-$u_4$ by absorption, reducing to length thirteen. A fourth pair compares
-$u_5=5*u_4$ with $r$. Descent through $5$ suffices. A fifth has the
-form $u_3=x*b$ with $b$ obtained from $w$ by four right multiplications
-by $x$. Descend through $x$.
-
-For the next three pairs the following strict inequalities are useful
-in **any** table where $u_j$ survives for $j\ge 8$.
-$$
-s>6,\qquad 5*6=s*6=v*(s*x)>v*6=w*(v*x)>w*4=u_2.
-$$
-Here and below, to compare products in a given row, compare their
-columns in the table whose size is the row period. For every row used
-here the index has a representative of depth at most five, so $u_{j-1}$
-survives there. Both columns are nonzero in that table by the depth
-bound. First $5*5>5*1$ since $5>1$ there. For the two displayed strict
-steps use $s*x>6$ and $v*x>4$ there, both immediate by row growth from
-$s>5$ and $v>s$. All products in these comparisons have representatives
-of depth at most seven.
-
-* We have $r>5*6$ since $u_2=w*4>w>v>s>5$ in the smaller table.
-  Thus $r*u_2$ and $(r*x)*2$ both exceed $u_2$ by row growth.
-* Compare $u_4$ with $s*u_2$. Absorption and distribution give
-  $u_4=5*(4*u_2)=5*(5*s)=s*(5*s)$. Descend through $s$. In that
-  smaller table $5*s>5*6>u_2$, using $s>6$ one level further down.
-
-The final four ordered pairs include both orientations of the last row
-below. For each row it would suffice to show that equality in a table
-where $u_{11}$ survives implies universal validity.
-
-| First side | Second side |
-|---|---|
-| $u_4$ | $6*u_2$ |
-| $x*(x*4)$ | $r$ |
-| $u_2*(u_2*x)$ | $(x*((u_2*x)*x))*x$ |
-
-To reproduce the exploratory list, the following can be run with the
-compiled supplement on Lean's search path. Juxtaposition denotes the
-operation in the printed trees.
-
-```lean
-import Period32.Compare
-open Period32.Power Q5Bounds
-def showT : LDTerm → String
-  | .gen => "x"
-  | .app a b => "(" ++ showT a ++ showT b ++ ")"
-def unresolved (n : Nat) := ((List.range (n+3)).flatMap fun i ↦
-    if 2 ≤ i ∧ 2*i ≤ n+2 then
-      (Check.trees (n+3) i).flatMap fun a ↦
-        (Check.trees (n+3) (n+2-i)).filterMap fun b ↦
-          if Search.comparePair n a b then none else some (showT a,showT b)
-    else [])
-#eval (unresolved 10)
-```
+The finite checks use Lean's kernel. The [all-length equivalence](Seven.md)
+gives existence at every length under unbounded periods. The
+[extension to fourteen](Returns.md) resolves the twelve ordered pairs
+left by this bounded comparison procedure. It also gives an exact
+result for every length when one side is the variable.
 
 ## Allowing collisions
 
