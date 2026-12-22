@@ -14,6 +14,10 @@ Uniqueness here is syntactic, before imposing any algebraic identities.
 The index $k$ can be arbitrarily large if the Laver periods are unbounded.
 The [proof in Lean](Period32/Returns.lean) has no length cutoff.
 
+[One comparison orders exponentially many bracketings](Spines.md) extends
+the return criterion to mixed combs at every length and to all equations
+with a fully left-associated side.
+
 ## The exact size for every length
 
 Count leaves on both sides of an equation. A return test through length

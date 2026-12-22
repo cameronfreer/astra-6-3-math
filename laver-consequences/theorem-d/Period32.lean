@@ -1,3 +1,4 @@
+import Period32.Dictionary
 import Period32.Finish
 import Period32.Rigidity
 import Period32.Tail
@@ -50,3 +51,27 @@ theorem algebraic (failure : ∃ s, Fails s) :
   exact ⟨exact_iff.mpr h,fun d ↦ (refutation h d).1,contradiction h⟩
 
 end Period32
+
+namespace Period32.Power.Spine
+open Q5Bounds Q5
+
+/-- Through fourteen occurrences the two mixed combs also certify the
+test for arbitrary equations at the same point. -/
+theorem pairTest {k : Nat} (bound : k + 2 ≤ 11) {X : Type}
+    {op : X → X → X} {x : X} (ld : LD op)
+    (ret : ∃ j : Nat, 0 < j ∧ (fun y ↦ op y x)^[j] x = x) :
+    Tests op x (k+2+3) ↔
+    (word (allLeft (k+2))).eval op x ≠ (word (twoRight k)).eval op x :=
+  (tests_iff_noReturn bound ld ret).trans
+    ((separate_iff ld ret k).symm.trans (singlePair ld ret k))
+
+/-- The sixteen six-leaf mixed combs have the same size spectrum as
+the test for all equations through seven occurrences. -/
+theorem sixLeaves {m : Nat} : LevelSize 4 m ↔ Fits 7 m :=
+  sizes.trans (sizes14 (n:=4) (by decide)).symm
+
+theorem sixLeafMinimum (h : Hit) :
+    LevelSize 4 (2^q5 h) ∧ ∀ m, LevelSize 4 m → 2^q5 h ≤ m :=
+  ⟨sixLeaves.mpr (minSeven h).1, fun m ok ↦ (minSeven h).2 m (sixLeaves.mp ok)⟩
+
+end Period32.Power.Spine

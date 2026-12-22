@@ -16,7 +16,7 @@ Write $M(k)$ for the minimum size of a successful test through length $k$, when 
 
 The first five values are unconditional. A seven-letter test exists **if and only if** some Laver table has first-row period at least 32. The last value uses the least exponent $q(5)$ at which this happens. The minimum is over all finite systems satisfying the stated conditions, including those containing elements outside the orbit of $x$.
 
-[Each additional occurrence through fourteen](Returns.md) applies $q$ once more to the exponent. At every one of these lengths a single failed equation certifies the whole test.
+[Each additional occurrence through fourteen](Returns.md) applies $q$ once more to the exponent. At every one of these lengths a single failed equation certifies the whole test. At length seven the same threshold separates [sixteen bracketings of six leaves](Spines.md).
 
 The jump disappears if we allow **one collision**. A [12-element example](Period32/Tail.lean) works through length seven with exactly one unordered pair of distinct inputs having the same right product with $x$. The same construction works through eight on 34 elements. With no restriction on collisions, [ten elements](Period32/Relaxed.lean) suffice through seven. These are upper bounds.
 
