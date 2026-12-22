@@ -3,6 +3,7 @@ import Compactness
 import EdgeExistence
 import MotionLists
 import ArithmeticStandard
+import UpperBound
 
 /-! Axiom reports for the files that use Mathlib. -/
 
@@ -45,3 +46,16 @@ import ArithmeticStandard
 #print axioms Samples.zfc_arithmetic_eventual
 #print axioms Samples.zfcMinus_arithmetic_eventual
 #print axioms Samples.Existence.selection
+#print axioms Samples.Uni.mem_ind
+#print axioms Samples.Uni.recursion
+#print axioms Samples.Uni.reflect
+#print axioms Samples.Uni.exists_rows
+#print axioms Samples.Om.omega_iff
+#print axioms Samples.Om.d2_of_cl
+#print axioms Samples.Shadow.passes
+#print axioms Samples.Uni.exists_good
+#print axioms Samples.eventual_omega
+#print axioms Samples.selection_omega
+#print axioms Samples.SelectionProves.zfc
+#print axioms Samples.selection_iff_zfc
+#print axioms Samples.eventual_iff_zfc

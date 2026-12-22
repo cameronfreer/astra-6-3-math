@@ -18,11 +18,13 @@
 * The configuration of three copies has an explicit Gram matrix. If all vertices have norm $r$ from a common centre, products $r^2+1$ minus half the squared distance within copies and zero between them are positive definite, and small changes keep them so. Centring at the centroid saves the last dimension, so no equilateral triangle is needed.
 * For the lower bounds on arithmetic it is enough to test tables obtained in finitely many steps from the generators, and in them only entries at a standard distance from each other. The large diagonal of the Gram matrix is removed first.
 * The universe can be chosen after the arithmetic sentence. Then only finitely many existential formulas need witnesses in the next size, and no truth definition or elementary diagram is used.
+* The upper bound for ZFC needs no definable well-ordering of the universe. Let the rows list, for each ordinal in turn, the classes given by types of a fixed rank in the rows so far. This is a recursion on ordinals. Reflection makes every bounded class of that rank a row arbitrarily late, and Power Set gives two labels with the same row below any bound.
+* That construction does not use the axiom of well-orderings.
 
 ## Open checks
 
 * Independent review of [III](../papers/Unary_threshold.tex), Section 4, where two places are filled after the next size is known.
-* Formalization of the upper bounds in the right set theories, and of the lower bounds on arithmetic for the other two rules.
+* Formalization of the upper bound without Power Set, of padding to equally many lower and upper labels in the one for ZFC, and of the comparison of arithmetic for the other two rules.
 * Diameter edges with arbitrary lengths, where real tables replace integer ones.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.

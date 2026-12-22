@@ -35,6 +35,7 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     (with_mathlib Compactness) & compact=$!
     join "$omega"
     (with_mathlib Sums Internal Stages Match) & match=$!
+    (with_mathlib Universe Ords OmegaModel) & universe=$!
     join "$ordinals" "$compact"
     (with_mathlib Existence) & existence=$!
     (with_mathlib Simplex) & simplex=$!
@@ -48,16 +49,21 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     export LEAN_PATH="$temp:$MATHLIB_PATH"
     join "$existence"
     build MotionExistence & motionlists=$!
+    join "$universe"
+    build Rows & rows=$!
     join "$simplex"
     build EdgeExistence & edgelists=$!
     join "$match"
     chain ArithmeticStrength ArithmeticStandard & strength=$!
+    join "$rows"
+    chain Shadow FiniteSets & finite=$!
     join "$isometry" "$motionlists"
     chain Motions MotionLists
-    join "$edgelists" "$strength"
+    join "$edgelists" "$strength" "$finite"
+    build UpperBound
     lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib" || { cat "$temp/audit-mathlib"; exit 1; }
     diff -u axioms-mathlib.txt "$temp/audit-mathlib"
     echo "Mathlib modules OK"
 else
-    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists and the nine modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
+    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists and the sixteen modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
 fi

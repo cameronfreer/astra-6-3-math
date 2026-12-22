@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last eighteen modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those eighteen, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last twenty-five modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those twenty-five, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -45,6 +45,13 @@ Lean 4.36.0. The last eighteen modules in the table use Mathlib. The others use 
 | [Coding](Coding.lean) | Codes for finite definable sets, and the iterates of a definable function |
 | [ArithmeticStrength](ArithmeticStrength.lean) | The selection and eventual schemes, `zfc_arithmetic` and `zfcMinus_arithmetic` |
 | [ArithmeticStandard](ArithmeticStandard.lean) | `selection`, the scheme in the standard model |
+| [Universe](Universe.lean) | Definable classes in a model of ZFC with the tactic `cl`, the schemas for them, and induction on membership |
+| [Ords](Ords.lean) | Ordinals in a model of ZFC. Least members, bounds, the pigeonhole principle, closure points and recursion |
+| [Rows](Rows.lean) | `exists_rows`, definable rows with late rows and two labels with the same row |
+| [OmegaModel](OmegaModel.lean) | The natural numbers of a model of ZFC are a model of PA, with the same truths |
+| [Shadow](Shadow.lean) | Lists that number samples of an order with rows pass the rule, inside any model of PA |
+| [FiniteSets](FiniteSets.lean) | Finite sets inside a model of ZFC, their enumerations, and answers to finitely many requests |
+| [UpperBound](UpperBound.lean) | `eventual_omega`, `selection_omega` and `selection_iff_zfc` |
 
 ## Reading the main theorems
 
@@ -54,7 +61,9 @@ The three rules have parallel statements, for the six-vertex rule in `Compactnes
 
 `zfc_arithmetic` concerns a model `N` of PA. `Selection N s` says that for every standard `d` each unbounded class of positive numbers, definable with parameters, contains the sizes of a passing list of length `d+1`. If `1 ≤ s`, then `N` satisfies every sentence `σ` with `ZFCProves σ`, that is, true at the natural numbers of every model of ZFC. By `exists_translation` this is truth of one sentence of set theory, so by completeness it means that ZFC proves `σ`. Completeness is not formalized, and neither is a syntactic derivation from PA. `zfcMinus_arithmetic` is the version for every `s` without Power Set, and both have versions for the eventual scheme.
 
-`IList.Passes` differs from the rule of the papers in ways that only weaken the hypothesis. The tables are those obtained in finitely many steps from the generators, with natural entries in `N`, and the number of upper labels is free. Clause (b) states its hypothesis through relations with entries in `N`, given as differences.
+`selection_iff_zfc` is the converse direction as well. `SelectionProves s σ` says that `σ` holds in every model of PA with `Selection N s`, and for `1 ≤ s` this is equivalent to `ZFCProves σ`. The new part is `selection_omega`. Given any model of ZFC, `exists_rows` defines rows on its ordinals and `St.next` builds samples that are finite in the sense of the model, one for each standard stage. `Shadow.passes` then checks the tests. Every existence claim is made inside the given model, using its own axioms.
+
+`IList.Passes` differs from the rule of the papers in ways that only weaken the condition. This helps in `zfc_arithmetic`, but makes `selection_omega` weaker than its counterpart for the rule of the papers. The tables are those obtained in finitely many steps from the generators, with natural entries in `N`, and the number of upper labels is free. Clause (b) states its hypothesis through relations with entries in `N`, given as differences.
 
 The proofs of `zfc_of_lists` and `zfcMinus_of_lists` go through `SetChain`, with an ultraproduct in place of a nonstandard list. `SetChain.zfc` takes a `SetChain U s` with `1 ≤ s` and proves the ZFC axioms for a relation on part of `U`. For `s = 0`, `SetChain.zfcMinus` gives all of them except Power Set. The number `s` is the delay in the papers, so `s = 0` stops at the third sample.
 
