@@ -12,6 +12,9 @@ $q(5)$ exists. If it does not exist, no finite example works.
 One more choice gives 32 bracketings on seven leaves and raises the
 minimum to $2^{q(q(5))}$, again whenever defined.
 
+For the [31 words through four choices](Across.md), four comparisons
+suffice and any example forces a period of at least 1024 somewhere.
+
 ## The theorem at every length
 
 Assume $a*(b*c)=(a*b)*(a*c)$ and that iterating $y\mapsto y*x$
@@ -146,7 +149,7 @@ Assume $u_h$ survives. The following facts hold for arbitrary bracketings.
   length gives a false equality, its only possible form up to symmetry
   is $u_{h+1}*x=x$. See [orbitTest_iff and nextOrbitCollision](Period32/OrbitTests.lean).
 
-For $2\le h\le11$, [pairTest](Period32.lean) also shows that the single
+For $2\le h\le12$, [pairTest](Period32.lean) also shows that the single
 comparison detects whether this point correctly tests **all** equations
-through $h+3$ leaves in total. Extending that last assertion to fifteen
+through $h+3$ leaves in total. Extending that last assertion to sixteen
 total leaves remains open here.

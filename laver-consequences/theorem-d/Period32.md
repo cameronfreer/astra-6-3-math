@@ -1,6 +1,6 @@
 # A short equation with a long first counterexample
 
-The [seven-letter version](Seven.md) gives an equivalent shorter equation and the first large minimum for finite tests. The [extension through fourteen occurrences](Returns.md) gives seven further exact minima and a uniqueness theorem for shortest returns at every length. [One comparison](Spines.md) determines the order of all mixed combs at a given length whenever the two values differ.
+The [seven-letter version](Seven.md) gives an equivalent shorter equation and the first large minimum for finite tests. The [extension through fifteen occurrences](Returns.md) gives eight further exact minima and a uniqueness theorem for shortest returns at every length. [One comparison](Spines.md) determines the order of all mixed combs at a given length whenever the two values differ.
 
 Let $*$ be any left-distributive operation, so $a*(b*c)=(a*b)*(a*c)$. Pick $x$ and form
 
@@ -47,4 +47,4 @@ With the [pinned Goucher checkout](README.md#reproduction), run the following fr
 python3 check.py "$deps/q5" --replay-period
 ```
 
-The checker builds the basic proof of D, verifies [118 axiom reports](AuditPeriod.lean) against the [record](../verification/period32-axioms.txt), and runs Lean’s kernel replay on the 40 Period32 modules with the imported environments trusted.
+The checker builds the basic proof of D, verifies [149 axiom reports](AuditPeriod.lean) against the [record](../verification/period32-axioms.txt), and runs Lean’s kernel replay on the 50 Period32 modules with the imported environments trusted.
