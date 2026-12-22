@@ -24,6 +24,8 @@ The step from three to four samples rests on a bound for common witnesses ([Lemm
 
 **Choice is not used in the upper bounds.** The lists are built in any model of ZF, or of ZF without Power Set and with Collection. Since the lower bounds give models with choice, the scheme shows that ZF and ZFC have the same arithmetic theorems, and Lean proves this [with](formal/UpperBound.lean) and [without](formal/Reserve.lean) Power Set. The fact for ZF is classical, by the constructible universe. This proof does not use that universe.
 
+**For three samples the sizes are known exactly.** Lists with sizes $a<b<e$ exist if and only if $b-a\ge4a+1$. Lean proves this [criterion](formal/Sizes.lean) for the rule with three tests and for one repeated cost, and shows that in longer lists each size is more than five times the one before, except possibly the last.
+
 Strictness is not formalized. Lean does check that [passing lists exist](formal/Existence.lean) at every length and for every delay, with sizes in any unbounded set, but that proof uses more than ZFC. Since Lean's logic already proves that ZFC has a model, the content of the theorems giving models of set theory is the construction from the lists. The theorems on arithmetic have no such shortcut, because they concern arbitrary models of PA and of set theory.
 
 | Paper | Contribution |

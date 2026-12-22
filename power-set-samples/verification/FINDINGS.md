@@ -30,9 +30,11 @@
 * The origin can be removed without using that labels are integers. The argument needs an order with a first label, samples that grow, and bounded tables.
 * In the standard model, tables with natural entries up to a constant and a positive factor give the same tests as integer tables.
 * No upper bound uses the axiom of well-orderings. With the lower bounds this shows that choice proves no new arithmetic, without the constructible universe.
+* The count for [three sizes](../papers/Unary_threshold.tex) applies at every sample followed by two others, so $n_{i+1}\ge5n_i+1$ there. The criterion is the same for one motion. For three sizes the configuration $a=1$, $b=6$ needs a separate argument, since the face tested by clause (b) then has only three rows and no relation of the required kind.
 
 ## Open checks
 
+* The least sizes for four or more samples. Products then give further tables at the second sample, and more rows are demanded.
 * Formalization of strictness.
 * Diameter edges with arbitrary lengths, where real tables replace integer ones.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.

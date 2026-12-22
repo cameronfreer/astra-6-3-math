@@ -54,13 +54,14 @@
 | The tests for one motion cover the least spaces, and any choice of spaces implies them | [`SqSpaces.least`, `oneMotion_iff`](../formal/MotionArithmetic.lean) | As for the rule with three tests, including the argument on paper. |
 | In the standard model these rules are those for finite lists | [`passes_iff_choice`, `oneMotion_iff_choice`](../formal/Standard.lean) | Uses Mathlib. For the rules with two costs and with one. |
 | The scheme for one motion holds in the standard model | [`motion_selection`](../formal/Standard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
+| The exact criterion for three sizes, III, last section | [`three_sizes`](../formal/Sizes.lean) | Uses Mathlib. Integer tables, one column at a time. Any delay. [`three_sizes_motion`](../formal/Sizes.lean) is the same for one motion and is not in the papers. |
+| Sizes of longer lists | [`Tests.grow`, `five_pow`](../formal/Sizes.lean) | Not in the papers. Necessary conditions only. The last size is not covered. |
 | Definable rows on the ordinals of a model of ZF without Power Set | [`exists_rows`](../formal/Rows.lean) | For types of a fixed standard rank. |
 | The selection scheme holds in the standard model | [`selection`](../formal/ArithmeticStandard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
 
 ## Paper proofs only
 
 * The comparison in III with set theory that has Replacement but not Collection.
-* The exact criterion for three sizes, III, last section.
 * The interpretation in second-order arithmetic.
 * Strictness, and failure of the one-stage bound, which assume consistency.
 * That the condition on affine relations in clause (b) recognizes iterated pyramids over the cyclic four-polytope with six vertices.

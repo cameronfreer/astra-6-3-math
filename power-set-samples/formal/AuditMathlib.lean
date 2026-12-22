@@ -8,6 +8,7 @@ import EdgeThreshold
 import EdgeStandard
 import MotionThreshold
 import Standard
+import Sizes
 
 /-! Axiom reports for the files that use Mathlib. -/
 
@@ -105,3 +106,7 @@ import Standard
 #print axioms Samples.IList.passes_iff_choice
 #print axioms Samples.IList.oneMotion_iff_choice
 #print axioms Samples.motion_selection
+#print axioms Samples.Choice.Tests.grow
+#print axioms Samples.three_sizes
+#print axioms Samples.three_sizes_motion
+#print axioms Samples.five_pow

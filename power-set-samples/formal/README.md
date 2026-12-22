@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last thirty-five modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 43 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those thirty-five, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last thirty-six modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 43 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those thirty-six, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -38,6 +38,7 @@ Lean 4.36.0. The last thirty-five modules in the table use Mathlib. The others u
 | [Isometry](Isometry.lean) | Any table on a simplex as distances to its image under a motion of order three |
 | [Motions](Motions.lean) | The Euclidean rule `Motions.Passes`, `path_iff`, and the resulting models |
 | [MotionLists](MotionLists.lean) | Simplices with the prescribed Gram matrix, and lists satisfying the Euclidean rule |
+| [Sizes](Sizes.lean) | Sizes of passing lists. `Tests.grow`, and `three_sizes`, the exact criterion for three samples |
 | [Arithmetic](Arithmetic.lean) | Models of PA (`Peano`), definability with parameters and the tactic `ar`, leastness and collection |
 | [Sums](Sums.lean) | Sums inside a model of PA, and the relation space of clause (b) for a certified cycle |
 | [Internal](Internal.lean) | The six-vertex rule inside a model of PA, `IList.Passes`, and its reduction to integer tables |
@@ -82,6 +83,8 @@ The three rules have parallel statements, for the six-vertex rule in `Compactnes
 `IList` requires as many upper labels as lower ones in each sample, by a definable bijection. `IList.Passes` states the tests for the least spaces `Tab`, given by their nonnegative members with entries in `N`. Rational tables have the same faces after a constant is added and denominators are cleared. The constructor `Tab.sum` admits the sum of any definable family of tables with a number of terms in `N`, so linear combinations are those of the model. By `passes_iff` the rule is the same as asking for any spaces with these closure properties that pass the tests. Clause (b) states its hypothesis through relations with entries in `N`, given as differences.
 
 `edge_iff_zfc` is the comparison for diameter edges. `IList.EdgePasses` asks for one test on three samples. `LFace A b l` is the face maximizing `A(x, b) - l * x`, where a rational tilt is made integral by scaling `A`. `Preserved` says that the projection keeps the dimension, meaning that no nonzero affine relation among the vertices of the face is orthogonal to the target. It uses only the Gram matrix `gram`, since the points need not exist outside `N`. For `N = ℕ` and points with the two lengths, `preserves_iff_preserved` identifies it with `Edge.Preserves`. In `EdgeTests r (sampled r m)` dimension is tested on sample `i+r` and the target lies in sample `i+r+m`.
+
+`three_sizes` concerns finite lists only. For $0<a<b<e$ a passing list with these sizes exists if and only if $b-a\ge4a+1$, where each sample has as many upper labels as lower ones. The delay plays no role with three samples. `Tests.grow` proves the necessity at every sample followed by two others, so sizes grow at least like powers of five up to the sample before the last.
 
 `motion_iff_zfc` and `motion_iff_zfcMinus` are the comparisons for one motion. `IList.OneMotion` states the same tests for the least spaces `Sq`, which contain the Gram table with a vertex at the origin and are closed under squares $S(x,y)=\min_z(A(x,z)+A(z,y))$ in place of products. Labels and the origin `0` occur as entries, and only labels are tested. For the lower bounds `Origin` removes the origin, for the finite lists and inside PA by the same proof. For the upper bounds `Shadow.typed_sq` shows that tables still depend only on types, where the row and column of the origin depend on the type of one label.
 
