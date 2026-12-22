@@ -10,7 +10,7 @@ for name in Finite LocalTrial Exclusion LongTrial Obstruction Free Product Trans
   MoveWorld Inner InnerMotion TraceBase Capture Ambient SegmentZF TraceZF \
   Reading BoundedNames InnerNumbers Counter Fixed InternalSyntax Widths \
   SearchSyntax BoundedSearch PlotSpec Plots Iteration FiniteGraph Calculations ValueTransfer \
-  ArithmeticFailure; do
+  ArithmeticFailure SegmentRanks CriticalOrbit TrialSentence EmbeddingFailure WitnessBlock TupleStandard; do
   lean -DwarningAsError=true --root="$here" "$here/$name.lean" -o "$obj/$name.olean" | tee "$obj/$name.log"
   if grep -q 'sorryAx' "$obj/$name.log"; then exit 1; fi
 done

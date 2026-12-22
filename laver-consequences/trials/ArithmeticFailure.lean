@@ -4,7 +4,7 @@ import ValueTransfer
 
 /-! A single failed trial refutes the translated totality assertion in a ZF
 model. A checked proof in pure ZF therefore suffices for a standard length.
-The generalization to Hu's full embedding scheme is a separate question. -/
+EmbeddingFailure extends this to Hu’s full embedding scheme. -/
 namespace LTF.GROWTH.LocalTrial.Trace
 open LTF.A.Model
 open LTF.B.ArithGraph (Sat extendVal)
