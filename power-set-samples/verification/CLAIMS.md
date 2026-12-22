@@ -59,6 +59,8 @@
 | Provably total functions are bounded by the sizes of passing lists | [`zfc_sizes`, `zfcMinus_sizes`](../formal/Domination.lean), [`motion_zfc_sizes`, `edge_zfc_sizes`](../formal/Domination.lean) | Not in the papers. Uses Mathlib. Graphs are given by formulas with quantifiers bounded by variables. Provability is truth in all models, in the lowest universe. Finite lists with as many upper labels as lower ones. |
 | No such function bounds the least sizes | [`zfc_no_bound`, `zfcMinus_no_bound`](../formal/Domination.lean), [`motion_zfc_no_bound`, `edge_zfc_no_bound`](../formal/Domination.lean) | As above. The statement that lists exist for all lengths is not written as a sentence of arithmetic, so its unprovability is not stated. |
 | Codes for pairs from one sample are different two samples later, as a count | [`ILists0.pairs`](../formal/Domination.lean) | For almost all lists of growing length. No explicit number of spare samples. |
+| Growth by doubly exponential factors | [`distance`, `pattern`, `Passes.fast`, `Passes.second`](../formal/Growth.lean) | Not in the papers. A lower bound for the rule with three tests, for any delay. Lists with as many upper labels as lower ones. |
+| A condition for strictness | [`strict_of_lists`](../formal/Domination.lean) | Not in the papers. It assumes a bounded formula whose values bound sizes of lists without delay. Such a formula with a proof in ZFC is not constructed. |
 | Definable rows on the ordinals of a model of ZF without Power Set | [`exists_rows`](../formal/Rows.lean) | For types of a fixed standard rank. |
 | The selection scheme holds in the standard model | [`selection`](../formal/ArithmeticStandard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
 

@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last thirty-seven modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 43 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those thirty-seven, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last thirty-eight modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 43 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those thirty-eight, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -65,7 +65,8 @@ Lean 4.36.0. The last thirty-seven modules in the table use Mathlib. The others 
 | [MotionArithmetic](MotionArithmetic.lean) | The rule with one motion inside a model of PA, `IList.OneMotion`, and the lower bounds on arithmetic |
 | [MotionThreshold](MotionThreshold.lean) | The lists satisfy that rule, `motion_iff_zfc` and `motion_iff_zfcMinus` |
 | [Standard](Standard.lean) | In the standard model the rules inside PA are those for finite lists. `motion_selection` |
-| [Domination](Domination.lean) | Sizes of passing lists outgrow the provably total functions, `zfc_sizes` and `zfc_no_bound` |
+| [Domination](Domination.lean) | Sizes of passing lists outgrow the provably total functions, `zfc_sizes` and `zfc_no_bound`. `strict_of_lists`, a condition for strictness |
+| [Growth](Growth.lean) | Distances from products, and growth of the sizes by doubly exponential factors, `Passes.fast` |
 
 ## Reading the main theorems
 
@@ -85,7 +86,7 @@ The three rules have parallel statements, for the six-vertex rule in `Compactnes
 
 `edge_iff_zfc` is the comparison for diameter edges. `IList.EdgePasses` asks for one test on three samples. `LFace A b l` is the face maximizing `A(x, b) - l * x`, where a rational tilt is made integral by scaling `A`. `Preserved` says that the projection keeps the dimension, meaning that no nonzero affine relation among the vertices of the face is orthogonal to the target. It uses only the Gram matrix `gram`, since the points need not exist outside `N`. For `N = ℕ` and points with the two lengths, `preserves_iff_preserved` identifies it with `Edge.Preserves`. In `EdgeTests r (sampled r m)` dimension is tested on sample `i+r` and the target lies in sample `i+r+m`.
 
-`three_sizes` concerns finite lists only. For $0<a<b<e$ a passing list with these sizes exists if and only if $b-a\ge4a+1$, where each sample has as many upper labels as lower ones. The delay plays no role with three samples. `Tests.grow` proves the necessity at every sample followed by two others, so sizes grow at least like powers of five up to the sample before the last.
+`three_sizes` concerns finite lists only. For $0<a<b<e$ a passing list with these sizes exists if and only if $b-a\ge4a+1$, where each sample has as many upper labels as lower ones. The delay plays no role with three samples. `Tests.grow` proves the necessity at every sample followed by two others, so sizes grow at least like powers of five up to the sample before the last. `Passes.fast` improves this for the rule with three tests when more samples follow. If $r+2$ samples follow sample `i`, then $n_{i+1}\ge(1+2^{2^r-1})n_i$. Products measure distances up to $2^r$, so every pattern of labels just above an old label is a face.
 
 `zfc_sizes` concerns finite lists over the usual natural numbers. `ArFml.Bounded` describes formulas whose quantifiers are bounded by variables, and `θ.total` is the sentence that every `x` has some `y` with `θ`. If ZFC proves this sentence, then there is one `r` such that in every passing list with more than `r` samples each `x ≤ n 0` has such a `y ≤ n r`. `zfc_no_bound` concludes that no such `θ` gives, for every `d`, only bounds for the last size of some passing list with `d+1` samples and `n 0 ≥ d`. The proof takes counterexamples of growing length and uses their ultraproduct. There all lower labels are natural numbers of the interpreted universe, so the witness found in it lies below a standard size. Bounded formulas keep their truth value. `ILists0.pairs` shows that sizes grow fast enough for multiplication, since pairs have different codes two samples later.
 

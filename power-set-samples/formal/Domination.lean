@@ -437,4 +437,13 @@ theorem edge_zfc_no_bound (h : ZFCProves.{0} θ.total) :
     (K := fun _ _ b k => 1 ≤ k ∧ k ≤ b) (fun _ _ _ _ h => ⟨IList.D_pos h.1, h.2⟩) p) Edge.edgePasses_selection.long b
       fun _ K => h _ _ (K.zfc le_rfl)
 end
+
+/-- **What strictness reduces to.** If ZFC proves that every `d` has some `y` with
+a bounded formula `θ`, and each such `y` bounds the sizes of a list with `d+1`
+samples passing without delay, then this theorem of ZFC is not a theorem of ZFC
+without Power Set. -/
+theorem strict_of_lists {θ : ArFml Empty 2} (b : θ.Bounded)
+    (k : ∀ d y, θ.At d y → ∃ C : Choice d, C.Even ∧ C.Passes 0 ∧ d ≤ C.n 0 ∧ C.n d ≤ y) :
+    ¬ZFCminusProves.{0} θ.total := fun h => zfcMinus_no_bound b h k
+
 end Samples

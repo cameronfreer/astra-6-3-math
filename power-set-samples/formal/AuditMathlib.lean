@@ -10,6 +10,7 @@ import MotionThreshold
 import Standard
 import Sizes
 import Domination
+import Growth
 
 /-! Axiom reports for the files that use Mathlib. -/
 
@@ -125,3 +126,8 @@ import Domination
 #print axioms Samples.motion_zfcMinus_no_bound
 #print axioms Samples.edge_zfc_sizes
 #print axioms Samples.edge_zfc_no_bound
+#print axioms Samples.strict_of_lists
+#print axioms Samples.Choice.distance
+#print axioms Samples.Choice.pattern
+#print axioms Samples.Choice.Passes.fast
+#print axioms Samples.Choice.Passes.second
