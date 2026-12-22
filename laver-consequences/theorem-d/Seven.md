@@ -16,7 +16,9 @@ Write $M(k)$ for the minimum size of a successful test through length $k$, when 
 
 The first five values are unconditional. A seven-letter test exists **if and only if** some Laver table has first-row period at least 32. The last value uses the least exponent $q(5)$ at which this happens. The minimum is over all finite systems satisfying the stated conditions, including those containing elements outside the orbit of $x$.
 
-The jump disappears if we allow **one collision**. A [33-element example](Period32/Spectrum.lean) works through length seven with exactly one unordered pair of distinct inputs having the same right product with $x$. This gives an upper bound in the relaxed problem.
+[Each additional occurrence through thirteen](Thirteen.md) applies $q$ once more to the exponent. At every one of these lengths a single failed equation certifies the whole test.
+
+The jump disappears if we allow **one collision**. A [12-element example](Period32/Tail.lean) works through length seven with exactly one unordered pair of distinct inputs having the same right product with $x$. The same construction works through eight on 34 elements. With no restriction on collisions, [ten elements](Period32/Relaxed.lean) suffice through seven. These are upper bounds.
 
 ## The only equation responsible for the jump
 
@@ -29,7 +31,7 @@ $$
 
 The first follows from left distributivity. The second, $u_4*x=x$, fails even at the point 1 in the two-element algebra with constant product 0. That algebra violates the injectivity requirement. In fact, in **any** finite system with injective right translation by $x$, a single failure of the boxed equation certifies that the system tests *all* equations of length at most seven. This is [`detects`](Period32/Spectrum.lean).
 
-For the 33-element example, adjoin a new copy of the generator to the 32-element table. Multiply by projecting both arguments to the old table and returning an old element. This preserves left distributivity. Take the new point as $x$. Every equality at the new point projects to one at the old generator. The left side of the boxed equation is an old element, so it cannot equal $x$. The new point and the old generator give the [only collision](Period32/Small.lean).
+For a simpler [33-element example](Period32/Spectrum.lean), adjoin a new copy of the generator to the 32-element table. Multiply by projecting both arguments to the old table and returning an old element. This preserves left distributivity. Take the new point as $x$. Every equality at the new point projects to one at the old generator. The left side of the boxed equation is an old element, so it cannot equal $x$. The new point and the old generator give the [only collision](Period32/Small.lean).
 
 ## How to check the minimum
 

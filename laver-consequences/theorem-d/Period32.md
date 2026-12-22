@@ -1,6 +1,6 @@
 # A short equation with a long first counterexample
 
-The [seven-letter version](Seven.md) gives an equivalent shorter equation and exact minimum sizes for finite tests.
+The [seven-letter version](Seven.md) gives an equivalent shorter equation and the first large minimum for finite tests. The [extension through thirteen occurrences](Thirteen.md) gives six further exact minima and smaller examples with one collision.
 
 Let $*$ be any left-distributive operation, so $a*(b*c)=(a*b)*(a*c)$. Pick $x$ and form
 
@@ -47,4 +47,4 @@ With the [pinned Goucher checkout](README.md#reproduction), run the following fr
 python3 check.py "$deps/q5" --replay-period
 ```
 
-The checker builds the basic proof of D, verifies [46 axiom reports](AuditPeriod.lean) against the [record](../verification/period32-axioms.txt), and runs Lean’s kernel replay on the 18 Period32 modules with the imported environments trusted.
+The checker builds the basic proof of D, verifies [71 axiom reports](AuditPeriod.lean) against the [record](../verification/period32-axioms.txt), and runs Lean’s kernel replay on the 26 Period32 modules with the imported environments trusted.

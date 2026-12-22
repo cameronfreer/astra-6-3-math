@@ -1,3 +1,5 @@
+import Period32.Rigidity
+import Period32.Tail
 import Period32.Small
 import Period32.Bounds
 import Period32.Orbit
