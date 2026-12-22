@@ -152,20 +152,26 @@ end IList
 
 variable [Peano N]
 
-/-- Truth of a sentence in the universe given by diameter edges. -/
-theorem SelectionOf.edge_universe {r s : ℕ} (hr : 1 ≤ r) {K : ∀ {d}, IList N d → ℕ → N → N → Prop}
+/-- Chains for the lists of the diameter-edge rule. -/
+noncomputable def ILists0.edgeChains (L : ILists0 N) {r s : ℕ} (hr : 1 ≤ r) {K : ∀ {d}, IList N d → ℕ → N → N → Prop}
     (hK : ∀ {d} (C : IList N d) i b k, C.sampled r (1+s) i b k → K C i b k)
-    (h : SelectionOf N fun C => C.EdgeTests r (K C)) (σ : ArFml Empty 0) :
-    ∃ (U : Type u) (K : SetChain U s), σ.Omega K.Mem ↔ σ.True N := by
+    (p : ∀ k, (L.C k).EdgeTests r (K (L.C k))) : L.Chains s :=
   have up : ∀ {d} {C : IList N d} {i x} j, C.D i x → C.D (i+j) x := fun {d C i x} j h => by
     induction j with
     | zero => exact h
     | succ j ih => exact IList.D_mono ih
   have good : ∀ {d} {C : IList N d}, C.EdgeTests r (K C) → C.Good := fun {d C} p =>
     p.good fun i b k hk l => hK C i b k ⟨up _ hk, l⟩
-  exact SelectionOf.universe h (fun L p => L.stageChains (fun k => good (p k)) fun F =>
+  L.stageChains (fun k => good (p k)) fun F =>
     ((Stages.edgeChain _ F (r := r) (s := s) fun k => IList.EdgeTests.cert (p k)
-      (fun i b x hx l => hK _ i b x ⟨by rw [← Nat.add_assoc]; exact hx, l⟩) (good (p k))).toSetChain hr).toSetRows) σ
+      (fun i b x hx l => hK _ i b x ⟨by rw [← Nat.add_assoc]; exact hx, l⟩) (good (p k))).toSetChain hr).toSetRows
+
+/-- Truth of a sentence in the universe given by diameter edges. -/
+theorem SelectionOf.edge_universe {r s : ℕ} (hr : 1 ≤ r) {K : ∀ {d}, IList N d → ℕ → N → N → Prop}
+    (hK : ∀ {d} (C : IList N d) i b k, C.sampled r (1+s) i b k → K C i b k)
+    (h : SelectionOf N fun C => C.EdgeTests r (K C)) (σ : ArFml Empty 0) :
+    ∃ (U : Type u) (K : SetChain U s), σ.Omega K.Mem ↔ σ.True N :=
+  SelectionOf.universe h (fun L p => L.edgeChains hr hK p) σ
 
 /-- **The lower bound for diameter edges.** If the target reaches two samples past
 the tested part, models of the scheme satisfy the arithmetic theorems of ZFC. -/

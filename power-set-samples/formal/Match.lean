@@ -15,13 +15,12 @@ open Chain SetChain
 variable {N : Type u} [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
   [CanonicallyOrderedAdd N] [Peano N]
 
-/-- Lists of unbounded length in one model, with quickly growing sizes. -/
+/-- Lists of unbounded length in one model. -/
 structure ILists0 (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
     [CanonicallyOrderedAdd N] [Peano N] where
   d : ℕ → ℕ
   long : ∀ k, k ≤ d k
   C : ∀ k, IList N (d k)
-  sq : ∀ k i, i < d k → ((C k).n i + 1) * ((C k).n i + 1) ≤ (C k).n (i+1)
 
 /-- The samples of the lists. -/
 def ILists0.levels (L : ILists0 N) : Levels N := ⟨fun k => (L.C k).level, L.long⟩
@@ -39,9 +38,11 @@ structure ILists0.Chains (L : ILists0 N) (s : ℕ) where
     ∃ T : ℕ → N → N → Prop, (∀ k, D2 (T k)) ∧ ∀ x y, L.levels.D F (e j) x → L.levels.D F (e j) y →
       (R x y ↔ F.big fun k => T k (x.at_ k) (y.at_ k))
 
-/-- Such lists with their chains. -/
+/-- Such lists with their chains. Products of numbers below a standard size are
+below a standard size. -/
 structure ILists (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
-    [CanonicallyOrderedAdd N] [Peano N] (s : ℕ) extends ILists0 N, toILists0.Chains s
+    [CanonicallyOrderedAdd N] [Peano N] (s : ℕ) extends ILists0 N, toILists0.Chains s where
+  sq : ∀ (F : Ultra) (i : ℕ), ∃ j, i ≤ j ∧ F.big fun k => ((C k).n i + 1) * ((C k).n i + 1) ≤ (C k).n j
 
 /-- Visible relations are definable on the lists, if the level sets of their
 tables are. -/
@@ -118,11 +119,11 @@ theorem Bdd.mono {g h : ℕ → N} (a : Bdd L F h) (l : F.big fun k => g k ≤ h
   a.imp fun _ a => F.mono (fun _ h => (add_le_add_left h.2 1).trans h.1) (F.and a l)
 theorem Bdd.fst {g h : ℕ → N} (a : Bdd L F g) (b : Bdd L F h) : Bdd L F fun k => (g k + 1) * (h k + 1) := by
   obtain ⟨i, ab⟩ := a.common b
-  refine ⟨i+2, F.mono (fun k q => ?_) (F.and ab (deep (L := L) (i+2)))⟩
-  obtain ⟨⟨a, b⟩, d⟩ := q
-  have e := L.sq k i (by omega)
-  have e' := L.sq k (i+1) (by omega)
-  have : (g k + 1) * (h k + 1) ≤ (L.C k).n (i+1) := (mul_le_mul' (a.trans le_self_add) (b.trans le_self_add)).trans e
+  obtain ⟨j, _, e⟩ := L.sq F i
+  obtain ⟨j', _, e'⟩ := L.sq F j
+  refine ⟨j', F.mono (fun k q => ?_) (F.and ab (F.and e e'))⟩
+  obtain ⟨⟨a, b⟩, e, e'⟩ := q
+  have : (g k + 1) * (h k + 1) ≤ (L.C k).n j := (mul_le_mul' (a.trans le_self_add) (b.trans le_self_add)).trans e
   refine le_trans (add_le_add_left this 1) (le_trans ?_ e')
   exact le_mul_of_one_le_right zero_le le_add_self
 theorem Bdd.add {g h : ℕ → N} (a : Bdd L F g) (b : Bdd L F h) : Bdd L F fun k => g k + h k :=
@@ -534,8 +535,9 @@ theorem sat_iff {n} (φ : ArFml Empty n) (w : ∀ k i, i < L.d k → Grow N φ (
       choose u hu using c
       have hu : F.big fun k => u k ≤ (L.C k).n (j+1) ∧ φ.Sat (fun c : Empty => (c.elim : N)) (push (u k) fun i => g i k) :=
         F.mono (fun k h => hu k ((w k j (by omega)).1 _ h.1 h.2.1)) (F.and hj (F.and h (deep (L := L) (j+1))))
-      have bu : Bdd L F u := ⟨j+2, F.mono (fun k h => (add_le_add_left h.1.1 1).trans
-        ((le_mul_of_one_le_right zero_le le_add_self).trans (L.sq k (j+1) (by omega)))) (F.and hu (deep (L := L) (j+2)))⟩
+      obtain ⟨j', _, sq⟩ := L.sq F (j+1)
+      have bu : Bdd L F u := ⟨j', F.mono (fun k h => (add_le_add_left h.1.1 1).trans
+        ((le_mul_of_one_le_right zero_le le_add_self).trans h.2)) (F.and hu sq)⟩
       obtain ⟨x, hx⟩ := exists_set_rep bu
       exact ⟨x, num_iff.2 ⟨u, hx, bu⟩, (cons hx bu).1 (F.big_and.1 hu).2⟩
     · rintro ⟨x, hx, h⟩

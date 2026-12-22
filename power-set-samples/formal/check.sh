@@ -71,9 +71,10 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     build Standard & finite=$!
     build EdgeStandard
     join "$threshold" "$finite" "$sizes"
+    build Domination
     lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib" || { cat "$temp/audit-mathlib"; exit 1; }
     diff -u axioms-mathlib.txt "$temp/audit-mathlib"
     echo "Mathlib modules OK"
 else
-    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists, Sizes and the twenty-six modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
+    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists, Sizes and the twenty-seven modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
 fi

@@ -56,6 +56,9 @@
 | The scheme for one motion holds in the standard model | [`motion_selection`](../formal/Standard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
 | The exact criterion for three sizes, III, last section | [`three_sizes`](../formal/Sizes.lean) | Uses Mathlib. Integer tables, one column at a time. Any delay. [`three_sizes_motion`](../formal/Sizes.lean) is the same for one motion and is not in the papers. |
 | Sizes of longer lists | [`Tests.grow`, `five_pow`](../formal/Sizes.lean) | Not in the papers. Necessary conditions only. The last size is not covered. |
+| Provably total functions are bounded by the sizes of passing lists | [`zfc_sizes`, `zfcMinus_sizes`](../formal/Domination.lean), [`motion_zfc_sizes`, `edge_zfc_sizes`](../formal/Domination.lean) | Not in the papers. Uses Mathlib. Graphs are given by formulas with quantifiers bounded by variables. Provability is truth in all models, in the lowest universe. Finite lists with as many upper labels as lower ones. |
+| No such function bounds the least sizes | [`zfc_no_bound`, `zfcMinus_no_bound`](../formal/Domination.lean), [`motion_zfc_no_bound`, `edge_zfc_no_bound`](../formal/Domination.lean) | As above. The statement that lists exist for all lengths is not written as a sentence of arithmetic, so its unprovability is not stated. |
+| Codes for pairs from one sample are different two samples later, as a count | [`ILists0.pairs`](../formal/Domination.lean) | For almost all lists of growing length. No explicit number of spare samples. |
 | Definable rows on the ordinals of a model of ZF without Power Set | [`exists_rows`](../formal/Rows.lean) | For types of a fixed standard rank. |
 | The selection scheme holds in the standard model | [`selection`](../formal/ArithmeticStandard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
 

@@ -224,8 +224,9 @@ theorem SelectionOf.universe {P : ∀ {d}, IList N d → Prop} {s} (h : Selectio
   choose C pass hX using fun d => h d X dX pos unb
   have step : ∀ k i, i < k → R ((C k).n i) ((C k).n (i+1)) := fun k i hi =>
     rel _ _ (hX k i (by omega)) (hX k (i+1) (by omega)) ((C k).grow hi)
-  let L0 : ILists0 N := ⟨id, fun _ => le_rfl, C, fun k i hi => (step k i hi).1⟩
-  let L : ILists N s := ⟨L0, chains L0 pass⟩
+  let L0 : ILists0 N := ⟨id, fun _ => le_rfl, C⟩
+  let L : ILists N s := ⟨L0, chains L0 pass, fun F i => ⟨i+1, Nat.le_succ i,
+    F.mono (fun k (h : i + 1 ≤ k) => (step k i h).1) (Levels.deep (L := L0.levels) (i+1))⟩⟩
   exact ⟨_, L.K ultra, ILists.omega_iff (L := L) σ fun k i hi => (step k i hi).2⟩
 
 theorem Selection.universe {s} (h : Selection N s) (σ : ArFml Empty 0) :

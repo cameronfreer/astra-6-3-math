@@ -31,11 +31,12 @@
 * In the standard model, tables with natural entries up to a constant and a positive factor give the same tests as integer tables.
 * No upper bound uses the axiom of well-orderings. With the lower bounds this shows that choice proves no new arithmetic, without the constructible universe.
 * The count for [three sizes](../papers/Unary_threshold.tex) applies at every sample followed by two others, so $n_{i+1}\ge5n_i+1$ there. The criterion is the same for one motion. For three sizes the configuration $a=1$, $b=6$ needs a separate argument, since the face tested by clause (b) then has only three rows and no relation of the required kind.
+* In the ultraproduct every lower label is a natural number of the interpreted universe. So a witness that exists there for a number below the first size lies below a standard size, and this bounds provably total functions by the sizes of finite lists. The fast growth assumed of the sizes in the lower bounds is not needed for this, because pair codes already force it.
 
 ## Open checks
 
 * The least sizes for four or more samples. Products then give further tables at the second sample, and more rows are demanded.
-* Formalization of strictness.
+* Formalization of strictness. By the bound on sizes it would be enough that ZFC proves the existence of lists without delay for all lengths, by a sentence with a bounded matrix. This needs arithmetization, but no incompleteness theorem.
 * Diameter edges with arbitrary lengths, where real tables replace integer ones.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.
