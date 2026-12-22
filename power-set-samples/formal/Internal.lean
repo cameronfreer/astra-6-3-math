@@ -33,8 +33,8 @@ variable {N : Type u} [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
   [CanonicallyOrderedAdd N]
 
 /-- Sizes, upper labels and rows in `N`, for a list of standard length `d+1`.
-The labels are `1, ..., 2 * n d`. The upper labels and rows are definable. The
-number of upper labels is not prescribed, so fewer conditions are imposed. -/
+The labels are `1, ..., 2 * n d`. The upper labels and rows are definable. Sample
+`i` has as many upper labels as lower ones, by a definable bijection. -/
 structure IList (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
     [CanonicallyOrderedAdd N] (d : ℕ) where
   n : ℕ → N
@@ -45,6 +45,9 @@ structure IList (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRi
   up_mono : ∀ {i x}, i < d → Up i x → Up (i+1) x
   up_first : Up 0 (n d + 1)
   def_up : ∀ i, D1 (Up i)
+  size : ∀ i ≤ d, ∃ G : N → N → Prop, D2 G ∧ (∀ k x, G k x → (1 ≤ k ∧ k ≤ n i) ∧ Up i x) ∧
+    (∀ k, 1 ≤ k → k ≤ n i → ∃ x, G k x) ∧ (∀ x, Up i x → ∃ k, G k x) ∧
+    ∀ k x k' x', G k x → G k' x' → (k = k' ↔ x = x')
   E : N → N → Prop
   E_lt : ∀ {t x}, E t x → 1 ≤ x ∧ x < t
   def_E : D2 E

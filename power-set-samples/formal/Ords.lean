@@ -1,7 +1,7 @@
 import Mathlib.Order.Lattice
 import Universe
 
-/-! Ordinals in a model of ZFC, for definable classes: least members, bounds,
+/-! Ordinals in a model of ZF without Power Set, for definable classes: least members, bounds,
 the pigeonhole principle, closure points and recursion. -/
 
 open Classical
@@ -158,6 +158,19 @@ theorem pigeon {X : M → Prop} {R : M → M → Prop} (hX : C1 X) (h : C2 R) (a
   obtain ⟨x', l', k⟩ := hβ y hy
   obtain ⟨hx', r'⟩ := k ⟨x.1, x.2, hx, r⟩
   exact n x x' y (l'.trans l).ne' hx hx' r r'
+
+/-- An unbounded class of ordinals divided by the members of a set has an
+unbounded part. -/
+theorem fiber {X : M → Prop} {R : M → M → Prop} (hX : C1 X) (h : C2 R) (a : M) (unb : ∀ β : Od M, ∃ x, β < x ∧ X x.1)
+    (t : ∀ x : Od M, X x.1 → ∃ y, y ε a ∧ R x.1 y) : ∃ y, y ε a ∧ ∀ β : Od M, ∃ x, β < x ∧ X x.1 ∧ R x.1 y := by
+  by_contra n
+  push Not at n
+  obtain ⟨β, hβ⟩ := ord_common (R := fun y β => ∀ x, IsOrd x → β ε x → X x → ¬R x y) (by show Cl _; cl)
+    (fun y β γ l k x o hx => k x o (lt_of_le_of_lt l (show γ < ⟨x, o⟩ from hx))) a fun y hy =>
+      let ⟨β, k⟩ := n y hy; ⟨β, fun x o => k ⟨x, o⟩⟩
+  obtain ⟨x, l, hx⟩ := unb β
+  obtain ⟨y, hy, r⟩ := t x hx
+  exact hβ y hy x.1 x.2 l hx r
 
 /-! ### Closure points -/
 

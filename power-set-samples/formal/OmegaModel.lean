@@ -2,7 +2,7 @@ import Mathlib.Data.Fin.VecNotation
 import Ords
 import Coding
 
-/-! The natural numbers of a model of ZFC form a model of Peano arithmetic. A
+/-! The natural numbers of a model of ZF without Power Set form a model of Peano arithmetic. A
 class of numbers definable in the model of set theory is definable in
 arithmetic below each bound. -/
 
@@ -75,7 +75,7 @@ end Uni
 
 open Uni
 
-/-- The natural numbers of a model of ZFC. -/
+/-- The natural numbers of a model of ZF without Power Set. -/
 def Om (M : Type u) [Uni M] : Type u := {x : M // Num Uni.mem x}
 
 namespace Om

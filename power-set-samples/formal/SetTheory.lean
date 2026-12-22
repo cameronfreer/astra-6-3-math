@@ -35,8 +35,8 @@ def WellOrders (mem : M → M → Prop) (r a : M) : Prop :=
   (∀ x y, mem x a → mem y a → R x y ∨ x = y ∨ R y x) ∧
   ∀ b, (∀ x, mem x b → mem x a) → (∃ x, mem x b) → ∃ x, mem x b ∧ ∀ y, mem y b → ¬R y x
 
-/-- ZFC without Power Set, with Collection and the well-ordering principle. -/
-structure ZFCminus (mem : M → M → Prop) : Prop where
+/-- ZF without Power Set, with Collection. -/
+structure ZFminus (mem : M → M → Prop) : Prop where
   extensionality : ∀ a b, (∀ x, mem x a ↔ mem x b) → a = b
   foundation : ∀ a, (∃ x, mem x a) → ∃ x, mem x a ∧ ∀ y, mem y x → ¬mem y a
   pairing : ∀ a b, ∃ c, ∀ x, mem x c ↔ x = a ∨ x = b
@@ -48,13 +48,21 @@ structure ZFCminus (mem : M → M → Prop) : Prop where
   collection : ∀ {n} (φ : SetFml (n+2)) (e : Fin n → M) a,
     (∀ x, mem x a → ∃ y, φ.Holds mem (push y (push x e))) →
     ∃ b, ∀ x, mem x a → ∃ y, mem y b ∧ φ.Holds mem (push y (push x e))
+
+/-- ZFC without Power Set, with Collection and the well-ordering principle. -/
+structure ZFCminus (mem : M → M → Prop) : Prop extends ZFminus mem where
   wellOrdering : ∀ a, ∃ r, WellOrders mem r a
+
+structure ZF (mem : M → M → Prop) : Prop extends ZFminus mem where
+  powerSet : ∀ a, ∃ b, ∀ x, mem x b ↔ ∀ y, mem y x → mem y a
 
 structure ZFC (mem : M → M → Prop) : Prop extends ZFCminus mem where
   powerSet : ∀ a, ∃ b, ∀ x, mem x b ↔ ∀ y, mem y x → mem y a
 
+theorem ZFC.toZF {mem : M → M → Prop} (h : ZFC mem) : ZF mem := ⟨h.toZFminus, h.powerSet⟩
+
 /-- Replacement follows from Collection and Separation. -/
-theorem ZFCminus.replacement {mem : M → M → Prop} (h : ZFCminus mem) {n} (φ : SetFml (n+2))
+theorem ZFminus.replacement {mem : M → M → Prop} (h : ZFminus mem) {n} (φ : SetFml (n+2))
     (e : Fin n → M) (a : M)
     (fn : ∀ x, mem x a → ∃ y, φ.Holds mem (push y (push x e)) ∧
       ∀ z, φ.Holds mem (push z (push x e)) → z = y) :

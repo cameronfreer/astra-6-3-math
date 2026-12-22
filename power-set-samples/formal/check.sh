@@ -56,14 +56,14 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     join "$match"
     chain ArithmeticStrength ArithmeticStandard & strength=$!
     join "$rows"
-    chain Shadow FiniteSets & finite=$!
+    chain Shadow FiniteSets Answers Samples & finite=$!
     join "$isometry" "$motionlists"
     chain Motions MotionLists
     join "$edgelists" "$strength" "$finite"
-    build UpperBound
+    chain UpperBound Reserve
     lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib" || { cat "$temp/audit-mathlib"; exit 1; }
     diff -u axioms-mathlib.txt "$temp/audit-mathlib"
     echo "Mathlib modules OK"
 else
-    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists and the sixteen modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
+    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists and the nineteen modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
 fi

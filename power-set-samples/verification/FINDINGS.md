@@ -6,7 +6,7 @@
 * The finite form of the bound uses 13 spare samples after the given solution, or 18 from the nonincidence matrix. We have not tried to reduce these numbers.
 * Replacement needs clause (b) only in the form that a definable function on an initial segment of labels is bounded.
 * The Power Set step does not need ordinals. Subsets of an initial segment have canonical labels, compared lexicographically, and these labels are bounded once the projection uses one more sample.
-* When power sets exist, every unbounded class has two labels whose rows agree below a given bound. Then lists can be built without the reserved places of [III](../papers/Unary_threshold.tex), Section 4. The same lists pass for every delay. This does not check that section, which works without Power Set.
+* When power sets exist, every unbounded class has two labels whose rows agree below a given bound. Then lists can be built without the reserved places of [III](../papers/Unary_threshold.tex), Section 4. The same lists pass for every delay.
 * The two finite rules enter the interpretation only through two principles. Bounded classes are rows arbitrarily late, and a definable family of nested rows is bounded if its rows differ early enough. For the diameter-edge condition both hold for rows without their greatest member.
 * For that condition one list and one simplex work for either tested sample and every target spanned by labels up to the anchor.
 * For the six-vertex rule the anchor of clause (b) can be `max F` in both uses. This agrees with the restriction allowed in the theorem of [One more sample](../papers/One_more.tex).
@@ -18,13 +18,15 @@
 * The configuration of three copies has an explicit Gram matrix. If all vertices have norm $r$ from a common centre, products $r^2+1$ minus half the squared distance within copies and zero between them are positive definite, and small changes keep them so. Centring at the centroid saves the last dimension, so no equilateral triangle is needed.
 * For the lower bounds on arithmetic it is enough to test tables obtained in finitely many steps from the generators, and in them only entries at a standard distance from each other. The large diagonal of the Gram matrix is removed first.
 * The universe can be chosen after the arithmetic sentence. Then only finitely many existential formulas need witnesses in the next size, and no truth definition or elementary diagram is used.
-* The upper bound for ZFC needs no definable well-ordering of the universe. Let the rows list, for each ordinal in turn, the classes given by types of a fixed rank in the rows so far. This is a recursion on ordinals. Reflection makes every bounded class of that rank a row arbitrarily late, and Power Set gives two labels with the same row below any bound.
-* That construction does not use the axiom of well-orderings.
+* The reservation argument of [III](../papers/Unary_threshold.tex), Section 4, is correct in the form checked in Lean. The order of choices is as in the paper. A finite set of possible ordinary requests is fixed first, then the next size is given, and then the reserved places are filled.
+* That argument works with types of one fixed rank at all stages. The remaining places can be filled with labels of one colour, so they need not be chosen before the colours.
+* It needs a bound on the number of requests that does not depend on the sample. Finite sets with counted members give one, and only finite subsets of a set are collected.
+* The upper bounds need no definable well-ordering of the universe. Let the rows list, for each ordinal in turn, the classes given by types of a fixed rank in the rows so far. This is a recursion on ordinals. Reflection makes every bounded class of that rank a row arbitrarily late, and for ZF Power Set gives two labels with the same row below any bound.
+* Neither upper bound uses the axiom of well-orderings. With the lower bounds this shows that choice proves no new arithmetic, without the constructible universe.
 
 ## Open checks
 
-* Independent review of [III](../papers/Unary_threshold.tex), Section 4, where two places are filled after the next size is known.
-* Formalization of the upper bound without Power Set, of padding to equally many lower and upper labels in the one for ZFC, and of the comparison of arithmetic for the other two rules.
+* Formalization of the comparison of arithmetic for the other two rules, and of strictness.
 * Diameter edges with arbitrary lengths, where real tables replace integer ones.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.

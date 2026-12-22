@@ -37,17 +37,20 @@
 | The interpreted natural numbers and their arithmetic, II, last section | [`omega_eq`, `num_iff`, `add_iff`, `mul_iff`, `omega_iff`](../formal/Match.lean) | Uses Mathlib. An ultrapower of the model replaces an elementary extension. The universe may depend on the sentence. |
 | Selection proves the arithmetic theorems of the set theory, I and II, lower bounds | [`zfc_arithmetic`, `zfcMinus_arithmetic`](../formal/ArithmeticStrength.lean) | Uses Mathlib. Stated for models of PA, with provability in set theory as truth in all models. Any delay at least one gives ZFC. The papers allow a global well-order without delay, and Lean uses ZFC without Power Set. |
 | The eventual scheme implies selection, II | [`Eventual.selection`](../formal/ArithmeticStrength.lean) | Uses Mathlib. |
-| The natural numbers of every model of ZFC satisfy both schemes, I and II, upper bound | [`eventual_omega`, `selection_omega`](../formal/UpperBound.lean) | Uses Mathlib. Any delay. `IList.Passes` leaves the number of upper labels free, so this is weaker than the papers, where it equals the number of lower ones. |
+| The natural numbers of every model of ZF satisfy both schemes, I and II, upper bound | [`eventual_omega`, `selection_omega`](../formal/UpperBound.lean) | Uses Mathlib. Any delay. `IList.Passes` tests tables obtained in finitely many steps. In a nonstandard model the least spaces of the papers may have more, so this is weaker there. |
 | The scheme and ZFC have the same arithmetic theorems, I | [`selection_iff_zfc`, `eventual_iff_zfc`](../formal/UpperBound.lean) | Delay at least one. Both sides are truth in all models, in one universe. Completeness is not in Lean. |
-| Definable rows on the ordinals of a model of ZFC | [`exists_rows`](../formal/Rows.lean) | For types of a fixed standard rank. |
+| The upper bound without delay, [III](../papers/Unary_threshold.tex), Sections 2 to 4 | [`eventual_omega_minus`, `selection_omega_minus`](../formal/Reserve.lean) | Uses Mathlib. For models of ZF without Power Set and with Collection. The paper works with a global well-order and types of decreasing depth, Lean with neither. The same remark on tables applies. |
+| The scheme without delay and ZFC without Power Set have the same arithmetic theorems, III, Theorem 1 | [`selection_iff_zfcMinus`, `eventual_iff_zfcMinus`](../formal/Reserve.lean) | The remarks on models apply. Strictness is not included. |
+| Choice proves no new arithmetic, III, Section 5 | [`zf_iff_zfc`](../formal/UpperBound.lean), [`zfMinus_iff_zfcMinus`](../formal/Reserve.lean) | Follows from the comparisons with the scheme. The constructible universe is not formalized. The paper assumes only Replacement, and Lean assumes Collection. |
+| Definable rows on the ordinals of a model of ZF without Power Set | [`exists_rows`](../formal/Rows.lean) | For types of a fixed standard rank. |
 | The selection scheme holds in the standard model | [`selection`](../formal/ArithmeticStandard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
 
 ## Paper proofs only
 
-* Existence of passing lists of each standard length within ZFC without Power Set, and within ZFC with equally many lower and upper labels.
-* The upper bound without Power Set, including the reservation argument in [III](../papers/Unary_threshold.tex), Section 4.
+* The comparison in III with set theory that has Replacement but not Collection.
+* The exact criterion for three sizes, III, last section.
 * The lower bounds on arithmetic for diameter edges and for one repeated cost, and the interpretation in second-order arithmetic.
-* Failure of the one-stage bound, which assumes consistency of ZFC.
+* Strictness, and failure of the one-stage bound, which assume consistency.
 * That the condition on affine relations in clause (b) recognizes iterated pyramids over the cyclic four-polytope with six vertices.
 * Faces of the hull in a product of several copies. Lean tests one column at a time.
 * The diameter-edge condition with arbitrary lengths or affine dependences, and its reformulation by shortest paths.

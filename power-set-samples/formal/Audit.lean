@@ -32,7 +32,7 @@ import OneMotion
 #print axioms Samples.SetChain.subsets_bounded
 #print axioms Samples.SetChain.zfcMinus
 #print axioms Samples.SetChain.zfc
-#print axioms Samples.ZFCminus.replacement
+#print axioms Samples.ZFminus.replacement
 #print axioms Samples.ClauseChain.toSetChain
 #print axioms Samples.EdgeChain.toSetChain
 #print axioms Samples.Cycle.relations

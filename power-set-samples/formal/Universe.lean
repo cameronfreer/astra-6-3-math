@@ -4,7 +4,7 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.Tauto
 import Omega
 
-/-! Definable classes in a model of ZFC. Classes are definable with parameters. -/
+/-! Definable classes in a model of ZF without Power Set. Classes are definable with parameters. -/
 
 open Classical
 
@@ -12,16 +12,16 @@ set_option linter.unusedSectionVars false
 
 namespace Samples
 
-/-- A model of ZFC. -/
+/-- A model of ZF without Power Set. Choice is not assumed. -/
 class Uni (M : Type u) where
   mem : M → M → Prop
-  ax : ZFC mem
+  ax : ZFminus mem
 
 namespace Uni
 infix:50 " ε " => Uni.mem
 variable {M : Type u} [Uni M]
 
-theorem axm : ZFCminus (Uni.mem (M := M)) := ax.toZFCminus
+theorem axm : ZFminus (Uni.mem (M := M)) := ax
 
 /-- A variable or a constant. -/
 def Vt {n} (f : (Fin n → M) → M) : Prop := (∃ i, f = fun e => e i) ∨ ∃ c, f = fun _ => c
@@ -249,7 +249,6 @@ theorem mem_ind {P : M → Prop} (h : C1 P) (s : ∀ x, (∀ y, y ε x → P y) 
 
 theorem ex_emp : ∃ z : M, ∀ x, ¬x ε z := axm.exists_zero
 theorem ex_un (a : M) : ∃ u, ∀ x, x ε u ↔ ∃ y, y ε a ∧ x ε y := axm.union a
-theorem ex_pow (a : M) : ∃ b, ∀ x, x ε b ↔ ∀ y, y ε x → y ε a := ax.powerSet a
 theorem ex_ins (s x : M) : ∃ t, ∀ y, y ε t ↔ y ε s ∨ y = x := by
   obtain ⟨a, ha⟩ := axm.pairing x x
   obtain ⟨b, hb⟩ := axm.pairing s a
@@ -274,11 +273,22 @@ theorem ex_un2 (a b : M) : ∃ t, ∀ y, y ε t ↔ y ε a ∨ y ε b := by
     · exact ⟨a, (hp a).2 (.inl rfl), h⟩
     · exact ⟨b, (hp b).2 (.inr rfl), h⟩
 
+/-- The pairs from a set are members of one set. -/
+theorem ex_prod (a : M) : ∃ q, ∀ x y z, x ε a → y ε a →
+    (∀ u, u ε z ↔ (∀ v, v ε u ↔ v = x) ∨ ∀ v, v ε u ↔ v = x ∨ v = y) → z ε q := by
+  let Pr (x y z : M) := ∀ u, u ε z ↔ (∀ v, v ε u ↔ v = x) ∨ ∀ v, v ε u ↔ v = x ∨ v = y
+  have uq : ∀ {x y z z'}, Pr x y z → Pr x y z' → z = z' := fun h h' => ext fun u => (h u).trans (h' u).symm
+  have one : ∀ x, ∃ q, ∀ y, y ε a → ∀ z, Pr x y z → z ε q := fun x => by
+    obtain ⟨q, hq⟩ := coll (R := fun y z => Pr x y z) (by show Cl _; cl) a fun y _ => axm.exists_pair x y
+    exact ⟨q, fun y hy z hz => let ⟨_, h, k⟩ := hq y hy; uq k hz ▸ h⟩
+  obtain ⟨s, hs⟩ := coll (R := fun x q => ∀ y, y ε a → ∀ z, Pr x y z → z ε q) (by show Cl _; cl) a fun x _ => one x
+  obtain ⟨u, hu⟩ := ex_un s
+  exact ⟨u, fun x y z hx hy hz => let ⟨q, h, k⟩ := hs x hx; (hu z).2 ⟨q, h, k y hy z hz⟩⟩
+
 /-- A definable relation on a set is a set of pairs. -/
 theorem ex_rel {R : M → M → Prop} (h : C2 R) (a : M) :
     ∃ f, ∀ x y, OnPair Uni.mem f x y ↔ (x ε a ∧ y ε a) ∧ R x y := by
-  obtain ⟨p, hp⟩ := ex_pow a
-  obtain ⟨q, hq⟩ := ex_pow p
+  obtain ⟨q, hq⟩ := ex_prod a
   obtain ⟨f, hf⟩ := sep (P := fun z => ∃ x y, ((∀ u, u ε z ↔ (∀ v, v ε u ↔ v = x) ∨ ∀ v, v ε u ↔ v = x ∨ v = y) ∧
     (x ε a ∧ y ε a)) ∧ R x y) (by show Cl _; cl) q
   refine ⟨f, fun x y => ⟨?_, fun ⟨⟨hx, hy⟩, r⟩ => ?_⟩⟩
@@ -287,14 +297,15 @@ theorem ex_rel {R : M → M → Prop} (h : C2 R) (a : M) :
     obtain ⟨rfl, rfl⟩ := axm.pair_inj hz hz'
     exact ⟨d, r⟩
   · obtain ⟨z, hz⟩ := axm.exists_pair x y
-    refine ⟨z, hz, (hf z).2 ⟨(hq z).2 fun u hu => (hp u).2 fun v hv => ?_, x, y, ⟨hz, hx, hy⟩, r⟩⟩
-    rcases (hz u).1 hu with k | k
-    · exact (k v).1 hv ▸ hx
-    · rcases (k v).1 hv with rfl | rfl <;> assumption
+    exact ⟨z, hz, (hf z).2 ⟨hq x y z hx hy hz, x, y, ⟨hz, hx, hy⟩, r⟩⟩
 
 theorem cl_pair : C3 fun f x y : M => OnPair Uni.mem f x y := by
   show Cl fun e : Fin 3 → M => ∃ p, (∀ z, z ε p ↔ (∀ v, v ε z ↔ v = e 1) ∨ ∀ v, v ε z ↔ v = e 1 ∨ v = e 2) ∧ p ε e 0
   cl
+
+/-- The Power Set axiom, assumed only where it is named. -/
+class Power (M : Type u) [Uni M] : Prop where
+  pow : ∀ a : M, ∃ b, ∀ x, x ε b ↔ ∀ y, y ε x → y ε a
 
 end Uni
 end Samples

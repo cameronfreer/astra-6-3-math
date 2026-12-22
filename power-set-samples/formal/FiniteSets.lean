@@ -13,47 +13,146 @@ namespace Samples.Uni
 open Existence (T)
 variable {M : Type u} [Uni M]
 
-/-- Finite sets, by induction on subsets. -/
-def Fi (U : M) : Prop := ∀ F, (∀ z, IsZero Uni.mem z → z ε F) →
-  (∀ s t x, s ε F → x ε U → (∀ y, y ε t ↔ y ε s ∨ y = x) → t ε F) → U ε F
+/-- `s` has at most `n` members, by a set of pairs numbering them. -/
+def Sz (s n : M) : Prop := ∃ e, (∀ k x, OnPair Uni.mem e k x → k ε n) ∧
+  ∀ x, x ε s → ∃ k, OnPair Uni.mem e k x ∧ ∀ y, OnPair Uni.mem e k y → y = x
+theorem cl_sz : C2 (Sz (M := M)) := by show Cl _; unfold Sz; cl
+macro_rules | `(tactic| cl_atom) => `(tactic| (with_reducible refine Cl.of2 (P := Sz) cl_sz ?_ ?_) <;> vt)
+
+theorem Sz.sub {s t n : M} : Sz s n → (∀ y, y ε t → y ε s) → Sz t n := fun ⟨e, a, b⟩ h => ⟨e, a, fun x hx => b x (h x hx)⟩
+theorem Sz.mono {s : M} {m n : Om M} (h : Sz s m.1) (l : m ≤ n) : Sz s n.1 :=
+  let ⟨e, a, b⟩ := h
+  ⟨e, fun k x hk => let k' : Om M := ⟨k, num_mem _ m.2 k (a k x hk)⟩; lt_of_lt_of_le (a := k') (a k x hk) l, b⟩
+theorem Sz.emp {z : M} (hz : IsZero Uni.mem z) (n : M) : Sz z n := by
+  exact ⟨z, fun k x ⟨p, _, h⟩ => absurd h (hz p), fun x hx => absurd hx (hz x)⟩
+theorem Sz.zero {s z : M} (hz : IsZero Uni.mem z) : Sz s z → ∀ x, ¬x ε s := fun ⟨_, a, b⟩ x hx =>
+  let ⟨k, h, _⟩ := b x hx; hz k (a k x h)
+theorem Sz.ins {s t x n n' : M} (h : Sz s n) (sn : IsSucc Uni.mem n n') (ht : ∀ y, y ε t ↔ y ε s ∨ y = x) : Sz t n' := by
+  obtain ⟨e, a, b⟩ := h
+  obtain ⟨f, hf⟩ := axm.insert_pair e n x
+  refine ⟨f, fun k y hk => (sn k).2 (((hf k y).1 hk).imp (a k y) fun h => h.1), fun y hy => ?_⟩
+  rcases (ht y).1 hy with hy | rfl
+  · obtain ⟨k, hk, u⟩ := b y hy
+    refine ⟨k, (hf _ _).2 (.inl hk), fun z hz => ((hf _ _).1 hz).elim (u z) fun h => ?_⟩
+    exact absurd (h.1 ▸ a k y hk) (irr n)
+  · refine ⟨n, (hf _ _).2 (.inr ⟨rfl, rfl⟩), fun z hz => ((hf _ _).1 hz).elim (fun h => absurd (a n z h) (irr n)) fun h => h.2⟩
+/-- One member can be removed from the numbering. -/
+theorem Sz.dec {t n n' : M} (h : Sz t n') (sn : IsSucc Uni.mem n n') :
+    ∃ s, Sz s n ∧ (s = t ∨ ∃ x, x ε t ∧ ∀ y, y ε t ↔ y ε s ∨ y = x) := by
+  obtain ⟨e, a, b⟩ := h
+  obtain ⟨f, hf⟩ := sep (P := fun p => ∃ k y, (∀ u, u ε p ↔ (∀ v, v ε u ↔ v = k) ∨ ∀ v, v ε u ↔ v = k ∨ v = y) ∧ k ε n) (by show Cl _; cl) e
+  have hf : ∀ k y, OnPair Uni.mem f k y ↔ OnPair Uni.mem e k y ∧ k ε n := fun k y => by
+    constructor
+    · rintro ⟨p, hp, h⟩
+      obtain ⟨h1, k', y', hp', h2⟩ := (hf p).1 h
+      obtain ⟨rfl, rfl⟩ := axm.pair_inj hp hp'
+      exact ⟨⟨p, hp, h1⟩, h2⟩
+    · rintro ⟨⟨p, hp, h1⟩, h2⟩; exact ⟨p, hp, (hf p).2 ⟨h1, k, y, hp, h2⟩⟩
+  have low : ∀ {k y}, OnPair Uni.mem e k y → k ≠ n → k ε n := fun h ne => ((sn _).1 (a _ _ h)).resolve_right ne
+  by_cases q : ∃ x, x ε t ∧ OnPair Uni.mem e n x
+  · obtain ⟨x, hx, hn⟩ := q
+    obtain ⟨s, hs⟩ := sep (P := fun y => ¬y = x) (by show Cl _; cl) t
+    refine ⟨s, ⟨f, fun k y h => ((hf k y).1 h).2, fun y hy => ?_⟩, .inr ⟨x, hx, fun y => ?_⟩⟩
+    · obtain ⟨ty, ne⟩ := (hs y).1 hy
+      obtain ⟨k, hk, u⟩ := b y ty
+      exact ⟨k, (hf _ _).2 ⟨hk, low hk fun e => ne (u x (e ▸ hn)).symm⟩, fun z hz => u z ((hf _ _).1 hz).1⟩
+    · rw [hs]
+      exact ⟨fun h => (Classical.em (y = x)).elim .inr fun n => .inl ⟨h, n⟩, fun h => h.elim (fun h => h.1) fun h => h ▸ hx⟩
+  · refine ⟨t, ⟨f, fun k y h => ((hf k y).1 h).2, fun y hy => ?_⟩, .inl rfl⟩
+    obtain ⟨k, hk, u⟩ := b y hy
+    exact ⟨k, (hf _ _).2 ⟨hk, low hk fun e => q ⟨y, hy, e ▸ hk⟩⟩, fun z hz => u z ((hf _ _).1 hz).1⟩
+
+/-- Without one of its members a set is smaller. -/
+theorem Sz.erase {n : M} (hn : Num Uni.mem n) {n' V x T : M} (h : Sz V n') (sn : IsSucc Uni.mem n n') (hx : x ε V)
+    (hT : ∀ y, y ε T → y ε V ∧ ¬y = x) : Sz T n := by
+  refine num_ind (P := fun n => ∀ n', IsSucc Uni.mem n n' → ∀ V, Sz V n' → ∀ x, x ε V → ∀ T, (∀ y, y ε T → y ε V ∧ ¬y = x) → Sz T n)
+    (by show Cl _; cl) (fun z hz n' sn V h x hx T hT => ?_) (fun k n _ ih sk n' sn V h x hx T hT => ?_) n hn n' sn V h x hx T hT
+  · obtain ⟨s, h1, rfl | ⟨y, _, hy⟩⟩ := h.dec sn
+    · exact h1.sub fun y hy => (hT y hy).1
+    · rcases (hy x).1 hx with k | rfl
+      · exact absurd k (Sz.zero hz h1 x)
+      · exact h1.sub fun u hu => ((hy u).1 (hT u hu).1).resolve_right (hT u hu).2
+  · obtain ⟨s, h1, rfl | ⟨y, _, hy⟩⟩ := h.dec sn
+    · exact h1.sub fun y hy => (hT y hy).1
+    · rcases (hy x).1 hx with hs | rfl
+      · obtain ⟨S, hS⟩ := sep (P := fun u => ¬u = x) (by show Cl _; cl) s
+        obtain ⟨S', hS'⟩ := ex_ins S y
+        refine ((ih n sk s h1 x hs S fun u hu => (hS u).1 hu).ins sk hS').sub fun u hu => (hS' u).2 ?_
+        exact ((hy u).1 (hT u hu).1).imp (fun h => (hS u).2 ⟨h, (hT u hu).2⟩) id
+      · exact h1.sub fun u hu => ((hy u).1 (hT u hu).1).resolve_right (hT u hu).2
+
+/-- Induction on the number of members. -/
+theorem Sz.ind {P : M → M → Prop} (hP : C2 P) (h0 : ∀ z n, IsZero Uni.mem z → IsZero Uni.mem n → P z n)
+    (hs : ∀ s n t n', Num Uni.mem n → P s n → IsSucc Uni.mem n n' → (s = t ∨ ∃ x, x ε t ∧ ∀ y, y ε t ↔ y ε s ∨ y = x) → P t n') :
+    ∀ n, Num Uni.mem n → ∀ s, Sz s n → P s n := by
+  refine num_ind (by show Cl _; cl) (fun z hz s h => ?_) fun n n' hn ih sn t h => ?_
+  · exact h0 s z (Sz.zero hz h) hz
+  · obtain ⟨s, h, k⟩ := h.dec sn; exact hs s n t n' hn (ih s h) sn k
+
+/-- Finite sets. -/
+def Fi (U : M) : Prop := ∃ n, Num Uni.mem n ∧ Sz U n
 theorem cl_fi : C1 (Fi (M := M)) := by show Cl _; unfold Fi; cl
 macro_rules | `(tactic| cl_atom) => `(tactic| (with_reducible refine Cl.of1 (P := Fi) cl_fi ?_) <;> vt)
 
 theorem Fi.ind {U : M} (h : Fi U) {P : M → Prop} (hP : C1 P) (h0 : ∀ z, IsZero Uni.mem z → P z)
     (hs : ∀ s t x, P s → x ε U → (∀ y, y ε t ↔ y ε s ∨ y = x) → P t) : P U := by
-  obtain ⟨p, hp⟩ := ex_pow U
-  obtain ⟨F, hF⟩ := sep hP p
-  refine ((hF U).1 (h F (fun z hz => (hF z).2 ⟨(hp z).2 fun y hy => absurd hy (hz y), h0 z hz⟩) fun s t x k hx ht => ?_)).2
-  obtain ⟨k1, k2⟩ := (hF s).1 k
-  exact (hF t).2 ⟨(hp t).2 fun y hy => ((ht y).1 hy).elim ((hp s).1 k1 y) fun e => e ▸ hx, hs s t x k2 hx ht⟩
-theorem fi_zero {z : M} (h : IsZero Uni.mem z) : Fi z := fun _ a _ => a z h
-theorem Fi.ins {s t x : M} (h : Fi s) (ht : ∀ y, y ε t ↔ y ε s ∨ y = x) : Fi t := fun F a k =>
-  k s t x (h F a fun s' t' x' hs hx => k s' t' x' hs ((ht x').2 (.inl hx))) ((ht x).2 (.inr rfl)) ht
-theorem Fi.sub {s : M} (h : Fi s) : ∀ t, (∀ y, y ε t → y ε s) → Fi t := by
-  refine h.ind (P := fun s => ∀ t, (∀ y, y ε t → y ε s) → Fi t) (by show Cl _; cl)
-    (fun z hz t ht => fi_zero fun y hy => hz y (ht y hy)) fun s s' x ih _ hs' t ht => ?_
-  obtain ⟨r, hr⟩ := sep (P := fun y => y ≠ x) (by show Cl _; unfold Ne; cl) t
-  have fr : Fi r := ih r fun y hy => ((hs' y).1 (ht y ((hr y).1 hy).1)).resolve_right ((hr y).1 hy).2
-  by_cases hx : x ε t
-  · refine fr.ins (x := x) fun y => ⟨fun hy => ?_, fun hy => ?_⟩
-    · by_cases e : y = x
-      · exact .inr e
-      · exact .inl ((hr y).2 ⟨hy, e⟩)
-    · rcases hy with hy | rfl
-      · exact ((hr y).1 hy).1
-      · exact hx
-  · obtain rfl : t = r := ext fun y => ⟨fun hy => (hr y).2 ⟨hy, fun e => hx (e ▸ hy)⟩, fun hy => ((hr y).1 hy).1⟩
-    exact fr
-theorem Fi.un {a b : M} (ha : Fi a) (hb : Fi b) : ∀ u, (∀ y, y ε u ↔ y ε a ∨ y ε b) → Fi u := by
-  refine ha.ind (P := fun a => ∀ u, (∀ y, y ε u ↔ y ε a ∨ y ε b) → Fi u) (by show Cl _; cl)
-    (fun z hz u hu => hb.sub u fun y hy => ((hu y).1 hy).resolve_left (hz y)) fun s t x ih _ ht u hu => ?_
-  obtain ⟨v, hv⟩ := ex_un2 s b
-  exact (ih v hv).ins (x := x) fun y => by rw [hu, ht, hv]; tauto
-theorem fi_num : ∀ x : M, Num Uni.mem x → Fi x := num_ind cl_fi (fun _ => fi_zero) fun _ _ _ h s => h.ins s
-theorem fi_one (x : M) : ∃ s, Fi s ∧ ∀ y, y ε s ↔ y = x := by
+  obtain ⟨n, hn, h⟩ := h
+  refine Sz.ind (P := fun s _ => (∀ y, y ε s → y ε U) → P s) (by show Cl _; cl) (fun z _ hz _ _ => h0 z hz) ?_ n hn U h fun _ h => h
+  rintro s _ t _ _ ih _ (rfl | ⟨x, hx, ht⟩) sub
+  · exact ih sub
+  · exact hs s t x (ih fun y hy => sub y ((ht y).2 (.inl hy))) (sub x hx) ht
+theorem fi_zero {z : M} (h : IsZero Uni.mem z) : Fi z := ⟨z, num_zero h, .emp h z⟩
+theorem Fi.ins {s t x : M} (h : Fi s) (ht : ∀ y, y ε t ↔ y ε s ∨ y = x) : Fi t :=
+  let ⟨n, hn, h⟩ := h
+  let ⟨n', sn⟩ := axm.exists_succ n
+  ⟨n', num_succ hn sn, h.ins sn ht⟩
+theorem Fi.sub {s : M} (h : Fi s) (t : M) (k : ∀ y, y ε t → y ε s) : Fi t := let ⟨n, hn, h⟩ := h; ⟨n, hn, h.sub k⟩
+
+/-- The size of a union. -/
+theorem Sz.un {a b u : M} {m n : Om M} (ha : Sz a m.1) (hb : Sz b n.1) (hu : ∀ y, y ε u ↔ y ε a ∨ y ε b) : Sz u (m + n).1 := by
+  refine Sz.ind (P := fun b n => ∃ c, IsAdd Uni.mem m.1 n c ∧ ∀ u, (∀ y, y ε u ↔ y ε a ∨ y ε b) → Sz u c) (by show Cl _; cl)
+    (fun z n hz hn => ⟨m.1, (axm.add_zero hn).2 rfl, fun u hu => ha.sub fun y hy => ((hu y).1 hy).resolve_right (hz y)⟩) ?_
+    n.1 n.2 b hb |>.elim fun c h => Om.add_spec.1 h.1 ▸ h.2 u hu
+  rintro s n t n' _ ⟨c, hc, h⟩ sn k
+  obtain ⟨c', sc⟩ := axm.exists_succ c
+  refine ⟨c', (axm.add_succ sn).2 ⟨c, hc, sc⟩, fun u hu => ?_⟩
+  obtain ⟨v, hv⟩ := ex_un2 a s
+  rcases k with rfl | ⟨x, _, ht⟩
+  · have := (h v hv).ins (x := u) (t := (ex_ins v u).choose) sc (ex_ins v u).choose_spec
+    exact this.sub fun y hy => ((ex_ins v u).choose_spec y).2 (.inl ((hv y).2 ((hu y).1 hy)))
+  · exact (h v hv).ins (x := x) sc fun y => by rw [hu, ht, hv]; tauto
+theorem Fi.un {a b : M} : Fi a → Fi b → ∀ u, (∀ y, y ε u ↔ y ε a ∨ y ε b) → Fi u := fun ⟨m, hm, ha⟩ ⟨n, hn, hb⟩ _ hu =>
+  ⟨_, (_ : Om M).2, Sz.un (m := ⟨m, hm⟩) (n := ⟨n, hn⟩) ha hb hu⟩
+theorem sz_num : ∀ x : M, Num Uni.mem x → Sz x x := num_ind (P := fun x => Sz x x) (by show Cl _; cl) (fun z h => .emp h z) fun _ _ _ h s => h.ins s s
+theorem fi_num (x : M) (h : Num Uni.mem x) : Fi x := ⟨x, h, sz_num x h⟩
+theorem sz_one (x : M) : ∃ s, Sz s (1 : Om M).1 ∧ ∀ y, y ε s ↔ y = x := by
   obtain ⟨z, hz⟩ := ex_emp (M := M)
   obtain ⟨s, hs⟩ := ex_ins z x
-  exact ⟨s, (fi_zero hz).ins hs, fun y => (hs y).trans (or_iff_right (hz y))⟩
+  exact ⟨s, (Sz.emp hz (0 : Om M).1).ins (Om.succ_spec 0) hs, fun y => (hs y).trans (or_iff_right (hz y))⟩
+theorem fi_one (x : M) : ∃ s, Fi s ∧ ∀ y, y ε s ↔ y = x := let ⟨s, h, k⟩ := sz_one x; ⟨s, ⟨_, Subtype.prop _, h⟩, k⟩
+
+/-- The finite subsets of a set are members of one set. -/
+theorem ex_fpow {W : M} (hW : ∀ x, x ε W ↔ Num Uni.mem x) (a : M) : ∃ p, ∀ s, Fi s → (∀ y, y ε s → y ε a) → s ε p := by
+  have each : ∀ n : M, Num Uni.mem n → ∃ p, ∀ s, Sz s n → (∀ y, y ε s → y ε a) → s ε p := by
+    refine num_ind (by show Cl _; cl) (fun z hz => ?_) fun n n' _ ⟨p, hp⟩ sn => ?_
+    · obtain ⟨q, _, hq⟩ := fi_one z
+      exact ⟨q, fun s h _ => (hq s).2 (axm.zero_unique (Sz.zero hz h) hz)⟩
+    · obtain ⟨q, hq⟩ := coll (R := fun s q => ∀ x, x ε a → ∀ t, (∀ y, y ε t ↔ y ε s ∨ y = x) → t ε q) (by show Cl _; cl) p fun s _ => by
+        obtain ⟨q, hq⟩ := coll (R := fun x t => ∀ y, y ε t ↔ y ε s ∨ y = x) (by show Cl _; cl) a fun x _ => ex_ins s x
+        exact ⟨q, fun x hx t ht => by
+          obtain ⟨t', h, k⟩ := hq x hx
+          obtain rfl : t = t' := ext fun y => (ht y).trans (k y).symm
+          exact h⟩
+      obtain ⟨u, hu⟩ := ex_un q
+      obtain ⟨v, hv⟩ := ex_un2 u p
+      refine ⟨v, fun t h k => (hv t).2 ?_⟩
+      obtain ⟨s, h', rfl | ⟨x, hx, ht⟩⟩ := h.dec sn
+      · exact .inr (hp _ h' k)
+      · obtain ⟨r, h1, h2⟩ := hq s (hp s h' fun y hy => k y ((ht y).2 (.inl hy)))
+        exact .inl ((hu t).2 ⟨r, h1, h2 x (k x hx) t ht⟩)
+  obtain ⟨q, hq⟩ := coll (R := fun n p => ∀ s, Sz s n → (∀ y, y ε s → y ε a) → s ε p) (by show Cl _; cl) W fun n hn => each n ((hW n).1 hn)
+  obtain ⟨u, hu⟩ := ex_un q
+  exact ⟨u, fun s ⟨n, hn, h⟩ k => let ⟨p, h1, h2⟩ := hq n ((hW n).2 hn); (hu s).2 ⟨p, h1, h2 s h k⟩⟩
 
 /-- Finite sets of numbers are bounded. -/
 theorem Fi.bound {s : M} (h : Fi s) : ∃ b : Om M, ∀ k : Om M, k.1 ε s → k < b := by
@@ -111,73 +210,76 @@ def En (U α m e : M) : Prop := (∀ k, k ε m → ∃ u, OnPair Uni.mem e k u) 
   (∀ k u, OnPair Uni.mem e k u → k ε m ∧ u ε U ∧ u ε α) ∧
   ∀ k u k' u', OnPair Uni.mem e k u → OnPair Uni.mem e k' u' → (k ε k' ↔ u ε u')
 
-theorem FO.enum {U : M} (h : FO U) (α : Od M) : ∃ (m : Om M) (e : M), En U α.1 m.1 e := by
-  by_contra n
-  obtain ⟨α, hα, l⟩ := least (P := fun α => ¬∃ m, Num Uni.mem m ∧ ∃ e, En U α m e) (by show Cl _; unfold En; cl)
-    ⟨α, fun ⟨m, hm, e, k⟩ => n ⟨⟨m, hm⟩, e, k⟩⟩
-  refine hα ?_
-  obtain ⟨V, hV⟩ := sep (P := fun u => u ε α.1) (by show Cl _; cl) U
-  by_cases ne : ∃ x, x ε V
-  · obtain ⟨u0, hu0, top⟩ := (h.sub fun y hy => ((hV y).1 hy).1).max ne
-    obtain ⟨hU, hl⟩ := (hV _).1 hu0
-    have : ∃ m, Num Uni.mem m ∧ ∃ e, En U u0.1 m e := by
-      by_contra q; exact absurd (l u0 q) (not_le.2 hl)
-    obtain ⟨m, hm, e, a, b, c, o⟩ := this
-    obtain ⟨m', sm⟩ := axm.exists_succ m
-    obtain ⟨e', he'⟩ := axm.insert_pair e m u0.1
-    refine ⟨m', num_succ hm sm, e', fun k hk => ?_, fun u hu hu' => ?_, fun k u k' => ?_, fun k u k' u' p q => ?_⟩
-    · rcases (sm k).1 hk with hk | rfl
-      · exact (a k hk).imp fun u r => (he' _ _).2 (.inl r)
-      · exact ⟨_, (he' _ _).2 (.inr ⟨rfl, rfl⟩)⟩
-    · rcases le_def.1 (top ⟨u, h.2 u hu⟩ ((hV u).2 ⟨hu, hu'⟩)) with r | r
-      · exact (b u hu r).imp fun k r => (he' _ _).2 (.inl r)
-      · exact ⟨m, (he' _ _).2 (.inr ⟨rfl, r⟩)⟩
-    · rcases (he' _ _).1 k' with r | ⟨rfl, rfl⟩
-      · obtain ⟨r1, r2, r3⟩ := c k u r
-        exact ⟨(sm k).2 (.inl r1), r2, α.2.tr r3 hl⟩
-      · exact ⟨(sm _).2 (.inr rfl), hU, hl⟩
-    · rcases (he' _ _).1 p with p | ⟨rfl, rfl⟩ <;> rcases (he' _ _).1 q with q | ⟨rfl, rfl⟩
-      · exact o k u k' u' p q
-      · exact iff_of_true (c k u p).1 (c k u p).2.2
-      · exact iff_of_false (axm.asymm (c k' u' q).1) (axm.asymm (c k' u' q).2.2)
-      · exact iff_of_false (irr _) (irr _)
-  · obtain ⟨z, hz⟩ := ex_emp (M := M)
-    have no : ∀ k u, ¬OnPair Uni.mem z k u := fun k u ⟨p, _, hp⟩ => hz p hp
-    exact ⟨z, num_zero hz, z, fun k hk => absurd hk (hz k), fun u hu hu' => absurd ⟨u, (hV u).2 ⟨hu, hu'⟩⟩ ne,
-      fun k u r => absurd r (no k u), fun k u _ _ r => absurd r (no k u)⟩
+/-- Add one member above the others. -/
+theorem En.ins {U V α β m m' e x : M} (h : En U α m e) (sm : IsSucc Uni.mem m m') (hx : α ε x ∨ α = x) (ox : IsOrd x)
+    (hV : ∀ y, y ε V ∧ y ε β ↔ (y ε U ∧ y ε α) ∨ y = x) : ∃ e', En V β m' e' := by
+  obtain ⟨a, b, c, o⟩ := h
+  obtain ⟨e', he'⟩ := axm.insert_pair e m x
+  have low : ∀ {u}, u ε α → u ε x := fun hu => hx.elim (ox.tr hu) fun e => e ▸ hu
+  refine ⟨e', fun k hk => ?_, fun u hu hu' => ?_, fun k u k' => ?_, fun k u k' u' p q => ?_⟩
+  · rcases (sm k).1 hk with hk | rfl
+    · exact (a k hk).imp fun u r => (he' _ _).2 (.inl r)
+    · exact ⟨_, (he' _ _).2 (.inr ⟨rfl, rfl⟩)⟩
+  · rcases (hV u).1 ⟨hu, hu'⟩ with r | r
+    · exact (b u r.1 r.2).imp fun k r => (he' _ _).2 (.inl r)
+    · exact ⟨m, (he' _ _).2 (.inr ⟨rfl, r⟩)⟩
+  · rcases (he' _ _).1 k' with r | ⟨rfl, rfl⟩
+    · obtain ⟨r1, r2⟩ := c k u r
+      exact ⟨(sm k).2 (.inl r1), (hV u).2 (.inl r2)⟩
+    · exact ⟨(sm _).2 (.inr rfl), (hV _).2 (.inr rfl)⟩
+  · rcases (he' _ _).1 p with p | ⟨rfl, rfl⟩ <;> rcases (he' _ _).1 q with q | ⟨rfl, rfl⟩
+    · exact o k u k' u' p q
+    · exact iff_of_true (c k u p).1 (low (c k u p).2.2)
+    · exact iff_of_false (axm.asymm (c k' u' q).1) (axm.asymm (low (c k' u' q).2.2))
+    · exact iff_of_false (irr _) (irr _)
 
-/-! ### Finitely many requests -/
-
-theorem requests {ι : Type*} [Finite ι] {P : ι → M → M → M → Prop} (hP : ∀ i, C3 (P i))
-    (mono : ∀ i a c {Q Q'}, (∀ y, y ε Q → y ε Q') → P i a c Q → P i a c Q')
-    (ans : ∀ i (a c : Od M), ∃ Q, FO Q ∧ P i a.1 c.1 Q) {D : M} (hD : FO D) :
-    ∃ Q, FO Q ∧ ∀ i, ∀ a, a ε D → ∀ c, c ε D → P i a c Q := by
-  -- one request for each member of a finite set
-  have step : ∀ {P : M → M → Prop}, C2 P → (∀ a {Q Q'}, (∀ y, y ε Q → y ε Q') → P a Q → P a Q') →
-      (∀ a, a ε D → ∃ Q, FO Q ∧ P a Q) → ∃ Q, FO Q ∧ ∀ a, a ε D → P a Q := by
-    intro P hP mono ans
-    refine hD.1.ind (P := fun s => ∃ Q, FO Q ∧ ∀ a, a ε s → P a Q) (by show Cl _; cl)
-      (fun z hz => ⟨z, ⟨fi_zero hz, fun x hx => absurd hx (hz x)⟩, fun a ha => absurd ha (hz a)⟩) ?_
-    rintro s t x ⟨Q, hQ, k⟩ hx ht
-    obtain ⟨Q', hQ', k'⟩ := ans x hx
-    obtain ⟨u, hu⟩ := ex_un2 Q Q'
-    refine ⟨u, hQ.un hQ' hu, fun a ha => ?_⟩
-    rcases (ht a).1 ha with ha | rfl
-    · exact mono a (fun y hy => (hu y).2 (.inl hy)) (k a ha)
-    · exact mono a (fun y hy => (hu y).2 (.inr hy)) k'
-  have each : ∀ i, ∃ Q : {Q : M // FO Q}, ∀ a, a ε D → ∀ c, c ε D → P i a c Q.1 := fun i => by
-    have hi := hP i
-    obtain ⟨Q, hQ, k⟩ := step (P := fun a Q => ∀ c, c ε D → P i a c Q) (by show Cl _; cl)
-      (fun a _ _ l h c hc => mono i a c l (h c hc)) fun a ha =>
-        step (P := fun c Q => P i a c Q) (by show Cl _; cl) (fun c _ _ l h => mono i a c l h) fun c hc =>
-          ans i ⟨a, hD.2 a ha⟩ ⟨c, hD.2 c hc⟩
-    exact ⟨⟨Q, hQ⟩, k⟩
-  have : Nonempty {Q : M // FO Q} := ⟨⟨D, hD⟩⟩
-  obtain ⟨Q, k⟩ := fin_dir (le := fun Q Q' : {Q : M // FO Q} => ∀ y, y ε Q.1 → y ε Q'.1) (fun a b => by
-    obtain ⟨u, hu⟩ := ex_un2 a.1 b.1
-    exact ⟨⟨u, a.2.un b.2 hu⟩, fun y hy => (hu y).2 (.inl hy), fun y hy => (hu y).2 (.inr hy)⟩)
-    (P := fun i Q => ∀ a, a ε D → ∀ c, c ε D → P i a c Q.1) (fun i _ _ l h a ha c hc => mono i a c l (h a ha c hc)) each
-  exact ⟨Q.1, Q.2, k⟩
+/-- A set of at most `n` ordinals has an increasing enumeration by at most `n`
+numbers. -/
+theorem FO.enum {U : M} (h : FO U) {n : Om M} (hn : Sz U n.1) (α : Od M) : ∃ (m : Om M) (e : M), m ≤ n ∧ En U α.1 m.1 e := by
+  have key : ∀ n : M, Num Uni.mem n → ∀ V, Sz V n → (∀ x, x ε V → IsOrd x) → ∀ α, IsOrd α →
+      ∃ m, (Num Uni.mem m ∧ (m ε n ∨ m = n)) ∧ ∃ e, En V α m e := by
+    refine num_ind (by show Cl _; unfold En; cl) (fun z hz V hV _ α _ => ?_) fun n n' nn ih sn V hV oV α oα => ?_
+    · have no : ∀ k u, ¬OnPair Uni.mem z k u := fun k u ⟨p, _, hp⟩ => hz p hp
+      exact ⟨z, ⟨num_zero hz, .inr rfl⟩, z, fun k hk => absurd hk (hz k), fun u hu => absurd hu (Sz.zero hz hV u),
+        fun k u r => absurd r (no k u), fun k u _ _ r => absurd r (no k u)⟩
+    · obtain ⟨V', hV'⟩ := sep (P := fun u => u ε α) (by show Cl _; cl) V
+      by_cases ne : ∃ x, x ε V'
+      · have fV' : FO V' := ⟨⟨n', num_succ nn sn, hV.sub fun y hy => ((hV' y).1 hy).1⟩, fun x hx => oV x ((hV' x).1 hx).1⟩
+        obtain ⟨u0, hu0, top⟩ := fV'.max ne
+        obtain ⟨hU, hl⟩ := (hV' _).1 hu0
+        obtain ⟨T, hT⟩ := sep (P := fun u => u ε u0.1) (by show Cl _; cl) V
+        -- removing the last member lowers the size
+        have szT : Sz T n := hV.erase nn sn hU fun y hy =>
+          ⟨((hT y).1 hy).1, fun e => irr _ (e ▸ ((hT y).1 hy).2)⟩
+        obtain ⟨m, ⟨nm, lm⟩, e, he⟩ := ih T szT (fun x hx => oV x ((hT x).1 hx).1) u0.1 u0.2
+        obtain ⟨m', sm⟩ := axm.exists_succ m
+        obtain ⟨e', h'⟩ := he.ins (V := V) (β := α) sm (.inr rfl) u0.2 fun y => by
+          rw [hT]
+          constructor
+          · rintro ⟨h1, h2⟩
+            exact (le_def.1 (top ⟨y, oV y h1⟩ ((hV' y).2 ⟨h1, h2⟩))).imp (fun h => ⟨⟨h1, h⟩, h⟩) id
+          · rintro (⟨⟨h1, h2⟩, _⟩ | rfl)
+            · exact ⟨h1, oα.tr h2 hl⟩
+            · exact ⟨hU, hl⟩
+        refine ⟨m', ⟨num_succ nm sm, ?_⟩, e', h'⟩
+        rcases lm with lm | rfl
+        · let k : Om M := ⟨m, nm⟩
+          let l : Om M := ⟨n, nn⟩
+          have : k.succ < l.succ := by rw [Om.s_eq, Om.s_eq]; exact Om.s_lt lm
+          rw [show m' = k.succ.1 from axm.succ_unique sm k.succ_spec, show n' = l.succ.1 from axm.succ_unique sn l.succ_spec]
+          exact .inl this
+        · exact .inr (axm.succ_unique sm sn)
+      · obtain ⟨z, hz⟩ := ex_emp (M := M)
+        have no : ∀ k u, ¬OnPair Uni.mem z k u := fun k u ⟨p, _, hp⟩ => hz p hp
+        refine ⟨z, ⟨num_zero hz, ?_⟩, z, fun k hk => absurd hk (hz k), fun u hu hu' => absurd ⟨u, (hV' u).2 ⟨hu, hu'⟩⟩ ne,
+          fun k u r => absurd r (no k u), fun k u _ _ r => absurd r (no k u)⟩
+        let k : Om M := ⟨n', num_succ nn sn⟩
+        rcases (Om.z_le k).lt_or_eq with h | h
+        · exact .inl (axm.zero_unique hz Om.zero_spec ▸ h)
+        · exact .inr ((axm.zero_unique hz Om.zero_spec).trans (congrArg Subtype.val h))
+  obtain ⟨m, ⟨nm, l⟩, e, h⟩ := key n.1 n.2 U hn h.2 α.1 α.2
+  let m' : Om M := ⟨m, nm⟩
+  exact ⟨m', e, l.elim (fun l => le_of_lt (a := m') l) fun e => le_of_eq (a := m') (Subtype.ext e), h⟩
 
 /-- Types over the ordinals as an order with rows. -/
 theorem typ_eq (E : M → M → Prop) : ∀ r (x y : Od M), typ (fun x y : Od M => E x.1 y.1) r x y = tyO E r x y
@@ -186,100 +288,5 @@ theorem typ_eq (E : M → M → Prop) : ∀ r (x y : Od M), typ (fun x y : Od M 
     refine Prod.ext (typ_eq E r x y) (Set.ext fun p => ⟨?_, ?_⟩)
     · rintro ⟨z, _, rfl⟩; exact ⟨z.1, z.2, Prod.ext (typ_eq E r x z) (typ_eq E r z y)⟩
     · rintro ⟨z, hz, rfl⟩; exact ⟨⟨z, hz⟩, trivial, Prod.ext (typ_eq E r x ⟨z, hz⟩).symm (typ_eq E r ⟨z, hz⟩ y).symm⟩
-
-/-- **Every finite sample has a finite set of answers.** -/
-theorem exists_good (R : ℕ) : ∃ E : M → M → Prop, C2 E ∧ (∀ (t : Od M) (x : M), E t.1 x → x ε t.1) ∧
-    ∀ D, FO D → ∃ Q, FO Q ∧ ∀ D', (∀ y, y ε Q → y ε D') →
-      Good (fun x y : Od M => E x.1 y.1) R (fun x => x.1 ε D) fun x => x.1 ε D' := by
-  obtain ⟨E, hE, low, late, twins⟩ := exists_rows M R
-  refine ⟨E, hE, low, fun D hD => ?_⟩
-  have := Existence.T.finite R
-  let t x y := ty Uni.mem E IsOrd R x y
-  have ht : ∀ Θ : Set (T R), C2 fun x y => t x y ∈ Θ := cl_tyO hE R
-  have hτ : ∀ τ : T R, C2 fun x y => t x y = τ := fun τ => cl_tyO hE R {τ}
-  have m : ∀ {A : M → Prop} {Q Q' : M}, (∀ y, y ε Q → y ε Q') → (∃ x, x ε Q ∧ A x) → ∃ x, x ε Q' ∧ A x :=
-    fun l ⟨x, h, k⟩ => ⟨x, l x h, k⟩
-  have one : ∀ {A : M → Prop} (x : Od M), A x.1 → ∃ Q, FO Q ∧ ∃ x, x ε Q ∧ A x := fun x h =>
-    let ⟨s, a, k⟩ := FO.one x; ⟨s, a, x.1, (k _).2 rfl, h⟩
-  obtain ⟨z0, hz0⟩ := ex_emp (M := M)
-  have none : FO z0 := ⟨fi_zero hz0, fun x hx => absurd hx (hz0 x)⟩
-  obtain ⟨Q1, f1, h1⟩ := requests (P := fun (p : T R × T R) a c Q => (∃ z, IsOrd z ∧ t a z = p.1 ∧ t z c = p.2) →
-      ∃ z, z ε Q ∧ t a z = p.1 ∧ t z c = p.2) (fun p => .imp
-      (.ex (.and (.of1 cl_ord (.var 0)) (.and (.of2 (hτ p.1) (.var 1) (.var 0)) (.of2 (hτ p.2) (.var 0) (.var 2)))))
-      (.ex (.and (.mem (.var 0) (.var 3)) (.and (.of2 (hτ p.1) (.var 1) (.var 0)) (.of2 (hτ p.2) (.var 0) (.var 2))))))
-    (fun p a c _ _ l h k => m l (h k)) (fun p a c => by
-      by_cases q : ∃ z, IsOrd z ∧ t a.1 z = p.1 ∧ t z c.1 = p.2
-      · obtain ⟨z, o, k⟩ := q
-        obtain ⟨Q, h, k⟩ := one (A := fun z => t a.1 z = p.1 ∧ t z c.1 = p.2) ⟨z, o⟩ k
-        exact ⟨Q, h, fun _ => k⟩
-      · exact ⟨z0, none, fun k => absurd k q⟩) hD
-  obtain ⟨Q2, f2, h2⟩ := requests (P := fun (Θ : Set (T R)) a c Q => (∃ x, IsOrd x ∧ t x a ∈ Θ) →
-      ∃ x, x ε Q ∧ t x a ∈ Θ ∧ ∀ y, IsOrd y → t y a ∈ Θ → x ε y ∨ x = y) (fun Θ => by have := ht Θ; show Cl _; cl)
-    (fun p a c _ _ l h k => m l (h k)) (fun Θ a c => by
-      by_cases q : ∃ x, IsOrd x ∧ t x a.1 ∈ Θ
-      · obtain ⟨x, o, k⟩ := q
-        have := ht Θ
-        obtain ⟨x, k, l⟩ := least (P := fun x => t x a.1 ∈ Θ) (by show Cl _; cl) ⟨⟨x, o⟩, k⟩
-        obtain ⟨Q, h, k⟩ := one (A := fun x => t x a.1 ∈ Θ ∧ ∀ y, IsOrd y → t y a.1 ∈ Θ → x ε y ∨ x = y) x
-          ⟨k, fun y oy hy => le_def.1 (l ⟨y, oy⟩ hy)⟩
-        exact ⟨Q, h, fun _ => k⟩
-      · exact ⟨z0, none, fun k => absurd k q⟩) hD
-  obtain ⟨Q3, f3, h3⟩ := requests (P := fun (Θ : Set (T R)) a c Q => (∃ x, IsOrd x ∧ t x a ∈ Θ ∧ c ε x) →
-      ∃ x, x ε Q ∧ t x a ∈ Θ ∧ c ε x) (fun Θ => by have := ht Θ; show Cl _; cl)
-    (fun p a c _ _ l h k => m l (h k)) (fun Θ a c => by
-      by_cases q : ∃ x, IsOrd x ∧ t x a.1 ∈ Θ ∧ c.1 ε x
-      · obtain ⟨x, o, k⟩ := q
-        obtain ⟨Q, h, k⟩ := one (A := fun x => t x a.1 ∈ Θ ∧ c.1 ε x) ⟨x, o⟩ k
-        exact ⟨Q, h, fun _ => k⟩
-      · exact ⟨z0, none, fun k => absurd k q⟩) hD
-  obtain ⟨Q4, f4, h4⟩ := requests (P := fun (Θ : Set (T R)) a c Q => (∀ x, IsOrd x → t x a ∈ Θ → x ε c ∨ x = c) →
-      ∃ s, s ε Q ∧ c ε s ∧ ∀ x, IsOrd x → (E s x ↔ t x a ∈ Θ)) (fun Θ => by have := ht Θ; show Cl _; cl)
-    (fun p a c _ _ l h k => m l (h k)) (fun Θ a c => by
-      by_cases q : ∀ x, IsOrd x → t x a.1 ∈ Θ → x ε c.1 ∨ x = c.1
-      · obtain ⟨s, l, r⟩ := late Θ a c fun x hx => le_def.2 (q x.1 x.2 hx)
-        obtain ⟨Q, h, k⟩ := one (A := fun s => c.1 ε s ∧ ∀ x, IsOrd x → (E s x ↔ t x a.1 ∈ Θ)) s ⟨l, fun x o => r ⟨x, o⟩⟩
-        exact ⟨Q, h, fun _ => k⟩
-      · exact ⟨z0, none, fun k => absurd k q⟩) hD
-  obtain ⟨Q5, f5, h5⟩ := requests (P := fun (Θ : Set (T R)) a c Q => (∃ g, g ε Q ∧ ∀ x, IsOrd x → t x a ∈ Θ → x ε g ∨ x = g) ∨
-      ∃ u v, (u ε Q ∧ v ε Q) ∧ (t u a ∈ Θ ∧ t v a ∈ Θ) ∧ ¬u = v ∧ ∀ k, k ε c ∨ k = c → (E u k ↔ E v k)) (fun Θ => by have := ht Θ; show Cl _; cl)
-    (fun p a c _ _ l h => h.imp (m l) fun ⟨u, v, ⟨hu, hv⟩, k⟩ => ⟨u, v, ⟨l u hu, l v hv⟩, k⟩) (fun Θ a c => by
-      by_cases q : ∀ β : Od M, ∃ x, β < x ∧ tyO E R x a ∈ Θ
-      · obtain ⟨u, v, k, ne, r, _⟩ := twins Θ a c q
-        obtain ⟨Q, h, hu, hv⟩ := FO.two u v
-        exact ⟨Q, h, .inr ⟨u.1, v.1, ⟨hu, hv⟩, k, fun e => ne (Subtype.ext e), fun k hk =>
-          r ⟨k, hk.elim c.2.mem fun e => e ▸ c.2⟩ (le_def.2 hk)⟩⟩
-      · push Not at q
-        obtain ⟨g, l⟩ := q
-        obtain ⟨Q, h, k⟩ := one (A := fun g => ∀ x, IsOrd x → t x a.1 ∈ Θ → x ε g ∨ x = g) g fun x o hx =>
-          le_def.1 (not_lt.1 fun k => l ⟨x, o⟩ k hx)
-        exact ⟨Q, h, .inl k⟩) hD
-  obtain ⟨V1, g1⟩ := ex_un2 Q1 Q2
-  obtain ⟨V2, g2⟩ := ex_un2 V1 Q3
-  obtain ⟨V3, g3⟩ := ex_un2 V2 Q4
-  obtain ⟨V4, g4⟩ := ex_un2 V3 Q5
-  refine ⟨V4, (((f1.un f2 g1).un f3 g2).un f4 g3).un f5 g4, fun D' l => ?_⟩
-  have l5 : ∀ y, y ε Q5 → y ε D' := fun y h => l y ((g4 y).2 (.inr h))
-  have l' : ∀ y, y ε V3 → y ε D' := fun y h => l y ((g4 y).2 (.inl h))
-  have l4 : ∀ y, y ε Q4 → y ε D' := fun y h => l' y ((g3 y).2 (.inr h))
-  have l' : ∀ y, y ε V2 → y ε D' := fun y h => l' y ((g3 y).2 (.inl h))
-  have l3 : ∀ y, y ε Q3 → y ε D' := fun y h => l' y ((g2 y).2 (.inr h))
-  have l' : ∀ y, y ε V1 → y ε D' := fun y h => l' y ((g2 y).2 (.inl h))
-  have l2 : ∀ y, y ε Q2 → y ε D' := fun y h => l' y ((g1 y).2 (.inr h))
-  have l1 : ∀ y, y ε Q1 → y ε D' := fun y h => l' y ((g1 y).2 (.inl h))
-  have o := fun y (h : y ε Q1) => f1.2 y h
-  refine ⟨fun x y hx hy z => ?_, fun a ha Θ ⟨x, hx⟩ => ?_, fun a c ha hc Θ ⟨x, hx, lx⟩ => ?_, fun a c ha hc Θ h => ?_,
-    fun a c ha hc Θ => ?_⟩ <;> simp only [typ_eq] at *
-  · obtain ⟨z', h, k⟩ := h1 (_, _) x.1 hx y.1 hy ⟨z.1, z.2, rfl, rfl⟩
-    exact ⟨⟨z', f1.2 z' h⟩, l1 z' h, k⟩
-  · obtain ⟨x, h, k, r⟩ := h2 Θ a.1 ha a.1 ha ⟨x.1, x.2, hx⟩
-    exact ⟨⟨x, f2.2 x h⟩, l2 x h, k, fun y hy => le_def.2 (r y.1 y.2 hy)⟩
-  · obtain ⟨x, h, k⟩ := h3 Θ a.1 ha c.1 hc ⟨x.1, x.2, hx, lx⟩
-    exact ⟨⟨x, f3.2 x h⟩, l3 x h, k⟩
-  · obtain ⟨s, h, k, r⟩ := h4 Θ a.1 ha c.1 hc fun x o hx => le_def.1 (h ⟨x, o⟩ hx)
-    exact ⟨⟨s, f4.2 s h⟩, l4 s h, k, fun x => r x.1 x.2⟩
-  · rcases h5 Θ a.1 ha c.1 hc with ⟨g, h, k⟩ | ⟨u, v, ⟨hu, hv⟩, k, ne, r⟩
-    · exact .inl ⟨⟨g, f5.2 g h⟩, l5 g h, fun x hx => le_def.2 (k x.1 x.2 hx)⟩
-    · exact .inr ⟨⟨u, f5.2 u hu⟩, ⟨v, f5.2 v hv⟩, ⟨l5 u hu, l5 v hv⟩, k, fun e => ne (congrArg Subtype.val e),
-        fun k hk => r k.1 (le_def.1 hk)⟩
 
 end Samples.Uni

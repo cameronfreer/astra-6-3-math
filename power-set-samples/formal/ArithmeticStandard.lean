@@ -175,6 +175,23 @@ noncomputable def ilist : IList ℕ d where
   def_up i := (def_finite (R := fun x y => s.choice.Up i x ∧ y = 0) (2 * s.N + 1)
     (fun x y h => ⟨by have := h.1.2.1; omega, by omega⟩)).sub (a := fun i => Fin.cases (fun e => e 0) (fun _ _ => 0) i)
       (fun i => Fin.cases (.var 0) (fun _ => .con 0) i) |>.iff fun _ => and_iff_left rfl
+  size i hi := by
+    have fin : {x | s.choice.Up i x}.Finite := (Set.finite_Iic (2 * s.N)).subset fun x h => h.2.1
+    have card : fin.toFinset.card = s.choice.n i := by rw [← Set.ncard_eq_toFinset_card _ fin]; exact s.card hi
+    let f := fin.toFinset.equivFinOfCardEq card
+    refine ⟨fun k x => ∃ h : x ∈ fin.toFinset, k = (f ⟨x, h⟩).1 + 1, def_finite (2 * s.N + s.choice.n i + 1) ?_, ?_, ?_, ?_, ?_⟩
+    · rintro k x ⟨h, rfl⟩
+      have := (f ⟨x, h⟩).2; have : x ≤ 2 * s.N := ((Set.Finite.mem_toFinset fin).1 h).2.1
+      constructor <;> omega
+    · rintro k x ⟨h, rfl⟩
+      have := (f ⟨x, h⟩).2
+      exact ⟨by constructor <;> omega, (Set.Finite.mem_toFinset fin).1 h⟩
+    · intro k h1 h2
+      refine ⟨(f.symm ⟨k-1, by omega⟩).1, (f.symm ⟨k-1, by omega⟩).2, ?_⟩
+      rw [f.apply_symm_apply]; dsimp only; omega
+    · exact fun x hx => ⟨_, (Set.Finite.mem_toFinset fin).2 hx, rfl⟩
+    · rintro k x k' x' ⟨h, rfl⟩ ⟨h', rfl⟩
+      rw [Nat.add_right_cancel_iff, Fin.val_inj, f.apply_eq_iff_eq, Subtype.mk.injEq]
   E := s.choice.E
   E_lt := s.choice.E_lt
   def_E := def_finite (2 * s.N + 1) fun t x h => ⟨by have := h.1.2.2; omega, by have := h.1; omega⟩

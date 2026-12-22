@@ -2,12 +2,12 @@ import Mathlib.Data.Fin.VecNotation
 import Existence
 import Ords
 
-/-! Rows on the ordinals of a model of ZFC. The rows list, for each ordinal `δ`
+/-! Rows on the ordinals of a model of ZF without Power Set. The rows list, for each ordinal `δ`
 in turn, the classes of labels below `δ` given by types of a fixed standard rank
 in the structure on `δ`. The definition is a recursion and uses no choice of
 well-orderings. By reflection each bounded class given by types is a row
-arbitrarily late, and by Power Set each unbounded one has two labels with the
-same row below a given bound. -/
+arbitrarily late. Each unbounded one has two labels with the same row on a set,
+if one set has all the traces of rows there. -/
 
 open Classical
 
@@ -210,21 +210,15 @@ theorem listed (hE : C2 E) (e : ∀ (t : Od M) x, E t.1 x ↔ Rule R g E t.1 x) 
   have hp := hp j'
   obtain ⟨d, hd⟩ := axm.exists_succ δ.1
   have od := ord_succ δ.2 hd
-  obtain ⟨p, hpow⟩ := ex_pow d
-  obtain ⟨q, hq⟩ := ex_pow p
+  obtain ⟨q, hq⟩ := ex_prod d
   obtain ⟨t, t', y, ne, ⟨h1, _⟩, ⟨h1', _⟩, ⟨δ1, a1, p1, k1⟩, ⟨δ2, a2, p2, k2⟩⟩ := pigeon
     (X := fun t => (δ.1 ε t ∨ δ.1 = t) ∧ ∃ δ', (δ' ε δ.1 ∨ δ' = δ.1) ∧ ∃ a', Pick R g E t δ' a' j')
     (R := fun t y => ∃ δ' a', (∀ z, z ε y ↔ (∀ v, v ε z ↔ v = δ') ∨ ∀ v, v ε z ↔ v = δ' ∨ v = a') ∧ Pick R g E t δ' a' j')
     (by show Cl _; cl) (by show Cl _; cl) q (fun β => let ⟨t, h, k, r⟩ := unb β; ⟨t, h, le_def.1 k, r⟩) (by
       rintro t ⟨_, δ', h, a', k⟩
       obtain ⟨y, hy⟩ := axm.exists_pair δ' a'
-      refine ⟨y, (hq y).2 fun u hu => (hpow u).2 fun v hv => ?_, δ', a', hy, k⟩
       have m1 : δ' ε d := (hd δ').2 h
-      rcases (hy u).1 hu with r | r
-      · exact (r v).1 hv ▸ m1
-      · rcases (r v).1 hv with rfl | rfl
-        · exact m1
-        · exact od.tr k.1.1.2 m1)
+      exact ⟨y, hq δ' a' y m1 (od.tr k.1.1.2 m1) hy, δ', a', hy, k⟩)
   obtain ⟨rfl, rfl⟩ := axm.pair_inj p1 p2
   -- the class would be listed at the smaller of the two
   have key : ∀ {t t' : Od M}, t < t' → Pick R g E t.1 δ1 a1 j' → Pick R g E t'.1 δ1 a1 j' → False := fun {t t'} l k k' =>
@@ -295,12 +289,25 @@ theorem reflect {E : M → M → Prop} (hE : C2 E) (R : ℕ) (c : Od M) : ∃ δ
       exact ⟨z'.1, l, Prod.ext ((ty_down (by omega : r ≤ R) e1).symm.trans (ih x hx z' l).symm)
         ((ty_down (by omega : r ≤ R) e2).symm.trans (ih z' l y hy).symm)⟩
 
-/-- **Definable rows in every model of ZFC**, for each standard rank. -/
+/-- Two late members of an unbounded class have the same row on `K`, if some set
+has all the traces of rows on `K`. -/
+theorem twins {E : M → M → Prop} (hE : C2 E) {X : M → Prop} (hX : C1 X) {K p : M}
+    (cov : ∀ t : Od M, ∃ y, y ε p ∧ ∀ k, k ε y ↔ k ε K ∧ E t.1 k) (c : Od M) (unb : ∀ β : Od M, ∃ x, β < x ∧ X x.1) :
+    ∃ u v : Od M, (X u.1 ∧ X v.1) ∧ u ≠ v ∧ (∀ k, k ε K → (E u.1 k ↔ E v.1 k)) ∧ c < u ∧ c < v := by
+  obtain ⟨u, v, y, ne, ⟨hu, lu⟩, ⟨hv, lv⟩, ru, rv⟩ := pigeon
+    (X := fun x => X x ∧ c.1 ε x) (R := fun x y => ∀ k, k ε y ↔ k ε K ∧ E x k)
+    (by show Cl _; cl) (by show Cl _; cl) p (fun β => by
+      obtain ⟨x, l, h⟩ := unb (max β c)
+      exact ⟨x, (le_max_left _ _).trans_lt l, h, (le_max_right _ _).trans_lt l⟩) fun x _ => cov x
+  refine ⟨u, v, ⟨hu, hv⟩, ne, fun k hk => ?_, lu, lv⟩
+  have := (ru k).symm.trans (rv k)
+  tauto
+
+/-- **Definable rows in every model of ZF without Power Set**, for each standard
+rank. -/
 theorem exists_rows (M : Type u) [Uni M] (R : ℕ) : ∃ E : M → M → Prop, C2 E ∧ (∀ (t : Od M) (x : M), E t.1 x → x ε t.1) ∧
-    (∀ (Θ : Set (T R)) (a c : Od M), (∀ x : Od M, tyO E R x a ∈ Θ → x ≤ c) →
-      ∃ t : Od M, c < t ∧ ∀ x : Od M, E t.1 x.1 ↔ tyO E R x a ∈ Θ) ∧
-    ∀ (Θ : Set (T R)) (a c : Od M), (∀ β : Od M, ∃ x, β < x ∧ tyO E R x a ∈ Θ) →
-      ∃ u v : Od M, (tyO E R u a ∈ Θ ∧ tyO E R v a ∈ Θ) ∧ u ≠ v ∧ (∀ k : Od M, k ≤ c → (E u.1 k.1 ↔ E v.1 k.1)) ∧ c < u ∧ c < v := by
+    ∀ (Θ : Set (T R)) (a c : Od M), (∀ x : Od M, tyO E R x a ∈ Θ → x ≤ c) →
+      ∃ t : Od M, c < t ∧ ∀ x : Od M, E t.1 x.1 ↔ tyO E R x a ∈ Θ := by
   have := Existence.T.finite R
   obtain ⟨m, ⟨g⟩⟩ := Finite.exists_equiv_fin (Set (T R))
   let g' : Fin m → Set (T R) := g.symm
@@ -309,7 +316,7 @@ theorem exists_rows (M : Type u) [Uni M] (R : ℕ) : ∃ E : M → M → Prop, C
     (fun t x h => and_congr_right fun _ => Rule.loc t h x) (by show Cl _; cl)
     (fun {E t x} h => Rule.low (t := ⟨t, h.1⟩) h.2)
   have e : ∀ (t : Od M) x, E t.1 x ↔ Rule R g' E t.1 x := fun t x => (e t x).trans (and_iff_right t.2)
-  refine ⟨E, hE, fun t x h => ((e t x).1 h).low, fun Θ a c hc => ?_, fun Θ a c unb => ?_⟩
+  refine ⟨E, hE, fun t x h => ((e t x).1 h).low, fun Θ a c hc => ?_⟩
   · obtain ⟨δ, l, r⟩ := reflect hE R (max a c)
     have ha := (le_max_left _ _).trans_lt l
     have hc' := (le_max_right _ _).trans_lt l
@@ -323,19 +330,5 @@ theorem exists_rows (M : Type u) [Uni M] (R : ℕ) : ∃ E : M → M → Prop, C
     · intro k
       have hx : x < δ := (hc x k).trans_lt hc'
       exact ⟨hx, by rwa [r R le_rfl x hx a ha]⟩
-  · obtain ⟨d, hd⟩ := axm.exists_succ c.1
-    obtain ⟨p, hp⟩ := ex_pow d
-    have ht := cl_tyO hE R Θ
-    obtain ⟨u, v, y, ne, ⟨hu, lu⟩, ⟨hv, lv⟩, ru, rv⟩ := pigeon
-      (X := fun x => ty Uni.mem E IsOrd R x a.1 ∈ Θ ∧ c.1 ε x) (R := fun x y => ∀ k, k ε y ↔ k ε d ∧ E x k)
-      (by show Cl _; cl) (by show Cl _; cl) p (fun β => by
-        obtain ⟨x, l, h⟩ := unb (max β c)
-        exact ⟨x, (le_max_left _ _).trans_lt l, h, (le_max_right _ _).trans_lt l⟩) fun x _ => by
-          obtain ⟨y, hy⟩ := sep (P := fun k => E x.1 k) (by show Cl _; cl) d
-          exact ⟨y, (hp y).2 fun k hk => ((hy k).1 hk).1, hy⟩
-    refine ⟨u, v, ⟨hu, hv⟩, ne, fun k hk => ?_, lu, lv⟩
-    have kd : k.1 ε d := (hd k.1).2 (le_def.1 hk)
-    have := (ru k.1).symm.trans (rv k.1)
-    tauto
 end Uni
 end Samples

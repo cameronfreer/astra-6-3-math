@@ -61,10 +61,17 @@ def ZFCProves (σ : ArFml Empty 0) : Prop :=
 def ZFCminusProves (σ : ArFml Empty 0) : Prop :=
   ∀ (M : Type u) (mem : M → M → Prop), ZFCminus mem → σ.Omega mem
 
+/-- The same for ZF. -/
+def ZFProves (σ : ArFml Empty 0) : Prop :=
+  ∀ (M : Type u) (mem : M → M → Prop), ZF mem → σ.Omega mem
+/-- The same for ZF without Power Set, with Collection. -/
+def ZFminusProves (σ : ArFml Empty 0) : Prop :=
+  ∀ (M : Type u) (mem : M → M → Prop), ZFminus mem → σ.Omega mem
+
 /-! ### The recursion equations -/
 
-namespace ZFCminus
-variable {M : Type u} {mem : M → M → Prop} (h : ZFCminus mem)
+namespace ZFminus
+variable {M : Type u} {mem : M → M → Prop} (h : ZFminus mem)
 include h
 
 theorem irrefl (x : M) : ¬mem x x := fun k => by
@@ -200,7 +207,7 @@ theorem mul_succ (hb : IsSucc mem b b') : IsMul mem a b' c ↔ ∃ y, IsMul mem 
   · rintro ⟨w, hw, k⟩
     obtain ⟨y, l, g⟩ := (h.rec_succ hb).1 k; exact ⟨y, ⟨w, hw, l⟩, g⟩
   · rintro ⟨y, ⟨w, hw, l⟩, g⟩; exact ⟨w, hw, (h.rec_succ hb).2 ⟨y, l, g⟩⟩
-end ZFCminus
+end ZFminus
 
 /-! ### Translation to the language of set theory -/
 
