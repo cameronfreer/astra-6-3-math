@@ -1,0 +1,47 @@
+import Period32.Orbit
+import Period32.Consistency
+
+/-! A finite equation with a large first counterexample and long refutations. -/
+namespace Period32
+open Q5Bounds Q5 Q5.Lower TheoremD TheoremE.Charge
+open LaverWA0 WholenessProof YesMetaZFC.Logic YesMetaZFC.Logic.FirstOrder
+
+def Fails (s : Nat) := ∃ t : FiniteTable s, t.mul 1 16 ≠ 0
+
+theorem firstFailure (h : Hit) :
+    Fails (2^q5 h) ∧ ∀ s, Fails s → 2^q5 h ≤ s := by
+  refine ⟨⟨tables _,(single _).mpr (q5_spec h).1⟩,?_⟩
+  rintro s ⟨t,ne⟩
+  obtain ⟨d,_,rfl⟩ := Cyclic.binary t
+  exact Nat.pow_le_pow_right (by decide) (Nat.le_of_not_gt fun lt ↦
+    Nat.not_lt_of_ge ((single t).mp ne) ((q5_spec h).2 d lt))
+
+/-- Exact minimum over all left-distributive operations, with no
+finiteness assumption on the ambient type. -/
+theorem firstReturn (h : Hit) :
+    BadReturn (2^q5 h) ∧ ∀ n, BadReturn n → 2^q5 h ≤ n := by
+  obtain ⟨⟨t,ne⟩,le⟩ := firstFailure h
+  refine ⟨Orbit.ofTable t ne,?_⟩
+  rintro n ⟨pos,A,op,ld,x,ret,bad⟩
+  obtain ⟨s,c,cyc,rfl,minimal⟩ := Orbit.make (op:=op) (x:=x) ⟨n,pos,ret⟩
+  have fails : Fails s := by
+    apply Classical.byContradiction
+    intro hn
+    apply bad
+    apply Orbit.ofCycle ld cyc
+    exact fun u ↦ Classical.byContradiction fun v ↦ hn ⟨u,v⟩
+  exact (le s fails).trans (minimal n pos ret)
+
+/-- The premise can itself be expressed entirely in finite algebra. -/
+theorem algebraic (failure : ∃ s, Fails s) :
+    (∃ w, witnessed matrix w) ∧
+    (∀ d : HilbertDerivation ZFCsuperhuge [] barrier.neg,
+      2^second 2047 * second 2047 < proofSize d) ∧
+    (∀ d : HilbertDerivation (Deduction.plus ZFCsuperhuge barrier) [] .falsum,
+      second 2048 < proofSize d ∧ (second 2047 < height d ∨ second 2047 < width d)) := by
+  obtain ⟨s,t,ne⟩ := failure
+  obtain ⟨n,_,rfl⟩ := Cyclic.binary t
+  have h : Hit := ⟨n,(single t).mp ne⟩
+  exact ⟨exact_iff.mpr h,fun d ↦ (refutation h d).1,contradiction h⟩
+
+end Period32
