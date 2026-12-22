@@ -91,9 +91,9 @@ theorem exists_realizes {d : ℕ} (C : Choice d) :
 open Samples.Existence in
 /-- The lists built from ordinals satisfy the condition for either tested
 sample and for any target within `[1, b]`. -/
-theorem seq_passes {d : ℕ} (s : Seq d) {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+theorem seq_passes {d : ℕ} (s : Seq d) {W} (hW : s.Inv W) {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {u : ℕ → V} (hu : Realizes s.choice u) {r : ℕ} (hr : 1 ≤ r)
-    {K : ℕ → ℕ → Set ℕ} (hK : ∀ i b, K i b ⊆ full i b) : Passes s.choice u r K := by
+    {K : ℕ → ℕ → Set ℕ} (hK : ∀ i b, K i b ⊆ full i b) : PassesFor W s.choice u r K := by
   intro i A b l hi hb hA hl pres
   have up : ∀ {i j x}, i ≤ j → s.choice.D i x → s.choice.D j x := fun h => s.choice.tables.mono_le h
   have mem : ∀ {i x}, i ≤ d → s.choice.D i x → s.φ x ∈ (s.S i).D := fun h k => ((s.D_iff h _).1 k).2
@@ -129,7 +129,7 @@ theorem seq_passes {d : ℕ} (s : Seq d) {V : Type*} [NormedAddCommGroup V] [Inn
       fun x hx => (s.E_iff (by omega) hi dv hx).trans (r x hx)⟩
   rcases hl.eq_or_lt with rfl | hl
   · -- no tilt: the face is a union of types
-    obtain ⟨Θ, f⟩ := s.face s.vis_typ hi hA hb2
+    obtain ⟨Θ, f⟩ := s.face hW hi hA hb2
     have f : ∀ x, LiftedFace s.choice (i+2) A b 0 x ↔ s.choice.D (i+2) x ∧ s.φ x ∈ X Θ (s.φ b) :=
       fun x => (face_iff _ x).trans (f x)
     have low : ∃ y, s.choice.D (i+1) y ∧ LiftedFace s.choice (i+2) A b 0 y := by
@@ -196,7 +196,7 @@ theorem seq_passes {d : ℕ} (s : Seq d) {V : Type*} [NormedAddCommGroup V] [Inn
         {typ (d-(i+2)) (s.φ x) (s.φ b)} ⟨_, rfl⟩
       obtain ⟨m, dm, rfl⟩ := s.label (by omega) hm
       have dm2 : s.choice.D (i+2) m := up (by omega) dm
-      have e := s.vis_typ hA hi m b x b dm2 hb2 hx.1 hb2 mm
+      have e := hW hA hi m b x b dm2 hb2 hx.1 hb2 mm
       have le := hx.2 m dm2
       rw [e] at le
       have : (x:ℝ) ≤ m := by nlinarith
@@ -227,7 +227,7 @@ theorem exists_list {A : ℕ → Prop} (hA : ∀ m, ∃ n ≥ m, A n) (d : ℕ) 
       ∀ r, 1 ≤ r → ∀ K : ℕ → ℕ → Set ℕ, (∀ i b, K i b ⊆ full i b) → Passes C u r K := by
   obtain ⟨s, h⟩ := exists_seq hA d
   obtain ⟨_, u, hu, ind⟩ := exists_realizes s.choice
-  exact ⟨s.choice, _, u, fun i hi => ⟨h i, s.card hi⟩, hu, ind, fun r hr K hK => seq_passes s hu hr hK⟩
+  exact ⟨s.choice, _, u, fun i hi => ⟨h i, s.card hi⟩, hu, ind, fun r hr K hK => seq_passes s s.vis_typ hu hr hK⟩
 
 theorem unbounded {r : ℕ} (hr : 1 ≤ r) {K : ∀ {d}, Choice d → ℕ → ℕ → Set ℕ}
     (hK : ∀ {d} (C : Choice d) i b, K C i b ⊆ full i b) : Unbounded r K := fun m =>

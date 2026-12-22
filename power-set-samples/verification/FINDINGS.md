@@ -22,11 +22,15 @@
 * That argument works with types of one fixed rank at all stages. The remaining places can be filled with labels of one colour, so they need not be chosen before the colours.
 * It needs a bound on the number of requests that does not depend on the sample. Finite sets with counted members give one, and only finite subsets of a set are collected.
 * The upper bounds need no definable well-ordering of the universe. Let the rows list, for each ordinal in turn, the classes given by types of a fixed rank in the rows so far. This is a recursion on ordinals. Reflection makes every bounded class of that rank a row arbitrarily late, and for ZF Power Set gives two labels with the same row below any bound.
+* Tables in the least spaces depend only on types even when linear combinations have a nonstandard number of terms. The proof needs only that equal terms have equal sums.
+* The lists for the six-vertex rule also satisfy the diameter-edge rule, with nothing added. A face with positive tilt consists of first members of classes, and its class is given by types of the next rank. The separate requests for subsets of first members in [V](../papers/Diameter_faces.tex), Section 3, are not needed in the upper bound.
+* For diameter edges the matching upper bound without Power Set holds whether dimension is tested on the second or the third sample. In the second case the two members with equal projections are taken from the last sample tested.
+* That projection fixes faces inside the target follows from diagonal dominance, by comparing the greatest and the least entry of a relation. No determinant is needed inside the model.
 * Neither upper bound uses the axiom of well-orderings. With the lower bounds this shows that choice proves no new arithmetic, without the constructible universe.
 
 ## Open checks
 
-* Formalization of the comparison of arithmetic for the other two rules, and of strictness.
+* Formalization of the comparison of arithmetic for one repeated cost, and of strictness.
 * Diameter edges with arbitrary lengths, where real tables replace integer ones.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.

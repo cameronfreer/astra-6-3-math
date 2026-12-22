@@ -216,7 +216,7 @@ structure Ch {W : Od M} (E : M → M → Prop) (d j : ℕ) (s : ℕ → St W) : 
 theorem exists_ilist {W : Od M} (hW : ∀ x, x ε W.1 ↔ Num Uni.mem x) {E : M → M → Prop} (hE : C2 E)
     (low : ∀ (t : Od M) (x : M), E t.1 x → x ε t.1) {d : ℕ} {s : ℕ → St W} (pos : 0 < (s 0).n) (h : Ch E d d s) {m : ℕ}
     (tw : ∀ i, i + 2 ≤ d → Twin (fun x y : Od M => E x.1 y.1) d (In (s i).D) (In (s (i+1)).D) (In (s (min (i+2+m) d)).D)) :
-    ∃ C : IList (Om M) d, C.Passes m ∧ ∀ i, C.n i = (s i).n := by
+    ∃ C : IList (Om M) d, Nonempty (Shadow C m (Od M)) ∧ ∀ i, C.n i = (s i).n := by
   let t := s d
   have sub : ∀ {i}, i ≤ d → ∀ x, x ε (s i).D → x ε t.D := by
     intro i hi
@@ -331,9 +331,19 @@ theorem exists_ilist {W : Od M} (hW : ∀ x, x ε W.1 ↔ Num Uni.mem x) {E : M 
       lt_iff := fun hx hy => (rl_mono t (φ_rl hx) (φ_rl hy)).symm
       E_iff := fun {x y} hx hy => ⟨fun ⟨x', y', r, r', k⟩ => by rw [φ_spec r, φ_spec r']; exact k,
         fun k => ⟨_, _, φ_rl hx, φ_rl hy, k⟩⟩
+      all := fun {x} h1 h2 => by
+        by_cases l : x ≤ (s d).n
+        · exact .inl ⟨h1, by rw [min_self]; exact l⟩
+        · obtain ⟨k, rfl⟩ := le_iff_exists_add.1 (Peano.succ_le (not_le.1 l))
+          have hk : k < t.n := by
+            have h2 : t.n + 1 + k ≤ 2 * t.n := h2
+            rw [two_mul, add_assoc, add_le_add_iff_left, add_comm] at h2
+            exact Peano.succ_le_iff.1 h2
+          obtain ⟨u, hu⟩ := t.en.1 k.1 hk
+          exact (D_iff le_rfl _).2 ⟨u, (rl_iff t _ u).2 (.inr ⟨k, rfl, hu⟩), (t.mem u).2 (.inr (en_mem t hu).2)⟩
       base := fun hi => h.base _ hi
       twin := fun hi => tw _ hi }
-  exact ⟨C, sh.passes, fun _ => rfl⟩
+  exact ⟨C, ⟨sh⟩, fun _ => rfl⟩
 
 end Uni
 end Samples

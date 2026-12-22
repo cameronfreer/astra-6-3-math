@@ -20,24 +20,27 @@ structure Chain.Differ {U : Type u} (C : Chain U) (s : Nat) (Row : U → U → P
     (∃ k, ¬C.lt h k ∧ Row t' k ∧ ¬Row t k) →
     (∃ k, W k t') ∧ ∀ k, W k t' → ¬C.lt h k ∧ Row t' k ∧ ¬Row t k
 
-/-- A chain with a relation `Row` satisfying two principles. Bounded classes
+/-- A relation `Row` on a chain satisfying two principles. Bounded classes
 are rows of arbitrarily late labels. A family of rows is bounded if its rows
 are nested and differ below some `h`. Membership of `z 0`, and nonmembership of
 the other labels `z i`, can be used by the finite rule to mark the family. The
 number `s` is the delay, and Power Set needs `1 ≤ s`. -/
-structure SetChain (U : Type u) (s : Nat) extends Chain U where
+structure SetRows {U : Type u} (C : Chain U) (s : Nat) where
   Row : U → U → Prop
-  avail_Row : toChain.Avail (fun t x => Row t x)
-  Row_lt : ∀ {t x}, Row t x → lt x t
-  limit : ∃ w z, lt z w ∧ ∀ x, lt x w → ∃ y, lt x y ∧ lt y w
-  late : ∀ {A : U → Prop}, toChain.Avail (fun x _ => A x) → ∀ {b}, (∀ x, A x → ¬lt b x) →
-    ∀ h, ∃ t, lt h t ∧ ∀ x, Row t x ↔ A x
-  bounded : ∀ {Φ : U → Prop}, toChain.Def toChain.Pt (fun e : Fin 1 → U => Φ (e 0)) →
-    ∀ {z : Fin 6 → U}, (∀ i, toChain.Pt (z i)) → (∀ i j, z i = z j → i = j) →
-    ∀ {h}, toChain.Pt h → (∀ i, lt h (z i)) →
+  avail_Row : C.Avail (fun t x => Row t x)
+  Row_lt : ∀ {t x}, Row t x → C.lt x t
+  limit : ∃ w z, C.lt z w ∧ ∀ x, C.lt x w → ∃ y, C.lt x y ∧ C.lt y w
+  late : ∀ {A : U → Prop}, C.Avail (fun x _ => A x) → ∀ {b}, (∀ x, A x → ¬C.lt b x) →
+    ∀ h, ∃ t, C.lt h t ∧ ∀ x, Row t x ↔ A x
+  bounded : ∀ {Φ : U → Prop}, C.Def C.Pt (fun e : Fin 1 → U => Φ (e 0)) →
+    ∀ {z : Fin 6 → U}, (∀ i, C.Pt (z i)) → (∀ i j, z i = z j → i = j) →
+    ∀ {h}, C.Pt h → (∀ i, C.lt h (z i)) →
     (∀ t t', (∀ k, ¬k = z 0 → (Row t k ↔ Row t' k)) → Φ t → Φ t') →
     (∀ t, Φ t → ∀ i, i ≠ 0 → ¬Row t (z i)) →
-    toChain.Differ s Row Φ (z 0) h → ∃ g, ∀ t, Φ t → ∀ k, Row t k → ¬lt g k
+    C.Differ s Row Φ (z 0) h → ∃ g, ∀ t, Φ t → ∀ k, Row t k → ¬C.lt g k
+
+/-- A chain with such rows. -/
+structure SetChain (U : Type u) (s : Nat) extends Chain U, SetRows toChain s
 
 namespace Chain
 variable {U : Type u} {C : Chain U}
@@ -164,6 +167,6 @@ end SetChain
 
 macro_rules
   | `(tactic| dfn_atom) =>
-    `(tactic| (with_reducible refine Chain.Def.rel (SetChain.avail_Row _) ?_ ?_) <;> dfn_term)
+    `(tactic| (with_reducible refine Chain.Def.rel (SetRows.avail_Row _) ?_ ?_) <;> dfn_term)
 
 end Samples

@@ -204,13 +204,12 @@ end Uni
 open Uni
 universe u
 
-/-- **The eventual scheme without delay holds at the natural numbers of every
-model of ZF without Power Set.** -/
-theorem eventual_omega_minus (M : Type u) [Uni M] : Eventual (Om M) 0 := by
+/-- Without Power Set the same is true for lists without delay. -/
+theorem eventual_shadow_minus (M : Type u) [Uni M] : EventualOf (Om M) fun C => Nonempty (Shadow C 0 (Od M)) := by
   intro d x hx
   obtain ⟨W, hW⟩ := exists_om M
   obtain ⟨E, hE, low, late⟩ := exists_rows M d
-  have key : ∀ k ≤ d, ∀ n : ℕ → Om M, 0 < n 0 → Pl (W := W) E d (d-k) n → Eventually (Om M) 0 d k n := by
+  have key : ∀ k ≤ d, ∀ n : ℕ → Om M, 0 < n 0 → Pl (W := W) E d (d-k) n → Eventually (Om M) (fun C => Nonempty (Shadow C 0 (Od M))) d k n := by
     intro k
     induction k with
     | zero =>
@@ -235,6 +234,11 @@ theorem eventual_omega_minus (M : Type u) [Uni M] : Eventual (Om M) 0 := by
   exact ⟨fun _ => s, s, C, c, s.fo.un fQ hC, ⟨hc, top⟩, fun K _ => ⟨fun _ => s, fun _ _ => rfl, fun _ _ => e,
     ⟨fun i hi => by omega, fun i hi => by omega, fun i hi => by omega⟩, rfl, fun i hi => by omega, fun h => by omega,
     fun x hx _ => (hC _).2 (.inl hx), fun t ht z hz _ => (hC z).2 (.inr ((hQ z).2 ⟨t, ht, hz⟩))⟩⟩
+
+/-- **The eventual scheme without delay holds at the natural numbers of every
+model of ZF without Power Set.** -/
+theorem eventual_omega_minus (M : Type u) [Uni M] : Eventual (Om M) 0 :=
+  (eventual_shadow_minus M).mono fun _ ⟨s⟩ => s.passes
 
 theorem selection_omega_minus (M : Type u) [Uni M] : Selection (Om M) 0 := (eventual_omega_minus M).selection
 

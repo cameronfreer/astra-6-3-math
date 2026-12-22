@@ -88,7 +88,7 @@ structure Base {O : Type v} [LinearOrder O] (E : O → O → Prop) (R : ℕ) (P 
 the members of `K` up to each member of `D`. -/
 def Twin {O : Type v} [LinearOrder O] (E : O → O → Prop) (R : ℕ) (D D' K : O → Prop) : Prop :=
   ∀ a c, D a → D c → ∀ Θ : Set (T R), (∀ b, ∃ x, b < x ∧ typ E R x a ∈ Θ) →
-    ∃ u v, (D' u ∧ D' v) ∧ (typ E R u a ∈ Θ ∧ typ E R v a ∈ Θ) ∧ u ≠ v ∧ c < u ∧ ∀ k, K k → k ≤ c → (E u k ↔ E v k)
+    ∃ u v, (D' u ∧ D' v) ∧ (typ E R u a ∈ Θ ∧ typ E R v a ∈ Θ) ∧ u ≠ v ∧ (c < u ∧ c < v) ∧ ∀ k, K k → k ≤ c → (E u k ↔ E v k)
 
 /-- A list numbering samples of an order with rows, for delay `m`. -/
 structure Shadow {N : Type u} [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N] [CanonicallyOrderedAdd N]
@@ -100,6 +100,7 @@ structure Shadow {N : Type u} [CommSemiring N] [LinearOrder N] [IsStrictOrderedR
   label : ∀ {i y}, i ≤ d → S i y → ∃ x, C.D i x ∧ φ x = y
   lt_iff : ∀ {x y}, C.D d x → C.D d y → (φ x < φ y ↔ x < y)
   E_iff : ∀ {t x}, C.D d t → C.D d x → (C.E t x ↔ E (φ t) (φ x))
+  all : ∀ {x}, 1 ≤ x → x ≤ 2 * C.n d → C.D d x
   base : ∀ {i}, i < d → Base E d (S (i-1)) (S i) (S (i+1))
   twin : ∀ {i}, i + 2 ≤ d → Twin E d (S i) (S (i+1)) (S (min (i+2+m) d))
 
@@ -168,6 +169,9 @@ theorem tab_typ {i A} (h : C.Tab i A) : i ≤ d → ∀ x y x' y', C.D i x → C
       rw [h hi x y x' y' hx hy hx' hy' o o' t]
   | div c0 _ h =>
       exact fun hi x y x' y' hx hy hx' hy' o o' t => mul_left_cancel₀ c0 (h hi x y x' y' hx hy hx' hy' o o' t)
+  | sum b _ _ _ e h =>
+      exact fun hi x y x' y' hx hy hx' hy' o o' t =>
+        (e x y hx hy).unique (e x' y' hx' hy') fun k hk => h k hk hi x y x' y' hx hy hx' hy' o o' t
   | @prod i A B S hi _ _ sp h k =>
     intro _
     have e : d - i = (d-(i+1)) + 1 := by omega
@@ -199,37 +203,38 @@ theorem face {j A a} (hj : j ≤ d) (hA : C.Tab j A) (hb : C.D (j-1) a) (ha : C.
   rw [s.tab_typ hA hj x a y a hx ha hy.1 ha (.inr hb) (.inr hb) (ty_down (by omega) e)]
   exact hy.2 z hz
 
+/-- A class is bounded, or has two late members. -/
+theorem dich : ∀ {i a c} (Θ : Set (T d)), i + 2 ≤ d → C.D i a → C.D i c → (∃ b, ∀ x, typ s.E d x (s.φ a) ∈ Θ → x ≤ b) ∨
+    ∃ u v, (C.D (i+1) u ∧ C.D (i+1) v) ∧ (typ s.E d (s.φ u) (s.φ a) ∈ Θ ∧ typ s.E d (s.φ v) (s.φ a) ∈ Θ) ∧ u ≠ v ∧
+      (c < u ∧ c < v) ∧ ∀ k, C.D (i+2+m) k → k ≤ c → (C.E u k ↔ C.E v k) := by
+  intro i a c Θ hi ha hc
+  refine or_iff_not_imp_left.2 fun h => ?_
+  push Not at h
+  obtain ⟨u, v, ⟨hu, hv⟩, ⟨mu, mv⟩, ne, l, e⟩ := s.twin hi _ _ (s.mem (by omega) ha) (s.mem (by omega) hc) Θ
+    fun b => (h b).imp fun _ k => ⟨k.2, k.1⟩
+  obtain ⟨u, du, rfl⟩ := s.label (by omega) hu
+  obtain ⟨v, dv, rfl⟩ := s.label (by omega) hv
+  refine ⟨u, v, ⟨du, dv⟩, ⟨mu, mv⟩, fun h => ne (congrArg _ h),
+    ⟨(s.lt_iff (up (by omega) hc) (up (by omega) du)).1 l.1, (s.lt_iff (up (by omega) hc) (up (by omega) dv)).1 l.2⟩, fun k hk lk => ?_⟩
+  have dk' : C.D (min (i+2+m) d) k := by
+    unfold IList.D at hk ⊢
+    rwa [min_assoc, min_self]
+  have dk : C.D d k := up (min_le_right _ _) dk'
+  rw [s.E_iff (up (by omega) du) dk, s.E_iff (up (by omega) dv) dk]
+  exact e _ (s.mem (min_le_right _ _) dk') ((s.le_iff dk (up (by omega) hc)).2 lk)
+
+/-- A bounded class is a late row. -/
+theorem row : ∀ {i a} {Θ : Set (T d)}, i + 2 ≤ d → C.D i a → (∃ b, ∀ x, typ s.E d x (s.φ a) ∈ Θ → x ≤ b) →
+    ∃ t, C.D (i+1) t ∧ (∀ c, C.D i c → c < t) ∧ ∀ x, C.D (i+2) x → (C.E t x ↔ typ s.E d (s.φ x) (s.φ a) ∈ Θ) := by
+  intro i a Θ hi ha h
+  obtain ⟨c, hc, tc⟩ := C.exists_top i
+  obtain ⟨t, ht, lt, r⟩ := (s.base (by omega)).row _ _ (s.mem (by omega) ha) (s.mem (by omega) hc) Θ h
+  obtain ⟨t, dt, rfl⟩ := s.label (by omega) ht
+  refine ⟨t, dt, fun b hb => ?_, fun x hx => (s.E_iff (up (by omega) dt) (up hi hx)).trans (r _)⟩
+  exact (tc b hb).trans_lt ((s.lt_iff (up (by omega) hc) (up (by omega) dt)).1 lt)
+
 /-- **Such lists pass the rule.** -/
 theorem passes : C.Passes m := by
-  have top : ∀ i, ∃ c, C.D i c ∧ ∀ x, C.D i x → x ≤ c := fun i =>
-    Peano.greatest (C.def_D i) ⟨1, C.one_mem i⟩ fun _ h => C.D_le h
-  -- a class is bounded, or has two late members
-  have dich : ∀ {i a c} (Θ : Set (T d)), i + 2 ≤ d → C.D i a → C.D i c → (∃ b, ∀ x, typ s.E d x (s.φ a) ∈ Θ → x ≤ b) ∨
-      ∃ u v, (C.D (i+1) u ∧ C.D (i+1) v) ∧ (typ s.E d (s.φ u) (s.φ a) ∈ Θ ∧ typ s.E d (s.φ v) (s.φ a) ∈ Θ) ∧ u ≠ v ∧
-        c < u ∧ ∀ k, C.D (i+2+m) k → k ≤ c → (C.E u k ↔ C.E v k) := by
-    intro i a c Θ hi ha hc
-    refine or_iff_not_imp_left.2 fun h => ?_
-    push Not at h
-    obtain ⟨u, v, ⟨hu, hv⟩, ⟨mu, mv⟩, ne, l, e⟩ := s.twin hi _ _ (s.mem (by omega) ha) (s.mem (by omega) hc) Θ
-      fun b => (h b).imp fun _ k => ⟨k.2, k.1⟩
-    obtain ⟨u, du, rfl⟩ := s.label (by omega) hu
-    obtain ⟨v, dv, rfl⟩ := s.label (by omega) hv
-    refine ⟨u, v, ⟨du, dv⟩, ⟨mu, mv⟩, fun h => ne (congrArg _ h),
-      (s.lt_iff (up (by omega) hc) (up (by omega) du)).1 l, fun k hk lk => ?_⟩
-    have dk' : C.D (min (i+2+m) d) k := by
-      unfold IList.D at hk ⊢
-      rwa [min_assoc, min_self]
-    have dk : C.D d k := up (min_le_right _ _) dk'
-    rw [s.E_iff (up (by omega) du) dk, s.E_iff (up (by omega) dv) dk]
-    exact e _ (s.mem (min_le_right _ _) dk') ((s.le_iff dk (up (by omega) hc)).2 lk)
-  have row : ∀ {i a} {Θ : Set (T d)}, i + 2 ≤ d → C.D i a → (∃ b, ∀ x, typ s.E d x (s.φ a) ∈ Θ → x ≤ b) →
-      ∃ t, C.D (i+1) t ∧ (∀ c, C.D i c → c < t) ∧ ∀ x, C.D (i+2) x → (C.E t x ↔ typ s.E d (s.φ x) (s.φ a) ∈ Θ) := by
-    intro i a Θ hi ha h
-    obtain ⟨c, hc, tc⟩ := top i
-    obtain ⟨t, ht, lt, r⟩ := (s.base (by omega)).row _ _ (s.mem (by omega) ha) (s.mem (by omega) hc) Θ h
-    obtain ⟨t, dt, rfl⟩ := s.label (by omega) ht
-    refine ⟨t, dt, fun b hb => ?_, fun x hx => (s.E_iff (up (by omega) dt) (up hi hx)).trans (r _)⟩
-    exact (tc b hb).trans_lt ((s.lt_iff (up (by omega) hc) (up (by omega) dt)).1 lt)
   refine ⟨fun {i A a} hi ha hA ⟨x, hx⟩ => ?_, fun {i A a} hi ha hA h => ?_, fun {i} hi => ?_,
     fun {i A a} hi ha hA ab six x hx => ?_⟩
   · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha) (up (by omega) ha)
@@ -238,18 +243,18 @@ theorem passes : C.Passes m := by
     exact ⟨m, dm, (f m).2 ⟨up (by omega) dm, mm⟩, fun x hx =>
       (s.le_iff (up (by omega) dm) (up hi hx.1)).1 (l _ ((f x).1 hx).2)⟩
   · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha) (up (by omega) ha)
-    obtain ⟨c, hc, tc⟩ := top i
-    rcases dich Θ hi ha hc with b | ⟨u, _, ⟨du, _⟩, ⟨mu, _⟩, _, l, _⟩
-    · obtain ⟨t, ht, l, r⟩ := row hi ha b
+    obtain ⟨c, hc, tc⟩ := C.exists_top i
+    rcases s.dich Θ hi ha hc with b | ⟨u, _, ⟨du, _⟩, ⟨mu, _⟩, _, ⟨l, _⟩, _⟩
+    · obtain ⟨t, ht, l, r⟩ := s.row hi ha b
       exact ⟨t, ht, l, fun x hx => (r x hx).trans ⟨fun m => (f x).2 ⟨hx, m⟩, fun m => ((f x).1 m).2⟩⟩
     · obtain ⟨b, hb, k⟩ := h u ((f u).2 ⟨up (by omega) du, mu⟩)
       exact absurd (k.trans (tc b hb)) (not_le.2 l)
-  · obtain ⟨t, ht, l, r⟩ := row (Θ := ∅) hi (C.one_mem i) ⟨s.φ 1, fun x m => m.elim⟩
+  · obtain ⟨t, ht, l, r⟩ := s.row (Θ := ∅) hi (C.one_mem i) ⟨s.φ 1, fun x m => m.elim⟩
     exact ⟨t, ht, l, fun x hx m => (r x hx).1 m⟩
   · obtain ⟨Θ, f⟩ := s.face hi hA (up (by omega) ha) (up (by omega) ha)
-    obtain ⟨c, hc, tc⟩ := top i
-    rcases dich Θ hi ha hc with b | ⟨u, v, ⟨du, dv⟩, ⟨mu, mv⟩, ne, _, e⟩
-    · obtain ⟨t, ht, l, r⟩ := row hi ha b
+    obtain ⟨c, hc, tc⟩ := C.exists_top i
+    rcases s.dich Θ hi ha hc with b | ⟨u, v, ⟨du, dv⟩, ⟨mu, mv⟩, ne, _, e⟩
+    · obtain ⟨t, ht, l, r⟩ := s.row hi ha b
       exact ⟨t, ht, (C.E_lt ((r x hx.1).2 ((f x).1 hx).2)).2.le⟩
     · exact (six.no_twins (fun t ht => Peano.lt_succ.2 (C.D_le ht.1)) ⟨du, (f u).2 ⟨up (by omega) du, mu⟩⟩
         ⟨dv, (f v).2 ⟨up (by omega) dv, mv⟩⟩ ne fun k ⟨hk, b, hb, l⟩ => e k hk (l.trans (tc b hb))).elim

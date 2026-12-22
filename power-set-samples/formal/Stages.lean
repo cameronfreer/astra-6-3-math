@@ -12,12 +12,12 @@ set_option linter.unusedSectionVars false
 namespace Samples
 
 /-- Stages of unbounded length on one type of labels. -/
-structure Stages (U : Type u) (s : ℕ) where
-  S : ℕ → Stage U s
+structure Stages (U : Type u) where
+  S : ℕ → Stage U
   long : ∀ k, k ≤ (S k).d
 
 /-- A minimum of finitely many integer values. -/
-theorem Stage.exists_prod {U : Type u} {s} (S : Stage U s) {i A B} (hi : i < S.d)
+theorem Stage.exists_prod {U : Type u} (S : Stage U) {i A B} (hi : i < S.d)
     (hA : S.Vis (i+1) A) (hB : S.Vis (i+1) B) : ∃ T, S.Vis i T ∧ ∀ x y, S.D i x → S.D i y →
       (∃ z, S.D (i+1) z ∧ T x y = A x z + B z y) ∧ ∀ z, S.D (i+1) z → T x y ≤ A x z + B z y := by
   obtain ⟨L, hL⟩ := S.bounded hA
@@ -33,7 +33,7 @@ theorem Stage.exists_prod {U : Type u} {s} (S : Stage U s) {i A B} (hi : i < S.d
   choose T hT using h
   exact ⟨T, S.prod hi hA hB hT, hT⟩
 
-theorem Stage.exists_face {U : Type u} {s} (S : Stage U s) {i A a} (ha : S.D i a) (hA : S.Vis i A) :
+theorem Stage.exists_face {U : Type u} (S : Stage U) {i A a} (ha : S.D i a) (hA : S.Vis i A) :
     ∃ m, S.toTables.Face i A a m := by
   obtain ⟨L, hL⟩ := S.bounded hA
   obtain ⟨x, hx, l⟩ := exists_min (S.D i) (fun x => (L:ℤ) - A x a)
@@ -41,7 +41,7 @@ theorem Stage.exists_face {U : Type u} {s} (S : Stage U s) {i A a} (ha : S.D i a
   exact ⟨x, hx, fun z hz => by have := l z hz; omega⟩
 
 namespace Stages
-variable {U : Type u} {s : ℕ} (L : Stages U s) (F : Ultra)
+variable {U : Type u} (L : Stages U) (F : Ultra)
 
 def eqv (U : Type u) (F : Ultra) : Setoid (ℕ → U) where
   r f g := F.big fun k => f k = g k
@@ -106,7 +106,7 @@ theorem deep (i : Nat) : F.big fun k => i ≤ (L.S k).d :=
   F.mono (fun k h => Nat.le_trans h (L.long k)) (F.tail i)
 
 /-- A table with standard values, given by visible tables on the stages. -/
-def Repr (L : Stages U s) (F : Ultra) (i : ℕ) (A : L.Point F → L.Point F → ℤ) (B : ℕ → U → U → ℤ) : Prop :=
+def Repr (L : Stages U) (F : Ultra) (i : ℕ) (A : L.Point F → L.Point F → ℤ) (B : ℕ → U → U → ℤ) : Prop :=
   (F.big fun k => (L.S k).Vis i (B k)) ∧
     ∀ x y, L.D F i x → L.D F i y → F.big fun k => B k (x.at_ k) (y.at_ k) = A x y
 variable (L F) in
@@ -157,7 +157,19 @@ theorem request {i} {P : ℕ → U → Prop}
     (h : F.big fun k => ∃ x, (L.S k).D i x ∧ P k x) :
     ∃ x, L.D F i x ∧ F.big fun k => P k (x.at_ k) := big_ex.1 h
 
-theorem rows {i A B a} (h : L.Repr F (i+2) A B) (ha : L.D F i a)
+/-- Rows for faces within the anchor. -/
+theorem row {i A B a} (h : L.Repr F (i+2) A B) (ha : L.D F i a)
+    (b : ∀ x, (L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z a ≤ A x a) → ¬L.lt F a x) :
+    ∃ t, L.D F (i+1) t ∧
+      ∀ x, L.D F (i+2) x → (L.E F t x ↔ (L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z a ≤ A x a)) := by
+  have low : F.big fun k => ∀ x, (L.S k).D (i+2) x →
+      (L.S k).toTables.Face (i+2) (B k) (a.at_ k) x → ¬(L.S k).lt (a.at_ k) x :=
+    big_all.2 fun x _ => F.big_imp.2 fun f => F.big_not.2 (b x ((face h (mono2 ha) x).2 f))
+  obtain ⟨t, ht, r⟩ := request (F.mp (F.and (deep (L := L) (i+2)) (F.and ha (F.and h.1 low)))
+    fun k ⟨d, ha, v, low⟩ => (L.S k).row d ha v fun x hx => low x hx.1 hx)
+  exact ⟨t, ht, fun x hx => (F.big_iff.1 (big_all.1 r x hx)).trans (face h (mono2 ha) x).symm⟩
+
+theorem rows {s : ℕ} (six : ∀ k, (L.S k).Six s) {i A B a} (h : L.Repr F (i+2) A B) (ha : L.D F i a)
     (b : ∀ x, (L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z a ≤ A x a) → ∃ c, L.D F i c ∧ ¬L.lt F c x) :
     ∃ t, L.D F (i+1) t ∧ (∀ c, L.D F i c → L.lt F c t) ∧
       ∀ x, L.D F (i+2) x → (L.E F t x ↔ (L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z a ≤ A x a)) := by
@@ -167,7 +179,7 @@ theorem rows {i A B a} (h : L.Repr F (i+2) A B) (ha : L.D F i a)
       obtain ⟨c, hc, l⟩ := b x ((face h (mono2 ha) x).2 f)
       exact big_ex.2 ⟨c, hc, F.big_not.2 l⟩
   obtain ⟨t, ht, r⟩ := request (F.mp (F.and (deep (L := L) (i+2)) (F.and ha (F.and h.1 low)))
-    fun k ⟨d, ha, v, low⟩ => (L.S k).row d ha v fun x hx => low x hx.1 hx)
+    fun k ⟨d, ha, v, low⟩ => (six k).late d ha v fun x hx => low x hx.1 hx)
   obtain ⟨r1, r2⟩ := F.big_and.1 r
   exact ⟨t, ht, big_all.1 r1, fun x hx => (F.big_iff.1 (big_all.1 r2 x hx)).trans
     (face h (mono2 ha) x).symm⟩
@@ -250,8 +262,7 @@ noncomputable def rule (n : ℕ) : Rule (L.Point F) where
     exact ⟨m, hm, (face h (mono2 ha) m).2 r1, fun x hx => F.big_not.1 (F.mono (fun k h => h.1 _ h.2) (F.and r2 ((face h (mono2 ha) x).1 hx)))⟩
   row := by
     rintro i A a _ ha ⟨⟨B, h⟩, _⟩ _ b
-    obtain ⟨t, ht, _, r⟩ := rows h ha fun x hx => ⟨a, ha, b x hx⟩
-    exact ⟨t, ht, r⟩
+    exact Stages.row h ha b
 
 /-- Certificates pass to the lists. -/
 theorem certificate {i j A B c} (h : L.Repr F (i+1) A B) (hc : L.D F (i+1) c)
@@ -332,14 +343,14 @@ theorem tops (i : ℕ) : ∃ c, L.D F i c ∧ ∀ x, L.D F i x → ¬L.lt F c x 
   obtain ⟨c, hc, h⟩ := request (L := L) (F := F) (F.all fun k => (L.S k).top i)
   exact ⟨c, hc, fun x hx => F.big_not.1 (F.mono (fun k h => h.1 _ h.2) (F.and h hx))⟩
 
-theorem empties (i : ℕ) : ∃ t, L.D F (i+1) t ∧
+theorem empties {s : ℕ} (six : ∀ k, (L.S k).Six s) (i : ℕ) : ∃ t, L.D F (i+1) t ∧
     (∀ c, L.D F i c → L.lt F c t) ∧ ∀ x, L.D F (i+2) x → ¬L.E F t x := by
-  obtain ⟨t, ht, r⟩ := request (F.mono (fun k h => (L.S k).empty h) (deep (L := L) (F := F) (i+2)))
+  obtain ⟨t, ht, r⟩ := request (F.mono (fun k h => (six k).empty h) (deep (L := L) (F := F) (i+2)))
   obtain ⟨r1, r2⟩ := F.big_and.1 r
   exact ⟨t, ht, big_all.1 r1, fun x hx => F.big_not.1 (big_all.1 r2 x hx)⟩
 
 /-- Transfer of clause (b). -/
-theorem six {i A B c} (hc : L.D F i c) (tc : ∀ x, L.D F i x → ¬L.lt F c x) (h : L.Repr F (i+2) A B)
+theorem six {s : ℕ} (six : ∀ k, (L.S k).Six s) {i A B c} (hc : L.D F i c) (tc : ∀ x, L.D F i x → ¬L.lt F c x) (h : L.Repr F (i+2) A B)
     (ab : ∀ x, (L.D F (i+2) x ∧ ∀ z, L.D F (i+2) z → A z c ≤ A x c) → L.lt F c x)
     (cert : Certificate (L.lt F) (L.E F) (fun k => L.D F (i+2+s) k ∧ ¬L.lt F c k)
       (fun t => L.D F (i+1) t ∧ L.D F (i+2) t ∧ ∀ z, L.D F (i+2) z → A z c ≤ A t c)) (x : L.Point F)
@@ -354,18 +365,49 @@ theorem six {i A B c} (hc : L.D F i c) (tc : ∀ x, L.D F i x → ¬L.lt F c x) 
   obtain ⟨g, hg, l⟩ := request (F.mp (F.and (deep (L := L) (i+2)) (F.and hc (F.and tc'
     (F.and h.1 (F.and ab' (F.and (certificate h (mono2 hc) cert) ((fc x).1 hx)))))))
     fun k ⟨d, hc, tc, v, ab, cert, f⟩ =>
-      (L.S k).six d hc tc v (fun x hx => ab x hx.1 hx) cert _ f)
+      (six k).six d hc tc v (fun x hx => ab x hx.1 hx) cert _ f)
   exact ⟨g, hg, F.big_not.1 l⟩
 
 variable (L F) in
 /-- **Compactness for stages.** -/
-noncomputable def chain : ClauseChain (L.Point F) s where
+noncomputable def chain {s : ℕ} (h : ∀ k, (L.S k).Six s) : ClauseChain (L.Point F) s where
   toChain := L.base F
   limit := limit
   top := tops
-  late := fun ha ⟨⟨_, h⟩, _⟩ b => rows h ha b
-  empty := empties
-  six := fun hc tc ⟨⟨_, h⟩, _⟩ ab cert => six hc tc h ab cert
+  late := fun ha ⟨⟨_, k⟩, _⟩ b => rows h k ha b
+  empty := empties h
+  six := fun hc tc ⟨⟨_, k⟩, _⟩ ab cert => Stages.six h hc tc k ab cert
+
+variable (L F) in
+
+/-- Compactness for the diameter-edge condition. -/
+noncomputable def edgeChain {r s : ℕ} (hp : ∀ k, (L.S k).EdgeCert r s) : EdgeChain (L.Point F) r s where
+  toChain := L.base F
+  limit := limit
+  edge := by
+    rintro i A b hb ⟨⟨B, h⟩, _⟩ ⟨x, hx⟩ ⟨hYb, h0, lb, nest⟩
+    have fc := face h (mono2 hb)
+    have a1 : F.big fun k => ∀ t, (L.S k).D (i+r) t →
+        (L.S k).toTables.Face (i+2) (B k) (b.at_ k) t → (L.S k).E t (b.at_ k) :=
+      big_all.2 fun t ht => F.big_imp.2 fun f => hYb t ⟨ht, (fc t).2 f⟩
+    have a2 : F.big fun k => ∀ t, (L.S k).D (i+r) t → ∀ t', (L.S k).D (i+r) t' →
+        (L.S k).toTables.Face (i+2) (B k) (b.at_ k) t →
+        (L.S k).toTables.Face (i+2) (B k) (b.at_ k) t' → t ≠ t' →
+        (∃ x, (L.S k).D (i+r+1+s) x ∧ ¬(L.S k).lt (h0.at_ k) x ∧ ¬((L.S k).E t x ↔ (L.S k).E t' x)) ∧
+          ((∀ x, (L.S k).D (i+r+1+s) x → ¬(L.S k).lt (h0.at_ k) x → (L.S k).E t x → (L.S k).E t' x) ∨
+            ∀ x, (L.S k).D (i+r+1+s) x → ¬(L.S k).lt (h0.at_ k) x → (L.S k).E t' x → (L.S k).E t x) := by
+      refine big_all.2 fun t ht => big_all.2 fun t' ht' => F.big_imp.2 fun f => F.big_imp.2 fun f' =>
+        F.big_imp.2 fun ne => F.big_and.2 ?_
+      obtain ⟨⟨x, hx, l, d⟩, o⟩ := nest t t' ⟨ht, (fc t).2 f⟩ ⟨ht', (fc t').2 f'⟩
+        fun e => F.big_not.1 ne (big_eq.2 e)
+      refine ⟨big_ex.2 ⟨x, hx, F.and (F.big_not.2 l) (F.big_not.2 fun e => d (F.big_iff.1 e))⟩,
+        F.big_or.2 (o.imp (fun o => ?_) fun o => ?_)⟩ <;>
+      exact big_all.2 fun x hx => F.big_imp.2 fun l => F.big_imp.2 (o x hx (F.big_not.1 l))
+    obtain ⟨g, hg, l⟩ := request (F.mp (F.and (deep (L := L) (i+2)) (F.and hb (F.and h.1
+        (F.and ((fc x).1 hx) (F.and a1 (F.and lb a2))))))
+      fun k ⟨d, hb, v, f, a1, lb, a2⟩ => hp k d hb v ⟨_, f⟩ ⟨fun t ht => a1 t ht.1 ht.2, h0.at_ k, lb,
+        fun t t' ht ht' ne => a2 t ht.1 t' ht'.1 ht.2 ht'.2 ne⟩)
+    exact ⟨g, hg, fun x hx => F.mono (fun k h => h.1 _ h.2) (F.and l ((fc x).1 hx))⟩
 
 end Stages
 end Samples

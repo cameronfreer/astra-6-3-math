@@ -142,30 +142,46 @@ theorem Grow.exists {n} (φ : ArFml Empty n) (a : N) : ∃ b, Grow N φ a b := b
 
 /-! ### The schemes -/
 
-/-- **The selection scheme** in `N`: for every standard `d`, each unbounded class
-of positive numbers definable with parameters contains the sizes
-`n 0 < ... < n d` of a passing list. The delay in clause (b) is `s`. -/
-def Selection (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
-    [CanonicallyOrderedAdd N] (s : ℕ) : Prop :=
+/-- The selection scheme for lists with the property `P`: for every standard `d`,
+each unbounded class of positive numbers definable with parameters contains the
+sizes `n 0 < ... < n d` of such a list. -/
+def SelectionOf (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
+    [CanonicallyOrderedAdd N] (P : ∀ {d}, IList N d → Prop) : Prop :=
   ∀ (d : ℕ) (X : N → Prop), D1 X → (∀ x, X x → 0 < x) → (∀ a, ∃ x, X x ∧ a < x) →
-    ∃ C : IList N d, C.Passes s ∧ ∀ i ≤ d, X (C.n i)
+    ∃ C : IList N d, P C ∧ ∀ i ≤ d, X (C.n i)
 
 /-- The last `k` of the sizes `n 0, ..., n d` can be any large enough numbers. -/
 def Eventually (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
-    [CanonicallyOrderedAdd N] (s d : ℕ) : ℕ → (ℕ → N) → Prop
-  | 0, n => ∃ C : IList N d, C.Passes s ∧ ∀ i ≤ d, C.n i = n i
-  | k+1, n => ∃ b, ∀ x, b < x → Eventually N s d k (Function.update n (d-k) x)
+    [CanonicallyOrderedAdd N] (P : ∀ {d}, IList N d → Prop) (d : ℕ) : ℕ → (ℕ → N) → Prop
+  | 0, n => ∃ C : IList N d, P C ∧ ∀ i ≤ d, C.n i = n i
+  | k+1, n => ∃ b, ∀ x, b < x → Eventually N P d k (Function.update n (d-k) x)
 
-/-- **The eventual scheme** in `N`: for every standard `d` and `n 0 > 0`, for all
-large `n 1`, ..., for all large `n d`, some list with these sizes passes. -/
-def Eventual (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
-    [CanonicallyOrderedAdd N] (s : ℕ) : Prop :=
-  ∀ (d : ℕ) (x : N), 0 < x → Eventually N s d d fun _ => x
+/-- The eventual scheme for `P`: for every standard `d` and `n 0 > 0`, for all
+large `n 1`, ..., for all large `n d`, some list with these sizes has `P`. -/
+def EventualOf (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
+    [CanonicallyOrderedAdd N] (P : ∀ {d}, IList N d → Prop) : Prop :=
+  ∀ (d : ℕ) (x : N), 0 < x → Eventually N P d d fun _ => x
 
-theorem Eventual.selection {s} (h : Eventual N s) : Selection N s := by
+/-- **The selection scheme** in `N` for the six-vertex rule. The delay in clause
+(b) is `s`. -/
+abbrev Selection (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
+    [CanonicallyOrderedAdd N] (s : ℕ) : Prop := SelectionOf N fun C => C.Passes s
+
+/-- **The eventual scheme** in `N` for the six-vertex rule. -/
+abbrev Eventual (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
+    [CanonicallyOrderedAdd N] (s : ℕ) : Prop := EventualOf N fun C => C.Passes s
+
+theorem Eventually.mono {P Q : ∀ {d}, IList N d → Prop} {d : ℕ} (h : ∀ C : IList N d, P C → Q C) :
+    ∀ {k n}, Eventually N P d k n → Eventually N Q d k n
+  | 0, _, ⟨C, p, e⟩ => ⟨C, h C p, e⟩
+  | _+1, _, ⟨b, k⟩ => ⟨b, fun x l => (k x l).mono h⟩
+theorem EventualOf.mono {P Q : ∀ {d}, IList N d → Prop} (h : ∀ {d} (C : IList N d), P C → Q C)
+    (k : EventualOf N P) : EventualOf N Q := fun d x hx => (k d x hx).mono h
+
+theorem EventualOf.selection {P : ∀ {d}, IList N d → Prop} (h : EventualOf N P) : SelectionOf N P := by
   intro d X _ pos unb
-  have key : ∀ k ≤ d, ∀ n : ℕ → N, (∀ i ≤ d - k, X (n i)) → Eventually N s d k n →
-      ∃ C : IList N d, C.Passes s ∧ ∀ i ≤ d, X (C.n i) := by
+  have key : ∀ k ≤ d, ∀ n : ℕ → N, (∀ i ≤ d - k, X (n i)) → Eventually N P d k n →
+      ∃ C : IList N d, P C ∧ ∀ i ≤ d, X (C.n i) := by
     intro k
     induction k with
     | zero => exact fun _ n hn ⟨C, p, e⟩ => ⟨C, p, fun i hi => e i hi ▸ hn i (by omega)⟩
@@ -179,8 +195,11 @@ theorem Eventual.selection {s} (h : Eventual N s) : Selection N s := by
   obtain ⟨x, hx, _⟩ := unb 0
   exact key d le_rfl _ (fun _ _ => hx) (h d x (pos x hx))
 
-/-- For each sentence there is a universe with the same truth value. -/
-theorem Selection.universe {s} (h : Selection N s) (σ : ArFml Empty 0) :
+/-- For each sentence there is a universe with the same truth value, if the
+ultraproducts of lists with `P` have rows satisfying the two principles. -/
+theorem SelectionOf.universe {P : ∀ {d}, IList N d → Prop} {s} (h : SelectionOf N P)
+    (good : ∀ {d} {C : IList N d}, P C → C.Good)
+    (rows : ∀ L : ILists0 N, (∀ k, P (L.C k)) → ∀ F, SetRows (L.stages.base F) s) (σ : ArFml Empty 0) :
     ∃ (U : Type u) (K : SetChain U s), σ.Omega K.Mem ↔ σ.True N := by
   let R (a b : N) := (a + 1) * (a + 1) ≤ b ∧ Grow N σ a b
   have dR : D2 R := by
@@ -194,27 +213,33 @@ theorem Selection.universe {s} (h : Selection N s) (σ : ArFml Empty 0) :
   choose C pass hX using fun d => h d X dX pos unb
   have step : ∀ k i, i < k → R ((C k).n i) ((C k).n (i+1)) := fun k i hi =>
     rel _ _ (hX k i (by omega)) (hX k (i+1) (by omega)) ((C k).grow hi)
-  let L : ILists N s := ⟨id, fun _ => le_rfl, C, pass, fun k i hi => (step k i hi).1⟩
+  let L0 : ILists0 N := ⟨id, fun _ => le_rfl, C, fun k => good (pass k), fun k i hi => (step k i hi).1⟩
+  let L : ILists N s := ⟨L0, rows L0 pass⟩
   exact ⟨_, L.K ultra, ILists.omega_iff (L := L) σ fun k i hi => (step k i hi).2⟩
+
+theorem Selection.universe {s} (h : Selection N s) (σ : ArFml Empty 0) :
+    ∃ (U : Type u) (K : SetChain U s), σ.Omega K.Mem ↔ σ.True N :=
+  SelectionOf.universe h (fun h => h.good)
+    (fun L p F => (L.stages.chain F fun k => (p k).stage_six).toSetChain.toSetRows) σ
 
 /-- **Every model of the selection scheme with positive delay satisfies the
 arithmetic theorems of ZFC.** -/
 theorem zfc_arithmetic {s} (hs : 1 ≤ s) (h : Selection N s) {σ : ArFml Empty 0} (hσ : ZFCProves.{u} σ) :
     σ.True N :=
-  let ⟨_, K, e⟩ := h.universe σ
+  let ⟨_, K, e⟩ := Selection.universe h σ
   e.1 (hσ _ _ (K.zfc hs))
 
 /-- **Without delay, every model of the selection scheme satisfies the arithmetic
 theorems of ZFC without Power Set.** -/
 theorem zfcMinus_arithmetic {s} (h : Selection N s) {σ : ArFml Empty 0} (hσ : ZFCminusProves.{u} σ) :
     σ.True N :=
-  let ⟨_, K, e⟩ := h.universe σ
+  let ⟨_, K, e⟩ := Selection.universe h σ
   e.1 (hσ _ _ K.zfcMinus)
 
 theorem zfc_arithmetic_eventual {s} (hs : 1 ≤ s) (h : Eventual N s) {σ : ArFml Empty 0}
-    (hσ : ZFCProves.{u} σ) : σ.True N := zfc_arithmetic hs h.selection hσ
+    (hσ : ZFCProves.{u} σ) : σ.True N := zfc_arithmetic hs (EventualOf.selection h) hσ
 
 theorem zfcMinus_arithmetic_eventual {s} (h : Eventual N s) {σ : ArFml Empty 0}
-    (hσ : ZFCminusProves.{u} σ) : σ.True N := zfcMinus_arithmetic h.selection hσ
+    (hσ : ZFCminusProves.{u} σ) : σ.True N := zfcMinus_arithmetic (EventualOf.selection h) hσ
 
 end Samples

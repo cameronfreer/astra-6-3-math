@@ -117,13 +117,17 @@ def Realizes (C : Choice d) (u : ℕ → V) : Prop := ∀ x y, 1 ≤ x → x < y
 def LiftedFace (C : Choice d) (j : ℕ) (A : ℕ → ℕ → ℤ) (b : ℕ) (l : ℝ) (x : ℕ) : Prop :=
   C.D j x ∧ ∀ z, C.D j z → (A z b : ℝ) - l * z ≤ A x b - l * x
 
-/-- **The diameter-edge condition.** Dimension is tested on the part of the face
-in sample `i+r`, and `K i b` lists the vertices spanning the target. -/
-def Passes (C : Choice d) (u : ℕ → V) (r : ℕ) (K : ℕ → ℕ → Set ℕ) : Prop :=
-  ∀ {i A b} {l : ℝ}, i + 2 ≤ d → C.D i b → C.Vis (i+2) A → 0 ≤ l →
+/-- The diameter-edge condition for tables in the class `W`. Dimension is tested
+on the part of the face in sample `i+r`, and `K i b` lists the vertices spanning
+the target. -/
+def PassesFor (W : ℕ → (ℕ → ℕ → ℤ) → Prop) (C : Choice d) (u : ℕ → V) (r : ℕ) (K : ℕ → ℕ → Set ℕ) : Prop :=
+  ∀ {i A b} {l : ℝ}, i + 2 ≤ d → C.D i b → W (i+2) A → 0 ≤ l →
     Preserves u (K i b) {x | C.D (i+r) x ∧ LiftedFace C (i+2) A b l x} →
     ∃ v y, C.D (i+1) v ∧ C.D (i+1) y ∧ C.E v y ∧
       ∀ x, C.D (i+2) x → (C.E v x ↔ LiftedFace C (i+2) A b l x)
+
+/-- **The diameter-edge condition.** -/
+abbrev Passes (C : Choice d) (u : ℕ → V) (r : ℕ) (K : ℕ → ℕ → Set ℕ) : Prop := PassesFor C.Vis C u r K
 
 /-- All labels through `b`. -/
 def full (_ b : ℕ) : Set ℕ := {k | 1 ≤ k ∧ k ≤ b}

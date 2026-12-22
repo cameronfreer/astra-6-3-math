@@ -4,6 +4,8 @@ import EdgeExistence
 import MotionLists
 import ArithmeticStandard
 import Reserve
+import EdgeThreshold
+import EdgeStandard
 
 /-! Axiom reports for the files that use Mathlib. -/
 
@@ -40,7 +42,7 @@ import Reserve
 #print axioms Samples.ILists.add_iff
 #print axioms Samples.ILists.mul_iff
 #print axioms Samples.ILists.omega_iff
-#print axioms Samples.Eventual.selection
+#print axioms Samples.EventualOf.selection
 #print axioms Samples.zfc_arithmetic
 #print axioms Samples.zfcMinus_arithmetic
 #print axioms Samples.zfc_arithmetic_eventual
@@ -68,3 +70,22 @@ import Reserve
 #print axioms Samples.selection_iff_zfcMinus
 #print axioms Samples.eventual_iff_zfcMinus
 #print axioms Samples.zfMinus_iff_zfcMinus
+#print axioms Samples.IList.passes_iff
+#print axioms Samples.IList.Spaces.least
+#print axioms Samples.Preserved.within
+#print axioms Samples.Preserved.nested
+#print axioms Samples.Preserved.no_twins
+#print axioms Samples.Stages.edgeChain
+#print axioms Samples.edgePasses_zfc_arithmetic
+#print axioms Samples.edge_zfc_arithmetic
+#print axioms Samples.edge_zfcMinus_arithmetic
+#print axioms Samples.Shadow.edge
+#print axioms Samples.edgePasses_eventual
+#print axioms Samples.edge_iff_zfc
+#print axioms Samples.edge_eventual_iff_zfc
+#print axioms Samples.edge_sampled_iff_zfc
+#print axioms Samples.edge_sampled_eventual_iff_zfc
+#print axioms Samples.edge_sampled_iff_zfcMinus
+#print axioms Samples.edge_sampled_eventual_iff_zfcMinus
+#print axioms Samples.Edge.preserves_iff_preserved
+#print axioms Samples.Edge.edgePasses_selection

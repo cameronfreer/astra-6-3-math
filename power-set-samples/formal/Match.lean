@@ -15,22 +15,30 @@ open Chain SetChain
 variable {N : Type u} [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
   [CanonicallyOrderedAdd N] [Peano N]
 
-/-- Passing lists of unbounded length in one model, with quickly growing sizes. -/
-structure ILists (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
-    [CanonicallyOrderedAdd N] [Peano N] (s : ℕ) where
+/-- Lists of unbounded length in one model, with quickly growing sizes. -/
+structure ILists0 (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
+    [CanonicallyOrderedAdd N] [Peano N] where
   d : ℕ → ℕ
   long : ∀ k, k ≤ d k
   C : ∀ k, IList N (d k)
-  pass : ∀ k, (C k).Passes s
+  good : ∀ k, (C k).Good
   sq : ∀ k i, i < d k → ((C k).n i + 1) * ((C k).n i + 1) ≤ (C k).n (i+1)
+
+def ILists0.stages (L : ILists0 N) : Stages N := ⟨fun k => IList.stage (L.good k), L.long⟩
+
+/-- Such lists whose ultraproducts have rows satisfying the two principles, as
+each of the rules ensures. -/
+structure ILists (N : Type u) [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
+    [CanonicallyOrderedAdd N] [Peano N] (s : ℕ) extends ILists0 N where
+  rows : ∀ F, SetRows (toILists0.stages.base F) s
 
 namespace ILists
 variable {s : ℕ} (L : ILists N s) (F : Ultra)
 
-def stages : Stages N s := ⟨fun k => IList.stage (L.pass k), L.long⟩
+abbrev stages : Stages N := L.toILists0.stages
 abbrev Pt := L.stages.Point F
 /-- The chain with its interpreted universe. -/
-noncomputable def K : SetChain (L.Pt F) s := (L.stages.chain F).toSetChain
+noncomputable def K : SetChain (L.Pt F) s := ⟨L.stages.base F, L.rows F⟩
 abbrev V := (L.K F).Sets
 
 variable {L F}

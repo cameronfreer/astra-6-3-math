@@ -260,6 +260,6 @@ theorem twin_of {D D' K : M} {c : Od M} (top : ∀ x : Od M, In D x → x ≤ c)
   simp only [typ_eq] at *
   obtain ⟨u, v, ⟨hu, hv⟩, m, ne, r⟩ := h Θ a.1 ha (Unb.iff.2 hb)
   exact ⟨⟨u, (hQ u hu).2.2⟩, ⟨v, (hQ v hv).2.2⟩, ⟨(hQ u hu).1, (hQ v hv).1⟩, m, fun e => ne (congrArg Subtype.val e),
-    (top c' hc).trans_lt (hQ u hu).2.1, fun k hk _ => r k.1 hk⟩
+    ⟨(top c' hc).trans_lt (hQ u hu).2.1, (top c' hc).trans_lt (hQ v hv).2.1⟩, fun k hk _ => r k.1 hk⟩
 
 end Samples.Uni

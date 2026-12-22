@@ -1,4 +1,5 @@
 import Rules
+import Edges
 import Sums
 
 /-! The one-label rule inside a model of Peano arithmetic. Labels and table
@@ -11,23 +12,36 @@ set_option linter.unusedSectionVars false
 
 namespace Samples
 
-/-- What an ultraproduct uses about one list: rows with integer tables, and the
-tests in terms of these. Clause (b) is needed only for certified faces. -/
-structure Stage (U : Type u) (s : ℕ) extends Incidence U where
+/-- What an ultraproduct uses about one list, for any of the rules: integer
+tables, first occurrence, and rows for faces within the anchor. -/
+structure Stage (U : Type u) extends Incidence U where
   bounded : ∀ {i A}, Vis i A → ∃ L : ℕ, ∀ x y, D i x → D i y → -(L:ℤ) ≤ A x y ∧ A x y ≤ L
   first : ∀ {i A a}, i + 2 ≤ d → D i a → Vis (i+2) A →
     ∃ m, D (i+1) m ∧ toTables.Face (i+2) A a m ∧ ∀ x, toTables.Face (i+2) A a x → ¬lt x m
   row : ∀ {i A a}, i + 2 ≤ d → D i a → Vis (i+2) A →
-    (∀ x, toTables.Face (i+2) A a x → ∃ c, D i c ∧ ¬lt c x) →
-    ∃ t, D (i+1) t ∧ (∀ c, D i c → lt c t) ∧
-      ∀ x, D (i+2) x → (E t x ↔ toTables.Face (i+2) A a x)
-  empty : ∀ {i}, i + 2 ≤ d → ∃ t, D (i+1) t ∧ (∀ c, D i c → lt c t) ∧ ∀ x, D (i+2) x → ¬E t x
-  six : ∀ {i A c}, i + 2 ≤ d → D i c → (∀ x, D i x → ¬lt c x) → Vis (i+2) A →
-    (∀ x, toTables.Face (i+2) A c x → lt c x) →
-    Certificate lt E (fun k => D (i+2+s) k ∧ ¬lt c k) (fun t => D (i+1) t ∧ toTables.Face (i+2) A c t) →
-    ∀ x, toTables.Face (i+2) A c x → ∃ g, D (i+1) g ∧ ¬lt g x
+    (∀ x, toTables.Face (i+2) A a x → ¬lt a x) →
+    ∃ t, D (i+1) t ∧ ∀ x, D (i+2) x → (E t x ↔ toTables.Face (i+2) A a x)
   top : ∀ i, ∃ c, D i c ∧ ∀ x, D i x → ¬lt c x
   next : ∀ {i x}, i < d → D i x → lt x q → ∃ y, D (i+1) y ∧ lt x y ∧ lt y q
+
+/-- The six-vertex clauses on integer tables. Clause (b) is needed only for
+certified faces. -/
+structure Stage.Six {U : Type u} (S : Stage U) (s : ℕ) : Prop where
+  late : ∀ {i A a}, i + 2 ≤ S.d → S.D i a → S.Vis (i+2) A →
+    (∀ x, S.toTables.Face (i+2) A a x → ∃ c, S.D i c ∧ ¬S.lt c x) →
+    ∃ t, S.D (i+1) t ∧ (∀ c, S.D i c → S.lt c t) ∧
+      ∀ x, S.D (i+2) x → (S.E t x ↔ S.toTables.Face (i+2) A a x)
+  empty : ∀ {i}, i + 2 ≤ S.d → ∃ t, S.D (i+1) t ∧ (∀ c, S.D i c → S.lt c t) ∧ ∀ x, S.D (i+2) x → ¬S.E t x
+  six : ∀ {i A c}, i + 2 ≤ S.d → S.D i c → (∀ x, S.D i x → ¬S.lt c x) → S.Vis (i+2) A →
+    (∀ x, S.toTables.Face (i+2) A c x → S.lt c x) →
+    Certificate S.lt S.E (fun k => S.D (i+2+s) k ∧ ¬S.lt c k) (fun t => S.D (i+1) t ∧ S.toTables.Face (i+2) A c t) →
+    ∀ x, S.toTables.Face (i+2) A c x → ∃ g, S.D (i+1) g ∧ ¬S.lt g x
+
+/-- The diameter-edge clause on integer tables, for faces with nested rows. -/
+def Stage.EdgeCert {U : Type u} (S : Stage U) (r s : ℕ) : Prop := ∀ {i A b}, i + 2 ≤ S.d → S.D i b → S.Vis (i+2) A →
+  (∃ x, S.toTables.Face (i+2) A b x) →
+  Nested S.lt S.E (S.D (i+r+1+s)) (fun t => S.D (i+r) t ∧ S.toTables.Face (i+2) A b t) b →
+  ∃ g, S.D (i+1) g ∧ ∀ x, S.toTables.Face (i+2) A b x → S.lt x g
 
 variable {N : Type u} [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N]
   [CanonicallyOrderedAdd N]
@@ -62,9 +76,13 @@ def D (i : ℕ) (x : N) : Prop := (1 ≤ x ∧ x ≤ C.n (min i d)) ∨ C.Up (mi
 noncomputable def gram (x y : N) : N :=
   if x = y then 4 * C.n d else ibit N (¬(C.E y x ∨ C.E x y))
 
+/-- Definable families of tables. -/
+def DT (A : N → N → N → N) : Prop := Dfn fun e : Fin 4 → N => A (e 0) (e 1) (e 2) = e 3
+
 /-- The nonnegative tables with values in `N` in the least spaces containing
 constants, order and the Gram matrix, closed under linear operations and
-min-plus products from the next sample. -/
+min-plus products from the next sample. Sums of definable families may have any
+number of terms in `N`, so linear combinations are those of the model. -/
 inductive Tab (C : IList N d) : ℕ → (N → N → N) → Prop
   | ext {i A B} : (∀ x y, C.D i x → C.D i y → A x y = B x y) → Tab C i A → Tab C i B
   | const {i} (c : N) : i ≤ d → Tab C i fun _ _ => c
@@ -76,6 +94,8 @@ inductive Tab (C : IList N d) : ℕ → (N → N → N) → Prop
       (∀ x y, C.D i x → C.D i y → A x y = B x y + T x y) → Tab C i T
   | mul {i A} (c : N) : Tab C i A → Tab C i fun x y => c * A x y
   | div {i A} {c : N} : c ≠ 0 → Tab C i (fun x y => c * A x y) → Tab C i A
+  | sum {i A T} (b : N) : i ≤ d → DT A → (∀ k < b, Tab C i (A k)) →
+      (∀ x y, C.D i x → C.D i y → IsSum b (fun k => A k x y) (T x y)) → Tab C i T
   | prod {i A B T} : i < d → Tab C (i+1) A → Tab C (i+1) B →
       (∀ x y, C.D i x → C.D i y → (∃ z, C.D (i+1) z ∧ T x y = A x z + B z y) ∧
         ∀ z, C.D (i+1) z → T x y ≤ A x z + B z y) → Tab C i T
@@ -83,20 +103,66 @@ inductive Tab (C : IList N d) : ℕ → (N → N → N) → Prop
 /-- The labels in sample `j` where column `a` of `A` is greatest. -/
 def Face (j : ℕ) (A : N → N → N) (a x : N) : Prop := C.D j x ∧ ∀ z, C.D j z → A z a ≤ A x a
 
-/-- **The one-label rule in `N`**, with delay `s` in clause (b). -/
-structure Passes (s : ℕ) : Prop where
-  first : ∀ {i A a}, i + 2 ≤ d → C.D i a → C.Tab (i+2) A → (∃ x, C.Face (i+2) A a x) →
+/-- Spaces allowed by the rule, given by their nonnegative members with values
+in `N`. -/
+structure Spaces (W : ℕ → (N → N → N) → Prop) : Prop where
+  ext : ∀ {i A B}, (∀ x y, C.D i x → C.D i y → A x y = B x y) → W i A → W i B
+  const : ∀ {i} (c : N), i ≤ d → W i fun _ _ => c
+  lt : ∀ {i}, i ≤ d → W i fun x y => ibit N (x < y)
+  gt : ∀ {i}, i ≤ d → W i fun x y => ibit N (y < x)
+  gram : ∀ {i}, i ≤ d → W i C.gram
+  add : ∀ {i A B}, W i A → W i B → W i fun x y => A x y + B x y
+  sub : ∀ {i A B T}, W i A → W i B → (∀ x y, C.D i x → C.D i y → A x y = B x y + T x y) → W i T
+  mul : ∀ {i A} (c : N), W i A → W i fun x y => c * A x y
+  div : ∀ {i A} {c : N}, c ≠ 0 → W i (fun x y => c * A x y) → W i A
+  sum : ∀ {i A T} (b : N), i ≤ d → DT A → (∀ k < b, W i (A k)) →
+    (∀ x y, C.D i x → C.D i y → IsSum b (fun k => A k x y) (T x y)) → W i T
+  prod : ∀ {i A B T}, i < d → W (i+1) A → W (i+1) B →
+    (∀ x y, C.D i x → C.D i y → (∃ z, C.D (i+1) z ∧ T x y = A x z + B z y) ∧
+      ∀ z, C.D (i+1) z → T x y ≤ A x z + B z y) → W i T
+
+theorem spaces_tab : C.Spaces C.Tab :=
+  ⟨.ext, .const, .lt, .gt, .gram, .add, .sub, .mul, .div, .sum, .prod⟩
+
+variable {C} in
+theorem Spaces.least {W : ℕ → (N → N → N) → Prop} (h : C.Spaces W) {i A} (t : C.Tab i A) : W i A := by
+  induction t with
+  | ext e _ a => exact h.ext e a
+  | const c hi => exact h.const c hi
+  | lt hi => exact h.lt hi
+  | gt hi => exact h.gt hi
+  | gram hi => exact h.gram hi
+  | add _ _ a b => exact h.add a b
+  | sub _ _ e a b => exact h.sub a b e
+  | mul c _ a => exact h.mul c a
+  | div c0 _ a => exact h.div c0 a
+  | sum b hi dA _ e a => exact h.sum b hi dA a e
+  | prod hi _ _ sp a b => exact h.prod hi a b sp
+
+/-- **The tests of the one-label rule in `N`** for faces of tables in the spaces
+`W`, with delay `s` in clause (b). -/
+structure Tests (W : ℕ → (N → N → N) → Prop) (s : ℕ) : Prop where
+  first : ∀ {i A a}, i + 2 ≤ d → C.D i a → W (i+2) A → (∃ x, C.Face (i+2) A a x) →
     ∃ m, C.D (i+1) m ∧ C.Face (i+2) A a m ∧ ∀ x, C.Face (i+2) A a x → m ≤ x
-  row : ∀ {i A a}, i + 2 ≤ d → C.D i a → C.Tab (i+2) A →
+  row : ∀ {i A a}, i + 2 ≤ d → C.D i a → W (i+2) A →
     (∀ x, C.Face (i+2) A a x → ∃ c, C.D i c ∧ x ≤ c) →
     ∃ t, C.D (i+1) t ∧ (∀ c, C.D i c → c < t) ∧ ∀ x, C.D (i+2) x → (C.E t x ↔ C.Face (i+2) A a x)
   empty : ∀ {i}, i + 2 ≤ d →
     ∃ t, C.D (i+1) t ∧ (∀ c, C.D i c → c < t) ∧ ∀ x, C.D (i+2) x → ¬C.E t x
-  six : ∀ {i A a}, i + 2 ≤ d → C.D i a → C.Tab (i+2) A →
+  six : ∀ {i A a}, i + 2 ≤ d → C.D i a → W (i+2) A →
     (∀ x, C.Face (i+2) A a x → ∀ c, C.D i c → c < x) →
     ISix (2 * C.n d + 1) C.E (fun k => C.D (i+2+s) k ∧ ∃ c, C.D i c ∧ k ≤ c)
       (fun t => C.D (i+1) t ∧ C.Face (i+2) A a t) →
     ∀ x, C.Face (i+2) A a x → ∃ g, C.D (i+1) g ∧ x ≤ g
+
+/-- **The one-label rule in `N`**, with the least spaces. -/
+abbrev Passes (s : ℕ) : Prop := C.Tests C.Tab s
+
+/-- The rule asks for any spaces at all, as in the papers. -/
+theorem passes_iff {s : ℕ} : C.Passes s ↔ ∃ W, C.Spaces W ∧ C.Tests W s :=
+  ⟨fun h => ⟨_, C.spaces_tab, h⟩, fun ⟨_, sp, h⟩ =>
+    ⟨fun hi ha t => h.first hi ha (sp.least t), fun hi ha t => h.row hi ha (sp.least t), h.empty,
+      fun hi ha t => h.six hi ha (sp.least t)⟩⟩
 
 variable {C}
 
@@ -348,20 +414,54 @@ theorem def_face [Peano N] {i A a} (h : C.Std i A) (ha : C.D i a) :
   · rintro ⟨h1, k⟩
     exact ⟨_, b _ _ h1 ha, ⟨⟨h1, ha⟩, rfl⟩, fun z hz => ⟨_, b _ _ hz ha, ⟨⟨hz, ha⟩, rfl⟩, k z hz⟩⟩
 
-/-- **A passing list in `N` gives a stage.** -/
-def stage [Peano N] {s} (h : C.Passes s) : Stage N s where
+/-- First occurrence, and rows for faces within the anchor. -/
+structure Good [Peano N] (C : IList N d) : Prop where
+  first : ∀ {i A a}, i + 2 ≤ d → C.D i a → C.Std (i+2) A →
+    ∃ m, C.D (i+1) m ∧ C.incidence.Face (i+2) A a m ∧ ∀ x, C.incidence.Face (i+2) A a x → m ≤ x
+  row : ∀ {i A a}, i + 2 ≤ d → C.D i a → C.Std (i+2) A →
+    (∀ x, C.incidence.Face (i+2) A a x → x ≤ a) →
+    ∃ t, C.D (i+1) t ∧ ∀ x, C.D (i+2) x → (C.E t x ↔ C.incidence.Face (i+2) A a x)
+
+/-- A nonempty sample has a greatest label. -/
+theorem exists_top [Peano N] (i : ℕ) : ∃ m, C.D i m ∧ ∀ x, C.D i x → x ≤ m :=
+  Peano.greatest (def_D (C := C) i) ⟨1, one_mem i⟩ fun _ => D_le
+
+/-- **Such a list gives a stage.** -/
+def stage [Peano N] (h : C.Good) : Stage N where
   toIncidence := C.incidence
   bounded hA := let ⟨L, b, _⟩ := hA.2; ⟨L, b⟩
+  first hi ha hA := let ⟨m, hm, f, l⟩ := h.first hi ha hA.2; ⟨m, hm, f, fun x hx => not_lt.2 (l x hx)⟩
+  row hi ha hA b := h.row hi ha hA.2 fun x hx => not_lt.1 (b x hx)
+  top i := let ⟨m, hm, l⟩ := exists_top (C := C) i; ⟨m, hm, fun x hx => not_lt.2 (l x hx)⟩
+  next {i x} hi hx l := by
+    have hi : i < d := hi
+    have lx : x ≤ C.n d := Peano.lt_succ.1 l
+    have k := ((low_iff (C := C) hi.le).1 ⟨hx, lx⟩).2
+    have g := C.grow hi
+    exact ⟨x+1, low hi (le_add_self) (Peano.succ_le (k.trans_lt g)), lt_add_one x,
+      by show x + 1 < C.n d + 1; exact Peano.lt_succ.2 (Peano.succ_le ((k.trans_lt g).trans_le (n_mono hi le_rfl)))⟩
+
+/-- A face is nonempty. -/
+theorem exists_face [Peano N] {i A a} (hA : C.Std i A) (ha : C.D i a) : ∃ x, C.incidence.Face i A a x := by
+  obtain ⟨L, b, _⟩ := hA
+  obtain ⟨x, hx, l⟩ := exists_min (C.D i) (fun x => (L:ℤ) - A x a) ⟨1, one_mem _⟩ fun x hx => by
+    have := b x a hx ha; omega
+  exact ⟨x, hx, fun z hz => by have := l z hz; omega⟩
+
+theorem Passes.good [Peano N] {s} (h : C.Passes s) : C.Good where
   first {i A a} hi ha hA := by
     have ha2 := D_mono (D_mono ha)
-    obtain ⟨B, hB, e⟩ := face_eq hA.2 ha2
-    obtain ⟨L, b, _⟩ := hA.2
-    obtain ⟨x, hx, l⟩ := exists_min (C.D (i+2)) (fun x => (L:ℤ) - A x a) ⟨1, one_mem _⟩ fun x hx => by
-      have := b x a hx ha2; omega
-    have f : C.incidence.Face (i+2) A a x := ⟨hx, fun z hz => by have := l z hz; omega⟩
+    obtain ⟨B, hB, e⟩ := face_eq hA ha2
+    obtain ⟨x, f⟩ := exists_face hA ha2
     obtain ⟨m, hm, fm, lm⟩ := h.first hi ha hB ⟨x, e ▸ f⟩
-    exact ⟨m, hm, e ▸ fm, fun x hx => not_lt.2 (lm x (e ▸ hx))⟩
+    exact ⟨m, hm, e ▸ fm, fun x hx => lm x (e ▸ hx)⟩
   row {i A a} hi ha hA k := by
+    obtain ⟨B, hB, e⟩ := face_eq hA (D_mono (D_mono ha))
+    obtain ⟨t, ht, _, r⟩ := h.row hi ha hB fun x hx => ⟨a, ha, k x (e ▸ hx)⟩
+    exact ⟨t, ht, fun x hx => (r x hx).trans (e ▸ Iff.rfl)⟩
+
+theorem Passes.stage_six [Peano N] {s} (h : C.Passes s) : (stage h.good).Six s where
+  late {i A a} hi ha hA k := by
     obtain ⟨B, hB, e⟩ := face_eq hA.2 (D_mono (D_mono ha))
     obtain ⟨t, ht, l, r⟩ := h.row hi ha hB fun x hx =>
       let ⟨c, hc, l⟩ := k x (e ▸ hx); ⟨c, hc, not_lt.1 l⟩
@@ -382,16 +482,6 @@ def stage [Peano N] {s} (h : C.Passes s) : Stage N s where
     rw [k, e] at six
     obtain ⟨g, hg, l⟩ := h.six hi hc hB (fun x hx b hb => (not_lt.1 (tc b hb)).trans_lt (ab x (e ▸ hx))) six x (e ▸ hx)
     exact ⟨g, hg, not_lt.2 l⟩
-  top i := by
-    obtain ⟨m, hm, l⟩ := Peano.greatest (def_D (C := C) i) ⟨1, one_mem i⟩ fun _ => D_le
-    exact ⟨m, hm, fun x hx => not_lt.2 (l x hx)⟩
-  next {i x} hi hx l := by
-    have hi : i < d := hi
-    have lx : x ≤ C.n d := Peano.lt_succ.1 l
-    have k := ((low_iff (C := C) hi.le).1 ⟨hx, lx⟩).2
-    have g := C.grow hi
-    exact ⟨x+1, low hi (le_add_self) (Peano.succ_le (k.trans_lt g)), lt_add_one x,
-      by show x + 1 < C.n d + 1; exact Peano.lt_succ.2 (Peano.succ_le ((k.trans_lt g).trans_le (n_mono hi le_rfl)))⟩
 
 end IList
 end Samples

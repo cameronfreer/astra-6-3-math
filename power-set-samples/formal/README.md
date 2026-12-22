@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last twenty-eight modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those twenty-eight, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last thirty-two modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 41 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those thirty-two, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -45,6 +45,9 @@ Lean 4.36.0. The last twenty-eight modules in the table use Mathlib. The others 
 | [Coding](Coding.lean) | Codes for finite definable sets, and the iterates of a definable function |
 | [ArithmeticStrength](ArithmeticStrength.lean) | The selection and eventual schemes, `zfc_arithmetic` and `zfcMinus_arithmetic` |
 | [ArithmeticStandard](ArithmeticStandard.lean) | `selection`, the scheme in the standard model |
+| [Projection](Projection.lean) | Projection of simplices inside a model of PA, by the Gram matrix |
+| [EdgeArithmetic](EdgeArithmetic.lean) | The diameter-edge rule inside a model of PA, `EdgePasses`, and the lower bounds on arithmetic |
+| [EdgeStandard](EdgeStandard.lean) | `preserves_iff_preserved`, and the scheme for diameter edges in the standard model |
 | [Universe](Universe.lean) | Definable classes in a model of ZF without Power Set with the tactic `cl`, the schemas for them, and induction on membership |
 | [Ords](Ords.lean) | Ordinals in such a model. Least members, bounds, the pigeonhole principle, closure points and recursion |
 | [Rows](Rows.lean) | `exists_rows`, definable rows with late rows, and `twins`, two labels with the same row on a set |
@@ -55,6 +58,7 @@ Lean 4.36.0. The last twenty-eight modules in the table use Mathlib. The others 
 | [Samples](Samples.lean) | Samples of exact size, `St.next`, and the lists that number them, `exists_ilist` |
 | [UpperBound](UpperBound.lean) | With Power Set. `eventual_omega`, `selection_iff_zfc` and `zf_iff_zfc` |
 | [Reserve](Reserve.lean) | Without Power Set. The reservation argument `St.plan`, `eventual_omega_minus`, `selection_iff_zfcMinus` and `zfMinus_iff_zfcMinus` |
+| [EdgeThreshold](EdgeThreshold.lean) | The lists satisfy the diameter-edge rule, `edge_iff_zfc`, `edge_sampled_iff_zfc` and `edge_sampled_iff_zfcMinus` |
 
 ## Reading the main theorems
 
@@ -70,7 +74,9 @@ The three rules have parallel statements, for the six-vertex rule in `Compactnes
 
 `zf_iff_zfc` and `zfMinus_iff_zfcMinus` compare theories with and without choice. A sentence proved with choice holds in every model of the scheme by the lower bound, and so at the natural numbers of every model without choice by the upper bound.
 
-`IList` requires as many upper labels as lower ones in each sample, by a definable bijection. `IList.Passes` states the tests for the tables obtained in finitely many steps from the generators, with natural entries in `N`. In a nonstandard model the spaces of the papers may also contain combinations of a nonstandard number of tables, so `IList.Passes` tests fewer tables. This only weakens the condition, which helps in `zfc_arithmetic` but makes `selection_omega` weaker than its counterpart in the papers in this respect. Clause (b) states its hypothesis through relations with entries in `N`, given as differences.
+`IList` requires as many upper labels as lower ones in each sample, by a definable bijection. `IList.Passes` states the tests for the least spaces `Tab`, given by their nonnegative members with entries in `N`. Rational tables have the same faces after a constant is added and denominators are cleared. The constructor `Tab.sum` admits the sum of any definable family of tables with a number of terms in `N`, so linear combinations are those of the model. By `passes_iff` the rule is the same as asking for any spaces with these closure properties that pass the tests. Clause (b) states its hypothesis through relations with entries in `N`, given as differences.
+
+`edge_iff_zfc` is the comparison for diameter edges. `IList.EdgePasses` asks for one test on three samples. `LFace A b l` is the face maximizing `A(x, b) - l * x`, where a rational tilt is made integral by scaling `A`. `Preserved` says that the projection keeps the dimension, meaning that no nonzero affine relation among the vertices of the face is orthogonal to the target. It uses only the Gram matrix `gram`, since the points need not exist outside `N`. For `N = ℕ` and points with the two lengths, `preserves_iff_preserved` identifies it with `Edge.Preserves`. In `EdgeTests r (sampled r m)` dimension is tested on sample `i+r` and the target lies in sample `i+r+m`.
 
 The proofs of `zfc_of_lists` and `zfcMinus_of_lists` go through `SetChain`, with an ultraproduct in place of a nonstandard list. `SetChain.zfc` takes a `SetChain U s` with `1 ≤ s` and proves the ZFC axioms for a relation on part of `U`. For `s = 0`, `SetChain.zfcMinus` gives all of them except Power Set. The number `s` is the delay in the papers, so `s = 0` stops at the third sample.
 
@@ -80,6 +86,6 @@ The proofs of `zfc_of_lists` and `zfcMinus_of_lists` go through `SetChain`, with
 
 `Rule` assumes no finiteness. A `Chain` satisfies the conditions at every natural stage and is meant for the standard stages of a nonstandard list. `Lists.base` obtains one from finite lists by an ultraproduct.
 
-`DiameterEdge` states what the geometric condition gives for singletons and for faces bounded by their anchor. `Edge.Passes` is the full condition. Its parameter `K i b` is the set of vertices spanning the target. `full` takes all labels up to `b`, and `sampled` those in one later sample. The projection is given by its linear part on differences of points, which has the same dimensions.
+`DiameterEdge` states what the geometric condition gives for singletons and for faces bounded by their anchor. `Edge.Passes` is the full condition, and `PassesFor` the same for any class of tables. Its parameter `K i b` is the set of vertices spanning the target. `full` takes all labels up to `b`, and `sampled` those in one later sample. The projection is given by its linear part on differences of points, which has the same dimensions.
 
 `Motions.Passes` is the rule of the one-motion paper in Euclidean space. A table is visible if it is an affine function of the points `p i x y`. The simplex `u` has the Gram matrix given by the rows. Clause `six` projects vertices onto the span of the earlier ones and states its hypothesis through affine relations, as in the papers, without recognizing the polytope. The tests use the faces of one column `A · a`. The papers allow sums over several `a`, so they test more faces.

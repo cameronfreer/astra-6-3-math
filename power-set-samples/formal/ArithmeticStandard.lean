@@ -31,6 +31,21 @@ theorem df_finite (b : ℕ) {f : ℕ → ℕ} (h : ∀ x, b ≤ x → f x = 0) :
     · exact .inl ⟨⟨_, l⟩, rfl, r.symm⟩
     · exact .inr ⟨not_lt.1 l, by rw [← r]; exact h _ (not_lt.1 l)⟩
 
+/-- Internal sums of standard functions are sums. -/
+theorem isSum_range {b : ℕ} {g : ℕ → ℕ} (z : ∀ x, b ≤ x → g x = 0) : IsSum b g (∑ t ∈ Finset.range b, g t) := by
+  refine ⟨fun x => if x ≤ b then ∑ t ∈ Finset.range x, g t else ∑ t ∈ Finset.range b, g t, ?_, by simp, fun x => ?_, by simp⟩
+  · have d := df_finite (b+1) (f := fun x => if x ≤ b then ∑ t ∈ Finset.range x, g t else 0)
+      fun x hx => ite_eq_right (by omega)
+    refine DF.congr (DF.ite (P := fun x => x ≤ b) (by show Dfn fun e : Fin 1 → ℕ => e 0 ≤ b; ar) d (.const (∑ t ∈ Finset.range b, g t))) fun x => ?_
+    by_cases h : x ≤ b <;> simp [h]
+  · dsimp only
+    by_cases h : x + 1 ≤ b
+    · rw [ite_eq_left h, ite_eq_left (by omega), Finset.sum_range_succ]
+    · have z := z x (by omega)
+      by_cases k : x = b
+      · subst k; simp [z]
+      · rw [ite_eq_right h, ite_eq_right (by omega), z, add_zero]
+
 /-- Internal sums of standard functions are sums over lists. -/
 theorem isSum_iff {b : ℕ} {Y : List ℕ} (nd : Y.Nodup) {P : ℕ → Prop} (hY : ∀ t, t ∈ Y ↔ P t)
     (hb : ∀ t, P t → t < b) {f : ℕ → ℕ} {v : ℕ} :
@@ -42,19 +57,8 @@ theorem isSum_iff {b : ℕ} {Y : List ℕ} (nd : Y.Nodup) {P : ℕ → Prop} (hY
       ext t; simp only [List.mem_toFinset, hY, Finset.mem_filter, Finset.mem_range]
       exact ⟨fun h => ⟨hb t h, h⟩, fun h => h.2⟩
     rw [e1, e2, Finset.sum_filter]; push_cast; exact Finset.sum_congr rfl fun t _ => by simp only [g]; split <;> simp
-  have sum : IsSum b g (∑ t ∈ Finset.range b, g t) := by
-    refine ⟨fun x => if x ≤ b then ∑ t ∈ Finset.range x, g t else ∑ t ∈ Finset.range b, g t, ?_, by simp, fun x => ?_, by simp⟩
-    · have d := df_finite (b+1) (f := fun x => if x ≤ b then ∑ t ∈ Finset.range x, g t else 0)
-        fun x hx => ite_eq_right (by omega)
-      refine DF.congr (DF.ite (P := fun x => x ≤ b) (by show Dfn fun e : Fin 1 → ℕ => e 0 ≤ b; ar) d (.const (∑ t ∈ Finset.range b, g t))) fun x => ?_
-      by_cases h : x ≤ b <;> simp [h]
-    · dsimp only
-      by_cases h : x + 1 ≤ b
-      · rw [ite_eq_left h, ite_eq_left (by omega), Finset.sum_range_succ]
-      · have z : g x = 0 := ite_eq_right fun p => h (hb x p)
-        by_cases k : x = b
-        · subst k; simp [z]
-        · rw [ite_eq_right h, ite_eq_right (by omega), z, add_zero]
+  have sum : IsSum b g (∑ t ∈ Finset.range b, g t) :=
+    isSum_range fun x hx => ite_eq_right fun p => absurd (hb x p) (not_lt.2 hx)
   constructor
   · intro h
     rw [← total, h.unique sum fun _ _ => rfl]
@@ -238,6 +242,9 @@ theorem tab_typ {i A} (h : s.ilist.Tab i A) : i ≤ d → ∀ x y x' y', s.choic
       rw [h hi x y x' y' hx hy hx' hy' t]
   | div c0 _ h =>
       exact fun hi x y x' y' hx hy hx' hy' t => mul_left_cancel₀ c0 (h hi x y x' y' hx hy hx' hy' t)
+  | sum b _ _ _ e h =>
+      exact fun hi x y x' y' hx hy hx' hy' t =>
+        (e x y hx hy).unique (e x' y' hx' hy') fun k hk => h k hk hi x y x' y' hx hy hx' hy' t
   | @prod i A B S hi _ _ sp h k =>
     intro _
     have e : d - i = (d-(i+1)) + 1 := by omega

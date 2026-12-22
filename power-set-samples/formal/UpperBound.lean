@@ -58,15 +58,16 @@ end Uni
 open Uni
 universe u
 
-/-- **The eventual scheme holds at the natural numbers of every model of ZF**,
-for every delay. -/
-theorem eventual_omega (M : Type u) [Uni M] [Power M] (m : ℕ) : Eventual (Om M) m := by
+/-- At the natural numbers of every model of ZF all large enough sizes are the
+sizes of a list numbering samples of its ordinals, for every delay. -/
+theorem eventual_shadow (M : Type u) [Uni M] [Power M] (m : ℕ) :
+    EventualOf (Om M) fun C => Nonempty (Shadow C m (Od M)) := by
   intro d x hx
   obtain ⟨W, hW⟩ := exists_om M
   obtain ⟨E, hE, low, late⟩ := exists_rows M d
   let Tw (j : ℕ) (s : ℕ → St W) := ∀ i < j, ∀ K, Twin (fun x y : Od M => E x.1 y.1) d (In (s i).D) (In (s (i+1)).D) K
   have key : ∀ k ≤ d, ∀ (n : ℕ → Om M) (s : ℕ → St W), 0 < (s 0).n → Ch E d (d-k) s → Tw (d-k) s → (∀ i ≤ d-k, (s i).n = n i) →
-      Eventually (Om M) m d k n := by
+      Eventually (Om M) (fun C => Nonempty (Shadow C m (Od M))) d k n := by
     intro k
     induction k with
     | zero =>
@@ -102,6 +103,11 @@ theorem eventual_omega (M : Type u) [Uni M] [Power M] (m : ℕ) : Eventual (Om M
   obtain ⟨s, e⟩ := St.start hW x hx
   exact key d le_rfl _ (fun _ => s) (by rw [e]; exact hx) ⟨fun i hi => by omega, fun i hi => by omega, fun i hi => by omega⟩
     (fun i hi => by omega) fun _ _ => e
+
+/-- **The eventual scheme holds at the natural numbers of every model of ZF**,
+for every delay. -/
+theorem eventual_omega (M : Type u) [Uni M] [Power M] (m : ℕ) : Eventual (Om M) m :=
+  (eventual_shadow M m).mono fun _ ⟨s⟩ => s.passes
 
 /-- **The selection scheme holds at the natural numbers of every model of ZF.** -/
 theorem selection_omega (M : Type u) [Uni M] [Power M] (m : ℕ) : Selection (Om M) m := (eventual_omega M m).selection
