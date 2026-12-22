@@ -43,6 +43,8 @@ def check(args, build):
     if (args.q5 / "lean-toolchain").read_bytes() != (ROOT / "lean-toolchain").read_bytes():
         raise SystemExit("Toolchain mismatch")
     targets = INTERFACE if args.interface else ("Q5Bounds",)
+    if not (args.interface or args.replay_e or args.replay_b):
+        targets += ("Mathlib.Data.Fintype.Pigeonhole",)
     subprocess.run(["lake", "build", *targets], cwd=args.q5, check=True)
     search = output(args.q5, "lake", "env", "printenv", "LEAN_PATH")
     paths = [str(build), *(str(args.q5 / p) for p in search.split(os.pathsep) if p)]
