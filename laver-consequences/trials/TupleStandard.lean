@@ -15,12 +15,12 @@ def blockFormula (q : WitnessBlock 1) := B.translate (.all q.unbounded)
 
 /-- Collect the labels of the witnesses under a single strict bound in
 the PA model. A spare label covers the case of an empty block. -/
-theorem collect {f : Numbers r → M} (ok : Agreement f)
-    (low : ∀ y, lt (f y) t) (spare : Numbers r) (e : Fin n → Numbers r)
+theorem collectLabel {f : Numbers r → M} (ok : Agreement f)
+    (spare : Numbers r) (e : Fin n → Numbers r)
     (p : WitnessBlock n) (hit : Sat r (fun i ↦ (e i).val) p.unbounded) :
-    ∃ z, lt z t ∧ p.Below (f ∘ e) (S z) := by
+    ∃ z, p.Below (f ∘ e) (S (f z)) := by
   induction p with
-  | matrix a => exact ⟨_,low spare,(ok e a).mp hit⟩
+  | matrix a => exact ⟨spare,(ok e a).mp hit⟩
   | witness p ih =>
     have ex {k : Nat} (σ : Fin k → X) (a : Form (k+1)) :
         Sat r σ (.ex a) ↔ ∃ y : Numbers r, Sat r (extendVal y.val σ) a := by
@@ -31,15 +31,22 @@ theorem collect {f : Numbers r → M} (ok : Agreement f)
       funext i
       exact Fin.cases rfl (fun _ ↦ rfl) i
     rw [← env] at hy
-    obtain ⟨z,hz,b⟩ := ih (extendVal y e) hy
+    obtain ⟨z,b⟩ := ih (extendVal y e) hy
     have labels : f ∘ extendVal y e = ext (f y) (f ∘ e) := by
       funext i
       exact Fin.cases rfl (fun _ ↦ rfl) i
     rw [labels] at b
-    by_cases h : lt z (f y)
+    by_cases h : lt (f z) (f y)
     · have inc := le_trans (succ_le_of_lt h) (le_of_lt (lt_succ_self (f y)))
-      exact ⟨_,low y,f y,lt_succ_self _,p.mono inc _ b⟩
-    · exact ⟨z,hz,f y,lt_succ.mpr (le_of_not_lt h),b⟩
+      exact ⟨y,f y,lt_succ_self _,p.mono inc _ b⟩
+    · exact ⟨z,f y,lt_succ.mpr (le_of_not_lt h),b⟩
+
+theorem collect {f : Numbers r → M} (ok : Agreement f)
+    (low : ∀ y, lt (f y) t) (spare : Numbers r) (e : Fin n → Numbers r)
+    (p : WitnessBlock n) (hit : Sat r (fun i ↦ (e i).val) p.unbounded) :
+    ∃ z, lt z t ∧ p.Below (f ∘ e) (S z) := by
+  obtain ⟨z,yes⟩ := collectLabel ok spare e p hit
+  exact ⟨_,low z,yes⟩
 
 theorem blockRefuted (a : Labeling r q.one x) (ok : Agreement a.value) :
     ¬ B.Valid r (blockFormula q) := by

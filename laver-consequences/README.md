@@ -33,7 +33,9 @@ Here $q(k)$ is the first **order** $m$ at which the first-row period $p_m$ reach
 
 ### Lean coverage
 
-**Standard lengths in Theorem 13.** Given a totality proof in B. Hu’s huge-cardinal calculus, [Lean proves](trials/HugeStandard.lean#L33) that some positive standard length works provably in PA. Every component of a finite witness tuple is bounded separately by the trial level. This requires no LT. The [trial supplement](trials/README.md) includes the conversion through Hu’s embedding theory. LT gives the [single-witness comparison](trials/HugeStandard.lean#L44). The proof search and the larger range in Theorem 14 remain on paper.
+**Finding a length and a PA proof.** Given a totality proof in B. Hu’s huge-cardinal calculus, the [verified search](trials/TrialSearch.lean#L12) in Theorem 13 returns a positive standard trial length and a checkable PA derivation. Every component of a finite witness tuple is bounded separately by the trial level. No LT is required.
+
+**One bound for every input through $2^k$.** Under LT, [Lean verifies an alternative cutoff](trials/RangeCutoff.lean#L47) for the exponential consequence of Theorem 14. The argument works for every fixed arithmetic term in place of $2^k+1$. For this family [every true fixed-cutoff instance is PA-provable](trials/RangeExclusion.lean#L45) under the same hypotheses. The [trial supplement](trials/README.md) explains the calculation and the distinction from the paper's $k_0$ and larger $2^{d_i}$ range.
 
 [Theorem A](lean/Consequences/TheoremA.lean) now includes a proof of [Kruskal’s tree theorem](lean/Consequences/Kruskal.lean#L106) for the embeddings used here. The [combined proof](hindman/FromHindman.lean#L62) imports Yao Xu’s proof of the infinite sums and products theorem. Both comparisons use a growth implication for the specified searches, with unbounded periods required only for the threshold form. The [least lengths](hindman/FromHindman.lean#L40) and [standard truth of the path sentence](hindman/FromHindman.lean#L52) require no growth assumption.
 

@@ -12,7 +12,8 @@ for name in Finite LocalTrial Exclusion LongTrial Obstruction Free Product Trans
   SearchSyntax BoundedSearch PlotSpec Plots Iteration FiniteGraph Calculations ValueTransfer \
   ArithmeticFailure SegmentRanks CriticalOrbit TrialSentence EmbeddingFailure WitnessBlock TupleStandard \
   TargetSyntax TargetSemantics SourceSyntax SourceGraph TapeCodes TermConversion \
-  MatrixConversion TargetFailure ProofConversion HugeStandard; do
+  MatrixConversion TargetFailure ProofConversion HugeStandard \
+  ProofTrees ProofCheck ProofSearch TrialSearch Interval Range RangeCutoff RangeExclusion; do
   lean -DwarningAsError=true --root="$here" "$here/$name.lean" -o "$obj/$name.olean" | tee "$obj/$name.log"
   if grep -q 'sorryAx' "$obj/$name.log"; then exit 1; fi
 done
