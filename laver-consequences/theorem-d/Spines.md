@@ -12,10 +12,10 @@ $q(5)$ exists. If it does not exist, no finite example works.
 One more choice gives 32 bracketings on seven leaves and raises the
 minimum to $2^{q(q(5))}$, again whenever defined.
 
-The [15 words through three choices](Across.md) first separate at
-size $2^{17}=131072$. For all 31 words through four choices, **two
-comparisons suffice**, and any finite example forces $q(17)$ to exist
-and has at least $2^{q(17)}$ elements.
+For the [31 words through four choices](Across.md), **one comparison
+still suffices**. Compare `LRL` with `LLRR`. Any finite example forces
+$q(65)$ to exist and has at least $2^{q(65)+q(5)-9}$ elements. The
+15 words through three choices first separate at size 131072.
 
 ## The theorem at every length
 

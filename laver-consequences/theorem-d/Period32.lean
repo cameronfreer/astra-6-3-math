@@ -1,5 +1,5 @@
 import Period32.Dictionary
-import Period32.ThirtyOne
+import Period32.Interleave
 import Period32.ThroughFifteen
 import Period32.Rigidity
 import Period32.Tail
