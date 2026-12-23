@@ -15,7 +15,35 @@ $$
   \forall x\le k\ \exists y\ (y+1<t\land p(x,y))\bigr).
 $$
 
-## How far does one hit reach?
+## The long range in Theorem 14
+
+Given the same huge-cardinal proof, assume LT for preprocessing. [Theorem 14 in Lean](Theorem14.lean#L134) gives the following bound in the ordinary natural numbers. Let $\ell$ be the length found above, raised to six if necessary. Use equation (15) on [page 15](../manuscript/laver-consequences.pdf#page=15) with this $\ell$.
+
+$$
+H=\ell+1,\quad \delta=1+H2^H,\quad a=H+(\ell+2)\delta,\qquad
+\lambda_0=0,\quad \lambda_{j+1}=q(\lambda_j+1)-1,\quad b=\lambda_{a+\delta}.
+$$
+
+Here $q(k)$ is the first positive order with a hit at $k$. Let $N_0$ be the first scale $2^{2^m}$ at least $\max(16,b)$ and set $k_0=bN_0+2$. Given $k\ge k_0$, let $N$ be the largest such scale with $bN+2\le k$, and put $i=\log_4 N$. At every positive order $s$ with first-row period at least $2^k$,
+
+$$
+\forall x\le 2^{d_i}\quad \exists\vec y<s-1\quad p(x,\vec y).
+$$
+
+Here $d_0=1$, $d_{i+1}=f^{\circ 2^{d_i}}(d_i)$ and $f(v)=v2^v$. The [index estimate](ScaleIndex.lean#L86) gives $k\le d_i$, so the interval contains every input through $2^k$. Taking $s=q(k)$ gives the paper's bound.
+
+* [The finite version](Theorem14.lean#L110) works for every certified $\ell\ge6$ and needs only a finite list of positive period tests. The list may even use upper bounds in place of least orders. [The search for least orders](RangeCutoff.lean#L13) recovers the stated orbit under LT.
+* [Padding](Theorem14.lean#L77) is justified by truncating any longer trial without changing the level or the admitted inputs. For lengths one through five this recalculates $k_0$ at six. The original smaller cutoffs for these lengths are unverified.
+* This long-range conclusion is a theorem about standard inputs. The PA derivability theorem for term-sized intervals below has a separate proof and cutoff.
+
+### How the long trial is built
+
+1. [ScaleRows](ScaleRows.lean#L110) interprets the [row laws](../lean/Consequences/Rows.lean) in Hu's certified table. Extend row actions by the identity above the table order. Hu's consecutive images and square scales then give the hypotheses of the [line construction](../lean/Consequences/Scaling.lean#L163). Its output consists of $d_i$ three-point steps from $1$ to $j(N)$ with critical point zero.
+2. The formal trial has height $\ell$ and Hu's observations are spaced two columns apart. Write $\delta'=1+\ell 2^\ell$ and $v=\ell+(4+2\ell)\delta'$. [The budget inequality](LongTrialRange.lean#L21) gives $v+\delta'+3\le a+\delta$. Consequently the required preliminary orbit fits within the list in (15). The [working table](LongTrialRange.lean#L44) uses an earlier orbit value $b'<b$ and order $q(Nb'+1)$, strictly below $s$. This also handles equality $N=b$.
+3. On the resulting orbit $\alpha$, Hu's synchronized motion sends the base column to its target and $\alpha_v$ to $\alpha_{v+\delta'}$. The [transport row](LongPrefix.lean#L67) sends $0,1,j(N)$ to $\alpha_v,\alpha_{v+\delta'},\alpha_{v+\delta'+1}$. The first of these points is above both columns. Each transported step therefore [copies the entire path](LongPrefix.lean#L42) while preserving the motion on the columns. Starting with one motion, [doubling](LongPrefix.lean#L107) gives exactly $2^{d_i}$.
+4. [Compose the rows in reverse order](LongPrefix.lean#L55) and apply Hu's trial construction to the resulting path. The one trial admits the endpoint and hence every smaller input. The PA certificate supplies the witness tuple at each such input.
+
+## PA proofs for term-sized intervals
 
 Fix an arithmetic term $t(k)$ built from numerals, addition, multiplication and exponentiation. Given the same huge-cardinal proof as above, assume LT externally. The [cutoff calculation](RangeCutoff.lean#L42) produces a standard $K$ for which **PA proves**
 
@@ -24,7 +52,7 @@ $$
 \exists z\ (z+1<s\ \land\ \forall x<t(k)\ \exists\vec y<z+1\ p(x,\vec y))\bigr).
 $$
 
-For example, take $t(k)=2^k+1$. [One bound](RangeCutoff.lean#L56) then works simultaneously for all $x\le 2^k$. The same calculation works for any fixed height of iterated exponentiation. The length and cutoff can depend on the term. This gives the exponential consequence of [Theorem 14](../manuscript/laver-consequences.pdf#page=15) by another argument. The manuscript's specific $k_0$ and the larger $2^{d_i}$ interval remain on paper.
+For example, take $t(k)=2^k+1$. [One bound](RangeCutoff.lean#L56) then works simultaneously for all $x\le 2^k$. The same calculation works for any fixed height of iterated exponentiation. The length and cutoff can depend on the term. This gives the exponential consequence of [Theorem 14](../manuscript/laver-consequences.pdf#page=15) by another argument.
 
 There is also a restriction on possible independence examples. [For every prescribed standard cutoff](RangeExclusion.lean#L45), under the same hypotheses the displayed sentence holds in the ordinary natural numbers **if and only if PA proves it**. For a cutoff below $K$, one standard hit at $K$ bounds the least relevant table order at each missing index. [Finite checking](RangeExclusion.lean#L13) therefore suffices even in a nonstandard PA model. The equivalence is external and concerns this family of sentences.
 
@@ -81,4 +109,4 @@ bash check.sh /path/to/laver-reflection > "$log"
 tail -n "$(wc -l < axioms.txt)" "$log" | diff -u axioms.txt -
 ```
 
-[check.sh](check.sh) exports the pinned commit to a temporary directory. [focus.py](focus.py) limits that build to the dependencies used here. It replaces the exponent-zero proof by [direct verification at order one](GroundPeriod.lean), narrows imports and omits downstream applications in the growth, reflection and proof comparison files. It keeps the proof of `toEmbeddings` intact and imports the definition of `Checked` directly in ArInput. No proof is replaced by an assumption. The optional `FULL_HU=1` build retains those dependencies and has not been verified. [replay.sh](replay.sh) builds each local file in order with warnings as errors and checks for `sorryAx`. The [axiom report](axioms.txt) records the dependencies of selected theorems.
+[check.sh](check.sh) exports the pinned commit to a temporary directory. [focus.py](focus.py) limits that build to the dependencies used here. It replaces the exponent-zero proof by [direct verification at order one](GroundPeriod.lean), narrows imports and omits downstream applications in the growth, reflection and proof comparison files. It keeps the proof of `toEmbeddings` intact and imports the definition of `Checked` directly in ArInput. No proof is replaced by an assumption. The replay also compiles the standalone Basic, Rows and Scaling sources under Hu’s pinned toolchain. The optional `FULL_HU=1` build retains those dependencies and has not been verified. [replay.sh](replay.sh) builds each local file in order with warnings as errors and checks for `sorryAx`. The [axiom report](axioms.txt) records the dependencies of selected theorems.
