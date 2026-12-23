@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last thirty-eight modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 43 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those thirty-eight, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last forty-one modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 43 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those forty-one, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -67,6 +67,9 @@ Lean 4.36.0. The last thirty-eight modules in the table use Mathlib. The others 
 | [Standard](Standard.lean) | In the standard model the rules inside PA are those for finite lists. `motion_selection` |
 | [Domination](Domination.lean) | Sizes of passing lists outgrow the provably total functions, `zfc_sizes` and `zfc_no_bound`. `strict_of_lists`, a condition for strictness |
 | [Growth](Growth.lean) | Distances from products, and growth of the sizes by doubly exponential factors, `Passes.fast` |
+| [Certificate](Certificate.lean) | `Cert`, a finite certificate that quantifies over labels only, in any model of arithmetic. `Cert.exists_choice` gives a passing list |
+| [BoundedFormulas](BoundedFormulas.lean) | The tactic `bf`, one bounded formula for certificates in all models, and `Cert.has`, codes for definable certificates |
+| [Independence](Independence.lean) | `certSentence`, a true sentence. `certSentence_not_zfc` and `certSentence_not_zfcMinus` |
 
 ## Reading the main theorems
 

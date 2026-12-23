@@ -11,6 +11,7 @@ import Standard
 import Sizes
 import Domination
 import Growth
+import Independence
 
 /-! Axiom reports for the files that use Mathlib. -/
 
@@ -131,3 +132,12 @@ import Growth
 #print axioms Samples.Choice.pattern
 #print axioms Samples.Choice.Passes.fast
 #print axioms Samples.Choice.Passes.second
+#print axioms Samples.Cert.exists_choice
+#print axioms Samples.Cert.has
+#print axioms Samples.bf_cert
+#print axioms Samples.Existence.Seq.exists_cert
+#print axioms Samples.certSentence_iff
+#print axioms Samples.certSentence_true
+#print axioms Samples.certSentence_not_zfc
+#print axioms Samples.certSentence_not_zfcMinus
+#print axioms Samples.strict_of_zfc
