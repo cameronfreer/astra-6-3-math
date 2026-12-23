@@ -86,8 +86,6 @@ macro_rules | `(tactic| bf) => `(tactic| repeat' (first
 section
 variable {N : Type u} [CommSemiring N] [LinearOrder N]
 
-/-- A code for a pair. -/
-def jj (a b : N) : N := (a + b) * (a + b) + a
 /-- Membership in a coded set, with a bound for the quotient. -/
 def Ab (b c m p : N) : Prop := ∃ w, w < b ∧ c = (1 + (p + 1) * m) * w
 
@@ -167,27 +165,6 @@ theorem exists_certFml (s : ℕ) : ∃ θ : ArFml Empty 2, θ.Bounded ∧ ∀ (N
 
 section
 variable {N : Type u} [CommSemiring N] [LinearOrder N] [IsStrictOrderedRing N] [CanonicallyOrderedAdd N] [Peano N]
-
-theorem jj_inj {a b a' b' : N} (h : jj a b = jj a' b') : a = a' ∧ b = b' := by
-  have key : ∀ {a b a' b' : N}, a + b < a' + b' → jj a b < jj a' b' := fun {a b a' b'} l => by
-    unfold jj
-    have l := Peano.succ_le l
-    calc (a + b) * (a + b) + a ≤ (a + b) * (a + b) + (a + b) := add_le_add_right le_self_add _
-      _ < (a + b) * (a + b) + (a + b) + (a + b + 1) := lt_add_of_pos_right _ (add_pos_of_nonneg_of_pos zero_le one_pos)
-      _ = (a + b + 1) * (a + b + 1) := by ring
-      _ ≤ (a' + b') * (a' + b') := mul_le_mul' l l
-      _ ≤ _ := le_self_add
-  have e : a + b = a' + b' := by
-    rcases lt_trichotomy (a+b) (a'+b') with l | l | l
-    · exact absurd h (key l).ne
-    · exact l
-    · exact absurd h (key l).ne'
-  unfold jj at h
-  rw [e] at h
-  have := add_left_cancel h
-  exact ⟨this, by rw [this] at e; exact add_left_cancel e⟩
-theorem jj_mono {a b a' b' : N} (h : a ≤ a') (k : b ≤ b') : jj a b ≤ jj a' b' :=
-  add_le_add (mul_le_mul' (add_le_add h k) (add_le_add h k)) h
 
 /-- Bounds and definability of the relations of a certificate. -/
 structure CRel.Fin (K : CRel N) (l : N) : Prop where

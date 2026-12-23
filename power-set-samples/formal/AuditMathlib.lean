@@ -12,6 +12,7 @@ import Sizes
 import Domination
 import Growth
 import Independence
+import Strictness
 
 /-! Axiom reports for the files that use Mathlib. -/
 
@@ -141,3 +142,16 @@ import Independence
 #print axioms Samples.certSentence_not_zfc
 #print axioms Samples.certSentence_not_zfcMinus
 #print axioms Samples.strict_of_zfc
+#print axioms Samples.Uni.Ctb.union
+#print axioms Samples.Uni.exists_first
+#print axioms Samples.Uni.ty_reps
+#print axioms Samples.Uni.Fst.exists_rows
+#print axioms Samples.Uni.Sys.plan
+#print axioms Samples.Uni.Sys.chain
+#print axioms Samples.Uni.Sys.cert
+#print axioms Samples.exists_hasCert_zfc
+#print axioms Samples.certSentence_strict
+#print axioms Samples.selection_strict
+#print axioms Samples.eventual_strict
+#print axioms Samples.motion_strict
+#print axioms Samples.edge_strict

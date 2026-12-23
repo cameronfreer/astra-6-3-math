@@ -34,11 +34,12 @@
 * In the ultraproduct every lower label is a natural number of the interpreted universe. So a witness that exists there for a number below the first size lies below a standard size, and this bounds provably total functions by the sizes of finite lists. The fast growth assumed of the sizes in the lower bounds is not needed for this, because pair codes already force it.
 * Min-plus products measure distances. With $r$ rounds a table gives the capped distance $\min(e,x-y)$ for each $e\le2^r$, and second differences in $e$ give single distances. No truncation of tables is needed.
 * Rows for unions of types need no quantifier over sets of types. It is enough that each row which is a union of types can be extended by one bounded type. So the condition on lists becomes first order in the labels.
+* Strictness needs no incompleteness theorem. The sentence on certificates for the third sample separates the two theories. In the proof that ZFC has these certificates, Power Set is used only to obtain an uncountable ordinal. Below the first one, a countable family of requests has bounded answers, and equality of types is a set, so types of all internal finite ranks are available at once.
+* This construction cannot give the fourth sample, since ZFC does not prove the sentence for it. Two labels of an unbounded class can be made to agree on any finite set, but not, in every model, on an infinite countable set.
 
 ## Open checks
 
 * The least sizes for four or more samples. The lower bound $n_{i+1}\ge(1+2^{2^r-1})n_i$, when $r+2$ samples follow, uses only order. Rows should give more.
-* Formalization of strictness. The sentence is now explicit, and ZFC without Power Set does not prove it. It remains to show that ZFC proves it without delay. This needs types of every internal finite rank over a set of ordinals, so a recursion on classes that Power Set makes available. No incompleteness theorem is needed.
 * Diameter edges with arbitrary lengths, where real tables replace integer ones.
 * The four cited papers were copied for reference. Of these, only the truncation lemma has been checked here.
 * We know of no independently studied geometric principle equivalent to the diameter-edge condition.

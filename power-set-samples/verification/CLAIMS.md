@@ -41,7 +41,7 @@
 | The tests cover the least spaces of tables, and any choice of spaces implies them, I and II | [`Spaces.least`, `passes_iff`](../formal/Internal.lean) | Uses Mathlib. Spaces are closed under sums of definable families with any number of terms in the model. That the spans computed inside the model have this property is an argument on paper. |
 | The scheme and ZFC have the same arithmetic theorems, I | [`selection_iff_zfc`, `eventual_iff_zfc`](../formal/UpperBound.lean) | Delay at least one. Both sides are truth in all models, in one universe. Completeness is not in Lean. |
 | The upper bound without delay, [III](../papers/Unary_threshold.tex), Sections 2 to 4 | [`eventual_omega_minus`, `selection_omega_minus`](../formal/Reserve.lean) | Uses Mathlib. For models of ZF without Power Set and with Collection. The paper works with a global well-order and types of decreasing depth, Lean with neither. |
-| The scheme without delay and ZFC without Power Set have the same arithmetic theorems, III, Theorem 1 | [`selection_iff_zfcMinus`, `eventual_iff_zfcMinus`](../formal/Reserve.lean) | The remarks on models apply. Strictness is not included. |
+| The scheme without delay and ZFC without Power Set have the same arithmetic theorems, III, Theorem 1 | [`selection_iff_zfcMinus`, `eventual_iff_zfcMinus`](../formal/Reserve.lean) | The remarks on models apply. For strictness see below. |
 | Choice proves no new arithmetic, III, Section 5 | [`zf_iff_zfc`](../formal/UpperBound.lean), [`zfMinus_iff_zfcMinus`](../formal/Reserve.lean) | Follows from the comparisons with the scheme. The constructible universe is not formalized. The paper assumes only Replacement, and Lean assumes Collection. |
 | Projection of simplices inside a model of PA, V, Section 2 | [`Preserved.within`, `Preserved.nested`, `Preserved.no_twins`](../formal/Projection.lean) | Uses Mathlib. Stated with the Gram matrix for the two prescribed lengths. |
 | In the standard model this is Euclidean projection | [`preserves_iff_preserved`](../formal/EdgeStandard.lean) | Uses Mathlib. For affinely independent points with the two lengths. |
@@ -63,7 +63,9 @@
 | A certificate gives a passing list | [`Cert.exists_choice`](../formal/Certificate.lean) | Not in the papers. For the rule with three tests. A certificate asks for more than passing, so the converse is not claimed. |
 | A true sentence that is not a theorem of ZFC | [`certSentence_iff`, `certSentence_true`, `certSentence_not_zfc`](../formal/Independence.lean) | Not in the papers. Delay at least one. Provability is truth in all models, in the lowest universe. The formula is obtained from an existence proof, and `certSentence_iff` gives its meaning in every model. |
 | The same without delay for ZFC without Power Set | [`certSentence_not_zfcMinus`](../formal/Independence.lean) | As above, for every delay. |
-| Conditions for strictness | [`strict_of_lists`](../formal/Domination.lean), [`strict_of_zfc`](../formal/Independence.lean) | Not in the papers. The second assumes that certificates without delay exist for all numbers, also nonstandard ones, of each model of ZFC. That is not proved here. |
+| Conditions for strictness | [`strict_of_lists`](../formal/Domination.lean), [`strict_of_zfc`](../formal/Independence.lean) | Not in the papers. The second assumes that certificates without delay exist for all numbers, also nonstandard ones, of each model of ZFC. The next line proves this. |
+| Certificates without delay of every length in every model of ZFC | [`exists_hasCert_zfc`](../formal/Strictness.lean) | Not in the papers. The length is any natural number of the model. |
+| The threshold is strict, III, Theorem 1, and for the other two rules | [`certSentence_strict`, `selection_strict`, `eventual_strict`, `motion_strict`, `edge_strict`](../formal/Strictness.lean) | The proof is not the one in the papers and uses no incompleteness theorem. Provability is truth in all models, in the lowest universe. No consistency assumption appears, because Lean's logic proves that ZFC has a model. For diameter edges only the two prescribed lengths, with sampled targets. |
 | Definable rows on the ordinals of a model of ZF without Power Set | [`exists_rows`](../formal/Rows.lean) | For types of a fixed standard rank. |
 | The selection scheme holds in the standard model | [`selection`](../formal/ArithmeticStandard.lean) | Uses Mathlib. The metatheory is stronger than ZFC. |
 
@@ -71,7 +73,7 @@
 
 * The comparison in III with set theory that has Replacement but not Collection.
 * The interpretation in second-order arithmetic.
-* Strictness, and failure of the one-stage bound, which assume consistency.
+* Failure of the one-stage bound, which assumes consistency, and strictness by way of the incompleteness theorem.
 * That the condition on affine relations in clause (b) recognizes iterated pyramids over the cyclic four-polytope with six vertices.
 * Faces of the hull in a product of several copies. Lean tests one column at a time.
 * The diameter-edge condition with arbitrary lengths or affine dependences, and its reformulation by shortest paths.

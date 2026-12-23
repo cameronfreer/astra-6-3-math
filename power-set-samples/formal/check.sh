@@ -65,6 +65,7 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     build ArithmeticStandard & standard=$!
     build MotionArithmetic & motion=$!
     join "$finite"
+    chain Countable InnerTypes InnerRows InnerSamples InnerChains & inner=$!
     chain UpperBound Reserve
     join "$edgelists" "$edge" "$standard" "$motion"
     chain EdgeThreshold MotionThreshold & threshold=$!
@@ -74,10 +75,11 @@ if [ -n "${MATHLIB_PATH:-}" ]; then
     build Domination
     build Growth & growth=$!
     chain Certificate BoundedFormulas Independence
-    join "$growth"
+    join "$growth" "$inner"
+    build Strictness
     lean -DwarningAsError=true AuditMathlib.lean > "$temp/audit-mathlib" || { cat "$temp/audit-mathlib"; exit 1; }
     diff -u axioms-mathlib.txt "$temp/audit-mathlib"
     echo "Mathlib modules OK"
 else
-    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists, Sizes, Growth and the thirty modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
+    echo "Ordinals, Compactness, Existence, Simplex, EdgeExistence, Isometry, MotionExistence, Motions, MotionLists, Sizes, Growth and the thirty-six modules on arithmetic SKIPPED (MATHLIB_PATH is not set)"
 fi

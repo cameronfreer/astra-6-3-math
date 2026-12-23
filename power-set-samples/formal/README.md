@@ -1,6 +1,6 @@
 # Lean guide
 
-Lean 4.36.0. The last forty-one modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 43 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those forty-one, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
+Lean 4.36.0. The last forty-seven modules in the table use Mathlib. The others use no external library. Run `bash check.sh`. It builds the others in a temporary directory with warnings as errors and compares 43 reports with [axioms.txt](axioms.txt). With `MATHLIB_PATH` set it also checks those forty-seven, as described in [Reproduction](../verification/RELEASE.md). Only the standard axioms occur.
 
 | Module | Contents |
 | --- | --- |
@@ -70,6 +70,12 @@ Lean 4.36.0. The last forty-one modules in the table use Mathlib. The others use
 | [Certificate](Certificate.lean) | `Cert`, a finite certificate that quantifies over labels only, in any model of arithmetic. `Cert.exists_choice` gives a passing list |
 | [BoundedFormulas](BoundedFormulas.lean) | The tactic `bf`, one bounded formula for certificates in all models, and `Cert.has`, codes for definable certificates |
 | [Independence](Independence.lean) | `certSentence`, a true sentence. `certSentence_not_zfc` and `certSentence_not_zfcMinus` |
+| [Countable](Countable.lean) | Countable sets in a model of ZFC, countable unions, and the first uncountable ordinal `κ` with its bounds and closure points |
+| [InnerTypes](InnerTypes.lean) | Equality of types of pairs, `Ty`, for ranks that are numbers of the model. There are finitely many types of each rank, `ty_reps` |
+| [InnerRows](InnerRows.lean) | Rows below `κ` for types of any such rank, `Fst.exists_rows` |
+| [InnerSamples](InnerSamples.lean) | Finite samples below `κ` and the reservation argument, `Sys.plan` |
+| [InnerChains](InnerChains.lean) | Sequences of samples of every length of the model, `Sys.chain` |
+| [Strictness](Strictness.lean) | `exists_hasCert_zfc`, `certSentence_strict`, and strictness for the three rules, `selection_strict`, `motion_strict` and `edge_strict` |
 
 ## Reading the main theorems
 
