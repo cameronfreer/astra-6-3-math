@@ -1,8 +1,8 @@
 import Period32.Across
+import Period32.Seventeen
 
 /-! Separating every length costs strictly more than separating the top
-level. At three choices the gap propagates from an explicit collision
-in the 512-element table. -/
+level. At three choices the exact minimum is 131072 elements. -/
 namespace Period32.Power.Spine
 open Q5Bounds LDTerm FiniteTable
 
@@ -61,15 +61,31 @@ theorem Distinct.two (test : Distinct 2 d) : 4 ≤ d := by
     decide +kernel
   exact absurd (test.up (show d ≤ 3 by omega) _ _ (by decide) (by decide) eq) (by decide)
 
-theorem Distinct.three (test : Distinct 3 d) : 10 ≤ d := by
+private theorem readPair (t : FiniteTable (2^17)) (l : t.mul 1 2 = 12) (r : t.mul 1 3 = 65550) :
+    (word [false,false,true]).tableEval t = 14 ∧ (word [true,false]).tableEval t = 65550 := by
+  simp only [word,tableEval,eval,show 1 % 2^17 = 1 by decide,mul_one,
+    show (1+1) % 2^17 = 2 by decide,show (2+1) % 2^17 = 3 by decide,l,r]
+  decide
+
+private theorem boundaryPair :
+    val 17 (word [false,false,true]) = 14 ∧ val 17 (word [true,false]) = 65550 :=
+  readPair (tables 17) Digits.entries.1 Digits.entries.2
+
+private theorem shorter (eq : val d (word [false,false,true]) ≠ val d (word [true,false])) :
+    17 ≤ d := by
   by_contra! low
-  have eq : val 9 (word [false,false,true]) = val 9 (word [true,false]) := by
-    rw [Search.sample_eq,Search.sample_eq]
-    decide +kernel
-  exact absurd (test.up (show d ≤ 9 by omega) _ _ (by decide) (by decide) eq) (by decide)
+  apply eq
+  have proj (p : List Bool) : val d (word p) = val 17 (word p) % 2^d :=
+    (tableEval_project tables (show d ≤ 17 by omega) _).symm
+  rw [proj,proj,boundaryPair.1,boundaryPair.2]
+  have dvd := Nat.pow_dvd_pow 2 (show d ≤ 16 by omega)
+  rw [← Nat.mod_mod_of_dvd 14 dvd,← Nat.mod_mod_of_dvd 65550 dvd]
+
+theorem Distinct.three (test : Distinct 3 d) : 17 ≤ d :=
+  shorter fun eq ↦ absurd (test _ _ (by decide) (by decide) eq) (by decide)
 
 theorem Distinct.lower (test : Distinct (h+3) d) (unb : Unbounded) :
-    (threshold unb)^[h] 10 ≤ d := by
+    (threshold unb)^[h] 17 ≤ d := by
   induction h generalizing d with
   | zero => exact test.three
   | succ h ih =>
@@ -115,15 +131,15 @@ theorem allUpper (p : Chain (h+1) d) : AllSize h (2^d) := by
     (order live (Nat.lt_succ_self _) (Nat.succ_le_succ a) (Nat.succ_le_succ b)).2.mp eq
   exact sep.realize
 
-/-- The partial graph of iterating q from 10. -/
-inductive FromTen : Nat → Nat → Prop
-  | start : FromTen 0 10
-  | step {n k j : Nat} : FromTen n k → (∀ i, j ≤ i ↔ 2^k ≤ period i 1) → FromTen (n+1) j
+/-- The partial graph of iterating q from 17. -/
+inductive FromSeventeen : Nat → Nat → Prop
+  | start : FromSeventeen 0 17
+  | step {n k j : Nat} : FromSeventeen n k → (∀ i, j ≤ i ↔ 2^k ≤ period i 1) → FromSeventeen (n+1) j
 
-theorem Distinct.crossings (test : Distinct (h+3) d) : ∃ j ≤ d, FromTen h j := by
+theorem Distinct.crossings (test : Distinct (h+3) d) : ∃ j ≤ d, FromSeventeen h j := by
   classical
   induction h generalizing d with
-  | zero => exact ⟨10,test.three,.start⟩
+  | zero => exact ⟨17,test.three,.start⟩
   | succ h ih =>
     obtain ⟨e,_,hp⟩ := period_is_power_two tables d 1 _ (period_spec d 1)
     obtain ⟨k,lo,p⟩ := ih (test.down hp)
@@ -132,14 +148,14 @@ theorem Distinct.crossings (test : Distinct (h+3) d) : ∃ j ≤ d, FromTen h j 
     refine ⟨Nat.find found,Nat.find_min' found hit,.step p ?_⟩
     exact fun i ↦ ⟨fun le ↦ (Nat.find_spec found).trans (rising le),fun ok ↦ Nat.find_min' found ok⟩
 
-theorem allCrossings (test : AllSize (h+3) m) : ∃ j, FromTen h j ∧ 2^j ≤ m := by
+theorem allCrossings (test : AllSize (h+3) m) : ∃ j, FromSeventeen h j ∧ 2^j ≤ m := by
   obtain ⟨d,ok,le⟩ := test.cycle
   obtain ⟨j,lo,p⟩ := ok.crossings
   exact ⟨j,p,(Nat.pow_le_pow_right (by decide : 0 < 2) lo).trans le⟩
 
-/-- Four comparisons for all 31 words force a first-row period of 1024. -/
+/-- Separating all 31 words forces the first-row period to reach 131072. -/
 theorem thirtyOne (test : AllSize 4 m) :
-    ∃ j, (∀ i, j ≤ i ↔ 1024 ≤ period i 1) ∧ 2^j ≤ m := by
+    ∃ j, (∀ i, j ≤ i ↔ 131072 ≤ period i 1) ∧ 2^j ≤ m := by
   obtain ⟨j,p,lo⟩ := allCrossings (h:=1) test
   cases p with
   | step prev cut =>
@@ -170,5 +186,26 @@ theorem firstGap : AllSize 2 16 ∧ ∀ m, AllSize 2 m → 16 ≤ m := by
   · intro m test
     obtain ⟨d,ok,le⟩ := test.cycle
     exact (Nat.pow_le_pow_right (by decide : 0 < 2) ok.two).trans le
+
+theorem three_iff : Distinct 3 d ↔ 17 ≤ d := by
+  refine ⟨Distinct.three,fun le ↦ Distinct.up (d:=17) ?_ le⟩
+  apply Distinct.of_pairs (k:=1)
+  intro p len
+  obtain ⟨b,rfl⟩ := List.length_eq_one_iff.mp len
+  cases b
+  · change val 17 (word [false,false,true]) ≠ val 17 (word [true,false])
+    rw [boundaryPair.1,boundaryPair.2]
+    decide
+  · intro eq
+    have small := liftEquality (show 9 ≤ 17 by decide) eq
+    change val 9 (word [true,false,false]) = val 9 (word [true,true]) at small
+    rw [Search.sample_eq,Search.sample_eq] at small
+    exact absurd small (by decide +kernel)
+
+/-- The fifteen words of lengths zero through three first separate in A₁₇. -/
+theorem secondGap : AllSize 3 131072 ∧ ∀ m, AllSize 3 m → 131072 ≤ m := by
+  refine ⟨(three_iff.mpr (Nat.le_refl 17)).realize,fun m test ↦ ?_⟩
+  obtain ⟨d,ok,le⟩ := test.cycle
+  exact (Nat.pow_le_pow_right (by decide : 0 < 2) ok.three).trans le
 
 end Period32.Power.Spine

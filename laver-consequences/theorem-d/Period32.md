@@ -47,4 +47,4 @@ With the [pinned Goucher checkout](README.md#reproduction), run the following fr
 python3 check.py "$deps/q5" --replay-period
 ```
 
-The checker builds the basic proof of D, verifies [149 axiom reports](AuditPeriod.lean) against the [record](../verification/period32-axioms.txt), and runs Lean’s kernel replay on the 50 Period32 modules with the imported environments trusted.
+The checker builds the basic proof of D, verifies [161 axiom reports](AuditPeriod.lean) against the [record](../verification/period32-axioms.txt), and runs Lean’s kernel replay on the 53 Period32 modules with the imported environments trusted.

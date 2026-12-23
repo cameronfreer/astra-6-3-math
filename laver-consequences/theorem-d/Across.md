@@ -1,26 +1,79 @@
-# Four comparisons for 31 bracketings
+# Two comparisons for 31 bracketings
 
 Let $x$ be periodic under $y\mapsto y*x$ in a left-distributive
 algebra. Start with $x*x$, then attach a fresh $x$ on the left (`L`)
 or right (`R`) at each step. Read words in chronological order. The
 empty word denotes $x*x$.
 
-With **exactly** four steps, [one comparison](Spines.md) decides whether
-all 16 values are distinct. With **at most** four steps there are 31
-values. **All 31 are distinct if and only if each row below gives two
-different values.**
+**All 15 words through three steps are distinct exactly when `LRR`
+and `RL` differ.** The smallest possible example has $2^{17}=131072$
+elements.
+
+**For all 31 words through four steps, compare just two pairs.**
+Both pairs must differ.
 
 | Shorter word | Longer word |
 |---|---|
-| `LLL` | `RRLL` |
-| `LRL` | `LLRR` |
 | `RLL` | `LRRL` |
-| `RRL` | `RLRR` |
+| `LRL` | `LLRR` |
 
-The 16-word test first succeeds at size $2^{q(5)}$ when defined.
-The 31-word test **requires at least $2^{q(10)}$ elements**.
-Any finite example forces $q(10)$ to exist. The latter estimate is a
-lower bound. The exact minimum for 31 words remains open here.
+These tests work even in infinite algebras. See
+[`oneForFifteen` and `twoForThirtyOne`](Period32/ThirtyOne.lean).
+
+With [exactly four steps](Spines.md), the 16 words first separate
+at size $2^{q(5)}$ when defined. Requiring all 31 forces **at least
+$2^{q(17)}$ elements**. Here $q(k)$ is the first exponent $d$ for
+which the first-row period of $A_d$ is at least $2^k$. Any finite
+example forces the indicated crossing to exist.
+
+## Why 17?
+
+In $A_{17}$, the first row begins $1*1=2$, $1*2=12$, $1*3=65550$.
+So `LRR` gives 14 and `RL` gives 65550. The difference is exactly
+$2^{16}$. These words coincide in every smaller table. The other
+candidate pair, `RRL` and `LL`, already separates in $A_9$. Projection
+therefore settles both directions.
+
+The [entry proof](Period32/Seventeen.lean) avoids building $2^{34}$
+cells. It follows row 14 through column 16. The first 15 outputs
+encode the column number in binary with each bit repeated four times.
+Column 16 gives 65536. To justify this pattern, the
+[digit argument](Period32/Digits.lean) bounds the periods of the rows
+used when adding 1, 16, 256 or 4096. It uses the pinned dyadic bounds
+and a finite version of the shifted digit argument from Laver Dynamics.
+Left distributivity then transfers the calculation back to row one.
+
+## Which size works for 31?
+
+Write $u_0=x$, $u_{i+1}=x*u_i$ and $w=u_3$. In the table $A_d$ take
+$x=1$. The [two period tests](Period32/ThirtyOne.lean) are
+
+$$
+\operatorname{per}_d(1)\ge 131072,
+\qquad
+\operatorname{per}_d(w*1)\ge 32.
+$$
+
+The first comparison appends `L` to `RL` and `LRR`. Equality after
+appending `L` means equality in the table whose size is the period of
+row one. For the second comparison, `LLRR` gives $(w*1)*1$ and `LRL`
+gives $w*2=(w*1)*(w+1)$. These agree precisely when the period of row
+$w*1$ divides $w$, or equivalently when $(w*1)*w=0$. Once the first
+test passes, $w\equiv16\pmod{32}$, giving the second period test.
+
+Let $r$ be the first exponent at which the nine-leaf term $(w*x)*w$
+is nonzero. A finite example forces both $q(17)$ and $r$ to exist.
+When they exist, **the possible ambient sizes are exactly**
+
+$$
+m\ge 2^{\max\{q(17),r\}}.
+$$
+
+Indeed both tests persist under lifting. A larger set can retract onto
+a working example, with products computed after retraction. Conversely,
+every example contains its periodic point's cycle, which is itself a
+working binary table. See `size_iff`, `thirtyOneSize` and `thirtyOneCuts`.
+Whether $r\le q(17)$ remains open here.
 
 ## Which words can tie?
 
@@ -39,7 +92,10 @@ Hence one can test every length at once using $2^{h-2}$ comparisons.
 Take each word of length $h-1$ ending in `L` and construct its only
 possible longer partner. If the shorter word consists of `L` letters, replace
 its first `L` by `RR`. Otherwise replace its last `RL` by `LRR`.
-This explains all four rows above.
+At four steps this gives the two pairs above and two more.
+The pair `LLL` and `RRLL` separates once row one passes the first
+period test, since the three-step test then succeeds in its period
+table. The pair `RRL` and `RLRR` already separates in $A_9$.
 
 The rule works **without checking the top level first**. Write
 $u_0=x$, $u_{i+1}=x*u_i$. If the top level fails to separate, then
@@ -93,7 +149,7 @@ $h\ge2$ the following bounds hold.
 * Any finite example through length $h$ forces $d_h$ to exist and
   has size at least $2^{d_h+1}$. The first case is sharp. The seven
   words through length two need 16 elements.
-* For $h\ge3$ the size is at least $2^{q^{\circ(h-3)}(10)}$, again
+* For $h\ge3$ the size is at least $2^{q^{\circ(h-3)}(17)}$, again
   forcing the indicated iterate to exist.
 * If $d_{h+1}$ exists, the table of size $2^{d_{h+1}}$ suffices.
 
@@ -104,8 +160,8 @@ after appending `L` to both words. For the first bound, start with
 the collision in $A_3$ and use the fact that a period at most doubles
 in one step. Induction gives survival of $u_h$ one table exponent
 earlier. For the second bound start with the collision of `LRR` and
-`RL` in $A_9$ and all its quotients. Thus three choices require
-exponent at least 10. Each additional choice forces one more crossing.
+`RL` in $A_{16}$ and all its quotients. Thus three choices require
+exponent at least 17. Each additional choice forces one more crossing.
 The upper bound applies the strict score order one level inside its
 range. See [the size proofs](Period32/AllSizes.lean), in particular
-`firstGap`, `allLower`, `thirtyOne`, `allCrossings` and `allUpper`.
+`firstGap`, `secondGap`, `allLower`, `thirtyOne`, `allCrossings` and `allUpper`.

@@ -149,3 +149,15 @@ import Period32
 #print axioms Period32.Power.Spine.allCrossings
 #print axioms Period32.Power.Spine.thirtyOne
 #print axioms Period32.Power.Spine.firstGap
+#print axioms Period32.Digits.mixed
+#print axioms Period32.Digits.entries
+#print axioms Period32.Power.Spine.three_iff
+#print axioms Period32.Power.Spine.secondGap
+#print axioms Period32.Power.Spine.four_iff
+#print axioms Period32.Power.Spine.periodTest
+#print axioms Period32.Power.Spine.oneForFifteen
+#print axioms Period32.Power.Spine.twoForThirtyOne
+#print axioms Period32.Power.Spine.AllSize.enlarge
+#print axioms Period32.Power.Spine.size_iff
+#print axioms Period32.Power.Spine.thirtyOneSize
+#print axioms Period32.Power.Spine.thirtyOneCuts
